@@ -1,0 +1,20 @@
+// Applies database migrations. A database first created with `prisma db push`
+// (before migrations existed) is marked as already having the initial
+// migration, then the newer migrations are applied.
+import { execSync } from "node:child_process";
+import { PrismaClient } from "@prisma/client";
+
+const BASELINE = "20261205000000_init";
+const run = (cmd) => execSync(cmd, { stdio: "inherit" });
+
+const db = new PrismaClient({ datasourceUrl: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL });
+const [{ migrations, tables }] = await db.$queryRaw`
+  SELECT to_regclass('public."_prisma_migrations"')::text AS migrations,
+         to_regclass('public."Organization"')::text AS tables`;
+await db.$disconnect();
+
+if (!migrations && tables) {
+  console.log("Existing database without migration history: marking the initial migration as applied.");
+  run(`npx prisma migrate resolve --applied ${BASELINE}`);
+}
+run("npx prisma migrate deploy");

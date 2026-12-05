@@ -16,7 +16,9 @@ async function main() {
     await db.user.deleteMany({ where: { email: { in: [DEMO_EMAIL, "board@example.org"] } } });
   }
 
-  const org = await db.organization.create({ data: { name: "Riverside Community Foundation", plan: "PRO" } });
+  const org = await db.organization.create({
+    data: { name: "Riverside Community Foundation", plan: "PRO", slug: "riverside-demo", tagline: "A new learning center and scholarships for the next generation of Riverside students." },
+  });
   const hash = await bcrypt.hash(DEMO_PASSWORD, 12);
   const owner = await db.user.create({ data: { email: DEMO_EMAIL, name: "Demo Director", passwordHash: hash } });
   const board = await db.user.create({ data: { email: "board@example.org", name: "Demo Board Chair", passwordHash: hash } });
@@ -86,6 +88,53 @@ async function main() {
       campaignId: c.id, name, stage, ask, priorityId: P[p], ownerId: who === "owner" ? owner.id : who === "board" ? board.id : null, lastContact: d(last), notes,
     })),
   });
+
+  const days = (n: number) => new Date(Date.now() - n * 86_400_000);
+  await db.post.createMany({
+    data: [
+      { orgId: org.id, authorId: owner.id, kind: "NEWS", title: "We passed $2.5 million", status: "PUBLISHED", publishedAt: days(21), body: "Thanks to more than 1,500 donors, the Comprehensive Campaign has passed the halfway mark ahead of schedule.\n\nThe Learning Center is now 60% funded, and the scholarship endowment will award its first full scholarships next fall. Every gift, from $10 a month to our lead pledge, got us here.\n\nThe next milestone is $3 million by spring." },
+      { orgId: org.id, authorId: owner.id, kind: "STORY", title: "A scholarship that changed one student's path", status: "PUBLISHED", publishedAt: days(40), body: "When Maya enrolled, she was working two jobs and taking one class a term. A scholarship let her study full time.\n\nShe graduates this spring and has already been hired as a lab technician. The scholarship endowment will make stories like hers possible every year, permanently." },
+      { orgId: org.id, authorId: owner.id, kind: "PUBLICATION", title: "Case for support: the Comprehensive Campaign", status: "PUBLISHED", publishedAt: days(120), body: "Riverside's waitlist for tutoring has grown to 180 students, and our building dates from 1962.\n\nThe campaign will build a Learning Center that doubles tutoring space, endow scholarships for students who need them most, and strengthen the annual fund that keeps every program running." },
+      { orgId: org.id, authorId: owner.id, kind: "INSIGHT", title: "Podcast listeners give more", status: "PUBLISHED", publishedAt: days(12), body: "Donors who heard an episode before their ask gave an average of twice as much as other donors at the same level.\n\nWe will end every episode with one clear ask and send the episode link before major-gift meetings." },
+      { orgId: org.id, authorId: owner.id, kind: "STRATEGY", title: "Closing the $100K gap", status: "DRAFT", body: "We still need five gifts of $100,000. Plan: qualify ten more prospects at this level by March, prioritise board introductions, and invite each to the hard-hat tour." },
+      { orgId: org.id, authorId: board.id, kind: "UPDATE", status: "PUBLISHED", publishedAt: days(1), body: "Great lunch with the Ramirez family today. They're excited about the scholarship endowment and want to see the proposal next week." },
+      { orgId: org.id, authorId: owner.id, kind: "UPDATE", status: "PUBLISHED", publishedAt: days(3), body: "Reminder: hard-hat tour invitations go out Friday. Send me any names you'd like added." },
+    ],
+  });
+  await db.episode.createMany({
+    data: [
+      { orgId: org.id, number: 1, title: "Why this campaign, why now", guest: "Our executive director", status: "PUBLISHED", releaseDate: d("2026-02-03"), priorityId: P.capital, ask: "Join the founding donors of the Learning Center.", summary: "Why Riverside needs a new Learning Center, and what the campaign will make possible." },
+      { orgId: org.id, number: 2, title: "A scholarship that changed my path", guest: "A scholarship alum", status: "PUBLISHED", releaseDate: d("2026-03-03"), priorityId: P.endow, ask: "Fund a student for one year: $5,000.", summary: "A graduate on what a scholarship meant for her family." },
+      { orgId: org.id, number: 3, title: "Building the Learning Center", guest: "The project architect", status: "RECORDED", releaseDate: d("2026-12-15"), priorityId: P.capital, ask: "Name a room or a bench." },
+      { orgId: org.id, number: 4, title: "Giving that outlives us", guest: "A planned giving advisor", status: "PLANNED", releaseDate: d("2027-01-12"), priorityId: P.planned, ask: "Request our guide to including Riverside in your will." },
+    ],
+  });
+  await db.liveEvent.createMany({
+    data: [
+      { orgId: org.id, title: "Hard-hat tour of the Learning Center", startsAt: new Date(Date.now() + 18 * 86_400_000), status: "SCHEDULED", access: "PUBLIC", goal: 50000, raised: 12500, description: "Walk the site with the architect and see where your gift goes." },
+      { orgId: org.id, title: "Donor briefing: year two results", startsAt: new Date(Date.now() + 45 * 86_400_000), status: "SCHEDULED", access: "TEAM", description: "For the board and campaign cabinet." },
+      { orgId: org.id, title: "Giving Day 2026 kickoff", startsAt: d("2026-10-21"), status: "REPLAY", access: "PUBLIC", goal: 150000, raised: 186000 },
+    ],
+  });
+  const course = async (title: string, description: string, lessons: [string, string][], doneCount: number) => {
+    const c = await db.course.create({ data: { orgId: org.id, title, description } });
+    for (let i = 0; i < lessons.length; i++) {
+      const l = await db.lesson.create({ data: { courseId: c.id, title: lessons[i][0], body: lessons[i][1], sort: i } });
+      if (i < doneCount) await db.lessonCompletion.create({ data: { userId: owner.id, lessonId: l.id } });
+    }
+  };
+  await course("Making your first ask", "Five short lessons for board members and volunteers.", [
+    ["Why people give", "People give to people they trust, for a cause they can picture. Your job is to help them picture it."],
+    ["Listening before asking", "Ask about their connection to Riverside before you talk about the campaign."],
+    ["Naming a specific amount", "Name a specific amount tied to something real: a scholarship year, a room, a semester of tutoring."],
+    ["Handling \"I need to think about it\"", "Thank them, agree on when you'll follow up, and send the case for support that day."],
+    ["Following up and saying thank you", "Thank within 48 hours, by phone if you can."],
+  ], 3);
+  await course("Talking about planned giving", "How to raise bequests and other legacy gifts with confidence.", [
+    ["Bequests in plain words", "A bequest is a gift in a will. Anyone can make one, at any amount."],
+    ["Starting the conversation", "Ask: have you ever thought about including Riverside in your plans?"],
+    ["When to bring in an advisor", "Bring in the planned giving advisor once a donor asks about specifics."],
+  ], 1);
 
   console.log(`Demo ready. Log in as ${DEMO_EMAIL} (owner) or board@example.org (board member), password: ${DEMO_PASSWORD}`);
 }

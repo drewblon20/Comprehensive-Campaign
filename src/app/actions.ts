@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import type { Plan, Role } from "@prisma/client";
+import type { Role } from "@prisma/client";
 import { db } from "@/lib/db";
 import {
   createSession,
@@ -16,7 +16,7 @@ import {
 } from "@/lib/auth";
 import { parseDateInput, todayUTC } from "@/lib/dates";
 import { SOURCES, STAGES } from "@/lib/format";
-import { canEditCampaignData, canManageBilling, canManageTeam, isStaff, STAFF_ROLES } from "@/lib/permissions";
+import { canEditCampaignData, canManageTeam, isStaff, STAFF_ROLES } from "@/lib/permissions";
 import { PLANS, seatsAllowed, STARTER_PROSPECT_LIMIT } from "@/lib/plans";
 
 export type FormState = { error?: string; ok?: string; link?: string } | undefined;
@@ -236,7 +236,7 @@ export async function saveProspect(_: FormState, fd: FormData): Promise<FormStat
     if (!res.count) return { error: "You can't edit that prospect." };
   } else {
     if (s.org.plan === "STARTER" && (await db.prospect.count({ where: { campaignId: c.id } })) >= STARTER_PROSPECT_LIMIT) {
-      return { error: `The Starter plan holds up to ${STARTER_PROSPECT_LIMIT} prospects. Upgrade to Pro for unlimited.` };
+      return { error: `Your plan holds up to ${STARTER_PROSPECT_LIMIT} prospects. Contact us to raise the limit.` };
     }
     await db.prospect.create({ data: { ...data, campaignId: c.id } });
   }
@@ -265,7 +265,7 @@ export async function createInvite(_: FormState, fd: FormData): Promise<FormStat
   const existing = await db.user.findUnique({ where: { email: em }, include: { memberships: { where: { orgId: s.org.id } } } });
   if (existing?.memberships.length) return { error: "That person is already on your team." };
   if (isStaff(role) && !seatsAllowed(s.org.plan, await staffSeatCount(s.org.id, 1))) {
-    return { error: `The ${PLANS[s.org.plan].name} plan includes ${PLANS[s.org.plan].included} staff seats. Upgrade to add more staff, or invite them as a board member or volunteer (always free).` };
+    return { error: `Your plan includes ${PLANS[s.org.plan].included} staff seats, and they're all in use. Invite this person as a board member or volunteer (always free), or contact us to add staff seats.` };
   }
 
   const token = newToken();
@@ -304,7 +304,7 @@ export async function changeRole(_: FormState, fd: FormData): Promise<FormState>
   const m = await db.membership.findFirst({ where: { id: r.data.id, orgId: s.org.id } });
   if (!m || m.role === "OWNER") return { error: "The owner's role can't be changed." };
   if (isStaff(r.data.role as Role) && !isStaff(m.role) && !seatsAllowed(s.org.plan, await staffSeatCount(s.org.id, 1))) {
-    return { error: `No staff seats left on the ${PLANS[s.org.plan].name} plan. Upgrade to add staff.` };
+    return { error: `All ${PLANS[s.org.plan].included} staff seats on your plan are in use. Contact us to add staff seats.` };
   }
   await db.membership.update({ where: { id: m.id }, data: { role: r.data.role } });
   revalidatePath("/team");
@@ -337,21 +337,4 @@ export async function acceptInvite(_: FormState, fd: FormData): Promise<FormStat
   ]);
   await createSession(userId, invite.orgId);
   redirect("/dashboard");
-}
-
-// ---------- billing ----------
-
-export async function changePlan(_: FormState, fd: FormData): Promise<FormState> {
-  const s = await requireSession(canManageBilling);
-  if (process.env.BILLING_TEST_MODE !== "true") {
-    return { error: "Plan changes go through Stripe checkout, which isn't connected yet." };
-  }
-  const plan = String(fd.get("plan")) as Plan;
-  if (!(plan in PLANS)) return { error: "Unknown plan." };
-  if (!seatsAllowed(plan, await staffSeatCount(s.org.id))) {
-    return { error: `${PLANS[plan].name} includes ${PLANS[plan].included} staff seats. Change some staff to board or volunteer roles first.` };
-  }
-  await db.organization.update({ where: { id: s.org.id }, data: { plan } });
-  revalidatePath("/", "layout");
-  redirect("/billing?switched=1");
 }

@@ -51,3 +51,26 @@ export const SOURCES = [
   "Monthly circle",
   "Peer-to-peer",
 ] as const;
+
+export const POST_KINDS = ["NEWS", "STORY", "PUBLICATION", "INSIGHT", "STRATEGY", "UPDATE"] as const;
+export const POST_KIND_LABEL: Record<(typeof POST_KINDS)[number], string> = {
+  NEWS: "News",
+  STORY: "Donor story",
+  PUBLICATION: "Publication",
+  INSIGHT: "Insight",
+  STRATEGY: "Strategy",
+  UPDATE: "Team update",
+};
+
+export const EPISODE_STATUS_LABEL = { PLANNED: "Planned", RECORDED: "Recorded", PUBLISHED: "Published" } as const;
+export const EVENT_STATUS_LABEL = { SCHEDULED: "Scheduled", LIVE: "Live now", REPLAY: "Replay" } as const;
+
+export function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase() || "?";
+}
+
+export function excerpt(s: string, n = 180): string {
+  const t = s.replace(/\s+/g, " ").trim();
+  return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t;
+}

@@ -9,7 +9,13 @@ A fundraising platform for nonprofits running a comprehensive campaign: one goal
 - **Donor pipeline.** Prospects by stage, ask, priority, relationship owner and last contact; stale relationships are flagged.
 - **Gifts and pledges.** Cash and pledges, priority, source, and grouped rows for giving days or online totals.
 - **Team.** Invite links for admins, staff, board members and volunteers. Board members and volunteers are free and see only their own prospects.
-- **Plans.** Starter ($0, 2 staff seats), Pro ($99, 5 seats, then $15 each), Campaign ($249, 15 seats, then $12 each). Yearly billing gives 2 months free. Until Stripe is connected, plan changes run in test mode and charge nothing.
+- **Feed.** One timeline of news, episodes, live events, new gifts (staff only), new members and quick team updates.
+- **Podcast.** Episodes with guest, ask and priority; record in the browser or upload a file (stored in Vercel Blob); publish to the public page and an RSS feed for Apple Podcasts and Spotify.
+- **News and publications.** News, donor stories, publications, insights and strategy notes, as drafts or published.
+- **Live events.** YouTube or Vimeo streams embedded on the page with a live giving bar; public or team-only.
+- **Training.** Courses with lessons, optional video, and per-person progress.
+- **Public campaign page** at `/c/<address>`: progress, priorities, published news, episodes and public events. Donor names and team updates are never shown.
+- **Seats.** Plans limit staff seats (Starter: 2). Prices are not shown in the app yet.
 
 ## Run it locally
 
@@ -18,7 +24,7 @@ Requires Node 20+ and PostgreSQL.
 ```bash
 cp .env.example .env        # then set DATABASE_URL
 npm install
-npm run db:push             # create the tables
+npm run db:migrate          # create or update the tables
 npm run db:seed             # optional demo data
 npm run dev                 # http://localhost:3000
 ```
@@ -36,7 +42,10 @@ npm run build               # production build
 1. Import this repository in Vercel.
 2. In the Vercel project, add a Postgres database (Storage tab, for example Neon). It sets `DATABASE_URL` for you; or set it yourself from Supabase or another host.
 3. Set `APP_URL` (your site's address) and `BILLING_TEST_MODE` (`true` until Stripe is connected).
-4. Deploy. The `vercel-build` script creates or updates the tables before each build. It stops the build instead of deleting data if a schema change would lose data.
+4. Connect a Vercel Blob store to the project for podcast recordings (it sets `BLOB_READ_WRITE_TOKEN`).
+5. Deploy. The `vercel-build` script applies database migrations before each build (`scripts/migrate.mjs`). A database first created with `prisma db push` is marked as already having the initial migration.
+
+To change the database: edit `prisma/schema.prisma`, run `npm run db:migrate:dev -- --name what-changed`, and commit the new folder in `prisma/migrations`.
 
 ## Project layout
 
@@ -54,9 +63,6 @@ src/app/(app)/            signed-in pages
 
 1. Stripe: donation pages for donors, and subscription billing for plans and extra seats.
 2. Email: invite emails, gift receipts and thank-you letters.
-3. Podcast: episodes, recording in the browser, hosting and RSS, gifts attributed to episodes.
-4. News and publications, with AI drafting.
-5. Live streaming with a live giving bar (through a video provider such as Mux).
-6. Training courses for board and volunteers.
-7. Supporter memberships: monthly giving that unlocks premium streams and episodes.
-8. Before launch: rate limiting on login and sign-up, password reset, audit log, database migrations instead of `db push`.
+3. AI drafting for news, show notes and thank-you letters.
+4. Supporter memberships: monthly giving that unlocks premium streams and episodes.
+5. Before launch: rate limiting on login and sign-up, password reset, audit log, database migrations instead of `db push`.

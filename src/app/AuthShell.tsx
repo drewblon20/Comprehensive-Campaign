@@ -1,12 +1,14 @@
+import { Logo } from "@/components/Logo";
+
 export function AuthShell({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
   return (
     <div className="authwrap">
       <aside className="authside">
-        <a href="/" className="brand" style={{ color: "inherit" }}>The Comprehensive Campaign</a>
-        <div aria-hidden="true">
-          {[1, 2, 4, 8, 12].map((n, i) => (
-            <div key={n} className="sq" style={{ marginBottom: 8, gap: 5 }}>
-              {Array.from({ length: n }, (_, k) => <i key={k} className={k < [1, 1, 3, 4, 5][i] ? "on" : ""} style={{ width: 20, height: 20 }} />)}
+        <a href="/" className="brandlink"><Logo light size={30} /></a>
+        <div className="landart" aria-hidden="true">
+          {[1, 2, 4, 8].map((n, r) => (
+            <div key={n} className="landrow">
+              {Array.from({ length: n }, (_, k) => <i key={k} className={k < [1, 2, 3, 3][r] ? (r === 3 && k === 2 ? "hot" : "on") : ""} />)}
             </div>
           ))}
         </div>

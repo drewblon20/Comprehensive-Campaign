@@ -1,0 +1,282 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { requireSession } from "@/lib/auth";
+import { parseDateInput } from "@/lib/dates";
+import { POST_KINDS } from "@/lib/format";
+import { canEditCampaignData, canManageTeam } from "@/lib/permissions";
+import { SLUG_RE } from "@/lib/slug";
+import type { FormState } from "./actions";
+
+const text = (max = 200) => z.string().trim().max(max);
+const required = (label: string, max = 200) => z.string().trim().min(1, `${label} is required.`).max(max);
+const httpsUrl = (label: string) =>
+  z
+    .string()
+    .trim()
+    .max(500)
+    .refine((s) => s === "" || /^https:\/\/[^\s]+$/i.test(s), `${label} must start with https://`);
+const money = z
+  .string()
+  .transform((s) => s.replace(/[$,\s]/g, "") || "0")
+  .pipe(z.coerce.number().min(0, "Amounts can't be negative.").max(1e12));
+
+function parse<T extends z.ZodTypeAny>(schema: T, fd: FormData): { data: z.infer<T> } | { error: string } {
+  const obj: Record<string, string> = {};
+  for (const [k, v] of fd.entries()) if (typeof v === "string") obj[k] = v;
+  const r = schema.safeParse(obj);
+  return r.success ? { data: r.data } : { error: r.error.issues[0]?.message ?? "Check the form and try again." };
+}
+
+const done = (...paths: string[]) => {
+  for (const p of paths) revalidatePath(p);
+  revalidatePath("/feed");
+  revalidatePath("/c/[slug]", "page");
+};
+
+// ---------- feed ----------
+
+export async function postUpdate(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession();
+  const r = parse(z.object({ body: required("Your update", 4000) }), fd);
+  if ("error" in r) return r;
+  await db.post.create({
+    data: { orgId: s.org.id, authorId: s.user.id, kind: "UPDATE", body: r.data.body, status: "PUBLISHED", publishedAt: new Date() },
+  });
+  done();
+  return { ok: "Posted." };
+}
+
+export async function deleteUpdate(fd: FormData) {
+  const s = await requireSession();
+  const id = String(fd.get("id"));
+  // Authors delete their own updates; staff can delete any.
+  await db.post.deleteMany({
+    where: { id, orgId: s.org.id, kind: "UPDATE", ...(canEditCampaignData(s.role) ? {} : { authorId: s.user.id }) },
+  });
+  done();
+}
+
+// ---------- news and publications ----------
+
+export async function savePost(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canEditCampaignData);
+  const r = parse(
+    z.object({
+      id: z.string().optional(),
+      kind: z.enum(POST_KINDS),
+      title: required("Title"),
+      body: required("Text", 50_000),
+      status: z.enum(["DRAFT", "PUBLISHED"]),
+    }),
+    fd,
+  );
+  if ("error" in r) return r;
+  const { id, ...data } = r.data;
+  if (id) {
+    const old = await db.post.findFirst({ where: { id, orgId: s.org.id } });
+    if (!old) return { error: "That post no longer exists." };
+    await db.post.update({
+      where: { id },
+      data: { ...data, publishedAt: data.status === "PUBLISHED" ? old.publishedAt ?? new Date() : null },
+    });
+  } else {
+    await db.post.create({
+      data: { ...data, orgId: s.org.id, authorId: s.user.id, publishedAt: data.status === "PUBLISHED" ? new Date() : null },
+    });
+  }
+  done("/news");
+  redirect("/news");
+}
+
+export async function deletePost(fd: FormData) {
+  const s = await requireSession(canEditCampaignData);
+  await db.post.deleteMany({ where: { id: String(fd.get("id")), orgId: s.org.id } });
+  done("/news");
+  redirect("/news");
+}
+
+// ---------- podcast ----------
+
+export async function saveEpisode(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canEditCampaignData);
+  const r = parse(
+    z.object({
+      id: z.string().optional(),
+      number: z.coerce.number({ invalid_type_error: "Episode number must be a number." }).int().min(0).max(100_000),
+      title: required("Title"),
+      guest: text(200),
+      status: z.enum(["PLANNED", "RECORDED", "PUBLISHED"]),
+      releaseDate: z.string(),
+      summary: text(10_000),
+      ask: text(2000),
+      priorityId: z.string().optional().default(""),
+      audioUrl: httpsUrl("Audio link"),
+    }),
+    fd,
+  );
+  if ("error" in r) return r;
+  const { id, releaseDate, priorityId, ...rest } = r.data;
+  const date = releaseDate.trim() ? parseDateInput(releaseDate) : null;
+  if (releaseDate.trim() && !date) return { error: "Release date must be a valid date." };
+  if (rest.status === "PUBLISHED" && !rest.audioUrl) return { error: "Add a recording or an audio link before publishing." };
+  const prio = priorityId ? await db.priority.findFirst({ where: { id: priorityId, campaign: { orgId: s.org.id } } }) : null;
+  const data = { ...rest, releaseDate: date, priorityId: prio?.id ?? null };
+  let epId = id;
+  if (id) {
+    const res = await db.episode.updateMany({ where: { id, orgId: s.org.id }, data });
+    if (!res.count) return { error: "That episode no longer exists." };
+  } else {
+    epId = (await db.episode.create({ data: { ...data, orgId: s.org.id } })).id;
+  }
+  done("/podcast");
+  redirect(id ? "/podcast" : `/podcast/${epId}?new=1`);
+}
+
+/** Called by the recorder after the audio file has been uploaded to storage. */
+export async function attachAudio(episodeId: string, url: string, bytes: number): Promise<FormState> {
+  const s = await requireSession(canEditCampaignData);
+  let host = "";
+  try {
+    host = new URL(url).hostname;
+  } catch {
+    return { error: "Upload failed. Try again." };
+  }
+  if (!url.startsWith("https://") || !host.endsWith(".public.blob.vercel-storage.com")) return { error: "Upload failed. Try again." };
+  const res = await db.episode.updateMany({
+    where: { id: episodeId, orgId: s.org.id },
+    data: { audioUrl: url, audioBytes: Math.max(0, Math.floor(bytes) || 0), status: "RECORDED" },
+  });
+  if (!res.count) return { error: "That episode no longer exists." };
+  done("/podcast", `/podcast/${episodeId}`);
+  return { ok: "Recording saved to this episode." };
+}
+
+export async function deleteEpisode(fd: FormData) {
+  const s = await requireSession(canEditCampaignData);
+  await db.episode.deleteMany({ where: { id: String(fd.get("id")), orgId: s.org.id } });
+  done("/podcast");
+  redirect("/podcast");
+}
+
+// ---------- live events ----------
+
+export async function saveEvent(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canEditCampaignData);
+  const r = parse(
+    z.object({
+      id: z.string().optional(),
+      title: required("Title"),
+      description: text(5000),
+      startsAtISO: z.string().refine((v) => !Number.isNaN(Date.parse(v)), "Choose a date and time."),
+      status: z.enum(["SCHEDULED", "LIVE", "REPLAY"]),
+      access: z.enum(["PUBLIC", "TEAM"]),
+      videoUrl: httpsUrl("Video link"),
+      goal: money,
+      raised: money,
+    }),
+    fd,
+  );
+  if ("error" in r) return r;
+  const { id, startsAtISO, ...rest } = r.data;
+  const data = { ...rest, startsAt: new Date(startsAtISO) };
+  if (id) {
+    const res = await db.liveEvent.updateMany({ where: { id, orgId: s.org.id }, data });
+    if (!res.count) return { error: "That event no longer exists." };
+  } else {
+    await db.liveEvent.create({ data: { ...data, orgId: s.org.id } });
+  }
+  done("/live");
+  redirect("/live");
+}
+
+export async function deleteEvent(fd: FormData) {
+  const s = await requireSession(canEditCampaignData);
+  await db.liveEvent.deleteMany({ where: { id: String(fd.get("id")), orgId: s.org.id } });
+  done("/live");
+  redirect("/live");
+}
+
+// ---------- training ----------
+
+export async function saveCourse(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canEditCampaignData);
+  const r = parse(z.object({ id: z.string().optional(), title: required("Course title"), description: text(4000) }), fd);
+  if ("error" in r) return r;
+  const { id, ...data } = r.data;
+  let courseId = id;
+  if (id) {
+    const res = await db.course.updateMany({ where: { id, orgId: s.org.id }, data });
+    if (!res.count) return { error: "That course no longer exists." };
+  } else {
+    const count = await db.course.count({ where: { orgId: s.org.id } });
+    courseId = (await db.course.create({ data: { ...data, orgId: s.org.id, sort: count } })).id;
+  }
+  revalidatePath("/training");
+  redirect(`/training/${courseId}`);
+}
+
+export async function deleteCourse(fd: FormData) {
+  const s = await requireSession(canEditCampaignData);
+  await db.course.deleteMany({ where: { id: String(fd.get("id")), orgId: s.org.id } });
+  revalidatePath("/training");
+  redirect("/training");
+}
+
+export async function saveLesson(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canEditCampaignData);
+  const r = parse(
+    z.object({ courseId: z.string(), id: z.string().optional(), title: required("Lesson title"), body: text(20_000), videoUrl: httpsUrl("Video link") }),
+    fd,
+  );
+  if ("error" in r) return r;
+  const { courseId, id, ...data } = r.data;
+  const course = await db.course.findFirst({ where: { id: courseId, orgId: s.org.id }, include: { _count: { select: { lessons: true } } } });
+  if (!course) return { error: "That course no longer exists." };
+  if (id) {
+    await db.lesson.updateMany({ where: { id, courseId }, data });
+  } else {
+    await db.lesson.create({ data: { ...data, courseId, sort: course._count.lessons } });
+  }
+  revalidatePath(`/training/${courseId}`);
+  revalidatePath("/training");
+  return { ok: id ? "Lesson saved." : "Lesson added." };
+}
+
+export async function deleteLesson(fd: FormData) {
+  const s = await requireSession(canEditCampaignData);
+  const id = String(fd.get("id"));
+  const lesson = await db.lesson.findFirst({ where: { id, course: { orgId: s.org.id } } });
+  if (lesson) await db.lesson.delete({ where: { id } });
+  revalidatePath("/training");
+  if (lesson) revalidatePath(`/training/${lesson.courseId}`);
+}
+
+export async function toggleLesson(fd: FormData) {
+  const s = await requireSession();
+  const lessonId = String(fd.get("lessonId"));
+  const lesson = await db.lesson.findFirst({ where: { id: lessonId, course: { orgId: s.org.id } } });
+  if (!lesson) return;
+  const key = { userId_lessonId: { userId: s.user.id, lessonId } };
+  if (await db.lessonCompletion.findUnique({ where: key })) await db.lessonCompletion.delete({ where: key });
+  else await db.lessonCompletion.create({ data: { userId: s.user.id, lessonId } });
+  revalidatePath(`/training/${lesson.courseId}`);
+  revalidatePath("/training");
+}
+
+// ---------- public page ----------
+
+export async function savePublicPage(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canManageTeam);
+  const r = parse(z.object({ slug: z.string().trim().toLowerCase(), tagline: text(240) }), fd);
+  if ("error" in r) return r;
+  if (!SLUG_RE.test(r.data.slug)) return { error: "Use 3 to 48 lowercase letters, numbers and dashes for the web address." };
+  const taken = await db.organization.findFirst({ where: { slug: r.data.slug, NOT: { id: s.org.id } } });
+  if (taken) return { error: "That web address is taken. Try another." };
+  await db.organization.update({ where: { id: s.org.id }, data: { slug: r.data.slug, tagline: r.data.tagline } });
+  revalidatePath("/", "layout");
+  return { ok: "Public page updated." };
+}

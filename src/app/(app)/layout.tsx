@@ -1,24 +1,36 @@
+import Link from "next/link";
 import { requireSession } from "@/lib/auth";
 import { ROLE_LABEL } from "@/lib/format";
-import { canEditCampaignData, canManageBilling, canManageTeam } from "@/lib/permissions";
+import { canEditCampaignData, canManageTeam } from "@/lib/permissions";
+import { ensureOrgSlug } from "@/lib/slug";
 import { NavLinks } from "@/components/NavLinks";
+import { Logo } from "@/components/Logo";
 import { logout } from "../actions";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const s = await requireSession();
+  const slug = await ensureOrgSlug(s.org.id);
+  const staff = canEditCampaignData(s.role);
   const links = [
     { href: "/dashboard", label: "Overview" },
-    { href: "/pipeline", label: canEditCampaignData(s.role) ? "Donor pipeline" : "My prospects" },
-    ...(canEditCampaignData(s.role) ? [{ href: "/gifts", label: "Gifts" }] : []),
+    { href: "/feed", label: "Feed" },
+    { href: "/pipeline", label: staff ? "Pipeline" : "My prospects" },
+    ...(staff ? [{ href: "/gifts", label: "Gifts" }] : []),
+    { href: "/podcast", label: "Podcast" },
+    { href: "/news", label: "News" },
+    { href: "/live", label: "Live" },
+    { href: "/training", label: "Training" },
     ...(canManageTeam(s.role) ? [{ href: "/team", label: "Team" }, { href: "/settings", label: "Settings" }] : []),
-    ...(canManageBilling(s.role) ? [{ href: "/billing", label: "Plan" }] : []),
   ];
   return (
     <>
-      <header className="top" style={{ padding: "14px max(4vw,16px)" }}>
-        <div className="wrap hrow" style={{ alignItems: "center" }}>
-          <a href="/dashboard" className="brand">{s.org.name}</a>
+      <header className="top apphead">
+        <div className="wrap hrow">
+          <Link href="/dashboard" className="brandlink" aria-label="The Comprehensive Campaign, overview">
+            <Logo light sub={s.org.name} />
+          </Link>
           <div className="who">
+            <a href={`/c/${slug}`} target="_blank" rel="noopener" className="publink">Public page ↗</a>
             <span className="muted">{s.user.name} · {ROLE_LABEL[s.role]}</span>
             <form action={logout}>
               <button type="submit" className="btn ghost sm">Log out</button>

@@ -37,15 +37,53 @@ enum GiftKind {
   PLEDGE
 }
 
+enum PostKind {
+  UPDATE
+  NEWS
+  STORY
+  PUBLICATION
+  INSIGHT
+  STRATEGY
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum EpisodeStatus {
+  PLANNED
+  RECORDED
+  PUBLISHED
+}
+
+enum EventStatus {
+  SCHEDULED
+  LIVE
+  REPLAY
+}
+
+enum Access {
+  PUBLIC
+  TEAM
+}
+
 model Organization {
   id          String       @id @default(cuid())
   name        String
+  /// Address of the public campaign page: /c/<slug>
+  slug        String?      @unique
+  tagline     String       @default("")
   plan        Plan         @default(STARTER)
   createdAt   DateTime     @default(now())
   memberships Membership[]
   invites     Invite[]
   campaign    Campaign?
   sessions    Session[]
+  posts       Post[]
+  episodes    Episode[]
+  events      LiveEvent[]
+  courses     Course[]
 }
 
 model User {
@@ -57,6 +95,8 @@ model User {
   memberships  Membership[]
   sessions     Session[]
   prospects    Prospect[]   @relation("ProspectOwner")
+  posts        Post[]
+  completions  LessonCompletion[]
 }
 
 model Membership {
@@ -113,6 +153,97 @@ model Campaign {
   prospects  Prospect[]
 }
 
+model Post {
+  id          String        @id @default(cuid())
+  kind        PostKind      @default(UPDATE)
+  title       String        @default("")
+  body        String
+  status      PublishStatus @default(PUBLISHED)
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  orgId       String
+  authorId    String?
+  org         Organization  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  author      User?         @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([orgId, createdAt])
+}
+
+model Episode {
+  id          String        @id @default(cuid())
+  number      Int
+  title       String
+  guest       String        @default("")
+  status      EpisodeStatus @default(PLANNED)
+  releaseDate DateTime?     @db.Date
+  summary     String        @default("")
+  /// The ask at the end of the episode
+  ask         String        @default("")
+  audioUrl    String        @default("")
+  audioBytes  Int           @default(0)
+  priorityId  String?
+  createdAt   DateTime      @default(now())
+  orgId       String
+  org         Organization  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  priority    Priority?     @relation(fields: [priorityId], references: [id], onDelete: SetNull)
+
+  @@index([orgId])
+}
+
+model LiveEvent {
+  id          String       @id @default(cuid())
+  title       String
+  description String       @default("")
+  startsAt    DateTime
+  status      EventStatus  @default(SCHEDULED)
+  access      Access       @default(PUBLIC)
+  /// YouTube, Vimeo or other video link
+  videoUrl    String       @default("")
+  goal        Decimal      @default(0) @db.Decimal(14, 2)
+  raised      Decimal      @default(0) @db.Decimal(14, 2)
+  createdAt   DateTime     @default(now())
+  orgId       String
+  org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, startsAt])
+}
+
+model Course {
+  id          String       @id @default(cuid())
+  title       String
+  description String       @default("")
+  sort        Int          @default(0)
+  createdAt   DateTime     @default(now())
+  orgId       String
+  org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  lessons     Lesson[]
+
+  @@index([orgId])
+}
+
+model Lesson {
+  id          String             @id @default(cuid())
+  title       String
+  body        String             @default("")
+  videoUrl    String             @default("")
+  sort        Int                @default(0)
+  courseId    String
+  course      Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  completions LessonCompletion[]
+
+  @@index([courseId])
+}
+
+model LessonCompletion {
+  userId    String
+  lessonId  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([userId, lessonId])
+}
+
 model Priority {
   id         String     @id @default(cuid())
   name       String
@@ -122,6 +253,7 @@ model Priority {
   campaign   Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   gifts      Gift[]
   prospects  Prospect[]
+  episodes   Episode[]
 
   @@index([campaignId])
 }

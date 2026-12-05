@@ -1,9 +1,9 @@
 import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/dates";
-import { moneyFull, ROLE_LABEL } from "@/lib/format";
+import { ROLE_LABEL } from "@/lib/format";
 import { canManageTeam, isStaff } from "@/lib/permissions";
-import { PLANS, monthlyPrice } from "@/lib/plans";
+import { PLANS } from "@/lib/plans";
 import { changeRole, createInvite, removeMember, revokeInvite } from "../../actions";
 import { ActionForm } from "@/components/ActionForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
@@ -39,7 +39,7 @@ export default async function Team() {
         <div className="kpis">
           <div><b>{staffSeats}{plan.extraSeat === null ? ` of ${plan.included}` : ""}</b><span>staff seats in use{plan.extraSeat !== null ? ` (${plan.included} included)` : ""}</span></div>
           <div><b>{members.filter((m) => !isStaff(m.role)).length}</b><span>board and volunteers, free</span></div>
-          <div><b>{moneyFull(monthlyPrice(s.org.plan, staffSeats))}</b><span>per month on {plan.name}</span></div>
+          <div><b>{members.length}</b><span>people on the team</span></div>
         </div>
         <div className="grid2">
           <div className="panel scroll">

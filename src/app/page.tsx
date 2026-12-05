@@ -1,78 +1,102 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
-import { PLANS } from "@/lib/plans";
+import { Logo } from "@/components/Logo";
+
+const FEATURES: { t: string; d: string; k: string }[] = [
+  { k: "chart", t: "Gift range chart", d: "Built from your goal and filled in automatically as gifts arrive, so everyone can see which gifts the campaign still needs." },
+  { k: "pipe", t: "Donor pipeline", d: "Every major-gift prospect, their stage, ask and relationship owner. Quiet relationships are flagged before they go cold." },
+  { k: "feed", t: "Team feed", d: "News, episodes, live events, new gifts and quick updates from staff, board and volunteers in one timeline." },
+  { k: "pod", t: "Podcast studio", d: "Record episodes in the browser, publish them to your campaign page, and send them to Apple Podcasts and Spotify." },
+  { k: "news", t: "News and publications", d: "Campaign news, donor stories, reports, insights and strategy notes, published to your public page with one click." },
+  { k: "live", t: "Live events", d: "Stream a giving-day kickoff or a site tour from YouTube or Vimeo, with a live giving bar beside the video." },
+  { k: "train", t: "Board and volunteer training", d: "Short courses with video and checklists that get your people ready to tell the story and make the ask." },
+  { k: "page", t: "Public campaign page", d: "A page for donors with your progress, priorities, stories, episodes and events. Donor names are never shown." },
+];
+
+function Icon({ k }: { k: string }) {
+  const c = { fill: "none", stroke: "currentColor", strokeWidth: 1.8 } as const;
+  return (
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      {k === "chart" && <><rect x="11" y="3" width="6" height="6" fill="currentColor" /><rect x="7" y="11" width="6" height="6" fill="currentColor" /><rect x="15" y="11" width="6" height="6" {...c} /><rect x="3" y="19" width="6" height="6" fill="currentColor" /><rect x="11" y="19" width="6" height="6" {...c} /><rect x="19" y="19" width="6" height="6" {...c} /></>}
+      {k === "pipe" && <><rect x="3" y="5" width="22" height="4" {...c} /><rect x="3" y="12" width="15" height="4" {...c} /><rect x="3" y="19" width="8" height="4" fill="currentColor" /></>}
+      {k === "feed" && <><circle cx="7" cy="7" r="3" fill="currentColor" /><path d="M13 6h12M13 9h8M3 15h22M3 19h18M3 23h12" {...c} /></>}
+      {k === "pod" && <><rect x="10" y="3" width="8" height="13" rx="4" {...c} /><path d="M6 13a8 8 0 0 0 16 0M14 21v4M10 25h8" {...c} /></>}
+      {k === "news" && <><rect x="3" y="4" width="22" height="20" {...c} /><rect x="7" y="8" width="8" height="6" fill="currentColor" /><path d="M18 9h3M18 13h3M7 18h14" {...c} /></>}
+      {k === "live" && <><rect x="3" y="6" width="22" height="16" {...c} /><path d="M12 10l6 4-6 4z" fill="currentColor" /></>}
+      {k === "train" && <><path d="M3 9l11-5 11 5-11 5z" {...c} /><path d="M8 12v6c3 3 9 3 12 0v-6" {...c} /></>}
+      {k === "page" && <><rect x="3" y="4" width="22" height="20" {...c} /><path d="M3 9h22" {...c} /><rect x="7" y="13" width="14" height="3" fill="currentColor" /></>}
+    </svg>
+  );
+}
 
 export default async function Home() {
   if (await getSession()) redirect("/dashboard");
-  const filled = [1, 2, 4, 8].map((n, i) => ({ n, on: [1, 1, 3, 3][i] }));
+  const rows = [1, 2, 4, 8];
+  const on = [1, 2, 3, 3];
   return (
     <>
-      <header className="band top">
+      <header className="top landhero">
         <div className="wrap">
-          <div className="hrow">
-            <span className="brand">The Comprehensive Campaign</span>
+          <div className="hrow" style={{ alignItems: "center" }}>
+            <Logo light size={32} />
             <div className="who">
               <Link href="/login">Log in</Link>
-              <Link href="/signup" className="btn sm">Start free</Link>
+              <Link href="/signup" className="btn sm hot">Get started</Link>
             </div>
           </div>
-          <div className="grid2" style={{ marginTop: 40, alignItems: "center" }}>
+          <div className="landgrid">
             <div>
-              <h1 style={{ fontSize: "clamp(36px,5.5vw,60px)" }}>Run your whole campaign from one place.</h1>
-              <p style={{ marginTop: 16, fontSize: 18, maxWidth: "52ch", color: "#d6cec4" }}>
-                See your gift range chart fill in as gifts arrive, keep every major-gift prospect moving, and bring your board and volunteers in for free.
+              <h1 className="landtitle">Raise the whole campaign together.</h1>
+              <p className="landlede">
+                One home for your goal, your donors, your stories and your people: the gift chart, the pipeline, a podcast studio, news, live events and training for your board.
               </p>
-              <div className="who" style={{ marginTop: 24 }}>
-                <Link href="/signup" className="btn">Start free</Link>
-                <span className="muted">No card needed. Board members and volunteers are always free.</span>
+              <div className="who" style={{ marginTop: 28, gap: 16 }}>
+                <Link href="/signup" className="btn hot">Get started</Link>
+                <span className="muted">Board members and volunteers always join free.</span>
               </div>
             </div>
-            <div aria-hidden="true">
-              {filled.map((r) => (
-                <div key={r.n} className="sq" style={{ marginBottom: 10, gap: 6 }}>
-                  {Array.from({ length: r.n }, (_, k) => (
-                    <i key={k} className={k < r.on ? "on" : ""} style={{ width: 28, height: 28, borderColor: "#efebe6", background: k < r.on ? "#f0603f" : undefined }} />
-                  ))}
+            <div className="landart" aria-hidden="true">
+              {rows.map((n, r) => (
+                <div key={n} className="landrow">
+                  {Array.from({ length: n }, (_, k) => <i key={k} className={k < on[r] ? (r === 3 && k === 2 ? "hot" : "on") : ""} />)}
                 </div>
               ))}
+              <p className="landcap">Every square is a gift the campaign needs.</p>
             </div>
           </div>
         </div>
       </header>
-      <main className="band">
-        <div className="wrap stackgap">
-          <div className="tiers">
-            {[
-              ["Gift range chart", "The chart every campaign is planned around, built from your goal and filled in automatically as gifts are recorded."],
-              ["Donor pipeline", "Every prospect, their stage, ask amount and owner. Quiet relationships are flagged before they go cold."],
-              ["Gifts and pledges", "Cash and pledges tracked separately, by priority and by where the gift came from."],
-              ["Your whole team", "Staff, board members and volunteers, each seeing what they need. Volunteers see only their own prospects."],
-            ].map(([t, d]) => (
-              <div className="tier" key={t}>
-                <h3>{t}</h3>
-                <p className="muted">{d}</p>
-              </div>
-            ))}
-          </div>
-          <div>
-            <h2 style={{ fontSize: 30, marginBottom: 16 }}>Simple pricing</h2>
-            <div className="tiers">
-              {Object.values(PLANS).map((p) => (
-                <div className={"tier" + (p.id === "PRO" ? " pick" : "")} key={p.id}>
-                  <h3>{p.name}</h3>
-                  <div className="price">${p.base} <small>/ month</small></div>
-                  <p className="muted">
-                    {p.included} staff seats{p.extraSeat ? `, then $${p.extraSeat} per extra staff seat` : ""}. Board and volunteers free.
-                  </p>
-                  <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
+      <main>
+        <section className="band">
+          <div className="wrap">
+            <h2 className="sechead">Everything a comprehensive campaign runs on</h2>
+            <div className="features">
+              {FEATURES.map((f) => (
+                <div key={f.k} className="feature">
+                  <span className="ficon"><Icon k={f.k} /></span>
+                  <h3>{f.t}</h3>
+                  <p className="muted">{f.d}</p>
                 </div>
               ))}
             </div>
-            <p className="muted small" style={{ marginTop: 10 }}>Podcast, AI, live streaming and memberships are on the roadmap for paid plans.</p>
           </div>
-        </div>
+        </section>
+        <section className="band tint">
+          <div className="wrap steps">
+            <div><b className="stepno">1</b><h3>Set your goal</h3><p className="muted">Your gift range chart and priorities are ready in a minute.</p></div>
+            <div><b className="stepno">2</b><h3>Bring in your people</h3><p className="muted">Invite staff, board members and volunteers. Each sees what they need.</p></div>
+            <div><b className="stepno">3</b><h3>Tell the story</h3><p className="muted">Publish news, episodes and live events to your public campaign page.</p></div>
+          </div>
+        </section>
+        <section className="band ctaband">
+          <div className="wrap hrow" style={{ alignItems: "center" }}>
+            <h2 style={{ fontSize: "clamp(26px,3.4vw,38px)", maxWidth: "20ch" }}>Start your campaign today.</h2>
+            <Link href="/signup" className="btn hot">Get started</Link>
+          </div>
+        </section>
       </main>
+      <footer className="foot"><div className="wrap hrow"><Logo size={20} /><span>© {new Date().getFullYear()} The Comprehensive Campaign</span></div></footer>
     </>
   );
 }

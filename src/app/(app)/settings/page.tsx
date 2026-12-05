@@ -3,6 +3,9 @@ import { loadCampaign } from "@/lib/data";
 import { toDateInput } from "@/lib/dates";
 import { canManageTeam } from "@/lib/permissions";
 import { saveCampaign } from "../../actions";
+import { savePublicPage } from "../../content-actions";
+import { ensureOrgSlug } from "@/lib/slug";
+import { db } from "@/lib/db";
 import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
 
@@ -12,6 +15,9 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   const s = await requireSession(canManageTeam);
   const { welcome } = await searchParams;
   const c = await loadCampaign(s.org.id);
+  const slug = await ensureOrgSlug(s.org.id);
+  const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true } });
+  const base = (process.env.APP_URL ?? "").replace(/\/$/, "");
   const rows = [...c.priorities.map((p) => ({ id: p.id, name: p.name, goal: String(p.goal) })), { id: "", name: "", goal: "" }, { id: "", name: "", goal: "" }];
   return (
     <main className="band">
@@ -45,6 +51,16 @@ export default async function Settings({ searchParams }: { searchParams: Promise
                 </div>
               ))}
             </fieldset>
+          </ActionForm>
+        </div>
+        <div className="panel" style={{ marginTop: 20 }}>
+          <div className="ph"><h2>Public campaign page</h2><a href={`/c/${slug}`} target="_blank" rel="noopener">View page ↗</a></div>
+          <p className="muted" style={{ marginBottom: 14 }}>
+            Donors see your progress, priorities, published news, podcast episodes and public live events here. Gifts and donor names are never shown.
+          </p>
+          <ActionForm action={savePublicPage} submitLabel="Save public page">
+            <Field name="slug" label="Web address" defaultValue={slug} wide required hint={`${base}/c/your-address`} />
+            <Field name="tagline" label="One-line description" defaultValue={org.tagline} wide hint="For example: Building a learning center and scholarships for the next generation." />
           </ActionForm>
         </div>
       </div>
