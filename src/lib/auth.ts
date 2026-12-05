@@ -1,0 +1,69 @@
+import "server-only";
+import { createHash, randomBytes } from "node:crypto";
+import { cache } from "react";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import bcrypt from "bcryptjs";
+import type { Role } from "@prisma/client";
+import { db } from "./db";
+
+const COOKIE = "cc_session";
+const SESSION_DAYS = 30;
+
+export const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
+export const newToken = () => randomBytes(32).toString("base64url");
+
+export const hashPassword = (pw: string) => bcrypt.hash(pw, 12);
+export const verifyPassword = (pw: string, hash: string) => bcrypt.compare(pw, hash);
+
+export async function createSession(userId: string, orgId: string) {
+  const token = newToken();
+  const expiresAt = new Date(Date.now() + SESSION_DAYS * 86_400_000);
+  await db.session.create({ data: { id: sha256(token), userId, orgId, expiresAt } });
+  (await cookies()).set(COOKIE, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    expires: expiresAt,
+  });
+}
+
+export async function destroySession() {
+  const jar = await cookies();
+  const token = jar.get(COOKIE)?.value;
+  if (token) await db.session.deleteMany({ where: { id: sha256(token) } });
+  jar.delete(COOKIE);
+}
+
+export type SessionInfo = {
+  user: { id: string; name: string; email: string };
+  org: { id: string; name: string; plan: "STARTER" | "PRO" | "CAMPAIGN" };
+  role: Role;
+};
+
+/** The signed-in user, their organization and role, or null. Cached per request. */
+export const getSession = cache(async (): Promise<SessionInfo | null> => {
+  const token = (await cookies()).get(COOKIE)?.value;
+  if (!token) return null;
+  const s = await db.session.findUnique({
+    where: { id: sha256(token) },
+    include: { user: true, org: true },
+  });
+  if (!s || s.expiresAt < new Date()) return null;
+  const m = await db.membership.findUnique({ where: { userId_orgId: { userId: s.userId, orgId: s.orgId } } });
+  if (!m) return null;
+  return {
+    user: { id: s.user.id, name: s.user.name, email: s.user.email },
+    org: { id: s.org.id, name: s.org.name, plan: s.org.plan },
+    role: m.role,
+  };
+});
+
+/** For pages and actions: redirects to login if signed out, or home if the role is not allowed. */
+export async function requireSession(allowed?: (r: Role) => boolean): Promise<SessionInfo> {
+  const s = await getSession();
+  if (!s) redirect("/login");
+  if (allowed && !allowed(s.role)) redirect("/dashboard");
+  return s;
+}

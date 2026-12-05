@@ -1,0 +1,163 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Plan {
+  STARTER
+  PRO
+  CAMPAIGN
+}
+
+/// OWNER, ADMIN and STAFF use paid staff seats. BOARD and VOLUNTEER are always free.
+enum Role {
+  OWNER
+  ADMIN
+  STAFF
+  BOARD
+  VOLUNTEER
+}
+
+enum Stage {
+  IDENTIFIED
+  CULTIVATING
+  ASK_READY
+  ASKED
+  CLOSED
+}
+
+enum GiftKind {
+  CASH
+  PLEDGE
+}
+
+model Organization {
+  id          String       @id @default(cuid())
+  name        String
+  plan        Plan         @default(STARTER)
+  createdAt   DateTime     @default(now())
+  memberships Membership[]
+  invites     Invite[]
+  campaign    Campaign?
+  sessions    Session[]
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  memberships  Membership[]
+  sessions     Session[]
+  prospects    Prospect[]   @relation("ProspectOwner")
+}
+
+model Membership {
+  id        String       @id @default(cuid())
+  role      Role
+  createdAt DateTime     @default(now())
+  userId    String
+  orgId     String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, orgId])
+  @@index([orgId])
+}
+
+model Session {
+  /// SHA-256 hash of the token stored in the browser cookie
+  id        String       @id
+  userId    String
+  orgId     String
+  expiresAt DateTime
+  createdAt DateTime     @default(now())
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Invite {
+  id         String       @id @default(cuid())
+  email      String
+  role       Role
+  /// SHA-256 hash of the token in the invite link
+  tokenHash  String       @unique
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  createdAt  DateTime     @default(now())
+  orgId      String
+  org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([orgId])
+}
+
+model Campaign {
+  id         String       @id @default(cuid())
+  name       String
+  goal       Decimal      @db.Decimal(14, 2)
+  startDate  DateTime     @db.Date
+  endDate    DateTime     @db.Date
+  orgId      String       @unique
+  org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  priorities Priority[]
+  gifts      Gift[]
+  prospects  Prospect[]
+}
+
+model Priority {
+  id         String     @id @default(cuid())
+  name       String
+  goal       Decimal    @db.Decimal(14, 2)
+  sort       Int        @default(0)
+  campaignId String
+  campaign   Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  gifts      Gift[]
+  prospects  Prospect[]
+
+  @@index([campaignId])
+}
+
+model Gift {
+  id         String    @id @default(cuid())
+  donorName  String
+  amount     Decimal   @db.Decimal(14, 2)
+  kind       GiftKind
+  source     String
+  date       DateTime  @db.Date
+  /// More than 1 when one row groups many small gifts (a giving day, online gifts)
+  giftCount  Int       @default(1)
+  notes      String    @default("")
+  createdAt  DateTime  @default(now())
+  campaignId String
+  priorityId String?
+  campaign   Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  priority   Priority? @relation(fields: [priorityId], references: [id], onDelete: SetNull)
+
+  @@index([campaignId, date])
+}
+
+model Prospect {
+  id          String    @id @default(cuid())
+  name        String
+  stage       Stage     @default(IDENTIFIED)
+  ask         Decimal   @db.Decimal(14, 2)
+  lastContact DateTime? @db.Date
+  notes       String    @default("")
+  createdAt   DateTime  @default(now())
+  campaignId  String
+  priorityId  String?
+  ownerId     String?
+  campaign    Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  priority    Priority? @relation(fields: [priorityId], references: [id], onDelete: SetNull)
+  owner       User?     @relation("ProspectOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+
+  @@index([campaignId])
+  @@index([ownerId])
+}

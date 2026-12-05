@@ -1,0 +1,53 @@
+import { requireSession } from "@/lib/auth";
+import { loadCampaign } from "@/lib/data";
+import { toDateInput } from "@/lib/dates";
+import { canManageTeam } from "@/lib/permissions";
+import { saveCampaign } from "../../actions";
+import { ActionForm } from "@/components/ActionForm";
+import { Field } from "@/components/Field";
+
+export const metadata = { title: "Settings" };
+
+export default async function Settings({ searchParams }: { searchParams: Promise<{ welcome?: string }> }) {
+  const s = await requireSession(canManageTeam);
+  const { welcome } = await searchParams;
+  const c = await loadCampaign(s.org.id);
+  const rows = [...c.priorities.map((p) => ({ id: p.id, name: p.name, goal: String(p.goal) })), { id: "", name: "", goal: "" }, { id: "", name: "", goal: "" }];
+  return (
+    <main className="band">
+      <div className="wrap narrow">
+        <div className="vh">
+          <div>
+            <h1>{welcome ? "Set up your campaign" : "Campaign settings"}</h1>
+            <p className="muted">
+              {welcome
+                ? "Your account is ready. Set your goal, dates and priorities. The gift range chart is built from your goal."
+                : "Changing the goal rebuilds the gift range chart. Clear a priority's name to remove it."}
+            </p>
+          </div>
+        </div>
+        <div className="panel">
+          <ActionForm action={saveCampaign} submitLabel="Save settings" footer={welcome ? <a href="/dashboard">Go to overview</a> : undefined}>
+            <Field name="orgName" label="Organization name" defaultValue={s.org.name} wide required />
+            <Field name="name" label="Campaign name" defaultValue={c.name} wide required />
+            <Field name="goal" label="Overall goal ($)" type="number" defaultValue={c.goal} required />
+            <span />
+            <Field name="start" label="Start date" type="date" defaultValue={toDateInput(c.startDate)} required />
+            <Field name="end" label="End date" type="date" defaultValue={toDateInput(c.endDate)} required />
+            <fieldset>
+              <legend>Priorities</legend>
+              <p className="muted small" style={{ marginBottom: 10 }}>What the campaign funds, each with its own goal. Use the blank rows to add more.</p>
+              {rows.map((r, i) => (
+                <div className="prow" key={r.id || `new${i}`}>
+                  <input type="hidden" name="pid" value={r.id} />
+                  <input name="pname" defaultValue={r.name} placeholder="Priority name" aria-label={`Priority ${i + 1} name`} />
+                  <input name="pgoal" defaultValue={r.goal} placeholder="Goal ($)" inputMode="decimal" aria-label={`Priority ${i + 1} goal`} />
+                </div>
+              ))}
+            </fieldset>
+          </ActionForm>
+        </div>
+      </div>
+    </main>
+  );
+}

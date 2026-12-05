@@ -1,0 +1,357 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import type { Plan, Role } from "@prisma/client";
+import { db } from "@/lib/db";
+import {
+  createSession,
+  destroySession,
+  hashPassword,
+  newToken,
+  requireSession,
+  sha256,
+  verifyPassword,
+} from "@/lib/auth";
+import { parseDateInput, todayUTC } from "@/lib/dates";
+import { SOURCES, STAGES } from "@/lib/format";
+import { canEditCampaignData, canManageBilling, canManageTeam, isStaff, STAFF_ROLES } from "@/lib/permissions";
+import { PLANS, seatsAllowed, STARTER_PROSPECT_LIMIT } from "@/lib/plans";
+
+export type FormState = { error?: string; ok?: string; link?: string } | undefined;
+
+// ---------- validation helpers ----------
+
+const text = (max = 200) => z.string().trim().max(max);
+const required = (label: string, max = 200) => z.string().trim().min(1, `${label} is required.`).max(max);
+const money = (label: string) =>
+  z
+    .string()
+    .transform((s) => s.replace(/[$,\s]/g, ""))
+    .pipe(z.coerce.number({ invalid_type_error: `${label} must be a number.` }).min(0, `${label} can't be negative.`).max(1e12));
+const date = (label: string) =>
+  z.string().transform((s, ctx) => {
+    const d = parseDateInput(s);
+    if (!d) {
+      ctx.addIssue({ code: "custom", message: `${label} must be a valid date.` });
+      return z.NEVER;
+    }
+    return d;
+  });
+const optionalDate = z.string().transform((s) => (s.trim() ? parseDateInput(s) : null));
+const email = z.string().trim().toLowerCase().email("Enter a valid email address.").max(200);
+const password = z.string().min(10, "Use at least 10 characters for the password.").max(200);
+
+function parse<T extends z.ZodTypeAny>(schema: T, fd: FormData): { data: z.infer<T> } | { error: string } {
+  const obj: Record<string, string> = {};
+  for (const [k, v] of fd.entries()) if (typeof v === "string") obj[k] = v;
+  const r = schema.safeParse(obj);
+  return r.success ? { data: r.data } : { error: r.error.issues[0]?.message ?? "Check the form and try again." };
+}
+
+async function campaignFor(orgId: string) {
+  const c = await db.campaign.findUnique({ where: { orgId }, include: { priorities: true } });
+  if (!c) throw new Error("Campaign not found");
+  return c;
+}
+
+async function staffSeatCount(orgId: string, extra = 0) {
+  const [members, invites] = await Promise.all([
+    db.membership.count({ where: { orgId, role: { in: STAFF_ROLES } } }),
+    db.invite.count({ where: { orgId, role: { in: STAFF_ROLES }, acceptedAt: null, expiresAt: { gt: new Date() } } }),
+  ]);
+  return members + invites + extra;
+}
+
+// ---------- accounts ----------
+
+export async function signup(_: FormState, fd: FormData): Promise<FormState> {
+  const r = parse(
+    z.object({ orgName: required("Organization name"), name: required("Your name"), email, password }),
+    fd,
+  );
+  if ("error" in r) return r;
+  const { orgName, name, email: em, password: pw } = r.data;
+  if (await db.user.findUnique({ where: { email: em } })) {
+    return { error: "An account with that email already exists. Log in instead." };
+  }
+  const start = todayUTC();
+  const end = new Date(Date.UTC(start.getUTCFullYear() + 3, start.getUTCMonth(), start.getUTCDate()));
+  const passwordHash = await hashPassword(pw);
+  const { user, org } = await db.$transaction(async (tx) => {
+    const org = await tx.organization.create({ data: { name: orgName } });
+    const user = await tx.user.create({ data: { name, email: em, passwordHash } });
+    await tx.membership.create({ data: { userId: user.id, orgId: org.id, role: "OWNER" } });
+    await tx.campaign.create({
+      data: {
+        orgId: org.id,
+        name: "The Comprehensive Campaign",
+        goal: 1_000_000,
+        startDate: start,
+        endDate: end,
+        priorities: {
+          create: [
+            { name: "Annual fund", goal: 200_000, sort: 0 },
+            { name: "Capital project", goal: 450_000, sort: 1 },
+            { name: "Endowment", goal: 250_000, sort: 2 },
+            { name: "Planned giving", goal: 100_000, sort: 3 },
+          ],
+        },
+      },
+    });
+    return { user, org };
+  });
+  await createSession(user.id, org.id);
+  redirect("/settings?welcome=1");
+}
+
+export async function login(_: FormState, fd: FormData): Promise<FormState> {
+  const r = parse(z.object({ email, password: z.string().min(1, "Enter your password.") }), fd);
+  if ("error" in r) return r;
+  const user = await db.user.findUnique({
+    where: { email: r.data.email },
+    include: { memberships: { orderBy: { createdAt: "asc" }, take: 1 } },
+  });
+  // Same message either way so the form doesn't reveal which emails have accounts.
+  if (!user || !(await verifyPassword(r.data.password, user.passwordHash)) || !user.memberships[0]) {
+    return { error: "That email and password don't match an account." };
+  }
+  await createSession(user.id, user.memberships[0].orgId);
+  redirect("/dashboard");
+}
+
+export async function logout() {
+  await destroySession();
+  redirect("/login");
+}
+
+// ---------- campaign settings ----------
+
+export async function saveCampaign(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canManageTeam);
+  const r = parse(
+    z.object({ orgName: required("Organization name"), name: required("Campaign name"), goal: money("Goal"), start: date("Start date"), end: date("End date") }),
+    fd,
+  );
+  if ("error" in r) return r;
+  const { orgName, name, goal, start, end } = r.data;
+  if (goal <= 0) return { error: "Set a goal above $0." };
+  if (end <= start) return { error: "The end date must be after the start date." };
+
+  const c = await campaignFor(s.org.id);
+  const ids = fd.getAll("pid").map(String);
+  const names = fd.getAll("pname").map((v) => String(v).trim().slice(0, 200));
+  const goals = fd.getAll("pgoal").map((v) => Number(String(v).replace(/[$,\s]/g, "")));
+  if (goals.some((g, i) => names[i] && (!Number.isFinite(g) || g < 0))) return { error: "Each priority goal must be a number." };
+  const own = new Set(c.priorities.map((p) => p.id));
+
+  await db.$transaction(async (tx) => {
+    await tx.organization.update({ where: { id: s.org.id }, data: { name: orgName } });
+    await tx.campaign.update({ where: { id: c.id }, data: { name, goal, startDate: start, endDate: end } });
+    for (let i = 0; i < names.length; i++) {
+      const id = ids[i];
+      if (id && !own.has(id)) continue;
+      if (id && !names[i]) await tx.priority.delete({ where: { id } });
+      else if (id) await tx.priority.update({ where: { id }, data: { name: names[i], goal: goals[i] || 0, sort: i } });
+      else if (names[i]) await tx.priority.create({ data: { campaignId: c.id, name: names[i], goal: goals[i] || 0, sort: i } });
+    }
+  });
+  revalidatePath("/", "layout");
+  return { ok: "Saved." };
+}
+
+// ---------- gifts ----------
+
+const giftSchema = z.object({
+  id: z.string().optional(),
+  donorName: required("Donor"),
+  amount: money("Amount"),
+  kind: z.enum(["CASH", "PLEDGE"]),
+  source: z.enum(SOURCES),
+  priorityId: z.string(),
+  date: date("Date"),
+  giftCount: z.coerce.number().int().min(1, "Number of gifts must be at least 1.").max(1_000_000),
+  notes: text(2000),
+});
+
+export async function saveGift(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canEditCampaignData);
+  const r = parse(giftSchema, fd);
+  if ("error" in r) return r;
+  const { id, priorityId, ...data } = r.data;
+  if (data.amount <= 0) return { error: "Amount must be above $0." };
+  const c = await campaignFor(s.org.id);
+  const pid = c.priorities.some((p) => p.id === priorityId) ? priorityId : null;
+  if (id) {
+    const res = await db.gift.updateMany({ where: { id, campaignId: c.id }, data: { ...data, priorityId: pid } });
+    if (!res.count) return { error: "That gift no longer exists." };
+  } else {
+    await db.gift.create({ data: { ...data, priorityId: pid, campaignId: c.id } });
+  }
+  revalidatePath("/", "layout");
+  redirect("/gifts");
+}
+
+export async function deleteGift(fd: FormData) {
+  const s = await requireSession(canEditCampaignData);
+  const c = await campaignFor(s.org.id);
+  await db.gift.deleteMany({ where: { id: String(fd.get("id")), campaignId: c.id } });
+  revalidatePath("/", "layout");
+  redirect("/gifts");
+}
+
+// ---------- prospects ----------
+
+const prospectSchema = z.object({
+  id: z.string().optional(),
+  name: required("Name"),
+  stage: z.enum(STAGES as [string, ...string[]]),
+  ask: money("Ask amount"),
+  priorityId: z.string().optional().default(""),
+  ownerId: z.string().optional().default(""),
+  lastContact: optionalDate,
+  notes: text(4000),
+});
+
+export async function saveProspect(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession();
+  const r = parse(prospectSchema, fd);
+  if ("error" in r) return r;
+  const { id, priorityId, ownerId, stage, ...rest } = r.data;
+  const c = await campaignFor(s.org.id);
+  const staff = canEditCampaignData(s.role);
+
+  const pid = c.priorities.some((p) => p.id === priorityId) ? priorityId : null;
+  let owner: string | null = s.user.id;
+  if (staff) {
+    owner = ownerId ? (await db.membership.findUnique({ where: { userId_orgId: { userId: ownerId, orgId: s.org.id } } }))?.userId ?? null : null;
+  }
+  const data = { ...rest, stage: stage as (typeof STAGES)[number], priorityId: pid, ownerId: owner };
+
+  if (id) {
+    // Board members and volunteers may only update prospects assigned to them.
+    const where = staff ? { id, campaignId: c.id } : { id, campaignId: c.id, ownerId: s.user.id };
+    const res = await db.prospect.updateMany({ where, data });
+    if (!res.count) return { error: "You can't edit that prospect." };
+  } else {
+    if (s.org.plan === "STARTER" && (await db.prospect.count({ where: { campaignId: c.id } })) >= STARTER_PROSPECT_LIMIT) {
+      return { error: `The Starter plan holds up to ${STARTER_PROSPECT_LIMIT} prospects. Upgrade to Pro for unlimited.` };
+    }
+    await db.prospect.create({ data: { ...data, campaignId: c.id } });
+  }
+  revalidatePath("/", "layout");
+  redirect("/pipeline");
+}
+
+export async function deleteProspect(fd: FormData) {
+  const s = await requireSession(canEditCampaignData);
+  const c = await campaignFor(s.org.id);
+  await db.prospect.deleteMany({ where: { id: String(fd.get("id")), campaignId: c.id } });
+  revalidatePath("/", "layout");
+  redirect("/pipeline");
+}
+
+// ---------- team ----------
+
+const ROLES = ["ADMIN", "STAFF", "BOARD", "VOLUNTEER"] as const;
+
+export async function createInvite(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canManageTeam);
+  const r = parse(z.object({ email, role: z.enum(ROLES) }), fd);
+  if ("error" in r) return r;
+  const { email: em, role } = r.data;
+
+  const existing = await db.user.findUnique({ where: { email: em }, include: { memberships: { where: { orgId: s.org.id } } } });
+  if (existing?.memberships.length) return { error: "That person is already on your team." };
+  if (isStaff(role) && !seatsAllowed(s.org.plan, await staffSeatCount(s.org.id, 1))) {
+    return { error: `The ${PLANS[s.org.plan].name} plan includes ${PLANS[s.org.plan].included} staff seats. Upgrade to add more staff, or invite them as a board member or volunteer (always free).` };
+  }
+
+  const token = newToken();
+  await db.invite.deleteMany({ where: { orgId: s.org.id, email: em, acceptedAt: null } });
+  await db.invite.create({
+    data: { orgId: s.org.id, email: em, role, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 14 * 86_400_000) },
+  });
+  revalidatePath("/team");
+  const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  return { ok: `Invite created for ${em}. Send them this link (it works for 14 days):`, link: `${base}/invite/${token}` };
+}
+
+export async function revokeInvite(fd: FormData) {
+  const s = await requireSession(canManageTeam);
+  await db.invite.deleteMany({ where: { id: String(fd.get("id")), orgId: s.org.id } });
+  revalidatePath("/team");
+}
+
+export async function removeMember(fd: FormData) {
+  const s = await requireSession(canManageTeam);
+  const id = String(fd.get("id"));
+  const m = await db.membership.findFirst({ where: { id, orgId: s.org.id } });
+  if (!m || m.role === "OWNER" || m.userId === s.user.id) return;
+  await db.$transaction([
+    db.prospect.updateMany({ where: { ownerId: m.userId, campaign: { orgId: s.org.id } }, data: { ownerId: null } }),
+    db.session.deleteMany({ where: { userId: m.userId, orgId: s.org.id } }),
+    db.membership.delete({ where: { id } }),
+  ]);
+  revalidatePath("/team");
+}
+
+export async function changeRole(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canManageTeam);
+  const r = parse(z.object({ id: z.string(), role: z.enum(ROLES) }), fd);
+  if ("error" in r) return r;
+  const m = await db.membership.findFirst({ where: { id: r.data.id, orgId: s.org.id } });
+  if (!m || m.role === "OWNER") return { error: "The owner's role can't be changed." };
+  if (isStaff(r.data.role as Role) && !isStaff(m.role) && !seatsAllowed(s.org.plan, await staffSeatCount(s.org.id, 1))) {
+    return { error: `No staff seats left on the ${PLANS[s.org.plan].name} plan. Upgrade to add staff.` };
+  }
+  await db.membership.update({ where: { id: m.id }, data: { role: r.data.role } });
+  revalidatePath("/team");
+  return { ok: "Role updated." };
+}
+
+export async function acceptInvite(_: FormState, fd: FormData): Promise<FormState> {
+  const token = String(fd.get("token") ?? "");
+  const invite = await db.invite.findUnique({ where: { tokenHash: sha256(token) } });
+  if (!invite || invite.acceptedAt || invite.expiresAt < new Date()) return { error: "This invite link has expired or was already used." };
+
+  const existing = await db.user.findUnique({ where: { email: invite.email } });
+  let userId: string;
+  if (existing) {
+    const pw = String(fd.get("password") ?? "");
+    if (!(await verifyPassword(pw, existing.passwordHash))) return { error: "That password doesn't match your existing account." };
+    userId = existing.id;
+  } else {
+    const r = parse(z.object({ name: required("Your name"), password }), fd);
+    if ("error" in r) return r;
+    userId = (await db.user.create({ data: { email: invite.email, name: r.data.name, passwordHash: await hashPassword(r.data.password) } })).id;
+  }
+  await db.$transaction([
+    db.membership.upsert({
+      where: { userId_orgId: { userId, orgId: invite.orgId } },
+      create: { userId, orgId: invite.orgId, role: invite.role },
+      update: {},
+    }),
+    db.invite.update({ where: { id: invite.id }, data: { acceptedAt: new Date() } }),
+  ]);
+  await createSession(userId, invite.orgId);
+  redirect("/dashboard");
+}
+
+// ---------- billing ----------
+
+export async function changePlan(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canManageBilling);
+  if (process.env.BILLING_TEST_MODE !== "true") {
+    return { error: "Plan changes go through Stripe checkout, which isn't connected yet." };
+  }
+  const plan = String(fd.get("plan")) as Plan;
+  if (!(plan in PLANS)) return { error: "Unknown plan." };
+  if (!seatsAllowed(plan, await staffSeatCount(s.org.id))) {
+    return { error: `${PLANS[plan].name} includes ${PLANS[plan].included} staff seats. Change some staff to board or volunteer roles first.` };
+  }
+  await db.organization.update({ where: { id: s.org.id }, data: { plan } });
+  revalidatePath("/", "layout");
+  return { ok: `You're on ${PLANS[plan].name}. (Test mode: no charge.)` };
+}
