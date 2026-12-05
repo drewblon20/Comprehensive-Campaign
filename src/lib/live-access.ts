@@ -3,9 +3,8 @@ import { db } from "./db";
 import type { SessionInfo } from "./auth";
 import { canSeeLeadership } from "./permissions";
 
-/** Events this person may see: their organization's, plus CC's open events (leadership briefings for executives only). */
+/** Events this person may see: CC's events (leadership briefings for executives only), plus any their own organization hosted earlier. */
 export function visibleEvents(s: SessionInfo) {
-  if (s.user.superAdmin) return {};
   return {
     OR: [
       { orgId: s.org.id },

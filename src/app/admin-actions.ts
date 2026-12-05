@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { requireSuperAdmin } from "@/lib/auth";
+import { newToken, requireSuperAdmin, sha256 } from "@/lib/auth";
+import { tierLevel } from "@/lib/hierarchy";
 import { FEATURE_KEYS } from "@/lib/features";
 import { slugify } from "@/lib/slug";
 import type { FormState } from "./actions";
@@ -119,4 +120,97 @@ export async function moderate(fd: FormData) {
   refresh();
   const back = String(fd.get("back") ?? "");
   if (back.startsWith("/") && !back.startsWith("//")) redirect(back);
+}
+
+// ---------- people on any organization ----------
+
+const TIER = z.coerce.number().int().min(1).max(8);
+const ROLE = z.enum(["OWNER", "ADMIN", "STAFF", "BOARD", "VOLUNTEER"]);
+
+/** Adds a professional to an organization: directly if they already have an account, otherwise by invite link. */
+export async function adminAddPerson(_: FormState, fd: FormData): Promise<FormState> {
+  await requireSuperAdmin();
+  const r = z
+    .object({
+      orgId: z.string().min(1),
+      email: z.string().trim().toLowerCase().email("Enter a valid email address."),
+      role: ROLE.exclude(["OWNER"]),
+      tier: TIER,
+      team: z.string().trim().max(80),
+      title: z.string().trim().max(120),
+    })
+    .safeParse(Object.fromEntries(fd));
+  if (!r.success) return { error: r.error.issues[0]?.message ?? "Check the form." };
+  const d = r.data;
+  const org = await db.organization.findUnique({ where: { id: d.orgId } });
+  if (!org) return { error: "Organization not found." };
+  const staff = d.role !== "BOARD" && d.role !== "VOLUNTEER";
+  const tier = staff ? d.tier : 1;
+  const user = await db.user.findUnique({ where: { email: d.email } });
+  if (user) {
+    const existing = await db.membership.findUnique({ where: { userId_orgId: { userId: user.id, orgId: org.id } } });
+    if (existing) return { error: `${user.name} is already on ${org.name}.` };
+    await db.membership.create({ data: { userId: user.id, orgId: org.id, role: d.role, tier, level: staff ? tierLevel(tier) : "ASSOCIATE", team: d.team, title: d.title } });
+    revalidatePath(`/admin/orgs/${org.id}`);
+    return { ok: `${user.name} added to ${org.name}.` };
+  }
+  const token = newToken();
+  await db.invite.create({
+    data: { orgId: org.id, email: d.email, role: d.role, tier, level: staff ? tierLevel(tier) : "ASSOCIATE", team: d.team, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 14 * 86_400_000) },
+  });
+  revalidatePath(`/admin/orgs/${org.id}`);
+  const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  return { ok: `${d.email} has no account yet. Send them this invite link (it works for 14 days):`, link: `${base}/invite/${token}` };
+}
+
+/** Changes someone's role, tier or team on any organization. */
+export async function adminUpdatePerson(_: FormState, fd: FormData): Promise<FormState> {
+  await requireSuperAdmin();
+  const r = z.object({ id: z.string().min(1), role: ROLE, tier: TIER, team: z.string().trim().max(80) }).safeParse(Object.fromEntries(fd));
+  if (!r.success) return { error: r.error.issues[0]?.message ?? "Check the form." };
+  const m = await db.membership.findUnique({ where: { id: r.data.id } });
+  if (!m) return { error: "Not found." };
+  if (m.role === "OWNER" && r.data.role !== "OWNER") {
+    const owners = await db.membership.count({ where: { orgId: m.orgId, role: "OWNER" } });
+    if (owners < 2) return { error: "Every organization needs an owner. Make someone else the owner first." };
+  }
+  const staff = r.data.role !== "BOARD" && r.data.role !== "VOLUNTEER";
+  await db.membership.update({ where: { id: m.id }, data: { role: r.data.role, tier: r.data.tier, level: staff ? tierLevel(r.data.tier) : "ASSOCIATE", team: r.data.team } });
+  revalidatePath(`/admin/orgs/${m.orgId}`);
+  return { ok: "Saved." };
+}
+
+export async function adminRemovePerson(fd: FormData) {
+  await requireSuperAdmin();
+  const m = await db.membership.findUnique({ where: { id: id(fd) } });
+  if (!m) return;
+  if (m.role === "OWNER" && (await db.membership.count({ where: { orgId: m.orgId, role: "OWNER" } })) < 2) return;
+  await db.$transaction([
+    db.session.deleteMany({ where: { userId: m.userId, orgId: m.orgId } }),
+    db.membership.delete({ where: { id: m.id } }),
+  ]);
+  revalidatePath(`/admin/orgs/${m.orgId}`);
+}
+
+export async function adminRevokeInvite(fd: FormData) {
+  await requireSuperAdmin();
+  const inv = await db.invite.findUnique({ where: { id: id(fd) } });
+  if (!inv) return;
+  await db.invite.delete({ where: { id: inv.id } });
+  revalidatePath(`/admin/orgs/${inv.orgId}`);
+}
+
+/** Permanently deletes an organization and everything in it. The name must be typed to confirm. */
+export async function deleteOrg(_: FormState, fd: FormData): Promise<FormState> {
+  await requireSuperAdmin();
+  const org = await db.organization.findUnique({ where: { id: id(fd) } });
+  if (!org) return { error: "Organization not found." };
+  if (org.isPlatform) return { error: "The Comprehensive Campaign's own organization can't be deleted." };
+  if (String(fd.get("confirm") ?? "").trim() !== org.name) return { error: `Type the organization's name exactly (${org.name}) to confirm.` };
+  // People whose only membership is this organization are removed too.
+  const members = await db.membership.findMany({ where: { orgId: org.id }, select: { userId: true, user: { select: { isSuperAdmin: true, _count: { select: { memberships: true } } } } } });
+  const orphans = members.filter((m) => m.user._count.memberships === 1 && !m.user.isSuperAdmin).map((m) => m.userId);
+  await db.$transaction([db.organization.delete({ where: { id: org.id } }), db.user.deleteMany({ where: { id: { in: orphans } } })]);
+  refresh();
+  redirect("/admin/orgs?deleted=1");
 }

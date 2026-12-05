@@ -1,0 +1,283 @@
+{
+  "number": 1,
+  "title": "Foundations of philanthropy",
+  "description": "Why people give, how campaign dollars are distributed across donors, the role of trust, the main gift types and the cycle that moves a donor from first contact to repeat giving.",
+  "lessons": [
+    {
+      "title": "Why people give",
+      "minutes": 8,
+      "body": "Most people who make a meaningful gift are not responding to a need in the abstract. They are acting on something they already care about, often something they have cared about for decades. A retired engineer funds a scholarship because someone once covered his tuition gap. A couple supports a children's hospital because a nurse sat with them through a long night. The gift is the next chapter of a story the donor has been living for years. Your job is to learn that story before you suggest how it continues.\n\nExperience across thousands of donor conversations points to a handful of recurring motivations. Most donors carry several at once, and the mix shifts over a lifetime:\n\n- Gratitude for something the institution did for them or someone they love\n- Belief in the mission and confidence that the organization uses money well\n- A wish to shape what happens next, such as a new program, a lab or a field of study\n- Connection and belonging, including giving alongside friends and peers\n- Legacy, meaning a desire to be remembered or to pass values on to children\n- Practical timing, such as a business sale, a large bonus, an inheritance or a tax year with unusual income\n\nBeing asked is not a motivation, but it is the trigger. Donors routinely say the main reason they made a gift is that someone they respected asked them. The main reasons they stop giving are that they felt taken for granted or never heard what their money accomplished. Motivation supplies the fuel, the ask starts the engine, and stewardship decides whether it is still running next year.\n\nMotivation also explains why the same pitch lands with one person and falls flat with another. Consider two alumni from the class of 1994, each able to give $50,000. Dana Whitfield talks constantly about the chemistry professor who got her into medical school, and a fund honoring that professor would move her. Raj Patel cares about measurable results and wants to know how many first-generation students graduate in four years. A sentimental appeal makes him suspicious. Same capacity, same school, completely different conversations.\n\nIn practice, spend your early meetings asking and listening rather than presenting. Write down what you hear in the donor's own words, and record it in the CRM so the next person does not start from zero. When you later build a proposal, the most persuasive sentence in it will often be one the donor said to you first.",
+      "takeaways": [
+        "Donors usually give for several overlapping reasons: gratitude, belief, impact, belonging, legacy and timing.",
+        "Being asked by someone credible triggers the gift; feeling unappreciated is the most common reason giving stops.",
+        "Learn each donor's motivation in their own words before you propose anything."
+      ],
+      "script": "Why does someone write a check for fifty thousand dollars? Almost never because of a brochure. People give because the gift fits a story they are already living. Gratitude for a scholarship. Belief that your hospital is the best in the region. A wish to see their name on something that will outlast them. Or simply good timing, like the year they sold the business. Most donors carry several of these reasons at once. Here is the practical point. Two alumni with the same wealth and the same degree can need completely different conversations. One wants to honor a mentor. The other wants graduation data. If you open with the wrong pitch, you lose them. So in your first meetings, ask more than you tell. Write down what donors say in their own words. That language will become the heart of your proposal later.",
+      "questions": [
+        {
+          "q": "You meet Raj, a 1994 alumnus with strong capacity. He asks detailed questions about four-year graduation rates and cost per student. What is the best next step?",
+          "choices": [
+            "Prepare outcome data for the program he asked about and share it at your next contact",
+            "Tell him a moving story about a scholarship recipient to balance out the numbers",
+            "Invite him to the reunion gala, since social events build affinity fastest",
+            "Ask him for an unrestricted gift so he can let the institution decide what works"
+          ],
+          "answer": 0,
+          "why": "Raj is signaling that he is motivated by measurable impact. Responding with the evidence he asked for builds credibility; switching to an emotional appeal ignores what he told you."
+        },
+        {
+          "q": "A long-time $500-a-year donor stopped giving two years ago. Her record shows receipts were mailed, but no other contact. What is the most likely cause?",
+          "choices": [
+            "Her capacity dropped sharply",
+            "She shifted her giving to a competing organization with better branding",
+            "She felt unappreciated and never learned what her gifts accomplished",
+            "She was offended by being asked too often"
+          ],
+          "answer": 2,
+          "why": "Lack of meaningful thanks and impact reporting is one of the most common reasons donors lapse. A receipt alone is not stewardship."
+        },
+        {
+          "q": "During a first visit, a donor says, \"Professor Lang is the reason I became a doctor.\" What should you do with that comment?",
+          "choices": [
+            "Nothing yet; it is small talk and not relevant to a gift conversation",
+            "Immediately propose an endowed fund named for Professor Lang",
+            "Ask Professor Lang to call the donor that afternoon",
+            "Note it in the donor's words in the CRM and explore it further in later conversations"
+          ],
+          "answer": 3,
+          "why": "This is a motivation clue. Recording it accurately and exploring it over time lets you build a proposal around what the donor actually values, without rushing."
+        }
+      ]
+    },
+    {
+      "title": "Gift range thinking and the giving pyramid",
+      "minutes": 9,
+      "body": "In almost every campaign, a small number of donors provide most of the money. This is not a cynical observation about who matters; it is a planning fact. If you do not plan for it, you will spend your time in the wrong places and the campaign will stall at 70 percent.\n\nThe tool for planning around this is a gift range chart. It lists how many gifts you need at each level and how many qualified prospects you need to get them. Here is a simplified chart for a fictional $50 million university campaign:\n\n- 1 gift of $8 million (needs 4 prospects)\n- 2 gifts of $4 million (needs 8 prospects)\n- 4 gifts of $2 million (needs 16 prospects)\n- 8 gifts of $1 million (needs 24 prospects)\n- 12 gifts of $500,000 (needs 36 prospects)\n- 20 gifts of $250,000 (needs 60 prospects)\n- 35 gifts of $100,000 (needs 70 prospects)\n- Thousands of gifts below $100,000 totaling $3.5 million\n\nRun the math. The top three gifts produce $16 million, or 32 percent of the goal. The top 15 gifts produce $32 million, or 64 percent. The 82 gifts of $100,000 or more produce $46.5 million, or 93 percent. Thousands of loyal smaller donors produce the remaining 7 percent.\n\nThe prospect column matters as much as the gift column. Not every qualified prospect says yes, says yes at the level you hoped, or says yes during the campaign window. Ratios of three or four prospects per gift at the top, tapering to about two per gift lower down, are common planning assumptions. If your pipeline for the $1 million level holds 9 names instead of 24, you have a problem you can see years in advance.\n\nThe pyramid shape does not mean the base is unimportant. Most major donors were annual donors first, often for a decade or longer. A recent graduate giving $50 a year today may be the $250,000 donor in 2045. Annual giving also builds participation, which signals broad support to foundations and lead donors.\n\nFor a frontline officer, gift range thinking has three practical uses. It tells you which tier your portfolio is supposed to fill. It explains why leadership pushes you to qualify more prospects at the top. And it gives you a frame for conversations: donors at the top often want to know where their gift sits relative to the whole effort.",
+      "takeaways": [
+        "A gift range chart shows how many gifts, and how many prospects, each level of a campaign requires.",
+        "In most campaigns a few dozen gifts produce the large majority of dollars.",
+        "The base of the pyramid matters because tomorrow's major donors are today's annual donors."
+      ],
+      "script": "Let's talk about the shape of a campaign. Picture a fifty million dollar goal. One gift of eight million. Two at four million. Four at two million. Keep going down and you find that just eighty-two gifts of a hundred thousand dollars or more produce over ninety percent of the money. Thousands of smaller donors produce the rest. That is the giving pyramid, and the gift range chart is how we plan for it. The chart also tells you how many prospects you need. You might need four strong prospects to land one gift at the top, because some will say no, some will give less, and some will give later. So if leadership asks you to qualify more prospects at the million dollar level, this is why. And remember the base. Most major donors started small. Treat them that way.",
+      "questions": [
+        {
+          "q": "Your campaign chart calls for eight gifts of $1 million, and planning assumes three prospects per gift. Your unit currently has 11 qualified prospects at that level. What does this tell you?",
+          "choices": [
+            "The unit is on track because it has more prospects than gifts needed",
+            "The unit needs about 13 more qualified prospects at the $1 million level",
+            "The chart is wrong and should be lowered to match the prospect pool",
+            "The unit should move its $500,000 prospects up to $1 million ratings"
+          ],
+          "answer": 1,
+          "why": "Eight gifts at three prospects each requires 24 qualified prospects. With 11, the gap is 13. Inflating ratings does not create real capacity."
+        },
+        {
+          "q": "A board member says annual giving is a waste of staff time because it produces only 7 percent of campaign dollars. What is the strongest response?",
+          "choices": [
+            "Agree and propose moving annual giving staff to major gifts",
+            "Point out that annual giving costs less than any other program",
+            "Explain that most major donors begin as annual donors, so the base feeds the top of the pyramid",
+            "Suggest that annual giving be counted separately so it does not dilute campaign totals"
+          ],
+          "answer": 2,
+          "why": "Annual giving is the main pipeline into major giving and also builds participation. Its value is not limited to the dollars it raises in a given year."
+        },
+        {
+          "q": "In a $50 million campaign, the top three gifts total $16 million. What share of the goal is that?",
+          "choices": [
+            "32 percent",
+            "16 percent",
+            "48 percent",
+            "64 percent"
+          ],
+          "answer": 0,
+          "why": "Sixteen million divided by fifty million is 32 percent. Concentration at the top is typical of modern campaigns."
+        }
+      ]
+    },
+    {
+      "title": "Trust: the real currency of fundraising",
+      "minutes": 8,
+      "body": "A major gift is an act of trust. The donor hands over money they could have kept, invested or given elsewhere, and receives in return a promise about what will happen next. If the donor does not trust the institution and the person asking, no amount of capacity or affinity will produce a gift.\n\nDonors weigh three kinds of trust, usually without naming them:\n\n- Competence: Will this organization actually do what it says? Can it hire the faculty, build the program, run the clinic?\n- Integrity: Will my money be used the way I was told? Will they tell me if something goes wrong?\n- Personal reliability: Does this gift officer return calls, remember what I said and do what they promised?\n\nThe third kind is the one you control directly, and it is built in small moments. You said you would send the scholarship report by Friday, and you did. You remembered that her daughter started at Ohio State. You did not overstate what the dean could commit to. Each kept promise is a deposit. Each missed follow-up or fuzzy answer is a withdrawal, and withdrawals are larger than deposits.\n\nTrust is also tested when things go wrong. Suppose the Garza family endowed a nursing scholarship five years ago, and you discover the fund has gone unawarded for two years because of an administrative mix-up. The instinct is to quietly fix it and say nothing. The better move is to tell the family what happened, what has been corrected and how the backlog will be awarded. Donors forgive mistakes far more readily than they forgive finding out on their own.\n\nSeveral common habits erode trust without anyone intending harm:\n\n- Pushing for a decision before the donor is ready\n- Surprises, such as a naming change or a new ask the donor did not see coming\n- Staff turnover, which forces the donor to rebuild the relationship with a stranger\n- Inaccurate facts in a proposal or letter\n\nTurnover deserves special attention. Frontline officers often change jobs every few years, and each change resets the clock for donors. Good documentation in the CRM, warm introductions when portfolios change hands and continued involvement of deans and faculty all reduce the damage.\n\nYour reputation with a donor follows you into the ask. When the moment comes, the donor is deciding about the project, but also about you.",
+      "takeaways": [
+        "Donors weigh the institution's competence, its integrity and your personal reliability.",
+        "Kept promises build trust slowly; missed follow-ups and surprises erode it quickly.",
+        "When something goes wrong with a donor's gift, disclose it promptly with a plan to fix it."
+      ],
+      "script": "Every major gift rests on trust. The donor is trusting that your institution can deliver, that the money will be used as promised, and that you personally will follow through. That last one is yours to protect. It is built in small moments. You said you would send the report Friday, and you did. You remembered their daughter's college. You did not promise something the dean could not deliver. Now the hard part. When something goes wrong, like a scholarship fund that sat unawarded for two years, tell the donor. Explain what happened and how it is fixed. Donors forgive mistakes. They do not forgive finding out on their own. And when you hand off a portfolio, make warm introductions and leave good notes. Every time a donor has to start over with a stranger, trust takes a hit.",
+      "questions": [
+        {
+          "q": "You learn that an endowed scholarship from the Garza family went unawarded for two years due to an administrative error. The error has now been fixed. What should you do?",
+          "choices": [
+            "Say nothing, since the problem is resolved and the fund balance has grown",
+            "Mention it only if the family asks about recent recipients",
+            "Ask the dean to send a general thank-you letter without details",
+            "Contact the family, explain what happened, and share how the backlog will be awarded"
+          ],
+          "answer": 3,
+          "why": "Proactive disclosure protects integrity trust. Donors who discover problems on their own often lose confidence in the institution entirely."
+        },
+        {
+          "q": "After a promising visit, you promised a donor a copy of the engineering school's strategic plan. It is now two weeks later and you have not sent it. What is the best action?",
+          "choices": [
+            "Send it today with a brief apology, and set a reminder system so it does not happen again",
+            "Wait until the next scheduled visit and bring it in person",
+            "Skip it, since the donor has probably forgotten",
+            "Send a different, more impressive document instead"
+          ],
+          "answer": 0,
+          "why": "Following through late is better than not at all, and acknowledging the delay shows reliability. Small promises are how personal trust is built."
+        },
+        {
+          "q": "You are leaving your role next month. Which step does the most to protect trust with your top donors?",
+          "choices": [
+            "Send each donor a farewell email with your personal contact information",
+            "Update CRM notes and arrange warm introductions to their new officer before you leave",
+            "Ask each donor to make their next gift before you leave so it is not lost",
+            "Avoid telling donors so they do not worry about the transition"
+          ],
+          "answer": 1,
+          "why": "Good documentation and personal handoffs reduce the reset that turnover causes. Rushing gifts or hiding the change damages trust."
+        }
+      ]
+    },
+    {
+      "title": "Annual, major and planned gifts",
+      "minutes": 9,
+      "body": "Advancement offices sort gifts into three broad families. The boundaries vary by institution, but the logic is consistent, and knowing it helps you talk to donors about the right kind of gift at the right time.\n\nAnnual gifts are recurring gifts, usually from a donor's current income. They are often unrestricted or directed to a broad purpose such as a college's annual fund, financial aid or athletics. Amounts range from $25 to $25,000, and many institutions run leadership annual giving societies for donors at $1,000 or more. The defining feature is that the donor expects to give again next year.\n\nMajor gifts are larger, usually considered once, and often paid as a multi-year pledge. Each institution sets its own threshold. A community college might call $10,000 a major gift; a large research university might start at $100,000. Major gifts are typically drawn from assets rather than income: appreciated stock, savings, proceeds from a business sale. They are usually directed to a specific purpose, such as an endowed scholarship, a faculty position or a building. Many institutions also have a principal gifts tier for the very largest commitments, often $1 million or $5 million and up.\n\nPlanned gifts, sometimes called deferred or estate gifts, are arranged now but often realized later. Common forms include:\n\n- Bequests in a will or trust\n- Beneficiary designations on retirement accounts or life insurance\n- Charitable gift annuities, which pay the donor a fixed income for life\n- Charitable remainder trusts, which pay income for life or a term of years\n- Gifts of real estate or other complex assets\n\nMost significant donors move through all three families over time. Consider Linda Moreno, a fictional alumna. She gave $100 a year for 20 years after graduating. In her fifties she made a $75,000 pledge over five years to endow a scholarship. At 70 she added the university to her estate plan for an estimated $1.2 million. Her total lifetime giving came overwhelmingly from the last two gifts, but neither would have happened without the first two decades.\n\nGift types also combine. A donor might renew a $5,000 annual gift, pledge $250,000 for a lab and name the institution in her will, all in one conversation. Your institution's counting policy determines how each piece is credited in a campaign, so learn it before you promise a donor how a gift will be recognized.",
+      "takeaways": [
+        "Annual gifts come from income and recur; major gifts come from assets and are often multi-year pledges.",
+        "Planned gifts are arranged now and often realized later through estates, trusts or annuities.",
+        "Most significant donors move through all three gift types, and many conversations combine them."
+      ],
+      "script": "Gifts come in three families. Annual gifts are the ones donors make every year, usually from their paycheck. Major gifts are bigger, considered once, often paid over several years and usually drawn from assets like stock or savings. Planned gifts are arranged today but often arrive later, through a will, a retirement account or a gift annuity. Here is why it matters. Meet Linda. She gave a hundred dollars a year for twenty years. Then she pledged seventy-five thousand for a scholarship. At seventy, she put the university in her estate plan for over a million dollars. One donor, all three families. Your job is to recognize which conversation a donor is ready for, and to know your institution's counting rules before you describe how a gift will be credited. Many of your best conversations will combine all three.",
+      "questions": [
+        {
+          "q": "A 72-year-old donor who has given $2,500 a year for 15 years says she wants to do something significant but worries about outliving her savings. What should you explore?",
+          "choices": [
+            "A five-year major gift pledge from her savings",
+            "Doubling her annual gift for the next two years",
+            "A planned gift, such as a charitable gift annuity or bequest, with the gift planning office",
+            "A naming opportunity at the $1 million level"
+          ],
+          "answer": 2,
+          "why": "Her concern about outliving her assets points to planned giving options that provide income or take effect later. A gift planner is the right partner."
+        },
+        {
+          "q": "A donor plans to sell his company next year. Which gift type is he most likely to be able to consider then?",
+          "choices": [
+            "An annual fund gift drawn from his salary",
+            "A major gift funded from the sale proceeds or appreciated assets",
+            "A recurring monthly gift through payroll deduction",
+            "A matching gift from his former employer"
+          ],
+          "answer": 1,
+          "why": "Liquidity events such as business sales make larger asset-based gifts possible. Timing conversations around them is a core major gift skill."
+        },
+        {
+          "q": "A donor asks whether her $500,000 bequest will count toward the current campaign at full value. What is the right response?",
+          "choices": [
+            "Yes, all bequests count at full value",
+            "No, bequests never count toward campaigns",
+            "It depends on whether she tells her family",
+            "Explain that you will confirm how your institution's counting policy treats her specific gift, then follow up"
+          ],
+          "answer": 3,
+          "why": "Counting rules for planned gifts vary by institution and by donor age and gift form. Never guess; confirm the policy before answering."
+        }
+      ]
+    },
+    {
+      "title": "The fundraising cycle",
+      "minutes": 8,
+      "body": "Major gifts rarely happen in one meeting. They are the result of a sequence that experienced fundraisers describe in five stages: identify, qualify, cultivate, solicit and steward. Knowing where each donor sits in the sequence tells you what to do next.\n\nIdentify. Find people who might have both the means and the interest to make a significant gift. Sources include wealth screenings, giving history, event attendance, faculty referrals and board connections. At this stage you have a name and a hypothesis, nothing more.\n\nQualify. Meet the person and test the hypothesis. Do they care about the institution? Is a major gift plausible in the next few years? Do they want a relationship with you? A qualification visit often takes 30 to 60 minutes, and the honest result is frequently no. That is useful information.\n\nCultivate. Deepen the relationship and learn what the donor wants to accomplish. This might mean a lab tour, lunch with a dean, a conversation about family priorities or an invitation to an advisory committee. Every interaction should have a purpose and a next step.\n\nSolicit. Make a specific request for a specific amount for a specific purpose, at a time the donor is ready. Strong solicitations rarely surprise the donor; the conversation leading up to them has already discussed interests, scale and timing.\n\nSteward. Thank the donor promptly, report on how the gift is used, honor any agreement and keep the relationship active. Stewardship is also the start of cultivation for the next gift.\n\nHere is how the cycle looks for Tom Becker, a fictional alumnus. A January screening flags him at $1 million or more in capacity; he has given $1,000 a year for eight years. In March you visit his office and learn he credits the business school's entrepreneurship program with his first company. Over the next year he tours the startup incubator, meets the dean twice and judges a student pitch competition. In the following March you ask for $250,000 to create a venture fund for student founders, and he agrees to a five-year pledge. Two years later he receives an impact report showing 14 student companies funded.\n\nThat is roughly 14 months from first visit to gift, which is typical for a first major gift. The timeline is not fixed. Some donors move in weeks, others over many years, and few move in a straight line.",
+      "takeaways": [
+        "The cycle runs identify, qualify, cultivate, solicit and steward, and stewardship feeds the next cycle.",
+        "Each stage has a clear job: a hypothesis, a test, a deepening relationship, a specific ask and a kept promise.",
+        "First major gifts often take 12 to 24 months from first visit, but donors do not move in a straight line."
+      ],
+      "script": "Most major gifts follow a five-step cycle. Identify: find people who might have the means and the interest. Qualify: meet them and test that idea honestly. Cultivate: deepen the relationship and learn what they want to accomplish. Solicit: ask for a specific amount, for a specific purpose, when they are ready. And steward: thank them, report on impact and keep the relationship alive. Take Tom. A screening flags him. You visit and learn the entrepreneurship program launched his career. Over a year he tours the incubator, meets the dean and judges a pitch competition. Then you ask for two hundred fifty thousand dollars for a student venture fund, and he says yes. About fourteen months, start to finish. That is typical. The key is knowing which stage each donor is in, so you always know what your next move should be.",
+      "questions": [
+        {
+          "q": "A screening flags a prospect at $5 million or more in capacity. She has never given and has no recorded contact with the institution. What stage is she in, and what is the next step?",
+          "choices": [
+            "Identification; seek a qualification visit to test interest and fit",
+            "Cultivation; invite her to the president's holiday party",
+            "Solicitation; send a proposal for a $1 million gift",
+            "Stewardship; thank her for her interest"
+          ],
+          "answer": 0,
+          "why": "A screening result is only a hypothesis. Until someone meets her and confirms interest, she remains an identified prospect needing qualification."
+        },
+        {
+          "q": "You have met a donor five times over two years. Each meeting is pleasant, but none has included a discussion of his giving interests or a next step. What is the main problem?",
+          "choices": [
+            "He has been cultivated too quickly",
+            "He should have been solicited at the first meeting",
+            "He needs a wealth screening before anything else",
+            "Your contacts lack purpose; each cultivation step should advance learning and set a next step"
+          ],
+          "answer": 3,
+          "why": "Cultivation without purpose becomes socializing. Each contact should deepen understanding of the donor and move toward a decision."
+        },
+        {
+          "q": "Six months after Tom pledges $250,000, what stage of the cycle is he in?",
+          "choices": [
+            "Identification",
+            "Qualification",
+            "Stewardship, which also begins cultivation for his next gift",
+            "The cycle is complete and no further work is needed"
+          ],
+          "answer": 2,
+          "why": "After a gift, stewardship keeps the donor informed and engaged. Done well, it naturally leads to cultivation for a future gift."
+        }
+      ]
+    },
+    {
+      "title": "Stewardship and the second gift",
+      "minutes": 8,
+      "body": "Stewardship is everything that happens after a donor says yes. It is often treated as an administrative afterthought, which is a costly mistake. A donor's second gift is usually larger than the first, and the largest gifts most institutions ever receive come from people who have given many times before.\n\nThe numbers explain why this matters. Across the nonprofit sector, only about one in five first-time donors gives again the following year. Donors who have already given two or more times renew at roughly three times that rate. The single biggest lever on long-term revenue is not finding new donors; it is keeping the ones you have.\n\nStrong stewardship has a few reliable components:\n\n- Prompt thanks. A receipt within 48 hours and a personal thank-you, by phone or handwritten note, within a week for any significant gift.\n- Honoring the agreement. Funds used for the stated purpose, on the stated timeline, with any changes discussed in advance.\n- Impact reporting. A specific account of what the gift did, ideally once a year: the scholarship recipient's name and major, the equipment purchased, the patients seen.\n- Recognition the donor actually wants. Some donors want their name on a wall; others want no public recognition at all. Ask, record the answer and follow it.\n- Continued relationship. Invitations, updates and occasional visits that are not tied to a new ask.\n\nConsider Patricia Okafor, a fictional donor who endowed a $100,000 scholarship in engineering. Each fall, the scholarship recipient writes her a letter. Each spring, she receives a one-page report on the fund's market value and the amount awarded. Once a year, the dean invites her to lunch with the current recipient. Six years later, when the college plans a new design studio, Patricia asks how she can help, and the eventual gift is $750,000.\n\nCompare that with a donor who received a receipt and a form letter, then heard nothing until a new proposal arrived three years later. That donor might still give, but the institution has made the second gift much harder.\n\nStewardship is shared work. Donor relations staff often manage reports and events, but the gift officer owns the relationship. Check that the thank-you went out. Read the impact report before it is mailed. Make sure the dean knows who the donor is before the lunch. The second gift is earned in the months after the first.",
+      "takeaways": [
+        "Repeat donors renew at far higher rates than first-time donors, so retention drives long-term results.",
+        "Good stewardship means prompt thanks, honoring the agreement, specific impact reports and recognition the donor wants.",
+        "Gift officers own the relationship after the gift, even when donor relations staff handle logistics."
+      ],
+      "script": "What happens after a donor says yes decides whether they say yes again. Here is a sobering number: only about one in five first-time donors gives again the next year. Donors who have given a few times renew at roughly three times that rate. So stewardship is not paperwork. It is how you grow revenue. Do the basics well. Thank donors fast, with a personal call or note. Use the money exactly as promised. Send a specific impact report every year. Ask how they want to be recognized, and respect the answer, even if it is no recognition at all. Then stay in touch without always asking. One donor who endowed a hundred thousand dollar scholarship heard from her student every year, had lunch with the dean, and six years later gave seven hundred fifty thousand. The second gift is earned after the first.",
+      "questions": [
+        {
+          "q": "A donor who made a $50,000 gift asks that her name not appear in the honor roll. The communications office says listing major donors encourages others. What should you do?",
+          "choices": [
+            "List her name anyway, since recognition benefits the institution",
+            "List her as \"Anonymous\" without telling her, then explain later",
+            "Ask her to reconsider at least once before honoring her request",
+            "Honor her request, record it in the CRM and confirm with the communications office"
+          ],
+          "answer": 3,
+          "why": "Recognition preferences belong to the donor. Recording and enforcing them protects trust and avoids an error in future publications."
+        },
+        {
+          "q": "Your office mails impact reports each spring. Which report is most likely to strengthen a scholarship donor's relationship?",
+          "choices": [
+            "A report naming this year's recipient, her major and a short note from her",
+            "A glossy summary of total scholarship dollars awarded university-wide",
+            "A copy of the fund's investment policy statement",
+            "A reminder of the campaign goal and a pledge card"
+          ],
+          "answer": 0,
+          "why": "Specific, personal impact information shows the donor what their gift did. General statistics and new asks do not serve that purpose."
+        },
+        {
+          "q": "A donor's endowed fund will be redirected from a program that closed to a closely related program. When should the donor hear about it?",
+          "choices": [
+            "After the change takes effect, in the annual report",
+            "Before the change, with a conversation about the options and the donor's preferences",
+            "Only if the gift agreement requires notification",
+            "Never, if the new program is similar enough"
+          ],
+          "answer": 1,
+          "why": "Changes to how a gift is used should be discussed with the donor in advance. Surprises damage trust and can create legal and ethical problems."
+        }
+      ]
+    }
+  ]
+}

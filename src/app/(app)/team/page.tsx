@@ -3,7 +3,8 @@ import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/dates";
 import { ROLE_LABEL } from "@/lib/format";
-import { canManageTeam, isStaff, LEVEL_ACCESS, LEVEL_LABEL, LEVELS, TEAMS } from "@/lib/permissions";
+import { canManageTeam, isStaff, LEVEL_ACCESS, TEAMS } from "@/lib/permissions";
+import { TIER_OPTS, TIERS, tierLevel, tierName } from "@/lib/hierarchy";
 import { PLANS } from "@/lib/plans";
 import { changeRole, createInvite, removeMember, revokeInvite } from "../../actions";
 import { setAccess } from "../../profile-actions";
@@ -20,7 +21,6 @@ const ROLE_OPTS: [string, string][] = [
   ["BOARD", "Board member (free)"],
   ["VOLUNTEER", "Volunteer (free)"],
 ];
-const LEVEL_OPTS = LEVELS.map((l): [string, string] => [l, LEVEL_LABEL[l]]);
 
 export default async function Team() {
   const s = await requireSession();
@@ -33,7 +33,7 @@ export default async function Team() {
   const plan = PLANS[s.org.plan];
   const staffSeats = members.filter((m) => isStaff(m.role)).length + invites.filter((i) => isStaff(i.role)).length;
   const groups = byTeam(members.map(toPerson));
-  const requests = members.filter((m) => isStaff(m.role) && m.seniority && m.seniority !== m.level);
+  const requests = members.filter((m) => isStaff(m.role) && m.seniorityTier && m.seniorityTier !== m.tier);
 
   return (
     <main className="band">
@@ -60,7 +60,7 @@ export default async function Team() {
             <div className="vh" style={{ marginTop: 40 }}>
               <div>
                 <h2>Manage access</h2>
-                <p className="muted">Role decides what someone can manage. Access level decides how much campaign information they see. People choose their seniority on their profile; you approve their access.</p>
+                <p className="muted">Role decides what someone can manage. Their advancement tier decides how much campaign information they see. People choose their tier on their profile; you approve it here.</p>
               </div>
             </div>
             <div className="kpis">
@@ -69,8 +69,9 @@ export default async function Team() {
               <div><b>{requests.length}</b><span>{requests.length === 1 ? "access request" : "access requests"}</span></div>
             </div>
             <details className="panel levels">
-              <summary>What each access level sees</summary>
-              <ul>{LEVELS.map((l) => <li key={l}><b>{LEVEL_LABEL[l]}:</b> {LEVEL_ACCESS[l]}.</li>)}<li><b>Board members and volunteers:</b> only the prospects assigned to them, and no gifts.</li></ul>
+              <summary>What each tier sees</summary>
+              <ul>{TIERS.slice().reverse().map((t) => <li key={t.n}><b>{t.n}. {t.name}:</b> {LEVEL_ACCESS[tierLevel(t.n)]}.</li>)}<li><b>Board members and volunteers:</b> only the prospects assigned to them, and no gifts.</li></ul>
+              <p className="small"><Link href="/roles">The full guide to tiers and areas</Link></p>
             </details>
             <div className="grid2">
               <div className="panel scroll">
@@ -97,17 +98,16 @@ export default async function Team() {
                           {isStaff(m.role) ? (
                             <ActionForm action={setAccess} submitLabel="Save" className="tools">
                               <input type="hidden" name="id" value={m.id} />
-                              <select name="level" defaultValue={m.level} aria-label={`Access for ${m.user.name}`} style={{ width: "auto" }} disabled={m.role === "OWNER"}>
-                                {LEVEL_OPTS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+                              <select name="tier" defaultValue={String(m.tier)} aria-label={`Tier for ${m.user.name}`} style={{ width: "auto" }}>
+                                {(m.role === "OWNER" ? TIER_OPTS.filter(([v]) => +v >= 7) : TIER_OPTS).map(([v, t]) => <option key={v} value={v}>{t}</option>)}
                               </select>
-                              {m.role === "OWNER" && <input type="hidden" name="level" value="EXECUTIVE" />}
                               <input name="team" defaultValue={m.team} list="teams" aria-label={`Team for ${m.user.name}`} placeholder="Team" style={{ width: "11em" }} />
                             </ActionForm>
                           ) : (
                             <span className="muted">{m.team || "No team"}</span>
                           )}
-                          {isStaff(m.role) && m.seniority && m.seniority !== m.level && (
-                            <p className="small reqnote">Says they are <b>{LEVEL_LABEL[m.seniority].toLowerCase()}</b></p>
+                          {isStaff(m.role) && m.seniorityTier && m.seniorityTier !== m.tier && (
+                            <p className="small reqnote">Says they are <b>{tierName(m.seniorityTier).toLowerCase()}</b></p>
                           )}
                         </td>
                         <td className="acts">
@@ -132,7 +132,7 @@ export default async function Team() {
                         {invites.map((i) => (
                           <tr key={i.id}>
                             <td data-l="Email">{i.email}</td>
-                            <td data-l="Role">{ROLE_LABEL[i.role]}{isStaff(i.role) ? ` · ${LEVEL_LABEL[i.level]}` : ""}{i.team ? ` · ${i.team}` : ""}</td>
+                            <td data-l="Role">{ROLE_LABEL[i.role]}{isStaff(i.role) ? ` · Tier ${i.tier}` : ""}{i.team ? ` · ${i.team}` : ""}</td>
                             <td data-l="Expires">{formatDate(i.expiresAt)}</td>
                             <td className="acts">
                               <form action={revokeInvite}>
@@ -152,7 +152,7 @@ export default async function Team() {
                 <ActionForm action={createInvite} submitLabel="Create invite link" className="form one">
                   <Field name="email" label="Work email" type="email" required hint={org.emailDomain ? `Staff need an address ending in ${org.emailDomain.split(", ").map((d) => "@" + d).join(" or ")}.` : "Set your work email domain in Settings to require work addresses."} />
                   <Field name="role" label="Role" type="select" defaultValue="STAFF" options={ROLE_OPTS} />
-                  <Field name="level" label="Access level (staff)" type="select" defaultValue="OFFICER" options={LEVEL_OPTS} />
+                  <Field name="tier" label="Advancement tier (staff)" type="select" defaultValue="3" options={TIER_OPTS} />
                   <label className="field" htmlFor="f_team">
                     <span>Team</span>
                     <input id="f_team" name="team" list="teams" placeholder="For example: Major Gifts" />

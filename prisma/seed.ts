@@ -3,6 +3,7 @@
 // Running it again replaces the demo organization; nothing else is touched.
 import { PrismaClient, type Stage } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { seedSchools } from "./seed-schools";
 
 const db = new PrismaClient();
 const DEMO_EMAIL = "demo@example.org";
@@ -18,7 +19,7 @@ async function main() {
   }
 
   const org = await db.organization.create({
-    data: { name: "Riverside Community Foundation", plan: "PRO", slug: "riverside-demo", tagline: "A new learning center and scholarships for the next generation of Riverside students.", emailDomain: "example.org", rosterPublic: true },
+    data: { name: "Riverside Community Foundation", plan: "PRO", slug: "riverside-demo", tagline: "A new learning center and scholarships for the next generation of Riverside students.", emailDomain: "example.org", rosterPublic: true, features: ["PIPELINE", "GIFTS", "LIVE", "ACADEMY", "TRAINING", "NEWS", "COMMUNITY", "LEADERSHIP", "JOBS", "STRATEGIST", "SIMULATOR"] },
   });
   const hash = await bcrypt.hash(DEMO_PASSWORD, 12);
   const owner = await db.user.create({ data: { email: DEMO_EMAIL, name: "Demo Director", passwordHash: hash, yearsExperience: 18, credentials: "CFRE, MBA", bio: "Leads Riverside's first comprehensive campaign. Previously led major gifts at a regional university." } });
@@ -28,10 +29,10 @@ async function main() {
   const done = new Date();
   await db.membership.createMany({
     data: [
-      { userId: owner.id, orgId: org.id, role: "OWNER", title: "Vice President for Advancement", team: "Leadership", seniority: "EXECUTIVE", level: "EXECUTIVE", profileDoneAt: done },
+      { userId: owner.id, orgId: org.id, role: "OWNER", title: "Vice President for Advancement", team: "Leadership", seniorityTier: 8, tier: 8, level: "EXECUTIVE", profileDoneAt: done },
       { userId: board.id, orgId: org.id, role: "BOARD", title: "Board Chair", team: "Board", level: "OFFICER", profileDoneAt: done },
-      { userId: officer.id, orgId: org.id, role: "STAFF", title: "Senior Major Gifts Officer", team: "Major Gifts", seniority: "OFFICER", level: "OFFICER", profileDoneAt: done },
-      { userId: associate.id, orgId: org.id, role: "STAFF", title: "Annual Giving Coordinator", team: "Annual Giving", seniority: "ASSOCIATE", level: "ASSOCIATE", profileDoneAt: done },
+      { userId: officer.id, orgId: org.id, role: "STAFF", title: "Senior Major Gifts Officer", team: "Major Gifts", seniorityTier: 3, tier: 3, level: "OFFICER", profileDoneAt: done },
+      { userId: associate.id, orgId: org.id, role: "STAFF", title: "Annual Giving Coordinator", team: "Annual Giving", seniorityTier: 2, tier: 2, level: "ASSOCIATE", profileDoneAt: done },
     ],
   });
   // Thirty days of sample time so the Leadership and CC admin pages have something to show.
@@ -99,9 +100,27 @@ async function main() {
     ["Westbrook Credit Union", "IDENTIFIED", 25000, "capital", null, "2026-07-30", ""],
     ["Owen Fairchild", "CULTIVATING", 100000, "endow", "board", "2026-10-10", "Scholarship alum. Possible podcast guest."],
   ];
+  // Giving summaries as they'd arrive from a CRM export, for the AI strategist.
+  const ago = (days: number) => new Date(Date.now() - days * 86_400_000);
+  const crm = (externalId: string, location: string, age: number, capacity: number | null, lifetimeGiving: number, largestGift: number, lastGiftDays: number | null, giftYears: number, eventsAttended: number, alumni: boolean, volunteer: boolean, boardOrCommittee: boolean) =>
+    ({ externalId, crm: "Bloomerang", location, age, capacity, lifetimeGiving, largestGift, lastGiftDate: lastGiftDays == null ? null : ago(lastGiftDays), firstGiftYear: giftYears ? new Date().getUTCFullYear() - giftYears : null, giftYears, eventsAttended, alumni, volunteer, boardOrCommittee });
+  const CRM: Record<string, ReturnType<typeof crm>> = {
+    "Beatrice Lowell": crm("RV-1001", "Riverside, CA", 71, 1_500_000, 86_000, 25_000, 40, 16, 6, false, true, false),
+    "Ramirez Family Fund": crm("RV-1002", "Riverside, CA", 58, 500_000, 42_000, 15_000, 120, 9, 3, false, false, true),
+    "Thomas Achebe": crm("RV-1003", "Corona, CA", 63, 250_000, 18_500, 10_000, 200, 7, 2, true, false, false),
+    "Greenleaf Partners": crm("RV-1004", "Ontario, CA", 0, 250_000, 12_000, 5_000, 330, 3, 1, false, false, false),
+    "Helen Ostrowski": crm("RV-1005", "Riverside, CA", 79, null, 33_000, 2_500, 25, 22, 4, false, true, false),
+    "Marcus and Joy Bell": crm("RV-1006", "Moreno Valley, CA", 46, 100_000, 9_000, 5_000, 60, 5, 5, true, false, false),
+    "Sato Family": crm("RV-1007", "Irvine, CA", 52, 400_000, 21_000, 10_000, 610, 4, 1, false, false, false),
+    "Priya Raman": crm("RV-1008", "Riverside, CA", 39, 50_000, 6_200, 2_500, 14, 6, 4, true, true, false),
+    "Westbrook Credit Union": crm("RV-1009", "Riverside, CA", 0, 75_000, 7_500, 2_500, 400, 3, 2, false, false, false),
+    "Owen Fairchild": crm("RV-1010", "Pasadena, CA", 44, 300_000, 4_000, 1_000, 900, 4, 1, true, false, false),
+  };
+  for (const v of Object.values(CRM)) if (!v.age) (v as { age: number | null }).age = null;
   await db.prospect.createMany({
     data: prospects.map(([name, stage, ask, p, who, last, notes]) => ({
       campaignId: c.id, name, stage, ask, priorityId: P[p], ownerId: who ? { owner: owner.id, board: board.id, officer: officer.id }[who] : null, lastContact: d(last), notes,
+      ...CRM[name],
     })),
   });
 
@@ -152,7 +171,9 @@ async function main() {
     ["When to bring in an advisor", "Bring in the planned giving advisor once a donor asks about specifics."],
   ], 1);
 
+  await db.user.update({ where: { id: owner.id }, data: { openToTalk: true, talkTopics: "Running a first comprehensive campaign, community foundations" } });
   await seedPlatform(org.id);
+  await seedSchools(db, hash, { demoOrgId: org.id, demoOwnerId: owner.id, demoOfficerId: officer.id });
   console.log(`Demo ready. Log in as ${DEMO_EMAIL} (owner) or board@example.org (board member), password: ${DEMO_PASSWORD}`);
 }
 
@@ -195,7 +216,7 @@ async function seedPlatform(demoOrgId: string) {
     const u = await db.user.upsert({ where: { email }, create: { email, name: "CC Admin", passwordHash, isSuperAdmin: true }, update: { passwordHash, isSuperAdmin: true } });
     await db.membership.upsert({
       where: { userId_orgId: { userId: u.id, orgId: cc.id } },
-      create: { userId: u.id, orgId: cc.id, role: "OWNER", level: "EXECUTIVE", team: "Leadership", title: "Administrator" },
+      create: { userId: u.id, orgId: cc.id, role: "OWNER", level: "EXECUTIVE", tier: 8, team: "Leadership", title: "Administrator" },
       update: {},
     });
     console.log(`Super admin ready: ${email}`);

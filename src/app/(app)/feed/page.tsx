@@ -126,7 +126,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<{ t
   const s = await requireSession();
   const sp = await searchParams;
   const tab: Tab = (TABS.find(([k]) => k === sp.tab)?.[0] ?? "all") as Tab;
-  const topic = sp.topic && (sp.topic === "general" || GROUP_BY_SLUG[sp.topic]) ? sp.topic : undefined;
+  const topic = sp.topic && (sp.topic === "general" || sp.topic === "policy" || GROUP_BY_SLUG[sp.topic]) ? sp.topic : undefined;
   await ensurePrompts();
   await refreshWireIfStale();
   const shareInclude = { author: { select: { name: true } }, org: { select: { name: true } } } as const;
@@ -165,7 +165,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<{ t
         {tab === "news" && (
           <nav className="chips" aria-label="Filter by topic">
             <Link href="/feed?tab=news" aria-current={!topic ? "page" : undefined}>All topics</Link>
-            {["general", ...GROUPS.map((g) => g.slug)].map((t) => <Link key={t} href={`/feed?tab=news&topic=${t}`} aria-current={topic === t ? "page" : undefined}>{TOPIC_LABEL[t]}</Link>)}
+            {["general", "policy", ...GROUPS.map((g) => g.slug)].map((t) => <Link key={t} href={`/feed?tab=news&topic=${t}`} aria-current={topic === t ? "page" : undefined}>{TOPIC_LABEL[t]}</Link>)}
           </nav>
         )}
         {tab === "all" && today && (

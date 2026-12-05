@@ -6,7 +6,8 @@ import { loadCampaign } from "@/lib/data";
 import { daysBetween, todayUTC } from "@/lib/dates";
 import { totals, sum } from "@/lib/campaign";
 import { money, ROLE_LABEL } from "@/lib/format";
-import { canSeeLeadership, isStaff, LEVEL_LABEL } from "@/lib/permissions";
+import { canSeeLeadership, isStaff } from "@/lib/permissions";
+import { tierName } from "@/lib/hierarchy";
 import { duration } from "@/lib/usage";
 import { secondsByDay, secondsBySection, secondsByUser } from "@/lib/usage-data";
 import { durationText, FORMAT_LABEL } from "@/lib/events";
@@ -98,7 +99,7 @@ export default async function Leadership() {
                 <tr key={m.id}>
                   <td data-l="Person"><b><Link href={`/people/${m.userId}`}>{m.user.name}</Link></b><br /><span className="small muted">{m.title || ROLE_LABEL[m.role]}</span>{!m.profileDoneAt && <> <span className="pill">No profile</span></>}</td>
                   <td data-l="Team">{m.team || <span className="muted">None</span>}</td>
-                  <td data-l="Access">{isStaff(m.role) ? LEVEL_LABEL[m.level] : ROLE_LABEL[m.role]}</td>
+                  <td data-l="Access">{isStaff(m.role) ? tierName(m.tier) : ROLE_LABEL[m.role]}</td>
                   <td data-l="7 days" className="num">{duration(week.get(m.userId) ?? 0)}</td>
                   <td data-l="30 days" className="num">{duration(month.get(m.userId) ?? 0)}</td>
                   <td data-l="Training" className="num">{lessons ? `${doneBy.get(m.userId) ?? 0} of ${lessons}` : "—"}</td>

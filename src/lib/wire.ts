@@ -3,7 +3,7 @@
 // lazily when someone opens Community and the news is more than a few hours old.
 import { after } from "next/server";
 import { db } from "@/lib/db";
-import { classify, dayKey, promptFor } from "@/lib/community";
+import { classify, dayKey, isPolicy, promptFor } from "@/lib/community";
 import { parseFeed } from "@/lib/rss";
 import { fetchPreview } from "@/lib/og";
 
@@ -18,6 +18,11 @@ export const SOURCES: { name: string; url: string; topic?: string }[] = [
   { name: "Bing News: planned giving", url: bing("bequest nonprofit estate gift"), topic: "planned-giving" },
   { name: "Bing News: nonprofit marketing", url: bing("nonprofit marketing"), topic: "marketing" },
   { name: "Bing News: giving days", url: bing("giving day nonprofit donors"), topic: "annual-giving" },
+  { name: "Bing News: charitable tax policy", url: bing('"charitable deduction" OR "charitable giving" tax law'), topic: "policy" },
+  { name: "Bing News: IRS and tax-exempt organizations", url: bing('IRS "tax-exempt" nonprofit organizations'), topic: "policy" },
+  { name: "Bing News: endowment tax", url: bing('"endowment tax" university'), topic: "policy" },
+  { name: "Bing News: CASE", url: bing('"Council for Advancement and Support of Education"'), topic: "policy" },
+  { name: "Bing News: giving research", url: bing('"Giving USA" OR "Fundraising Effectiveness Project" OR "voluntary support of education"'), topic: "policy" },
   { name: "Nonprofit Quarterly", url: "https://nonprofitquarterly.org/feed/" },
   { name: "The NonProfit Times", url: "https://thenonprofittimes.com/feed/" },
   { name: "NonProfit PRO", url: "https://www.nonprofitpro.com/feed/" },
@@ -64,7 +69,7 @@ export async function refreshWire(): Promise<{ added: number; images: number; so
       if (seen.has(key)) continue;
       seen.add(key);
       const topic = classify(`${e.title} ${e.summary}`);
-      rows.push({ url: e.url, title: e.title, source: e.source || src.name, summary: e.summary, imageUrl: e.imageUrl, topic: topic === "general" && src.topic ? src.topic : topic, publishedAt: new Date(at) });
+      rows.push({ url: e.url, title: e.title, source: e.source || src.name, summary: e.summary, imageUrl: e.imageUrl, topic: src.topic === "policy" || isPolicy(e.title) ? "policy" : topic === "general" && src.topic ? src.topic : topic, publishedAt: new Date(at) });
     }
   }
   const { count } = rows.length ? await db.story.createMany({ data: rows, skipDuplicates: true }) : { count: 0 };

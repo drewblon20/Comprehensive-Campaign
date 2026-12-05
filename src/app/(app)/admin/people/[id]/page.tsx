@@ -4,6 +4,7 @@ import { requireSuperAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { initials, ROLE_LABEL } from "@/lib/format";
 import { isStaff, LEVEL_LABEL } from "@/lib/permissions";
+import { tierName } from "@/lib/hierarchy";
 import { duration } from "@/lib/usage";
 import { secondsByDay, secondsBySection, secondsByUser } from "@/lib/usage-data";
 import { setSuperAdmin } from "../../../../admin-actions";
@@ -63,8 +64,8 @@ export default async function AdminPerson({ params }: { params: Promise<{ id: st
                 <dl key={m.id} className="facts2">
                   <div><dt>Organization</dt><dd><Link href={`/admin/orgs/${m.orgId}`}>{m.org.name}</Link></dd></div>
                   <div><dt>Role</dt><dd>{ROLE_LABEL[m.role]}</dd></div>
-                  {isStaff(m.role) && <div><dt>Access</dt><dd>{LEVEL_LABEL[m.level]}</dd></div>}
-                  {isStaff(m.role) && m.seniority && <div><dt>Says they are</dt><dd>{LEVEL_LABEL[m.seniority]}</dd></div>}
+                  {isStaff(m.role) && <div><dt>Tier</dt><dd>{tierName(m.tier)} ({LEVEL_LABEL[m.level].toLowerCase()} access)</dd></div>}
+                  {isStaff(m.role) && m.seniorityTier && m.seniorityTier !== m.tier && <div><dt>Says they are</dt><dd>{tierName(m.seniorityTier)}</dd></div>}
                   <div><dt>Title</dt><dd>{m.title || "Not set"}</dd></div>
                   <div><dt>Team</dt><dd>{m.team || "Not set"}</dd></div>
                   {u.yearsExperience !== null && <div><dt>Experience</dt><dd>{u.yearsExperience} years</dd></div>}

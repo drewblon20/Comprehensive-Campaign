@@ -1,0 +1,87 @@
+import Link from "next/link";
+import { requireFeature } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { ActionForm } from "@/components/ActionForm";
+import { Field } from "@/components/Field";
+import { aiEnabled } from "@/lib/ai";
+import { PERSONALITIES, PRESETS, PURPOSES, type Persona } from "@/lib/simulator";
+import { buildDonor, startPreset } from "@/app/sim-actions";
+import { LearnTabs } from "../learn/LearnTabs";
+
+export const metadata = { title: "Donor simulator" };
+
+export default async function Simulator() {
+  const s = await requireFeature("SIMULATOR");
+  const past = await db.simSession.findMany({ where: { userId: s.user.id }, orderBy: { createdAt: "desc" }, take: 15, select: { id: true, persona: true, score: true, createdAt: true, endedAt: true } });
+  const ai = aiEnabled();
+  return (
+    <main className="band">
+      <div className="wrap">
+        <LearnTabs on="simulator" />
+        <div className="vh">
+          <div>
+            <h1>Donor meeting simulator</h1>
+            <p className="muted">Build any donor (their age, where they live, what they&apos;ve given, every past interaction, what this conversation is for) and practise the meeting. Type or speak; the donor answers, and you get a scored debrief at the end. {ai ? "An AI plays the donor and coaches you." : "The built-in practice donor plays the part; an AI donor turns on when your administrator adds a key."}</p>
+          </div>
+        </div>
+
+        <section aria-labelledby="qs" style={{ marginBottom: 24 }}>
+          <h2 id="qs" className="teamh">Start with a ready-made donor</h2>
+          <div className="cards">
+            {PRESETS.map((p) => (
+              <form key={p.key} action={startPreset} className="card">
+                <input type="hidden" name="preset" value={p.key} />
+                <h3>{p.label}</h3>
+                <p className="small muted">{p.p.name}, {p.p.age} · {p.p.location}<br />{p.p.connection}</p>
+                <p className="small">Goal: {PURPOSES.find((x) => x[0] === p.p.purpose)?.[1]} · {p.p.difficulty}</p>
+                <button type="submit" className="btn sm">Practise</button>
+              </form>
+            ))}
+          </div>
+        </section>
+
+        <div className="grid2">
+          <section className="panel" aria-labelledby="bd">
+            <h2 id="bd">Build a donor</h2>
+            <ActionForm action={buildDonor} submitLabel="Start the meeting">
+              <Field name="name" label="Donor name" required />
+              <Field name="age" label="Age" type="number" />
+              <Field name="location" label="Where they live" />
+              <Field name="occupation" label="Occupation or background" />
+              <Field name="connection" label="Connection to your organization" wide hint="Alumni class, parent, grateful patient, former board member…" />
+              <Field name="givingHistory" label="Previous giving" wide hint="For example: $1,000 a year to the annual fund for 12 years" />
+              <Field name="largestGift" label="Largest gift ($)" />
+              <Field name="capacity" label="Capacity (what research suggests)" hint="Private to the donor; shapes how they respond" />
+              <Field name="interactions" label="Previous interactions" type="textarea" wide hint="Events, visits, complaints, who they know here" />
+              <Field name="interests" label="What they care about" wide />
+              <Field name="family" label="Family" />
+              <Field name="objections" label="Concerns or likely objections" wide />
+              <Field name="purpose" label="This conversation is for" type="select" options={PURPOSES.map(([v, t]) => [v, t])} />
+              <Field name="askAmount" label="Ask amount, if any ($)" />
+              <Field name="designation" label="What the gift would support" wide />
+              <Field name="personality" label="Personality" type="select" options={PERSONALITIES.map(([v, t]) => [v, t])} />
+              <Field name="difficulty" label="Difficulty" type="select" defaultValue="realistic" options={[["easy", "Easy"], ["realistic", "Realistic"], ["tough", "Tough"]]} />
+            </ActionForm>
+          </section>
+          <section className="panel" aria-labelledby="ps">
+            <h2 id="ps">Your practice meetings</h2>
+            {past.length ? (
+              <ul className="mlist">
+                {past.map((x) => {
+                  const p = x.persona as Persona;
+                  return (
+                    <li key={x.id}>
+                      <Link href={`/simulator/${x.id}`}><b>{p.name}</b></Link> <span className="small muted">· {PURPOSES.find((q) => q[0] === p.purpose)?.[1]} · {x.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
+                      <span className={"tag" + (x.score != null && x.score >= 75 ? " ok" : "")} style={{ marginLeft: 6 }}>{x.endedAt ? `${x.score ?? "–"}/100` : "In progress"}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : <p className="muted">None yet. Pick a donor and start.</p>}
+            <p className="small muted" style={{ marginTop: 16 }}>Tip: practise the same donor at a harder difficulty after you score 75 or more. Voice works in Chrome, Edge and Safari: press the microphone and talk.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  );
+}

@@ -32,6 +32,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
           <form className="tools" role="search">
             <input className="search" type="search" name="q" defaultValue={q} placeholder="Search prospects" aria-label="Search prospects" />
             <button type="submit" className="btn ghost sm">Search</button>
+            {s.org.features.includes("STRATEGIST") && <Link href="/strategy" className="btn ghost sm">AI strategist</Link>}
             <Link href="/pipeline/new" className="btn">Add prospect</Link>
           </form>
         </div>

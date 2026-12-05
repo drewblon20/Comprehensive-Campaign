@@ -26,7 +26,10 @@ export function classify(text: string): string {
   return "general";
 }
 
-export const TOPIC_LABEL: Record<string, string> = { general: "Nonprofit news", ...Object.fromEntries(GROUPS.map((g) => [g.slug, g.name])) };
+export const TOPIC_LABEL: Record<string, string> = { general: "Nonprofit news", policy: "Policy, tax and research", ...Object.fromEntries(GROUPS.map((g) => [g.slug, g.name])) };
+
+/** Tax law, regulation and sector research: shown under "Policy, tax and research". */
+export const isPolicy = (t: string) => /\b(tax(es|ation)?|irs|deductions?|congress|senate|legislat\w*|regulat\w*|policy|treasury|giving usa)\b/i.test(t) || /\bCASE\b/.test(t);
 
 type Prompt = { group: string; title: string; body: string };
 

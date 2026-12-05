@@ -5,9 +5,10 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth";
 import { canManageTeam, isStaff } from "@/lib/permissions";
+import { isTier, tierLevel } from "@/lib/hierarchy";
 import type { FormState } from "./actions";
 
-const LEVEL = z.enum(["EXECUTIVE", "DIRECTOR", "OFFICER", "ASSOCIATE"]);
+const TIER = z.string().refine((v) => isTier(+v), "Choose a tier.");
 
 function parse<T extends z.ZodTypeAny>(schema: T, fd: FormData): { data: z.infer<T> } | { error: string } {
   const obj: Record<string, string> = {};
@@ -23,7 +24,9 @@ export async function saveProfile(_: FormState, fd: FormData): Promise<FormState
       name: z.string().trim().min(1, "Your name is required.").max(120),
       title: z.string().trim().min(1, "Your job title is required.").max(120),
       team: z.string().trim().min(1, "Choose your team.").max(80),
-      seniority: z.union([LEVEL, z.literal("")]),
+      seniority: z.union([TIER, z.literal("")]),
+      openToTalk: z.string().optional(),
+      talkTopics: z.string().trim().max(300),
       yearsExperience: z
         .string()
         .trim()
@@ -39,26 +42,27 @@ export async function saveProfile(_: FormState, fd: FormData): Promise<FormState
   await db.$transaction([
     db.user.update({
       where: { id: s.user.id },
-      data: { name: d.name, credentials: d.credentials, bio: d.bio, yearsExperience: d.yearsExperience === "" ? null : +d.yearsExperience },
+      data: { name: d.name, credentials: d.credentials, bio: d.bio, yearsExperience: d.yearsExperience === "" ? null : +d.yearsExperience, openToTalk: d.openToTalk === "on", talkTopics: d.talkTopics },
     }),
     db.membership.update({
       where: { userId_orgId: { userId: s.user.id, orgId: s.org.id } },
-      data: { title: d.title, team: d.team, seniority: d.seniority || null, profileDoneAt: new Date() },
+      data: { title: d.title, team: d.team, seniorityTier: d.seniority ? +d.seniority : null, profileDoneAt: new Date() },
     }),
   ]);
   revalidatePath("/", "layout");
   return { ok: "Profile saved." };
 }
 
-/** Admins approve the access level that decides what someone can see. */
+/** Admins approve the tier, which decides what someone can see. */
 export async function setAccess(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireSession(canManageTeam);
-  const r = parse(z.object({ id: z.string(), level: LEVEL, team: z.string().trim().max(80) }), fd);
+  const r = parse(z.object({ id: z.string(), tier: TIER, team: z.string().trim().max(80) }), fd);
   if ("error" in r) return r;
   const m = await db.membership.findFirst({ where: { id: r.data.id, orgId: s.org.id } });
   if (!m) return { error: "That person isn't on your team." };
-  if (m.role === "OWNER" && r.data.level !== "EXECUTIVE") return { error: "The owner always has executive access." };
-  await db.membership.update({ where: { id: m.id }, data: { level: r.data.level, team: r.data.team } });
+  const tier = +r.data.tier;
+  if (m.role === "OWNER" && tierLevel(tier) !== "EXECUTIVE") return { error: "The owner always has executive access (tier 7 or 8)." };
+  await db.membership.update({ where: { id: m.id }, data: { tier, level: tierLevel(tier), team: r.data.team } });
   revalidatePath("/team");
   return { ok: "Saved." };
 }

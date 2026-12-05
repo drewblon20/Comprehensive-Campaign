@@ -1,0 +1,283 @@
+{
+  "number": 3,
+  "title": "Prospect research and qualification",
+  "description": "How to find prospects, weigh capacity against inclination, interpret wealth data responsibly, use ratings and research partners, manage a portfolio and qualify or disqualify prospects with confidence.",
+  "lessons": [
+    {
+      "title": "Where prospects come from",
+      "minutes": 8,
+      "body": "Every major gift starts with a name. The question is where good names come from, and the honest answer is: from many places at once. Officers who rely on a single source, such as a wealth screening list, tend to chase the same handful of wealthy people everyone else is chasing.\n\nThe richest source is usually your own giving data. Look for patterns that signal commitment:\n\n- Loyal donors who have given every year for ten years or more, at any level\n- Upgraders whose gifts have grown steadily, such as $250 to $1,000 to $2,500\n- Leadership annual donors at $1,000 or more who have never been visited\n- Donors who made one unusually large gift, such as $10,000 after years of $500\n- Donors who give to several different funds, suggesting broad engagement\n\nEngagement data is the next layer. Alumni who volunteer, attend reunions, serve on advisory boards, mentor students or hire graduates are showing affinity. Alumni relations, career services and athletics often hold this information in separate systems, so ask for it.\n\nPeople inside the institution are another source. Deans, faculty, coaches, board members and current donors often know who has done well and who cares. Structured peer review sessions, where a small group of trusted volunteers looks at a list of names and shares what they know, can surface prospects no database would find. Treat what you hear as leads to verify, not facts.\n\nExternal signals round out the picture. A business sale announced in the local paper, a promotion to chief executive, an IPO or an inheritance can change a donor's capacity overnight. Prospect research teams monitor these events and send alerts.\n\nWealth screenings match your database against commercial data on real estate, stock holdings, business affiliations and philanthropy. They are useful for finding capacity you did not know about, but they say nothing about interest. Analytics teams also build predictive models that score each record on likelihood to give, combining giving and engagement data.\n\nIn healthcare, grateful patient programs follow federal privacy rules that permit limited use of patient information for fundraising, along with a clear way to opt out. Learn your institution's policy before acting on any patient name.\n\nConsider a fictional college with 60,000 alumni. A screening flags 900 with estimated capacity of $100,000 or more. Of those, 210 have given in three of the last five years, and 45 have also volunteered. Those 45 are a strong starting list. The other 855 are not ignored, but they will take more work.",
+      "takeaways": [
+        "Your own giving data, especially loyal donors and upgraders, is the richest source of prospects.",
+        "Combine engagement data, internal referrals and external events with wealth screenings, which show capacity but not interest.",
+        "Treat referrals and screening results as leads to verify, not conclusions."
+      ],
+      "script": "Where do major gift prospects come from? Start with your own data. Look for loyal donors who have given every year for a decade, donors whose gifts keep growing, and leadership donors who have never had a visit. Next, look at engagement. Volunteers, reunion committee members, mentors and advisory board members are showing you they care. Ask colleagues in alumni relations and career services for what they know. Talk to deans, faculty and board members, too. They often know who has done well and who is passionate. Then layer in external signals, like a business sale or a promotion, and wealth screenings. Just remember that a screening tells you about money, not interest. The best starting list combines both. A name that shows up in giving, engagement and wealth data at once deserves a call this week.",
+      "questions": [
+        {
+          "q": "Which donor is the strongest candidate for a first qualification visit?",
+          "choices": [
+            "A screened prospect rated at $5 million with no giving or engagement history",
+            "A donor who gave $25 once in 2009",
+            "An alumnus who has given $1,500 a year for 12 years, serves as a reunion volunteer and was recently promoted to chief financial officer",
+            "A local business owner who attended one public lecture"
+          ],
+          "answer": 2,
+          "why": "This donor combines consistent giving, engagement and a signal of increased capacity. The screened prospect has capacity but no evidence of interest yet."
+        },
+        {
+          "q": "At a peer review session, a board member says a prospect \"must be worth $50 million\" because of his vacation home. What should you do with this information?",
+          "choices": [
+            "Record the $50 million figure as his capacity rating",
+            "Treat it as a lead and ask prospect research to verify capacity with public data",
+            "Disregard it, since board members are not researchers",
+            "Immediately assign the prospect to principal gifts"
+          ],
+          "answer": 1,
+          "why": "Peer insights are valuable leads but need verification. Research can confirm or correct the estimate before it shapes strategy."
+        },
+        {
+          "q": "You work at a hospital foundation and a physician tells you a patient was very grateful for her care. What should you do first?",
+          "choices": [
+            "Confirm that your outreach follows the institution's grateful patient policy and federal privacy rules",
+            "Call the patient at home that evening",
+            "Ask the physician to share the patient's diagnosis so you can tailor your approach",
+            "Send the patient a solicitation letter for the physician's department"
+          ],
+          "answer": 0,
+          "why": "Grateful patient fundraising is governed by privacy rules and institutional policy. Following them is the first step before any outreach."
+        }
+      ]
+    },
+    {
+      "title": "Capacity and inclination",
+      "minutes": 8,
+      "body": "Every prospect can be described along two dimensions. Capacity is what a person could give if they chose to. Inclination, often called affinity, is how likely they are to choose your institution. A great prospect needs both, and most qualification work is an effort to learn about the second.\n\nCapacity is usually expressed as an estimated amount a donor could give over five years, often as a multi-year pledge. It is based on assets, income, business interests and past philanthropy. Capacity estimates are rough. Two people with the same home and the same job title can have very different finances.\n\nInclination is harder to measure and more important. Indicators include:\n\n- Consistent giving, especially over many years\n- Attendance at events and reunions\n- Volunteer roles, mentoring or advisory board service\n- Family connections, such as children who attended or a spouse who also graduated\n- Responsiveness to calls, emails and invitations\n- What the prospect says about the institution when you meet\n\nPlotting prospects on both dimensions creates four groups, and each needs a different approach:\n\n- High capacity, high inclination: your top priority. Qualify quickly and build a cultivation plan.\n- High capacity, low inclination: worth a serious attempt to build connection, but set a time limit. Many never warm up.\n- Low capacity, high inclination: loyal supporters who may never make a large outright gift but are often excellent planned gift prospects. A donor who has given $200 a year for 30 years may leave a six-figure bequest.\n- Low capacity, low inclination: leave these to broad-based annual giving.\n\nConsider two fictional prospects. Gregory Hale has an estimated capacity of $2 million or more. He graduated in 1985, has never given and did not respond to three invitations. Ellen Park has an estimated capacity of $250,000. She has given every year since 1992, sits on the alumni council and asked about scholarships at her last reunion. Ellen is more likely to make a $100,000 gift in the next two years than Gregory is to make any gift at all.\n\nThat does not mean ignoring Gregory. It means trying a personal approach through someone he knows, setting a limit of several months and moving on if nothing changes.\n\nRemember that inclination can grow. A prospect who meets a compelling faculty member, sees students in action or finds a role that uses their expertise may become far more engaged than their history suggests.",
+      "takeaways": [
+        "Capacity is what a prospect could give; inclination is how likely they are to give to you.",
+        "High-inclination donors with modest capacity are often strong planned gift prospects.",
+        "Pursue high-capacity, low-inclination prospects with a clear strategy and a time limit."
+      ],
+      "script": "Every prospect has two numbers. Capacity is what they could give. Inclination is how likely they are to give to you. You need both. Capacity is estimated from things like assets and income, and it is rough. Inclination shows up in behavior: years of giving, volunteering, showing up to events, answering your calls. Sort prospects into four groups. High on both? That is your top priority. High capacity but no connection? Try a personal approach, but set a deadline. Modest capacity but deep loyalty? Think planned gifts. A donor who gives two hundred dollars a year for thirty years may leave a major bequest. And low on both? Leave them to annual giving. One more thing. Inclination can grow. The right faculty member or student story can turn a distant alum into an engaged donor. So don't write anyone off too quickly.",
+      "questions": [
+        {
+          "q": "A retired teacher has given $150 a year for 28 years and never misses a reunion. Her capacity rating is under $50,000. What is the best strategy?",
+          "choices": [
+            "Remove her from consideration for any major or planned gift work",
+            "Ask her for a $50,000 outright gift within six months",
+            "Ask her to join the board",
+            "Keep thanking her well and explore whether she would consider a planned gift, working with gift planning"
+          ],
+          "answer": 3,
+          "why": "Deep, long-term loyalty with modest capacity is a classic profile for bequests and other planned gifts."
+        },
+        {
+          "q": "A prospect with $5 million estimated capacity has never given, has ignored four emails and declined two event invitations. What is the most sensible approach?",
+          "choices": [
+            "Assign him to principal gifts and keep trying indefinitely",
+            "Send a formal proposal to get his attention",
+            "Try a personal introduction through a classmate or faculty member, set a time limit and move on if there is no response",
+            "Remove all his contact information from the database"
+          ],
+          "answer": 2,
+          "why": "A different, personal approach is worth trying, but time-boxing the effort keeps your portfolio focused on prospects with real potential."
+        },
+        {
+          "q": "Which of these is the strongest indicator of inclination?",
+          "choices": [
+            "A home valued at $3 million",
+            "Twelve consecutive years of giving and service on an advisory council",
+            "A senior title at a public company",
+            "Ownership of a vacation property near campus"
+          ],
+          "answer": 1,
+          "why": "Consistent giving and volunteer service are behavioral signs of affinity. The other options are capacity indicators."
+        }
+      ]
+    },
+    {
+      "title": "Reading wealth indicators responsibly",
+      "minutes": 9,
+      "body": "Wealth indicators are public or commercially available data points that suggest a person's financial capacity. They are useful, but they are easy to misread. A responsible fundraiser treats them as clues, cross-checks them and remembers that they describe real people.\n\nCommon indicators include:\n\n- Real estate: property records show ownership and assessed or estimated value. They rarely show mortgages, and a large home does not mean liquid wealth.\n- Securities holdings: insiders at public companies must report their holdings and trades in SEC filings. These can show significant stock wealth, but not the rest of a person's finances or any obligations tied to the shares.\n- Compensation: public company proxy statements disclose pay for top executives. Salary data for others is usually an estimate.\n- Business ownership: private company affiliations, revenue estimates and sales. A founder may be wealthy on paper with little cash until a sale.\n- Philanthropy: gifts listed in other organizations' donor reports, and private foundation tax returns, which are public and show assets and grants.\n- Lifestyle signals: boats, planes and club memberships. These often say more about spending than about capacity to give.\n\nThe best predictor of a large gift is a record of large gifts. A donor who gave $500,000 to a hospital and $250,000 to a museum has shown both capacity and willingness. A donor with a $4 million house and no visible philanthropy has shown neither.\n\nErrors are common. Data vendors frequently mismatch people with common names. If your prospect is Michael Brown, Class of 1997, check that the stock holdings belong to him and not to a Michael Brown in another state with a different middle initial. Confirm age, location and career before trusting a match.\n\nSeveral factors depress real capacity and do not appear in the data: debt, college tuition for several children, care for aging parents, divorce, illness and business risk. This is one reason qualification visits matter; donors often explain their circumstances in conversation.\n\nResponsible practice has a few rules. Use only legitimately available public and licensed information. Record the source and date of each data point so others can judge its reliability. Do not record speculation, rumors or sensitive personal matters. Do not research a person's private life beyond what is relevant to philanthropy. And never repeat research findings to the donor; telling someone you know the value of their stock options is a fast way to lose trust.\n\nFinally, remember that capacity is not a target. A prospect who could give $1 million may reasonably choose to give $50,000.",
+      "takeaways": [
+        "Wealth indicators are clues, not facts; cross-check them and confirm identity matches.",
+        "Past major gifts are a stronger signal than homes, salaries or lifestyle.",
+        "Record sources and dates, avoid sensitive speculation and never reveal research findings to a donor."
+      ],
+      "script": "Wealth data can help you, or mislead you. Property records show what a house is worth, but not the mortgage. SEC filings show stock held by company insiders, but not the rest of their finances. Business ownership can mean wealth on paper and little cash. And boats or club memberships tell you how someone spends, not what they can give. The strongest signal is a history of real gifts to other causes. Watch for errors, too. If your prospect has a common name, confirm the data actually belongs to them. And remember what the data can't show: debt, tuition bills, aging parents, a divorce. That is why you still need to meet people. Use only legitimate sources. Record where each fact came from. Leave out speculation. And never tell a donor what you found. Capacity is a ceiling, not a target.",
+      "questions": [
+        {
+          "q": "A screening shows a prospect named David Lee holds $8 million in stock in a public company. Your David Lee is a 2002 graduate living in Atlanta. What should you do first?",
+          "choices": [
+            "Rate him at $1 million or more immediately",
+            "Confirm that the filing matches your prospect by checking location, age and career",
+            "Ask him about the stock at your first visit",
+            "Assign him to principal gifts"
+          ],
+          "answer": 1,
+          "why": "Common names produce frequent mismatches. Confirm identity before letting the data shape your strategy."
+        },
+        {
+          "q": "During a visit, you want to show a prospect you understand her situation. Which approach is appropriate?",
+          "choices": [
+            "Mention that you know her company stock is worth about $3 million",
+            "Ask about the mortgage on her lake house",
+            "Refer to her recent gift to the art museum, which was listed publicly in its annual report, and ask what drew her to it",
+            "Comment on her husband's salary as listed in a proxy statement"
+          ],
+          "answer": 2,
+          "why": "Asking about a publicly recognized gift invites conversation about her values. Revealing research findings about her finances damages trust."
+        },
+        {
+          "q": "Which data point is the strongest indicator that a prospect could make a $500,000 gift?",
+          "choices": [
+            "A record of a $400,000 gift to another university",
+            "A $2.5 million primary residence",
+            "Membership at a private golf club",
+            "An estimated salary of $350,000"
+          ],
+          "answer": 0,
+          "why": "Past philanthropy at a similar level shows both the capacity and the willingness to give. Other indicators show wealth or spending only."
+        }
+      ]
+    },
+    {
+      "title": "Screening, ratings and working with prospect research",
+      "minutes": 9,
+      "body": "Prospect research and prospect development teams are among a frontline officer's most valuable partners. They find new names, verify capacity, monitor news and maintain the ratings that drive portfolio decisions. Officers who treat researchers as order-takers get thin profiles. Officers who treat them as strategic partners get insight.\n\nStart with the tools. A wealth screening runs your whole database, or a segment of it, against commercial data. It returns estimated capacity, asset matches and often a predictive score. Screening is broad and fast, and error-prone at the individual level. Researchers then review the most promising matches to confirm identity and refine estimates.\n\nMost institutions use a rating scale that groups prospects by estimated five-year capacity. A typical scale might look like this:\n\n- $10 million and above\n- $5 million to $9.9 million\n- $1 million to $4.9 million\n- $500,000 to $999,999\n- $100,000 to $499,999\n- $25,000 to $99,999\n\nMany shops maintain two ratings: a research rating based on data, and an officer or gift officer rating based on what you learn in conversation. When they disagree, discuss why. You may know that the prospect just sold a business; research may know about a family foundation you have not heard of. The best rating reflects both.\n\nResearch teams typically produce several kinds of work:\n\n- Brief profiles: a page summarizing identity, career, estimated capacity and giving history, usually ready within days\n- Full profiles: deeper analysis for top prospects before major asks or meetings with senior leaders\n- Pool or list builds: a set of prospects for a specific purpose, such as engineering alumni in Texas with capacity of $250,000 or more\n- Alerts: news on business sales, promotions, IPOs and obituaries\n\nA good research request is specific. Instead of asking for everything on a prospect, ask a clear question with context and a deadline: \"I am meeting Sarah Kim on March 12 with the dean. She has given $5,000 a year for six years. We may discuss a $250,000 scholarship. Can you confirm her capacity and whether she has made gifts at that level elsewhere? A brief profile by March 5 would be ideal.\"\n\nClose the loop. After meetings, put what you learned in your contact report so researchers can see it. If a donor tells you something that changes capacity, such as a planned retirement or a family business sale, flag it for research. Ratings are only as good as the information flowing back to them.",
+      "takeaways": [
+        "Screenings are broad and fast; researchers confirm and refine individual results.",
+        "Research ratings and officer ratings should inform each other, and disagreements deserve a conversation.",
+        "Make specific research requests with context and a deadline, and feed what you learn back into the CRM."
+      ],
+      "script": "Prospect researchers are your strategic partners. They run wealth screenings across thousands of records, confirm the promising matches, maintain ratings and alert you when a prospect sells a business or gets promoted. Most shops use capacity ranges, like one to five million, or a hundred thousand to half a million. Often there are two ratings. One from research, based on data. One from you, based on conversation. When they disagree, talk about it. You each know things the other doesn't. When you ask for help, be specific. Don't just ask for everything on a prospect. Say who you are meeting, when, what you might discuss, and what question you need answered. Give a deadline. Then close the loop. Put what you learn in your contact reports. Ratings and profiles get better only when information flows both ways.",
+      "questions": [
+        {
+          "q": "Which research request is most likely to produce useful information quickly?",
+          "choices": [
+            "\"Please send me everything you have on Sarah Kim.\"",
+            "\"Can you research my whole portfolio this week?\"",
+            "\"Is Sarah Kim rich?\"",
+            "\"I meet Sarah Kim with the dean on March 12 to discuss a possible $250,000 scholarship. Can you confirm her capacity and any gifts at that level elsewhere by March 5?\""
+          ],
+          "answer": 3,
+          "why": "Specific requests with context and a deadline let researchers focus on what matters and deliver on time."
+        },
+        {
+          "q": "Research rates a prospect at $100,000 to $499,999. During a visit, the prospect mentions he is closing the sale of his manufacturing company next quarter. What should you do?",
+          "choices": [
+            "Record the information in your contact report and flag it for research to review the rating",
+            "Change the rating yourself to $10 million or more",
+            "Keep the information private until the sale closes",
+            "Ask him the sale price at your next visit"
+          ],
+          "answer": 0,
+          "why": "New information from conversations should flow to research so the rating can be updated accurately."
+        },
+        {
+          "q": "A wealth screening returns 1,200 alumni with estimated capacity of $1 million or more. What is the best next step?",
+          "choices": [
+            "Assign all 1,200 to frontline officers immediately",
+            "Have research review and prioritize the top matches, combining capacity with giving and engagement data",
+            "Send all 1,200 a proposal for $1 million",
+            "Ignore the screening, since screenings are unreliable"
+          ],
+          "answer": 1,
+          "why": "Screening results need verification and prioritization. Combining capacity with affinity data produces a manageable, credible list."
+        }
+      ]
+    },
+    {
+      "title": "Portfolio assignment and size",
+      "minutes": 8,
+      "body": "A portfolio is the set of prospects formally assigned to you. Assignment means you are responsible for the strategy, the contact and the next step with each person. It also means others should not approach those prospects without coordinating with you. This system prevents donors from being contacted by five people at once and makes someone accountable for every relationship that matters.\n\nPortfolio size depends on the level of the work. Common ranges:\n\n- Discovery or qualification officers: 150 to 250 prospects, many of them unqualified, with the goal of qualifying or disqualifying quickly\n- Major gift officers: 100 to 150 prospects, mostly qualified\n- Senior and principal gift officers: 40 to 75 prospects, with deeper and longer relationships\n\nBigger is not better. An officer who holds 200 names but makes 140 visits a year will leave many prospects untouched. A rough test: you should be able to have meaningful contact with every assigned prospect at least once or twice a year, and three to six times a year with those closest to a decision.\n\nA healthy portfolio has prospects at different stages so that gifts close steadily over time. For a fictional officer with 120 prospects, a balanced mix might look like this:\n\n- 20 in qualification\n- 55 in cultivation\n- 20 approaching or in solicitation\n- 25 in stewardship after a recent gift\n\nIf 90 of the 120 are in cultivation with no planned asks, this officer will have a weak year no matter how many visits they make. If only five are in qualification, the pipeline will dry up in two years.\n\nMost institutions review portfolios formally once or twice a year, and many managers review them quarterly. Expect conversations about prospects you have not contacted, prospects stuck in a stage for more than 18 months and qualified prospects without a strategy. Come prepared to recommend keeping, moving or releasing each one.\n\nAssignment rules vary. Some shops assign by geography, others by school or program, and many use a mix. When a prospect has strong ties to several areas, the institution usually names a primary officer and lists secondary partners. Learn your institution's clearance process: how to request a prospect, how long a request holds and how disputes are resolved.\n\nReleasing a prospect is not a failure. It frees a name for a colleague who may have a better connection, and it makes your portfolio an honest picture of the work you are doing.",
+      "takeaways": [
+        "Assignment makes you accountable for a prospect's strategy and contact and signals others to coordinate with you.",
+        "Size portfolios so every prospect gets meaningful contact; typical ranges shrink as gift levels rise.",
+        "Keep prospects spread across stages so gifts close steadily and the pipeline stays full."
+      ],
+      "script": "Your portfolio is the list of prospects you are responsible for. Assignment means you own the strategy and the next step, and colleagues should coordinate with you before reaching out. Sizes vary by role. Discovery officers might carry two hundred names. Major gift officers, a hundred or so. Principal gift officers, maybe fifty. But bigger is not better. If you can't reach everyone at least once or twice a year, your portfolio is too large. Balance matters, too. You want some prospects in qualification, most in cultivation, a healthy group approaching an ask, and recent donors in stewardship. If everyone is stuck in cultivation, your year will be weak. If no one is in qualification, your pipeline will dry up. Expect regular reviews. Come ready to keep, move or release each name. Releasing a prospect isn't failure. It is honest portfolio management.",
+      "questions": [
+        {
+          "q": "Your portfolio has 140 prospects. Ninety-five are in cultivation, 6 are approaching solicitation and 4 are in qualification. What is the main risk?",
+          "choices": [
+            "Too many prospects are in stewardship",
+            "The portfolio is too small",
+            "Few gifts are likely to close soon, and the pipeline of new prospects is thin",
+            "There is no risk, since cultivation is the most important stage"
+          ],
+          "answer": 2,
+          "why": "With few prospects near solicitation and few in qualification, both near-term results and future pipeline are at risk."
+        },
+        {
+          "q": "A colleague in the business school wants to invite one of your assigned prospects to a lecture. What is the best response?",
+          "choices": [
+            "Refuse, since the prospect is assigned to you",
+            "Agree, coordinate on timing and messaging, and ask for a debrief afterward",
+            "Let the colleague take the prospect permanently",
+            "Tell the prospect not to attend business school events"
+          ],
+          "answer": 1,
+          "why": "Assignment calls for coordination, not exclusion. Shared engagement can deepen a prospect's ties to the institution."
+        },
+        {
+          "q": "Fifteen prospects in your portfolio have been in cultivation for more than three years with no clear interest in a gift. What should you recommend at your portfolio review?",
+          "choices": [
+            "Keep them all, since they may give someday",
+            "Move them all to solicitation to force a decision",
+            "Delete their records",
+            "Review each one and propose releasing or reclassifying those without realistic prospects"
+          ],
+          "answer": 3,
+          "why": "Long-stalled prospects deserve an honest review. Releasing or reclassifying them keeps the portfolio focused and accurate."
+        }
+      ]
+    },
+    {
+      "title": "Qualification visits and disqualifying well",
+      "minutes": 8,
+      "body": "Qualification answers a simple question: should this person be in a major gift portfolio? To answer it, you need to meet the prospect and learn three things. Is there real interest in the institution? Is a significant gift plausible within a reasonable time? Is the prospect open to a relationship with you or a colleague?\n\nA qualification visit is usually 30 to 60 minutes and lighter than a full discovery conversation. You are listening for signals such as:\n\n- Warm stories about the institution, a professor or a formative experience\n- Questions about current priorities, students or programs\n- Comments about their own philanthropy and what they look for in a cause\n- Life stage clues, such as retirement plans, children finishing college or a business transition\n- Willingness to meet again or to meet someone else at the institution\n\nAfter the visit, decide promptly and record the decision with your reasoning. Common outcomes are qualified, disqualified or a timed deferral, such as revisit in 24 months because the prospect is paying three college tuitions.\n\nDisqualifying is a skill, not a failure. Most qualification efforts end in a no, and that is useful information. Clear reasons for disqualification include:\n\n- No meaningful interest in the institution after a genuine conversation\n- Capacity far below the portfolio threshold once you learn more\n- Philanthropy committed elsewhere, such as a family foundation focused on another cause\n- Explicit request not to be contacted about giving\n- No response after a reasonable number of attempts, often six to eight over several months through different channels\n\nDisqualification should be specific and documented. \"Not interested\" helps no one. \"Warm toward the university but gives primarily to her church and local food bank; prefers to remain an annual donor; revisit only if circumstances change\" helps the next officer, the annual giving team and research.\n\nA disqualified prospect is not removed from the institution's life. They remain alumni, annual donors and event guests. They may also be excellent planned gift prospects even if a current major gift is unlikely.\n\nConsider a fictional discovery officer, Jordan Reyes, who attempted 60 qualifications in a quarter. She completed 34 visits. Of those, 11 were qualified and moved to major gift officers, 17 were disqualified with clear reasons, and 6 were deferred with a revisit date. The remaining 26 never responded and were returned to the annual giving pool. That is a productive quarter: every name has an answer, and the major gift team has 11 new qualified prospects.",
+      "takeaways": [
+        "A qualification visit tests interest, gift potential and openness to a relationship.",
+        "Disqualifying with specific, documented reasons is valuable work that keeps portfolios honest.",
+        "Disqualified prospects stay connected through annual giving, events and possibly planned giving."
+      ],
+      "script": "Qualification answers one question. Should this person be in a major gift portfolio? To find out, you need a visit, usually thirty minutes to an hour. Listen for three things. Do they care about the institution? Is a significant gift plausible in the next few years? And are they open to a relationship? Then decide, and write down why. Here is the part people get wrong. Disqualifying a prospect is not a failure. Most qualification efforts end in a no, and that answer is valuable. But be specific. \"Not interested\" helps no one. \"Loves the university, but gives mostly to her church and wants to stay an annual donor\" helps everyone who comes after you. And disqualified doesn't mean forgotten. They stay alumni, annual donors and event guests, and some will become planned gift donors. Every name deserves a clear answer.",
+      "questions": [
+        {
+          "q": "After a pleasant qualification visit, a prospect says he is paying tuition for three children and cannot consider a significant gift for a few years. What is the best outcome to record?",
+          "choices": [
+            "Disqualified, not interested",
+            "Qualified and ready for a proposal",
+            "Remove from all communications",
+            "Deferred, with his reasoning noted and a revisit date in about two years"
+          ],
+          "answer": 3,
+          "why": "A timed deferral captures real interest and a clear reason for waiting. Disqualifying or soliciting him now would misread the situation."
+        },
+        {
+          "q": "You have tried to reach a prospect seven times over four months by phone, email, letter and through a classmate, with no response. What should you do?",
+          "choices": [
+            "Disqualify her for non-response, document your attempts and return her to the annual giving pool",
+            "Show up at her home unannounced",
+            "Keep her in your portfolio indefinitely",
+            "Send her a proposal by mail"
+          ],
+          "answer": 0,
+          "why": "After a reasonable number of attempts through varied channels, documenting non-response and releasing the prospect is appropriate."
+        },
+        {
+          "q": "Which disqualification note is most useful?",
+          "choices": [
+            "\"Not a prospect.\"",
+            "\"No interest.\"",
+            "\"Enjoys alumni events but directs major philanthropy to her family foundation, which funds animal welfare. Prefers to remain an annual donor at about $1,000. Consider for planned giving outreach.\"",
+            "\"Visited once, did not seem rich.\""
+          ],
+          "answer": 2,
+          "why": "Specific notes explain the reason, preserve the relationship and guide colleagues in annual giving and gift planning."
+        }
+      ]
+    }
+  ]
+}

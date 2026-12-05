@@ -25,7 +25,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
     db.eventNoteVote.findMany({ where: { userId: s.user.id, note: { eventId: id } }, select: { noteId: true } }),
   ]);
   const voted = new Set(myVotes.map((v) => v.noteId));
-  const own = ev.orgId === s.org.id && canEditCampaignData(s.role);
+  const own = s.user.superAdmin;
   const people = presenterList(ev.presenters);
   const full = ev.capacity !== null && count >= ev.capacity;
   const registrants = own ? await db.eventRegistration.findMany({ where: { eventId: id }, include: { user: { select: { name: true } }, org: { select: { name: true } } }, orderBy: { createdAt: "asc" } }) : [];

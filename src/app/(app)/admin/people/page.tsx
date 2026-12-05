@@ -2,7 +2,8 @@ import Link from "next/link";
 import { requireSuperAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ROLE_LABEL } from "@/lib/format";
-import { isStaff, LEVEL_LABEL } from "@/lib/permissions";
+import { isStaff } from "@/lib/permissions";
+import { tierName } from "@/lib/hierarchy";
 import { duration } from "@/lib/usage";
 import { secondsByUser } from "@/lib/usage-data";
 import { LocalTime } from "@/components/LocalTime";
@@ -43,7 +44,7 @@ export default async function AdminPeople({ searchParams }: { searchParams: Prom
                   <tr key={u.id}>
                     <td data-l="Person"><b><Link href={`/admin/people/${u.id}`}>{u.name}</Link></b>{u.isSuperAdmin && <> <span className="pill ok">CC admin</span></>}<br /><span className="small muted">{u.email}</span></td>
                     <td data-l="Organization">{m ? <Link href={`/admin/orgs/${m.org.id}`}>{m.org.name}</Link> : <span className="muted">None</span>}</td>
-                    <td data-l="Role and access">{m ? `${ROLE_LABEL[m.role]}${isStaff(m.role) ? ` · ${LEVEL_LABEL[m.level]}` : ""}` : ""}</td>
+                    <td data-l="Role and access">{m ? `${ROLE_LABEL[m.role]}${isStaff(m.role) ? ` · ${tierName(m.tier)}` : ""}` : ""}</td>
                     <td data-l="Team">{m?.team || <span className="muted">None</span>}</td>
                     <td data-l="7 days" className="num">{duration(week.get(u.id) ?? 0)}</td>
                     <td data-l="30 days" className="num">{duration(month.get(u.id) ?? 0)}</td>

@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { requireFeature, requireSession } from "@/lib/auth";
+import { requireFeature, requireSession, requireSuperAdmin } from "@/lib/auth";
+import { platformOrg } from "@/lib/platform";
 import { parseDateInput } from "@/lib/dates";
 import { POST_KINDS } from "@/lib/format";
 import { canEditCampaignData, canManageTeam } from "@/lib/permissions";
@@ -164,8 +165,11 @@ export async function deleteEpisode(fd: FormData) {
 
 // ---------- live events ----------
 
+/** Only CC admins create live events; they belong to CC's own organization and show on every member's calendar. */
 export async function saveEvent(_: FormState, fd: FormData): Promise<FormState> {
-  const s = await requireFeature("LIVE", canEditCampaignData);
+  await requireSuperAdmin();
+  const cc = await platformOrg();
+  if (!cc) return { error: "Set up The Comprehensive Campaign's own organization first." };
   const r = parse(
     z.object({
       id: z.string().optional(),
@@ -194,21 +198,21 @@ export async function saveEvent(_: FormState, fd: FormData): Promise<FormState> 
     startsAt: new Date(startsAtISO),
     capacity: capacity ? +capacity : null,
     registration: registration === "on",
-    forLeadership: s.org.isPlatform && forLeadership === "on",
+    forLeadership: forLeadership === "on",
   };
   if (id) {
-    const res = await db.liveEvent.updateMany({ where: { id, orgId: s.org.id }, data });
+    const res = await db.liveEvent.updateMany({ where: { id }, data });
     if (!res.count) return { error: "That event no longer exists." };
   } else {
-    await db.liveEvent.create({ data: { ...data, orgId: s.org.id } });
+    await db.liveEvent.create({ data: { ...data, orgId: cc.id } });
   }
   done("/live");
   redirect("/live");
 }
 
 export async function deleteEvent(fd: FormData) {
-  const s = await requireFeature("LIVE", canEditCampaignData);
-  await db.liveEvent.deleteMany({ where: { id: String(fd.get("id")), orgId: s.org.id } });
+  await requireSuperAdmin();
+  await db.liveEvent.deleteMany({ where: { id: String(fd.get("id")) } });
   done("/live");
   redirect("/live");
 }

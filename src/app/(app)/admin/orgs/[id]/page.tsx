@@ -4,10 +4,13 @@ import { requireSuperAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { FEATURES, orgFeatures } from "@/lib/features";
 import { ROLE_LABEL } from "@/lib/format";
-import { isStaff, LEVEL_LABEL } from "@/lib/permissions";
+import { isStaff } from "@/lib/permissions";
+import { TIER_OPTS, tierName } from "@/lib/hierarchy";
+import { TEAMS } from "@/lib/permissions";
+import { Field } from "@/components/Field";
 import { duration } from "@/lib/usage";
 import { secondsByDay, secondsBySection, secondsByUser } from "@/lib/usage-data";
-import { decidePodcast, setCohortOrg, setFeatures, setSuspended } from "../../../../admin-actions";
+import { adminAddPerson, adminRemovePerson, adminRevokeInvite, adminUpdatePerson, decidePodcast, deleteOrg, setCohortOrg, setFeatures, setSuspended } from "../../../../admin-actions";
 import { ActionForm } from "@/components/ActionForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { DayBars, SectionBars } from "@/components/UsageCharts";
@@ -23,12 +26,13 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
     include: { memberships: { include: { user: true }, orderBy: { createdAt: "asc" } }, cohorts: true, campaign: { select: { name: true, goal: true } } },
   });
   if (!org) notFound();
-  const [days, sections, week, month, cohorts] = await Promise.all([
+  const [days, sections, week, month, cohorts, invites] = await Promise.all([
     secondsByDay({ orgId: id }, 30),
     secondsBySection({ orgId: id }, 30),
     secondsByUser({ orgId: id }, 7),
     secondsByUser({ orgId: id }, 30),
     db.cohort.findMany({ orderBy: { name: "asc" } }),
+    db.invite.findMany({ where: { orgId: id, acceptedAt: null, expiresAt: { gt: new Date() } }, orderBy: { createdAt: "desc" } }),
   ]);
   const on = new Set(orgFeatures(org));
   const inCohort = new Set(org.cohorts.map((c) => c.cohortId));
@@ -102,7 +106,7 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
                 {org.memberships.map((m) => (
                   <tr key={m.id}>
                     <td data-l="Person"><b><Link href={`/admin/people/${m.userId}`}>{m.user.name}</Link></b><br /><span className="small muted">{m.title || m.user.email}</span></td>
-                    <td data-l="Role and access">{ROLE_LABEL[m.role]}{isStaff(m.role) ? ` · ${LEVEL_LABEL[m.level]}` : ""}</td>
+                    <td data-l="Role and access">{ROLE_LABEL[m.role]}{isStaff(m.role) ? ` · ${tierName(m.tier)}` : ""}</td>
                     <td data-l="Team">{m.team || <span className="muted">None</span>}</td>
                     <td data-l="7 days" className="num">{duration(week.get(m.userId) ?? 0)}</td>
                     <td data-l="30 days" className="num">{duration(month.get(m.userId) ?? 0)}</td>
@@ -134,6 +138,74 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
             </section>
           </div>
         </div>
+
+        <section className="panel scroll" aria-labelledby="manage" style={{ marginTop: 20 }}>
+          <h2 id="manage" className="sech">Manage professionals</h2>
+          <p className="muted small" style={{ marginBottom: 12 }}>Change anyone&rsquo;s role, tier or team, remove them, or add someone new. Tier decides what they can see.</p>
+          <datalist id="teams">{TEAMS.map((t) => <option key={t} value={t} />)}</datalist>
+          <table className="stack">
+            <thead><tr><th>Person</th><th>Role, tier and team</th><th /></tr></thead>
+            <tbody>
+              {org.memberships.map((m) => (
+                <tr key={m.id}>
+                  <td data-l="Person"><b>{m.user.name}</b><br /><span className="small muted">{m.user.email}</span></td>
+                  <td data-l="Role, tier and team">
+                    <ActionForm action={adminUpdatePerson} submitLabel="Save" className="tools">
+                      <input type="hidden" name="id" value={m.id} />
+                      <select name="role" defaultValue={m.role} aria-label={`Role for ${m.user.name}`} style={{ width: "auto" }}>
+                        {(["OWNER", "ADMIN", "STAFF", "BOARD", "VOLUNTEER"] as const).map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
+                      </select>
+                      <select name="tier" defaultValue={String(m.tier)} aria-label={`Tier for ${m.user.name}`} style={{ width: "auto" }}>
+                        {TIER_OPTS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+                      </select>
+                      <input name="team" defaultValue={m.team} list="teams" aria-label={`Team for ${m.user.name}`} placeholder="Team" style={{ width: "12em" }} />
+                    </ActionForm>
+                  </td>
+                  <td className="acts">
+                    <form action={adminRemovePerson}>
+                      <input type="hidden" name="id" value={m.id} />
+                      <ConfirmButton label="Remove" confirmLabel="Click again to remove" />
+                    </form>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {invites.length > 0 && (
+            <>
+              <h3 style={{ margin: "20px 0 8px" }}>Pending invites</h3>
+              <table className="stack"><tbody>
+                {invites.map((i) => (
+                  <tr key={i.id}>
+                    <td data-l="Email">{i.email}</td>
+                    <td data-l="Role">{ROLE_LABEL[i.role]}{isStaff(i.role) ? ` · Tier ${i.tier}` : ""}{i.team ? ` · ${i.team}` : ""}</td>
+                    <td className="acts"><form action={adminRevokeInvite}><input type="hidden" name="id" value={i.id} /><button className="btn ghost sm">Revoke</button></form></td>
+                  </tr>
+                ))}
+              </tbody></table>
+            </>
+          )}
+          <h3 style={{ margin: "20px 0 8px" }}>Add a professional</h3>
+          <ActionForm action={adminAddPerson} submitLabel="Add to this organization">
+            <input type="hidden" name="orgId" value={org.id} />
+            <Field name="email" label="Work email" type="email" required />
+            <Field name="title" label="Job title" />
+            <Field name="role" label="Role" type="select" defaultValue="STAFF" options={[["ADMIN", "Admin"], ["STAFF", "Staff"], ["BOARD", "Board member"], ["VOLUNTEER", "Volunteer"]]} />
+            <Field name="tier" label="Tier" type="select" defaultValue="3" options={TIER_OPTS} />
+            <label className="field" htmlFor="f_team"><span>Team</span><input id="f_team" name="team" list="teams" placeholder="For example: Major Gifts" /></label>
+          </ActionForm>
+        </section>
+
+        {!org.isPlatform && (
+          <details className="panel danger" style={{ marginTop: 20 }}>
+            <summary>Delete this organization</summary>
+            <p className="muted" style={{ margin: "8px 0 12px" }}>Deletes the organization, its campaign, prospects, gifts, posts and time records for good. People who belong only to this organization lose their accounts. This can&rsquo;t be undone.</p>
+            <ActionForm action={deleteOrg} submitLabel="Delete permanently" className="form one">
+              <input type="hidden" name="id" value={org.id} />
+              <Field name="confirm" label={`Type ${org.name} to confirm`} required autoComplete="off" />
+            </ActionForm>
+          </details>
+        )}
       </div>
     </main>
   );

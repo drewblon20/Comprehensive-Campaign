@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LearnTabs } from "../learn/LearnTabs";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { pct } from "@/lib/campaign";
@@ -10,16 +11,17 @@ export default async function Training() {
   const s = await requireFeature("TRAINING");
   const staff = canEditCampaignData(s.role);
   const courses = await db.course.findMany({
-    where: { orgId: s.org.id },
+    where: { orgId: s.org.id, sort: { lt: 1000 } },
     orderBy: { sort: "asc" },
     include: { lessons: { select: { id: true, completions: { where: { userId: s.user.id }, select: { userId: true } } } } },
   });
   return (
     <main className="band">
       <div className="wrap">
+        <LearnTabs on="training" />
         <div className="vh">
           <div>
-            <h1>Training</h1>
+            <h1>Team courses</h1>
             <p className="muted">Short courses that get board members, volunteers and staff ready to talk about the campaign and make an ask.</p>
           </div>
           {staff && <Link href="/training/new" className="btn">New course</Link>}

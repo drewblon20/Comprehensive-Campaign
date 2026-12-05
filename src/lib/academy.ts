@@ -1,0 +1,53 @@
+import "server-only";
+import { db } from "./db";
+import m1 from "../../prisma/academy/module-01.json";
+import m2 from "../../prisma/academy/module-02.json";
+import m3 from "../../prisma/academy/module-03.json";
+import m4 from "../../prisma/academy/module-04.json";
+import m5 from "../../prisma/academy/module-05.json";
+import m6 from "../../prisma/academy/module-06.json";
+import m7 from "../../prisma/academy/module-07.json";
+import m8 from "../../prisma/academy/module-08.json";
+import m9 from "../../prisma/academy/module-09.json";
+import m10 from "../../prisma/academy/module-10.json";
+
+export type Question = { q: string; choices: string[]; answer: number; why: string };
+type ModuleFile = { number: number; title: string; description: string; lessons: { title: string; minutes: string | number; body: string; takeaways: string[]; script: string; questions: Question[] }[] };
+
+export const MODULES = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10] as unknown as ModuleFile[];
+export const ACADEMY_LESSONS = MODULES.reduce((n, m) => n + m.lessons.length, 0);
+/** Academy courses are the platform organization's courses sorted from 1000. */
+export const ACADEMY_SORT = 1000;
+
+/**
+ * Makes sure the CC Academy exists in the platform organization. Runs on the
+ * first visit to /learn after a deploy (and from the seed), so the program
+ * reaches production without a manual step. Lesson text is refreshed from the
+ * files when they change; completions are kept.
+ */
+export async function ensureAcademy(): Promise<string | null> {
+  const org = await db.organization.findFirst({ where: { isPlatform: true }, orderBy: { createdAt: "asc" }, select: { id: true } });
+  if (!org) return null;
+  const have = await db.lesson.count({ where: { course: { orgId: org.id, sort: { gte: ACADEMY_SORT } } } });
+  if (have === ACADEMY_LESSONS) return org.id;
+  await db.$transaction(
+    async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(424242)`;
+      for (const m of MODULES) {
+        const sort = ACADEMY_SORT + m.number;
+        const existing = await tx.course.findFirst({ where: { orgId: org.id, sort } });
+        const course = existing
+          ? await tx.course.update({ where: { id: existing.id }, data: { title: m.title, description: m.description } })
+          : await tx.course.create({ data: { orgId: org.id, sort, title: m.title, description: m.description } });
+        for (const [i, l] of m.lessons.entries()) {
+          const data = { title: l.title, body: l.body, minutes: Number(l.minutes) || 8, takeaways: l.takeaways, script: l.script, questions: l.questions, sort: i };
+          const found = await tx.lesson.findFirst({ where: { courseId: course.id, sort: i }, select: { id: true } });
+          if (found) await tx.lesson.update({ where: { id: found.id }, data });
+          else await tx.lesson.create({ data: { ...data, courseId: course.id } });
+        }
+      }
+    },
+    { timeout: 60_000 },
+  );
+  return org.id;
+}

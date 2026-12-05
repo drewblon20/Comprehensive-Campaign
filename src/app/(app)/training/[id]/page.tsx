@@ -16,7 +16,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
   const s = await requireFeature("TRAINING");
   const staff = canEditCampaignData(s.role);
   const c = await db.course.findFirst({
-    where: { id, orgId: s.org.id },
+    where: { id, orgId: s.org.id, sort: { lt: 1000 } },
     include: { lessons: { orderBy: { sort: "asc" }, include: { completions: { where: { userId: s.user.id } } } } },
   });
   if (!c) notFound();

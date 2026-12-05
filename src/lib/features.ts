@@ -2,13 +2,16 @@
 export const FEATURES = [
   { key: "PIPELINE", label: "Donor pipeline", hint: "Prospects, stages and portfolios (the CRM add-on)" },
   { key: "GIFTS", label: "Gifts and pledges", hint: "Recording gifts against the campaign" },
+  { key: "STRATEGIST", label: "CRM import and AI strategist", hint: "Import from Raiser's Edge, Salesforce and others; wealth and affinity scores; next-step strategy" },
   { key: "NEWS", label: "Publishing and public page", hint: "News, stories and the public campaign page" },
-  { key: "LIVE", label: "Own live events", hint: "Hosting their own streams (CC events are always visible)" },
+  { key: "LIVE", label: "Live calendar and conversations", hint: "CC live events, registration, and video conversations with other professionals" },
   { key: "PODCAST", label: "Own podcast", hint: "Their own podcast studio; needs CC approval" },
-  { key: "TRAINING", label: "Training", hint: "Courses and lessons for their team" },
+  { key: "ACADEMY", label: "CC Academy", hint: "The 60-lesson fundraising program with knowledge checks" },
+  { key: "TRAINING", label: "Team courses", hint: "Their own courses and lessons for their team" },
+  { key: "JOBS", label: "Jobs board", hint: "Advancement and nonprofit openings from across the web" },
   { key: "COMMUNITY", label: "Community", hint: "Discussion groups and daily questions" },
   { key: "LEADERSHIP", label: "Leadership page", hint: "Executive summary and team activity" },
-  { key: "SIMULATOR", label: "Donor meeting simulator", hint: "AI practice meetings (coming soon)" },
+  { key: "SIMULATOR", label: "Donor meeting simulator", hint: "Practice conversations with a donor you build, scored with feedback" },
 ] as const;
 
 export type Feature = (typeof FEATURES)[number]["key"];

@@ -1,0 +1,112 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { requireFeature } from "@/lib/auth";
+import { aiEnabled, askClaude } from "@/lib/ai";
+import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, PERSONALITIES, PRESETS, PURPOSES, practiceReply, ruleFeedback, type Feedback, type Line, type Persona } from "@/lib/simulator";
+import type { FormState } from "./actions";
+
+const MAX_TURNS = 40;
+
+const PersonaSchema = z.object({
+  name: z.string().trim().min(2, "Give the donor a name.").max(80),
+  age: z.preprocess((v) => (v === "" || v == null ? null : v), z.coerce.number().int().min(18).max(110).nullable()),
+  location: z.string().trim().max(80),
+  occupation: z.string().trim().max(160),
+  connection: z.string().trim().max(300),
+  givingHistory: z.string().trim().max(400),
+  largestGift: z.preprocess((v) => (v === "" || v == null ? 0 : String(v).replace(/[$,]/g, "")), z.coerce.number().min(0).max(1e10)),
+  capacity: z.string().trim().max(160),
+  interactions: z.string().trim().max(600),
+  interests: z.string().trim().max(300),
+  family: z.string().trim().max(200),
+  objections: z.string().trim().max(400),
+  purpose: z.enum(PURPOSES.map((p) => p[0]) as [Persona["purpose"], ...Persona["purpose"][]]),
+  askAmount: z.preprocess((v) => (v === "" || v == null ? 0 : String(v).replace(/[$,]/g, "")), z.coerce.number().min(0).max(1e10)),
+  designation: z.string().trim().max(200),
+  personality: z.enum(PERSONALITIES.map((p) => p[0]) as [Persona["personality"], ...Persona["personality"][]]),
+  difficulty: z.enum(["easy", "realistic", "tough"]),
+});
+
+async function start(persona: Persona) {
+  const s = await requireFeature("SIMULATOR");
+  const today = await db.simSession.count({ where: { userId: s.user.id, createdAt: { gte: new Date(Date.now() - 86_400_000) } } });
+  if (today >= 20) return { error: "You've started 20 practice meetings today. Come back tomorrow." };
+  const sim = await db.simSession.create({ data: { persona, engine: aiEnabled() ? "ai" : "practice", userId: s.user.id, orgId: s.org.id } });
+  redirect(`/simulator/${sim.id}`);
+}
+
+export async function buildDonor(_: FormState, fd: FormData): Promise<FormState> {
+  const r = PersonaSchema.safeParse(Object.fromEntries(fd));
+  if (!r.success) return { error: r.error.issues[0]?.message ?? "Check the form." };
+  return start(r.data);
+}
+
+export async function startPreset(fd: FormData) {
+  const p = PRESETS.find((x) => x.key === fd.get("preset"));
+  if (p) await start(p.p);
+}
+
+async function own(id: string) {
+  const s = await requireFeature("SIMULATOR");
+  const sim = await db.simSession.findFirst({ where: { id, userId: s.user.id } });
+  return sim;
+}
+
+/** One exchange: the professional speaks, the donor answers. */
+export async function simSay(id: string, text: string): Promise<{ reply?: string; error?: string }> {
+  const sim = await own(id);
+  if (!sim) return { error: "This practice meeting wasn't found." };
+  if (sim.endedAt) return { error: "This meeting has ended. Start a new one to keep practising." };
+  const said = text.trim().slice(0, 1500);
+  if (!said) return { error: "Say something first." };
+  const persona = sim.persona as Persona;
+  const lines = sim.transcript as Line[];
+  if (lines.filter((l) => l.role === "you").length >= MAX_TURNS) return { error: `That's ${MAX_TURNS} exchanges. End the meeting to get your feedback.` };
+  let reply: string | null = null;
+  if (sim.engine === "ai") {
+    reply = await askClaude({
+      system: donorSystemPrompt(persona),
+      effort: "low",
+      maxTokens: 1200,
+      messages: [...lines, { role: "you", text: said }].map((l) => ({ role: l.role === "you" ? "user" : "assistant", content: l.text })),
+    });
+  }
+  reply ??= practiceReply(persona, lines, said);
+  await db.simSession.update({ where: { id }, data: { transcript: [...lines, { role: "you", text: said }, { role: "donor", text: reply }] } });
+  return { reply };
+}
+
+/** Ends the meeting and scores it. */
+export async function endSim(fd: FormData) {
+  const id = String(fd.get("id") ?? "");
+  const sim = await own(id);
+  if (!sim || sim.endedAt) redirect(`/simulator/${id}`);
+  const persona = sim.persona as Persona;
+  const lines = sim.transcript as Line[];
+  let fb: Feedback | null = null;
+  if (sim.engine === "ai" && lines.length >= 2) {
+    const purpose = PURPOSES.find((x) => x[0] === persona.purpose)?.[1];
+    const text = await askClaude({
+      system: COACH_SYSTEM,
+      effort: "medium",
+      maxTokens: 6000,
+      schema: FEEDBACK_SCHEMA,
+      messages: [{ role: "user", content: `Meeting purpose: ${purpose}${persona.askAmount ? `; target ask $${persona.askAmount.toLocaleString("en-US")} for ${persona.designation}` : ""}.\nDonor brief: ${persona.name}, ${persona.occupation}; ${persona.givingHistory}; cares about ${persona.interests}; concerns: ${persona.objections}; difficulty ${persona.difficulty}.\n\nTranscript:\n${lines.map((l) => `${l.role === "you" ? "PROFESSIONAL" : "DONOR"}: ${l.text}`).join("\n")}` }],
+    });
+    try { if (text) fb = JSON.parse(text) as Feedback; } catch { fb = null; }
+  }
+  fb ??= ruleFeedback(persona, lines);
+  fb.score = Math.max(0, Math.min(100, Math.round(fb.score)));
+  await db.simSession.update({ where: { id }, data: { endedAt: new Date(), score: fb.score, feedback: fb } });
+  revalidatePath("/simulator");
+  redirect(`/simulator/${id}`);
+}
+
+export async function practiceAgain(fd: FormData) {
+  const sim = await own(String(fd.get("id") ?? ""));
+  if (sim) await start(sim.persona as Persona);
+}

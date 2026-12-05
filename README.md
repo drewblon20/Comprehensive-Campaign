@@ -13,7 +13,7 @@ A fundraising platform for nonprofits running a comprehensive campaign: one goal
 - **Leadership.** For executives: campaign progress, portfolios by gift officer, time spent per person and team, training completion, community participation and CC leadership briefings.
 - **Feed.** Tabs for everything, your organization's timeline, sector news (with article pictures) and posts shared by other nonprofits. Anyone can share a link, story or video with every subscriber, and comment under news stories and shared posts.
 - **Podcast.** Every subscriber hears The Comprehensive Campaign's own podcast. An organization can request its own studio; once a CC admin turns it on, it records in the browser or uploads files (Vercel Blob) and publishes an RSS feed for Apple Podcasts and Spotify.
-- **News and publications.** News, donor stories, publications, insights and strategy notes, as drafts or published.
+- **Publications.** News, donor stories, publications, insights and strategy notes, as drafts or published.
 - **Live events.** Streams embedded on the page, with registration and capacity, format (webinar, panel, discussion, workshop, fireside chat, office hours), who it is for, presenters, length, and a plus/delta board where attendees post and vote on what worked, what to change, ideas and questions. CC's own events are shown to every subscriber.
 - **Training.** Courses with lessons, optional video, and per-person progress.
 - **Community.** Discussion groups shared by every subscribing organization (campaigns, higher education, large nonprofits, small shops, marketing, planned giving, major gifts, annual and digital giving, boards, grants). A new question is posted automatically every day and shown at the top of the Feed.
@@ -22,6 +22,12 @@ A fundraising platform for nonprofits running a comprehensive campaign: one goal
 - **Time tracking.** While someone is active, the browser reports once a minute which section they are in; nothing else is recorded.
 - **Sector news.** Headlines about nonprofits gathered from public news feeds (RSS) several times a day, sorted by topic. Only the headline, a short excerpt and the link are stored; readers go to the publisher. After every six outside links comes a tip or post of our own (`src/lib/desk.ts`).
 - **Public campaign page** at `/c/<address>`: progress, priorities, published news, episodes and public events. Donor names and team updates are never shown.
+- **Advancement tiers.** Eight tiers from Support and Operations (1) to Cabinet (8), and functional areas (major gifts, principal gifts, gift planning, CFR, annual giving, alumni relations, advancement services and more), explained at `/roles`. The approved tier decides what each person sees.
+- **CRM import and AI strategist** (`/strategy`). Upload a CSV exported from Raiser's Edge NXT, Salesforce NPSP, Bloomerang, DonorPerfect, Virtuous, Neon or a spreadsheet; columns are recognised automatically and re-imports update by CRM ID. Every prospect gets an affinity score (explained point by point), a capacity estimate (screened or from giving), a segment, a suggested ask, the right asker and a next move. A campaign brief is written by Claude when `ANTHROPIC_API_KEY` is set (donor names are replaced by codes before sending), or from the rules otherwise.
+- **CC Academy** (`/learn`). 60 lessons in 10 modules, each with takeaways, a video script and a three-question scenario knowledge check; best scores and progress per person. Loaded from `prisma/academy/*.json` on first visit.
+- **Donor meeting simulator** (`/simulator`). Build any donor (age, location, giving, past interactions, purpose, personality, objections, difficulty) or pick a ready-made one, then talk by typing or voice. Claude plays the donor and scores the meeting when a key is set; otherwise a built-in practice donor and rubric are used. A video avatar (Tavus or HeyGen) can plug into the panel on the left.
+- **Live calendar and conversations.** Only CC admins schedule live events; every member sees them on a month calendar. Members open to conversations can be asked for a video call (Jitsi room links) on any topic, from learning the field to teaching it.
+- **Jobs** (`/jobs`). Advancement and nonprofit openings gathered daily from public job feeds, plus jobs posted by members.
 - **Seats.** Plans limit staff seats (Starter: 2). Prices are not shown in the app yet.
 
 ## Run it locally
@@ -51,8 +57,9 @@ npm run build               # production build
 3. Set `APP_URL` (your site's address) and `BILLING_TEST_MODE` (`true` until Stripe is connected).
 4. Connect a Vercel Blob store to the project for podcast recordings (it sets `BLOB_READ_WRITE_TOKEN`).
 5. Set `CRON_SECRET` to a long random value. Vercel uses it to call the daily job (`/api/cron/daily`, scheduled in `vercel.json`) that posts the day's question and refreshes Sector news.
-6. Deploy. To load the demo organization, CC's own podcast and events and a sample private group, set `SEED_DEMO=true` for one deploy and then remove it. Add `SUPERADMIN_EMAIL` and `SUPERADMIN_PASSWORD` (12+ characters) to the same deploy to create a CC admin login; remove both afterwards.
-7. The `vercel-build` script applies database migrations before each build (`scripts/migrate.mjs`). A database first created with `prisma db push` is marked as already having the initial migration.
+6. Optional: set `ANTHROPIC_API_KEY` to turn on the AI strategist and AI donor (and `CLAUDE_MODEL` to choose the model; it defaults to `claude-opus-5-5`, and `claude-haiku-5-5` costs far less).
+7. Deploy. To load the demo organization, CC's own podcast and events a sample private group and three sample schools on different plans, set `SEED_DEMO=true` for one deploy and then remove it. Add `SUPERADMIN_EMAIL` and `SUPERADMIN_PASSWORD` (12+ characters) to the same deploy to create a CC admin login; remove both afterwards.
+8. The `vercel-build` script applies database migrations before each build (`scripts/migrate.mjs`). A database first created with `prisma db push` is marked as already having the initial migration.
 
 To change the database: edit `prisma/schema.prisma`, run `npm run db:migrate:dev -- --name what-changed`, and commit the new folder in `prisma/migrations`.
 

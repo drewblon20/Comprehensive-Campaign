@@ -1,57 +1,61 @@
 import Link from "next/link";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { canEditCampaignData } from "@/lib/permissions";
 import { visibleEvents } from "@/lib/live-access";
 import { Stage } from "./Stage";
 import { EventCard } from "./EventCard";
+import { Calendar, type CalItem } from "./Calendar";
+import { LiveTabs } from "./LiveTabs";
 
 export const metadata = { title: "Live" };
 
 export default async function Live() {
-  const s = await requireSession();
-  const host = s.org.features.includes("LIVE") && canEditCampaignData(s.role);
-  const rows = await db.liveEvent.findMany({
-    where: visibleEvents(s),
-    orderBy: { startsAt: "asc" },
-    include: { org: { select: { name: true, isPlatform: true } }, _count: { select: { registrations: true } }, registrations: { where: { userId: s.user.id }, select: { userId: true } } },
-  });
+  const s = await requireFeature("LIVE");
+  const since = new Date(Date.now() - 120 * 86_400_000);
+  const [rows, talks] = await Promise.all([
+    db.liveEvent.findMany({
+      where: visibleEvents(s),
+      orderBy: { startsAt: "asc" },
+      include: { org: { select: { name: true, isPlatform: true } }, _count: { select: { registrations: true } }, registrations: { where: { userId: s.user.id }, select: { userId: true } } },
+    }),
+    db.meeting.findMany({
+      where: { status: "ACCEPTED", scheduledAt: { gte: since }, OR: [{ openToAll: true }, { hostId: s.user.id }, { requesterId: s.user.id }] },
+      select: { id: true, topic: true, scheduledAt: true, hostId: true, requesterId: true },
+    }),
+  ]);
   const events = rows.map((e) => ({ ...e, goal: Number(e.goal), raised: Number(e.raised), registered: e.registrations.length > 0 }));
   const now = Date.now();
   const featured =
     events.find((e) => e.status === "LIVE") ??
     events.find((e) => e.status === "SCHEDULED" && e.startsAt.getTime() > now - 3 * 3600_000) ??
     [...events].reverse().find((e) => e.status === "REPLAY");
-  const upcoming = (list: typeof events) => list.filter((e) => e.status !== "REPLAY");
-  const cc = events.filter((e) => e.org.isPlatform && !s.org.isPlatform);
-  const mine = events.filter((e) => !e.org.isPlatform || s.org.isPlatform);
+  const upcoming = events.filter((e) => e.status !== "REPLAY");
   const replays = events.filter((e) => e.status === "REPLAY").reverse();
+  const items: CalItem[] = [
+    ...events.map((e): CalItem => ({ id: "e" + e.id, title: e.title, iso: e.startsAt.toISOString(), href: `/live/e/${e.id}`, kind: e.forLeadership ? "leadership" : "event" })),
+    ...talks.map((m): CalItem => ({ id: "m" + m.id, title: m.topic, iso: m.scheduledAt!.toISOString(), href: `/meet/${m.id}`, kind: m.hostId === s.user.id || m.requesterId === s.user.id ? "mine" : "talk" })),
+  ];
   return (
     <main className="band">
       <div className="wrap">
         <div className="vh">
           <div>
             <h1>Live</h1>
-            <p className="muted">Live sessions from The Comprehensive Campaign and your own streams: register, watch, and leave plus/delta notes for the presenters.</p>
+            <p className="muted">Every live session from The Comprehensive Campaign, open to all members: register, watch, and leave plus/delta notes for the presenters. Your video conversations are on the calendar too.</p>
           </div>
-          {host && <Link href="/live/new" className="btn">Schedule an event</Link>}
+          {s.user.superAdmin && <Link href="/live/new" className="btn">Schedule an event</Link>}
         </div>
+        <LiveTabs on="live" />
+        <Calendar items={items} />
         {featured && (
           <div style={{ marginBottom: 24 }}>
-            <Stage ev={featured} />
+            <Stage ev={featured} publicView={!s.user.superAdmin} />
             <p className="small" style={{ marginTop: 8 }}><Link href={`/live/e/${featured.id}`}>Details, registration and notes →</Link></p>
           </div>
         )}
-        {cc.length > 0 && (
-          <section aria-labelledby="cc" style={{ marginBottom: 28 }}>
-            <h2 id="cc" className="teamh">From The Comprehensive Campaign</h2>
-            <div className="cards">{upcoming(cc).map((e) => <EventCard key={e.id} e={e} />)}</div>
-            {!upcoming(cc).length && <p className="muted">No upcoming sessions. Replays are below.</p>}
-          </section>
-        )}
-        <section aria-labelledby="own" style={{ marginBottom: 28 }}>
-          <h2 id="own" className="teamh">{s.org.isPlatform ? "CC events" : `${s.org.name} events`}</h2>
-          {upcoming(mine).length ? <div className="cards">{upcoming(mine).map((e) => <EventCard key={e.id} e={e} />)}</div> : <p className="empty panel">No upcoming events.{host ? " Schedule your first one." : ""}</p>}
+        <section aria-labelledby="up" style={{ marginBottom: 28 }}>
+          <h2 id="up" className="teamh">Coming up</h2>
+          {upcoming.length ? <div className="cards">{upcoming.map((e) => <EventCard key={e.id} e={e} />)}</div> : <p className="empty panel">No upcoming events yet.</p>}
         </section>
         {replays.length > 0 && (
           <section aria-labelledby="rp">

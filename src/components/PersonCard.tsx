@@ -1,7 +1,8 @@
 import Link from "next/link";
-import type { Level, Role } from "@prisma/client";
+import type { Role } from "@prisma/client";
 import { initials, ROLE_LABEL } from "@/lib/format";
-import { isStaff, LEVEL_LABEL } from "@/lib/permissions";
+import { isStaff } from "@/lib/permissions";
+import { tierName } from "@/lib/hierarchy";
 
 export type Person = {
   userId: string;
@@ -9,13 +10,13 @@ export type Person = {
   title: string;
   team: string;
   role: Role;
-  seniority: Level | null;
+  tier: number;
   yearsExperience: number | null;
   credentials: string;
 };
 
 /** Seniority shown on profiles: what the person entered, or their role for board and volunteers. */
-export const seniorityText = (p: Pick<Person, "role" | "seniority">) => (isStaff(p.role) ? (p.seniority ? LEVEL_LABEL[p.seniority] : "") : ROLE_LABEL[p.role]);
+export const seniorityText = (p: Pick<Person, "role" | "tier">) => (isStaff(p.role) ? tierName(p.tier) : ROLE_LABEL[p.role]);
 
 export function PersonCard({ p, href = `/people/${p.userId}` }: { p: Person; href?: string }) {
   return (
@@ -34,12 +35,12 @@ export function PersonCard({ p, href = `/people/${p.userId}` }: { p: Person; hre
 }
 
 export const personSelect = {
-  userId: true, title: true, team: true, role: true, seniority: true,
+  userId: true, title: true, team: true, role: true, tier: true,
   user: { select: { name: true, yearsExperience: true, credentials: true } },
 } as const;
 
-export function toPerson(m: { userId: string; title: string; team: string; role: Role; seniority: Level | null; user: { name: string; yearsExperience: number | null; credentials: string } }): Person {
-  return { userId: m.userId, name: m.user.name, title: m.title, team: m.team, role: m.role, seniority: m.seniority, yearsExperience: m.user.yearsExperience, credentials: m.user.credentials };
+export function toPerson(m: { userId: string; title: string; team: string; role: Role; tier: number; user: { name: string; yearsExperience: number | null; credentials: string } }): Person {
+  return { userId: m.userId, name: m.user.name, title: m.title, team: m.team, role: m.role, tier: m.tier, yearsExperience: m.user.yearsExperience, credentials: m.user.credentials };
 }
 
 const TEAM_ORDER = ["Leadership"];

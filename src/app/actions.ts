@@ -1,5 +1,6 @@
 "use server";
 
+import { tierLevel } from "@/lib/hierarchy";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -82,7 +83,7 @@ export async function signup(_: FormState, fd: FormData): Promise<FormState> {
   const { user, org } = await db.$transaction(async (tx) => {
     const org = await tx.organization.create({ data: { name: orgName } });
     const user = await tx.user.create({ data: { name, email: em, passwordHash } });
-    await tx.membership.create({ data: { userId: user.id, orgId: org.id, role: "OWNER", level: "EXECUTIVE", team: "Leadership" } });
+    await tx.membership.create({ data: { userId: user.id, orgId: org.id, role: "OWNER", level: "EXECUTIVE", tier: 8, team: "Leadership" } });
     await tx.campaign.create({
       data: {
         orgId: org.id,
@@ -258,9 +259,9 @@ const ROLES = ["ADMIN", "STAFF", "BOARD", "VOLUNTEER"] as const;
 
 export async function createInvite(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireSession(canManageTeam);
-  const r = parse(z.object({ email, role: z.enum(ROLES), level: z.enum(["EXECUTIVE", "DIRECTOR", "OFFICER", "ASSOCIATE"]).default("OFFICER"), team: z.string().trim().max(80).default("") }), fd);
+  const r = parse(z.object({ email, role: z.enum(ROLES), tier: z.coerce.number().int().min(1).max(8).default(3), team: z.string().trim().max(80).default("") }), fd);
   if ("error" in r) return r;
-  const { email: em, role, level, team } = r.data;
+  const { email: em, role, tier, team } = r.data;
   const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { emailDomain: true } });
   const domains = org.emailDomain.split(",").map((d) => d.trim().toLowerCase().replace(/^@/, "")).filter(Boolean);
   if (domains.length && isStaff(role) && !domains.some((d) => em.endsWith("@" + d))) {
@@ -276,7 +277,7 @@ export async function createInvite(_: FormState, fd: FormData): Promise<FormStat
   const token = newToken();
   await db.invite.deleteMany({ where: { orgId: s.org.id, email: em, acceptedAt: null } });
   await db.invite.create({
-    data: { orgId: s.org.id, email: em, role, level: isStaff(role) ? level : "ASSOCIATE", team, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 14 * 86_400_000) },
+    data: { orgId: s.org.id, email: em, role, tier: isStaff(role) ? tier : 1, level: isStaff(role) ? tierLevel(tier) : "ASSOCIATE", team, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 14 * 86_400_000) },
   });
   revalidatePath("/team");
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -335,7 +336,7 @@ export async function acceptInvite(_: FormState, fd: FormData): Promise<FormStat
   await db.$transaction([
     db.membership.upsert({
       where: { userId_orgId: { userId, orgId: invite.orgId } },
-      create: { userId, orgId: invite.orgId, role: invite.role, level: invite.level, team: invite.team },
+      create: { userId, orgId: invite.orgId, role: invite.role, level: invite.level, tier: invite.tier, team: invite.team },
       update: {},
     }),
     db.invite.update({ where: { id: invite.id }, data: { acceptedAt: new Date() } }),

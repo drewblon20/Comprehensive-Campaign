@@ -12,7 +12,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
   const s = await requireSession();
   const ms = await db.membership.findMany({ where: { userId: id }, include: { user: true, org: { select: { id: true, name: true, slug: true, rosterPublic: true } } } });
   // Visible to teammates, to everyone if the organization's roster is public, and to CC admins.
-  const m = ms.find((x) => x.orgId === s.org.id) ?? ms.find((x) => x.org.rosterPublic) ?? (s.user.superAdmin ? ms[0] : undefined);
+  const m = ms.find((x) => x.orgId === s.org.id) ?? ms.find((x) => x.org.rosterPublic) ?? (s.user.superAdmin || ms[0]?.user.openToTalk ? ms[0] : undefined);
   if (!m) notFound();
   const own = m.orgId === s.org.id;
   return (
@@ -32,8 +32,10 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
           {m.team && <div><dt>Team</dt><dd>{m.team}</dd></div>}
           {own && <div><dt>Email</dt><dd><a href={`mailto:${m.user.email}`}>{m.user.email}</a></dd></div>}
         </dl>
+        {m.user.talkTopics && <p className="pmeta small" style={{ marginBottom: 12 }}>{m.user.talkTopics.split(",").map((t) => t.trim()).filter(Boolean).map((t) => <span key={t} className="tag">{t}</span>)}</p>}
         {m.user.bio && <div className="prose">{m.user.bio.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}</div>}
         {m.userId === s.user.id && <Link href="/profile" className="btn ghost">Edit your profile</Link>}
+        {m.userId !== s.user.id && m.user.openToTalk && s.org.features.includes("LIVE") && <Link href={`/meet/request/${m.userId}`} className="btn">Request a conversation</Link>}
       </div>
     </main>
   );

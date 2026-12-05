@@ -1,0 +1,283 @@
+{
+  "number": 2,
+  "title": "The advancement profession",
+  "description": "How advancement offices are structured, what each functional area does, how to partner with academic leaders, the ethical rules that govern the work, and how performance and time are managed.",
+  "lessons": [
+    {
+      "title": "How an advancement office is organized",
+      "minutes": 9,
+      "body": "Titles in advancement are notoriously inconsistent. A director at one university does the same work as an associate director at another, and a senior director at a hospital foundation may manage a team of ten or none at all. What stays fairly constant is the shape of the ladder. Knowing it helps you understand who decides what, who you report to and where your career can go.\n\nHere is a typical structure at a mid-sized or large institution, from the ground up:\n\n- Support and operations: gift processing, data entry, event coordination, administrative support and stewardship assistants. These roles keep the machine running and are often where people first learn the CRM.\n- Entry frontline: titles like assistant director or associate director of development, or discovery officer. Portfolios often hold 150 to 200 prospects, with gifts typically in the $25,000 to $100,000 range. Much of the work is qualifying new names.\n- Mid-level frontline: director of development. Portfolios of 100 to 125 prospects, gifts of $100,000 to $1 million, more solicitations and more complex proposals.\n- Senior frontline and directors: senior or executive directors and principal gifts officers. Smaller portfolios of 50 to 75 prospects, gifts of $1 million and up, and sometimes supervision of other officers.\n- Unit leaders: the head of development for a college, hospital or program. They manage a team, set the unit's goals and serve as the dean's or director's main advancement partner.\n- Associate vice presidents: each oversees a cluster, such as all college development, central development programs, alumni relations or advancement services.\n- Senior associate vice president or deputy: runs the day-to-day operation, often directs the campaign and steps in for the vice president.\n- Vice president or chief advancement officer: sits on the president's cabinet, sets strategy, works with the board and personally manages relationships with a handful of the institution's top donors.\n\nTwo reporting lines often run at once. A college development officer may report to the college's unit leader for daily work and to central advancement for policy and performance standards. This is sometimes called a matrix or hybrid model. It can feel confusing, but it gives you both a close partner in the school and a professional home in central advancement.\n\nSmaller shops compress the ladder. A community college foundation with five staff may have one person handling annual giving, events and the database, while the executive director carries the top 40 prospects personally. The functions are the same; fewer people cover them.\n\nWhen you join an organization, draw its chart for yourself. Note who sets your goals, who approves proposals and who owns relationships with the donors you are likely to meet.",
+      "takeaways": [
+        "Titles vary widely, but the ladder runs from support roles through frontline levels to unit leaders, AVPs and the chief advancement officer.",
+        "Portfolio size shrinks and gift size grows as frontline officers move up.",
+        "Many officers report both to a school or unit and to central advancement, so learn who sets your goals and approves your work."
+      ],
+      "script": "Advancement titles are confusing. A director in one place is an associate director somewhere else. So focus on the shape of the ladder instead. At the base are support and operations staff, who process gifts, run events and keep the data clean. Entry-level gift officers carry large portfolios and spend much of their time qualifying new prospects. Mid-level directors handle gifts up to about a million dollars. Senior officers and principal gifts staff carry smaller portfolios with much larger gifts. Above them are unit leaders, associate vice presidents, a deputy who runs daily operations, and the vice president, who sits on the president's cabinet. Many officers report both to a school and to central advancement. That can feel messy. So when you start a new job, sketch the chart yourself. Know who sets your goals, who approves your proposals and who owns each relationship.",
+      "questions": [
+        {
+          "q": "You are a new development officer in the law school. Your dean wants you to focus on a building project, while central advancement has set you a goal of 150 visits focused on scholarships. What is the best first step?",
+          "choices": [
+            "Follow the dean, since she is closest to the work",
+            "Follow central advancement, since it sets performance standards",
+            "Raise the conflict with your unit leader so the priorities can be reconciled",
+            "Split your time evenly without telling either side"
+          ],
+          "answer": 2,
+          "why": "In a matrix structure, the unit leader is responsible for aligning school and central priorities. Escalating openly is better than choosing a side quietly."
+        },
+        {
+          "q": "Which role is most likely to carry a portfolio of about 60 prospects rated at $1 million or more?",
+          "choices": [
+            "A senior director or principal gifts officer",
+            "An assistant director of annual giving",
+            "A discovery officer",
+            "A gift processing coordinator"
+          ],
+          "answer": 0,
+          "why": "Senior frontline officers typically manage smaller portfolios of high-capacity prospects. Discovery and entry roles carry larger portfolios at lower gift levels."
+        },
+        {
+          "q": "At a five-person community college foundation, who is most likely to personally manage the top 40 prospects?",
+          "choices": [
+            "A part-time events coordinator",
+            "The annual giving manager",
+            "A contracted prospect researcher",
+            "The executive director"
+          ],
+          "answer": 3,
+          "why": "In small shops the leader usually carries the top relationships personally, combining unit leader and senior frontline roles."
+        }
+      ]
+    },
+    {
+      "title": "The functional areas of advancement",
+      "minutes": 9,
+      "body": "Advancement is a team sport, and most significant gifts touch several departments before they close. A frontline officer who knows what each area does, and when to bring it in, will close more gifts and make fewer mistakes.\n\nPrincipal gifts. A small team that manages relationships with the institution's very largest prospects, often those capable of $5 million or more. They work closely with the president and the board, and they coordinate strategy so a top donor is not approached by five schools at once.\n\nGift planning. Specialists in bequests, charitable gift annuities, charitable remainder trusts, retirement account designations and gifts of real estate, closely held stock or other complex assets. They understand tax rules and estate planning and can talk with a donor's attorney or financial advisor. Bring them in early when a donor mentions estate plans, appreciated assets, a business sale or concerns about income in retirement.\n\nCorporate and foundation relations. Staff who manage relationships with companies and private foundations. These gifts follow different rules: foundations publish guidelines and deadlines, corporations look for alignment with business interests such as recruiting or research partnerships, and both expect formal proposals and reports. If your alumnus runs a family foundation, coordinate with this office.\n\nAnnual giving. The team responsible for broad-based giving through mail, email, phone, digital campaigns, giving days and leadership giving societies. They manage the pipeline of thousands of donors from which major gift prospects emerge, and they often identify promising names through upgrade patterns.\n\nAlumni relations. Programs that keep graduates connected through events, reunions, regional clubs, career services and volunteer roles. Alumni relations staff often know who attends, who volunteers and who is enthusiastic, which is valuable affinity information.\n\nAdvancement services and prospect development. The infrastructure behind everything else:\n\n- Gift processing, receipting and gift accounting\n- Database management and data integrity\n- Prospect research, wealth screening and profiles\n- Prospect management, including assignments and clearance\n- Reporting and analytics\n\nA typical gift shows how these fit together. Prospect research flags Maria Chen, a 1988 graduate, after a screening. Alumni relations confirms she has chaired her reunion committee twice. You qualify her, and over 18 months she commits $400,000: $250,000 in appreciated stock now and $150,000 through her IRA beneficiary designation. Gift planning drafts the documentation, gift processing handles the stock transfer and annual giving updates her society membership. Six departments, one donor.",
+      "takeaways": [
+        "Principal gifts, gift planning, corporate and foundation relations, annual giving, alumni relations and advancement services each play distinct roles.",
+        "Bring gift planning in early when donors mention estates, complex assets or retirement income.",
+        "Prospect management and clearance rules keep departments from approaching the same donor without coordination."
+      ],
+      "script": "No major gift closes on one person's effort. Principal gifts officers manage the largest prospects alongside the president. Gift planners handle bequests, annuities, trusts and complicated assets like real estate or private company stock. Corporate and foundation relations staff manage companies and foundations, which have their own rules and deadlines. Annual giving builds the broad base of donors, and that base is where most major prospects come from. Alumni relations knows who shows up, who volunteers and who cares. And advancement services keeps it all running: gift processing, the database, prospect research and prospect management. Here is a typical gift. Research flags an alumna. Alumni relations confirms she chaired her reunion. You qualify her. She commits stock now and an IRA designation later. Gift planning writes it up, gift processing transfers the stock. Six teams, one donor. Know who to call, and call them early.",
+      "questions": [
+        {
+          "q": "During a cultivation visit, a donor mentions he owns farmland that has appreciated significantly and wonders if it could support a scholarship. What should you do next?",
+          "choices": [
+            "Tell him land gifts are too complicated and suggest cash instead",
+            "Prepare a proposal for a scholarship funded by the land",
+            "Ask him to get an appraisal before you meet again",
+            "Involve the gift planning office to explore options with him and his advisors"
+          ],
+          "answer": 3,
+          "why": "Real estate gifts involve valuation, tax and acceptance questions. Gift planning has the expertise and should be brought in early."
+        },
+        {
+          "q": "A biology alumna runs her family's private foundation, which funds STEM education. Which office should you coordinate with before discussing a foundation grant?",
+          "choices": [
+            "Alumni relations",
+            "Corporate and foundation relations",
+            "Annual giving",
+            "Gift processing"
+          ],
+          "answer": 1,
+          "why": "Foundation grants follow formal processes, and corporate and foundation relations typically manages those relationships and avoids duplicate approaches."
+        },
+        {
+          "q": "You want to visit a prospect, but the CRM shows he is assigned to the principal gifts office. What should you do?",
+          "choices": [
+            "Visit anyway, since your school has a strong connection",
+            "Ask a faculty member to contact him on your behalf",
+            "Contact the assigned officer to discuss strategy through the clearance process",
+            "Send him a proposal by mail to avoid a conflict over visits"
+          ],
+          "answer": 2,
+          "why": "Prospect management and clearance rules exist so that donors receive coordinated approaches. Work through the assigned officer."
+        }
+      ]
+    },
+    {
+      "title": "Working with deans and faculty",
+      "minutes": 9,
+      "body": "In a university, the dean is the chief fundraiser for the school. Donors want to hear the vision from the person who will carry it out, and the largest gifts almost always involve the dean directly. Faculty bring something no gift officer can: firsthand knowledge of the research, the students and the field. Your job is to make both groups effective with donors while respecting their time and their academic role.\n\nStart with the dean's priorities. A dean who cannot name the school's top three funding needs will struggle to inspire donors, and you will struggle to write proposals. Help the dean translate the strategic plan into fundable projects with price tags: an endowed professorship at $2.5 million, a student support fund at $500,000, a lab renovation at $4 million. Agree on these before you go into the field.\n\nMake every donor meeting easy for the dean. A good briefing is one page and arrives at least two days before the meeting. It covers:\n\n- Who the donor is, with a recent photo if possible\n- Giving history and current relationship status\n- What the donor cares about, in the donor's words\n- The purpose of the meeting and the specific outcome you want\n- What the dean should say or ask, and what to avoid\n\nAfter the meeting, debrief within 24 hours and send the dean a short note on what was agreed and what comes next.\n\nDeans of large professional schools often spend a quarter to half of their time on advancement. Others resist it. If your dean is reluctant, start small: one donor lunch a month with a well-qualified prospect, carefully prepared. Early successes change attitudes faster than lectures about the campaign.\n\nFaculty need a different kind of preparation. Many have never met a donor and worry about being asked to sell. Reassure them that their role is to share their work with enthusiasm, and that you will handle any discussion of money. Brief them on who the donor is and why the donor is interested. Ask them to avoid jargon and to bring something concrete: a student, a sample, a short demonstration.\n\nWatch for two risks. First, faculty sometimes make informal promises, such as naming a lab or guaranteeing a research direction. Gift terms must go through the proper approval process. Second, gift agreements must respect academic freedom: a donor can fund a field of study but cannot choose who is hired or what conclusions research reaches. Address both early and kindly.\n\nFinally, give credit generously. Thank faculty after every donor interaction and tell the dean when a professor helped close a gift.",
+      "takeaways": [
+        "The dean is the school's chief fundraiser; help translate strategic priorities into fundable projects with price tags.",
+        "Brief deans and faculty in writing before donor meetings and debrief within 24 hours.",
+        "Prevent informal promises and protect academic freedom by routing gift terms through the approval process."
+      ],
+      "script": "At a university, donors want to hear from the people doing the work. That means the dean and the faculty. The dean is the school's chief fundraiser, and your job is to make that role easy. First, agree on priorities with price tags: an endowed chair, a scholarship fund, a lab renovation. Then, before every donor meeting, give the dean a one-page briefing: who the donor is, what they care about in their own words, and what outcome you want. Debrief within a day. Faculty are your best storytellers, but many are nervous about money. Tell them their job is to share their work, and yours is the ask. Two cautions. Faculty should never promise naming or research direction on the spot. And no gift can buy control over hiring or research conclusions. Then thank everyone who helped, every time.",
+      "questions": [
+        {
+          "q": "After a lab tour, a donor tells you the professor said the donor could name the new lab for a $500,000 gift. Naming policy requires $1.5 million for that space. What should you do?",
+          "choices": [
+            "Honor the professor's promise to protect the relationship",
+            "Tell the donor the professor was mistaken and end the conversation",
+            "Ask the professor to call the donor and retract the offer",
+            "Thank the donor, explain that naming follows a set policy, and offer options that fit both the donor's interest and the policy, while briefing the professor separately"
+          ],
+          "answer": 3,
+          "why": "Informal promises must be corrected tactfully, with alternatives. The faculty member also needs gentle guidance to avoid repeating the issue."
+        },
+        {
+          "q": "A donor wants to endow a professorship in economics on the condition that the holder publish research supporting a particular policy view. What is the right response?",
+          "choices": [
+            "Explain that the gift can support the field but cannot direct research conclusions, and explore alternatives",
+            "Accept the gift but leave the condition out of the written agreement",
+            "Accept the condition, since the gift is large",
+            "Decline immediately without discussing alternatives"
+          ],
+          "answer": 0,
+          "why": "Academic freedom means donors cannot control research conclusions or hiring decisions. A good officer explains this and seeks a gift that works for both sides."
+        },
+        {
+          "q": "Your new dean is reluctant to meet donors and says fundraising is \"not why I took this job.\" What approach is most likely to help?",
+          "choices": [
+            "Report the dean to the provost",
+            "Schedule a monthly well-prepared meeting with a strong prospect to build early success",
+            "Handle all donor meetings yourself without the dean",
+            "Send the dean articles on the importance of fundraising"
+          ],
+          "answer": 1,
+          "why": "A small, well-prepared commitment with a likely positive outcome builds confidence. Success tends to shift attitudes more than argument does."
+        }
+      ]
+    },
+    {
+      "title": "Ethics and donor privacy",
+      "minutes": 9,
+      "body": "Advancement professionals hold sensitive information about people's wealth, families, health and intentions, and they ask for money from people who often trust them personally. That combination demands clear ethical habits. Most ethical failures in fundraising are not dramatic frauds; they are small shortcuts that seemed reasonable at the time.\n\nPut the donor's interest first. A gift should fit the donor's goals and financial situation. If a donor wants to give an amount that would clearly strain her retirement, slow down and encourage her to talk with her advisor. A gift that harms the donor is not a success.\n\nBe especially careful with older or vulnerable donors. Signs of confusion, a new caregiver who controls access, or a sudden large change to an estate plan should prompt caution. Encourage involvement of family or independent advisors, involve your gift planning office and document your interactions carefully.\n\nProtect information. Research profiles and CRM notes are confidential and should be used only for advancement purposes. Write every contact report as if the donor might read it, because in some situations they can. Record facts relevant to the relationship and leave out speculation about health, marriages or personal problems unless the donor shared it and it genuinely affects the gift. Never discuss one donor's giving with another donor without permission.\n\nRepresent things accurately. Do not overstate what a gift will accomplish, promise naming you cannot deliver or describe tax benefits you are not qualified to explain. Under US tax rules, when a donor receives goods or services in return for a payment over $75, such as a gala dinner, the institution must disclose the value received, which reduces the deductible amount.\n\nAvoid conflicts of interest. Do not accept personal gifts of significant value from donors, and follow your institution's policy on small courtesies. Do not use donor relationships for personal business. Professional standards across the field reject commission-based compensation, because paying fundraisers a percentage of gifts creates pressure that works against the donor's interest.\n\nHonor restrictions and policies. Use gifts as specified. Follow your gift acceptance policy, which may require review of gifts with unusual conditions, reputational risk or complex assets.\n\nA practical test helps in gray areas: if this decision were described accurately in the local newspaper, would the donor, your president and your colleagues be comfortable? If not, stop and talk to your supervisor before acting.",
+      "takeaways": [
+        "A gift should serve the donor's interests; slow down when a gift seems to strain the donor or when vulnerability is present.",
+        "Write CRM notes as if the donor will read them and keep research information confidential.",
+        "Do not overpromise, accept significant personal gifts or accept commission-based pay; when in doubt, consult your supervisor."
+      ],
+      "script": "Fundraisers know a lot about people: their wealth, their families, sometimes their health. Donors trust us with that. So ethics in our work is mostly about small, daily habits. Put the donor's interest first. If a gift would hurt someone's retirement, slow down. Be extra careful with older donors, especially if you notice confusion or a new person controlling access. Bring in family, advisors and your gift planning office. Write every CRM note as if the donor will read it. Stick to facts that matter for the relationship. Never promise naming, tax results or outcomes you cannot deliver. Do not accept valuable personal gifts, and never work on commission. And here is a simple test for gray areas: if this decision appeared accurately in the newspaper, would everyone involved be comfortable? If not, talk to your supervisor first.",
+      "questions": [
+        {
+          "q": "An 88-year-old donor tells you she wants to leave her entire estate to the university. Her new caregiver attends every meeting and answers questions for her. What should you do?",
+          "choices": [
+            "Proceed quickly with the bequest paperwork before her health declines",
+            "Ask the caregiver to help her sign the documents",
+            "Slow down, encourage involvement of her independent advisors or family, involve gift planning and document carefully",
+            "Decline to discuss any planned gift with her"
+          ],
+          "answer": 2,
+          "why": "Signs of possible vulnerability or undue influence require caution, independent advice and careful documentation, not haste or outright refusal."
+        },
+        {
+          "q": "After a visit, a donor mentions in passing that his son is in rehab. How should you handle this in your contact report?",
+          "choices": [
+            "Record it in detail so colleagues avoid awkward topics",
+            "Leave it out or note only that the family is going through a difficult period, if relevant",
+            "Share it with the dean so she can send a personal note",
+            "Mention it in the prospect's research profile for future screenings"
+          ],
+          "answer": 1,
+          "why": "Sensitive personal details should be omitted or described minimally. Notes should be factual, respectful and limited to what matters for the relationship."
+        },
+        {
+          "q": "A grateful donor offers you a $1,500 watch after his gift closes. What should you do?",
+          "choices": [
+            "Accept it, since the gift has already closed",
+            "Accept it and report it on your taxes",
+            "Ask him to give the value to the scholarship fund instead, without involving anyone else",
+            "Politely decline, explain the policy, and inform your supervisor"
+          ],
+          "answer": 3,
+          "why": "Accepting significant personal gifts creates conflicts of interest. Declining graciously and informing your supervisor follows standard policy and protects everyone."
+        }
+      ]
+    },
+    {
+      "title": "Metrics that matter",
+      "minutes": 8,
+      "body": "Frontline fundraisers are measured, and the measures shape behavior. Understanding why each metric exists helps you hit your numbers for the right reasons and avoid the traps that come from chasing a number for its own sake.\n\nMost institutions track four groups of metrics for gift officers:\n\n- Visits: substantive, in-person or video meetings with assigned prospects that advance a relationship. Annual goals often fall between 100 and 160 for a full-time major gift officer. A coffee at a crowded event usually does not count.\n- Proposals: specific asks for specific amounts. Many shops track the number of solicitations made and the total dollars asked, with goals around 20 to 30 per year.\n- Dollars: gifts and pledges closed, often credited by solicitor. Some shops also track dollars from proposals made, since a $1 million ask may take a year to close.\n- Portfolio health: whether the portfolio is actually being worked. Common measures include percent contacted in the last 12 months, percent with a current strategy and stage, average time in each stage and number of new qualifications.\n\nEach metric answers a question. Visits ask whether you are in the field. Proposals ask whether you are converting relationships into decisions. Dollars ask whether those decisions produce money. Portfolio health asks whether the pipeline will still be full next year.\n\nLook at a fictional officer, Maya Johnson. Her portfolio holds 110 prospects. Last year she made 142 visits, 24 proposals totaling $6.2 million and closed 15 gifts worth $2.9 million. Her close rate is about 62 percent of proposals and 47 percent of dollars asked, which suggests she is asking real prospects but sometimes asking for more than they accept. Only 71 of her 110 prospects were contacted, which means nearly 40 names received no attention. That is a portfolio problem even in a strong year.\n\nMetrics can be gamed. Officers sometimes log brief conversations as visits, make premature asks to hit proposal goals or hold on to prospects they never call. Each of these looks fine on a dashboard and hurts the institution. A small proposal made too early can cap a donor's giving for years.\n\nUse your metrics as a mirror. Review them monthly with your manager. If visits are high but proposals low, you may be socializing rather than advancing. If proposals are high but closes low, your asks may be poorly timed or poorly sized. If the portfolio is stale, release the names you will not work so someone else can.",
+      "takeaways": [
+        "Visits, proposals, dollars and portfolio health each answer a different question about your work.",
+        "Ratios such as proposals per visit and dollars closed per dollar asked reveal more than any single number.",
+        "Gaming metrics, such as premature asks or hoarding prospects, harms donors and the institution."
+      ],
+      "script": "Gift officers are measured on four things. Visits: are you in front of donors? Proposals: are you turning relationships into decisions? Dollars: are those decisions producing gifts? And portfolio health: are you working all your prospects, or just the comfortable ones? Take Maya. A hundred forty-two visits, twenty-four proposals for six point two million, fifteen gifts closed for two point nine million. Strong year. But she contacted only seventy-one of her hundred ten prospects. Almost forty names got no attention. That is a problem for next year. Metrics can also be gamed. Logging a hallway chat as a visit. Asking too early just to hit a proposal goal. Holding names you never call. All of these look fine on a dashboard and hurt donors. So treat your numbers as a mirror. Review them monthly, and act on what they show.",
+      "questions": [
+        {
+          "q": "It is May, and you are four proposals short of your annual goal of 25. Two prospects are friendly but have not discussed giving interests. What should you do?",
+          "choices": [
+            "Make small asks to both so they count toward your goal",
+            "Discuss the shortfall with your manager and focus on advancing prospects who are actually ready",
+            "Convert two annual fund renewals into proposals",
+            "Ask a colleague to share credit on their proposals"
+          ],
+          "answer": 1,
+          "why": "Premature asks can cap a donor's giving for years. Talking honestly with your manager and focusing on ready prospects protects both the donor and your credibility."
+        },
+        {
+          "q": "An officer made 160 visits last year but only 8 proposals. What does this pattern most likely suggest?",
+          "choices": [
+            "The officer is spending time with donors but not moving relationships toward decisions",
+            "The officer's portfolio is too small",
+            "The officer is asking too aggressively",
+            "The proposal goal is unrealistic"
+          ],
+          "answer": 0,
+          "why": "High visits with few proposals often means cultivation without purpose. The officer may need help building strategies that lead to asks."
+        },
+        {
+          "q": "Thirty prospects in your portfolio have had no contact in 18 months, and you have no plans to reach them. What is the best step?",
+          "choices": [
+            "Keep them assigned in case you have time later",
+            "Mark them as contacted after sending a newsletter",
+            "Ask research to remove their ratings",
+            "Review them with your manager and release those you will not work so they can be reassigned"
+          ],
+          "answer": 3,
+          "why": "Holding inactive names blocks other officers and leaves prospects unattended. Releasing them improves portfolio health for everyone."
+        }
+      ]
+    },
+    {
+      "title": "Managing your time and your week",
+      "minutes": 8,
+      "body": "A frontline fundraiser's calendar fills itself. Internal meetings, event duty, report requests and email will consume every available hour unless you protect donor time on purpose. The officers who raise the most are rarely the busiest; they are the most deliberate about where their hours go.\n\nStart with the math. A goal of 140 visits a year, across about 46 working weeks, means roughly three visits a week. Each visit typically needs 30 to 60 minutes of preparation, travel time and 30 minutes afterward for a contact report and follow-up. Add the outreach needed to secure each visit, often four to eight attempts, and visits alone can take 15 to 20 hours of a week. That is why calendar discipline matters.\n\nA few habits work for most officers:\n\n- Plan the week on Friday afternoon or Monday morning. List the visits scheduled, the prospects you need to reach and the proposals due.\n- Block outreach time. Set two or three one-hour blocks each week for calls and emails to secure visits, and treat them like donor meetings.\n- Cluster travel. Plan regional trips four to six weeks out, aiming for three or four visits per day in a city. Start outreach to the top prospects first, then fill gaps.\n- Write contact reports within 48 hours. Details fade quickly, and colleagues depend on your notes.\n- Guard against internal drift. Ask whether each recurring meeting requires you, and decline or send a summary when it does not.\n\nHere is a sample week for a fictional officer, Chris Alvarez, who covers the Midwest for a university:\n\n- Monday: planning, two hours of outreach calls, team meeting\n- Tuesday and Wednesday: Chicago trip with seven visits\n- Thursday: contact reports, two proposal drafts, a dean briefing\n- Friday: one local visit, outreach block, week-ahead planning\n\nNot every week looks like this. Events, campaign launches and year-end push will interrupt the rhythm. The goal is a default pattern you return to, not a rigid schedule.\n\nPrioritize your portfolio as well as your calendar. Rank prospects by readiness and potential: those close to a solicitation get first claim on your time, followed by qualified prospects in active cultivation, then new names to qualify. A useful weekly question is which three conversations would most change your year if they happened in the next month, and whether they are on your calendar.",
+      "takeaways": [
+        "Translate your annual visit goal into a weekly number and protect the hours it requires.",
+        "Block outreach time, cluster travel and write contact reports within 48 hours.",
+        "Give first claim on your time to prospects closest to a decision."
+      ],
+      "script": "Your calendar will fill itself if you let it. Meetings, events and email expand to fit every hour. So start with the math. A hundred forty visits a year is about three a week. Each needs prep, travel, follow-up and several attempts just to book it. That can easily be fifteen to twenty hours a week. Protect it. Plan your week every Friday or Monday. Block time for outreach calls and treat it like a donor meeting. Cluster travel, aiming for three or four visits a day in a city. Write contact reports within forty-eight hours, while details are fresh. And question every recurring internal meeting. Then rank your prospects. The people closest to a decision get your time first. Each week, ask yourself which three conversations would change your year, and make sure they are on your calendar.",
+      "questions": [
+        {
+          "q": "You have a visit goal of 140 and are traveling to Denver next month. You have 12 portfolio prospects there. What is the best approach?",
+          "choices": [
+            "Call prospects the week before you travel to see who is free",
+            "Begin outreach four to six weeks ahead, starting with the highest-priority prospects, and aim for three or four visits a day",
+            "Schedule only one visit per day to allow time for sightseeing with donors",
+            "Send a mass email to all 12 and visit whoever replies first"
+          ],
+          "answer": 1,
+          "why": "Early outreach prioritized by importance gives the best chance of seeing the right people and making the trip efficient."
+        },
+        {
+          "q": "You are invited to a weekly 90-minute internal communications meeting where advancement is a minor agenda item. What should you do?",
+          "choices": [
+            "Attend every week to be a team player",
+            "Stop attending without explanation",
+            "Ask whether you need to attend, and offer to send a short update or attend only when advancement items are discussed",
+            "Attend but work on email during the meeting"
+          ],
+          "answer": 2,
+          "why": "Protecting donor time means questioning recurring meetings openly and finding a lighter way to contribute when full attendance is not needed."
+        },
+        {
+          "q": "You have one open afternoon this week. Which use of it is most likely to affect your results this year?",
+          "choices": [
+            "Preparing a proposal for a prospect who has asked to see options for a $250,000 gift",
+            "Reorganizing your email folders",
+            "Researching 20 new names from a recent screening",
+            "Updating your LinkedIn profile"
+          ],
+          "answer": 0,
+          "why": "Prospects closest to a decision should get first claim on your time. A donor waiting for a proposal is the highest-value work available."
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import type { Level, Role } from "@prisma/client";
+import { AREAS } from "./hierarchy";
 
 /** Roles that use a paid staff seat. */
 export const STAFF_ROLES: Role[] = ["OWNER", "ADMIN", "STAFF"];
@@ -45,17 +46,4 @@ export const canSeeLeadership = (s: Who) => s.role === "OWNER" || (isStaff(s.rol
 /** Directors see their own team's time; executives see everyone's. */
 export const canSeeTeamActivity = (s: Who) => canSeeLeadership(s) || (isStaff(s.role) && s.level === "DIRECTOR");
 
-export const TEAMS = [
-  "Leadership",
-  "Major Gifts",
-  "Principal Gifts",
-  "Annual Giving",
-  "Planned Giving",
-  "Corporate and Foundation Relations",
-  "Advancement Services",
-  "Alumni Relations",
-  "Donor Relations and Stewardship",
-  "Communications and Marketing",
-  "Board",
-  "Volunteers",
-];
+export const TEAMS = AREAS.map((a) => a.name);

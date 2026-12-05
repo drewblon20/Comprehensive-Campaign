@@ -121,7 +121,7 @@ model Organization {
   /// events are shown to every subscriber.
   isPlatform         Boolean             @default(false)
   /// Features this organization can use; set by CC super admins.
-  features           String[]            @default(["PIPELINE", "GIFTS", "LIVE", "TRAINING", "NEWS", "COMMUNITY", "LEADERSHIP"])
+  features           String[]            @default(["PIPELINE", "GIFTS", "LIVE", "ACADEMY", "TRAINING", "NEWS", "COMMUNITY", "LEADERSHIP", "JOBS"])
   rosterPublic       Boolean             @default(false)
   /// Work email domain(s) for invites, comma-separated, e.g. "riverside.org"
   emailDomain        String              @default("")
@@ -134,6 +134,7 @@ model Organization {
   comments           Comment[]
   registrations      EventRegistration[]
   eventNotes         EventNote[]
+  simSessions        SimSession[]
 }
 
 model User {
@@ -156,6 +157,13 @@ model User {
   bio             String              @default("")
   lastSeenAt      DateTime?
   lastPingAt      DateTime?
+  /// Shown in the directory: happy to take conversation requests
+  openToTalk      Boolean             @default(false)
+  /// Subjects they can speak to, comma-separated
+  talkTopics      String              @default("")
+  meetingsAsked   Meeting[]           @relation("MeetingRequester")
+  meetingsHosted  Meeting[]           @relation("MeetingHost")
+  simSessions     SimSession[]
   usage           Usage[]
   shares          Share[]
   comments        Comment[]
@@ -175,9 +183,11 @@ model Membership {
   title         String       @default("")
   /// Department, e.g. "Major Gifts"
   team          String       @default("")
-  /// What the person says their seniority is
-  seniority     Level?
-  /// What admins approved; decides what the person can see
+  /// Advancement tier (1 support and operations ... 8 cabinet), approved by admins
+  tier          Int          @default(3)
+  /// The tier the person chose on their profile
+  seniorityTier Int?
+  /// Access bucket derived from the tier; decides what the person can see
   level         Level        @default(OFFICER)
   profileDoneAt DateTime?
 
@@ -210,6 +220,7 @@ model Invite {
   orgId      String
   org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
   level      Level        @default(OFFICER)
+  tier       Int          @default(3)
   team       String       @default("")
 
   @@index([orgId])
@@ -226,6 +237,9 @@ model Campaign {
   priorities Priority[]
   gifts      Gift[]
   prospects  Prospect[]
+  /// Latest AI strategist brief (JSON) and when it was written
+  strategyBrief Json?
+  strategyAt    DateTime?
 }
 
 model Post {
@@ -314,6 +328,12 @@ model Lesson {
   body        String             @default("")
   videoUrl    String             @default("")
   sort        Int                @default(0)
+  minutes     Int                @default(0)
+  takeaways   String[]           @default([])
+  /// Script for a short training video
+  script      String             @default("")
+  /// Knowledge check: [{ q, choices, answer, why }]
+  questions   Json?
   courseId    String
   course      Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
   completions LessonCompletion[]
@@ -325,6 +345,9 @@ model LessonCompletion {
   userId    String
   lessonId  String
   createdAt DateTime @default(now())
+  /// Best knowledge-check result
+  score     Int?
+  total     Int?
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
@@ -365,20 +388,38 @@ model Gift {
 }
 
 model Prospect {
-  id          String    @id @default(cuid())
-  name        String
-  stage       Stage     @default(IDENTIFIED)
-  ask         Decimal   @db.Decimal(14, 2)
-  lastContact DateTime? @db.Date
-  notes       String    @default("")
-  createdAt   DateTime  @default(now())
-  campaignId  String
-  priorityId  String?
-  ownerId     String?
-  campaign    Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  priority    Priority? @relation(fields: [priorityId], references: [id], onDelete: SetNull)
-  owner       User?     @relation("ProspectOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  id               String    @id @default(cuid())
+  name             String
+  stage            Stage     @default(IDENTIFIED)
+  ask              Decimal   @db.Decimal(14, 2)
+  lastContact      DateTime? @db.Date
+  notes            String    @default("")
+  createdAt        DateTime  @default(now())
+  campaignId       String
+  priorityId       String?
+  ownerId          String?
+  campaign         Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  priority         Priority? @relation(fields: [priorityId], references: [id], onDelete: SetNull)
+  owner            User?     @relation("ProspectOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  /// Record ID in the organization's CRM, for re-imports
+  externalId       String?
+  /// Which system it came from, e.g. "Raiser's Edge NXT"
+  crm              String    @default("")
+  location         String    @default("")
+  age              Int?
+  /// Estimated giving capacity from a wealth screening
+  capacity         Decimal?  @db.Decimal(14, 2)
+  lifetimeGiving   Decimal   @default(0) @db.Decimal(14, 2)
+  largestGift      Decimal   @default(0) @db.Decimal(14, 2)
+  lastGiftDate     DateTime? @db.Date
+  firstGiftYear    Int?
+  giftYears        Int       @default(0)
+  eventsAttended   Int       @default(0)
+  alumni           Boolean   @default(false)
+  volunteer        Boolean   @default(false)
+  boardOrCommittee Boolean   @default(false)
 
+  @@unique([campaignId, externalId])
   @@index([campaignId])
   @@index([ownerId])
 }
@@ -560,4 +601,76 @@ model EventNoteVote {
   user   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([noteId, userId])
+}
+
+enum MeetingStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  CANCELED
+}
+
+/// A conversation one person asks another to have, on video.
+model Meeting {
+  id          String        @id @default(cuid())
+  topic       String
+  message     String        @default("")
+  /// What the requester proposed, e.g. "Tue or Wed afternoon ET"
+  proposed    String        @default("")
+  status      MeetingStatus @default(PENDING)
+  scheduledAt DateTime?
+  minutes     Int           @default(30)
+  /// Anyone on the platform may join to listen and learn
+  openToAll   Boolean       @default(false)
+  roomUrl     String        @default("")
+  reply       String        @default("")
+  createdAt   DateTime      @default(now())
+  requesterId String
+  hostId      String
+  requester   User          @relation("MeetingRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  host        User          @relation("MeetingHost", fields: [hostId], references: [id], onDelete: Cascade)
+
+  @@index([hostId, status])
+  @@index([requesterId])
+  @@index([openToAll, scheduledAt])
+}
+
+/// A practice conversation with an AI donor.
+model SimSession {
+  id         String       @id @default(cuid())
+  /// The donor as built: name, age, location, giving history, purpose...
+  persona    Json
+  /// [{ role: "you" | "donor", text }]
+  transcript Json         @default("[]")
+  /// "ai" when a language model played the donor, "practice" for the built-in donor
+  engine     String       @default("practice")
+  score      Int?
+  feedback   Json?
+  createdAt  DateTime     @default(now())
+  endedAt    DateTime?
+  userId     String
+  orgId      String
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([orgId])
+}
+
+/// Advancement and nonprofit job openings gathered from public job feeds.
+model Job {
+  id         String   @id @default(cuid())
+  url        String   @unique
+  title      String
+  employer   String   @default("")
+  location   String   @default("")
+  area       String   @default("")
+  source     String
+  summary    String   @default("")
+  /// Set when a member posted it instead of a job feed
+  postedById String?
+  postedAt   DateTime
+  createdAt  DateTime @default(now())
+
+  @@index([postedAt])
 }

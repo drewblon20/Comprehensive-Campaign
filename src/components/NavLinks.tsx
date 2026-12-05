@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function NavLinks({ links }: { links: { href: string; label: string }[] }) {
+export function NavLinks({ links }: { links: { href: string; label: string; also?: string[] }[] }) {
   const path = usePathname();
   return (
     <nav className="tabs" aria-label="Sections">
       <div className="wrap tabrow">
         {links.map((l) => {
-          const on = path === l.href || path.startsWith(l.href + "/");
+          const on = [l.href, ...(l.also ?? [])].some((h) => path === h || path.startsWith(h + "/"));
           return (
             <Link key={l.href} href={l.href} aria-current={on ? "page" : undefined}>
               {l.label}

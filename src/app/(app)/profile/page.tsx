@@ -1,6 +1,8 @@
 import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { isStaff, LEVEL_ACCESS, LEVEL_EXAMPLES, LEVEL_LABEL, LEVELS, TEAMS } from "@/lib/permissions";
+import Link from "next/link";
+import { isStaff, LEVEL_ACCESS, TEAMS } from "@/lib/permissions";
+import { TIERS, tierName } from "@/lib/hierarchy";
 import { ROLE_LABEL } from "@/lib/format";
 import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
@@ -34,10 +36,11 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
             {staff ? (
               <Field
                 name="seniority"
-                label="Seniority"
+                label="Seniority (advancement tier)"
                 type="select"
-                defaultValue={m.seniority ?? ""}
-                options={[["", "Choose one"], ...LEVELS.map((l): [string, string] => [l, `${LEVEL_LABEL[l]}: ${LEVEL_EXAMPLES[l]}`])]}
+                defaultValue={m.seniorityTier ? String(m.seniorityTier) : ""}
+                options={[["", "Choose one"], ...TIERS.slice().reverse().map((t): [string, string] => [String(t.n), `${t.n}. ${t.name}: ${t.titles.slice(0, 2).join(", ")}`])]}
+                hint="Not sure? See the advancement roles guide below."
                 required
               />
             ) : (
@@ -46,15 +49,21 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
             <Field name="yearsExperience" label="Years of experience in fundraising" type="number" defaultValue={m.user.yearsExperience ?? ""} />
             <Field name="credentials" label="Credentials" defaultValue={m.user.credentials} hint="For example: CFRE, MBA, CAP" />
             <Field name="bio" label="About you" type="textarea" wide defaultValue={m.user.bio} />
+            <label className="check wide">
+              <input type="checkbox" name="openToTalk" defaultChecked={m.user.openToTalk} />
+              <span><b>Open to conversation requests.</b> People at other organizations can ask you for a short video conversation to learn from you.</span>
+            </label>
+            <Field name="talkTopics" label="Topics you can speak to" wide defaultValue={m.user.talkTopics} hint="Comma-separated, for example: planned giving, giving days, building a campaign cabinet" />
           </ActionForm>
         </div>
         <div className="panel" style={{ marginTop: 20 }}>
           <h2 className="sech">Your access</h2>
-          <p><b>{ROLE_LABEL[m.role]}</b>{staff ? <> · <b>{LEVEL_LABEL[m.level]}</b> access</> : null}</p>
+          <p><b>{ROLE_LABEL[m.role]}</b>{staff ? <> · <b>{tierName(m.tier)}</b></> : null}</p>
           <p className="muted">{staff ? LEVEL_ACCESS[m.level] : "The prospects assigned to you, training, community and news."}</p>
-          {staff && m.seniority && m.seniority !== m.level && (
-            <p className="small muted" style={{ marginTop: 8 }}>You entered {LEVEL_LABEL[m.seniority].toLowerCase()}. An admin on your team approves access levels.</p>
+          {staff && m.seniorityTier && m.seniorityTier !== m.tier && (
+            <p className="small muted" style={{ marginTop: 8 }}>You entered tier {m.seniorityTier}. An admin on your team approves tiers.</p>
           )}
+          <p className="small" style={{ marginTop: 8 }}><Link href="/roles">How the advancement tiers and areas work</Link></p>
         </div>
       </div>
     </main>
