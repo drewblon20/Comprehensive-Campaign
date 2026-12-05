@@ -33,10 +33,10 @@ npm run build               # production build
 
 ## Deploy
 
-1. Create a PostgreSQL database (Supabase, Neon or Vercel Postgres all work) and copy its connection string.
-2. Import this repository in Vercel.
-3. Set `DATABASE_URL`, `APP_URL` (your site's address) and `BILLING_TEST_MODE` (`true` until Stripe is connected).
-4. Run `npx prisma db push` once against the production database, then deploy.
+1. Import this repository in Vercel.
+2. In the Vercel project, add a Postgres database (Storage tab, for example Neon). It sets `DATABASE_URL` for you; or set it yourself from Supabase or another host.
+3. Set `APP_URL` (your site's address) and `BILLING_TEST_MODE` (`true` until Stripe is connected).
+4. Deploy. The `vercel-build` script creates or updates the tables before each build. It stops the build instead of deleting data if a schema change would lose data.
 
 ## Project layout
 
