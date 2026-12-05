@@ -4,16 +4,12 @@
 import { db } from "@/lib/db";
 import { parseFeed } from "@/lib/rss";
 
-/** Job feeds tried each day. Feeds that fail are reported by the daily job and can be dropped. */
+/** Job feeds read each day (checked from production; HigherEdJobs, PND, CASE and AFP don't offer usable feeds). */
 export const JOB_SOURCES: { name: string; url: string }[] = [
   { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=development+advancement" },
   { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=development" },
   { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=advancement" },
   { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=development+officer" },
-  { name: "HigherEdJobs", url: "https://www.higheredjobs.com/rss/categoryFeed.cfm?catID=60" },
-  { name: "Philanthropy News Digest", url: "https://philanthropynewsdigest.org/feeds/jobs" },
-  { name: "CASE Jobs", url: "https://jobs.case.org/jobs/?display=rss" },
-  { name: "AFP Career Center", url: "https://careers.afpglobal.org/jobs/?display=rss" },
 ];
 
 /** Advancement areas, matched against the job title. */
