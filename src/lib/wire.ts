@@ -21,10 +21,6 @@ export const SOURCES: { name: string; url: string; topic?: string }[] = [
   { name: "The NonProfit Times", url: "https://thenonprofittimes.com/feed/" },
   { name: "NonProfit PRO", url: "https://www.nonprofitpro.com/feed/" },
   { name: "Stanford Social Innovation Review", url: "https://ssir.org/site/rss_2.0" },
-  { name: "Inside Philanthropy", url: "https://www.insidephilanthropy.com/home?format=rss" },
-  { name: "Nonprofit Hub", url: "https://nonprofithub.org/feed/" },
-  { name: "Bloomerang", url: "https://bloomerang.com/feed/" },
-  { name: "Philanthropy News Digest", url: "https://philanthropynewsdigest.org/rss/news" },
   { name: "Inside Higher Ed", url: "https://www.insidehighered.com/rss.xml", topic: "higher-ed" },
   { name: "Chronicle of Philanthropy", url: "https://www.philanthropy.com/feed" },
 ];
