@@ -41,6 +41,16 @@ function cut(s: string, max: number): string {
   return c.slice(0, Math.max(c.lastIndexOf(" "), max - 20)).replace(/[,.;:\s]+$/, "") + "…";
 }
 
+/** News search feeds link through a click tracker; keep the publisher's address. */
+export function unwrapRedirect(url: string): string {
+  try {
+    const u = new URL(url);
+    const inner = u.searchParams.get("url");
+    if (/(^|\.)bing\.com$/i.test(u.hostname) && inner && /^https?:\/\//i.test(inner)) return inner;
+  } catch {}
+  return url;
+}
+
 export function parseFeed(xml: string, fallbackSource = ""): FeedEntry[] {
   const channelTitle = plainText(tag(xml.replace(/<(item|entry)[\s>][\s\S]*$/i, ""), "title") ?? "") || fallbackSource;
   const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) ?? xml.match(/<entry[\s>][\s\S]*?<\/entry>/gi) ?? [];
@@ -52,8 +62,9 @@ export function parseFeed(xml: string, fallbackSource = ""): FeedEntry[] {
       const atom = /<link\b(?=[^>]*\brel=["']alternate["']|(?![^>]*\brel=))[^>]*\bhref=["']([^"']+)["']/i.exec(b);
       url = atom ? decodeEntities(atom[1]) : "";
     }
+    url = unwrapRedirect(url);
     if (!/^https?:\/\/\S+$/i.test(url) || !title) continue;
-    const source = plainText(tag(b, "source") ?? "") || channelTitle;
+    const source = plainText(tag(b, "source") ?? tag(b, "News:Source") ?? "") || channelTitle;
     // Google News appends " - Publisher" to every headline.
     if (source && title.endsWith(" - " + source)) title = title.slice(0, -(source.length + 3));
     let summary = plainText(tag(b, "description") ?? tag(b, "summary") ?? tag(b, "content") ?? "");

@@ -6,21 +6,27 @@ import { db } from "@/lib/db";
 import { classify, dayKey, promptFor } from "@/lib/community";
 import { parseFeed } from "@/lib/rss";
 
-const gnews = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(q + " when:7d")}&hl=en-US&gl=US&ceid=US:en`;
+const bing = (q: string) => `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&qft=interval%3d%228%22`;
 
 /** Public feeds read for Sector news. `topic` is used when a headline matches no group. */
 export const SOURCES: { name: string; url: string; topic?: string }[] = [
-  { name: "Google News: nonprofits", url: gnews("nonprofit fundraising") },
-  { name: "Google News: philanthropy", url: gnews("philanthropy donation nonprofit") },
-  { name: "Google News: capital campaigns", url: gnews('"capital campaign" OR "comprehensive campaign"'), topic: "campaigns" },
-  { name: "Google News: higher education giving", url: gnews("university OR college gift fundraising campaign"), topic: "higher-ed" },
-  { name: "Google News: planned giving", url: gnews('bequest OR "planned giving" OR "estate gift" nonprofit'), topic: "planned-giving" },
-  { name: "Google News: nonprofit marketing", url: gnews('"nonprofit marketing" OR "nonprofit storytelling"'), topic: "marketing" },
-  { name: "Google News: giving days", url: gnews('"giving day" OR "GivingTuesday" OR "annual fund"'), topic: "annual-giving" },
+  { name: "Bing News: nonprofits", url: bing("nonprofit fundraising") },
+  { name: "Bing News: philanthropy", url: bing("philanthropy donation nonprofit") },
+  { name: "Bing News: capital campaigns", url: bing('"capital campaign" nonprofit'), topic: "campaigns" },
+  { name: "Bing News: higher education giving", url: bing("university gift fundraising campaign"), topic: "higher-ed" },
+  { name: "Bing News: planned giving", url: bing("bequest nonprofit estate gift"), topic: "planned-giving" },
+  { name: "Bing News: nonprofit marketing", url: bing("nonprofit marketing"), topic: "marketing" },
+  { name: "Bing News: giving days", url: bing("giving day nonprofit donors"), topic: "annual-giving" },
   { name: "Nonprofit Quarterly", url: "https://nonprofitquarterly.org/feed/" },
   { name: "The NonProfit Times", url: "https://thenonprofittimes.com/feed/" },
-  { name: "Candid Blog", url: "https://blog.candid.org/feed/" },
   { name: "NonProfit PRO", url: "https://www.nonprofitpro.com/feed/" },
+  { name: "Stanford Social Innovation Review", url: "https://ssir.org/site/rss_2.0" },
+  { name: "Inside Philanthropy", url: "https://www.insidephilanthropy.com/home?format=rss" },
+  { name: "Nonprofit Hub", url: "https://nonprofithub.org/feed/" },
+  { name: "Bloomerang", url: "https://bloomerang.com/feed/" },
+  { name: "Philanthropy News Digest", url: "https://philanthropynewsdigest.org/rss/news" },
+  { name: "Inside Higher Ed", url: "https://www.insidehighered.com/rss.xml", topic: "higher-ed" },
+  { name: "Chronicle of Philanthropy", url: "https://www.philanthropy.com/feed" },
 ];
 
 const HOUR = 3_600_000;

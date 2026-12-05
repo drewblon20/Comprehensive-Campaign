@@ -43,6 +43,15 @@ describe("parseFeed", () => {
     expect(e.source).toBe("Giving Blog");
     expect(e.publishedAt?.getUTCDate()).toBe(30);
   });
+  it("handles Bing News: publisher address instead of the click tracker", () => {
+    const xml = `<rss><channel><title>nonprofit - Bing News</title><item><title>Shelter raises $2 million in giving day</title>
+<link>http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=x&amp;url=https%3a%2f%2fwww.citypaper.example%2fshelter-giving-day&amp;c=1</link>
+<description>A local shelter beat its goal during this year's giving day with help from 900 donors and a matching gift.</description>
+<pubDate>Thu, 03 Dec 2026 15:00:00 GMT</pubDate><News:Source>City Paper</News:Source></item></channel></rss>`;
+    const [e] = parseFeed(xml);
+    expect(e.url).toBe("https://www.citypaper.example/shelter-giving-day");
+    expect(e.source).toBe("City Paper");
+  });
   it("removes scripts from text", () => {
     expect(plainText("Hi<script>alert(1)</script> there")).toBe("Hi there");
   });
