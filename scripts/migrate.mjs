@@ -18,3 +18,6 @@ if (!migrations && tables) {
   run(`npx prisma migrate resolve --applied ${BASELINE}`);
 }
 run("npx prisma migrate deploy");
+
+// Set SEED_DEMO=true for one build to (re)create the demo organization.
+if (process.env.SEED_DEMO === "true") run("npm run db:seed");
