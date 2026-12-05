@@ -4,7 +4,9 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url       = env("DATABASE_URL")
+  /// Direct (non-pooled) connection, used for creating and updating tables
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 enum Plan {
