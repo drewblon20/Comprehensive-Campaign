@@ -9,7 +9,7 @@ export function Stage({ ev, publicView = false }: { ev: E; publicView?: boolean 
   const src = embedUrl(ev.videoUrl);
   const link = safeHttps(ev.videoUrl);
   return (
-    <div className="stage">
+    <div className={"stage" + (ev.goal > 0 || ev.description ? "" : " solo")}>
       <div className="screen">
         {src ? (
           <iframe src={src} title={ev.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
@@ -29,7 +29,7 @@ export function Stage({ ev, publicView = false }: { ev: E; publicView?: boolean 
           </div>
         )}
       </div>
-      <div className="panel givebox">
+      {(ev.goal > 0 || ev.description) && <div className="panel givebox">
         <h2>{ev.goal > 0 ? "Live giving" : "About this event"}</h2>
         {ev.goal > 0 ? (
           <>
@@ -39,7 +39,7 @@ export function Stage({ ev, publicView = false }: { ev: E; publicView?: boolean 
           </>
         ) : null}
         {ev.description && <p className="muted" style={{ marginTop: 10 }}>{ev.description}</p>}
-      </div>
+      </div>}
     </div>
   );
 }

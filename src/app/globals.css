@@ -256,6 +256,7 @@ a.ep:hover { border-color: var(--ink); }
 
 /* ---------- live ---------- */
 .stage { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.stage.solo { grid-template-columns: minmax(0, 1fr); max-width: 980px; }
 .screen { position: relative; aspect-ratio: 16 / 9; background: #0c1a33; color: #f5f7fb; overflow: hidden; background-image: repeating-linear-gradient(135deg, #102141 0 14px, #0c1a33 14px 28px); }
 .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .screenfill { position: absolute; inset: 0; padding: clamp(16px, 3vw, 32px); display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
