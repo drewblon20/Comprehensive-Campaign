@@ -47,7 +47,7 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
           <div>
             <h1>{org.name}</h1>
             <p className="muted">
-              {org.campaign?.name ?? "No campaign"} · joined <LocalTime iso={org.createdAt.toISOString()} withTime={false} />
+              {org.campaign ? `Campaign: ${org.campaign.name}` : "No campaign"} · joined <LocalTime iso={org.createdAt.toISOString()} withTime={false} />
               {org.slug && <> · <a href={`/c/${org.slug}`} target="_blank" rel="noopener">Public page ↗</a></>}
               {org.rosterPublic && org.slug && <> · <Link href={`/directory/${org.slug}`}>Roster</Link></>}
             </p>

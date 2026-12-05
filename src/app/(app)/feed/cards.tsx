@@ -1,3 +1,4 @@
+import { FeedImage } from "./FeedImage";
 import Link from "next/link";
 import { TOPIC_LABEL } from "@/lib/community";
 import { excerpt, initials } from "@/lib/format";
@@ -25,7 +26,7 @@ export function StoryCard({ s }: { s: StoryRow }) {
       {pic && (
         <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="fpic" tabIndex={-1} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={pic} alt="" loading="lazy" referrerPolicy="no-referrer" />
+          <FeedImage src={pic} />
         </a>
       )}
       <div className="fbody">
@@ -48,7 +49,7 @@ export function ShareCard({ s, full = false }: { s: ShareRow; full?: boolean }) 
       {pic && !video && (
         <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="fpic" tabIndex={-1} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={pic} alt="" loading="lazy" referrerPolicy="no-referrer" />
+          <FeedImage src={pic} />
         </a>
       )}
       <div className="fbody">
