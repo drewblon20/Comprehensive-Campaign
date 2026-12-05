@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       request,
       onBeforeGenerateToken: async (_pathname, clientPayload) => {
         const s = await getSession();
-        if (!s || !canEditCampaignData(s.role)) throw new Error("Not allowed");
+        if (!s || !canEditCampaignData(s.role) || !s.org.features.includes("PODCAST")) throw new Error("Not allowed");
         const ep = await db.episode.findFirst({ where: { id: String(clientPayload ?? ""), orgId: s.org.id } });
         if (!ep) throw new Error("Episode not found");
         return {

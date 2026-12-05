@@ -9,7 +9,7 @@ export function CommunityTabs({ on }: { on: "discuss" | "news" }) {
   return (
     <nav className="chips" aria-label="Community sections">
       <Link href="/community" aria-current={on === "discuss" ? "page" : undefined}>Discussions</Link>
-      <Link href="/community/news" aria-current={on === "news" ? "page" : undefined}>Sector news</Link>
+      <Link href="/feed?tab=news" aria-current={on === "news" ? "page" : undefined}>Sector news</Link>
     </nav>
   );
 }
@@ -33,6 +33,7 @@ export type ThreadRow = {
   createdAt: Date;
   author: { name: string } | null;
   org: { name: string } | null;
+  cohort?: { name: string; slug: string } | null;
 };
 
 export function ThreadList({ threads, showGroup = true }: { threads: ThreadRow[]; showGroup?: boolean }) {
@@ -45,7 +46,7 @@ export function ThreadList({ threads, showGroup = true }: { threads: ThreadRow[]
           <div className="fbody">
             <p className="fmeta">
               {t.promptDate && <span className="tag hot">Daily question</span>}
-              {showGroup && <Link className="tag" href={`/community/${t.group}`}>{GROUP_BY_SLUG[t.group]?.name ?? t.group}</Link>}
+              {showGroup && (t.cohort ? <Link className="tag dark" href={`/community/g/${t.cohort.slug}`}>{t.cohort.name}</Link> : <Link className="tag" href={`/community/${t.group}`}>{GROUP_BY_SLUG[t.group]?.name ?? t.group}</Link>)}
               <span><b>{t.author?.name ?? "The Comprehensive Campaign"}</b>{t.org ? ` · ${t.org.name}` : ""}</span>
               <span>· <LocalTime iso={t.createdAt.toISOString()} withTime={false} /></span>
             </p>
@@ -63,7 +64,7 @@ export function ThreadList({ threads, showGroup = true }: { threads: ThreadRow[]
 
 export const threadSelect = {
   id: true, group: true, title: true, body: true, promptDate: true, replyCount: true, lastActivityAt: true, createdAt: true,
-  author: { select: { name: true } }, org: { select: { name: true } },
+  author: { select: { name: true } }, org: { select: { name: true } }, cohort: { select: { name: true, slug: true } },
 } as const;
 
 export type StoryRow = { id: string; url: string; title: string; source: string; summary: string; topic: string; publishedAt: Date };

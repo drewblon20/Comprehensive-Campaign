@@ -33,7 +33,6 @@ function Icon({ k }: { k: string }) {
 export default async function Home() {
   if (await getSession()) redirect("/dashboard");
   const rows = [1, 2, 4, 8];
-  const on = [1, 2, 3, 3];
   return (
     <>
       <header className="top landhero">
@@ -56,13 +55,9 @@ export default async function Home() {
                 <span className="muted">Board members and volunteers always join free.</span>
               </div>
             </div>
-            <div className="landart" aria-hidden="true">
-              {rows.map((n, r) => (
-                <div key={n} className="landrow">
-                  {Array.from({ length: n }, (_, k) => <i key={k} className={k < on[r] ? (r === 3 && k === 2 ? "hot" : "on") : ""} />)}
-                </div>
-              ))}
-              <p className="landcap">Every square is a gift the campaign needs.</p>
+            <div className="landart">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/cc-logo.jpg" alt="The Comprehensive Campaign: inside the biggest gifts and campaigns" className="landlogo" />
             </div>
           </div>
         </div>

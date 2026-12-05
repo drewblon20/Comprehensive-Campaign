@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { canEditCampaignData } from "@/lib/permissions";
+import { seesAllProspects } from "@/lib/permissions";
 import { deleteProspect } from "../../../actions";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { ProspectForm } from "../ProspectForm";
@@ -10,8 +10,8 @@ export const metadata = { title: "Edit prospect" };
 
 export default async function EditProspect({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const s = await requireSession();
-  const staff = canEditCampaignData(s.role);
+  const s = await requireFeature("PIPELINE");
+  const staff = seesAllProspects(s);
   const p = await db.prospect.findFirst({
     where: { id, campaign: { orgId: s.org.id }, ...(staff ? {} : { ownerId: s.user.id }) },
     include: { campaign: { include: { priorities: { orderBy: { sort: "asc" } } } } },

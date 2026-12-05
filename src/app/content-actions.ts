@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { requireSession } from "@/lib/auth";
+import { requireFeature, requireSession } from "@/lib/auth";
 import { parseDateInput } from "@/lib/dates";
 import { POST_KINDS } from "@/lib/format";
 import { canEditCampaignData, canManageTeam } from "@/lib/permissions";
@@ -102,7 +102,7 @@ export async function deletePost(fd: FormData) {
 // ---------- podcast ----------
 
 export async function saveEpisode(_: FormState, fd: FormData): Promise<FormState> {
-  const s = await requireSession(canEditCampaignData);
+  const s = await requireFeature("PODCAST", canEditCampaignData);
   const r = parse(
     z.object({
       id: z.string().optional(),
@@ -138,7 +138,7 @@ export async function saveEpisode(_: FormState, fd: FormData): Promise<FormState
 
 /** Called by the recorder after the audio file has been uploaded to storage. */
 export async function attachAudio(episodeId: string, url: string, bytes: number): Promise<FormState> {
-  const s = await requireSession(canEditCampaignData);
+  const s = await requireFeature("PODCAST", canEditCampaignData);
   let host = "";
   try {
     host = new URL(url).hostname;
@@ -156,7 +156,7 @@ export async function attachAudio(episodeId: string, url: string, bytes: number)
 }
 
 export async function deleteEpisode(fd: FormData) {
-  const s = await requireSession(canEditCampaignData);
+  const s = await requireFeature("PODCAST", canEditCampaignData);
   await db.episode.deleteMany({ where: { id: String(fd.get("id")), orgId: s.org.id } });
   done("/podcast");
   redirect("/podcast");
@@ -165,7 +165,7 @@ export async function deleteEpisode(fd: FormData) {
 // ---------- live events ----------
 
 export async function saveEvent(_: FormState, fd: FormData): Promise<FormState> {
-  const s = await requireSession(canEditCampaignData);
+  const s = await requireFeature("LIVE", canEditCampaignData);
   const r = parse(
     z.object({
       id: z.string().optional(),
@@ -177,12 +177,25 @@ export async function saveEvent(_: FormState, fd: FormData): Promise<FormState> 
       videoUrl: httpsUrl("Video link"),
       goal: money,
       raised: money,
+      format: z.enum(["WEBINAR", "PANEL", "DISCUSSION", "WORKSHOP", "FIRESIDE", "OFFICE_HOURS"]),
+      audience: text(400),
+      presenters: text(2000),
+      durationMinutes: z.coerce.number({ invalid_type_error: "Duration should be in minutes." }).int().min(5, "Duration should be at least 5 minutes.").max(1440),
+      capacity: z.string().trim().refine((v) => v === "" || /^\d{1,6}$/.test(v), "Capacity should be a number."),
+      registration: z.string().optional(),
+      forLeadership: z.string().optional(),
     }),
     fd,
   );
   if ("error" in r) return r;
-  const { id, startsAtISO, ...rest } = r.data;
-  const data = { ...rest, startsAt: new Date(startsAtISO) };
+  const { id, startsAtISO, capacity, registration, forLeadership, ...rest } = r.data;
+  const data = {
+    ...rest,
+    startsAt: new Date(startsAtISO),
+    capacity: capacity ? +capacity : null,
+    registration: registration === "on",
+    forLeadership: s.org.isPlatform && forLeadership === "on",
+  };
   if (id) {
     const res = await db.liveEvent.updateMany({ where: { id, orgId: s.org.id }, data });
     if (!res.count) return { error: "That event no longer exists." };
@@ -194,7 +207,7 @@ export async function saveEvent(_: FormState, fd: FormData): Promise<FormState> 
 }
 
 export async function deleteEvent(fd: FormData) {
-  const s = await requireSession(canEditCampaignData);
+  const s = await requireFeature("LIVE", canEditCampaignData);
   await db.liveEvent.deleteMany({ where: { id: String(fd.get("id")), orgId: s.org.id } });
   done("/live");
   redirect("/live");
@@ -279,4 +292,15 @@ export async function savePublicPage(_: FormState, fd: FormData): Promise<FormSt
   await db.organization.update({ where: { id: s.org.id }, data: { slug: r.data.slug, tagline: r.data.tagline } });
   revalidatePath("/", "layout");
   return { ok: "Public page updated." };
+}
+
+// ---------- podcast requests ----------
+
+/** Organizations ask CC to approve their own podcast. */
+export async function requestPodcast(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canManageTeam);
+  const note = String(fd.get("note") ?? "").trim().slice(0, 600);
+  await db.organization.update({ where: { id: s.org.id }, data: { podcastRequestedAt: new Date(), podcastRequestNote: note } });
+  revalidatePath("/podcast");
+  return { ok: "Request sent. The Comprehensive Campaign team will review it." };
 }

@@ -1,18 +1,18 @@
 import Link from "next/link";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { loadCampaign } from "@/lib/data";
 import { sum } from "@/lib/campaign";
 import { daysBetween, todayUTC } from "@/lib/dates";
 import { money, moneyFull, STAGES, STAGE_LABEL } from "@/lib/format";
-import { canEditCampaignData } from "@/lib/permissions";
+import { seesAllProspects } from "@/lib/permissions";
 
 export const metadata = { title: "Donor pipeline" };
 
 export default async function Pipeline({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const s = await requireSession();
+  const s = await requireFeature("PIPELINE");
   const { q = "" } = await searchParams;
   const c = await loadCampaign(s.org.id);
-  const staff = canEditCampaignData(s.role);
+  const staff = seesAllProspects(s);
   const today = todayUTC();
   const mine = staff ? c.prospects : c.prospects.filter((p) => p.ownerId === s.user.id);
   const needle = q.trim().toLowerCase();

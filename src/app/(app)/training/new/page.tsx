@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { canEditCampaignData } from "@/lib/permissions";
 import { saveCourse } from "../../../content-actions";
 import { ActionForm } from "@/components/ActionForm";
@@ -8,7 +8,7 @@ import { Field } from "@/components/Field";
 export const metadata = { title: "New course" };
 
 export default async function NewCourse() {
-  await requireSession(canEditCampaignData);
+  await requireFeature("TRAINING", canEditCampaignData);
   return (
     <main className="band">
       <div className="wrap narrow">

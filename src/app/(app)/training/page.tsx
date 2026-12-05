@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { pct } from "@/lib/campaign";
 import { canEditCampaignData } from "@/lib/permissions";
@@ -7,7 +7,7 @@ import { canEditCampaignData } from "@/lib/permissions";
 export const metadata = { title: "Training" };
 
 export default async function Training() {
-  const s = await requireSession();
+  const s = await requireFeature("TRAINING");
   const staff = canEditCampaignData(s.role);
   const courses = await db.course.findMany({
     where: { orgId: s.org.id },

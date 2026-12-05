@@ -16,7 +16,7 @@ import {
 } from "@/lib/auth";
 import { parseDateInput, todayUTC } from "@/lib/dates";
 import { SOURCES, STAGES } from "@/lib/format";
-import { canEditCampaignData, canManageTeam, isStaff, STAFF_ROLES } from "@/lib/permissions";
+import { canEditCampaignData, canManageTeam, isStaff, seesAllProspects, STAFF_ROLES } from "@/lib/permissions";
 import { PLANS, seatsAllowed, STARTER_PROSPECT_LIMIT } from "@/lib/plans";
 
 export type FormState = { error?: string; ok?: string; link?: string } | undefined;
@@ -82,7 +82,7 @@ export async function signup(_: FormState, fd: FormData): Promise<FormState> {
   const { user, org } = await db.$transaction(async (tx) => {
     const org = await tx.organization.create({ data: { name: orgName } });
     const user = await tx.user.create({ data: { name, email: em, passwordHash } });
-    await tx.membership.create({ data: { userId: user.id, orgId: org.id, role: "OWNER" } });
+    await tx.membership.create({ data: { userId: user.id, orgId: org.id, role: "OWNER", level: "EXECUTIVE", team: "Leadership" } });
     await tx.campaign.create({
       data: {
         orgId: org.id,
@@ -220,7 +220,7 @@ export async function saveProspect(_: FormState, fd: FormData): Promise<FormStat
   if ("error" in r) return r;
   const { id, priorityId, ownerId, stage, ...rest } = r.data;
   const c = await campaignFor(s.org.id);
-  const staff = canEditCampaignData(s.role);
+  const staff = seesAllProspects(s);
 
   const pid = c.priorities.some((p) => p.id === priorityId) ? priorityId : null;
   let owner: string | null = s.user.id;
@@ -247,7 +247,7 @@ export async function saveProspect(_: FormState, fd: FormData): Promise<FormStat
 export async function deleteProspect(fd: FormData) {
   const s = await requireSession(canEditCampaignData);
   const c = await campaignFor(s.org.id);
-  await db.prospect.deleteMany({ where: { id: String(fd.get("id")), campaignId: c.id } });
+  await db.prospect.deleteMany({ where: { id: String(fd.get("id")), campaignId: c.id, ...(seesAllProspects(s) ? {} : { ownerId: s.user.id }) } });
   revalidatePath("/", "layout");
   redirect("/pipeline");
 }
@@ -258,9 +258,14 @@ const ROLES = ["ADMIN", "STAFF", "BOARD", "VOLUNTEER"] as const;
 
 export async function createInvite(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireSession(canManageTeam);
-  const r = parse(z.object({ email, role: z.enum(ROLES) }), fd);
+  const r = parse(z.object({ email, role: z.enum(ROLES), level: z.enum(["EXECUTIVE", "DIRECTOR", "OFFICER", "ASSOCIATE"]).default("OFFICER"), team: z.string().trim().max(80).default("") }), fd);
   if ("error" in r) return r;
-  const { email: em, role } = r.data;
+  const { email: em, role, level, team } = r.data;
+  const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { emailDomain: true } });
+  const domains = org.emailDomain.split(",").map((d) => d.trim().toLowerCase().replace(/^@/, "")).filter(Boolean);
+  if (domains.length && isStaff(role) && !domains.some((d) => em.endsWith("@" + d))) {
+    return { error: `Staff must use a work email ending in ${domains.map((d) => "@" + d).join(" or ")}. You can change this in Settings.` };
+  }
 
   const existing = await db.user.findUnique({ where: { email: em }, include: { memberships: { where: { orgId: s.org.id } } } });
   if (existing?.memberships.length) return { error: "That person is already on your team." };
@@ -271,7 +276,7 @@ export async function createInvite(_: FormState, fd: FormData): Promise<FormStat
   const token = newToken();
   await db.invite.deleteMany({ where: { orgId: s.org.id, email: em, acceptedAt: null } });
   await db.invite.create({
-    data: { orgId: s.org.id, email: em, role, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 14 * 86_400_000) },
+    data: { orgId: s.org.id, email: em, role, level: isStaff(role) ? level : "ASSOCIATE", team, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 14 * 86_400_000) },
   });
   revalidatePath("/team");
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -330,11 +335,11 @@ export async function acceptInvite(_: FormState, fd: FormData): Promise<FormStat
   await db.$transaction([
     db.membership.upsert({
       where: { userId_orgId: { userId, orgId: invite.orgId } },
-      create: { userId, orgId: invite.orgId, role: invite.role },
+      create: { userId, orgId: invite.orgId, role: invite.role, level: invite.level, team: invite.team },
       update: {},
     }),
     db.invite.update({ where: { id: invite.id }, data: { acceptedAt: new Date() } }),
   ]);
   await createSession(userId, invite.orgId);
-  redirect("/dashboard");
+  redirect("/profile?welcome=1");
 }

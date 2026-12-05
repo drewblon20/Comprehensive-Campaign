@@ -4,7 +4,8 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
-import type { Role } from "@prisma/client";
+import type { Level, Role } from "@prisma/client";
+import { orgFeatures, type Feature } from "./features";
 import { db } from "./db";
 
 const COOKIE = "cc_session";
@@ -37,9 +38,13 @@ export async function destroySession() {
 }
 
 export type SessionInfo = {
-  user: { id: string; name: string; email: string };
-  org: { id: string; name: string; plan: "STARTER" | "PRO" | "CAMPAIGN" };
+  user: { id: string; name: string; email: string; superAdmin: boolean };
+  org: { id: string; name: string; plan: "STARTER" | "PRO" | "CAMPAIGN"; isPlatform: boolean; features: Feature[] };
   role: Role;
+  /** Approved access level (what the person can see). */
+  level: Level;
+  team: string;
+  profileDone: boolean;
 };
 
 /** The signed-in user, their organization and role, or null. Cached per request. */
@@ -53,10 +58,14 @@ export const getSession = cache(async (): Promise<SessionInfo | null> => {
   if (!s || s.expiresAt < new Date()) return null;
   const m = await db.membership.findUnique({ where: { userId_orgId: { userId: s.userId, orgId: s.orgId } } });
   if (!m) return null;
+  if (s.org.suspendedAt && !s.user.isSuperAdmin) return null;
   return {
-    user: { id: s.user.id, name: s.user.name, email: s.user.email },
-    org: { id: s.org.id, name: s.org.name, plan: s.org.plan },
+    user: { id: s.user.id, name: s.user.name, email: s.user.email, superAdmin: s.user.isSuperAdmin },
+    org: { id: s.org.id, name: s.org.name, plan: s.org.plan, isPlatform: s.org.isPlatform, features: orgFeatures(s.org) },
     role: m.role,
+    level: m.level,
+    team: m.team,
+    profileDone: !!m.profileDoneAt,
   };
 });
 
@@ -65,5 +74,20 @@ export async function requireSession(allowed?: (r: Role) => boolean): Promise<Se
   const s = await getSession();
   if (!s) redirect("/login");
   if (allowed && !allowed(s.role)) redirect("/dashboard");
+  return s;
+}
+
+/** Like requireSession, and also requires a feature to be switched on for the organization. */
+export async function requireFeature(feature: Feature, allowed?: (r: Role) => boolean): Promise<SessionInfo> {
+  const s = await requireSession(allowed);
+  if (!s.org.features.includes(feature)) redirect("/dashboard?off=" + feature);
+  return s;
+}
+
+/** CC super admins only. */
+export async function requireSuperAdmin(): Promise<SessionInfo> {
+  const s = await getSession();
+  if (!s) redirect("/login");
+  if (!s.user.superAdmin) redirect("/dashboard");
   return s;
 }

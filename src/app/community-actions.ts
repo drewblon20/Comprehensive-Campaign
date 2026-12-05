@@ -6,6 +6,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth";
 import { GROUP_BY_SLUG } from "@/lib/community";
+import { canSeeCohort } from "@/lib/cohorts";
 import type { FormState } from "./actions";
 
 const required = (label: string, max: number) => z.string().trim().min(1, `${label} is required.`).max(max, `${label} is too long.`);
@@ -37,15 +38,18 @@ export async function startThread(_: FormState, fd: FormData): Promise<FormState
   const s = await requireSession();
   const r = parse(
     z.object({
-      group: z.string().refine((g) => g in GROUP_BY_SLUG, "Choose a group."),
+      group: z.string().refine((g) => g in GROUP_BY_SLUG || g === "cohort", "Choose a group."),
+      cohortId: z.string().optional(),
       title: required("A title", 200),
       body: required("Your post", 10_000),
     }),
     fd,
   );
   if ("error" in r) return r;
+  const cohortId = r.data.group === "cohort" ? r.data.cohortId ?? "" : null;
+  if (cohortId !== null && (!cohortId || !(await canSeeCohort(s, cohortId)))) return { error: "You're not in that group." };
   if (await tooFast(s.user.id)) return { error: "You're posting very quickly. Wait a few minutes and try again." };
-  const t = await db.thread.create({ data: { ...r.data, authorId: s.user.id, orgId: s.org.id } });
+  const t = await db.thread.create({ data: { group: r.data.group, title: r.data.title, body: r.data.body, cohortId, authorId: s.user.id, orgId: s.org.id } });
   refresh(r.data.group);
   redirect(`/community/t/${t.id}`);
 }
@@ -54,8 +58,8 @@ export async function postReply(_: FormState, fd: FormData): Promise<FormState> 
   const s = await requireSession();
   const r = parse(z.object({ threadId: z.string().min(1), body: required("Your reply", 10_000) }), fd);
   if ("error" in r) return r;
-  const thread = await db.thread.findUnique({ where: { id: r.data.threadId }, select: { id: true, group: true } });
-  if (!thread) return { error: "This discussion no longer exists." };
+  const thread = await db.thread.findUnique({ where: { id: r.data.threadId }, select: { id: true, group: true, cohortId: true } });
+  if (!thread || !(await canSeeCohort(s, thread.cohortId))) return { error: "This discussion no longer exists." };
   if (await tooFast(s.user.id)) return { error: "You're posting very quickly. Wait a few minutes and try again." };
   await db.$transaction([
     db.reply.create({ data: { threadId: thread.id, body: r.data.body, authorId: s.user.id, orgId: s.org.id } }),

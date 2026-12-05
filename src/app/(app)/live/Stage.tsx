@@ -24,7 +24,7 @@ export function Stage({ ev, publicView = false }: { ev: E; publicView?: boolean 
             {link ? (
               <a className="btn" href={link} target="_blank" rel="noopener noreferrer">Watch</a>
             ) : (
-              <p className="small" style={{ color: "#b5ada3" }}>{publicView ? "The stream starts here at the scheduled time." : "Add a YouTube or Vimeo link and the stream plays here."}</p>
+              <p className="small" style={{ color: "#9fb0c9" }}>{publicView ? "The stream starts here at the scheduled time." : "Add a YouTube or Vimeo link and the stream plays here."}</p>
             )}
           </div>
         )}

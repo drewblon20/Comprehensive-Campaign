@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/dates";
 import { canEditCampaignData } from "@/lib/permissions";
@@ -13,7 +13,7 @@ export const metadata = { title: "Episode" };
 export default async function EpisodePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ new?: string }> }) {
   const { id } = await params;
   const { new: isNew } = await searchParams;
-  const s = await requireSession();
+  const s = await requireFeature("PODCAST");
   const staff = canEditCampaignData(s.role);
   const ep = await db.episode.findFirst({ where: { id, orgId: s.org.id, ...(staff ? {} : { status: "PUBLISHED" }) }, include: { priority: true } });
   if (!ep) notFound();

@@ -1,27 +1,31 @@
 import Link from "next/link";
 import { requireSession } from "@/lib/auth";
 import { ROLE_LABEL } from "@/lib/format";
-import { canEditCampaignData, canManageTeam } from "@/lib/permissions";
+import { canEditCampaignData, canManageTeam, canSeeLeadership, seesAllProspects } from "@/lib/permissions";
 import { ensureOrgSlug } from "@/lib/slug";
 import { NavLinks } from "@/components/NavLinks";
 import { Logo } from "@/components/Logo";
+import { Heartbeat } from "@/components/Heartbeat";
 import { logout } from "../actions";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const s = await requireSession();
   const slug = await ensureOrgSlug(s.org.id);
   const staff = canEditCampaignData(s.role);
+  const on = (f: (typeof s.org.features)[number]) => s.org.features.includes(f);
   const links = [
     { href: "/dashboard", label: "Overview" },
     { href: "/feed", label: "Feed" },
-    { href: "/community", label: "Community" },
-    { href: "/pipeline", label: staff ? "Pipeline" : "My prospects" },
-    ...(staff ? [{ href: "/gifts", label: "Gifts" }] : []),
+    ...(on("COMMUNITY") ? [{ href: "/community", label: "Community" }] : []),
+    ...(on("PIPELINE") ? [{ href: "/pipeline", label: seesAllProspects(s) ? "Pipeline" : "My prospects" }] : []),
+    ...(staff && on("GIFTS") ? [{ href: "/gifts", label: "Gifts" }] : []),
     { href: "/podcast", label: "Podcast" },
-    { href: "/news", label: "News" },
+    ...(on("NEWS") ? [{ href: "/news", label: "News" }] : []),
     { href: "/live", label: "Live" },
-    { href: "/training", label: "Training" },
-    ...(canManageTeam(s.role) ? [{ href: "/team", label: "Team" }, { href: "/settings", label: "Settings" }] : []),
+    ...(on("TRAINING") ? [{ href: "/training", label: "Training" }] : []),
+    { href: "/team", label: "Team" },
+    ...(on("LEADERSHIP") && canSeeLeadership(s) ? [{ href: "/leadership", label: "Leadership" }] : []),
+    ...(canManageTeam(s.role) ? [{ href: "/settings", label: "Settings" }] : []),
   ];
   return (
     <>
@@ -31,8 +35,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <Logo light sub={s.org.name} />
           </Link>
           <div className="who">
-            <a href={`/c/${slug}`} target="_blank" rel="noopener" className="publink">Public page ↗</a>
-            <span className="muted">{s.user.name} · {ROLE_LABEL[s.role]}</span>
+            {s.user.superAdmin && <Link href="/admin" className="btn sm hot">CC Admin</Link>}
+            {on("NEWS") && <a href={`/c/${slug}`} target="_blank" rel="noopener" className="publink">Public page ↗</a>}
+            <Link href="/profile" className="publink">{s.user.name}</Link>
+            <span className="muted small">{ROLE_LABEL[s.role]}</span>
             <form action={logout}>
               <button type="submit" className="btn ghost sm">Log out</button>
             </form>
@@ -40,6 +46,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
       </header>
       <NavLinks links={links} />
+      {!s.profileDone && (
+        <div className="banner" role="status">
+          <div className="wrap">
+            <span>Finish your profile so your team knows your title, team and experience.</span>
+            <Link href="/profile">Finish profile →</Link>
+          </div>
+        </div>
+      )}
+      <Heartbeat />
       {children}
     </>
   );

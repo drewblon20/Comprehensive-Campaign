@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireSession } from "@/lib/auth";
+import { FEATURE_LABEL } from "@/lib/features";
 import { loadCampaign } from "@/lib/data";
 import { byPriority, bySource, giftBands, insights, pct, sum, totals } from "@/lib/campaign";
 import { formatDate, todayUTC } from "@/lib/dates";
@@ -8,8 +9,10 @@ import { canEditCampaignData } from "@/lib/permissions";
 
 export const metadata = { title: "Overview" };
 
-export default async function Dashboard() {
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ off?: string }> }) {
   const s = await requireSession();
+  const { off } = await searchParams;
+  const offLabel = off && off in FEATURE_LABEL ? FEATURE_LABEL[off as keyof typeof FEATURE_LABEL] : null;
   const c = await loadCampaign(s.org.id);
   const today = todayUTC();
   const t = totals(c.goal, c.startDate, c.endDate, today, c.gifts);
@@ -25,6 +28,9 @@ export default async function Dashboard() {
 
   return (
     <>
+      {offLabel && (
+        <div className="banner" role="status"><div className="wrap"><span>{offLabel} isn&rsquo;t turned on for {s.org.name}. Contact The Comprehensive Campaign to add it.</span></div></div>
+      )}
       <section className="band top" aria-label="Campaign progress">
         <div className="wrap">
           <h1>{c.name}</h1>

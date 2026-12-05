@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider  = "postgresql"
   url       = env("DATABASE_URL")
   /// Direct (non-pooled) connection, used for creating and updating tables
   directUrl = env("DATABASE_URL_UNPOOLED")
@@ -22,6 +22,37 @@ enum Role {
   STAFF
   BOARD
   VOLUNTEER
+}
+
+/// Access level inside an organization, approved by its admins.
+/// Executives see everything; associates see only their own prospects.
+enum Level {
+  EXECUTIVE
+  DIRECTOR
+  OFFICER
+  ASSOCIATE
+}
+
+enum EventFormat {
+  WEBINAR
+  PANEL
+  DISCUSSION
+  WORKSHOP
+  FIRESIDE
+  OFFICE_HOURS
+}
+
+enum NoteKind {
+  PLUS
+  DELTA
+  IDEA
+  QUESTION
+}
+
+enum ShareKind {
+  LINK
+  STORY
+  VIDEO
 }
 
 enum Stage {
@@ -69,48 +100,86 @@ enum Access {
 }
 
 model Organization {
-  id          String       @id @default(cuid())
-  name        String
+  id                 String              @id @default(cuid())
+  name               String
   /// Address of the public campaign page: /c/<slug>
-  slug        String?      @unique
-  tagline     String       @default("")
-  plan        Plan         @default(STARTER)
-  createdAt   DateTime     @default(now())
-  memberships Membership[]
-  invites     Invite[]
-  campaign    Campaign?
-  sessions    Session[]
-  posts       Post[]
-  episodes    Episode[]
-  events      LiveEvent[]
-  threads     Thread[]
-  replies     Reply[]
-  courses     Course[]
+  slug               String?             @unique
+  tagline            String              @default("")
+  plan               Plan                @default(STARTER)
+  createdAt          DateTime            @default(now())
+  memberships        Membership[]
+  invites            Invite[]
+  campaign           Campaign?
+  sessions           Session[]
+  posts              Post[]
+  episodes           Episode[]
+  events             LiveEvent[]
+  threads            Thread[]
+  replies            Reply[]
+  courses            Course[]
+  /// The Comprehensive Campaign's own organization: its podcast and live
+  /// events are shown to every subscriber.
+  isPlatform         Boolean             @default(false)
+  /// Features this organization can use; set by CC super admins.
+  features           String[]            @default(["PIPELINE", "GIFTS", "LIVE", "TRAINING", "NEWS", "COMMUNITY", "LEADERSHIP"])
+  rosterPublic       Boolean             @default(false)
+  /// Work email domain(s) for invites, comma-separated, e.g. "riverside.org"
+  emailDomain        String              @default("")
+  podcastRequestedAt DateTime?
+  podcastRequestNote String              @default("")
+  suspendedAt        DateTime?
+  usage              Usage[]
+  cohorts            CohortOrg[]
+  shares             Share[]
+  comments           Comment[]
+  registrations      EventRegistration[]
+  eventNotes         EventNote[]
 }
 
 model User {
-  id           String       @id @default(cuid())
-  email        String       @unique
-  name         String
-  passwordHash String
-  createdAt    DateTime     @default(now())
-  memberships  Membership[]
-  sessions     Session[]
-  prospects    Prospect[]   @relation("ProspectOwner")
-  posts        Post[]
-  completions  LessonCompletion[]
-  threads      Thread[]
-  replies      Reply[]
+  id              String              @id @default(cuid())
+  email           String              @unique
+  name            String
+  passwordHash    String
+  createdAt       DateTime            @default(now())
+  memberships     Membership[]
+  sessions        Session[]
+  prospects       Prospect[]          @relation("ProspectOwner")
+  posts           Post[]
+  completions     LessonCompletion[]
+  threads         Thread[]
+  replies         Reply[]
+  isSuperAdmin    Boolean             @default(false)
+  yearsExperience Int?
+  /// e.g. "CFRE, MBA"
+  credentials     String              @default("")
+  bio             String              @default("")
+  lastSeenAt      DateTime?
+  lastPingAt      DateTime?
+  usage           Usage[]
+  shares          Share[]
+  comments        Comment[]
+  registrations   EventRegistration[]
+  eventNotes      EventNote[]
+  noteVotes       EventNoteVote[]
 }
 
 model Membership {
-  id        String       @id @default(cuid())
-  role      Role
-  createdAt DateTime     @default(now())
-  userId    String
-  orgId     String
-  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  id            String       @id @default(cuid())
+  role          Role
+  createdAt     DateTime     @default(now())
+  userId        String
+  orgId         String
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org           Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  title         String       @default("")
+  /// Department, e.g. "Major Gifts"
+  team          String       @default("")
+  /// What the person says their seniority is
+  seniority     Level?
+  /// What admins approved; decides what the person can see
+  level         Level        @default(OFFICER)
+  profileDoneAt DateTime?
 
   @@unique([userId, orgId])
   @@index([orgId])
@@ -140,6 +209,8 @@ model Invite {
   createdAt  DateTime     @default(now())
   orgId      String
   org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  level      Level        @default(OFFICER)
+  team       String       @default("")
 
   @@index([orgId])
 }
@@ -195,19 +266,31 @@ model Episode {
 }
 
 model LiveEvent {
-  id          String       @id @default(cuid())
-  title       String
-  description String       @default("")
-  startsAt    DateTime
-  status      EventStatus  @default(SCHEDULED)
-  access      Access       @default(PUBLIC)
+  id              String              @id @default(cuid())
+  title           String
+  description     String              @default("")
+  startsAt        DateTime
+  status          EventStatus         @default(SCHEDULED)
+  access          Access              @default(PUBLIC)
   /// YouTube, Vimeo or other video link
-  videoUrl    String       @default("")
-  goal        Decimal      @default(0) @db.Decimal(14, 2)
-  raised      Decimal      @default(0) @db.Decimal(14, 2)
-  createdAt   DateTime     @default(now())
-  orgId       String
-  org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  videoUrl        String              @default("")
+  goal            Decimal             @default(0) @db.Decimal(14, 2)
+  raised          Decimal             @default(0) @db.Decimal(14, 2)
+  createdAt       DateTime            @default(now())
+  orgId           String
+  org             Organization        @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  format          EventFormat         @default(WEBINAR)
+  /// Who the event is most meant for
+  audience        String              @default("")
+  /// One presenter per line: "Name, role"
+  presenters      String              @default("")
+  durationMinutes Int                 @default(60)
+  registration    Boolean             @default(true)
+  capacity        Int?
+  /// Platform events only: shown to executives on the Leadership page
+  forLeadership   Boolean             @default(false)
+  registrations   EventRegistration[]
+  notes           EventNote[]
 
   @@index([orgId, startsAt])
 }
@@ -317,8 +400,11 @@ model Thread {
   author         User?         @relation(fields: [authorId], references: [id], onDelete: Cascade)
   org            Organization? @relation(fields: [orgId], references: [id], onDelete: Cascade)
   replies        Reply[]
+  cohortId       String?
+  cohort         Cohort?       @relation(fields: [cohortId], references: [id], onDelete: Cascade)
 
   @@index([group, lastActivityAt])
+  @@index([cohortId, lastActivityAt])
   @@index([lastActivityAt])
 }
 
@@ -339,14 +425,17 @@ model Reply {
 /// A headline from a public news feed about nonprofits. Only the headline,
 /// a short excerpt and the link are kept; readers go to the source.
 model Story {
-  id          String   @id @default(cuid())
-  url         String   @unique
-  title       String
-  source      String
-  summary     String   @default("")
-  topic       String
-  publishedAt DateTime
-  createdAt   DateTime @default(now())
+  id           String    @id @default(cuid())
+  url          String    @unique
+  title        String
+  source       String
+  summary      String    @default("")
+  topic        String
+  publishedAt  DateTime
+  createdAt    DateTime  @default(now())
+  imageUrl     String    @default("")
+  commentCount Int       @default(0)
+  comments     Comment[]
 
   @@index([publishedAt])
   @@index([topic, publishedAt])
@@ -357,4 +446,118 @@ model AppState {
   key       String   @id
   value     String
   updatedAt DateTime @updatedAt
+}
+
+/// Seconds of active use per person, day and section of the app.
+model Usage {
+  userId  String
+  orgId   String
+  day     DateTime     @db.Date
+  section String
+  seconds Int          @default(0)
+  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org     Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@id([userId, day, section])
+  @@index([orgId, day])
+  @@index([day])
+}
+
+/// A smaller group of organizations, such as a conference, created by CC
+/// super admins. Each has a private discussion space.
+model Cohort {
+  id          String      @id @default(cuid())
+  name        String
+  slug        String      @unique
+  description String      @default("")
+  createdAt   DateTime    @default(now())
+  orgs        CohortOrg[]
+  threads     Thread[]
+}
+
+model CohortOrg {
+  cohortId String
+  orgId    String
+  cohort   Cohort       @relation(fields: [cohortId], references: [id], onDelete: Cascade)
+  org      Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@id([cohortId, orgId])
+  @@index([orgId])
+}
+
+/// A link, story or video shared with every organization.
+model Share {
+  id           String       @id @default(cuid())
+  kind         ShareKind    @default(LINK)
+  title        String
+  body         String       @default("")
+  url          String       @default("")
+  imageUrl     String       @default("")
+  commentCount Int          @default(0)
+  createdAt    DateTime     @default(now())
+  authorId     String
+  orgId        String
+  author       User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  org          Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  comments     Comment[]
+
+  @@index([createdAt])
+}
+
+/// A comment under a sector news story or a shared post.
+model Comment {
+  id        String       @id @default(cuid())
+  body      String
+  createdAt DateTime     @default(now())
+  authorId  String
+  orgId     String
+  storyId   String?
+  shareId   String?
+  author    User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  story     Story?       @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  share     Share?       @relation(fields: [shareId], references: [id], onDelete: Cascade)
+
+  @@index([storyId, createdAt])
+  @@index([shareId, createdAt])
+}
+
+model EventRegistration {
+  eventId   String
+  userId    String
+  orgId     String
+  createdAt DateTime     @default(now())
+  event     LiveEvent    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, userId])
+}
+
+/// Plus/delta style notes on a live event: what worked, what to change,
+/// ideas and questions. Others can upvote.
+model EventNote {
+  id        String          @id @default(cuid())
+  kind      NoteKind
+  body      String
+  votes     Int             @default(0)
+  createdAt DateTime        @default(now())
+  eventId   String
+  userId    String
+  orgId     String
+  event     LiveEvent       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org       Organization    @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  voters    EventNoteVote[]
+
+  @@index([eventId])
+}
+
+model EventNoteVote {
+  noteId String
+  userId String
+  note   EventNote @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  user   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([noteId, userId])
 }

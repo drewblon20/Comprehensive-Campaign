@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { GROUP_BY_SLUG } from "@/lib/community";
 import { ensurePrompts } from "@/lib/wire";
@@ -18,10 +18,10 @@ export default async function GroupPage({ params }: { params: Promise<{ group: s
   const { group } = await params;
   const g = GROUP_BY_SLUG[group];
   if (!g) notFound();
-  await requireSession();
+  await requireFeature("COMMUNITY");
   await ensurePrompts();
   const [threads, stories] = await Promise.all([
-    db.thread.findMany({ where: { group }, orderBy: { lastActivityAt: "desc" }, take: 50, select: threadSelect }),
+    db.thread.findMany({ where: { group, cohortId: null }, orderBy: { lastActivityAt: "desc" }, take: 50, select: threadSelect }),
     db.story.findMany({ where: { topic: group }, orderBy: { publishedAt: "desc" }, take: 4 }),
   ]);
   return (
@@ -53,7 +53,7 @@ export default async function GroupPage({ params }: { params: Promise<{ group: s
               <section className="panel" aria-labelledby="sector">
                 <h2 id="sector" className="sech">In the news</h2>
                 {stories.map((s) => <StoryItem key={s.id} s={s} />)}
-                <p className="small"><Link href={`/community/news?topic=${group}`}>More {g.name.toLowerCase()} news →</Link></p>
+                <p className="small"><Link href={`/feed?tab=news&topic=${group}`}>More {g.name.toLowerCase()} news →</Link></p>
               </section>
             )}
           </aside>

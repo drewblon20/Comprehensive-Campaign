@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { excerpt, POST_KINDS, POST_KIND_LABEL } from "@/lib/format";
 import { canEditCampaignData } from "@/lib/permissions";
@@ -10,7 +10,7 @@ export const metadata = { title: "News and publications" };
 const TABS = POST_KINDS.filter((k) => k !== "UPDATE");
 
 export default async function News({ searchParams }: { searchParams: Promise<{ kind?: string }> }) {
-  const s = await requireSession();
+  const s = await requireFeature("NEWS");
   const { kind } = await searchParams;
   const active = TABS.find((k) => k === kind);
   const staff = canEditCampaignData(s.role);

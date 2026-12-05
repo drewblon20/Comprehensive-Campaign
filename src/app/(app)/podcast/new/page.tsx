@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canEditCampaignData } from "@/lib/permissions";
 import { EpisodeForm } from "../EpisodeForm";
@@ -6,7 +6,7 @@ import { EpisodeForm } from "../EpisodeForm";
 export const metadata = { title: "New episode" };
 
 export default async function NewEpisode() {
-  const s = await requireSession(canEditCampaignData);
+  const s = await requireFeature("PODCAST", canEditCampaignData);
   const [priorities, last] = await Promise.all([
     db.priority.findMany({ where: { campaign: { orgId: s.org.id } }, orderBy: { sort: "asc" } }),
     db.episode.findFirst({ where: { orgId: s.org.id }, orderBy: { number: "desc" } }),

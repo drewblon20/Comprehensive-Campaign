@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canEditCampaignData } from "@/lib/permissions";
 import { GiftForm } from "../GiftForm";
@@ -6,7 +6,7 @@ import { GiftForm } from "../GiftForm";
 export const metadata = { title: "Record a gift" };
 
 export default async function NewGift() {
-  const s = await requireSession(canEditCampaignData);
+  const s = await requireFeature("GIFTS", canEditCampaignData);
   const priorities = await db.priority.findMany({ where: { campaign: { orgId: s.org.id } }, orderBy: { sort: "asc" } });
   return (
     <main className="band">

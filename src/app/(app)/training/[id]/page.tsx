@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { pct } from "@/lib/campaign";
 import { canEditCampaignData } from "@/lib/permissions";
@@ -13,7 +13,7 @@ export const metadata = { title: "Course" };
 
 export default async function CoursePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const s = await requireSession();
+  const s = await requireFeature("TRAINING");
   const staff = canEditCampaignData(s.role);
   const c = await db.course.findFirst({
     where: { id, orgId: s.org.id },

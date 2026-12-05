@@ -1,11 +1,11 @@
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { canEditCampaignData } from "@/lib/permissions";
 import { PostForm } from "../PostForm";
 
 export const metadata = { title: "Write" };
 
 export default async function NewPost({ searchParams }: { searchParams: Promise<{ kind?: string }> }) {
-  await requireSession(canEditCampaignData);
+  await requireFeature("NEWS", canEditCampaignData);
   const { kind } = await searchParams;
   return (
     <main className="band">

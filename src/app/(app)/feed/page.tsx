@@ -9,7 +9,12 @@ import { LocalTime } from "@/components/LocalTime";
 import { db } from "@/lib/db";
 import { dayKey, GROUP_BY_SLUG } from "@/lib/community";
 import { ensurePrompts, refreshWireIfStale } from "@/lib/wire";
-import { StoryItem } from "../community/ui";
+import { DeskCard } from "../community/ui";
+import { GROUPS, TOPIC_LABEL } from "@/lib/community";
+import { DESK, type DeskItem } from "@/lib/desk";
+import { Field } from "@/components/Field";
+import { shareWithEveryone } from "../../feed-actions";
+import { ShareCard, StoryCard, type ShareRow, type StoryRow } from "./cards";
 
 export const metadata = { title: "Feed" };
 
@@ -91,50 +96,118 @@ function Item({ it, me, staff }: { it: FeedItem; me: string; staff: boolean }) {
   }
 }
 
-export default async function Feed() {
+const TABS = [
+  ["all", "Everything"],
+  ["org", "Your organization"],
+  ["news", "Sector news"],
+  ["shared", "Shared by nonprofits"],
+] as const;
+type Tab = (typeof TABS)[number][0];
+
+type Entry =
+  | { k: "org"; at: Date; it: FeedItem }
+  | { k: "story"; at: Date; s: StoryRow }
+  | { k: "share"; at: Date; s: ShareRow }
+  | { k: "desk"; at: Date; d: DeskItem };
+
+/** After every six outside links, one tip or post of ours. */
+function withDesk(entries: Entry[]): Entry[] {
+  const day = Math.floor(Date.now() / 86_400_000);
+  const out: Entry[] = [];
+  let n = 0, k = 0;
+  for (const e of entries) {
+    out.push(e);
+    if (e.k === "story" && ++n % 6 === 0) out.push({ k: "desk", at: e.at, d: DESK[(day * 3 + k++) % DESK.length] });
+  }
+  return out;
+}
+
+export default async function Feed({ searchParams }: { searchParams: Promise<{ tab?: string; topic?: string }> }) {
   const s = await requireSession();
+  const sp = await searchParams;
+  const tab: Tab = (TABS.find(([k]) => k === sp.tab)?.[0] ?? "all") as Tab;
+  const topic = sp.topic && (sp.topic === "general" || GROUP_BY_SLUG[sp.topic]) ? sp.topic : undefined;
   await ensurePrompts();
   await refreshWireIfStale();
-  const [items, today, stories] = await Promise.all([
-    loadFeed(s.org.id, s.role),
+  const shareInclude = { author: { select: { name: true } }, org: { select: { name: true } } } as const;
+  const [items, today, stories, shares] = await Promise.all([
+    tab === "all" || tab === "org" ? loadFeed(s.org.id, s.role) : Promise.resolve([]),
     db.thread.findUnique({ where: { promptDate: dayKey(new Date()) }, select: { id: true, title: true, group: true, replyCount: true } }),
-    db.story.findMany({ orderBy: { publishedAt: "desc" }, take: 3 }),
+    tab === "all" || tab === "news" ? db.story.findMany({ where: topic ? { topic } : {}, orderBy: { publishedAt: "desc" }, take: tab === "news" ? 90 : 24 }) : Promise.resolve([]),
+    tab === "all" || tab === "shared" ? db.share.findMany({ orderBy: { createdAt: "desc" }, take: 40, include: shareInclude }) : Promise.resolve([]),
   ]);
   const staff = canEditCampaignData(s.role);
+  const entries = withDesk(
+    [
+      ...items.map((it): Entry => ({ k: "org", at: it.at, it })),
+      ...stories.map((st): Entry => ({ k: "story", at: st.publishedAt, s: st })),
+      ...shares.map((sh): Entry => ({ k: "share", at: sh.createdAt, s: sh })),
+    ].sort((a, b) => b.at.getTime() - a.at.getTime()),
+  );
+  const intro: Record<Tab, string> = {
+    all: "Your campaign, stories from across the nonprofit world, and what other organizations are sharing, in one place.",
+    org: `Everything happening at ${s.org.name}: news, episodes, live events${staff ? ", new gifts" : ""} and team updates.`,
+    news: "Stories about nonprofits from news sites across the web, refreshed through the day. After every six, a tip or post from us.",
+    shared: "Links, stories and videos posted by people at every organization on The Comprehensive Campaign.",
+  };
   return (
     <main className="band">
       <div className="wrap feedwrap">
         <div className="vh">
           <div>
             <h1>Feed</h1>
-            <p className="muted">Everything happening in the campaign: news, episodes, live events{staff ? ", new gifts" : ""} and updates from the team.</p>
+            <p className="muted">{intro[tab]}</p>
           </div>
         </div>
-        {today && (
+        <nav className="chips" aria-label="Feed sections">
+          {TABS.map(([k, label]) => <Link key={k} href={k === "all" ? "/feed" : `/feed?tab=${k}`} aria-current={tab === k ? "page" : undefined}>{label}</Link>)}
+        </nav>
+        {tab === "news" && (
+          <nav className="chips" aria-label="Filter by topic">
+            <Link href="/feed?tab=news" aria-current={!topic ? "page" : undefined}>All topics</Link>
+            {["general", ...GROUPS.map((g) => g.slug)].map((t) => <Link key={t} href={`/feed?tab=news&topic=${t}`} aria-current={topic === t ? "page" : undefined}>{TOPIC_LABEL[t]}</Link>)}
+          </nav>
+        )}
+        {tab === "all" && today && (
           <Link href={`/community/t/${today.id}`} className="dailyq">
             <span className="dq-label">Today&rsquo;s community question · {GROUP_BY_SLUG[today.group]?.name}</span>
             <span className="dq-title">{today.title}</span>
             <span className="dq-foot">{today.replyCount ? `${today.replyCount} ${today.replyCount === 1 ? "answer" : "answers"} from fundraisers so far` : "Be the first to answer"} →</span>
           </Link>
         )}
-        {stories.length > 0 && (
-          <section className="panel sectorstrip" aria-labelledby="sector">
-            <h2 id="sector" className="sech">Around the sector</h2>
-            {stories.map((st) => <StoryItem key={st.id} s={st} />)}
-            <p className="small"><Link href="/community/news">More sector news →</Link></p>
-          </section>
+        {(tab === "all" || tab === "org") && (
+          <div className="panel composer">
+            <Avatar name={s.user.name} />
+            <ActionForm action={postUpdate} submitLabel="Post update" className="form one">
+              <label className="field wide" htmlFor="f_body">
+                <span className="sr">Share an update with your team</span>
+                <textarea id="f_body" name="body" rows={3} placeholder={`Share an update with your team, ${s.user.name.split(" ")[0]}`} />
+              </label>
+            </ActionForm>
+          </div>
         )}
-        <div className="panel composer">
-          <Avatar name={s.user.name} />
-          <ActionForm action={postUpdate} submitLabel="Post update" className="form one">
-            <label className="field wide" htmlFor="f_body">
-              <span className="sr">Share an update</span>
-              <textarea id="f_body" name="body" rows={3} placeholder={`Share an update with the team, ${s.user.name.split(" ")[0]}`} />
-            </label>
-          </ActionForm>
-        </div>
+        {(tab === "all" || tab === "shared") && (
+          <details className="panel sharebox" open={tab === "shared"}>
+            <summary>Share a link, story or video with every nonprofit</summary>
+            <ActionForm action={shareWithEveryone} submitLabel="Share with everyone">
+              <Field name="kind" label="What are you sharing?" type="select" defaultValue="LINK" options={[["LINK", "A link to an article or resource"], ["STORY", "A story or lesson in your own words"], ["VIDEO", "A YouTube or Vimeo video"]]} />
+              <Field name="url" label="Link (https://)" />
+              <Field name="title" label="Title" wide hint="For links, leave empty to use the page's own title." />
+              <Field name="body" label="Why it's worth reading" type="textarea" wide />
+            </ActionForm>
+          </details>
+        )}
         <div className="feed">
-          {items.length ? items.map((it) => <Item key={it.type + it.id} it={it} me={s.user.id} staff={staff} />) : <p className="empty">Nothing here yet. Post the first update.</p>}
+          {entries.length ? (
+            entries.map((e, i) =>
+              e.k === "org" ? <Item key={"o" + e.it.type + e.it.id} it={e.it} me={s.user.id} staff={staff} />
+              : e.k === "story" ? <StoryCard key={"s" + e.s.id} s={e.s} />
+              : e.k === "share" ? <ShareCard key={"h" + e.s.id} s={e.s} />
+              : <DeskCard key={"d" + i} item={e.d} />,
+            )
+          ) : (
+            <p className="empty">{tab === "shared" ? "Nothing shared yet. Be the first." : tab === "news" ? "Gathering the latest stories. Check back in a minute." : "Nothing here yet. Post the first update."}</p>
+          )}
         </div>
       </div>
     </main>

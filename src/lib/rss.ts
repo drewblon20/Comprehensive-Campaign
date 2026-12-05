@@ -1,7 +1,34 @@
 // A small RSS 2.0 / Atom reader. It only extracts what Sector news shows:
 // headline, link, a short plain-text excerpt, date and publisher.
 
-export type FeedEntry = { title: string; url: string; summary: string; publishedAt: Date | null; source: string };
+export type FeedEntry = { title: string; url: string; summary: string; publishedAt: Date | null; source: string; imageUrl: string };
+
+/** Only plain https image addresses are kept. */
+export function safeImage(u: string | null | undefined): string {
+  const v = decodeEntities((u ?? "").trim());
+  return /^https:\/\/[^\s"'<>]+$/i.test(v) && v.length <= 1000 ? v : "";
+}
+
+/** The article's picture: media tags, an image enclosure, Bing's thumbnail, or the first <img> in the text. */
+export function findImage(b: string): string {
+  const attr = (re: RegExp) => re.exec(b)?.[1];
+  const candidates = [
+    attr(/<media:content\b[^>]*\burl=["']([^"']+)["'][^>]*(?:medium=["']image["']|type=["']image\/)/i),
+    attr(/<media:content\b[^>]*(?:medium=["']image["']|type=["']image\/)[^>]*\burl=["']([^"']+)["']/i),
+    attr(/<media:thumbnail\b[^>]*\burl=["']([^"']+)["']/i),
+    attr(/<enclosure\b[^>]*\burl=["']([^"']+)["'][^>]*type=["']image\//i),
+    attr(/<enclosure\b[^>]*type=["']image\/[^"']*["'][^>]*\burl=["']([^"']+)["']/i),
+    plainText(tag(b, "News:Image") ?? ""),
+    attr(/<img\b[^>]*\bsrc=["']([^"']+)["']/i),
+    attr(/&lt;img\b[^&]*?\bsrc=(?:&quot;|["'])([^"&]+)/i),
+  ];
+  for (const c of candidates) {
+    const ok = safeImage(c);
+    // Skip tracking pixels and emoji images.
+    if (ok && !/(pixel|1x1|feedburner|emoji|gravatar|\/s\.w\.org\/)/i.test(ok)) return ok;
+  }
+  return "";
+}
 
 const NAMED: Record<string, string> = {
   amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“",
@@ -78,6 +105,7 @@ export function parseFeed(xml: string, fallbackSource = ""): FeedEntry[] {
       summary: cut(summary, 280),
       publishedAt: d && !isNaN(d.getTime()) ? d : null,
       source: cut(source, 80),
+      imageUrl: findImage(b),
     });
   }
   return out;

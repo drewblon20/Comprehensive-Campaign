@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canEditCampaignData } from "@/lib/permissions";
 import { deleteGift } from "../../../actions";
@@ -10,7 +10,7 @@ export const metadata = { title: "Edit gift" };
 
 export default async function EditGift({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const s = await requireSession(canEditCampaignData);
+  const s = await requireFeature("GIFTS", canEditCampaignData);
   const g = await db.gift.findFirst({ where: { id, campaign: { orgId: s.org.id } } });
   if (!g) notFound();
   const priorities = await db.priority.findMany({ where: { campaignId: g.campaignId }, orderBy: { sort: "asc" } });

@@ -5,6 +5,7 @@ import { after } from "next/server";
 import { db } from "@/lib/db";
 import { classify, dayKey, promptFor } from "@/lib/community";
 import { parseFeed } from "@/lib/rss";
+import { fetchPreview } from "@/lib/og";
 
 const bing = (q: string) => `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&qft=interval%3d%228%22`;
 
@@ -32,7 +33,7 @@ const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 export type SourceResult = { source: string; found: number; error?: string };
 
-export async function refreshWire(): Promise<{ added: number; sources: SourceResult[] }> {
+export async function refreshWire(): Promise<{ added: number; images: number; sources: SourceResult[] }> {
   const now = Date.now();
   await db.appState.upsert({ where: { key: "wireFetchedAt" }, create: { key: "wireFetchedAt", value: new Date(now).toISOString() }, update: { value: new Date(now).toISOString() } });
   const results = await Promise.all(
@@ -63,12 +64,31 @@ export async function refreshWire(): Promise<{ added: number; sources: SourceRes
       if (seen.has(key)) continue;
       seen.add(key);
       const topic = classify(`${e.title} ${e.summary}`);
-      rows.push({ url: e.url, title: e.title, source: e.source || src.name, summary: e.summary, topic: topic === "general" && src.topic ? src.topic : topic, publishedAt: new Date(at) });
+      rows.push({ url: e.url, title: e.title, source: e.source || src.name, summary: e.summary, imageUrl: e.imageUrl, topic: topic === "general" && src.topic ? src.topic : topic, publishedAt: new Date(at) });
     }
   }
   const { count } = rows.length ? await db.story.createMany({ data: rows, skipDuplicates: true }) : { count: 0 };
   await db.story.deleteMany({ where: { publishedAt: { lt: new Date(now - KEEP_DAYS * 24 * HOUR) } } });
-  return { added: count, sources: results.map((r) => ({ source: r.src.name, found: r.entries.length, ...(r.error ? { error: r.error } : {}) })) };
+  const images = await fillImages(40);
+  return {
+    images, added: count, sources: results.map((r) => ({ source: r.src.name, found: r.entries.length, ...(r.error ? { error: r.error } : {}) })) };
+}
+
+/** Looks up the article picture for recent stories whose feed had none. */
+export async function fillImages(limit: number): Promise<number> {
+  const missing = await db.story.findMany({ where: { imageUrl: "" }, orderBy: { publishedAt: "desc" }, take: limit, select: { id: true, url: true } });
+  let found = 0;
+  for (let i = 0; i < missing.length; i += 8) {
+    await Promise.all(
+      missing.slice(i, i + 8).map(async (st) => {
+        const p = await fetchPreview(st.url);
+        // "-" marks "looked, nothing found" so it isn't fetched again.
+        await db.story.update({ where: { id: st.id }, data: { imageUrl: p?.image || "-" } });
+        if (p?.image) found++;
+      }),
+    );
+  }
+  return found;
 }
 
 let ensuredFor = "";

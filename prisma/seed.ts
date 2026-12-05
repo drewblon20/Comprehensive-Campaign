@@ -8,26 +8,42 @@ const db = new PrismaClient();
 const DEMO_EMAIL = "demo@example.org";
 const DEMO_PASSWORD = "campaign-demo-2026";
 const d = (s: string) => new Date(s + "T00:00:00Z");
+const DEMO_STAFF = ["officer@example.org", "associate@example.org"];
 
 async function main() {
   const old = await db.user.findUnique({ where: { email: DEMO_EMAIL }, include: { memberships: true } });
   if (old) {
     for (const m of old.memberships) await db.organization.delete({ where: { id: m.orgId } });
-    await db.user.deleteMany({ where: { email: { in: [DEMO_EMAIL, "board@example.org"] } } });
+    await db.user.deleteMany({ where: { email: { in: [DEMO_EMAIL, "board@example.org", ...DEMO_STAFF] } } });
   }
 
   const org = await db.organization.create({
-    data: { name: "Riverside Community Foundation", plan: "PRO", slug: "riverside-demo", tagline: "A new learning center and scholarships for the next generation of Riverside students." },
+    data: { name: "Riverside Community Foundation", plan: "PRO", slug: "riverside-demo", tagline: "A new learning center and scholarships for the next generation of Riverside students.", emailDomain: "example.org", rosterPublic: true },
   });
   const hash = await bcrypt.hash(DEMO_PASSWORD, 12);
-  const owner = await db.user.create({ data: { email: DEMO_EMAIL, name: "Demo Director", passwordHash: hash } });
-  const board = await db.user.create({ data: { email: "board@example.org", name: "Demo Board Chair", passwordHash: hash } });
+  const owner = await db.user.create({ data: { email: DEMO_EMAIL, name: "Demo Director", passwordHash: hash, yearsExperience: 18, credentials: "CFRE, MBA", bio: "Leads Riverside's first comprehensive campaign. Previously led major gifts at a regional university." } });
+  const board = await db.user.create({ data: { email: "board@example.org", name: "Demo Board Chair", passwordHash: hash, yearsExperience: 9, bio: "Chairs the campaign cabinet." } });
+  const officer = await db.user.create({ data: { email: DEMO_STAFF[0], name: "Jordan Ellis", passwordHash: hash, yearsExperience: 7, credentials: "CFRE", bio: "Carries a portfolio of 80 major-gift prospects." } });
+  const associate = await db.user.create({ data: { email: DEMO_STAFF[1], name: "Sam Ortiz", passwordHash: hash, yearsExperience: 2, bio: "Runs giving day and the monthly giving circle." } });
+  const done = new Date();
   await db.membership.createMany({
     data: [
-      { userId: owner.id, orgId: org.id, role: "OWNER" },
-      { userId: board.id, orgId: org.id, role: "BOARD" },
+      { userId: owner.id, orgId: org.id, role: "OWNER", title: "Vice President for Advancement", team: "Leadership", seniority: "EXECUTIVE", level: "EXECUTIVE", profileDoneAt: done },
+      { userId: board.id, orgId: org.id, role: "BOARD", title: "Board Chair", team: "Board", level: "OFFICER", profileDoneAt: done },
+      { userId: officer.id, orgId: org.id, role: "STAFF", title: "Senior Major Gifts Officer", team: "Major Gifts", seniority: "OFFICER", level: "OFFICER", profileDoneAt: done },
+      { userId: associate.id, orgId: org.id, role: "STAFF", title: "Annual Giving Coordinator", team: "Annual Giving", seniority: "ASSOCIATE", level: "ASSOCIATE", profileDoneAt: done },
     ],
   });
+  // Thirty days of sample time so the Leadership and CC admin pages have something to show.
+  const usage: { userId: string; orgId: string; day: Date; section: string; seconds: number }[] = [];
+  const people: [string, string[], number][] = [[owner.id, ["dashboard", "pipeline", "leadership", "feed"], 1], [officer.id, ["pipeline", "community", "feed", "training"], 1.4], [associate.id, ["gifts", "live", "community", "training"], 0.8], [board.id, ["dashboard", "live"], 0.3]];
+  for (let i = 0; i < 30; i++) {
+    const day = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate() - i));
+    if (day.getUTCDay() === 0 || day.getUTCDay() === 6) continue;
+    for (const [userId, secs, f] of people)
+      secs.forEach((section, k) => usage.push({ userId, orgId: org.id, day, section, seconds: Math.round((((i * 7 + k * 13) % 9) + 3) * 300 * f / (k + 1)) }));
+  }
+  await db.usage.createMany({ data: usage });
 
   const c = await db.campaign.create({
     data: { orgId: org.id, name: "The Comprehensive Campaign", goal: 5_000_000, startDate: d("2025-07-01"), endDate: d("2028-06-30") },
@@ -70,22 +86,22 @@ async function main() {
     })),
   });
 
-  type R = [string, Stage, number, keyof typeof P, "owner" | "board" | null, string, string];
+  type R = [string, Stage, number, keyof typeof P, "owner" | "board" | "officer" | null, string, string];
   const prospects: R[] = [
     ["Beatrice Lowell", "CULTIVATING", 400000, "capital", "owner", "2026-10-28", "Toured the site in October. Interested in naming the reading room."],
-    ["Ramirez Family Fund", "ASK_READY", 200000, "endow", "board", "2026-11-19", "Proposal drafted. Ask meeting to schedule in December."],
+    ["Ramirez Family Fund", "ASK_READY", 200000, "endow", "officer", "2026-11-19", "Proposal drafted. Ask meeting to schedule in December."],
     ["Thomas Achebe", "ASKED", 100000, "capital", "owner", "2026-11-30", "Asked on Nov 30. Reviewing with his advisor."],
-    ["Greenleaf Partners", "CULTIVATING", 100000, "capital", null, "2026-08-02", "Corporate gift. Needs a sponsorship package."],
+    ["Greenleaf Partners", "CULTIVATING", 100000, "capital", "officer", "2026-08-02", "Corporate gift. Needs a sponsorship package."],
     ["Helen Ostrowski", "IDENTIFIED", 100000, "planned", null, "2026-06-15", "Annual donor for 22 years. Good bequest prospect."],
     ["Marcus and Joy Bell", "ASK_READY", 50000, "annual", "board", "2026-11-05", "Heard podcast episode 2. Want to fund a scholarship year."],
-    ["Sato Family", "CULTIVATING", 50000, "endow", null, "2026-09-01", ""],
+    ["Sato Family", "CULTIVATING", 50000, "endow", "officer", "2026-05-01", "Went quiet after the spring gala."],
     ["Priya Raman", "ASKED", 25000, "annual", "board", "2026-11-22", "Asked at the giving day reception."],
     ["Westbrook Credit Union", "IDENTIFIED", 25000, "capital", null, "2026-07-30", ""],
     ["Owen Fairchild", "CULTIVATING", 100000, "endow", "board", "2026-10-10", "Scholarship alum. Possible podcast guest."],
   ];
   await db.prospect.createMany({
     data: prospects.map(([name, stage, ask, p, who, last, notes]) => ({
-      campaignId: c.id, name, stage, ask, priorityId: P[p], ownerId: who === "owner" ? owner.id : who === "board" ? board.id : null, lastContact: d(last), notes,
+      campaignId: c.id, name, stage, ask, priorityId: P[p], ownerId: who ? { owner: owner.id, board: board.id, officer: officer.id }[who] : null, lastContact: d(last), notes,
     })),
   });
 
@@ -136,7 +152,54 @@ async function main() {
     ["When to bring in an advisor", "Bring in the planned giving advisor once a donor asks about specifics."],
   ], 1);
 
+  await seedPlatform(org.id);
   console.log(`Demo ready. Log in as ${DEMO_EMAIL} (owner) or board@example.org (board member), password: ${DEMO_PASSWORD}`);
+}
+
+/** The Comprehensive Campaign's own organization: the CC podcast, CC live events
+ * (one a leadership briefing) and a sample private group. Created once; never replaced. */
+async function seedPlatform(demoOrgId: string) {
+  let cc = await db.organization.findFirst({ where: { isPlatform: true } });
+  if (!cc) {
+    cc = await db.organization.create({ data: { name: "The Comprehensive Campaign", slug: "cc", plan: "CAMPAIGN", isPlatform: true, tagline: "Inside the biggest gifts and campaigns." } });
+    const soon = (n: number, h = 17) => new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate() + n, h));
+    await db.episode.createMany({
+      data: [
+        { orgId: cc.id, number: 1, title: "Inside a $1 billion campaign", guest: "A university chief advancement officer", status: "PUBLISHED", releaseDate: d("2026-10-06"), summary: "How a public university planned the quiet phase, built its gift table and recruited a campaign cabinet.", ask: "Share one lesson from your own quiet phase in Community." },
+        { orgId: cc.id, number: 2, title: "The first $10 million gift", guest: "A principal gifts officer", status: "PUBLISHED", releaseDate: d("2026-11-03"), summary: "Five years of cultivation, three proposals and the conversation that closed the gift.", ask: "Bring one principal-gift prospect to the next live briefing." },
+        { orgId: cc.id, number: 3, title: "Planned giving in a campaign", guest: "A planned giving director", status: "PUBLISHED", releaseDate: d("2026-12-01"), summary: "Counting bequests honestly and asking for them early.", ask: "Add a bequest question to your next ten visits." },
+      ],
+    });
+    await db.liveEvent.createMany({
+      data: [
+        { orgId: cc.id, title: "Leadership briefing: reading your campaign at the halfway mark", startsAt: soon(9), access: "PUBLIC", format: "FIRESIDE", forLeadership: true, durationMinutes: 45, capacity: 150, audience: "Vice presidents, chief development officers and executive directors running a campaign.", presenters: "The Comprehensive Campaign team, hosts\nA retired vice president for advancement, guest", description: "When the campaign is half raised and half the time is gone, which numbers matter? A candid conversation about pace, gift tables and when to adjust the goal. Questions welcome throughout." },
+        { orgId: cc.id, title: "Workshop: building a gift table that holds up", startsAt: soon(16), access: "PUBLIC", format: "WORKSHOP", durationMinutes: 75, capacity: 100, audience: "Campaign directors and major gift officers.", presenters: "The Comprehensive Campaign team, hosts", description: "Bring your campaign goal. We'll build a gift table together, test it against your pipeline and leave with the gaps named." },
+        { orgId: cc.id, title: "Open discussion: giving day results", startsAt: soon(23), access: "PUBLIC", format: "DISCUSSION", durationMinutes: 60, audience: "Annual giving and digital fundraising staff.", presenters: "The Comprehensive Campaign team, moderator", description: "Share what worked and what didn't on your giving day. Everyone talks; nobody presents slides." },
+      ],
+    });
+  }
+  if (!(await db.campaign.findUnique({ where: { orgId: cc.id } })))
+    await db.campaign.create({ data: { orgId: cc.id, name: "The Comprehensive Campaign", goal: 0, startDate: d("2026-07-01"), endDate: d("2027-06-30") } });
+  const big12 = await db.cohort.upsert({
+    where: { slug: "big-12-advancement" },
+    create: { name: "Big 12 advancement", slug: "big-12-advancement", description: "A private group for advancement teams at Big 12 universities." },
+    update: {},
+  });
+  await db.cohortOrg.upsert({ where: { cohortId_orgId: { cohortId: big12.id, orgId: demoOrgId } }, create: { cohortId: big12.id, orgId: demoOrgId }, update: {} });
+
+  // A CC super admin, only when SUPERADMIN_EMAIL and SUPERADMIN_PASSWORD are set.
+  const email = process.env.SUPERADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.SUPERADMIN_PASSWORD;
+  if (email && password && password.length >= 12) {
+    const passwordHash = await bcrypt.hash(password, 12);
+    const u = await db.user.upsert({ where: { email }, create: { email, name: "CC Admin", passwordHash, isSuperAdmin: true }, update: { passwordHash, isSuperAdmin: true } });
+    await db.membership.upsert({
+      where: { userId_orgId: { userId: u.id, orgId: cc.id } },
+      create: { userId: u.id, orgId: cc.id, role: "OWNER", level: "EXECUTIVE", team: "Leadership", title: "Administrator" },
+      update: {},
+    });
+    console.log(`Super admin ready: ${email}`);
+  }
 }
 
 main()

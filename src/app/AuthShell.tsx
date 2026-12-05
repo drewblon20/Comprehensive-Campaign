@@ -5,14 +5,9 @@ export function AuthShell({ title, intro, children }: { title: string; intro: st
     <div className="authwrap">
       <aside className="authside">
         <a href="/" className="brandlink"><Logo light size={30} /></a>
-        <div className="landart" aria-hidden="true">
-          {[1, 2, 4, 8].map((n, r) => (
-            <div key={n} className="landrow">
-              {Array.from({ length: n }, (_, k) => <i key={k} className={k < [1, 2, 3, 3][r] ? (r === 3 && k === 2 ? "hot" : "on") : ""} />)}
-            </div>
-          ))}
-        </div>
-        <p style={{ color: "#d6cec4", maxWidth: "40ch" }}>Every square is a gift your campaign needs. Fill them in together.</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/cc-logo.jpg" alt="" className="authlogo" />
+        <p style={{ color: "#c9d3e3", maxWidth: "40ch" }}>Inside the biggest gifts and campaigns. Raise yours together.</p>
       </aside>
       <main className="authmain">
         <h1>{title}</h1>

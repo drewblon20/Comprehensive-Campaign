@@ -1,22 +1,24 @@
 import Link from "next/link";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { dayKey, GROUPS, GROUP_BY_SLUG } from "@/lib/community";
 import { ensurePrompts, refreshWireIfStale } from "@/lib/wire";
+import { myCohortIds, visibleThreads } from "@/lib/cohorts";
 import { CommunityTabs, StoryItem, ThreadList, threadSelect } from "./ui";
 
 export const metadata = { title: "Community" };
 
 export default async function Community() {
-  await requireSession();
+  const s = await requireFeature("COMMUNITY");
   await ensurePrompts();
   await refreshWireIfStale();
   const [today, recent, counts, stories] = await Promise.all([
     db.thread.findUnique({ where: { promptDate: dayKey(new Date()) }, select: threadSelect }),
-    db.thread.findMany({ orderBy: { lastActivityAt: "desc" }, take: 15, select: threadSelect }),
-    db.thread.groupBy({ by: ["group"], _count: { _all: true }, _max: { lastActivityAt: true } }),
+    db.thread.findMany({ where: await visibleThreads(s), orderBy: { lastActivityAt: "desc" }, take: 15, select: threadSelect }),
+    db.thread.groupBy({ by: ["group"], where: { cohortId: null }, _count: { _all: true }, _max: { lastActivityAt: true } }),
     db.story.findMany({ orderBy: { publishedAt: "desc" }, take: 5 }),
   ]);
+  const cohorts = await db.cohort.findMany({ where: s.user.superAdmin ? {} : { id: { in: await myCohortIds(s) } }, orderBy: { name: "asc" }, include: { _count: { select: { threads: true, orgs: true } } } });
   const byGroup = Object.fromEntries(counts.map((c) => [c.group, c._count._all]));
   return (
     <main className="band">
@@ -41,6 +43,19 @@ export default async function Community() {
             <ThreadList threads={recent} />
           </section>
           <aside className="side">
+            {cohorts.length > 0 && (
+              <section className="panel" aria-labelledby="mine">
+                <h2 id="mine" className="sech">Your private groups</h2>
+                <ul className="grouplist">
+                  {cohorts.map((c) => (
+                    <li key={c.id}>
+                      <Link href={`/community/g/${c.slug}`}><b>{c.name}</b><span className="muted small">{c._count.orgs} organizations · members only</span></Link>
+                      <span className="count" aria-label={`${c._count.threads} discussions`}>{c._count.threads}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <section className="panel" aria-labelledby="groups">
               <h2 id="groups" className="sech">Groups</h2>
               <ul className="grouplist">
@@ -55,7 +70,7 @@ export default async function Community() {
             <section className="panel" aria-labelledby="sector">
               <h2 id="sector" className="sech">Sector news</h2>
               {stories.length ? stories.map((s) => <StoryItem key={s.id} s={s} />) : <p className="muted">Headlines from across the nonprofit world will appear here shortly.</p>}
-              <p className="small"><Link href="/community/news">All sector news →</Link></p>
+              <p className="small"><Link href="/feed?tab=news">All sector news →</Link></p>
             </section>
           </aside>
         </div>
