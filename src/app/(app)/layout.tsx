@@ -14,6 +14,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const links = [
     { href: "/dashboard", label: "Overview" },
     { href: "/feed", label: "Feed" },
+    { href: "/community", label: "Community" },
     { href: "/pipeline", label: staff ? "Pipeline" : "My prospects" },
     ...(staff ? [{ href: "/gifts", label: "Gifts" }] : []),
     { href: "/podcast", label: "Podcast" },

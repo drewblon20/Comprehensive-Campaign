@@ -83,6 +83,8 @@ model Organization {
   posts       Post[]
   episodes    Episode[]
   events      LiveEvent[]
+  threads     Thread[]
+  replies     Reply[]
   courses     Course[]
 }
 
@@ -97,6 +99,8 @@ model User {
   prospects    Prospect[]   @relation("ProspectOwner")
   posts        Post[]
   completions  LessonCompletion[]
+  threads      Thread[]
+  replies      Reply[]
 }
 
 model Membership {
@@ -294,4 +298,63 @@ model Prospect {
 
   @@index([campaignId])
   @@index([ownerId])
+}
+
+/// A discussion in a community group, shared by every organization.
+/// authorId is null for the automated daily prompt.
+model Thread {
+  id             String        @id @default(cuid())
+  group          String
+  title          String
+  body           String        @default("")
+  /// "YYYY-MM-DD" for the daily prompt; null for member threads
+  promptDate     String?       @unique
+  replyCount     Int           @default(0)
+  lastActivityAt DateTime      @default(now())
+  createdAt      DateTime      @default(now())
+  authorId       String?
+  orgId          String?
+  author         User?         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  org            Organization? @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  replies        Reply[]
+
+  @@index([group, lastActivityAt])
+  @@index([lastActivityAt])
+}
+
+model Reply {
+  id        String       @id @default(cuid())
+  body      String
+  createdAt DateTime     @default(now())
+  threadId  String
+  authorId  String
+  orgId     String
+  thread    Thread       @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  author    User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+}
+
+/// A headline from a public news feed about nonprofits. Only the headline,
+/// a short excerpt and the link are kept; readers go to the source.
+model Story {
+  id          String   @id @default(cuid())
+  url         String   @unique
+  title       String
+  source      String
+  summary     String   @default("")
+  topic       String
+  publishedAt DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([publishedAt])
+  @@index([topic, publishedAt])
+}
+
+/// Small bits of app-wide state, such as when news was last fetched.
+model AppState {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
 }

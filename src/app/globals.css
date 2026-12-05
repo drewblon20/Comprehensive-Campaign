@@ -334,3 +334,36 @@ footer.foot .hrow { align-items: center; }
   .recstage[data-phase="recording"] .recdot { animation: none; }
   .card { transition: none; }
 }
+
+/* ---------- community ---------- */
+.sech { font-size: 18px; margin: 0 0 12px; }
+section > .sech { margin-top: 0; }
+.wrap.narrow > .sech { margin-top: 28px; }
+.crumbs { margin-bottom: 10px; color: var(--mut); }
+.crumbs a { color: inherit; }
+.dailyq { display: grid; gap: 10px; padding: clamp(20px, 3vw, 32px); margin-bottom: 24px; background: var(--hd); color: var(--hdink); text-decoration: none; border-left: 6px solid #e0492b; transition: transform 0.15s; }
+.dailyq:hover { transform: translateY(-2px); }
+.dq-label { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #e0a090; }
+.dq-title { font-size: clamp(22px, 3vw, 32px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.dq-foot { font-size: 15px; color: #cfc8bf; }
+.grouplist { list-style: none; margin: 0; padding: 0; display: grid; }
+.grouplist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.grouplist li:first-child { border-top: 0; padding-top: 0; }
+.grouplist a { display: grid; gap: 2px; text-decoration: none; }
+.grouplist a:hover b { text-decoration: underline; }
+.grouplist .count { min-width: 28px; text-align: center; font-size: 13px; padding: 2px 6px; background: var(--soft); border: 1px solid var(--line); }
+.replies { margin-top: 8px; }
+.wire, .desk { padding: 16px 0; border-top: 1px solid var(--line); }
+.panel .wire:first-of-type { border-top: 0; padding-top: 4px; }
+.wirelist .wire, .wirelist .desk { padding: 18px 20px; border-top: 0; border-bottom: 1px solid var(--line); }
+.wirelist > :last-child { border-bottom: 0; }
+.wire .ftitle { font-size: 17px; }
+.wire .ext { color: var(--mut); font-weight: 400; }
+.desk { background: var(--soft); border-left: 4px solid var(--acc); }
+.desk .fmeta svg { color: var(--ink); }
+.desk p:not(.fmeta) { margin-top: 6px; }
+.thread { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.thread h1 { margin-top: 10px; font-size: clamp(26px, 3.6vw, 38px); }
+.thread .prose { margin: 16px 0; }
+.ftext { white-space: pre-wrap; }
+.sectorstrip { margin-bottom: 20px; }

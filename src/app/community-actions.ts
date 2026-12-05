@@ -1,0 +1,90 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { requireSession } from "@/lib/auth";
+import { GROUP_BY_SLUG } from "@/lib/community";
+import type { FormState } from "./actions";
+
+const required = (label: string, max: number) => z.string().trim().min(1, `${label} is required.`).max(max, `${label} is too long.`);
+
+function parse<T extends z.ZodTypeAny>(schema: T, fd: FormData): { data: z.infer<T> } | { error: string } {
+  const obj: Record<string, string> = {};
+  for (const [k, v] of fd.entries()) if (typeof v === "string") obj[k] = v;
+  const r = schema.safeParse(obj);
+  return r.success ? { data: r.data } : { error: r.error.issues[0]?.message ?? "Check the form and try again." };
+}
+
+/** A simple brake on floods: at most 20 posts in 10 minutes per person. */
+async function tooFast(userId: string) {
+  const since = new Date(Date.now() - 10 * 60_000);
+  const [t, r] = await Promise.all([
+    db.thread.count({ where: { authorId: userId, createdAt: { gte: since } } }),
+    db.reply.count({ where: { authorId: userId, createdAt: { gte: since } } }),
+  ]);
+  return t + r >= 20;
+}
+
+const refresh = (group?: string) => {
+  revalidatePath("/community");
+  if (group) revalidatePath(`/community/${group}`);
+  revalidatePath("/feed");
+};
+
+export async function startThread(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession();
+  const r = parse(
+    z.object({
+      group: z.string().refine((g) => g in GROUP_BY_SLUG, "Choose a group."),
+      title: required("A title", 200),
+      body: required("Your post", 10_000),
+    }),
+    fd,
+  );
+  if ("error" in r) return r;
+  if (await tooFast(s.user.id)) return { error: "You're posting very quickly. Wait a few minutes and try again." };
+  const t = await db.thread.create({ data: { ...r.data, authorId: s.user.id, orgId: s.org.id } });
+  refresh(r.data.group);
+  redirect(`/community/t/${t.id}`);
+}
+
+export async function postReply(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession();
+  const r = parse(z.object({ threadId: z.string().min(1), body: required("Your reply", 10_000) }), fd);
+  if ("error" in r) return r;
+  const thread = await db.thread.findUnique({ where: { id: r.data.threadId }, select: { id: true, group: true } });
+  if (!thread) return { error: "This discussion no longer exists." };
+  if (await tooFast(s.user.id)) return { error: "You're posting very quickly. Wait a few minutes and try again." };
+  await db.$transaction([
+    db.reply.create({ data: { threadId: thread.id, body: r.data.body, authorId: s.user.id, orgId: s.org.id } }),
+    db.thread.update({ where: { id: thread.id }, data: { replyCount: { increment: 1 }, lastActivityAt: new Date() } }),
+  ]);
+  refresh(thread.group);
+  revalidatePath(`/community/t/${thread.id}`);
+  return { ok: "Reply posted." };
+}
+
+export async function deleteThread(fd: FormData) {
+  const s = await requireSession();
+  const id = String(fd.get("id"));
+  const t = await db.thread.findFirst({ where: { id, authorId: s.user.id }, select: { group: true } });
+  if (!t) return;
+  await db.thread.delete({ where: { id } });
+  refresh(t.group);
+  redirect(`/community/${t.group}`);
+}
+
+export async function deleteReply(fd: FormData) {
+  const s = await requireSession();
+  const id = String(fd.get("id"));
+  const r = await db.reply.findFirst({ where: { id, authorId: s.user.id }, select: { threadId: true } });
+  if (!r) return;
+  await db.$transaction([
+    db.reply.delete({ where: { id } }),
+    db.thread.update({ where: { id: r.threadId }, data: { replyCount: { decrement: 1 } } }),
+  ]);
+  revalidatePath(`/community/t/${r.threadId}`);
+  refresh();
+}

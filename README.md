@@ -14,6 +14,8 @@ A fundraising platform for nonprofits running a comprehensive campaign: one goal
 - **News and publications.** News, donor stories, publications, insights and strategy notes, as drafts or published.
 - **Live events.** YouTube or Vimeo streams embedded on the page with a live giving bar; public or team-only.
 - **Training.** Courses with lessons, optional video, and per-person progress.
+- **Community.** Discussion groups shared by every subscribing organization (campaigns, higher education, large nonprofits, small shops, marketing, planned giving, major gifts, annual and digital giving, boards, grants). A new question is posted automatically every day and shown at the top of the Feed.
+- **Sector news.** Headlines about nonprofits gathered from public news feeds (RSS) several times a day, sorted by topic. Only the headline, a short excerpt and the link are stored; readers go to the publisher. After every six outside links comes a tip or post of our own (`src/lib/desk.ts`).
 - **Public campaign page** at `/c/<address>`: progress, priorities, published news, episodes and public events. Donor names and team updates are never shown.
 - **Seats.** Plans limit staff seats (Starter: 2). Prices are not shown in the app yet.
 
@@ -43,7 +45,8 @@ npm run build               # production build
 2. In the Vercel project, add a Postgres database (Storage tab, for example Neon). It sets `DATABASE_URL` for you; or set it yourself from Supabase or another host.
 3. Set `APP_URL` (your site's address) and `BILLING_TEST_MODE` (`true` until Stripe is connected).
 4. Connect a Vercel Blob store to the project for podcast recordings (it sets `BLOB_READ_WRITE_TOKEN`).
-5. Deploy. The `vercel-build` script applies database migrations before each build (`scripts/migrate.mjs`). A database first created with `prisma db push` is marked as already having the initial migration.
+5. Set `CRON_SECRET` to a long random value. Vercel uses it to call the daily job (`/api/cron/daily`, scheduled in `vercel.json`) that posts the day's question and refreshes Sector news.
+6. Deploy. The `vercel-build` script applies database migrations before each build (`scripts/migrate.mjs`). A database first created with `prisma db push` is marked as already having the initial migration.
 
 To change the database: edit `prisma/schema.prisma`, run `npm run db:migrate:dev -- --name what-changed`, and commit the new folder in `prisma/migrations`.
 
@@ -53,7 +56,10 @@ To change the database: edit `prisma/schema.prisma`, run `npm run db:migrate:dev
 prisma/schema.prisma      database models
 prisma/seed.ts            demo data
 src/lib/campaign.ts       gift chart, totals and coach insights (pure, tested)
-src/lib/plans.ts          plans and per-seat pricing (tested)
+src/lib/plans.ts          plans and seat limits (tested)
+src/lib/community.ts      groups and the daily questions
+src/lib/wire.ts           news sources, daily job
+src/lib/desk.ts           our own tips and posts for Sector news
 src/lib/auth.ts           sessions and passwords
 src/app/actions.ts        every write, with validation and permission checks
 src/app/(app)/            signed-in pages

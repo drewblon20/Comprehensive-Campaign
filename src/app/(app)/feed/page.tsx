@@ -6,6 +6,10 @@ import { canEditCampaignData } from "@/lib/permissions";
 import { postUpdate, deleteUpdate } from "../../content-actions";
 import { ActionForm } from "@/components/ActionForm";
 import { LocalTime } from "@/components/LocalTime";
+import { db } from "@/lib/db";
+import { dayKey, GROUP_BY_SLUG } from "@/lib/community";
+import { ensurePrompts, refreshWireIfStale } from "@/lib/wire";
+import { StoryItem } from "../community/ui";
 
 export const metadata = { title: "Feed" };
 
@@ -89,7 +93,13 @@ function Item({ it, me, staff }: { it: FeedItem; me: string; staff: boolean }) {
 
 export default async function Feed() {
   const s = await requireSession();
-  const items = await loadFeed(s.org.id, s.role);
+  await ensurePrompts();
+  await refreshWireIfStale();
+  const [items, today, stories] = await Promise.all([
+    loadFeed(s.org.id, s.role),
+    db.thread.findUnique({ where: { promptDate: dayKey(new Date()) }, select: { id: true, title: true, group: true, replyCount: true } }),
+    db.story.findMany({ orderBy: { publishedAt: "desc" }, take: 3 }),
+  ]);
   const staff = canEditCampaignData(s.role);
   return (
     <main className="band">
@@ -100,6 +110,20 @@ export default async function Feed() {
             <p className="muted">Everything happening in the campaign: news, episodes, live events{staff ? ", new gifts" : ""} and updates from the team.</p>
           </div>
         </div>
+        {today && (
+          <Link href={`/community/t/${today.id}`} className="dailyq">
+            <span className="dq-label">Today&rsquo;s community question · {GROUP_BY_SLUG[today.group]?.name}</span>
+            <span className="dq-title">{today.title}</span>
+            <span className="dq-foot">{today.replyCount ? `${today.replyCount} ${today.replyCount === 1 ? "answer" : "answers"} from fundraisers so far` : "Be the first to answer"} →</span>
+          </Link>
+        )}
+        {stories.length > 0 && (
+          <section className="panel sectorstrip" aria-labelledby="sector">
+            <h2 id="sector" className="sech">Around the sector</h2>
+            {stories.map((st) => <StoryItem key={st.id} s={st} />)}
+            <p className="small"><Link href="/community/news">More sector news →</Link></p>
+          </section>
+        )}
         <div className="panel composer">
           <Avatar name={s.user.name} />
           <ActionForm action={postUpdate} submitLabel="Post update" className="form one">
