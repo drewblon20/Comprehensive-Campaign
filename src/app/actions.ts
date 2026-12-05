@@ -353,5 +353,5 @@ export async function changePlan(_: FormState, fd: FormData): Promise<FormState>
   }
   await db.organization.update({ where: { id: s.org.id }, data: { plan } });
   revalidatePath("/", "layout");
-  return { ok: `You're on ${PLANS[plan].name}. (Test mode: no charge.)` };
+  redirect("/billing?switched=1");
 }

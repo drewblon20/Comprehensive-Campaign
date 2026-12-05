@@ -8,7 +8,8 @@ import { moneyFull } from "@/lib/format";
 
 export const metadata = { title: "Plan" };
 
-export default async function Billing() {
+export default async function Billing({ searchParams }: { searchParams: Promise<{ switched?: string }> }) {
+  const { switched } = await searchParams;
   const s = await requireSession(canManageBilling);
   const staff = await db.membership.count({ where: { orgId: s.org.id, role: { in: STAFF_ROLES } } });
   const testMode = process.env.BILLING_TEST_MODE === "true";
@@ -23,6 +24,7 @@ export default async function Billing() {
             </p>
           </div>
         </div>
+        {switched && <p className="msg ok" role="status" style={{ marginBottom: 12 }}>You&apos;re now on {PLANS[s.org.plan].name}.</p>}
         {testMode && <p className="msg ok" style={{ marginBottom: 20 }}>Test mode: payments aren't connected yet, so switching plans doesn't charge anything.</p>}
         <div className="tiers">
           {Object.values(PLANS).map((p) => {
