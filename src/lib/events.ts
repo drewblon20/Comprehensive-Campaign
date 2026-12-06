@@ -22,10 +22,10 @@ export const FORMAT_HINT: Record<EventFormat, string> = {
 export const INTERACTIVE: EventFormat[] = ["DISCUSSION", "WORKSHOP", "OFFICE_HOURS"];
 
 export const NOTE_KINDS: { kind: NoteKind; label: string; hint: string }[] = [
-  { kind: "PLUS", label: "Plus", hint: "What worked" },
-  { kind: "DELTA", label: "Delta", hint: "What to change" },
-  { kind: "IDEA", label: "Idea", hint: "Something to try" },
   { kind: "QUESTION", label: "Question", hint: "For the presenters" },
+  { kind: "PLUS", label: "Takeaway", hint: "Something you'll use" },
+  { kind: "IDEA", label: "Idea", hint: "From your own work" },
+  { kind: "DELTA", label: "Suggestion", hint: "For next time" },
 ];
 
 export const durationText = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);

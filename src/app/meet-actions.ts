@@ -31,8 +31,10 @@ export async function requestMeeting(_: FormState, fd: FormData): Promise<FormSt
   if (!r.success) return { error: r.error.issues[0]?.message ?? "Check the form." };
   const d = r.data;
   if (d.hostId === s.user.id) return { error: "You can't request a conversation with yourself." };
-  const host = await db.user.findUnique({ where: { id: d.hostId }, select: { openToTalk: true } });
+  const host = await db.user.findUnique({ where: { id: d.hostId }, select: { openToTalk: true, talkMinTier: true, talkMaxTier: true } });
   if (!host?.openToTalk) return { error: "This person isn't taking conversation requests right now." };
+  const mine = await myTier(s.user.id, s.org.id);
+  if (mine !== null && (mine < host.talkMinTier || mine > host.talkMaxTier)) return { error: `This person takes requests from tiers ${host.talkMinTier} to ${host.talkMaxTier}. Your tier is ${mine}.` };
   const recent = await db.meeting.count({ where: { requesterId: s.user.id, createdAt: { gte: new Date(Date.now() - 86_400_000) } } });
   if (recent >= 10) return { error: "You've sent 10 requests today. Try again tomorrow." };
   const pending = await db.meeting.count({ where: { requesterId: s.user.id, hostId: d.hostId, status: "PENDING" } });
@@ -40,6 +42,12 @@ export async function requestMeeting(_: FormState, fd: FormData): Promise<FormSt
   await db.meeting.create({ data: { requesterId: s.user.id, hostId: d.hostId, topic: d.topic, message: d.message, proposed: d.proposed, minutes: d.minutes, openToAll: d.openToAll === "on" } });
   refresh();
   redirect("/meet?sent=1");
+}
+
+/** The requester's own tier: the approved tier at their current organization (null for CC staff). */
+async function myTier(userId: string, orgId: string): Promise<number | null> {
+  const m = await db.membership.findUnique({ where: { userId_orgId: { userId, orgId } }, select: { tier: true } });
+  return m?.tier ?? null;
 }
 
 /** The host accepts with a time (and gets a video room), or declines. */

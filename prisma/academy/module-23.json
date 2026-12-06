@@ -1,0 +1,289 @@
+{
+ "number": 23,
+ "title": "Data, research and AI",
+ "description": "How to gather, record, and use donor information responsibly, from prospect research and wealth screening to predictive models, AI tools, and pipeline reviews. Each lesson focuses on decisions you will make with real data on real people.",
+ "lessons": [
+  {
+   "title": "Prospect research ethics and what not to record",
+   "minutes": 11,
+   "body": "Prospect research exists to help a donor have a better conversation with your organization, not to build a dossier. The test for every fact you gather is simple: would you be comfortable if the donor asked to see their file and read it over your shoulder? Donors in many states can request their records, and some will. Write every entry as if they will.\n\nEthical research rests on three questions. Is the information public or properly shared with us? Is it relevant to a philanthropic relationship? Is it recorded accurately and respectfully? If any answer is no, it does not go in the system.\n\nWhat researchers legitimately use: - Real estate holdings, public company insider filings, and published compensation - Giving to other nonprofits listed in annual reports and on foundation tax returns - Board service, business ownership, and professional biographies - Your own giving, event, volunteer, and alumni or patient-family history - Information the donor shared directly with a staff member in conversation\n\nWhat not to record, even if you heard it or found it: - Health details, diagnoses, or treatment, including the donor's own disclosure of an illness unless they asked you to note it for scheduling purposes - Rumors about marriages, affairs, custody fights, or family conflict - Political opinions, religious practice beyond a stated philanthropic interest, sexual orientation, or immigration status - Criminal allegations that are not part of a public, resolved record relevant to gift acceptance - Opinions about the donor's personality (\"cheap,\" \"difficult,\" \"a bit of a drinker\") - Anything learned from a friend of the donor in confidence\n\nThe hospital setting adds a legal layer. HIPAA permits a hospital foundation to use limited demographic information, dates of service, department of service, treating physician, and outcome information for fundraising, and every solicitation must offer a clear opt-out. It does not permit recording a diagnosis or treatment details without the patient's written authorization. \"Grateful patient, cardiology, discharged March\" may be appropriate if your privacy office allows it. \"Had a triple bypass after a heart attack\" is not.\n\nA worked example. Nadia Okafor, a researcher at Lakeshore Children's Hospital Foundation, is profiling Martin Vell, a regional car dealership owner. She finds three dealerships in his name on the state business registry, a home assessed at 2.1 million dollars, a 50,000 dollar gift listed in a museum's annual report, and a local news story about his son's arrest two years ago. She also hears from a volunteer that Martin is \"going through a messy divorce.\"\n\nNadia records the dealerships, the real estate, the museum gift, and his board seat at the regional chamber of commerce. She leaves out the son's arrest entirely; it has nothing to do with Martin's philanthropy. She does not record the divorce rumor. If the divorce becomes public and affects how the couple should be addressed, the gift officer will learn that in conversation, and the note can read \"Prefers individual correspondence; confirm salutation before mailings.\"\n\nSample language for a profile summary: \"Martin Vell owns three dealerships in the metro area and holds real estate assessed at approximately 2.1 million dollars. Known philanthropy includes a 50,000 dollar gift to the Riverbend Art Museum. Suggested rating range: 100,000 to 250,000 dollars over five years, pending discovery.\"\n\nNotice the phrase \"pending discovery.\" Research produces hypotheses, not verdicts. The gift officer's first visit confirms or corrects them.\n\nCommon mistakes: - Copying raw search results into the notes field. Summarize, cite the source, and date it. - Using social media posts by family members. Even if public, a teenager's vacation photos are not a capacity indicator, and recording them feels invasive. - Writing judgments disguised as facts. \"Wife controls the money\" is gossip. \"Both spouses attended the visit; Elena asked most of the questions about the scholarship\" is observation. - Keeping stale data. A 2015 salary figure is misleading in 2026. Flag the date on every capacity fact. - Sharing profiles casually. Research files go to staff who need them for a specific relationship, not to a volunteer committee as a printout.\n\nMany organizations adopt a written research policy approved by leadership. If yours does not have one, a two-page document covering sources allowed, sources prohibited, record retention, and who may see profiles is a strong first project. Pair it with a short annual refresher for frontline staff, because most problematic entries are written by gift officers in contact reports, not by researchers.",
+   "takeaways": [
+    "Write every research entry as if the donor will read it, because some will ask to.",
+    "Record public, relevant, accurate information about philanthropy and capacity, and leave out health, family conflict, rumors, and personal judgments.",
+    "Hospital foundations may use limited demographic and service information under HIPAA, but never diagnosis or treatment details without authorization.",
+    "A research rating is a hypothesis to be confirmed in discovery, not a verdict."
+   ],
+   "script": "Here is a test I want you to carry into every profile and every contact report: if this donor sat beside you and read their own file, would you be comfortable? Some donors will ask to see their records, so write as if they will.\n\nGood research is about philanthropy and capacity. Real estate, business ownership, giving to other causes, board service, and what the donor told you directly are all fair. Health details, rumors about a marriage, a child's legal trouble, political views, and your private opinion of someone's personality are not. They do not help the next conversation, and they can do real harm.\n\nIf you work in a hospital, remember that HIPAA allows limited demographic and service information for fundraising, with an opt-out on every solicitation. It does not allow diagnoses.\n\nFinally, treat every rating as a hypothesis. Research tells you where to start. The donor tells you the rest. Write down the facts, cite the source, date them, and leave the gossip at the door.",
+   "questions": [
+    {
+     "q": "Researcher Tomas Reyes finds a local news article reporting that a prospect's adult daughter was charged with a DUI last year. The prospect is being considered for a 500,000 dollar naming opportunity. What should Tomas do?",
+     "choices": [
+      "Record the article in the profile so the gift officer is not surprised",
+      "Leave it out of the profile, since it does not relate to the prospect's philanthropy or the gift",
+      "Record it in a private notes field visible only to research staff",
+      "Mention it verbally to the gift officer but keep it out of the database"
+     ],
+     "answer": 1,
+     "why": "A family member's legal trouble is not relevant to the prospect's philanthropy and is the kind of information that harms trust if the donor ever reads the file. A private notes field is tempting, but it is still a record in your system and still discoverable; restricted visibility does not make irrelevant personal information appropriate."
+    },
+    {
+     "q": "After a visit, gift officer Priya Natarajan writes: 'Mr. Holm mentioned he has early Parkinson's and is slowing down at work.' She works at a university, not a hospital. What is the best revision?",
+     "choices": [
+      "Keep it, because HIPAA does not apply to universities",
+      "Change it to 'Mr. Holm has health issues'",
+      "Remove the health detail and note only what affects the relationship, such as 'Prefers morning meetings; plans to reduce work hours'",
+      "Move it to the research profile instead of the contact report"
+     ],
+     "answer": 2,
+     "why": "Health details do not belong in donor records regardless of whether HIPAA applies, but practical preferences that help the next person do. Keeping it because HIPAA does not apply is the tempting answer, yet the ethical standard is broader than one statute, and a donor reading this would rightly feel exposed."
+    },
+    {
+     "q": "A volunteer at the Harbor Arts Center tells development director Leah Brandt that a major donor is 'about to come into a big inheritance from his mother, who is dying.' What should Leah record?",
+     "choices": [
+      "Nothing from this conversation; wait for information the donor shares or that becomes public",
+      "A note that the donor's capacity may increase soon due to an inheritance",
+      "A reminder to schedule a solicitation in six months",
+      "A note listing the volunteer as the source and the mother's condition"
+     ],
+     "answer": 0,
+     "why": "This is secondhand information about a family member's health and an anticipated inheritance, shared without the donor's knowledge. Recording a vague capacity note seems harmless, but it still rests on gossip about a dying parent and would be mortifying if seen by the donor."
+    }
+   ]
+  },
+  {
+   "title": "Wealth screening results and how to read them",
+   "minutes": 12,
+   "body": "A wealth screening matches your donor file against outside data sources, such as real estate records, securities filings, business databases, and published philanthropy, and returns estimated capacity ratings. The output can be thousands of rows long. Used well, it helps you find the forty people who deserve a visit this year. Used badly, it sends gift officers chasing names that look rich on paper and have no interest in you.\n\nUnderstand what a screening actually measures. Most vendors produce an estimated capacity figure, typically the amount someone could give over five years if your organization were a top priority. That is not a prediction that they will give it. Capacity says nothing about inclination, and inclination is what closes gifts.\n\nRead each record in four layers: - Match confidence. Was the match based on name and address, or only name? A \"John Miller\" match without address confirmation is close to worthless. - Source of the asset. Real estate is easy to find and often overstates liquid wealth. Insider stock filings are precise but only cover public company officers. Business revenue estimates are rough. - Philanthropic signals. Gifts to other organizations, foundation trusteeship, and DAF activity matter more than assets, because they show that this person gives. - Your own data. Years of giving, event attendance, volunteer roles, and engagement scores. Someone who has given 18 consecutive years at 500 dollars and screens at 1 million in capacity is a far better prospect than someone screening at 5 million with no history.\n\nA simple triage framework sorts the screened file into four groups: - High capacity, high affinity: assign to a gift officer now. - High capacity, low affinity: research and qualify; many will drop out. - Lower capacity, high affinity: strong annual and planned giving prospects, especially loyal donors over 65. - Lower capacity, low affinity: leave in mass channels.\n\nA worked example. Ridgeway Community College screened 22,000 alumni and donors. The vendor flagged 640 records with estimated capacity of 100,000 dollars or more. Development director Carla Mendes did not hand all 640 to her two gift officers. She removed 95 low-confidence matches, then sorted the remainder by giving history. Of the remaining 545, 71 had given in at least three of the last five years. Those 71 became the qualification pool. Her officers made 48 discovery visits over six months, qualified 26 as major gift prospects, and closed 9 gifts totaling 410,000 dollars within the first 18 months. The other 474 records stayed in the annual fund with a tailored upgrade ask.\n\nNow consider one row from that list. Gerald Fong, estimated capacity 1 to 2.5 million dollars, based on two properties valued at 3.4 million and a business with estimated revenue of 12 million. No gifts to Ridgeway. Gifts to two hospitals listed in annual reports. Carla's note: \"Strong capacity, philanthropically active elsewhere, no affinity to us yet. Invite to the advanced manufacturing open house before any visit request.\"\n\nSample language when a gift officer pushes back on a rating: \"The screening says Gerald could give a million. It doesn't say he wants to give us a million. Let's find out what he cares about first.\"\n\nCommon mistakes: - Treating the rating as an ask amount. Your first ask should be informed by giving history and conversation, not the screening figure. - Forgetting that real estate is not cash. A retired couple with a 2 million dollar home and modest income may have far less giving capacity than the model suggests, though they may be excellent planned gift prospects. - Assigning too many names. A gift officer can actively manage roughly 100 to 150 prospects. Assigning 400 dilutes attention. - Never re-screening. Wealth changes; a screening more than two or three years old is stale. - Leaving vendor ratings unverified in the database. Mark them as \"screened\" and replace them with a researcher or officer rating once confirmed.\n\nFinally, protect the data. Screening results are sensitive. Your contract with the vendor should specify how the file is transmitted, stored, and deleted, and the results should be visible only to staff who need them.",
+   "takeaways": [
+    "A screening estimates capacity, not inclination, so pair every rating with giving history and engagement before acting on it.",
+    "Check match confidence and the source of the asset before trusting a capacity figure.",
+    "Triage the results by capacity and affinity, and assign only what your gift officers can actually manage.",
+    "Replace vendor ratings with verified ratings as discovery visits confirm or correct them."
+   ],
+   "script": "When a wealth screening comes back, it is tempting to treat it as a treasure map. It is not. It is a list of possibilities, and most of them will not pan out.\n\nA screening tells you what someone might be able to give. It says nothing about whether they want to give to you. So read each name in layers. First, how confident is the match? Second, where does the wealth come from, and is it liquid? Third, does this person give anywhere? And fourth, what does your own data say about their loyalty?\n\nThen sort. High capacity and high affinity go to a gift officer now. High capacity and low affinity need qualifying. Loyal donors with modest capacity are your future planned gifts. Everyone else stays in the annual fund.\n\nAnd please, do not use the screening number as an ask amount. Let the donor's history and your conversation set the ask. The screening just tells you whose door to knock on first.",
+   "questions": [
+    {
+     "q": "Gift officer Ben Adeyemi receives a screening list showing Ruth Castellano with estimated capacity of 2 to 5 million dollars, based largely on her home value. She has given 100 dollars a year for 15 years to his school. What is the best next step?",
+     "choices": [
+      "Request a visit and ask for 1 million dollars toward the new science building",
+      "Ignore the rating because real estate does not indicate giving capacity",
+      "Ask her for 25,000 dollars by mail to test the rating",
+      "Request a discovery visit to learn her interests, while noting that her home may overstate liquid wealth and that her loyalty makes her a strong planned gift prospect"
+     ],
+     "answer": 3,
+     "why": "Ruth's long loyalty plus significant assets make her worth a personal visit, and discovery will clarify whether her capacity is liquid or held in property, which points toward a planned gift. Asking for 1 million is the tempting misuse of the screening figure as an ask amount, skipping discovery entirely."
+    },
+    {
+     "q": "A screening of 15,000 records at the Fairmont Food Bank returns 300 names rated at 100,000 dollars or more. The organization has one major gift officer. What should the director of development do?",
+     "choices": [
+      "Assign all 300 to the major gift officer",
+      "Filter for match confidence and recent giving history, and assign a manageable pool of the strongest names for qualification",
+      "Send all 300 a letter asking for a 10,000 dollar gift",
+      "Hire two more gift officers before acting on the screening"
+     ],
+     "answer": 1,
+     "why": "Filtering by match confidence and affinity creates a pool one officer can actually work. Assigning all 300 feels thorough, but no one can manage that portfolio, so the best prospects get the same thin attention as the weakest."
+    },
+    {
+     "q": "Researcher Hana Sato sees that a prospect, Victor Dunn, matched to a screening record by name only, with a different city than the one in her database. The record shows 8 million dollars in stock holdings. What should she do?",
+     "choices": [
+      "Treat the match as unconfirmed and verify identity before adding the rating",
+      "Add the rating, since the name matches",
+      "Update Victor's address to the city in the screening record",
+      "Delete Victor from the prospect pool"
+     ],
+     "answer": 0,
+     "why": "A name-only match with a conflicting city may well be a different person, so the rating cannot be trusted until identity is confirmed. Updating the address from the screening record is the worst tempting move because it could overwrite good data with another person's information."
+    }
+   ]
+  },
+  {
+   "title": "CRM discipline and contact reports that help the next person",
+   "minutes": 11,
+   "body": "Every gift officer eventually leaves a portfolio. When you do, the only thing that survives is what you wrote down. A good contact report lets a colleague you have never met pick up a relationship mid-conversation without making the donor repeat themselves. That is the standard.\n\nCRM discipline comes down to four habits: - Log within 48 hours. Memory fades fast, and details like the name of a grandchild or the program that made a donor's eyes light up disappear first. - Log every substantive contact, including the unsuccessful ones. Three unreturned calls is useful information. - Update the structured fields, not just the narrative. Stage, next step, next step date, ask amount, and proposal status drive pipeline reports. A brilliant narrative attached to an outdated stage is invisible to your manager. - Close the loop. Every contact report should end with a dated next step owned by a named person.\n\nA useful structure for the narrative is purpose, what we learned, what they said, next step.\n\nPurpose: one sentence on why the contact happened. Learned: facts about interests, family as the donor shared it, capacity indicators, timing, and other philanthropy. Said: direct quotes where they matter, especially anything about gift intent or objections. Next step: what, who, by when.\n\nA worked example. Here is a weak report from Marcus Webb at Saint Brendan's Preparatory School:\n\n\"Had lunch with the Delgados. Great conversation. They love the school. Will follow up.\"\n\nAnd here is the same visit, written to help the next person:\n\n\"Purpose: discovery visit following Hector and Ana Delgado's 5,000 dollar gift to the spring appeal. Learned: their daughter Sofia graduated in 2019 and credits the robotics program with her engineering career. Hector recently sold a share of his HVAC business and mentioned 'having more flexibility than we used to.' They give to the regional food bank and their parish. Ana asked whether the school offers named endowed funds and what the minimum is. Said: Ana: 'We'd want something that keeps robotics going after the current teacher retires.' Hector was quieter and deferred to Ana on school matters. Next step: Marcus to send a one-page summary of endowed fund options, with the 50,000 dollar minimum, by May 10; schedule campus visit to see the robotics lab with Ms. Park by June 1. Stage moved from Discovery to Cultivation.\"\n\nThat report took about six minutes to write. It tells a successor what the donors care about, who leads on decisions, a specific ask path, the timeline, and the exact next action.\n\nWrite for the donor reading over your shoulder, as in research ethics. \"Hector deferred to Ana on school matters\" is observation. \"Ana wears the pants\" is not something you ever write.\n\nWhat to avoid in contact reports: - Health details, family conflict, and gossip. Record practical preferences instead: \"Prefers phone calls in the afternoon.\" - Vague adjectives. \"Very interested\" means nothing; \"asked for the endowment minimum\" means a lot. - Copying and pasting email threads in full. Summarize, then attach if needed. - Recording your frustration. \"Third time she canceled, honestly\" helps no one; \"Canceled third scheduled visit; suggested she reach out when timing is better\" does. - Forgetting the spouse or partner. Record both names and who was present.\n\nManagers have a role here too. Review a sample of contact reports monthly, not to criticize writing style but to check that stages, next steps, and dates are current. A 15-minute pipeline hygiene session each month, where officers update any prospect with a past-due next step, keeps the system honest.\n\nThe simplest test of your own CRM discipline: if you were hit by a bus tomorrow, could your colleague call your top ten prospects next week and sound like they knew them? If not, start with those ten.",
+   "takeaways": [
+    "Log substantive contacts within 48 hours and update structured fields such as stage, next step, and date, not just the narrative.",
+    "Structure each report as purpose, what we learned, what they said, and a dated next step owned by a named person.",
+    "Record observations and direct quotes rather than vague adjectives or personal judgments.",
+    "Write every report so a colleague could pick up the relationship tomorrow without the donor repeating themselves."
+   ],
+   "script": "I want you to picture the person who will inherit your portfolio. Maybe it is next year, maybe it is five years from now. They will open each donor record and read what you wrote. Will they know what to do next?\n\nThat is the purpose of a contact report. Not to prove you were busy, but to keep a relationship alive when you are not in the room.\n\nHere is a structure that works. Purpose: why did you meet? Learned: what did you find out about their interests, timing, and capacity? Said: what were their actual words, especially about a gift? Next step: what happens, who does it, and by what date?\n\nLog within 48 hours. Update the stage and the next step date, because that is what your manager's reports run on. And write as if the donor were reading over your shoulder. Observations, yes. Gossip, never.\n\nSix minutes after every visit. That is the whole discipline, and it pays off for years.",
+   "questions": [
+    {
+     "q": "Gift officer Dana Whitlock writes a detailed, thoughtful narrative after a visit with a prospect who asked about a 100,000 dollar scholarship, but she leaves the prospect's stage as 'Identified' and sets no next step date. What is the main problem?",
+     "choices": [
+      "The narrative is too long",
+      "She should have waited to log until the prospect committed",
+      "Pipeline reports and her manager will not see the progress, because stage and next step drive reporting",
+      "Scholarship interest should be recorded only in the proposal module"
+     ],
+     "answer": 2,
+     "why": "Structured fields are what pipeline reviews and dashboards read, so an outdated stage hides real progress. Waiting to log until commitment is tempting for those who dislike paperwork, but it loses details and leaves no record if the officer leaves."
+    },
+    {
+     "q": "After a visit with Leon and Margaret Abernathy at Clearwater Hospital Foundation, gift officer Sam Ortiz drafts: 'Margaret runs the show. Leon seemed bored.' How should he revise it?",
+     "choices": [
+      "'Margaret asked most of the questions about the cardiac unit; Leon spoke mainly about his golf schedule and their grandchildren's visit in July.'",
+      "'Margaret is the decision-maker.'",
+      "'The Abernathys were engaged.'",
+      "Leave it as written, since it is accurate and useful"
+     ],
+     "answer": 0,
+     "why": "Specific observations tell a successor what happened without judgment and would not embarrass anyone if read by the donors. 'Margaret is the decision-maker' sounds cleaner but is an inference stated as fact, and it may well be wrong."
+    },
+    {
+     "q": "Gift officer Imani Brooks has called a prospect three times over two months with no response. She has not logged any of the calls. What should she do?",
+     "choices": [
+      "Nothing, since no conversation happened",
+      "Log only the final call",
+      "Delete the prospect from her portfolio",
+      "Log each attempt with the date and method, and set a next step such as a handwritten note or a different contact route"
+     ],
+     "answer": 3,
+     "why": "Unsuccessful attempts are useful information about responsiveness and help the next person avoid repeating the same approach. Not logging because nothing happened is the tempting choice, but it leaves the record looking abandoned and hides a pattern."
+    }
+   ]
+  },
+  {
+   "title": "Predictive and affinity models: what they can and can't tell you",
+   "minutes": 12,
+   "body": "A predictive model takes what you know about donors who did something, such as made a major gift or included your organization in their estate plan, and finds other people in your database who look like them. An affinity model scores how connected someone is to your organization. Both can be powerful. Both are routinely misunderstood.\n\nWhat models are good at: - Ranking large populations. A model can sort 60,000 alumni so your best 500 are near the top. - Finding people your officers overlooked, especially quiet, loyal donors who never attend events. - Helping you decide where mass channels should focus, such as which 5,000 households get a planned giving mailing.\n\nWhat models cannot do: - Tell you why someone scores high. Most models find correlations, not causes. - Tell you the right ask amount for an individual. - Account for life events they cannot see, such as a divorce, illness, or business sale. - Replace a conversation. A high score means \"worth a conversation,\" not \"ready to give.\"\n\nCommon inputs to an affinity score include years of giving, consecutive giving streak, event attendance, volunteer service, email opens and clicks, membership or alumni status, and in hospitals, patient or family service history where permitted. A planned giving model usually weights age, consecutive years of giving, and number of gifts more heavily than gift size. Many of the best planned gift prospects are 70-year-olds who have given 50 or 100 dollars a year for decades.\n\nA worked example. Northgate University's analytics team built a planned giving likelihood model on 34 known bequest expectancies. The model scored 41,000 living alumni from 1 to 100. Planned giving officer Teresa Lindqvist received the top 400. She sent a short survey mailing asking whether recipients had included Northgate in their plans or would like information. Of 400, 62 responded; 11 said they had already included Northgate in their estate plans and 19 asked for information. Before the model, her office had identified 34 expectancies in ten years. In one mailing, she found 11 more.\n\nBut the model also scored a man named Philip Ashworth at 97. When Teresa called, she learned Philip had moved overseas, was estranged from the university over a dispute about his department, and had no interest at all. The model saw 25 years of giving that had ended three years earlier. A human saw the reason it ended.\n\nQuestions to ask about any model before you rely on it: - What outcome is it predicting, and how many examples was it trained on? A model built on 12 major donors is fragile. - How old is the data? - What variables carry the most weight? If wealth screening ratings dominate, it is a capacity model, not an affinity model. - Has anyone checked whether it works? A simple test is to look at gifts closed in the last year and see whether those donors scored high a year earlier. - Could it disadvantage groups unfairly? If a model heavily weights event attendance at expensive galas, it may push younger or less affluent but deeply committed donors down the list. Review variables for unintended bias.\n\nSample language for explaining a score to a gift officer: \"A score of 85 means Leticia looks a lot like people who have made planned gifts to us. It doesn't mean she's planning one. Use it to decide who to call first, not what to ask for.\"\n\nCommon mistakes: - Showing raw scores to donors or volunteers, or describing them in contact reports as if they were facts about the person. - Never refreshing the model as your donor base changes. - Ignoring low-scoring donors who are known personally to be committed. The model doesn't know what your officer knows. - Letting the model pick the portfolio with no human review.\n\nTreat models as a flashlight, not a verdict. They tell you where to look. Your officers tell you what is there.",
+   "takeaways": [
+    "Predictive and affinity models rank large populations well but cannot tell you why someone scores high or what to ask for.",
+    "Planned giving models usually find loyal, long-term, older donors whose gift sizes are modest.",
+    "Before trusting a model, ask what it predicts, how many examples trained it, what drives it, and whether it has been checked against real results.",
+    "A high score means worth a conversation, never ready to give."
+   ],
+   "script": "Your analytics team just gave you a list of donors ranked from 1 to 100. What does that number actually mean?\n\nIt means this person looks like other people who did something you care about, like making a major gift or leaving a bequest. That is useful. A good model can surface quiet, loyal donors your team has never met, and it can tell you where to aim a mailing.\n\nBut a model does not know why. It does not know that a donor stopped giving because they were upset with a decision you made. It does not know about the business sale last month. And it absolutely does not know the right ask amount.\n\nSo use the score to decide who to call first. Ask how the model was built and whether anyone has checked it against real gifts. Watch for variables that might push committed donors down the list just because they cannot afford gala tickets. And never write the score into a contact report as if it describes the person. The model points the flashlight. You do the looking.",
+   "questions": [
+    {
+     "q": "Planned giving officer Raymond Choi gets a list of 300 donors scored highest for bequest likelihood. Many have given only 50 to 200 dollars a year. His manager suggests skipping anyone under 1,000 dollars a year. What should Raymond say?",
+     "choices": [
+      "Agree, because small donors rarely make large bequests",
+      "Agree, but send the small donors an annual fund upgrade ask instead",
+      "Explain that long-term loyalty predicts bequests better than annual gift size, so the smaller donors should stay in the outreach",
+      "Ask analytics to rebuild the model using only donors above 1,000 dollars"
+     ],
+     "answer": 2,
+     "why": "Bequests often come from modest, loyal annual donors, and the model is identifying exactly those people. Rebuilding the model to exclude small donors seems like a refinement, but it would discard the population most likely to include the organization in an estate plan."
+    },
+    {
+     "q": "A new major gift model at the Valley Symphony gives very high scores to people who attended the annual gala. Development director Simone Achebe notices that many long-time subscribers who never attend the gala score low. What is the best response?",
+     "choices": [
+      "Ask the analytics team to review whether the gala variable is overweighted and test the model against recent major gifts",
+      "Trust the model, because gala attendance reflects commitment",
+      "Invite all subscribers to the gala so their scores rise",
+      "Discard the model entirely"
+     ],
+     "answer": 0,
+     "why": "Simone has spotted a possible bias, and the right fix is to review variable weighting and validate against actual results. Trusting the model is tempting because it was built by experts, but a model that rewards gala tickets may be measuring disposable spending rather than commitment."
+    },
+    {
+     "q": "Gift officer Lena Morris writes in a contact report: 'Affinity score 91. Mr. Patel is clearly ready for a major gift ask.' What is wrong with this?",
+     "choices": [
+      "Nothing, if the score is accurate",
+      "She should have written the score as a percentage",
+      "Affinity scores should be recorded only by the analytics team",
+      "It treats a model score as a fact about readiness, when the score only indicates he is worth a conversation"
+     ],
+     "answer": 3,
+     "why": "Scores indicate resemblance to past donors, not readiness, and readiness is established through conversation. Saying nothing is wrong if the score is accurate misunderstands what a score is; even a well-built model cannot tell you that one specific person is ready."
+    }
+   ]
+  },
+  {
+   "title": "Using AI tools responsibly: privacy, accuracy and donor data",
+   "minutes": 12,
+   "body": "AI writing and research tools can save a gift officer hours each week. They can draft a first version of a thank-you letter, summarize a 40-page annual report, outline a proposal, or suggest questions for a discovery visit. They also create new ways to leak donor data, publish false information, and send letters that sound like no one in particular wrote them. The rules below let you get the benefit without the damage.\n\nRule one: know where the data goes. Before you paste anything into an AI tool, find out whether your organization has an approved tool and an agreement with the vendor about how data is stored, whether it is used to train future models, and who can access it. Many consumer versions of AI tools may retain what you type. Your organization's policy decides what is allowed; if there is no policy, ask before using donor information at all.\n\nRule two: minimize what you share. Even in an approved tool, share the least identifiable information needed. You can draft a stewardship letter for \"a donor who funded a nursing scholarship in memory of her sister\" without the donor's name, address, gift amount, or the sister's name. Add those details yourself afterward.\n\nNever put these into an unapproved tool: - Names combined with gift amounts, wealth ratings, or contact reports - Patient information of any kind - Social Security numbers, account numbers, or payment details - Screening files or research profiles - Anything a donor told you in confidence\n\nRule three: verify everything factual. AI tools can produce confident, specific, and wrong statements, including invented foundation grants, fake board memberships, and tax rules that do not exist. If an AI summary says a prospect \"served on the board of the Hartwell Foundation from 2014 to 2020,\" you must confirm it from a primary source before it enters a profile. Never let an AI tool be the source of a tax or legal statement to a donor.\n\nRule four: keep the human voice. Donors can tell when a letter is generic. Use AI for structure and first drafts, then rewrite the opening and the specifics in your own words. A letter should contain at least one detail only you would know.\n\nRule five: be transparent where it matters. If AI tools are used to analyze donor data for scoring or segmentation, that use should be covered by your privacy notice and data policy.\n\nA worked example. Jasmine Teller, a major gift officer at the Westbrook Land Trust, has a visit with Owen Gallagher, who gave 15,000 dollars last year. Her organization has an approved, enterprise AI tool that does not train on user data.\n\nShe asks the tool: \"Suggest eight open-ended discovery questions for a long-time donor to a land trust who has expressed interest in protecting farmland near where he grew up.\" She does not include Owen's name, gift history, or her notes. She gets a solid list, cuts three that feel scripted, and rewrites two to reference the Millbrook farm he mentioned last spring.\n\nAfter the visit she drafts her contact report herself, because it contains Owen's personal details. She then uses the tool to tighten a proposal draft, pasting only the program description and budget, not Owen's information. Before sending, she checks every number in the budget against the program director's figures. The tool had rounded a 48,750 dollar line item to 50,000. She caught it.\n\nSample language for a team policy: \"Approved AI tools may be used to draft and edit communications and to summarize public documents. Donor-identifiable information may be entered only into tools listed on the approved list. All factual and financial content must be verified by staff before use.\"\n\nCommon mistakes: - Pasting a full contact report into a free consumer tool to \"clean it up.\" - Asking AI to research a named prospect and copying the output into the CRM unverified. - Sending AI-drafted letters with no personal edits. - Using AI to answer donor tax questions. Refer those to the donor's own advisor. - Assuming that because a tool is popular, it is approved.\n\nUsed carefully, AI gives you more time for the part of the job no tool can do: sitting across from a donor and listening.",
+   "takeaways": [
+    "Use only organization-approved AI tools for anything involving donor data, and know how the vendor stores and uses what you enter.",
+    "Share the least identifiable information needed, and add names, amounts, and personal details yourself afterward.",
+    "Verify every factual, financial, and tax statement an AI tool produces before it enters a record or reaches a donor.",
+    "Use AI for structure and first drafts, then make each communication sound like you and include details only you would know."
+   ],
+   "script": "AI tools can genuinely help you. They can draft a thank-you letter, outline a proposal, or summarize a long annual report in seconds. But they come with three risks I want you to take seriously.\n\nThe first is privacy. Before you paste anything about a donor into an AI tool, know whether your organization has approved that tool and what happens to the data. If you are not sure, leave the donor's name, gift amounts, and notes out. You can ask for a stewardship letter about a scholarship donor without naming anyone.\n\nThe second is accuracy. These tools can sound certain and be completely wrong. Check every fact, every number, and never let an AI tool answer a donor's tax question.\n\nThe third is voice. Donors notice generic letters. Use the draft as scaffolding, then put yourself into it.\n\nDone right, AI hands you back time. Spend that time with your donors.",
+   "questions": [
+    {
+     "q": "Gift officer Curtis Langley wants to use a free consumer AI chatbot to polish a contact report that includes a donor's name, net worth estimate, and comments about her late husband. His organization has no AI policy. What should he do?",
+     "choices": [
+      "Paste it in, since the chatbot is widely used",
+      "Remove only the net worth figure and then paste it in",
+      "Not paste the report into the tool, and ask leadership for guidance on approved tools",
+      "Paste it in but delete the chat history afterward"
+     ],
+     "answer": 2,
+     "why": "Without an approved tool and policy, donor-identifiable information should not go into a consumer AI service. Deleting the chat history feels like a safeguard, but it does not guarantee the vendor has not retained or used the data."
+    },
+    {
+     "q": "Research analyst Mei Lin asks her organization's approved AI tool to summarize a prospect's philanthropy. The output says the prospect gave 1 million dollars to a children's museum in 2021. What should Mei do?",
+     "choices": [
+      "Verify the gift through a primary source such as the museum's annual report before recording it",
+      "Record it with a note that it came from AI",
+      "Record it, since the tool is approved",
+      "Ignore AI output entirely in the future"
+     ],
+     "answer": 0,
+     "why": "AI tools can invent specific, plausible facts, so anything entering a profile must be confirmed from a primary source. Recording it because the tool is approved is tempting, but approval covers data handling, not accuracy."
+    },
+    {
+     "q": "A donor emails gift officer Robin Saldana asking whether her planned IRA gift will reduce her taxes this year. Robin's AI tool drafts a detailed answer. What should Robin do?",
+     "choices": [
+      "Send the AI answer after a quick read",
+      "Send the AI answer with a disclaimer at the bottom",
+      "Ask the AI tool to double-check its answer, then send it",
+      "Share general information about the gift option and encourage the donor to confirm the tax effect with her own advisor"
+     ],
+     "answer": 3,
+     "why": "Tax effects depend on the donor's situation and should be confirmed with her advisor; staff can share general information but should not provide tax advice, AI-drafted or otherwise. A disclaimer seems protective, but it does not fix the risk of sending specific, possibly wrong tax guidance."
+    }
+   ]
+  },
+  {
+   "title": "Dashboards and pipeline reviews",
+   "minutes": 11,
+   "body": "A pipeline review is the meeting where a fundraising team looks honestly at what is likely to close, what is stuck, and what needs help. A dashboard is the tool that makes that meeting take 45 minutes instead of three hours. Done well, they are the closest thing fundraising has to an early warning system.\n\nA useful major gift dashboard answers five questions: - How many qualified prospects does each officer have, and how many are in each stage (discovery, cultivation, solicitation, stewardship)? - What asks are outstanding, for how much, and how long have they been pending? - What is expected to close this fiscal year, weighted by likelihood? - How many substantive contacts did each officer make this month and quarter? - Which prospects have no activity in the last 90 days or a past-due next step?\n\nKeep metrics few. A dashboard with 30 numbers gets ignored. Pick five to eight that drive behavior, show them by officer and team, and show the trend over time.\n\nWeighted pipeline is the most useful forecasting tool. For each open ask or planned ask, multiply the amount by a probability. A simple scale works: 10 percent for prospects in cultivation with an ask planned this year, 25 percent for asks planned within 90 days, 50 percent for asks made and under consideration, 90 percent for verbal commitments awaiting paperwork. Do not over-engineer the scale; consistency matters more than precision.\n\nA worked example. At the Mercy Valley Health Foundation, vice president Andre Kowalski runs a monthly pipeline review with four gift officers. The fiscal year goal is 6 million dollars, and 3.1 million has closed by January. His dashboard shows:\n\n- Verbal commitments: 600,000 dollars at 90 percent, weighted 540,000\n- Asks pending: 1.4 million at 50 percent, weighted 700,000\n- Asks planned within 90 days: 2 million at 25 percent, weighted 500,000\n- Cultivation with asks planned this year: 3 million at 10 percent, weighted 300,000\n\nWeighted forecast: 2.04 million, plus 3.1 million closed, equals 5.14 million. That is 860,000 short of goal with five months left.\n\nThe number does not cause panic; it prompts questions. Andre sees that one officer, Gloria Mateo, has 700,000 dollars in asks pending for more than 120 days. He also sees that the 2 million in near-term planned asks sits with just three prospects. The team agrees on actions: Gloria will request follow-up meetings on her two oldest pending asks within two weeks, the CEO will join one of the three large planned asks, and two officers will move cultivation prospects with strong signals to an ask by April.\n\nHow to run the meeting: - Send the dashboard two days before. People should arrive having read it. - Review exceptions, not every prospect. Focus on stuck asks, past-due next steps, and the largest opportunities. - For each discussed prospect, end with a specific action, an owner, and a date. - Ask \"What help do you need?\" at least as often as \"Why hasn't this closed?\" - Close with a short list of commitments, and start next month's meeting by checking them.\n\nSample language for a stuck ask: \"This proposal has been out 140 days. What did Mr. Iyer say last time you spoke? Is it time for a check-in visit, or a call from the dean?\"\n\nCommon mistakes: - Rewarding inflated probabilities. If officers learn that optimism earns praise, the forecast becomes fiction. Compare forecasts to actual closes each quarter. - Measuring only activity. A hundred visits that never lead to asks is not success. Pair activity metrics with asks made and dollars closed. - Turning the review into a public shaming. People hide problems from meetings that punish honesty. - Letting the data go stale. A dashboard is only as good as the CRM discipline behind it. If stages and next step dates are not current, fix that before the meeting. - Ignoring stewardship. Track whether donors with recent major gifts received a meaningful report within the year.\n\nA pipeline review should leave everyone clearer about where they stand and what they are doing next week. If it does that, keep the format. If it doesn't, change it.",
+   "takeaways": [
+    "A good dashboard answers a few questions about prospects by stage, pending asks, weighted forecast, activity, and stale records.",
+    "Weighted pipeline multiplies each expected gift by a consistent probability and is the most useful forecasting tool.",
+    "Pipeline reviews should focus on exceptions and end every discussion with an action, owner, and date.",
+    "Reward honest forecasts and ask what help officers need, or the data will stop telling the truth."
+   ],
+   "script": "Let's talk about the pipeline review, the meeting that tells you whether you will hit your goal while there is still time to do something about it.\n\nStart with a dashboard that answers a handful of questions. How many prospects are in each stage? What asks are pending, and for how long? What is the weighted forecast? Who has gone quiet?\n\nWeighting is simple. Multiply each expected gift by a probability. Ten percent for early cultivation, fifty for an ask under consideration, ninety for a verbal yes. Add it up, add what has closed, and compare it to goal.\n\nThen run the meeting on exceptions. The ask that has been out 140 days. The next step that is a month overdue. End every conversation with an action, an owner, and a date.\n\nAnd here is the part leaders forget: ask what help people need. If your team learns that honesty gets them support instead of blame, your forecast will finally be something you can trust.",
+   "questions": [
+    {
+     "q": "At Bayside University, the weighted forecast shows the team 1.2 million dollars short of goal with four months left. One officer, Keisha Grant, has three asks totaling 900,000 dollars pending for over 150 days. What is the best action for the vice president in the pipeline review?",
+     "choices": [
+      "Lower the probability on Keisha's asks to zero",
+      "Ask Keisha what she has heard from each donor and agree on specific follow-up steps, including whether senior leadership should help",
+      "Tell Keisha publicly that her asks are overdue",
+      "Reassign Keisha's prospects to another officer"
+     ],
+     "answer": 1,
+     "why": "Stuck asks need a diagnosis and a plan, and senior involvement may unlock them. Zeroing out the probability might seem like honest forecasting, but it does nothing to move the gifts, and without a conversation you do not know whether they are actually dead."
+    },
+    {
+     "q": "Gift officer Paolo Ricci routinely rates his pending asks at 75 percent likely, but over the past year only about a quarter of them closed. What should his manager do?",
+     "choices": [
+      "Ignore it, since optimism is good for morale",
+      "Remove Paolo's asks from the forecast",
+      "Compare his forecasts to actual results with him and agree on a consistent probability scale tied to stage",
+      "Require Paolo to make more asks"
+     ],
+     "answer": 2,
+     "why": "Comparing forecasts to actual closes and applying a consistent scale restores the forecast's accuracy without blaming Paolo. Removing his asks from the forecast is tempting as a quick fix, but it understates the pipeline and avoids the underlying calibration problem."
+    },
+    {
+     "q": "The development director at the Eastside Youth Alliance wants to add 25 new metrics to the monthly dashboard so nothing is missed. What is the main risk?",
+     "choices": [
+      "A crowded dashboard gets ignored, so the few metrics that drive behavior lose attention",
+      "It will be too expensive to build",
+      "Officers will make fewer visits",
+      "Board members will see too much data"
+     ],
+     "answer": 0,
+     "why": "Too many metrics dilute focus, and teams stop reading dashboards they cannot absorb quickly. Cost seems like a practical concern, but even a free dashboard fails if no one uses it to make decisions."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "number": 18,
+ "title": "Annual and digital giving",
+ "description": "How to build an annual giving program that retains and grows donors through segmentation, mail, email, giving days and monthly giving, and how to move donors up to leadership and major gifts.",
+ "lessons": [
+  {
+   "title": "Segmentation, LYBUNT and SYBUNT",
+   "minutes": 11,
+   "body": "Annual giving is a numbers business, but it is not a mass business. Sending the same appeal to every name in your database wastes money on people who will never respond and under-asks the people who would give more. Segmentation is the discipline of dividing your audience into groups that behave differently, then giving each group a message, ask amount and channel that fits.\n\nTwo acronyms anchor most annual giving segmentation:\n\n- LYBUNT: gave Last Year But Unfortunately Not This year. These donors are at risk of lapsing but are still warm.\n- SYBUNT: gave Some Year But Unfortunately Not This year. A broader group of lapsed donors, from two years ago to ten or more.\n\nDefine \"this year\" by your fiscal year, and run these lists at least monthly in the second half of the year. LYBUNTs are usually your single most valuable annual giving segment: they have already said yes to you, and the cost to win them back is far lower than the cost to find a new donor.\n\nBeyond giving status, the most useful segmentation variables are recency, frequency and monetary value, often called RFM:\n\n- Recency: when did they last give? A donor who gave 14 months ago responds very differently from one who gave six years ago.\n- Frequency: how many years have they given? Consecutive-year donors are your most loyal and most likely future planned giving prospects.\n- Monetary: what is their last gift and highest gift?\n\nAdd affinity variables that fit your institution: class year and school for a university, service line and patient status for a hospital (within HIPAA rules), parent status for an independent school, program or volunteer history for a human services agency.\n\nA practical segment plan for a mid-sized program might look like this:\n\n- Current-year donors: thank and steward; ask again only where you have a reason (monthly upgrade, giving day).\n- LYBUNT: personal-feeling appeals, a reference to last year's gift, ask at or slightly above last gift. Multiple touches.\n- SYBUNT 2 to 3 years lapsed: \"we miss you\" message, ask at last gift.\n- SYBUNT 4 or more years lapsed: lower-cost channels, ask at a modest amount, test whether to keep mailing.\n- Never-givers with strong affinity: young alumni, recent grateful patients, new parents. Focus on participation, not amount.\n- Loyal consecutive donors (five or more years): recognize their loyalty explicitly, and flag for planned giving.\n\nAsk amounts should be driven by the donor's own history. A common approach is to anchor the first ask string option at the last gift or slightly above it, followed by two higher options. For example, for a donor whose last gift was $100: $100, $150, $250, plus an \"other\" line. For donors with no history, use a modest string based on your segment's typical first gift.\n\nWorked example. Corinne Abara manages annual giving at Bellhaven College. In March, with the fiscal year ending June 30, she has 2,400 LYBUNTs who gave a combined $310,000 last year. Historically 45% of LYBUNTs renew by year end. Corinne designs a sequence: a letter in April referencing each donor's gift (\"Last year, your gift of $150 helped 312 Bellhaven students...\"), an email two weeks later, a text message to those with mobile consent, and a student phone call in late May for the highest-value 600. She also pulls the 180 LYBUNTs who have given five or more consecutive years and has class agents send personal notes. By June 30, 1,250 LYBUNTs renew, 52%, about 170 more donors than her historical rate would predict, worth roughly $22,000 at the segment's average gift of about $129. She tracks the result by segment so she knows next year which touches mattered.\n\nMeasuring segments matters as much as building them. For each segment, track response rate, average gift, cost per dollar raised and retention the following year. Over time you will find that some segments, such as donors lapsed more than seven years, may cost more to mail than they return.\n\nCommon mistakes:\n\n- One appeal for everyone, with the same ask string.\n- Waiting until the last month of the fiscal year to work LYBUNTs.\n- Asking a $1,000 donor for $50 because their record was missing from the upgrade logic. Always check high-value donors manually before a mailing drops.\n- Suppressing nobody. Exclude donors in active major gift cultivation, those who have asked for fewer solicitations, recent decedents and, for hospitals, anyone who opted out of fundraising communications.\n- Building segments and never measuring whether they behaved differently.",
+   "takeaways": [
+    "LYBUNT donors gave last year but not yet this year and are usually your most valuable annual giving segment.",
+    "Segment by recency, frequency and monetary value, plus affinity factors relevant to your institution.",
+    "Base ask amounts on each donor's own giving history, starting at or slightly above the last gift.",
+    "Suppress donors in major gift cultivation, those who asked for fewer contacts and anyone who has opted out, and measure every segment's results."
+   ],
+   "script": "Annual giving works best when you stop thinking of your donors as one big list. Start with two groups. LYBUNTs gave last year but not yet this year. SYBUNTs gave some year in the past but not this year. Your LYBUNTs are probably your most valuable segment, because they already said yes and they are still warm. Work them early and often, not just in the final weeks of the fiscal year. Then think about recency, frequency and gift size. A donor who has given seven years in a row deserves a different message than someone who gave once in 2016. Base your ask amounts on each person's own history. And always check your suppressions: people in major gift conversations, people who asked to hear from you less and anyone who has opted out. Finally, measure each segment, so next year you know exactly what worked.",
+   "questions": [
+    {
+     "q": "Jamal Whitaker manages annual giving at a children's museum. It is February, and the fiscal year ends June 30. He has 1,100 donors who gave last year but not yet this year. His director suggests waiting until the June \"year-end push\" to contact them. What should Jamal recommend?",
+     "choices": [
+      "Wait until June as suggested, since donors respond to urgency",
+      "Begin a multi-touch LYBUNT sequence now, referencing each donor's prior gift, and continue through June",
+      "Move these donors to the SYBUNT list and contact them next year",
+      "Send them the same general appeal as non-donors"
+     ],
+     "answer": 1,
+     "why": "LYBUNTs are warm and respond best to early, repeated, personalized touches; waiting compresses the effort into one crowded month. June urgency does help, but relying only on the final weeks typically loses donors who would have renewed with earlier contact. Demoting them or using a generic appeal ignores their history."
+    },
+    {
+     "q": "Sofia Marchetti is preparing a spring appeal for a community hospital. Her list includes 14 donors who are in active major gift cultivation and 60 who opted out of fundraising communications. What should she do with these records?",
+     "choices": [
+      "Include all of them so no one is missed",
+      "Include the opted-out donors but exclude the major gift prospects",
+      "Exclude both groups from the mailing, coordinating with major gift officers on their prospects",
+      "Include the major gift prospects with a higher ask amount"
+     ],
+     "answer": 2,
+     "why": "Opt-outs must be honored under HIPAA fundraising rules, and donors in major gift cultivation should be coordinated with their officers to avoid conflicting asks. Including everyone seems to maximize revenue, but it violates opt-outs and can disrupt a much larger gift conversation. Partial suppression or raising the ask still creates those problems."
+    },
+    {
+     "q": "Liam Doherty is building an ask string for a donor whose last gift to his university was $500 and whose highest gift was $750. Which ask string is best?",
+     "choices": [
+      "$500, $750, $1,000, other",
+      "$25, $50, $100, other",
+      "$5,000, $10,000, $25,000, other",
+      "No amounts, just a blank line"
+     ],
+     "answer": 0,
+     "why": "Anchoring at the last gift and moving up toward and beyond the highest gift reflects the donor's demonstrated capacity and invites an upgrade. A generic low string is tempting because it feels safe, but it signals that a $500 donor could give $25 and often lowers the gift. A jump to $5,000 ignores history, and a blank line gives no guidance."
+    }
+   ]
+  },
+  {
+   "title": "Direct mail that still works",
+   "minutes": 11,
+   "body": "Every few years someone declares direct mail dead. Yet for many institutions, mail remains the channel that brings in the most annual fund dollars from donors over 55, and it often drives online gifts: a donor reads the letter at the kitchen table, then gives on the website. The question is not whether to mail but how to mail well, and to whom.\n\nWhat works in a direct mail appeal:\n\n- One clear ask. The letter should ask for a gift, for a specific purpose, at a specific amount, more than once.\n- A single story about one person. A named student, patient, client or program participant, shared with permission, with a concrete detail. Readers respond to one person far more than to statistics.\n- Second person voice. Use \"you\" far more than \"we.\" The donor is the hero who makes the good thing happen.\n- Short paragraphs and an easy read. Many letters are scanned, not read. Use short sentences, underline or indent key lines sparingly, and write at an accessible reading level.\n- A P.S. It is often the most-read part of the letter. Restate the ask and any deadline or match.\n- A reply device that does the work. Pre-printed name and address, ask amounts tied to the donor's history, a clear checkbox for monthly giving, a QR code or short URL to give online, and a reply envelope.\n- Personalization that matters. Reference the donor's last gift, class year or relationship: \"Your gift of $75 last spring...\" Personalization beyond the salutation tends to lift response.\n\nThe envelope matters too. If it does not get opened, nothing else matters. Test a plain envelope with a real stamp and a handwritten-style font against a branded window envelope. Results vary by audience, so test rather than assume.\n\nTiming. Many programs mail three to five times a year: a fall appeal, a calendar year-end appeal (the largest), a spring appeal and a fiscal year-end appeal for LYBUNTs. Calendar year-end, especially the last weeks of December, is when a large share of individual giving happens.\n\nWorked example. Hollis Grant, annual giving director at St. Agnes Family Services, a faith-based human services agency, mails a year-end appeal to 9,000 donors and lapsed donors. Last year's letter, two pages about the agency's history and programs, raised $142,000 at a 6.1% response rate. This year she rewrites it around one story: Marisol, a mother of two who came to the agency's food pantry after losing her job and is now working as a medical assistant, shared with Marisol's written consent. The letter asks, \"Will you give $50 today to make sure another family finds a full pantry and a path forward this winter?\" The ask appears three times, including the P.S. She also tests two reply devices on a random split of 4,500 each: one with a standard ask string, one with ask amounts based on each donor's last gift. The personalized ask string version produces a 7.4% response rate and an average gift of $88, against 6.6% and $71 for the standard version. Total revenue rises to $171,000. Next year, every donor gets the personalized version.\n\nTesting. Run one clean test at a time on a random split, with large enough groups to see a real difference. With a few thousand records per group and response rates in the single digits, you can detect meaningful differences; with a few hundred, results are usually noise. Track response rate, average gift, total revenue and cost per dollar raised.\n\nData hygiene. Run your list through the National Change of Address process before every mailing, remove deceased records, merge duplicates, honor every \"do not mail\" request and check that couples are not receiving two letters at the same address.\n\nCost discipline. A mailing that costs $1.10 per piece to a segment responding at 1% with a $40 average gift loses money. Use cost per dollar raised by segment to decide who keeps getting mail. Remember, though, that a first gift from a new donor often costs more than it raises; acquisition is an investment that pays back through renewal.\n\nCommon mistakes:\n\n- Writing about the institution instead of the donor and the person helped.\n- Burying the ask on page two.\n- Using a story without the person's written consent, or with details that could identify a patient or client without authorization.\n- Ignoring the reply device. It is where the gift actually happens.\n- Changing five things at once and calling it a test.",
+   "takeaways": [
+    "Direct mail still drives significant revenue and online gifts, especially among older donors.",
+    "Strong letters tell one person's story with consent, speak to the donor as \"you,\" ask clearly and repeatedly, and use a P.S.",
+    "The reply device and personalized ask amounts often matter as much as the letter itself.",
+    "Test one variable at a time on random splits and judge segments by cost per dollar raised."
+   ],
+   "script": "Direct mail is not dead. For many of your donors, especially those over fifty-five, a letter at the kitchen table is still how they decide to give, even if they give online afterward. So write a letter that works. Tell one story about one real person, with their permission. Write to the donor as you, because they are the hero of the story. Ask clearly for a specific amount, and ask more than once. Add a P.S., because people read it. And give real attention to the reply device. That is where the gift happens. Base the ask amounts on each donor's own history and make it easy to give online or monthly. Then test, but test one thing at a time on a random split. Over a few years, small improvements add up to a lot of money.",
+   "questions": [
+    {
+     "q": "Rosa Delgado's year-end appeal for a university library opens with two paragraphs on the library's founding, then describes renovations, and asks for a gift in the final paragraph of page two. What is the most impactful revision?",
+     "choices": [
+      "Add a third page with more renovation details",
+      "Rebuild the letter around one student's story, speak to the donor as \"you,\" ask early and repeat the ask, including in a P.S.",
+      "Replace the letter with a glossy brochure",
+      "Remove the ask so the letter feels less pushy"
+     ],
+     "answer": 1,
+     "why": "Story, donor-centered language and a clear, repeated ask are the elements most associated with stronger response. A brochure feels more polished, but it typically lacks the personal voice and direct ask that drive gifts. Adding more institutional detail or removing the ask makes the letter weaker."
+    },
+    {
+     "q": "Andre Kim wants to test whether a handwritten-style envelope improves response. He also plans to change the letter, the ask string and the reply envelope in the same test version. What should he do?",
+     "choices": [
+      "Change everything at once to maximize the lift",
+      "Run the test on a sample of 100 donors",
+      "Test only the envelope, keeping all other elements identical, on a large random split",
+      "Skip testing and use the handwritten envelope for everyone"
+     ],
+     "answer": 2,
+     "why": "Changing one variable on a random, sufficiently large split is the only way to know what caused any difference. Changing everything might produce a lift, but he would not know which change caused it or whether some changes hurt. A tiny sample produces noise, and skipping the test means guessing."
+    },
+    {
+     "q": "Gwen Osborne, at a hospital foundation, wants to feature a patient story in a direct mail appeal. A nurse shared a moving story about a patient's cancer treatment. What must happen before the story is used?",
+     "choices": [
+      "Nothing, because the nurse is an employee",
+      "Remove the patient's name but keep the diagnosis and treatment details",
+      "Use it if the patient is a past donor",
+      "Obtain the patient's written authorization to use their story and health information in fundraising"
+     ],
+     "answer": 3,
+     "why": "HIPAA allows hospitals to use limited demographic and service information for fundraising, but diagnosis and treatment details require the patient's written authorization. Removing the name is tempting, but diagnosis details can still identify the patient and still require authorization. Employee status or donor history do not create permission."
+    }
+   ]
+  },
+  {
+   "title": "Email and digital appeals, with testing",
+   "minutes": 12,
+   "body": "Email and digital channels have three advantages over mail: they cost almost nothing per message, they produce results within hours, and they let you test quickly. They also have a weakness: inboxes are crowded, and most of your messages will not be opened. Good digital fundraising works with that reality rather than against it.\n\nThe anatomy of a fundraising email:\n\n- Sender name. People decide whether to open based on who it is from. A real person's name at the institution (\"Dr. Lena Ortiz, Brightwater Hospital\") often outperforms a generic brand name. Test it.\n- Subject line. Short, specific and human. \"A quick update on Jaylen\" or \"Three days left to double your gift\" usually beats \"Brightwater Annual Fund Appeal 2026.\"\n- Preview text. The line that shows after the subject in many inboxes. Use it to extend the subject, not to repeat \"View in browser.\"\n- Body. Shorter than a letter. One story, one ask, one main button. Put a button or link to give in the first few lines, and again at the end.\n- Donation page. The page where most digital gifts are lost. Keep it on your own branded page, minimize fields, pre-select a sensible amount, show a monthly option, accept mobile wallets where possible and make it load quickly on a phone.\n\nMore than half of email opens often happen on phones, so design and test on mobile first.\n\nEmail programs work best as sequences, not single blasts. A typical year-end sequence: a story email in early December, a reminder mid-month, then three or four short emails in the final days of December, with suppression of anyone who has already given. Do not send \"please give\" to someone who gave yesterday; send them a thank you instead.\n\nTesting. Email lets you run A/B tests quickly. Send version A to one random portion of the list and version B to another, then send the winner to the rest. Test things that matter:\n\n- Sender name and subject line (affects opens).\n- Ask amount and button text (affects clicks and gifts).\n- Story versus statistics, long versus short.\n- Donation page layout and default amounts.\n\nJudge tests by revenue per email sent, not just open rate. Opens have become less reliable as a measure because some email clients automatically open messages for privacy reasons. A subject line that wins on opens but loses on gifts is not a winner.\n\nBeyond email:\n\n- Text messaging works well for short reminders and giving days, but you need clear consent to text, and you must honor opt-outs immediately.\n- Paid social media ads can find new donors and retarget website visitors; track cost per acquired donor carefully.\n- Your website's main \"Give\" button and donation page should be reviewed at least twice a year by someone who has never seen it.\n\nWorked example. Nikhil Shah runs digital giving for Greenway Land Trust, an environmental group with 22,000 email subscribers. For year-end, he tests two subject lines on 4,000 people each: \"Your year-end gift protects Miller Creek\" against \"I walked Miller Creek this morning,\" sent from the executive director, Hanna Lindgren. The second gets a 31% open rate against 24%, and more importantly raises $3.10 per email sent against $2.20. He sends it to the remaining 14,000. He also removes four fields from the donation form, including a required phone number, and the completion rate on the page rises from 18% to 26% of visitors. Year-end digital revenue grows from $48,000 to $67,000, and he documents both results so next year starts from a stronger baseline.\n\nList health matters. Remove addresses that have bounced, and periodically re-engage or suppress subscribers who have not opened in a year or more. Sending to unengaged addresses can harm deliverability for everyone. Every email must include a working unsubscribe link and a physical mailing address, as federal commercial email rules expect, and every unsubscribe must be honored promptly.\n\nCommon mistakes:\n\n- Long newsletter-style appeals with six links competing with the donate button.\n- A donation page that requires an account, asks for a fax number or breaks on a phone.\n- Measuring success by opens instead of revenue.\n- Continuing to solicit people who have just given.\n- Testing with groups of a few hundred and declaring a winner from a difference of two gifts.",
+   "takeaways": [
+    "Sender name, subject line and a fast, simple mobile donation page drive most of digital performance.",
+    "Run email as sequences and suppress people who have already given so they receive a thank you instead.",
+    "Judge tests by revenue per email sent, not opens, and use groups large enough to be meaningful.",
+    "Honor unsubscribes and texting opt-outs immediately and keep lists healthy to protect deliverability."
+   ],
+   "script": "Email is cheap, fast and testable, which makes it a great fundraising tool, as long as you respect how people actually read it. They decide whether to open based on who it is from and the subject line, so use a real person's name and write subject lines a friend would send. Keep the message short, tell one story and give one clear button to give, near the top and again at the bottom. Then look hard at your donation page, because that is where most digital gifts are lost. Make it fast, simple and easy on a phone. Run your year-end emails as a sequence, and when someone gives, stop asking and start thanking. When you test, measure revenue per email sent, not just opens, and use groups big enough to trust. Small wins, documented each year, really compound.",
+   "questions": [
+    {
+     "q": "Chloe Bennett tests two subject lines for a hospital foundation email. Version A gets a 35% open rate and raises $900; version B gets a 27% open rate and raises $1,400. Each went to 3,000 people. Which should she send to the rest of the list?",
+     "choices": [
+      "Version A, because it had the higher open rate",
+      "Neither, because the results conflict",
+      "Version B, because it raised more revenue per email sent",
+      "Both, alternating by recipient"
+     ],
+     "answer": 2,
+     "why": "Revenue per email sent is the measure that matters for a fundraising email, and B produced substantially more. Open rate is tempting because it is the first number reported, but opens are an unreliable proxy and do not equal gifts. Calling the result inconclusive or alternating ignores a clear revenue difference."
+    },
+    {
+     "q": "Ethan Morales sees that 4,000 people visited his university's online giving page last month, but only 9% completed a gift. The form requires creating an account and has 18 fields. What should he do first?",
+     "choices": [
+      "Simplify the page: remove the account requirement and unnecessary fields, and test on mobile",
+      "Send more emails to drive more traffic to the page",
+      "Add a video to the top of the page",
+      "Move the page to a third-party site with a different brand"
+     ],
+     "answer": 0,
+     "why": "The low completion rate points to friction on the page itself, so removing barriers will convert more of the visitors already arriving. Driving more traffic seems like growth, but it sends more people to a page that loses most of them. A video adds load time and a different brand can reduce trust."
+    },
+    {
+     "q": "During a year-end email series at a community foundation, Paula Nguyen notices that donors who gave on December 20 are still scheduled to receive three more \"please give\" emails. What should she do?",
+     "choices": [
+      "Keep them on the list in case they want to give again",
+      "Unsubscribe them from all emails permanently",
+      "Send them a fourth appeal asking for a second gift",
+      "Suppress recent donors from the remaining appeals and send them a thank you instead"
+     ],
+     "answer": 3,
+     "why": "Donors who just gave should feel thanked, not asked again, and suppression is a standard part of a sequence. Keeping them on is tempting because some may give twice, but repeated asks right after a gift frustrate donors and can harm retention. Unsubscribing them entirely or sending more appeals overreacts in either direction."
+    }
+   ]
+  },
+  {
+   "title": "Giving days and challenge matches",
+   "minutes": 11,
+   "body": "A giving day is a 24 to 48 hour campaign that concentrates attention, urgency and peer energy into a short window. Done well, it can bring in hundreds or thousands of donors, many of them new or lapsed, and give volunteers a clear, simple role. Done poorly, it becomes an exhausting day of emails that mostly moves gifts that would have come anyway.\n\nThe core ingredients:\n\n- A clear goal, usually in donors rather than dollars. \"1,500 donors in 24 hours\" mobilizes participation better than \"$400,000,\" and it gives every gift, $10 or $10,000, a visible role.\n- Challenges and matches that unlock as participation grows.\n- Ambassadors: volunteers who share on social media, text friends and email classmates or neighbors.\n- A live progress page that shows totals, leaderboards and challenges in real time.\n- Stewardship that starts the next morning.\n\nHow challenge matches work. A lead donor or group of donors pledges money in advance, unlocked by conditions. Common types:\n\n- Dollar-for-dollar match: every gift is matched up to a cap.\n- Participation challenge: \"When we reach 500 donors, the Patel family will give $25,000.\"\n- Power hour: gifts during a specific hour are matched.\n- Affinity challenges: class years, departments or teams competing.\n\nMatches are funded by real gifts from real donors, and you must describe them truthfully. If the match money will be given regardless of whether the challenge is met, do not tell donors that their gift \"unlocks\" it. Many shops structure challenges so the challenge donor agrees in writing that any unmet portion will still be given, or redirect it; then the message should say \"doubles the impact\" or \"is matched,\" not \"unlocks money we will otherwise lose.\" Honesty here protects trust and your institution's reputation.\n\nPlanning timeline for a first giving day:\n\n- Four to six months out: choose the date (avoid major holidays and national giving events unless you join them deliberately), set the goal, line up a platform.\n- Three months: secure challenge and match donors, usually through major gift officers. Aim for match funds that are meaningful but credible.\n- Two months: recruit ambassadors with a clear ask: \"Share three posts and text five friends on the day.\"\n- One month: build the content calendar, the progress page and the hourly plan.\n- The day: staffed command center, refreshed content every few hours, real-time thank yous on social media, phone calls to near-miss challenges.\n- The day after: thank every donor within 48 hours, report results to everyone, including non-donors.\n\nWorked example. Pinebrook Academy, an independent school, runs its first giving day. Annual fund director Kofi Mensah sets a goal of 600 donors in 36 hours; the previous year the annual fund had 1,450 donors over twelve months. He secures $60,000 in challenges: the board pledges $30,000 to be given when 400 donors are reached; a parent couple, the Harwoods, offers $15,000 for a power hour from 7 to 8 p.m.; and alumni from the class of 2006 offer $15,000 for the class decade with the highest participation. Each challenge donor agrees in writing that their gift will be made regardless, so the school's message is \"matched\" and \"doubled,\" not \"lose it if we fall short.\" He recruits 85 ambassadors, mostly parents and young alumni. The result: 742 donors and $214,000, including $60,000 in challenges. Of the donors, 168 had never given before and 131 were lapsed. Kofi's real measure of success comes a year later: of those 168 new donors, how many give again? He builds a second-gift sequence for them, starting with a thank you video from students the week after.\n\nRisks to manage:\n\n- Cannibalization. If loyal donors simply shift their year-end gift into the giving day, you have moved money, not raised it. Compare total annual fund revenue, not just the day's total.\n- Donor fatigue. Twelve emails in 24 hours may work once; it may also drive unsubscribes. Segment and suppress donors who have given.\n- Over-reliance on a few matches. If one large challenge is most of the total, the day may be less healthy than it looks.\n- Crediting. Decide in advance how challenge gifts and matched gifts are credited and counted, consistent with your gift counting policy.\n\nCommon mistakes:\n\n- Setting a dollar goal that small donors feel irrelevant to.\n- Misrepresenting how match funds work.\n- Neglecting second-gift stewardship of new donors, which is where most of the long-term value lies.",
+   "takeaways": [
+    "Set giving day goals in donors to make every gift count, and back them with challenges that unlock as participation grows.",
+    "Describe match and challenge funds truthfully; if the money will be given regardless, do not say gifts unlock it.",
+    "Measure success by net growth in annual fund revenue and by second-gift retention of new donors.",
+    "Recruit ambassadors with a specific ask and start stewardship within 48 hours of the day ending."
+   ],
+   "script": "A giving day packs a whole season's energy into a day or two. To make it work, set your goal in donors, not just dollars, so that every ten dollar gift feels like it counts. Line up challenges and matches with your lead donors early, and recruit ambassadors with a very specific job, like share three posts and text five friends. On the day, keep the content fresh and thank people in real time. Now, one important point about honesty. If your challenge donor has agreed to give the money no matter what, do not tell people their gift unlocks it. Say it is matched or doubled. Trust is worth more than one day's total. And remember, the giving day is not the finish line. The real value is the new donors you met. Thank them fast and work hard to earn their second gift.",
+   "questions": [
+    {
+     "q": "Tamara Wells is planning a giving day for a community college. A board member has pledged $50,000 that will be given whether or not the participation goal is reached. A colleague drafts messaging saying \"If we don't hit 1,000 donors, we lose $50,000.\" What should Tamara do?",
+     "choices": [
+      "Approve the message because urgency drives giving",
+      "Revise the message to describe the gift accurately, such as \"Every gift is matched by our board\" or \"doubles your impact\"",
+      "Remove all mention of the board gift",
+      "Ask the board member to withdraw the pledge so the message becomes true"
+     ],
+     "answer": 1,
+     "why": "Describing a challenge truthfully protects the institution's credibility while still conveying a compelling match. The urgent message is tempting because loss framing drives response, but it misrepresents the gift and risks donor trust if discovered. Removing the match wastes a strong motivator, and manipulating the pledge to fit the message gets things backwards."
+    },
+    {
+     "q": "After its first giving day, Lakeview Hospital Foundation reports a record $320,000. The CFO notes that December year-end revenue dropped by $250,000 compared to the prior year. What is the best interpretation?",
+     "choices": [
+      "The giving day was a success because it set a record",
+      "December's drop is unrelated and should be ignored",
+      "The giving day failed and should be canceled",
+      "Much of the giving day total may have shifted from year-end gifts, so total annual revenue and new donors are the right measures"
+     ],
+     "answer": 3,
+     "why": "Comparing overall annual revenue reveals whether the day grew giving or simply moved it. Celebrating the record total is tempting, but a giving day that pulls gifts from December has not raised as much new money as it appears. Ignoring the drop or canceling the day without analysis are both premature."
+    },
+    {
+     "q": "Diego Alvarez's giving day brought in 210 first-time donors to his arts organization. What should be the priority in the following month?",
+     "choices": [
+      "A timely thank you and a planned second-gift sequence for those new donors",
+      "Adding them to the general mailing list with no special treatment",
+      "Asking them immediately to join a $1,000 leadership society",
+      "Waiting until next year's giving day to contact them again"
+     ],
+     "answer": 0,
+     "why": "First-time donors retain at low rates unless they are thanked promptly and given reasons to give again, so a deliberate second-gift sequence is where long-term value comes from. Treating them like everyone else seems efficient, but it ignores their high risk of lapsing. Jumping to a leadership ask or waiting a full year both miss the window."
+    }
+   ]
+  },
+  {
+   "title": "Monthly and recurring giving",
+   "minutes": 11,
+   "body": "A donor who gives $25 a month gives $300 a year, often without thinking about it again. Monthly donors typically retain at far higher rates than single-gift donors, frequently 80% or more year to year, because their gift continues until they choose to stop. Over a lifetime, they are among your most valuable annual donors, and many become planned giving prospects. Building a monthly program is one of the best investments an annual giving office can make.\n\nWhy it works: monthly giving matches how people manage their money now, through subscriptions and automatic payments. It lowers the ask to a manageable monthly figure. And it gives the institution predictable cash flow.\n\nBuilding the program:\n\n- Give it a name and identity if it helps, such as \"the Sustainers\" or \"Lantern Circle,\" with simple benefits like a quarterly update. Avoid costly premiums.\n- Make monthly the default option or a prominent choice on your donation page. Many organizations see a large share of online donors choose monthly when the option is shown clearly.\n- Ask existing donors to convert. Your best prospects are people who have given two or three times in the last few years.\n- Set suggested amounts thoughtfully. A donor who gives $120 a year might be asked for $15 a month, which is $180 a year.\n- Choose payment methods carefully. Credit cards are easiest but expire and get replaced; bank transfers last longer but have more setup friction.\n\nManaging retention:\n\n- Card failures are the main reason monthly donors lapse. Use account updater services offered by your payment processor, and set up an automated sequence when a charge fails: an email the same day, a second after a week, a phone call for higher-value donors.\n- Send a short welcome series in the first 90 days: a thank you, an impact story and a note about how to update their gift.\n- Report impact regularly, but do not solicit monthly donors for one-time gifts every month. Many programs include them in year-end and giving day appeals with a different message: \"As a monthly donor, would you consider an extra gift this year?\"\n- Ask for upgrades once a year: \"Would you consider increasing your monthly gift from $20 to $25?\"\n- Provide a single annual giving summary for tax purposes, typically in January, showing each date and amount and the required statement about goods or services.\n\nWorked example. Halcyon Animal Rescue has 340 monthly donors averaging $22 a month, about $90,000 a year. Development manager Brianna Cole finds 1,800 donors who gave one-time gifts in each of the last two years, averaging $85 a year. She sends them a conversion appeal: a letter and email series asking them to become monthly donors at $10 or $15 a month, with a story about one dog's full recovery, \"made possible because donors like you give every month.\" 156 convert, at an average of $13 a month, or $156 a year, nearly double their previous annual giving. She then fixes the failure process: previously, failed cards were noticed only quarterly. With automated updater service and a three-step failed-payment sequence, she recovers about half of the donors whose cards fail. Within 18 months, the program grows to 560 donors and about $150,000 a year.\n\nReporting and counting. Decide how to count recurring gifts in campaign and annual fund reports. Commonly, you count what is actually received in the period; some institutions treat a monthly commitment as an intention rather than a pledge, since donors can cancel at any time. Follow your institution's gift counting policy, and do not book twelve months of an open-ended monthly gift as a pledge without a clear written commitment.\n\nMajor gift implications. Monthly donors with long tenure are excellent planned giving prospects. Flag donors with five or more years of continuous monthly giving for a planned giving conversation or mailing.\n\nCommon mistakes:\n\n- Hiding the monthly option at the bottom of the form.\n- Treating monthly donors as a separate list and forgetting to steward them.\n- Letting failed cards go unnoticed for months.\n- Asking monthly donors for an extra gift every few weeks with the same message used for everyone else.\n- Making cancellation hard. It breeds complaints and chargebacks; make it easy and ask why, so you learn.",
+   "takeaways": [
+    "Monthly donors typically retain at much higher rates than single-gift donors and are strong future planned giving prospects.",
+    "Your best monthly conversion prospects are repeat single-gift donors, asked at a monthly amount above their current annual total.",
+    "Failed card payments are the main cause of monthly lapses, so use account updaters and a prompt recovery sequence.",
+    "Count recurring gifts according to your gift counting policy, usually as received, and send a clear annual giving summary."
+   ],
+   "script": "Imagine a donor who gives without you having to ask every time. That is a monthly donor. They typically stay with you far longer than single-gift donors, and over the years they often give more in total. So make monthly giving easy to find on your donation page. Ask your repeat donors to convert, and suggest a monthly amount that is a little more than they give now in a year. Then protect those donors. The main reason monthly donors lapse is not that they changed their minds, it is that their card expired. Use your processor's updater service and set up a quick sequence of emails and calls when a payment fails. Welcome new monthly donors, show them impact, and once a year, ask whether they would consider a small increase. And keep an eye on your longest monthly donors. They are some of your best planned giving prospects.",
+   "questions": [
+    {
+     "q": "Oliver Grant's monthly giving program at a food bank loses about 25 monthly donors a quarter. He discovers that most lapses follow a declined credit card, and staff check for failures only once a quarter. What is the best fix?",
+     "choices": [
+      "Send all monthly donors an annual appeal asking them to restart",
+      "Remove the monthly giving option and ask for annual gifts instead",
+      "Ask monthly donors to switch to checks",
+      "Use the processor's card updater service and an automated failed-payment sequence with prompt follow-up"
+     ],
+     "answer": 3,
+     "why": "Most lapses come from payment failures, which automated updaters and a quick recovery sequence can largely prevent. An annual restart appeal is tempting because it is familiar, but by then many donors have drifted away, and it does not stop future failures. Abandoning monthly giving or moving to checks gives up the program's main advantage."
+    },
+    {
+     "q": "Zara Hussain is designing a monthly conversion appeal for a public radio station. The target group gave single gifts averaging $100 a year. Which monthly ask is most appropriate?",
+     "choices": [
+      "$12 a month, which equals $144 a year",
+      "$3 a month, to make it as easy as possible",
+      "$100 a month, to match their gift amount",
+      "Let donors choose with no suggested amount"
+     ],
+     "answer": 0,
+     "why": "A monthly amount modestly above the donor's current annual total invites growth while staying affordable. A very low amount is tempting because it reduces friction, but $36 a year would reduce these donors' giving. $100 a month ignores their capacity, and offering no suggestion gives no guidance."
+    },
+    {
+     "q": "A university's campaign report books each new monthly donor's gift as a 12-month pledge, though donors can cancel anytime and sign no commitment. Julian Price, the annual giving director, is asked whether this is appropriate. What should he say?",
+     "choices": [
+      "It is fine because most monthly donors stay for a year",
+      "Count only gifts actually received, or follow the institution's gift counting policy, since an open-ended monthly gift without a written commitment is not a pledge",
+      "Book them as five-year pledges since retention is high",
+      "Exclude monthly gifts from all reports"
+     ],
+     "answer": 1,
+     "why": "Counting standards treat open-ended, cancellable monthly gifts as gifts when received unless there is a documented commitment meeting the pledge policy. Booking 12 months is tempting because retention is strong, but it inflates totals with money not promised. Longer bookings make it worse, and excluding the gifts understates real revenue."
+    }
+   ]
+  },
+  {
+   "title": "Upgrade paths: annual to leadership annual to major gift",
+   "minutes": 12,
+   "body": "Every major gift program depends on a pipeline of donors who have built a habit of giving. Many of today's $100,000 donors were giving $500 a year a decade ago. The annual giving office's long-term job is to move donors up a deliberate ladder: from first gift, to consistent annual donor, to leadership annual donor, to major gift prospect, and then to hand them to a gift officer at the right moment.\n\nA typical ladder looks like this, though thresholds vary by institution:\n\n- Participation donors: under $1,000 a year. Goal: retention and frequency.\n- Leadership annual donors: often $1,000 to $25,000 a year, sometimes organized as a giving society with named levels. Goal: upgrade, engagement and relationship.\n- Major gift prospects: donors with capacity and affinity for a multi-year or significant commitment, typically starting at $25,000 or $50,000 depending on the institution.\n\nMoving donors up the ladder:\n\n- Upgrade asks in annual appeals. Ask strings based on last gift, with the first option a modest increase.\n- Leadership annual giving societies. A named society at $1,000 or $2,500 gives a clear goal and a sense of belonging. Provide meaningful but low-cost benefits: an annual event, a briefing from the president, early access to news.\n- Personal contact. Leadership annual officers or annual giving staff make calls and visits to donors in the $1,000 to $10,000 range. This is often where the biggest gains happen, because few institutions give these donors any personal attention.\n- Data signals. Watch for donors who give significantly above their pattern, give multiple times a year, have wealth screening indicators, attend events or volunteer. These are signals that someone is ready for more personal attention.\n\nThe handoff to gift officers. This is where many programs fail. Annual giving finds a promising donor, sends a note to major gifts, and nothing happens. Or major gifts takes a donor off annual appeals, never visits, and the donor stops giving entirely. A good handoff has rules:\n\n- Clear criteria for referral, agreed by both teams, such as a gift of $5,000 or more, or a $1,000-plus donor with wealth indicators showing major gift capacity.\n- A referral that includes history: giving record, interests, notes from calls and events.\n- A warm introduction where possible: \"I'd love to introduce you to my colleague Maya, who works closely with donors interested in our scholarship programs.\"\n- A time limit. If the gift officer has not made meaningful contact within 90 days, or qualifies the donor out, the donor returns to the annual giving program, so they keep being asked and thanked.\n- Continued annual giving. Many institutions keep major gift prospects in the annual fund with a coordinated ask, so the annual habit continues while a larger gift is cultivated.\n\nWorked example. Ingrid Solberg, a 1998 graduate of Carrow University, gave $250 a year for twelve years. Three years ago, after an alumni event, she gave $1,000 and joined the President's Circle. Leadership annual officer Darius Webb visited her, learned she valued the university's engineering co-op program, and last year she gave $5,000 to co-op scholarships. Wealth screening suggested significant capacity. Darius referred her to major gift officer Maya Lin with a full summary and introduced them at a co-op student showcase. Maya met with Ingrid twice in the next two months and qualified her. A year later, Ingrid committed $150,000 over five years to endow a co-op scholarship. During cultivation, Maya made sure Ingrid's $5,000 annual gift was still invited through the President's Circle, coordinated so Ingrid received one ask at a time. Without twelve years of annual giving, an alert leadership annual officer and a clean handoff, the gift would not have happened.\n\nMetrics to watch:\n\n- Upgrade rate: share of retained donors who increased their gift.\n- Leadership annual donor count and retention.\n- Number of referrals to major gifts and how many were qualified and then solicited.\n- Time from referral to first contact by a gift officer.\n\nCommon mistakes:\n\n- Leadership annual donors who never receive a personal call or visit.\n- Referral lists sent to major gifts with no accountability for follow-up.\n- Removing referred donors from all appeals, then losing their annual giving when no gift officer contacts them.\n- Over-asking: jumping a $500 donor straight to a $50,000 request before any relationship exists.\n- Competing asks: an annual fund appeal and a major gift proposal arriving the same week.",
+   "takeaways": [
+    "Today's major donors are often yesterday's consistent annual donors, so treat annual giving as the pipeline.",
+    "Leadership annual donors deserve personal contact, a society with a clear threshold and annual upgrade asks.",
+    "Hand off promising donors with agreed criteria, full history, a warm introduction and a 90-day contact deadline.",
+    "Keep referred donors in a coordinated annual ask so their giving habit does not lapse during cultivation."
+   ],
+   "script": "Many of your future major donors are already in your annual fund, giving a few hundred dollars a year. Your job is to help them climb. Use upgrade asks in your appeals. Create a leadership giving society with a clear threshold and real, low-cost benefits, like a briefing from the president. And give those donors personal attention. A call or visit for someone giving a thousand dollars a year is rare, and it matters. Then watch for signals: a gift well above the usual pattern, event attendance, wealth indicators. When someone is ready, hand them to a gift officer properly. Share their full history, make a warm introduction, and agree that if no meaningful contact happens within ninety days, the donor comes back to annual giving. And keep inviting their annual gift, in coordination, while the bigger conversation develops. That is how a two hundred and fifty dollar donor becomes an endowed scholarship.",
+   "questions": [
+    {
+     "q": "Hector Ruiz, an annual giving officer at a hospital foundation, notices a donor who has given $500 a year for eight years just gave $10,000. Wealth screening shows significant capacity. What should Hector do?",
+     "choices": [
+      "Add the donor to the next annual appeal with a $15,000 ask",
+      "Refer the donor to a major gift officer with full history and notes, and offer a warm introduction",
+      "Wait a year to see if the gift repeats",
+      "Remove the donor from all communications so they are not over-asked"
+     ],
+     "answer": 1,
+     "why": "A significant jump in giving plus capacity indicators is a classic signal for major gift attention, and a documented, warm referral sets up the gift officer to succeed. A higher annual ask is tempting because the donor just gave more, but a mass appeal misses the relationship this donor may now want. Waiting or going silent risks losing momentum."
+    },
+    {
+     "q": "At Fairmont University, annual giving refers 120 donors a year to major gifts, but follow-up is uneven and some referred donors have stopped giving entirely. What policy change would help most?",
+     "choices": [
+      "Stop referring donors to major gifts",
+      "Refer only donors who have already given $100,000",
+      "Agree on referral criteria, require gift officer contact within 90 days, and return uncontacted donors to the annual giving program",
+      "Assign all referred donors to the vice president"
+     ],
+     "answer": 2,
+     "why": "Clear criteria, a contact deadline and a return path keep donors from falling through the gap between teams. Raising the threshold to $100,000 seems to make referrals more meaningful, but it ignores the pipeline of donors who need cultivation to reach that level. Ending referrals or routing everyone to the vice president does not solve the follow-up problem."
+    },
+    {
+     "q": "Yuki Tanaka, a major gift officer at a performing arts center, is cultivating a donor for a $250,000 gift. The donor has given $2,500 a year to the annual fund for six years. The annual fund director asks whether to keep the donor in the annual appeal. What is the best answer?",
+     "choices": [
+      "Coordinate a single, timed annual ask, such as a personal renewal from Yuki, so the donor keeps the annual habit without competing asks",
+      "Remove the donor from the annual fund until the major gift closes",
+      "Keep the donor on every annual appeal without coordination",
+      "Fold the annual gift into the $250,000 ask and stop annual solicitation forever"
+     ],
+     "answer": 0,
+     "why": "A coordinated annual renewal preserves the giving habit and avoids competing asks during cultivation. Removing the donor seems to protect the major gift, but it risks interrupting years of consistent annual support. Uncoordinated mass appeals create confusion, and permanently ending annual asks gives up ongoing support."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,679 @@
+[
+ {
+  "key": "cash-and-checks",
+  "name": "Cash and checks",
+  "category": "Outright gifts",
+  "what": "A gift of currency, check, wire, or bank transfer. It is the simplest gift to make, process, and acknowledge, and it is available for immediate use or for the restriction the donor chooses.",
+  "howItWorks": "The donor writes a check, sends a wire or ACH transfer, or hands over currency. The gift is dated when the check is mailed (postmark) or the funds arrive, and the gift processing office records it against the right fund. The organization sends a written acknowledgment that states the amount and whether any goods or services were provided. For gifts that include a benefit, such as a dinner, the receipt states the fair market value of the benefit.",
+  "bestWhen": [
+   "The donor wants the gift to be used right away.",
+   "The donor has no highly appreciated assets to give instead.",
+   "The gift is modest and speed matters more than tax planning.",
+   "The donor wants to pay a pledge installment on a predictable schedule.",
+   "The donor is giving at year end and needs a simple, fast option."
+  ],
+  "avoidWhen": [
+   "The donor holds stock that has risen in value; appreciated securities usually cost the donor less for the same gift.",
+   "The donor is 70 and a half or older with an IRA; a qualified charitable distribution may be more tax efficient.",
+   "The donor wants to give a large amount but needs income from the money; a charitable gift annuity fits better."
+  ],
+  "donorProfile": "Any age and wealth level, from first-time annual fund donors to major donors who keep strong cash positions, motivated by simplicity and immediate impact.",
+  "taxNote": "Itemizers can generally deduct cash gifts to public charities within percentage-of-income limits, with a carryforward for excess amounts. Beginning with tax year 2026, people who do not itemize can deduct a limited amount of cash gifts, while itemizers face a floor of 0.5% of adjusted gross income before charitable deductions count. Donors should confirm current figures with their own tax advisor.",
+  "typicalSize": "Any amount",
+  "whoToInvolve": "Gift officer and gift processing staff; the donor alone for most gifts, and the donor's financial advisor for large year-end transfers.",
+  "timeline": "Same day to one week",
+  "scenario": "Marisol Ortega, 41, is a physical therapist who has given $250 a year to Lakeview Community College's nursing scholarship fund since she graduated. When her clinic was sold and she received a bonus, she wanted to give $5,000 before the scholarship deadline in March. She had no investments outside her workplace retirement plan, so there was nothing appreciated to give. Her gift officer suggested a simple bank transfer, confirmed the fund name in writing, and sent the acknowledgment within two days. The money reached students that semester, which mattered more to Marisol than any tax planning, and the quick, clean experience set up a later conversation about a named scholarship.",
+  "sayItLikeThis": "\"The easiest way to make this happen before the deadline is a check or a bank transfer; I can send you the wiring details today and confirm the moment it arrives.\""
+ },
+ {
+  "key": "credit-card-and-online",
+  "name": "Credit card and online giving",
+  "category": "Outright gifts",
+  "what": "A gift charged to a credit or debit card or made through the organization's online giving page, digital wallet, or text-to-give tool. It is convenient for donors and supports recurring monthly giving.",
+  "howItWorks": "The donor enters card or wallet information on a secure giving page or gives it to staff by phone. The payment processor charges the card, deposits the net amount after fees, and sends an automatic email receipt. Recurring gifts charge on a set schedule until the donor stops them or the card expires, so staff should monitor declines and expired cards. The gift date is the date the charge is made, even if the donor pays the card balance later.",
+  "bestWhen": [
+   "The donor prefers to give from a phone or laptop.",
+   "The donor wants to set up a monthly recurring gift.",
+   "The gift is made during a giving day or event with a short window.",
+   "The donor wants to collect card rewards points.",
+   "The donor is giving at year end and wants a same-day gift date."
+  ],
+  "avoidWhen": [
+   "The gift is large, such as $25,000 or more; card processing fees of a few percent are significant, so a wire or check is better.",
+   "The donor holds appreciated stock; giving securities is usually more tax efficient.",
+   "The donor wants to give from retirement assets after 70 and a half; a qualified charitable distribution fits better."
+  ],
+  "donorProfile": "Donors of all ages, especially younger and mid-career donors, who value speed, convenience, and monthly budgeting of their giving.",
+  "taxNote": "A card gift is treated like a cash gift for tax purposes and is generally deductible in the year it is charged, not the year the card bill is paid. The general rules for cash gifts apply, including the limited deduction for non-itemizers and the floor for itemizers beginning in 2026. Donors should confirm their situation with a tax advisor.",
+  "typicalSize": "Any amount; most practical under $10,000",
+  "whoToInvolve": "Annual giving and digital teams, gift processing, and the donor; no outside advisors are usually needed.",
+  "timeline": "Immediate; recurring gifts continue monthly",
+  "scenario": "Devon Price, 29, is a software tester who volunteers at the Riverbend Animal Shelter on weekends. He told the volunteer coordinator he wanted to give more but could not write a big check. The shelter's annual giving manager suggested a $40 monthly gift through the online form, timed the day after his payday. Over a year that came to $480, more than triple his previous single gift, and the shelter could plan around it. When his card expired eighteen months later, the shelter's system flagged the decline and a staff member called to thank him and update the card. Devon is now a member of the shelter's monthly giving circle and has invited two friends to join.",
+  "sayItLikeThis": "\"A lot of our volunteers give a little each month online; would $40 on the first of the month work for you?\""
+ },
+ {
+  "key": "appreciated-securities",
+  "name": "Gift of appreciated securities",
+  "category": "Outright gifts",
+  "what": "A transfer of publicly traded stocks, bonds, or exchange-traded funds that have grown in value. For donors with long-held winners, it is often the most tax-efficient way to make a substantial outright gift.",
+  "howItWorks": "The donor instructs their broker to transfer shares electronically to the organization's brokerage account using the account number and DTC information the organization provides. The donor or broker should notify the gift officer, because transfers often arrive without the donor's name. The gift is complete when the shares land in the organization's account, and the value is the average of the high and low trading prices on that date. The organization usually sells the shares promptly under its investment policy.",
+  "bestWhen": [
+   "The donor holds stock owned more than a year that has grown well beyond its cost.",
+   "The donor wants to rebalance a concentrated position.",
+   "The donor plans to give cash anyway and could replace it with shares.",
+   "The donor wants to buy back the same stock later to raise their cost basis.",
+   "The gift is being made near year end and the broker can transfer quickly."
+  ],
+  "avoidWhen": [
+   "The shares are worth less than the donor paid; the donor should sell, claim the loss, and give cash.",
+   "The shares were held a year or less; the deduction is generally limited to cost, so cash or other long-held shares may be better.",
+   "The donor needs income from the asset; a charitable gift annuity or remainder trust funded with the stock fits better."
+  ],
+  "donorProfile": "Donors in their 50s through 80s with taxable brokerage accounts, often business owners, executives, or retirees, who like getting more impact for the same out-of-pocket cost.",
+  "taxNote": "Publicly traded securities held more than a year are generally deductible at fair market value, and the donor does not pay capital gains tax on the appreciation. The deduction for these gifts is subject to a lower percentage-of-income limit than cash, with a carryforward for excess amounts. Donors should confirm limits and timing with their tax advisor.",
+  "typicalSize": "Often $1,000 and up; many brokers make smaller transfers impractical",
+  "whoToInvolve": "Gift officer, gift processing or finance office, the donor, and the donor's broker or financial advisor.",
+  "timeline": "Two to seven business days for electronic transfers; longer for certificates",
+  "scenario": "Harold Kim, 68, retired from a regional utility and still holds shares he bought in 1998 for about $12,000, now worth $60,000. He planned to give $50,000 in cash to Saint Columba's Hospital Foundation for its cardiac rehab expansion. His gift officer asked whether he had any long-held stock, and Harold's advisor confirmed the utility shares were his most appreciated holding. Harold transferred shares worth $50,000 instead, avoided capital gains tax on the growth, and kept his cash for a planned kitchen remodel. The foundation sold the shares the day they arrived. Harold said it was the first time a charity had saved him money, and he asked to be told about the program's outcomes.",
+  "sayItLikeThis": "\"Before you write a check, do you have any stock you've held a long time that's gone up? Giving the shares directly often costs you less for the same gift.\""
+ },
+ {
+  "key": "mutual-fund-shares",
+  "name": "Gift of mutual fund shares",
+  "category": "Outright gifts",
+  "what": "A transfer of shares in an open-end mutual fund that has grown in value. The tax benefits are similar to stock, but the transfer process is slower and more paperwork-driven.",
+  "howItWorks": "Mutual fund shares held directly at a fund company often cannot move by a simple DTC transfer. The donor may need to complete the fund company's letter of instruction with a medallion signature guarantee, or the organization may need to open an account at that fund family to receive the shares. Shares held in a brokerage account usually move more easily. The gift is valued at the fund's net asset value on the date the shares arrive in the organization's control, and the organization then redeems them.",
+  "bestWhen": [
+   "The donor's largest appreciated holdings are mutual funds rather than individual stocks.",
+   "The funds have been held more than a year and have significant gains.",
+   "The donor is consolidating accounts and wants to clean up small or legacy fund positions.",
+   "The gift is being planned well before any deadline.",
+   "The shares sit in a brokerage account that can transfer them electronically."
+  ],
+  "avoidWhen": [
+   "The gift must arrive by December 31 and it is already mid-December; give cash now or individual stock that transfers faster.",
+   "The fund is held inside an IRA; a qualified charitable distribution or beneficiary designation applies instead.",
+   "The fund has lost value; the donor should redeem, claim the loss, and give cash."
+  ],
+  "donorProfile": "Retirees and longtime savers in their 60s to 80s who invested through fund companies for decades and have large unrealized gains.",
+  "taxNote": "Mutual fund shares held more than a year are generally treated like other appreciated securities: deductible at fair market value with no capital gains tax on the appreciation, subject to percentage-of-income limits. Donors should confirm with their advisor, because reinvested dividends create share lots with different holding periods.",
+  "typicalSize": "Often $5,000 and up",
+  "whoToInvolve": "Gift officer, finance or gift processing office, the donor, and the donor's fund company representative or financial advisor.",
+  "timeline": "Two to six weeks; plan to start by early November for year-end gifts",
+  "scenario": "Ruth Abernathy, 77, a retired school librarian, had invested in the same growth fund since 1985 and wanted to give $20,000 to the Harbor Light Literacy Council. Her gift officer at the council explained that fund transfers can take weeks and asked to start in October rather than December. Ruth's son helped her complete the fund company's transfer letter, and the council's finance office opened a receiving account at the same fund family. The shares arrived on November 14, were valued that day, and were redeemed the next morning. Ruth avoided tax on decades of gains, and the council funded a full year of its adult reading tutors.",
+  "sayItLikeThis": "\"Mutual fund gifts work beautifully, but they move slowly, so let's start the paperwork this month and you won't have to worry about year end.\""
+ },
+ {
+  "key": "ira-qcd",
+  "name": "IRA qualified charitable distribution",
+  "category": "Outright gifts",
+  "what": "A direct transfer from a traditional IRA to a charity by an IRA owner age 70 and a half or older. The distribution is excluded from the donor's taxable income and, once required minimum distributions begin, counts toward that requirement.",
+  "howItWorks": "The donor asks the IRA custodian to send a distribution payable directly to the charity, not to the donor. The custodian may mail a check to the charity or give a checkbook-style check to the donor to forward. The organization must be able to match the check to the donor, so the gift officer should ask the donor to tell staff when it is requested. The acknowledgment should state that no goods or services were provided, because benefits are not allowed with a QCD.",
+  "bestWhen": [
+   "The donor is 70 and a half or older and has a traditional IRA.",
+   "The donor takes the standard deduction and gets little tax benefit from cash gifts.",
+   "The donor has required minimum distributions they do not need for living expenses.",
+   "The donor wants to keep their adjusted gross income lower for Medicare premium or tax-bracket reasons.",
+   "The donor wants to give annually from retirement assets without itemizing."
+  ],
+  "avoidWhen": [
+   "The donor wants the gift to go to a donor-advised fund or supporting organization; QCDs cannot go there, so give cash or securities instead.",
+   "The gift would buy event tickets or other benefits; use a separate cash payment for the benefit.",
+   "The donor is under 70 and a half; a beneficiary designation or appreciated securities gift fits better for now.",
+   "The money is in an active 401(k) or 403(b); the donor would need to roll it to an IRA first, or name the charity as plan beneficiary."
+  ],
+  "donorProfile": "Retirees in their 70s and 80s with IRA balances, often non-itemizers, motivated by reducing taxable income and putting required distributions to good use.",
+  "taxNote": "A QCD is excluded from income rather than deducted, so it helps donors whether or not they itemize, and it counts toward required minimum distributions once those begin. There is an annually adjusted limit on QCDs per person, and a separate one-time option to fund a charitable gift annuity or remainder trust within its own adjusted limit. Donors should confirm current limits and reporting with their advisor and custodian.",
+  "typicalSize": "Any amount up to an annually adjusted limit per IRA owner",
+  "whoToInvolve": "Gift officer, gift processing, the donor, the IRA custodian, and often the donor's tax preparer.",
+  "timeline": "One to four weeks depending on the custodian",
+  "scenario": "Walter and June Brennan, both 74, live on Social Security and pension income and take the standard deduction. Walter's IRA requires a distribution of about $18,000 a year that they do not need. They had been giving $6,000 a year by check to Grace Fellowship's food pantry and getting no tax benefit. Their church's stewardship director suggested asking the custodian to send $6,000 of Walter's required distribution directly to the church as a QCD. Walter's taxable income dropped by $6,000, the gift still counted toward his required distribution, and the pantry received the same amount. The next year the Brennans raised their gift to $8,000, citing the savings.",
+  "sayItLikeThis": "\"Since you're over 70 and a half, you can have your IRA send the gift straight to us; it doesn't count as income to you, and it can satisfy your required distribution.\""
+ },
+ {
+  "key": "daf-grant",
+  "name": "Donor-advised fund grant",
+  "category": "Outright gifts",
+  "what": "A grant recommended by a donor from a donor-advised fund held at a sponsoring organization such as a community foundation or a financial firm's charitable fund. The sponsor makes the grant; the donor advises.",
+  "howItWorks": "The donor has already contributed assets to the DAF and received their tax deduction at that time. The donor recommends a grant through the sponsor's online portal, and the sponsor reviews the organization's eligibility and sends payment. The organization records the sponsor as the legal donor and credits the advisor with soft credit, and it acknowledges the sponsor while thanking the donor personally. The gift officer should give the donor the exact legal name, tax ID, and fund designation to enter.",
+  "bestWhen": [
+   "The donor already holds funds in a DAF.",
+   "The donor wants to give anonymously or limit mailings.",
+   "The donor wants to make a gift now from money already set aside for charity.",
+   "The donor wants to support a campaign priority with a stated intention to give over several years.",
+   "The donor's family uses the DAF to involve children in giving decisions."
+  ],
+  "avoidWhen": [
+   "The donor wants to pay for gala tickets or other benefits; those must be paid personally.",
+   "The donor has signed a personal legally binding pledge; DAF grants cannot fulfill it, so document a non-binding intention instead or pay the pledge personally.",
+   "The donor is 70 and a half or older and wants to give from an IRA; QCDs cannot go to DAFs, so the IRA should send the gift directly to the charity."
+  ],
+  "donorProfile": "Donors in their 40s through 70s with significant investment assets, often those who funded a DAF in a high-income year, motivated by flexibility and simplicity.",
+  "taxNote": "The donor's deduction was taken when assets were contributed to the DAF, so the grant itself provides no additional deduction. The sponsor, not the donor, legally controls the funds, and grants cannot provide benefits to the donor or satisfy a donor's personal legally binding pledge. The organization should acknowledge the sponsor and avoid sending the donor a tax receipt for the grant.",
+  "typicalSize": "Any amount; many sponsors set small grant minimums",
+  "whoToInvolve": "Gift officer, gift processing, the donor, and sometimes the sponsor's philanthropic advisor.",
+  "timeline": "One to three weeks after the recommendation",
+  "scenario": "Priya and Sam Raman, both in their late 40s, funded a donor-advised fund with appreciated stock in the year Sam sold his engineering firm. When Northfield Academy launched a campaign for a new science center, they wanted to commit $150,000 over three years but did not want a personal binding pledge, because the money was already in the DAF. The development director drafted a non-binding letter of intention and asked them to recommend $50,000 grants each spring. The academy credited the sponsor as legal donor and the Ramans with soft credit. When they also bought gala tickets, the director asked them to pay for those with a personal card. The grants arrived on schedule.",
+  "sayItLikeThis": "\"Your donor-advised fund is a great way to support this; we'll record it as your intention rather than a personal pledge, and you can recommend the grants each year.\""
+ },
+ {
+  "key": "multi-year-pledge",
+  "name": "Multi-year pledge",
+  "category": "Gift structures",
+  "what": "A written commitment to give a specific amount over a set period, usually three to five years. It lets donors make a larger gift than a single payment would allow and lets the organization plan around future revenue.",
+  "howItWorks": "The gift officer and donor agree on a total, a payment schedule, and the purpose, then put it in a signed pledge agreement or letter. Payments can be made in cash, securities, or other assets, and reminders go out before each installment. Whether a pledge is legally enforceable depends on state law and the wording, and many organizations treat a signed pledge as binding for financial reporting. Most campaign policies count pledges payable within five years.",
+  "bestWhen": [
+   "The donor wants to make a larger gift than current cash flow allows.",
+   "The organization needs to count the full commitment in a campaign total.",
+   "The donor's income is steady and predictable.",
+   "The donor wants to spread tax deductions across several years.",
+   "The project, such as a building, has a multi-year timeline."
+  ],
+  "avoidWhen": [
+   "The donor plans to pay from a donor-advised fund; use a non-binding statement of intent instead, since DAF grants cannot fulfill a personal binding pledge.",
+   "The donor's ability to give depends on their estate; a bequest or blended gift is better.",
+   "The donor's income is uncertain; a one-year gift with a plan to revisit is more honest."
+  ],
+  "donorProfile": "Donors in their 40s through 60s at peak earning years, often professionals or business owners, motivated by campaign goals and naming opportunities.",
+  "taxNote": "The donor generally deducts each payment in the year it is made, not when the pledge is signed. Payments made with appreciated securities can bring the same advantages as an outright securities gift. Donors should check with their tax advisor about timing payments across tax years.",
+  "typicalSize": "Often $10,000 and up; major gift pledges often $25,000 to $1 million or more",
+  "whoToInvolve": "Gift officer, gift agreement or stewardship staff, gift processing for reminders, and the donor's financial advisor for larger pledges.",
+  "timeline": "Two to six weeks to sign; three to five years to fulfill",
+  "scenario": "Dr. Alicia Moreno, 52, is an orthopedic surgeon and a member of Pinecrest University's medical school advisory board. She wanted to name a student study lounge, which required $100,000, but did not want to sell investments or drain savings at once. Her gift officer proposed $20,000 a year for five years, paid each October after her practice's fiscal year closed. The pledge agreement named the lounge, stated the schedule, and described what would happen if the lounge was renovated in the future. Pinecrest counted the full $100,000 in its campaign, and Dr. Moreno paid two installments with appreciated stock when her advisor suggested it.",
+  "sayItLikeThis": "\"Many donors find it easier to make a gift like this over five years; would $20,000 a year, timed to when your practice closes its books, feel comfortable?\""
+ },
+ {
+  "key": "matching-gift",
+  "name": "Employer matching gift",
+  "category": "Outright gifts",
+  "what": "A gift from a company that matches an employee's or retiree's personal donation, often dollar for dollar and sometimes at two or three to one. It can double or triple a gift at no extra cost to the donor.",
+  "howItWorks": "The donor makes a personal gift, then submits a match request through the employer's portal or human resources office. The company verifies the gift with the organization and sends the matching payment, often in a quarterly or annual batch. The organization records the company as legal donor and usually gives the employee soft credit. Programs set eligibility, minimums, annual caps, deadlines, and which organizations qualify.",
+  "bestWhen": [
+   "The donor works for or retired from a company with a matching program.",
+   "The donor wants to increase impact without increasing personal cost.",
+   "The donor's gift is fully charitable with no tickets or benefits attached.",
+   "The gift falls within the program's minimum and cap.",
+   "The donor is giving to a type of organization the employer supports, such as education."
+  ],
+  "avoidWhen": [
+   "The gift includes event tickets or other benefits; many companies only match the deductible portion, so separate the benefit payment.",
+   "The donor is giving through a DAF; many companies will not match DAF grants, so check the policy before recommending one.",
+   "The donor's employer has no program; consider asking about a corporate sponsorship or foundation grant instead."
+  ],
+  "donorProfile": "Employees and retirees of mid-size and large companies at any age, often loyal annual donors who like multiplying their impact.",
+  "taxNote": "The donor can deduct only their own gift; the company's match is the company's gift. The organization should not include the matching amount in the donor's tax acknowledgment. Rules for each program vary, so staff should check the employer's guidelines.",
+  "typicalSize": "Any amount within the employer's minimum and annual cap",
+  "whoToInvolve": "Gift officer or annual giving staff, gift processing or a matching gift coordinator, the donor, and the employer's program administrator.",
+  "timeline": "One to six months for the match to arrive",
+  "scenario": "Jerome Watts, 58, is an accountant at a national insurance company that matches employee gifts to colleges two to one up to an annual cap. He gave $2,000 to Eastbrook State University's first-generation student fund every year but never filed for the match. A new annual giving officer noticed his employer in the database and sent him a two-line email with the company portal link. Jerome submitted the request in five minutes, and four months later the company sent $4,000. His total impact went from $2,000 to $6,000. The university now flags employer matching eligibility on every gift receipt, and Jerome tells colleagues to file theirs.",
+  "sayItLikeThis": "\"Your company matches gifts to universities two to one; if you file the request through their portal, your $2,000 becomes $6,000 for these students.\""
+ },
+ {
+  "key": "bequest",
+  "name": "Bequest by will or trust",
+  "category": "Gifts by will or beneficiary designation",
+  "what": "A gift made through a donor's will or revocable living trust that takes effect at death. It lets donors make a larger gift than they could during life without giving up any assets now.",
+  "howItWorks": "The donor's attorney adds a provision naming the organization by legal name and tax ID. The bequest can be a specific dollar amount or asset, a percentage of the estate or of the residue, or a contingent gift that takes effect only if other beneficiaries die first. The donor can change or revoke the provision at any time. The gift officer should ask the donor to share the language or a letter of intent so the gift can be documented, recognized, and directed as the donor wishes.",
+  "bestWhen": [
+   "The donor wants to make a significant gift but needs their assets during life.",
+   "The donor has no children or has already provided for heirs.",
+   "The donor's wealth is mostly in a home, retirement accounts, or other illiquid assets.",
+   "The donor is updating their estate plan after a life event.",
+   "The donor wants a lasting legacy, such as an endowed fund named for a family member."
+  ],
+  "avoidWhen": [
+   "Most of the donor's wealth is in an IRA or 401(k); a retirement plan beneficiary designation is more tax efficient than a bequest of other assets.",
+   "The donor wants to see the gift's impact during life; an outright gift or blended gift fits better.",
+   "The donor needs income from the asset now; a charitable gift annuity or remainder trust is better."
+  ],
+  "donorProfile": "Donors typically in their 50s through 80s, often loyal long-time annual donors of modest giving levels, motivated by legacy and gratitude.",
+  "taxNote": "A bequest provides no current income tax deduction, but the estate generally receives an unlimited federal estate tax charitable deduction for the amount passing to charity. Most estates are not subject to federal estate tax, so the main benefit for many donors is flexibility. Donors should confirm state estate or inheritance tax effects with their attorney.",
+  "typicalSize": "Any amount; percentage bequests often result in large gifts",
+  "whoToInvolve": "Gift officer, planned giving officer, the donor, and the donor's estate planning attorney.",
+  "timeline": "A few weeks to update a will; realized at death, often months to years after estate settlement begins",
+  "scenario": "Eleanor Fitch, 71, a retired nurse with no children, had given $100 a year to the Greenway Land Trust for 22 years. At a volunteer lunch, the planned giving officer asked whether she had ever thought about the trust in her estate plan. Eleanor said her estate was mostly her house and some savings, and she worried a fixed amount would be too much or too little. The officer suggested a percentage of the residue. Eleanor's attorney added a 25% residuary bequest to establish a preserve stewardship fund in her late brother's name. She returned a signed intention form estimating the gift at $200,000, and the land trust welcomed her into its legacy society.",
+  "sayItLikeThis": "\"Have you ever thought about including us in your will? A percentage of what's left after your family is provided for lets the gift grow or shrink with your estate.\""
+ },
+ {
+  "key": "retirement-plan-beneficiary",
+  "name": "Retirement plan beneficiary designation",
+  "category": "Gifts by will or beneficiary designation",
+  "what": "Naming the organization as a full or partial beneficiary of an IRA, 401(k), 403(b), or similar plan. Because retirement accounts are heavily taxed when left to individuals, they are often the most tax-efficient asset to leave to charity.",
+  "howItWorks": "The donor completes the plan custodian's beneficiary designation form, naming the organization by legal name and tax ID as primary or contingent beneficiary, or for a percentage. The designation controls regardless of what the will says. At the donor's death, the custodian pays the charity directly after receiving a death certificate and claim form. For 401(k) and similar employer plans, a married participant naming a non-spouse beneficiary usually needs the spouse's written consent.",
+  "bestWhen": [
+   "The donor has large pre-tax retirement accounts.",
+   "The donor wants to leave other assets, such as a home or brokerage account, to heirs.",
+   "The donor wants a simple update without changing their will.",
+   "The donor wants to name the charity as contingent beneficiary after a spouse.",
+   "The donor wants to leave a percentage rather than a fixed amount."
+  ],
+  "avoidWhen": [
+   "The account is a Roth IRA; it passes tax-free to heirs, so leaving taxable assets to charity is usually better.",
+   "The donor is 70 and a half or older and wants to give now; a qualified charitable distribution provides a current benefit.",
+   "The donor wants an heir to receive lifetime income from the account; a testamentary charitable remainder trust named as beneficiary fits better."
+  ],
+  "donorProfile": "Donors in their 50s through 80s with significant pre-tax retirement savings, often former professionals or public employees, motivated by tax efficiency and caring for heirs.",
+  "taxNote": "Pre-tax retirement assets left to individuals are generally taxable as income to them, while a charity receives them free of income tax. Naming charity for these assets and leaving other assets to heirs can increase what everyone receives. The estate also generally receives an estate tax charitable deduction for the amount.",
+  "typicalSize": "Any amount; often a percentage of the account",
+  "whoToInvolve": "Planned giving officer, gift officer, the donor, the plan custodian or plan administrator, and the donor's financial or estate advisor.",
+  "timeline": "One day to two weeks to update the form; realized at death",
+  "scenario": "Thomas Okafor, 66, a retired city engineer, has a $900,000 IRA and a paid-off house. He planned to leave $150,000 in his will to Mercy Valley Hospital's hospice program, where his wife received care, and the rest to his two daughters. His planned giving officer explained that his daughters would owe income tax on IRA withdrawals but would receive the house and other assets without income tax. Thomas named the hospital as beneficiary of 17% of his IRA and left everything else to his daughters. The hospice gift stayed about the same, and his daughters will inherit fewer taxable dollars. He sent a copy of the confirmation for the hospital's records.",
+  "sayItLikeThis": "\"If you're planning to leave something to the hospice, your IRA is often the best asset to use, because it reaches us tax-free and your daughters keep the assets that aren't taxed.\""
+ },
+ {
+  "key": "life-insurance",
+  "name": "Life insurance (beneficiary or ownership transfer)",
+  "category": "Gifts by will or beneficiary designation",
+  "what": "A gift of life insurance made either by naming the organization as a beneficiary of a policy or by transferring ownership of a policy to the organization. It can create a large future gift from a modest current cost.",
+  "howItWorks": "For a beneficiary gift, the donor asks the insurer to name the organization as full or partial beneficiary; the donor keeps the policy and can change it. For an ownership transfer, the donor assigns the policy to the organization, which becomes owner and beneficiary; if premiums are still due, the donor can make annual gifts to cover them. The organization should review any policy it is asked to own, including its cash value, premium schedule, and lapse risk. At the insured's death, the insurer pays the organization directly.",
+  "bestWhen": [
+   "The donor has a policy bought for a need that no longer exists, such as a paid-off mortgage or grown children.",
+   "The donor wants to make a large future gift with modest current outlay.",
+   "The donor wants a simple beneficiary update without changing a will.",
+   "The donor has a paid-up policy and wants a current deduction.",
+   "The donor's heirs are already provided for by other assets."
+  ],
+  "avoidWhen": [
+   "The donor is asked to buy a new policy financed by others for the charity's benefit; these arrangements raise legal and insurable-interest issues, so recommend a bequest instead.",
+   "The policy needs large ongoing premiums the donor may stop paying; the charity may be left with a lapsing policy, so a beneficiary designation is safer.",
+   "The donor wants current income; a charitable gift annuity fits better."
+  ],
+  "donorProfile": "Donors in their 50s through 70s who bought policies years ago for family protection, motivated by turning an unneeded asset into a meaningful legacy.",
+  "taxNote": "Naming a charity as beneficiary provides no current income tax deduction, but the proceeds generally qualify for an estate tax charitable deduction. Transferring ownership can produce a current deduction, generally limited to the lesser of the policy's value and the donor's cost, and later gifts to pay premiums may be deductible. Valuation of policies is technical, so donors should involve their advisor.",
+  "typicalSize": "Often $25,000 and up in death benefit",
+  "whoToInvolve": "Planned giving officer, finance office for owned policies, the donor, the insurance agent or carrier, and the donor's tax or estate advisor.",
+  "timeline": "Two to eight weeks for designation or assignment; realized at death",
+  "scenario": "Gregory Lindqvist, 63, bought a $250,000 whole life policy in 1990 to protect his family. His children are now adults with careers, and the policy is fully paid up. He told the planned giving officer at Clearwater Symphony that he wished he could do more for its youth orchestra. She asked about assets he no longer needed, and he mentioned the policy. After talking with his advisor, Gregory transferred ownership to the symphony, received a current deduction based on the policy's value within the applicable limits, and stopped worrying about it. The symphony now holds a policy expected to pay $250,000 to endow youth orchestra scholarships, and Gregory attends their concerts each spring.",
+  "sayItLikeThis": "\"Some donors have an old life insurance policy they bought for a need that's passed; naming us as beneficiary, or giving us the policy, can turn it into a lasting gift.\""
+ },
+ {
+  "key": "charitable-gift-annuity",
+  "name": "Charitable gift annuity",
+  "category": "Gifts that pay income",
+  "what": "A contract in which a donor makes a gift to the organization and receives fixed payments for life for one or two people. It combines a gift with dependable income and a partial tax deduction.",
+  "howItWorks": "The donor transfers cash or securities, and the organization agrees to pay a fixed annuity for the life of one or two annuitants. The rate is based on age at the time of the gift; many organizations use the American Council on Gift Annuities suggested rates. The payments are a general obligation of the organization, backed by its assets, and many states regulate gift annuities with reserve or registration requirements. When the last annuitant dies, the remaining value goes to the purpose the donor chose.",
+  "bestWhen": [
+   "The donor is in their 70s or 80s and wants dependable income.",
+   "The donor has low-yielding certificates of deposit or stock and wants higher fixed payments.",
+   "The donor wants to make a significant gift but worries about outliving savings.",
+   "The donor wants a simple contract rather than a trust.",
+   "The donor wants a partial deduction now and a legacy later."
+  ],
+  "avoidWhen": [
+   "The donor is under about 60; a deferred gift annuity provides a higher rate and a better fit.",
+   "The donor wants payments that can grow with inflation; a charitable remainder unitrust fits better.",
+   "The gift is large, such as $1 million or more, and the donor wants trust-level control; a charitable remainder trust is better."
+  ],
+  "donorProfile": "Donors age 70 and older, often widowed or retired, with savings or appreciated stock, motivated by security, simplicity, and a wish to give more than cash flow allows.",
+  "taxNote": "The donor receives a partial income tax deduction for the gift portion, and part of each payment may be tax-free return of principal for a set period. If the annuity is funded with appreciated securities and the donor is an annuitant, capital gains are generally spread over the donor's life expectancy. Donors should confirm their figures with the organization's illustration and their tax advisor.",
+  "typicalSize": "Often $10,000 minimum",
+  "whoToInvolve": "Planned giving officer, finance office, the donor, and the donor's financial advisor; the organization's counsel for state compliance.",
+  "timeline": "Two to six weeks",
+  "scenario": "Dolores Vance, 81, a retired bookkeeper, had $50,000 in certificates of deposit paying little interest. She wanted to give to the Benton County Humane Society but worried about her monthly budget. The planned giving officer showed her a one-life gift annuity illustration at the society's rate for her age, which paid substantially more each year than her CDs, in fixed quarterly payments for life. Dolores signed the agreement after her nephew, a financial planner, reviewed it. She received a partial deduction, and part of each payment is tax-free for years. The remainder will create an endowed fund for animal medical care named for her late dog, Pepper.",
+  "sayItLikeThis": "\"A gift annuity lets you make a gift today and receive fixed payments for the rest of your life; can I show you what it would pay at your age?\""
+ },
+ {
+  "key": "deferred-gift-annuity",
+  "name": "Deferred gift annuity",
+  "category": "Gifts that pay income",
+  "what": "A charitable gift annuity whose payments begin at a future date, at least a year after the gift, often at retirement. The deferral produces a higher payment rate and a larger deduction than an immediate annuity.",
+  "howItWorks": "The donor makes a gift now and chooses a future start date, such as age 67. The organization sets a payment rate based on age at the gift and the length of deferral, then pays fixed amounts for life starting on that date. A flexible deferred annuity lets the donor choose the start date within a range, with rates that rise the longer the donor waits. Like immediate gift annuities, deferred annuities are backed by the organization's general assets and may be regulated by the state.",
+  "bestWhen": [
+   "The donor is in their 40s, 50s, or early 60s and wants income later in retirement.",
+   "The donor is in a high-income year and wants a deduction now.",
+   "The donor wants to supplement retirement savings with a fixed stream.",
+   "The donor has maxed out other retirement savings options.",
+   "The donor wants a series of smaller deferred annuities with staggered start dates."
+  ],
+  "avoidWhen": [
+   "The donor needs income right away; an immediate charitable gift annuity fits better.",
+   "The donor wants inflation protection; a charitable remainder unitrust is better.",
+   "The donor wants to give a large illiquid asset; a charitable remainder trust can accept it more easily."
+  ],
+  "donorProfile": "Donors in their 40s to early 60s, often professionals with high current income, motivated by tax planning and future retirement security.",
+  "taxNote": "The donor generally receives a partial income tax deduction in the year of the gift, usually larger than for an immediate annuity because of the deferral. Payments are taxed when received, with part possibly treated as tax-free return of principal. Donors should review the organization's illustration with their tax advisor.",
+  "typicalSize": "Often $10,000 minimum",
+  "whoToInvolve": "Planned giving officer, finance office, the donor, and the donor's financial or tax advisor.",
+  "timeline": "Two to six weeks to set up; payments begin years later",
+  "scenario": "Kenji Morales, 54, is an attorney in a year with a large one-time fee. He supports Southshore College, where he earned his undergraduate degree on scholarship, and wanted a sizeable deduction this year plus income in retirement. The planned giving officer proposed a $75,000 deferred gift annuity funded with appreciated stock, with payments starting when Kenji turns 67. Because of the 13-year deferral, his payment rate was much higher than an immediate annuity at 54 would offer. He received a partial deduction this year and will receive fixed payments for life starting at 67. At his death, the remainder will fund a scholarship for first-generation students.",
+  "sayItLikeThis": "\"If you'd like a deduction now but income later, a deferred gift annuity locks in a fixed payment that starts when you retire.\""
+ },
+ {
+  "key": "crat",
+  "name": "Charitable remainder annuity trust",
+  "category": "Gifts that pay income",
+  "what": "An irrevocable trust that pays a fixed dollar amount each year to the donor or other beneficiaries for life or a term of up to 20 years, with the remainder going to charity. It offers predictable income and can sell appreciated assets without immediate capital gains tax.",
+  "howItWorks": "The donor's attorney drafts the trust, and the donor transfers cash or appreciated assets to it. The trust pays a fixed amount, set at the start, that must be at least 5% of the initial value. Because the trust is tax-exempt, it can sell appreciated assets and reinvest without immediate capital gains tax. No additional contributions are allowed, and at the end of the term the remaining assets pass to the charity or charities named.",
+  "bestWhen": [
+   "The donor wants fixed, predictable income.",
+   "The donor is older and prefers stability over growth.",
+   "The donor holds highly appreciated assets yielding little income.",
+   "The donor wants to name several charities as remainder beneficiaries.",
+   "The gift is large enough to justify trust setup costs."
+  ],
+  "avoidWhen": [
+   "The donor wants payments that can grow over time or plans to add assets later; a charitable remainder unitrust fits better.",
+   "The gift is under about $100,000; a charitable gift annuity is simpler and cheaper.",
+   "The donor is young and wants a long term; the trust may not meet required tests, so consider a unitrust or deferred gift annuity."
+  ],
+  "donorProfile": "Donors in their 60s through 80s with appreciated stock or real estate, motivated by stable retirement income, diversification, and a legacy gift.",
+  "taxNote": "The donor generally receives an income tax deduction for the present value of the charitable remainder, and the trust must meet legal tests, including a minimum remainder value. Payments to the donor are taxed under a tiered system that reflects the trust's income and gains. Donors need their own attorney and tax advisor to create and administer the trust.",
+  "typicalSize": "Usually $100,000 and up",
+  "whoToInvolve": "Planned giving officer, the donor, the donor's estate attorney and tax advisor, and a trustee or trust administrator.",
+  "timeline": "One to three months",
+  "scenario": "Margaret and Ellis Sutton, both 72, own $800,000 of stock in a manufacturing company where Ellis worked for 35 years, bought for about $90,000. The stock pays a small dividend, and they worried about holding so much of one company. Their planned giving officer at Hollis Children's Museum met with their attorney, who drafted a two-life charitable remainder annuity trust paying $40,000 a year. The trust sold the stock and diversified without immediate capital gains tax. The Suttons receive fixed payments, which they prefer to market swings, and they received a deduction for the remainder value. At the death of the survivor, the remainder will endow the museum's early learning gallery.",
+  "sayItLikeThis": "\"A charitable remainder trust can sell that stock without an immediate tax bill, pay you a fixed amount every year, and leave a gift to the museum later.\""
+ },
+ {
+  "key": "crut",
+  "name": "Charitable remainder unitrust",
+  "category": "Gifts that pay income",
+  "what": "An irrevocable trust that pays a fixed percentage of its value, revalued each year, to the donor or other beneficiaries for life or a term of up to 20 years, with the remainder to charity. Payments can grow if the trust's investments grow.",
+  "howItWorks": "The donor transfers assets to a trust drafted by their attorney, which pays at least 5% of the trust's value as revalued each year. The trust can sell appreciated assets without immediate capital gains tax. Unlike an annuity trust, the donor can add assets later. Variations such as a net income or flip unitrust are useful for illiquid assets like real estate, paying only net income until the asset sells and then converting to a standard unitrust.",
+  "bestWhen": [
+   "The donor wants income that can grow to keep pace with inflation.",
+   "The donor plans to add more assets to the trust over time.",
+   "The donor is giving real estate or another asset that will take time to sell.",
+   "The donor is in their 50s or 60s and wants a long payout period.",
+   "The donor wants to diversify a concentrated position."
+  ],
+  "avoidWhen": [
+   "The donor wants payments that never decline; a charitable remainder annuity trust or gift annuity fits better.",
+   "The gift is modest; a charitable gift annuity is simpler and cheaper.",
+   "The donor wants assets to pass to children with gift or estate tax savings; a charitable lead trust fits better."
+  ],
+  "donorProfile": "Donors in their 50s through 70s with appreciated stock, real estate, or business interests, motivated by long-term income growth and diversification.",
+  "taxNote": "The donor generally receives an income tax deduction for the present value of the remainder, and the trust must meet legal tests, including a minimum remainder value. The trust is tax-exempt, but distributions to the donor are taxed under a tiered system. Donors need their own attorney and tax advisor.",
+  "typicalSize": "Usually $250,000 and up",
+  "whoToInvolve": "Planned giving officer, the donor, the donor's estate attorney and tax advisor, and a trustee; for real estate, the organization's gift acceptance committee.",
+  "timeline": "One to four months; longer when real estate is involved",
+  "scenario": "Nadia Petrov, 61, owns a rental duplex worth $650,000 that she bought for $180,000. She is tired of being a landlord but did not want to pay a large capital gains tax on a sale. The planned giving officer at Redwood Valley Food Bank worked with Nadia's attorney to create a flip unitrust paying 5% of its value each year. The trust sold the duplex after four months, then flipped to a standard unitrust and reinvested in a diversified portfolio. Nadia now receives payments that rise when the portfolio grows and received a deduction for the remainder value. At her death, the remainder will endow the food bank's fresh produce program.",
+  "sayItLikeThis": "\"If you're ready to stop managing the property, a unitrust can sell it without an immediate capital gains bill and pay you income that can grow over time.\""
+ },
+ {
+  "key": "pooled-income-fund",
+  "name": "Pooled income fund",
+  "category": "Gifts that pay income",
+  "what": "A fund maintained by the organization that combines gifts from many donors, pays each donor a share of the fund's net income for life, and sends the remainder to the organization when the donor dies. It works like a small, shared remainder trust.",
+  "howItWorks": "The donor contributes cash or securities and receives units in the fund based on its current value. Each year the fund distributes its net investment income to participants in proportion to their units, so payments vary. When a participant dies, the value of their units goes to the organization. Fewer organizations offer pooled income funds now because low yields made payments unattractive, so staff should confirm the fund is open and how it is invested.",
+  "bestWhen": [
+   "The organization already operates a pooled income fund.",
+   "The donor wants income from a modest gift without setting up a trust.",
+   "The donor holds appreciated securities and wants to avoid immediate capital gains tax.",
+   "The donor is comfortable with variable payments tied to fund income.",
+   "The donor wants both spouses to receive income for life."
+  ],
+  "avoidWhen": [
+   "The donor wants fixed payments; a charitable gift annuity fits better.",
+   "The organization does not run a pooled income fund; a gift annuity or donor's own remainder trust is the practical choice.",
+   "The donor wants to give tax-exempt municipal bonds; pooled funds cannot hold them, so consider a charitable remainder trust."
+  ],
+  "donorProfile": "Donors in their 60s through 80s with appreciated securities who want variable income and a simpler alternative to a trust.",
+  "taxNote": "The donor generally receives a partial income tax deduction based on the remainder value, which depends on the fund's past rate of return and the donor's age. Contributing appreciated securities generally avoids immediate capital gains tax. Income paid to participants is generally taxable to them.",
+  "typicalSize": "Often $5,000 to $10,000 minimum",
+  "whoToInvolve": "Planned giving officer, finance office or fund manager, the donor, and the donor's financial advisor.",
+  "timeline": "Two to four weeks",
+  "scenario": "Raymond Castillo, 69, a retired music teacher, wanted to support Westbridge University's music department, which still runs a pooled income fund created in the 1990s. He had $30,000 of mutual fund shares with large gains and wanted to keep receiving some income. The planned giving officer explained that the fund pays its net income, which varies, and that payments might be lower than a gift annuity. Raymond liked that his gift joined others' in one fund and that payments could rise with interest rates. He received units in the fund, a partial deduction, and avoided capital gains tax. The remainder will support the university's piano scholarship.",
+  "sayItLikeThis": "\"Our pooled income fund lets your gift join others in one fund that pays you its income each year, then supports the music department later.\""
+ },
+ {
+  "key": "charitable-lead-trust",
+  "name": "Charitable lead trust",
+  "category": "Gifts that benefit heirs",
+  "what": "A trust that pays the organization a stream of payments for a set term or a life, after which the remaining assets go to the donor's heirs or back to the donor. It can reduce gift and estate taxes on assets passed to the next generation.",
+  "howItWorks": "The donor's attorney drafts the trust, and the donor funds it with cash, securities, or other assets. The trust pays the organization a fixed annuity or a percentage of its value for the term. A nongrantor lead trust passing to heirs reduces the taxable value of the gift to heirs by the value of the charitable payments; a grantor lead trust gives the donor an upfront income tax deduction but taxes the trust's income to the donor. If the trust's investments outperform the IRS assumed rate, the extra growth passes to heirs free of additional transfer tax.",
+  "bestWhen": [
+   "The donor wants to pass significant assets to children or grandchildren.",
+   "The donor has a large estate that may face estate or gift tax.",
+   "The donor wants to make substantial annual gifts for a set period.",
+   "The donor expects the assets to grow faster than IRS assumed rates.",
+   "The donor wants to fund a multi-year commitment such as a professorship."
+  ],
+  "avoidWhen": [
+   "The donor needs income from the assets; a charitable remainder trust is better.",
+   "The estate is well below estate tax levels; an outright gift or bequest is simpler.",
+   "The gift is under $1 million; setup and administration costs usually outweigh the benefits, so an outright pledge fits better."
+  ],
+  "donorProfile": "Donors in their 50s through 80s with substantial wealth, often families with private businesses, motivated by transferring wealth to heirs while giving generously.",
+  "taxNote": "The tax result depends on the trust's design, the term, and the IRS assumed interest rate when the trust is created. Nongrantor trusts primarily reduce gift or estate tax, while grantor trusts provide an upfront income tax deduction with the donor taxed on trust income. These trusts are complex, and donors need experienced estate counsel.",
+  "typicalSize": "Usually $1 million and up",
+  "whoToInvolve": "Planned giving officer, senior gift officer, the donor, the donor's estate attorney, tax advisor, and wealth manager.",
+  "timeline": "Two to six months",
+  "scenario": "Catherine and Louis Albright, in their late 60s, own a large portfolio and want to transfer wealth to their three grandchildren while supporting Mount Carmel Medical Center's cancer research institute. Their estate attorney proposed a 15-year nongrantor charitable lead annuity trust funded with $3 million. The trust pays the medical center a fixed $180,000 a year, supporting a research fellowship. After 15 years, the remaining assets will go to the grandchildren, and the value of the gift to them for gift tax purposes was reduced by the charitable payments. If the trust's investments outperform the IRS assumed rate, the grandchildren keep the growth. The medical center's planned giving director coordinated with the attorney on the fellowship agreement.",
+  "sayItLikeThis": "\"If you'd like to support the fellowship for years and then pass assets to your grandchildren, a charitable lead trust can do both and may reduce transfer taxes.\""
+ },
+ {
+  "key": "testamentary-crt",
+  "name": "Testamentary charitable remainder trust for heirs",
+  "category": "Gifts that benefit heirs",
+  "what": "A charitable remainder trust created at the donor's death through a will, revocable trust, or retirement plan beneficiary designation. It pays an heir income for life or a term of years, then passes the remainder to the organization.",
+  "howItWorks": "The donor's attorney includes trust terms in the estate plan, or the donor names a trust as beneficiary of a retirement account. At death, the assets fund the trust, which pays the named heir a fixed amount or a percentage for life or up to 20 years. When the term ends, the remainder goes to the organization. Because most non-spouse heirs must empty an inherited IRA within ten years, a trust can spread payments over an heir's life instead.",
+  "bestWhen": [
+   "The donor wants to provide income to a family member after death.",
+   "The donor has a large IRA and wants to stretch payments to an heir over a lifetime.",
+   "The donor worries about an heir managing a lump sum.",
+   "The donor wants a legacy gift to charity after the heir's lifetime.",
+   "The donor wants to balance family and charitable goals."
+  ],
+  "avoidWhen": [
+   "The donor wants the heir to get everything; a bequest to the heir is simpler.",
+   "The estate is small; a percentage bequest or beneficiary designation is better.",
+   "The donor wants income for themselves during life; a lifetime charitable remainder trust or gift annuity fits better."
+  ],
+  "donorProfile": "Donors in their 60s through 80s with retirement accounts or substantial estates, often caring for an adult child or sibling, motivated by family security and a final gift.",
+  "taxNote": "The estate generally receives an estate tax charitable deduction for the present value of the remainder. The heir pays income tax on payments under trust tax rules. The trust must meet legal tests, so the donor needs an estate attorney to draft it correctly.",
+  "typicalSize": "Usually $250,000 and up",
+  "whoToInvolve": "Planned giving officer, the donor, the donor's estate attorney and financial advisor, and the eventual trustee.",
+  "timeline": "One to three months to plan; funded at death",
+  "scenario": "Frances Duvall, 76, has a $700,000 IRA and a son, Patrick, 48, who has struggled with managing money. She wanted Patrick to have steady income for life and also wanted to support Cedar Hills Mental Health Alliance, which had helped her family. Her attorney drafted a testamentary unitrust named as beneficiary of the IRA. At Frances's death, the trust will pay Patrick 5% of its value each year for life. Without the trust, Patrick would generally have to withdraw the entire IRA within ten years. When Patrick dies, the remainder will fund the alliance's family support program. The alliance's planned giving officer documented the expected gift in Frances's legacy society file.",
+  "sayItLikeThis": "\"Some families use a trust that pays a loved one income for life after you're gone and then supports us; it can give your son stability and create a legacy.\""
+ },
+ {
+  "key": "retained-life-estate",
+  "name": "Retained life estate",
+  "category": "Complex assets",
+  "what": "A gift of a personal residence or farm in which the donor deeds the property to the organization now but keeps the right to live in or use it for life. The donor receives a current tax deduction while keeping the home.",
+  "howItWorks": "The donor signs a deed transferring the remainder interest to the organization and reserving a life estate for themselves or their spouse. The donor continues to live in the home and pays property taxes, insurance, and maintenance. A written agreement spells out who pays for what and what happens if the donor moves to assisted living. At the death of the last life tenant, the organization owns the property outright and can use or sell it.",
+  "bestWhen": [
+   "The donor owns a home or farm they plan to live in for life.",
+   "The donor has no heirs who want the property.",
+   "The donor wants a current deduction without moving out.",
+   "The donor's wealth is mostly in real estate.",
+   "The donor wants to leave the property to the organization with certainty."
+  ],
+  "avoidWhen": [
+   "The donor may need to sell the home to pay for long-term care; a bequest keeps flexibility.",
+   "The property has a large mortgage; the arrangement becomes complicated, so consider a bequest.",
+   "The donor needs income from the property; a charitable remainder unitrust or gift annuity is better."
+  ],
+  "donorProfile": "Donors in their 70s and 80s, often widowed or without children, living in a home or farm they own outright, motivated by legacy and a current deduction.",
+  "taxNote": "The donor generally receives an income tax deduction for the present value of the remainder interest, based on the property's value, the donor's age, and IRS assumptions. A qualified appraisal is required. The gift is irrevocable, so donors should consult their attorney and financial advisor.",
+  "typicalSize": "Usually $150,000 and up in property value",
+  "whoToInvolve": "Planned giving officer, gift acceptance committee, finance or real estate staff, the donor, the donor's attorney, and an appraiser.",
+  "timeline": "Two to four months",
+  "scenario": "Agnes Holloway, 84, a widowed retired teacher, owns a farmhouse and 60 acres next to Bluestem Prairie Conservancy's nature preserve. Her nephews live out of state and have no interest in the land. She wanted the conservancy to have it but planned to live there for life. The conservancy's planned giving director arranged an appraisal, an environmental review, and a deed reserving Agnes's life estate. Agnes received a current deduction for the remainder interest. A written agreement confirms she will pay property taxes and insurance and keep the house in repair. When she dies, the conservancy will expand the preserve and use the farmhouse as a field station.",
+  "sayItLikeThis": "\"You can give us the farm now, keep living there for the rest of your life, and receive a tax deduction this year.\""
+ },
+ {
+  "key": "outright-real-estate",
+  "name": "Outright gift of real estate",
+  "category": "Complex assets",
+  "what": "A gift of land, a house, a commercial building, or a vacation property transferred to the organization by deed. It can produce a large gift and help a donor avoid capital gains tax and carrying costs.",
+  "howItWorks": "The organization's gift acceptance committee reviews the property, including title, environmental condition, zoning, liens, and marketability, often with a site visit and environmental assessment. The donor obtains a qualified appraisal and signs a deed transferring ownership. The organization usually sells the property and uses the proceeds for the donor's chosen purpose. A sale should not be prearranged before the gift, because a binding sale agreement before transfer can make the donor taxable on the gain.",
+  "bestWhen": [
+   "The donor owns property held more than a year with large appreciation.",
+   "The donor wants to avoid carrying costs on a vacant or unused property.",
+   "The donor's heirs do not want the property.",
+   "The property is free of debt and environmental problems.",
+   "The donor wants to make a gift larger than cash allows."
+  ],
+  "avoidWhen": [
+   "The donor needs income from the property; a charitable remainder unitrust fits better.",
+   "The donor wants to keep living in the home; a retained life estate is better.",
+   "The property has environmental problems, heavy debt, or a buyer already under contract; a cash gift after the sale or a bargain sale may be better."
+  ],
+  "donorProfile": "Donors in their 50s through 80s with investment, vacation, or inherited properties, motivated by avoiding taxes and burdens and making a large gift.",
+  "taxNote": "Real estate held more than a year is generally deductible at fair market value, subject to percentage-of-income limits, and the donor generally avoids capital gains tax. A qualified appraisal is required for gifts over $5,000, and the organization must file reports if it sells the property within three years. Mortgaged property can create taxable income for the donor and debt-financed income issues for the charity.",
+  "typicalSize": "Usually $100,000 and up",
+  "whoToInvolve": "Gift officer, planned giving officer, gift acceptance committee, real estate or finance staff, counsel, the donor, the donor's attorney and tax advisor, and an appraiser.",
+  "timeline": "Two to six months",
+  "scenario": "Bernard Lowe, 66, inherited a lake cabin from his parents and visits rarely now. The cabin is worth about $400,000, and his cost basis is low. He wanted to support Northwoods Community Hospital's new birthing center. The hospital foundation's gift acceptance committee arranged a site visit and environmental assessment, and Bernard obtained a qualified appraisal. He deeded the cabin to the foundation before any sale was arranged. The foundation listed and sold it five months later for $390,000. Bernard avoided capital gains tax and ongoing costs and received a deduction within the applicable limits. The birthing center's family suite is named for his parents.",
+  "sayItLikeThis": "\"If the cabin has become more of a burden than a pleasure, giving it to the foundation could avoid capital gains tax and fund the birthing center.\""
+ },
+ {
+  "key": "tangible-personal-property",
+  "name": "Tangible personal property (art and collections)",
+  "category": "Complex assets",
+  "what": "A gift of physical objects such as artwork, rare books, instruments, antiques, or collections. It can be deeply meaningful when the object fits the organization's mission.",
+  "howItWorks": "The organization reviews whether it can use, store, insure, and display or sell the item under its gift acceptance policy. The donor obtains a qualified appraisal if the item is worth more than $5,000, and the organization signs the IRS appraisal summary form. A deed of gift transfers ownership and states any conditions. If the organization sells the item within three years, it files a report with the IRS, which can affect the donor's deduction.",
+  "bestWhen": [
+   "The object relates directly to the organization's mission, such as art for a museum or instruments for a music school.",
+   "The donor wants a collection preserved and used.",
+   "The item has appreciated significantly and was held more than a year.",
+   "The organization can store, insure, and care for the item.",
+   "The donor wants the item displayed or studied."
+  ],
+  "avoidWhen": [
+   "The organization will sell the item rather than use it; the deduction is generally limited to cost, so the donor may do better selling and giving cash or stock.",
+   "The item is expensive to store or insure and unrelated to the mission; politely decline or suggest the donor sell it first.",
+   "The donor wants income; a charitable remainder unitrust may accept some tangible property but is complex, so consider giving stock to a gift annuity instead."
+  ],
+  "donorProfile": "Collectors and families in their 60s through 80s holding art, books, or instruments, motivated by preserving the collection and seeing it used.",
+  "taxNote": "If the organization uses the item in a way related to its mission, the donor can generally deduct fair market value; if not, the deduction is generally limited to the donor's cost. A qualified appraisal is required for most items over $5,000, and art valued above higher thresholds may receive extra IRS review. Donors should work with an appraiser and their tax advisor.",
+  "typicalSize": "Often $5,000 and up",
+  "whoToInvolve": "Gift officer, curator or program director, gift acceptance committee, registrar or collections staff, the donor, an appraiser, and the donor's tax advisor.",
+  "timeline": "One to six months",
+  "scenario": "Helen Marchetti, 79, owns twelve paintings by regional landscape painters, collected with her late husband. Her children are not interested in them. She approached the Ridgeline Art Museum, whose curator confirmed that nine of the paintings fit the museum's collection of regional art. The museum's gift acceptance committee declined the other three, which would have been sold. Helen obtained a qualified appraisal, and the museum signed the appraisal summary and a deed of gift stating it would exhibit the works. Because the museum uses them in its mission, Helen can generally deduct their fair market value. The paintings now hang in a gallery named for her husband.",
+  "sayItLikeThis": "\"Our curator would love to see the collection; if the pieces fit what we exhibit, they could be shown here for generations.\""
+ },
+ {
+  "key": "closely-held-business",
+  "name": "Closely held business interests",
+  "category": "Complex assets",
+  "what": "A gift of stock in a private company or an interest in a partnership or LLC. Business owners can make large gifts before a sale and avoid capital gains tax on the donated portion.",
+  "howItWorks": "The donor's advisors and the organization review the entity's type, debt, ownership agreements, and potential tax issues. The donor obtains a qualified appraisal and transfers shares before any binding agreement to sell the company is signed. The organization may hold the interest until a sale or redemption, but it cannot be obligated in advance to sell. S corporation stock and partnership interests can create unrelated business income tax for the organization, so counsel should review them carefully.",
+  "bestWhen": [
+   "The donor owns a C corporation that may be sold in the next year or two.",
+   "The donor wants to give before a liquidity event and avoid capital gains tax on the donated portion.",
+   "The business has little debt.",
+   "The donor has advisors experienced in charitable planning.",
+   "The organization has a gift acceptance policy for complex assets."
+  ],
+  "avoidWhen": [
+   "A binding sale agreement is already signed; the donor should sell and give cash or stock.",
+   "The donor needs income from the business value; a charitable remainder unitrust funded with the shares may fit better.",
+   "The interest is in an S corporation or a debt-financed partnership that would create taxes for the charity; consider a cash gift after the sale."
+  ],
+  "donorProfile": "Business owners in their 50s through 70s with privately held companies, often planning a sale or succession, motivated by tax savings and a major legacy gift.",
+  "taxNote": "Closely held stock held more than a year is generally deductible at appraised fair market value, and the donor avoids capital gains on the donated shares. Timing is critical: if a sale is legally committed before the gift, the donor may be taxed on the gain. S corporation and partnership interests can create taxes for the charity, so both parties need experienced counsel.",
+  "typicalSize": "Usually $250,000 and up",
+  "whoToInvolve": "Senior gift officer, planned giving officer, gift acceptance committee, the organization's counsel and finance office, the donor, the donor's attorney, accountant, and appraiser.",
+  "timeline": "Two to six months",
+  "scenario": "Victor Huang, 59, owns a regional HVAC company organized as a C corporation. In January he began talks to sell it, and he wanted to support Lakeside Technical College's skilled trades scholarships. His gift officer brought in the college's planned giving director and counsel early. Before a letter of intent was signed, Victor transferred shares worth an appraised $1.2 million to the college foundation. When the company sold eight months later, the buyer purchased the foundation's shares along with Victor's, but the foundation was never obligated to sell. Victor avoided capital gains tax on the donated shares and received a deduction. The foundation endowed a trades scholarship fund in his name.",
+  "sayItLikeThis": "\"If you're thinking about selling the company, let's talk with your advisors now; giving shares before a sale is committed can make a much larger gift possible.\""
+ },
+ {
+  "key": "cryptocurrency",
+  "name": "Cryptocurrency",
+  "category": "Complex assets",
+  "what": "A gift of digital assets such as Bitcoin or Ether. For donors with appreciated crypto, it can work like a gift of appreciated stock.",
+  "howItWorks": "The organization accepts crypto directly into a wallet or through a processing service that converts it to dollars, usually immediately. The donor sends the coins and gives the organization their contact information, since transfers can be anonymous. The acknowledgment describes the property, such as the number of units, rather than a dollar value. For gifts over $5,000, the donor generally needs a qualified appraisal, because crypto is not treated like publicly traded stock for appraisal purposes.",
+  "bestWhen": [
+   "The donor holds crypto owned more than a year with large gains.",
+   "The donor wants to give without selling and paying capital gains tax.",
+   "The organization has a processing service and gift acceptance policy for digital assets.",
+   "The donor is comfortable obtaining an appraisal for larger gifts.",
+   "The donor is younger and engaged with technology."
+  ],
+  "avoidWhen": [
+   "The crypto has fallen in value; the donor should sell, claim the loss, and give cash.",
+   "The organization has no way to accept crypto; the donor should sell and give cash or give appreciated stock instead.",
+   "The donor wants anonymity from the organization; the organization still needs identity information for its records."
+  ],
+  "donorProfile": "Donors in their 20s through 50s, often in tech or finance, with significant crypto holdings, motivated by tax efficiency and supporting causes they care about.",
+  "taxNote": "The IRS treats cryptocurrency as property, so crypto held more than a year is generally deductible at fair market value with no capital gains tax on the appreciation. A qualified appraisal is generally required for gifts over $5,000. Donors should confirm with their tax advisor, because rules are evolving.",
+  "typicalSize": "Any amount; appraisal needed over $5,000",
+  "whoToInvolve": "Gift officer, finance office, crypto processing partner, the donor, and the donor's tax advisor and appraiser.",
+  "timeline": "Same day to two weeks, plus appraisal time",
+  "scenario": "Aisha Bello, 34, a data scientist, bought Ether in 2017 and now holds about $40,000 worth. She wanted to support Brightpath Youth Coding Club, which had taught her younger brother to program. The club's development director confirmed that the club's processing partner could accept Ether and convert it immediately. Aisha transferred the coins, and the club received cash the same day. The acknowledgment listed the number of units given, and Aisha obtained a qualified appraisal for her tax return. She avoided capital gains tax on years of growth and funded a summer coding camp for 50 students.",
+  "sayItLikeThis": "\"If you have crypto you've held for a while, giving it directly can avoid capital gains tax; our processing partner converts it right away, so we can put it to work.\""
+ },
+ {
+  "key": "grain-and-commodities",
+  "name": "Grain, crops, and other in-kind commodities",
+  "category": "Complex assets",
+  "what": "A gift of raised commodities such as grain, livestock, or produce from a farmer. For actively farming donors, it can be more tax efficient than selling the crop and giving cash.",
+  "howItWorks": "The farmer transfers ownership of the commodity to the organization, usually by delivering grain to an elevator in the organization's name or signing a warehouse receipt. The organization, not the farmer, decides when and how to sell. The organization sells through the elevator or a broker and receives the proceeds. Timing and documentation matter, so the farmer's tax advisor should be involved before the transfer.",
+  "bestWhen": [
+   "The donor actively farms and grows commodities.",
+   "The donor wants to avoid income and self-employment tax on the commodity's sale.",
+   "The donor takes the standard deduction and gets little benefit from cash gifts.",
+   "The organization has a local elevator relationship and clear process.",
+   "The donor wants to give at harvest or before year end."
+  ],
+  "avoidWhen": [
+   "The donor is not actively farming; appreciated securities or cash may fit better.",
+   "The farmer wants to control the sale price or timing; the gift won't qualify, so the farmer should sell and give cash.",
+   "The commodity requires storage the organization cannot handle; a cash gift after sale is simpler."
+  ],
+  "donorProfile": "Farmers in their 40s through 70s in rural communities, motivated by supporting local schools, churches, 4-H, and hospitals with what they produce.",
+  "taxNote": "A farmer who gives raised commodities generally receives no charitable deduction, but the gift is not included in income, which can reduce both income and self-employment tax. Production costs can still generally be deducted. The rules depend on the farmer's situation, so donors should talk with their tax advisor before giving.",
+  "typicalSize": "Any amount; often 500 bushels or more",
+  "whoToInvolve": "Gift officer, finance office, the local elevator, the farmer, and the farmer's tax advisor.",
+  "timeline": "One to four weeks around harvest",
+  "scenario": "Dale Jorgensen, 57, farms corn and soybeans and supports St. Olaf Lutheran Church's youth camp. He usually sold his corn and gave cash, but he takes the standard deduction and saw no tax benefit. The church's stewardship director worked with the local elevator, and Dale delivered 2,000 bushels of corn in the church's name at harvest. The church decided to sell it two weeks later and received about $8,000. Dale did not report the corn as income, which reduced his income and self-employment taxes, and his production costs stayed deductible. The gift sent 30 kids to camp, and three neighbors joined a grain gift program the next year.",
+  "sayItLikeThis": "\"Instead of selling your corn and writing us a check, you can deliver some bushels in the church's name; many farmers save on income and self-employment tax that way.\""
+ },
+ {
+  "key": "endowed-gift",
+  "name": "Endowed gift",
+  "category": "Gift structures",
+  "what": "A gift invested permanently, with a portion of its value spent each year for a purpose the donor chooses. It creates a lasting source of support such as a named scholarship, professorship, or program fund.",
+  "howItWorks": "The donor and organization sign a fund agreement describing the purpose, name, minimum, and what happens if the purpose becomes impossible. The gift is invested with the organization's endowment, and each year a spending policy, often around 4 to 5% of a multi-year average value, determines the distribution. Most states have adopted the Uniform Prudent Management of Institutional Funds Act, which governs how endowments are managed and spent. Endowments can be funded with cash, securities, pledges, or planned gifts.",
+  "bestWhen": [
+   "The donor wants a lasting legacy.",
+   "The donor wants to support a purpose permanently, such as scholarships.",
+   "The gift meets the organization's endowment minimum.",
+   "The donor wants to name a fund for a family member.",
+   "The donor is comfortable with spending of a few percent a year."
+  ],
+  "avoidWhen": [
+   "The donor wants to see immediate impact; a current-use gift fits better.",
+   "The gift is below the endowment minimum; a current-use gift or adding to an existing endowed fund is better.",
+   "The donor wants to fund a short-term project; a multi-year pledge fits better."
+  ],
+  "donorProfile": "Donors in their 50s through 80s, often loyal alumni or grateful patients, motivated by legacy and permanence.",
+  "taxNote": "An endowed gift is deductible like any outright gift, depending on the asset used. Endowed gifts funded through estate plans follow the tax rules for those vehicles. Donors should consult their tax advisor about the best asset to use.",
+  "typicalSize": "Often $25,000 to $100,000 minimum for a named fund",
+  "whoToInvolve": "Gift officer, stewardship staff, finance office, program or academic leader, the donor, and the donor's financial advisor.",
+  "timeline": "Two to eight weeks to sign; funds can be built over five years",
+  "scenario": "Gloria and Marcus Fenwick, both 62, wanted to honor Marcus's mother, a nurse for 40 years, at Fairhaven Community College. The college's endowed scholarship minimum is $50,000. They pledged $10,000 a year for five years to create the Ruth Fenwick Nursing Scholarship. The fund agreement described the purpose and the college's spending policy. After the fund was fully paid, it began producing an annual scholarship of about $2,000. The Fenwicks meet each year's recipient at a spring luncheon and plan to add to the fund through their wills.",
+  "sayItLikeThis": "\"An endowed scholarship in your mother's name would help nursing students every year, permanently; we can build it over five years.\""
+ },
+ {
+  "key": "blended-gift",
+  "name": "Blended gift (current plus deferred)",
+  "category": "Gift structures",
+  "what": "A gift that combines a current commitment, such as an outright gift or pledge, with a deferred commitment, such as a bequest or beneficiary designation. It lets donors make an impact now and a larger legacy later.",
+  "howItWorks": "The gift officer and donor agree on a current gift and a documented deferred commitment, and both are described in one gift agreement. The current gift funds immediate needs, while the deferred gift adds to the same purpose at the donor's death. The organization counts each part according to its campaign counting policy, typically reporting current and deferred amounts separately. The donor provides documentation of the deferred gift, such as a copy of the will provision or a signed letter of intent.",
+  "bestWhen": [
+   "The donor wants to make a significant gift but cannot give it all now.",
+   "The donor wants to see some impact during life.",
+   "The donor has a large estate or retirement account.",
+   "The organization wants to reach a naming level through a combination of gifts.",
+   "The donor is in their 60s or 70s and planning their estate."
+  ],
+  "avoidWhen": [
+   "The donor can make the full gift now; a single outright gift is simpler.",
+   "The donor is unwilling to document the deferred commitment; a current pledge alone is clearer.",
+   "The donor needs income; a charitable gift annuity fits better."
+  ],
+  "donorProfile": "Donors in their 50s through 80s with significant estates, motivated by both immediate impact and legacy.",
+  "taxNote": "The current portion is deductible according to the asset used. The deferred portion generally provides no current income tax deduction but may provide an estate tax deduction. Donors should consult their tax and estate advisors.",
+  "typicalSize": "Usually $100,000 and up combined",
+  "whoToInvolve": "Senior gift officer, planned giving officer, stewardship staff, the donor, and the donor's estate attorney and financial advisor.",
+  "timeline": "One to three months to document",
+  "scenario": "Lillian Torres, 70, wanted to endow a $1 million chair in environmental science at Copper Ridge University, but she could not give that much now. Her gift officer proposed a blended gift: a $300,000 pledge over five years to launch a visiting scholar program now, plus a $700,000 bequest to endow the chair. Lillian signed one gift agreement describing both parts, and her attorney sent a copy of the will provision. The university counted the pledge and the documented bequest separately under its campaign policy. Lillian has met two visiting scholars, and she says seeing the program working gives her confidence about her legacy.",
+  "sayItLikeThis": "\"We could start the program now with a pledge and complete the chair through your estate, so you see the impact and secure the legacy.\""
+ }
+]

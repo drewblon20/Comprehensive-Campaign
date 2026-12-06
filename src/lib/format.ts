@@ -74,3 +74,10 @@ export function excerpt(s: string, n = 180): string {
   const t = s.replace(/\s+/g, " ").trim();
   return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t;
 }
+
+/** First name for friendly copy, skipping titles: "Dr. Celeste Moreno" → "Celeste". */
+export function firstName(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  const i = parts.findIndex((p) => !/^(dr|mr|mrs|ms|mx|prof|rev|fr|sr|sister|hon)\.?$/i.test(p));
+  return parts[i >= 0 ? i : 0] ?? name;
+}

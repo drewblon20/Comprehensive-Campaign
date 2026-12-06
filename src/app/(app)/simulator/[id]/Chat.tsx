@@ -1,5 +1,6 @@
 "use client";
 
+import { firstName } from "@/lib/format";
 import { useEffect, useRef, useState } from "react";
 import { simSay } from "@/app/sim-actions";
 import type { Line } from "@/lib/simulator";
@@ -7,7 +8,8 @@ import type { Line } from "@/lib/simulator";
 type Rec = { start(): void; stop(): void; onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; lang: string; interimResults: boolean };
 
 /** The conversation: type or speak; the donor can answer aloud with the browser's voice. */
-export function Chat({ id, donor, initial }: { id: string; donor: string; initial: Line[] }) {
+export function Chat({ id, donor, initial, initialOver = false }: { id: string; donor: string; initial: Line[]; initialOver?: boolean }) {
+  const [over, setOver] = useState(initialOver);
   const [lines, setLines] = useState<Line[]>(initial);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -17,7 +19,7 @@ export function Chat({ id, donor, initial }: { id: string; donor: string; initia
   const [canListen, setCanListen] = useState(false);
   const rec = useRef<Rec | null>(null);
   const end = useRef<HTMLDivElement>(null);
-  const first = donor.split(" ")[0];
+  const first = firstName(donor);
 
   useEffect(() => {
     const w = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
@@ -34,13 +36,14 @@ export function Chat({ id, donor, initial }: { id: string; donor: string; initia
   };
 
   const send = async (said: string) => {
-    if (!said.trim() || busy) return;
+    if (!said.trim() || busy || over) return;
     setBusy(true);
     setErr("");
     setLines((l) => [...l, { role: "you", text: said.trim() }]);
     setText("");
     const r = await simSay(id, said);
     setBusy(false);
+    if (r.over) setOver(true);
     if (r.error) {
       setErr(r.error);
       setLines((l) => l.slice(0, -1));
@@ -77,6 +80,9 @@ export function Chat({ id, donor, initial }: { id: string; donor: string; initia
         {busy && <p className="bubble donor muted">{first} is thinking…</p>}
         <div ref={end} />
       </div>
+      {over ? (
+        <p className="msg err" role="status">{first} has ended the meeting. End it below to see your feedback, or start a new practice meeting.</p>
+      ) : (
       <form className="chatbar" onSubmit={(e) => { e.preventDefault(); void send(text); }}>
         <label className="sr" htmlFor="say">What you say</label>
         <textarea id="say" rows={2} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(text); } }} placeholder={`Say something to ${first}…`} />
@@ -86,7 +92,8 @@ export function Chat({ id, donor, initial }: { id: string; donor: string; initia
           <button type="submit" className="btn sm" disabled={busy || !text.trim()}>Send</button>
         </div>
       </form>
-      {err && <p className="msg err" role="alert">{err}</p>}
+      )}
+      {err && !over && <p className="msg err" role="alert">{err}</p>}
     </div>
   );
 }

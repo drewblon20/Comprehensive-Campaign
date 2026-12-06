@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireSession } from "@/lib/auth";
 import { loadFeed, type FeedItem } from "@/lib/feed";
-import { excerpt, initials, moneyFull, POST_KIND_LABEL, ROLE_LABEL } from "@/lib/format";
+import { excerpt, initials, moneyFull, POST_KIND_LABEL, ROLE_LABEL, firstName } from "@/lib/format";
 import { canEditCampaignData } from "@/lib/permissions";
 import { postUpdate, deleteUpdate } from "../../content-actions";
 import { ActionForm } from "@/components/ActionForm";
@@ -181,7 +181,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<{ t
             <ActionForm action={postUpdate} submitLabel="Post update" className="form one">
               <label className="field wide" htmlFor="f_body">
                 <span className="sr">Share an update with your team</span>
-                <textarea id="f_body" name="body" rows={3} placeholder={`Share an update with your team, ${s.user.name.split(" ")[0]}`} />
+                <textarea id="f_body" name="body" rows={3} placeholder={`Share an update with your team, ${firstName(s.user.name)}`} />
               </label>
             </ActionForm>
           </div>

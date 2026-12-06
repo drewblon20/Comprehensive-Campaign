@@ -44,7 +44,7 @@ export default async function MeetingPage({ params }: { params: Promise<{ id: st
             {!guest && m.proposed && <div><dt>Proposed times</dt><dd>{m.proposed}</dd></div>}
           </dl>
           {m.message && <div className="prose" style={{ marginTop: 12 }}>{m.message.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}</div>}
-          {m.reply && <p className="small" style={{ marginTop: 12 }}><b>{m.host.name.split(" ")[0]} replied:</b> {m.reply}</p>}
+          {m.reply && <p className="small" style={{ marginTop: 12 }}><b>{m.host.name} replied:</b> {m.reply}</p>}
         </div>
 
         {m.status === "ACCEPTED" && m.roomUrl && (

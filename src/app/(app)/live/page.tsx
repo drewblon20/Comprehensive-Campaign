@@ -41,7 +41,7 @@ export default async function Live() {
         <div className="vh">
           <div>
             <h1>Live</h1>
-            <p className="muted">Every live session from The Comprehensive Campaign, open to all members: register, watch, and leave plus/delta notes for the presenters. Your video conversations are on the calendar too.</p>
+            <p className="muted">Every live session from The Comprehensive Campaign, open to all members: register, watch, ask the presenters questions and share takeaways. Your video conversations are on the calendar too.</p>
           </div>
           {s.user.superAdmin && <Link href="/live/new" className="btn">Schedule an event</Link>}
         </div>

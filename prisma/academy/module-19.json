@@ -1,0 +1,289 @@
+{
+ "number": 19,
+ "title": "Donor relations and stewardship in depth",
+ "description": "The practice of keeping donors after the gift: accurate acknowledgments, meaningful impact and endowment reports, recognition and naming, stewardship events, complaint handling and what to do when gifts go wrong.",
+ "lessons": [
+  {
+   "title": "Acknowledgment standards and the IRS rules on receipts",
+   "minutes": 12,
+   "body": "An acknowledgment does two jobs at once. It is a legal document that lets the donor claim a deduction, and it is the first act of stewardship after a gift. Many institutions do the first job adequately and the second poorly. A good acknowledgment program does both, quickly and accurately.\n\nThe IRS rules you must get right. These apply to US donors claiming a federal charitable deduction:\n\n- Written acknowledgment for gifts of $250 or more. For any single contribution of $250 or more, the donor needs a contemporaneous written acknowledgment from the charity to claim a deduction. \"Contemporaneous\" means the donor has it by the time they file their return, or by the return's due date, whichever is earlier. In practice, send it within days.\n- What it must contain. The organization's name; the amount of a cash gift, or a description (not the value) of noncash property; and a statement of whether the organization provided any goods or services in exchange, with a description and good-faith estimate of their value if it did. If the only benefit is an intangible religious benefit, say so. A common phrasing: \"No goods or services were provided in exchange for this contribution.\"\n- Quid pro quo disclosure for payments over $75. When a donor pays more than $75 and receives something of value in return, such as a gala dinner, you must provide a written statement that the deductible amount is limited to the excess over the fair market value of what they received, with a good-faith estimate of that value. Do this at the time of solicitation or receipt.\n- Noncash gifts. The charity describes the property but does not state its value; valuation is the donor's responsibility. For most noncash gifts over $5,000, the donor needs a qualified appraisal and will ask the charity to sign Form 8283, which acknowledges receipt but does not endorse the value. If the charity sells or disposes of certain property within three years, it generally must file Form 8282. Donated vehicles have their own form and rules. Route these gifts through your gift processing and finance staff.\n- Separate gifts are judged separately. A donor who gives $100 a month does not need a $250 acknowledgment for each gift, but providing an annual summary listing each gift and the goods and services statement is good practice and is what donors expect.\n\nDonor-advised fund grants and foundation grants: the DAF sponsor or foundation is the legal donor, so the acknowledgment goes to the sponsor, with a courtesy thank you to the advisor that does not serve as a tax receipt. Do not provide benefits such as event tickets in return for DAF grants.\n\nThe stewardship standard. A receipt is not a thank you. Set internal standards such as:\n\n- Every gift receipted within 48 business hours of processing.\n- Every gift acknowledged with a personal thank you within a set time, with higher gift levels triggering a signature from a dean, president or CEO, or a phone call.\n- First-time donors receive a thank you call or personal note in addition to the receipt.\n- Thank-you language that names what the gift will do, not just that it was received.\n\nA gift acknowledgment matrix spells out who thanks whom at each level. For example: under $250, receipt and thank you letter from the annual fund; $250 to $999, letter with handwritten note; $1,000 to $9,999, letter from the vice president plus a call from a volunteer or student; $10,000 and above, letter from the president plus a call from the gift officer within 48 hours.\n\nWorked example. Olivia Brandt, director of gift processing at Mercer Valley Hospital Foundation, reviews the foundation's acknowledgments. She finds three problems. First, the gala thank you letter does not state the value of the dinner; she adds \"The estimated fair market value of goods and services received is $140 per ticket; the amount of your contribution that is deductible for federal income tax purposes is limited to the excess of your payment over that value.\" A donor who paid $500 for a ticket therefore has $360 potentially deductible. Second, receipts for stock gifts state the dollar value; she corrects them to describe \"200 shares of Northline Corp. common stock, received March 3,\" while the internal gift record carries the valuation used for crediting. Third, gifts were taking 11 days on average to acknowledge. She sets a 48-hour receipting standard and moves the president's signed letters into a weekly batch, cutting the average to three days.\n\nCommon mistakes:\n\n- Omitting the goods and services statement.\n- Stating a value for noncash property on the receipt, or signing an appraisal summary as if endorsing the value.\n- Forgetting quid pro quo disclosure on event and auction communications.\n- Issuing a tax receipt to a DAF advisor as if they were the donor.\n- Sending a form letter that reads like a bank statement.\n- Treating receipts as tax advice. Encourage donors to consult their own advisors, particularly as deduction rules are changing; from tax year 2026, non-itemizers may deduct a limited amount of cash gifts and itemizers face new limits.",
+   "takeaways": [
+    "A single gift of $250 or more requires a contemporaneous written acknowledgment stating the cash amount or describing noncash property, plus a goods and services statement.",
+    "Payments over $75 that are partly gifts need a quid pro quo disclosure with a good-faith estimate of benefits received.",
+    "Describe noncash gifts without stating value, and acknowledge DAF grants to the sponsor rather than the advisor.",
+    "Set internal standards and a gift acknowledgment matrix so every receipt is fast and every thank you is personal."
+   ],
+   "script": "A gift acknowledgment has two jobs. It is a legal record and it is your first act of stewardship. So let's get the legal part right. For any single gift of two hundred fifty dollars or more, the donor needs a written acknowledgment that states the amount of cash, or describes noncash property without valuing it, and says whether they received any goods or services in return. If someone pays more than seventy-five dollars and gets something back, like a gala dinner, you must tell them the estimated value of what they received. For donor-advised fund grants, the sponsor is the legal donor, so the receipt goes to the sponsor. Now, the stewardship part. A receipt is not a thank you. Set standards: receipt within two business days, a personal touch for first-time donors, calls for larger gifts. Fast, accurate and warm. That is the standard.",
+   "questions": [
+    {
+     "q": "Hiro Matsuda, a gift processor at a university, receives a gift of 300 shares of publicly traded stock from an alumna. His draft receipt reads: \"Thank you for your gift of $45,600.\" What should he change?",
+     "choices": [
+      "Nothing, because the value is accurate as of the date received",
+      "Remove the receipt entirely since stock gifts do not need acknowledgment",
+      "Increase the value to reflect the stock's highest price that week",
+      "Describe the property, such as 300 shares of the named stock and the date received, and include the goods and services statement, without stating a value"
+     ],
+     "answer": 3,
+     "why": "For noncash gifts the acknowledgment describes the property; valuation is the donor's responsibility, even though the institution records a value internally for crediting. Stating the value feels helpful because it is accurate, but it is not the charity's role on the receipt. Omitting the acknowledgment or changing the value are both wrong."
+    },
+    {
+     "q": "Felicity Osei is drafting the gala invitation for a museum. Tickets cost $300 and include a dinner with an estimated fair market value of $110. What must the communications include?",
+     "choices": [
+      "A statement that the full $300 is tax deductible",
+      "A statement that the deductible amount is limited to the excess over the $110 estimated value of goods and services, so about $190",
+      "No disclosure, since a dinner is not considered a benefit",
+      "A disclosure only for donors who give more than $1,000"
+     ],
+     "answer": 1,
+     "why": "Payments over $75 that are partly gifts require a quid pro quo disclosure with a good-faith estimate of benefits. Stating the full amount is deductible is tempting because it sounds generous, but it misstates the donor's deduction. A dinner is a benefit, and the threshold is $75, not $1,000."
+    },
+    {
+     "q": "A $10,000 grant arrives at an environmental nonprofit from a donor-advised fund sponsor, recommended by Grace and Henry Liu. Development associate Pedro Silva wants to send the Lius a tax receipt and two gala tickets as thanks. What should he do?",
+     "choices": [
+      "Send the tax acknowledgment to the DAF sponsor, send the Lius a personal thank you that is not a tax receipt, and not provide gala tickets in return",
+      "Send the tax receipt to the Lius, since they recommended the grant",
+      "Send the Lius the receipt and the tickets",
+      "Send no acknowledgment, since DAF grants are anonymous"
+     ],
+     "answer": 0,
+     "why": "The DAF sponsor is the legal donor, so the sponsor receives the acknowledgment, and DAF grants cannot be used to buy benefits such as tickets. Receipting the Lius is tempting because they are the people who chose to give, but they already received their deduction when they contributed to the fund. A warm personal thank you still matters."
+    }
+   ]
+  },
+  {
+   "title": "Impact reporting and endowment reports",
+   "minutes": 11,
+   "body": "Donors give to make something happen. Impact reporting answers their unspoken question: did it? Institutions that report clearly and regularly retain more donors and raise more over time, because donors who see results are more likely to give again and give more. Impact reporting is not a brochure. It is a promise kept.\n\nThree levels of impact reporting:\n\n- Broad impact for all donors. An annual impact report, website page, short video or email showing what donors made possible collectively. \"Last year, 4,312 donors provided 218 scholarships, 9,000 meals and two new teaching labs.\" Keep it short and specific.\n- Program or fund-level reports for donors to specific areas. A one or two page update on the nursing scholarship fund, the cancer center's patient navigation program or the youth orchestra, with numbers, a story and what is next.\n- Individual reports for named and endowed funds and major gifts. A personalized report for each fund, showing financial performance and the people and work it supported.\n\nWhat makes a good report:\n\n- Numbers tied to the donor's gift, not just institutional statistics.\n- A story about one person, shared with permission.\n- Honesty about challenges and what you are doing about them.\n- Plain language. Avoid internal acronyms and jargon.\n- Timeliness. A report on a fiscal year ending June 30 should reach donors in the fall, not the following spring.\n\nEndowment reports are the most technical, and the most important for long-term relationships. Endowment donors have trusted you with their gift in perpetuity. Each year, they deserve a report that shows:\n\n- The fund's market value at the beginning and end of the fiscal year.\n- New gifts added to the fund during the year.\n- Investment return, net of fees.\n- The amount distributed for spending under your spending policy.\n- How the distribution was used: the student, faculty member, program or project supported.\n- A note or letter from a recipient, if possible.\n\nExplain your spending policy in plain language. Many institutions distribute a percentage of a multi-year rolling average of market value, often in the range of 4% to 5%, to smooth out market swings. When markets fall, a fund may be \"underwater,\" meaning its value is below the original gift amount. State laws based on the Uniform Prudent Management of Institutional Funds Act generally allow prudent spending from underwater funds, but practices vary; follow your institution's policy and explain it honestly when it applies. Donors handle bad news well when they hear it plainly; they handle surprises badly.\n\nWorked example. Tanisha Rowe, stewardship director at Whitcombe University, prepares the annual report for the Delgado Family Endowed Scholarship, established with $250,000 in 2017. Her report to Carmen and Luis Delgado shows: beginning market value $338,400; additional gift from the Delgados $10,000; investment return net of fees $24,100; distribution under the 4.5% spending policy $14,600; ending market value $357,900. She explains: \"This year your fund provided $14,600 in scholarship support to two students.\" She includes a letter from Amara, a junior studying civil engineering and the first in her family to attend college: \"Your scholarship meant I could stop working nights during my hardest semester. I made the dean's list for the first time.\" She adds a short note from the dean on the engineering program's growth. The Delgados call to thank Tanisha, and later that year they ask about adding to the fund through their estate.\n\nProcess tips:\n\n- Build an annual calendar for endowment reporting with finance and the financial aid or program offices. The hardest part is usually getting recipient information and letters, so start in early fall.\n- Require every endowed fund recipient to write a thank-you letter, with guidance and a deadline.\n- Maintain fund agreements in an accessible database so stewardship staff know each fund's purpose and any reporting promises.\n- When a fund is not awarded in a given year, report that honestly with the reason and the plan.\n\nCommon mistakes:\n\n- Sending generic reports to endowment donors who want to know about their specific fund.\n- Reporting only financials, or only stories. Donors want both.\n- Late reports that arrive a year after the period ended.\n- Hiding underwater funds or unspent distributions.\n- Sharing recipient information without permission or in ways that violate privacy laws for students or patients. Confirm what you are allowed to share.",
+   "takeaways": [
+    "Report impact at three levels: all donors, program or fund donors and individual named or endowed funds.",
+    "Endowment reports should show beginning and ending value, new gifts, return net of fees, the distribution and how it was used.",
+    "Explain the spending policy and any underwater status plainly; donors handle honest news better than surprises.",
+    "Start early on recipient information and letters, and share only what privacy rules and permissions allow."
+   ],
+   "script": "Donors give because they want something to happen. Impact reporting tells them it did. Think of it at three levels. For everyone, a short annual impact report with real numbers and a story. For donors to a specific program, a one-page update on that program. And for endowed and named funds, a personal report each year. Endowment donors have trusted you forever, so their report should be clear: what the fund was worth at the start and end of the year, any new gifts, investment return, how much was spent, and exactly who it helped. Add a letter from a student or recipient if you can. Explain your spending policy in plain language, and if a fund is underwater or was not awarded, say so and explain why. Donors handle honest news well. What they do not forgive is finding out late.",
+   "questions": [
+    {
+     "q": "Nathaniel Ross, a stewardship officer at a college, sends all 300 endowed fund donors the same general annual report with institution-wide figures. Several donors call asking about their own funds. What is the best improvement?",
+     "choices": [
+      "Send a personalized report for each fund showing its financial activity, the distribution and who it supported",
+      "Make the general report longer with more institution-wide figures",
+      "Send personalized reports only to donors who complain",
+      "Stop sending reports to avoid confusion"
+     ],
+     "answer": 0,
+     "why": "Endowment donors want to know what their specific fund did, so a fund-level report with financials and recipients is the standard. Expanding the general report is tempting because it is efficient, but it still does not answer each donor's question about their own fund. Reporting only to those who complain, or not at all, damages trust."
+    },
+    {
+     "q": "Valerie Chen's hospital endowment fund, created with $500,000 two years ago, is now valued at $470,000 after a market decline. Her team debates whether to mention this in the donor's annual report. What should they do?",
+     "choices": [
+      "Leave the market value out and focus on the stories",
+      "Report the value only if the donor asks",
+      "Report the value plainly, explain the spending policy and how the institution handles funds below their original value, and show the impact the fund supported",
+      "Delay the report until markets recover"
+     ],
+     "answer": 2,
+     "why": "Plain, timely disclosure with context about the spending policy maintains trust and keeps the donor informed. Omitting the value is tempting because it avoids an uncomfortable conversation, but donors who discover it later feel misled. Waiting for questions or delaying the report creates the same risk."
+    },
+    {
+     "q": "Jordan Ellis, at an independent school, wants to include a scholarship recipient's name, photo, grades and family financial details in an endowment report to the fund's donor. What should Jordan do first?",
+     "choices": [
+      "Include everything, since the donor funded the scholarship",
+      "Remove the photo but keep the grades and financial details",
+      "Use a made-up student story instead",
+      "Confirm what information may be shared under the school's privacy policies and get permission from the student's family, sharing only what is allowed"
+     ],
+     "answer": 3,
+     "why": "Student information is subject to privacy rules and family consent, so stewardship staff must confirm what can be shared. Including everything is tempting because the donor feels connected to the recipient, but funding a scholarship does not grant access to private records. Partial removal may still expose private data, and invented stories are dishonest."
+    }
+   ]
+  },
+  {
+   "title": "Recognition societies and naming recognition",
+   "minutes": 12,
+   "body": "Recognition tells donors that their gifts matter and invites others to join them. It also creates obligations that can last for decades. Good recognition programs are generous, consistent and governed by written policy. Poor ones create confusion, resentment and, sometimes, a building named for someone the institution would rather not honor.\n\nRecognition societies. Most institutions group donors into societies by giving level or type:\n\n- Annual giving societies: for example, $1,000, $2,500, $5,000 and $10,000 levels for gifts in a fiscal year.\n- Loyalty societies: consecutive years of giving at any amount. These often build long-term retention and are a strong source of planned giving prospects.\n- Lifetime or cumulative giving societies: total giving over a lifetime, at levels such as $100,000, $1 million and above.\n- Legacy or planned giving societies: donors who have documented an estate gift or other planned gift.\n\nDesign principles:\n\n- Clear and consistent criteria in writing, including how pledges, matching gifts, spousal gifts, DAF grants and gifts in kind are credited.\n- Benefits that matter to donors but cost little: briefings, behind-the-scenes access, listing in an honor roll, a pin or certificate, recognition events.\n- Avoid benefits that create tax issues or conflict with your values. Remember that tangible benefits affect quid pro quo disclosure.\n- Respect anonymity and listing preferences. Ask every donor how they wish to be listed, and record it.\n\nNaming recognition. Naming a space, program, professorship, scholarship or fund is the most visible recognition you offer. Every institution should have a naming policy, approved by its board, that covers:\n\n- A schedule of naming opportunities with minimum gift amounts, often set as a percentage of the cost of the space or program.\n- Who approves names, typically a committee and, above a threshold, the board.\n- Timing: whether a name can be placed when the gift is pledged or only when a certain portion is paid.\n- Term: whether a name lasts for the life of the building, a set number of years or in perpetuity.\n- Conditions for removal: what happens if a pledge is unpaid, the space is demolished or renovated, or the namesake's conduct brings disrepute.\n- Approval of corporate names and logos, which raise different questions than family names.\n\nGift agreements must reflect the policy. A good agreement states the exact name and how it will appear, the gift amount and payment schedule, when signage goes up, what happens if the building is replaced, and the institution's right to remove the name in defined circumstances. Vague promises such as \"in perpetuity\" without conditions can become very difficult when buildings are replaced or circumstances change decades later.\n\nWorked example. Brookfield Regional Hospital plans a new $12 million cancer center. Its naming policy sets the building name at no less than 50% of the project cost, and naming for clinical areas at 10% to 20% of their cost. Vice president Michael Tran brings forward a $6 million pledge from the Arlington family, payable over five years, to name the building. The gift agreement, reviewed by counsel, provides that the Arlington name will be placed at the building's opening once at least half of the pledge is paid, will remain for the life of the building, and will carry forward to a comparable space if the building is replaced within 40 years. It also includes a clause allowing the hospital to remove the name if the pledge is not fulfilled, or if the hospital's board determines that continued association would harm the hospital's reputation. The family's attorney asks for that clause to be narrowed, and the parties agree on clear language. Michael also confirms how the family wants the name to appear: \"The Arlington Family Cancer Center,\" not individual names.\n\nRecognizing donors fairly:\n\n- Apply your criteria consistently. Exceptions for favored donors become precedents others will ask for.\n- Honor rolls require careful proofreading; misspelling a donor's name or listing a deceased spouse incorrectly can undo years of good stewardship.\n- Keep a donor recognition database that records naming commitments, plaques, signage locations and terms.\n\nCommon mistakes:\n\n- Promising names before a policy or approval process exists.\n- Selling naming rights below policy minimums to close a gift quickly.\n- No clause addressing reputational concerns or unfulfilled pledges.\n- Listing anonymous donors by mistake.\n- Losing track of named spaces during renovations, leaving plaques in storage and donors unaware.",
+   "takeaways": [
+    "Recognition societies need written criteria, low-cost meaningful benefits and recorded listing preferences.",
+    "A board-approved naming policy should set minimums, approval steps, timing, term and conditions for removal.",
+    "Gift agreements for naming must specify the exact name, when it is placed, what happens if the space is replaced and when it can be removed.",
+    "Apply recognition criteria consistently and keep careful records of every naming commitment and plaque."
+   ],
+   "script": "Recognition tells donors their gifts matter, and it invites others to join them. But recognition also creates promises that can last for decades. So start with clear policy. Your giving societies need written criteria: how pledges, matching gifts and spousal gifts count, and how each donor wants to be listed. Keep benefits meaningful but modest, like briefings and behind-the-scenes access. For naming, your board should approve a policy that sets minimum gift levels, who approves names, when a name can go up, how long it lasts and when it can come down. Then make sure every gift agreement reflects that policy, including what happens if a pledge is not paid, if the building is replaced or if continuing the name would harm the institution. These are not comfortable topics, but clear terms now protect everyone, including the donor, later.",
+   "questions": [
+    {
+     "q": "Rachel Feld, a gift officer at a university, is close to a $2 million gift. The donor wants to name a new lecture hall whose policy minimum is $3 million. The donor insists, and the dean is eager. What should Rachel do?",
+     "choices": [
+      "Agree to the naming to close the gift quickly",
+      "Explain the policy, explore an appropriately priced naming opportunity or a path to reach the minimum, and route any exception through the approval process",
+      "Offer the naming without telling the approval committee",
+      "Decline the gift entirely"
+     ],
+     "answer": 1,
+     "why": "Naming policies protect consistency and fairness, so Rachel should offer alternatives or seek a formal exception through the proper process. Agreeing quickly is tempting given the dean's enthusiasm, but discounting below policy creates precedents other donors will cite. Hiding the deal or declining the gift are poor choices."
+    },
+    {
+     "q": "A human services agency is drafting a naming gift agreement for its new family resource center. Which provision is most important to add that is often overlooked?",
+     "choices": [
+      "A requirement that the donor attend the opening",
+      "A promise that the name will remain in perpetuity under all circumstances",
+      "A list of the donor's other charitable commitments",
+      "Conditions under which the name may be removed or moved, such as an unfulfilled pledge, replacement of the building or reputational harm"
+     ],
+     "answer": 3,
+     "why": "Removal and replacement conditions prevent painful disputes years later, and policy-aligned language protects both parties. A perpetual promise is tempting because donors like permanence, but unconditional language can trap the institution when buildings change or circumstances arise. Attendance requirements and lists of other commitments are not essential terms."
+    },
+    {
+     "q": "Mateo Ruiz prints an honor roll for his performing arts center. Three donors who asked to be anonymous appear by name, and a widow is listed with her late husband in a way she had asked to change. What process change would best prevent this?",
+     "choices": [
+      "Record and check every donor's listing preference in the database and proofread the honor roll against it before printing",
+      "Stop printing an honor roll",
+      "List all donors anonymously",
+      "Ask donors to correct errors after printing"
+     ],
+     "answer": 0,
+     "why": "Recording listing preferences and checking against them before printing prevents the most damaging recognition errors. Eliminating the honor roll is tempting because it removes the risk, but it also removes recognition many donors value. Listing everyone anonymously or fixing errors afterward ignores donor wishes."
+    }
+   ]
+  },
+  {
+   "title": "Stewardship events that matter",
+   "minutes": 10,
+   "body": "Stewardship events are among the most expensive things a development office does, measured in staff time and money. Many are pleasant but forgettable: a reception, a few speeches, a buffet, and donors who leave knowing nothing they did not know before. An event earns its cost only when it deepens a relationship, shows impact in a way print cannot, or brings donors into contact with the people their gifts support.\n\nStart with purpose. Before planning any event, write one sentence that answers: what should donors know, feel or do differently because they attended? For example: \"Scholarship donors will meet their recipients and leave with a personal story they will tell their friends.\" Then design everything around that sentence.\n\nTypes of stewardship events that tend to work:\n\n- Donor and recipient gatherings: scholarship lunches, fellowship dinners, research briefings where donors meet the people they support.\n- Behind-the-scenes experiences: a tour of a lab, a rehearsal, a hospital simulation center, a field visit to a restored wetland.\n- Small-group briefings with leaders: twelve donors and the president, or eight donors and the chief of surgery, with real conversation.\n- Celebrations of milestones: the opening of a named space, the anniversary of an endowed fund, the completion of a campaign.\n- Legacy society gatherings that honor donors who have made planned gifts, often while they are living.\n\nDesign principles:\n\n- Keep the program short and focused. Twenty minutes of speeches, not sixty.\n- Let beneficiaries speak. A student, patient (with authorization), client or artist talking for three minutes is usually the most memorable part.\n- Seat strategically. Place donors with the people they would most value meeting, and assign every staff member and key volunteer specific donors to greet and talk with.\n- Brief your hosts. Give leaders and staff a one-page briefing on each priority guest: name, giving, interests and one thing to mention or ask.\n- Follow up. Within a week, send a note or photo to attendees, and log meaningful conversations in your CRM.\n\nWorked example. Seacliff Conservancy, an environmental organization, has held an annual donor reception at a downtown hotel for years. Attendance is about 90 and falling; the cost is around $18,000, and the evaluation forms say \"nice evening.\" Stewardship manager Priscilla Huang proposes replacing it with three Saturday field mornings at restoration sites, each for about 35 donors, led by staff scientists and youth corps members who planted the dunes. Total cost: $9,500, including transport and lunch. Each morning has a single purpose: \"Donors will see the dune restoration their gifts paid for and meet the young people doing the work.\" A youth corps member, Andre, 19, explains how the program led him to enroll in an environmental science program at the community college. Priscilla assigns each of the five gift officers to specific attendees and gives them briefings. In the following year, attendee retention is 92% against 74% for comparable non-attendees, and two attendees make first major gifts after follow-up visits. She cannot attribute all of that to the event, but she now has a format worth repeating, and a measurement method.\n\nMeasuring events: track attendance by invited segment, cost per attendee, retention and upgrade rates of attendees versus similar non-attendees, number of follow-up visits generated and qualitative feedback. Compare formats over time.\n\nInclusivity and access. Consider timing, location, accessibility, dietary needs, childcare for younger donors and virtual options for donors who cannot travel. A legacy society luncheon at 11 a.m. on a weekday works for retirees; a young alumni event needs a different design.\n\nEvent benefits and tax rules. A stewardship event offered to donors after they have given, as recognition rather than in exchange for a specific payment, generally does not reduce their deduction, and the IRS also allows certain low-cost benefits to be disregarded. When an event is part of a paid package, such as a ticket or a sponsorship that includes dinner, you must disclose the value under quid pro quo rules. Check with your finance office when in doubt.\n\nCommon mistakes:\n\n- Planning the event before defining its purpose.\n- Long programs full of institutional speakers.\n- Staff clustering together instead of talking with donors.\n- No follow-up, so the event's relationships go nowhere.\n- Repeating the same event for years without measuring whether it works.",
+   "takeaways": [
+    "Define one clear purpose for every stewardship event before planning logistics.",
+    "Events work best when donors meet the people their gifts support, see work behind the scenes or talk closely with leaders.",
+    "Brief hosts, assign staff to specific donors, keep programs short and follow up within a week.",
+    "Measure attendee retention and upgrades against similar non-attendees to decide which formats to keep."
+   ],
+   "script": "Stewardship events are expensive, so each one needs to earn its place. Start by writing one sentence: what should donors know, feel or do differently because they came? Then build everything around that. The events donors remember are the ones where they meet the people their gifts support, see real work up close or have a genuine conversation with a leader. Keep the speeches short. Let a student, a patient with permission, or a program participant speak, because that is what people talk about on the drive home. Brief your hosts, assign staff to specific guests and make sure nobody spends the evening talking only to colleagues. Then follow up within a week. And measure. Compare the retention and upgrades of attendees to similar donors who did not attend. If an event is not making a difference, have the courage to change it.",
+   "questions": [
+    {
+     "q": "Kwame Asante is planning a scholarship donor luncheon. The current draft program has the president, the provost, the dean and the board chair each speaking for fifteen minutes, with no student speakers. What is the best revision?",
+     "choices": [
+      "Add a fifth institutional speaker to cover campaign progress",
+      "Shorten institutional remarks substantially and feature one or two scholarship students speaking about their experience",
+      "Remove all speeches and serve lunch only",
+      "Show a long video about the university's history"
+     ],
+     "answer": 1,
+     "why": "Short leadership remarks and beneficiary voices make the impact real and memorable for scholarship donors. More institutional speakers might seem to add prestige, but long programs dilute the message and keep donors from connecting with students. Removing all speaking or showing history videos misses the event's purpose."
+    },
+    {
+     "q": "After a hospital foundation's annual donor reception, staff realize they talked mostly with each other and no conversations were recorded. What should change for next year?",
+     "choices": [
+      "Invite fewer donors",
+      "Hold the event at a more expensive venue",
+      "Assign each staff member specific guests with briefing sheets, and log meaningful conversations in the CRM within a week",
+      "Ask donors to complete a longer survey"
+     ],
+     "answer": 2,
+     "why": "Assignments, briefings and logged follow-up turn an event into relationship building. Reducing the guest list seems to make the event more manageable, but it does not solve the behavior problem. A pricier venue or longer survey does nothing to change what staff do in the room."
+    },
+    {
+     "q": "Lorna Fitzgerald's arts organization has held the same donor gala for 12 years. Costs have risen, attendance is falling and no one has measured outcomes. What should she do first?",
+     "choices": [
+      "Define the event's purpose and compare attendee retention and upgrades with similar non-attendees to see whether it works",
+      "Cancel the gala immediately",
+      "Increase the budget to attract more attendees",
+      "Keep the gala unchanged because it is a tradition"
+     ],
+     "answer": 0,
+     "why": "Clarifying purpose and measuring results gives Lorna evidence to improve, replace or keep the event. Canceling immediately is tempting given costs, but without data she might drop something valuable. Spending more or keeping tradition unchanged avoids the question altogether."
+    }
+   ]
+  },
+  {
+   "title": "Handling donor complaints and service recovery",
+   "minutes": 10,
+   "body": "Every development office makes mistakes: a misspelled name, a receipt for the wrong amount, a solicitation sent to a donor who asked not to be called, a letter addressed to a spouse who died last year. Complaints are uncomfortable, but research on customer service and practical experience in fundraising both point the same way: a donor whose problem is resolved quickly and well often ends up more loyal than a donor who never had a problem. A complaint is a chance to show who you are.\n\nA simple service recovery framework, in five steps:\n\n- Listen fully. Let the donor finish. Do not interrupt to explain or correct. Take notes.\n- Acknowledge and apologize. Say plainly that you are sorry for what happened, without excuses or blame. \"I'm sorry. You should not have received that letter, and I understand why it was upsetting.\"\n- Fix it. Correct the immediate problem as quickly as possible: reissue the receipt, update the record, remove the donor from a list.\n- Follow up. Confirm in writing what you did, and check back if the issue needed time to resolve.\n- Fix the cause. Find out why it happened and change the process so it does not happen again.\n\nSome practical rules:\n\n- Respond within one business day, even if the full fix takes longer. A quick \"I've received your note and I'm looking into it personally\" calms most situations.\n- Own the problem. Whoever receives the complaint is responsible for seeing it through, even if another office caused it.\n- Do not argue about whether the donor should be upset. You can explain what happened, but only after acknowledging the impact.\n- Escalate appropriately. Complaints involving major donors, board members, deceased family members, legal or privacy issues, or threats to stop giving should go to a senior leader quickly.\n- Log every complaint in a simple tracker: date, issue, resolution, cause and process fix. Review it quarterly.\n\nParticularly sensitive situations:\n\n- Solicitations to recently deceased donors or addressed to deceased spouses. Apologize personally, correct the record, and review your deceased-record process. Consider a handwritten note from a senior leader.\n- Privacy concerns, such as a hospital donor asking how you knew they were a patient. Explain honestly and respectfully what information the hospital may use for fundraising, offer the opt-out and honor it immediately.\n- Donors upset about institutional decisions, like a policy change or a public controversy. You may not be able to change the decision, but you can listen, explain the reasoning honestly and pass the concern to leadership. Never promise what you cannot deliver.\n- Donors upset about too many solicitations. Offer choices: \"Would you prefer one appeal a year, or to hear from us only about the scholarship fund?\" Record the preference and honor it.\n\nWorked example. Marguerite Ellison, a 25-year donor to Fairhaven Symphony, calls the development office. Her husband, Robert, died eight months ago; she notified the office at the time. This week she received an appeal addressed to \"Mr. and Mrs. Robert Ellison\" with an ask amount above their usual joint gift. Development director Samuel Ochoa takes the call. He listens without interrupting, then says, \"Mrs. Ellison, I am so sorry. You told us about Robert, and we should have updated our records. This letter should never have reached you, and I understand how painful it was to open.\" He confirms her preferences, including how she wishes to be addressed and whether she wants to hear from the symphony at all. That afternoon, he corrects the record and suppresses her from the appeal's remaining touches. The next day, the music director sends a handwritten note remembering Robert's love of the cello section. Samuel then investigates: the update had been logged as a contact report but not processed by records staff. He creates a deceased-notification procedure that routes every notice to records within 48 hours with confirmation, and audits the database for similar cases, finding 14 more. Marguerite renews her gift that spring, in her own name, and later tells Samuel the note meant a great deal.\n\nLearning from complaints. Patterns in complaints reveal process failures: duplicate mailings, wrong salutations, slow receipts, broken donation pages. A quarterly review of the complaint log is one of the cheapest quality improvements available.\n\nCommon mistakes:\n\n- Defending the institution before acknowledging the donor's experience.\n- Offering a fix and never confirming it was done.\n- Treating complaints as isolated incidents instead of signals.\n- Passing the donor from office to office.\n- Making promises about future decisions that are not yours to make.",
+   "takeaways": [
+    "A complaint handled quickly and well can increase a donor's loyalty.",
+    "Use the five steps: listen, acknowledge and apologize, fix it, follow up and fix the cause.",
+    "Respond within one business day, own the problem and escalate sensitive cases to senior leaders.",
+    "Log every complaint and review patterns quarterly to fix process failures."
+   ],
+   "script": "Every development office makes mistakes. A name misspelled, a receipt wrong, a letter to someone who just lost a spouse. What matters is what you do next. Start by listening, all the way through, without explaining or defending. Then apologize plainly. Not we regret any inconvenience, but I'm sorry, this should not have happened. Fix the immediate problem quickly, and confirm in writing what you did. Then, and this is the part most offices skip, find out why it happened and fix the process, so the next donor does not have the same experience. Respond within one business day, even if the full fix takes longer, and own the issue even if another office caused it. Log every complaint and review the log every quarter. Patterns in complaints are some of the most useful data you have about how your office really works.",
+   "questions": [
+    {
+     "q": "A longtime donor emails Nora Sweeney at a university to say she has received four copies of the same appeal at different addresses. She is irritated and says she may stop giving. What should Nora do first?",
+     "choices": [
+      "Explain that duplicate mailings are common in large databases",
+      "Forward the email to the records office and take no further action",
+      "Offer a gift premium to make up for it",
+      "Respond within a business day with a plain apology, merge and correct the records, confirm what she did and ask the donor about her communication preferences"
+     ],
+     "answer": 3,
+     "why": "A prompt apology, a concrete fix and a confirmation turn an irritated donor into one who feels heard. Explaining that duplicates are common is tempting because it is true, but it reads as an excuse and does not address her frustration. Simply forwarding the email or offering a premium leaves the core issue unacknowledged."
+    },
+    {
+     "q": "A grateful patient donor calls Riverside Medical Center Foundation upset that she received a fundraising letter shortly after her treatment and asks how the foundation knew she was a patient. What is the best response by the stewardship officer, Daniel Price?",
+     "choices": [
+      "Explain honestly what limited information hospitals may use for fundraising under HIPAA, apologize for her concern, and offer and immediately honor the opt-out",
+      "Tell her the foundation has full access to her medical record",
+      "Deny that the foundation knew she was a patient",
+      "Tell her to contact the hospital's legal department"
+     ],
+     "answer": 0,
+     "why": "HIPAA permits limited demographic and service information for fundraising with an opt-out in every solicitation, so honest explanation and honoring the opt-out are correct. Denying knowledge might seem to calm her, but it is untrue and erodes trust if discovered. Claiming access to her full record is wrong, and redirecting her to legal passes the problem along."
+    },
+    {
+     "q": "Over a year, Bethany Long's complaint log at a human services agency shows 22 complaints about receipts arriving more than three weeks after gifts. What is the best next step?",
+     "choices": [
+      "Apologize individually to each donor who complains in the future",
+      "Remove the receipt date from receipts",
+      "Investigate the cause of the delay and change the gift processing workflow, then monitor timeliness",
+      "Stop logging complaints since they are repetitive"
+     ],
+     "answer": 2,
+     "why": "A recurring complaint signals a process failure, and fixing the cause prevents future complaints for many donors. Apologizing case by case is tempting because it is polite and easy, but it leaves the underlying delay in place. Hiding dates or ignoring the log avoids the problem rather than solving it."
+    }
+   ]
+  },
+  {
+   "title": "When gifts go wrong: unfulfilled pledges, failed purposes, returning and redirecting gifts",
+   "minutes": 13,
+   "body": "Most gifts go as planned. Some do not. A donor stops paying a pledge. A restricted purpose can no longer be carried out because a program closed, a building was not built or the law changed. A gift arrives from a source the institution cannot accept. How you handle these situations tests your integrity and your relationships, and the right answer often involves legal counsel, finance and senior leadership, not just the gift officer.\n\nUnfulfilled pledges. Donors miss pledge payments for many reasons: business setbacks, illness, divorce, a change in feelings about the institution or simple forgetfulness.\n\n- Monitor pledge payments monthly and send reminders before and shortly after due dates.\n- When a payment is missed, call before you write. A personal conversation often reveals the reason: \"I wanted to check in about the pledge for the nursing scholarship. Is everything all right?\"\n- Offer flexibility: extending the payment schedule, reducing the total or changing the form of payment (for example, a stock or IRA gift instead of cash). Document any change in writing with the donor's agreement.\n- If a donor cannot or will not pay, decide with leadership whether to write off the balance. Most institutions do not sue donors over pledges, though pledges can be legally enforceable in some states and circumstances. Follow your write-off policy and adjust campaign counts accordingly.\n- Revisit any recognition tied to the pledge. If a naming was conditioned on payment, the gift agreement and naming policy guide what happens next. Handle it with discretion.\n\nPurposes that can no longer be met. A restricted gift must be used for the donor's specified purpose. When that becomes impossible or impractical, you cannot simply redirect the money. Options, roughly in order:\n\n- Ask the donor, if living, for written consent to a new purpose that is as close as possible to the original intent. Donor consent can release or modify a restriction.\n- If the donor is deceased or cannot be reached, check the gift agreement for a variance clause that allows the institution to modify the purpose when the original becomes impossible or impractical. A good agreement includes one.\n- Otherwise, the institution may need a court proceeding, often involving the state attorney general, to modify the restriction under doctrines such as cy pres. Many states' versions of UPMIFA allow modification of small, older restricted funds with notice to the attorney general rather than court approval; the thresholds vary by state, so involve counsel.\n\nReturning or redirecting gifts. Sometimes a gift must be returned or should not be accepted: a donor demands control or conditions the institution cannot accept, the gift's source becomes a reputational or legal problem, or a donor asks for their money back. Key principles:\n\n- A completed gift generally belongs to the institution, and returning it can have tax consequences for the donor, who may have claimed a deduction. Involve finance and counsel.\n- Decisions to return gifts for reputational reasons should follow your gift acceptance policy and be made by senior leadership or a committee, not by an individual officer.\n- When a donor asks for a refund because of a processing error, such as a duplicate charge, refund promptly and correct the receipt.\n- Document every decision and communication.\n\nWorked example. In 2015, Walter Kessler, an alumnus of Ashby College, gave $400,000 to endow a scholarship for students in the college's journalism program. In 2025, Ashby closed the journalism major and merged it into a new media and communications program. Walter, now 82, is living. Associate vice president Rebecca Lund calls him personally before the announcement: \"Walter, I wanted you to hear this from me before anything is published. The college is merging journalism into a new media and communications program. Your scholarship cannot continue as written, and I would like to talk with you about how to keep its spirit.\" Rebecca and the program director show him the new curriculum, including its investigative reporting track. Walter agrees in writing to redirect the scholarship to students in the investigative reporting track, keeping his name and the fund's original language about \"courage in reporting.\" Counsel drafts an amendment to the gift agreement, which Walter and the college sign. Rebecca updates the fund description and the endowment report. Had Walter been deceased, the college would have looked to the original agreement's variance clause, which, fortunately, it included, or to the process available under state law.\n\nCommon mistakes:\n\n- Quietly using restricted funds for a different purpose. This can create legal liability and destroy trust.\n- Letting pledges drift for years without contact, then writing them off without a conversation.\n- Making decisions about returning gifts without counsel and finance.\n- Gift agreements with no variance clause.\n- Telling donors about changes after they read about them in the news.",
+   "takeaways": [
+    "When a pledge payment is missed, call first, learn the reason and offer documented flexibility before considering a write-off.",
+    "Restricted gifts cannot simply be redirected; seek donor consent, use a variance clause or follow the legal process available under state law.",
+    "Decisions to return gifts involve finance, counsel and leadership, because completed gifts and prior deductions carry legal and tax consequences.",
+    "Tell donors about changes affecting their gifts personally and before any public announcement."
+   ],
+   "script": "Most gifts go exactly as planned, but some do not, and how you handle those moments says a lot about your institution. When a donor misses a pledge payment, call before you write. Ask if everything is all right, and offer flexibility, like a longer schedule, and put any change in writing. If a restricted purpose can no longer be met because a program closed or a building was never built, you cannot simply move the money. First ask the donor, if living, for written consent to a new purpose close to the original. If that is not possible, look for a variance clause in the gift agreement, and if there is none, work with counsel on the process under your state's law. Decisions to return a gift belong to leadership, counsel and finance. And always, always tell donors about changes personally, before they read it somewhere else.",
+   "questions": [
+    {
+     "q": "Amelia Grant pledged $100,000 over five years to a community health center. After two payments, she misses the third. The finance office suggests writing off the remaining balance. What should the gift officer, Leon Murphy, do first?",
+     "choices": [
+      "Write off the balance as finance suggested",
+      "Send a formal collections letter",
+      "Call Amelia to check in, learn what is happening and discuss options such as extending the schedule, documenting any change in writing",
+      "Remove her name from the donor wall immediately"
+     ],
+     "answer": 2,
+     "why": "A personal conversation often reveals a reason and a path forward, and documented flexibility keeps the commitment alive. Writing off quickly is tempting because it closes the issue, but it gives up a pledge that might be fulfilled with a small adjustment. A collections letter or immediate removal of recognition would damage the relationship."
+    },
+    {
+     "q": "A hospital received a $250,000 restricted gift in 2012 to support a pediatric dental clinic that has since closed. The donor died in 2019. The gift agreement includes a clause allowing the hospital to redirect funds to the closest related purpose if the original becomes impossible. What should the hospital do?",
+     "choices": [
+      "Use the variance clause to redirect the fund to the closest related purpose, document the decision and inform the donor's family as a courtesy",
+      "Move the funds to the hospital's general operating budget",
+      "Return the money to the donor's estate",
+      "Leave the funds unspent indefinitely"
+     ],
+     "answer": 0,
+     "why": "A variance clause gives the hospital authority to redirect to the closest related purpose, and documentation plus courtesy notice to the family supports transparency. Moving funds to general operations is tempting because it is simple, but it ignores the donor's restriction and the clause's \"closest related purpose\" requirement. Returning funds or leaving them unused does not honor the gift."
+    },
+    {
+     "q": "A donor to a faith-based school asks for a refund of a $15,000 gift made nine months ago because he disagrees with a recent decision by the school's board. The gift officer, Celia Novak, is sympathetic and wants to refund it herself. What is the best course?",
+     "choices": [
+      "Refund it immediately to preserve the relationship",
+      "Refuse and end contact with the donor",
+      "Promise to reverse the board's decision",
+      "Listen to his concerns, explain that she will take the request to leadership, and involve finance and counsel, since returning a completed gift may have tax and legal consequences"
+     ],
+     "answer": 3,
+     "why": "Returning a completed gift is a leadership decision with tax and legal implications, so Celia should listen, escalate and involve finance and counsel. Refunding immediately is tempting because it may calm the donor, but it bypasses policy and could create problems for the donor's prior deduction. Refusing contact or promising to reverse a board decision is inappropriate."
+    }
+   ]
+  }
+ ]
+}

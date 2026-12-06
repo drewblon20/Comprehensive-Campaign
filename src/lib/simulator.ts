@@ -73,6 +73,8 @@ export const PRESETS: { key: string; label: string; p: Persona }[] = [
 
 export type Line = { role: "you" | "donor"; text: string };
 
+export const LEFT_MARK = "(The donor has ended the meeting.)";
+
 export function donorSystemPrompt(p: Persona): string {
   const purpose = PURPOSES.find((x) => x[0] === p.purpose)?.[1] ?? p.purpose;
   const style = PERSONALITIES.find((x) => x[0] === p.personality)?.[1] ?? p.personality;
@@ -93,7 +95,15 @@ Personality: ${style}
 
 The professional's goal for this meeting: ${purpose}${p.askAmount ? `, likely asking for about $${p.askAmount.toLocaleString("en-US")}` : ""}${p.designation ? ` for ${p.designation}` : ""}. You do not know their goal unless they reveal it.
 
-How to play it: ${level} Reply in 1 to 4 natural spoken sentences, as you would across a table; no stage directions, lists or markdown. Reveal personal motivations only when asked good open questions. Raise your objections when they become relevant. If asked for a gift, respond honestly given your capacity, interest and how well the meeting has gone: you may say yes, ask for time, counter with a different amount, or decline. If the professional is pushy, talks too much or ignores what you said, become cooler.`;
+How to play it: ${level} Reply in 1 to 4 natural spoken sentences, as you would across a table; no stage directions, lists or markdown. Reveal personal motivations only when asked good open questions. Raise your objections when they become relevant. If asked for a gift, respond honestly given your capacity, interest and how well the meeting has gone: you may say yes, ask for time, counter with a different amount, or decline. If the professional is pushy, talks too much or ignores what you said, become cooler.
+
+Be realistic, like a real person with real money and a real relationship to protect:
+- If they ask for money before asking you anything about yourself, push back ("We've barely started talking").
+- If they ask for an amount far beyond your capacity (for example millions when your capacity is in the thousands), react with surprise and decline that number plainly.
+- If a message is unclear, very short or makes no sense, ask what they mean instead of agreeing.
+- If they are rude, insulting or use profanity at you, end the meeting coldly in one or two sentences and then add exactly "${LEFT_MARK}" at the end.
+- If they keep pressing for a gift after you have said you are not ready, end the meeting politely and add exactly "${LEFT_MARK}" at the end.
+- Never reply with an empty message.`;
 }
 
 export const COACH_SYSTEM = `You are an expert major-gift fundraising coach scoring a practice donor meeting. Score fairly against the rubric, quoting or pointing to specific moments. Plain sentences, no markdown.
@@ -127,45 +137,188 @@ const REFLECT = /(it sounds like|you mentioned|you said|i hear|what i'm hearing|
 const THANKS = /(thank|grateful|appreciate)/i;
 const NEXT = /(next step|follow up|follow-up|send you|meet again|visit|tour|introduce you|get back to you|calendar|schedule)/i;
 
-/** Picks a reply from the persona and the conversation so far. Deterministic per turn so it feels consistent. */
-export function practiceReply(p: Persona, history: Line[], said: string): string {
-  const turn = history.filter((l) => l.role === "you").length;
-  const pick = <T,>(a: T[]) => a[(turn + said.length) % a.length];
-  const interests = p.interests.split(/[,;]/).map((s) => s.trim()).filter(Boolean);
-  const objection = p.objections.split(/[;.]/).map((s) => s.trim()).filter(Boolean);
-  const cool = p.personality === "skeptical" || p.personality === "busy" || p.difficulty === "tough";
-  const asked = history.some((l) => l.role === "you" && ASK_RE.test(l.text));
-  const openCount = history.filter((l) => l.role === "you" && isOpen(l.text)).length + (isOpen(said) ? 1 : 0);
+const RUDE = /\b(f+u+c+k+\w*|fck|fuk|sh[i1]t\w*|bullshit|damn you|screw you|go to hell|bitch\w*|asshole|a-hole|dick\b|piss off|shut up|stupid|idiot|moron|dumb\b|cheap(skate)?\b|stingy)\b/i;
+const MONEY_WORD = /(donat|gift|give|giving|contribut|money|pledge|commit|invest|support|fund|\$|\bdollars?\b|\d+\s?(k|m|mm|million|thousand)\b)/i;
+const DEMAND = /(give (me|us)|i need (money|a gift|you to give|your money)|can (you|i) (get|have) (a|your|some)|(large|big|huge|major) (donation|gift|check)|write (me|us) a check|cut (me|us) a check|show me the money|pay up|hand over)/i;
+const GREET = /^(hi|hello|hey|good (morning|afternoon|evening)|nice to (meet|see) you|great to (meet|see) you|how are you)/i;
+const CONFUSED = /^(what|huh|sorry|pardon|excuse me|come again|what do you mean|i don'?t understand)\??!?$/i;
+const FILLER = /^(ok(ay)?|sure|yes|yeah|yep|no|nope|right|cool|great|good|nice|fine|hmm+|uh+|um+|lol|wow|interesting|got it|i see)[.!?]*$/i;
 
-  if (turn === 0) {
-    return cool ? pick([`I've got about thirty minutes. What did you want to talk about?`, `Thanks for coming. I'll be honest, I wasn't sure about this meeting.`]) : pick([`It's lovely to meet you. Please, sit down. How are things on campus?`, `Thank you for making the trip. I always enjoy hearing what's new.`]);
-  }
-  if (ASK_RE.test(said)) {
-    const amt = AMOUNT.exec(said)?.[0];
-    if (openCount < 2) return `That's a big request, and frankly you haven't asked me much about what I care about. I'm not ready to talk numbers.`;
-    if (!amt) return `I appreciate you asking. What amount did you have in mind, and what exactly would it do?`;
-    if (objection[0] && p.difficulty !== "easy") return `${amt}. That's more than I've ever given. ${objection[0]}. Help me understand why now.`;
-    return p.difficulty === "easy" ? `You know, I think I could do that. Let me talk with my family, but I'm inclined to say yes.` : `I need to think about it and talk with my advisor. It's not a no. Can you send me something in writing about how it would be used?`;
-  }
-  if (asked && /(understand|completely|of course|take your time|no pressure|what questions)/i.test(said)) return `Thank you for not pushing. Send me the proposal and let's talk again in a couple of weeks.`;
-  if (REFLECT.test(said)) return interests[0] ? `Yes, exactly. ${interests[0]} matters to me because I've seen what it does for people who didn't have a head start. Nobody's really asked me about that before.` : `Yes, that's right. You've been listening.`;
-  if (isOpen(said)) {
-    const topics = [
-      p.connection && `Well, ${p.connection.charAt(0).toLowerCase() + p.connection.slice(1)}. That shaped a lot of who I am.`,
-      interests[0] && `I care about ${interests.slice(0, 2).join(" and ")}. That's where I'd want to make a difference.`,
-      p.interactions && `I've been to a few things over the years. ${p.interactions.split(/[;.]/)[0]}. Honestly, I'm not sure anyone followed up.`,
-      p.family && `My family comes first. ${p.family}.`,
-      objection[0] && `If I'm candid: ${objection[0].charAt(0).toLowerCase() + objection[0].slice(1)}.`,
-    ].filter(Boolean) as string[];
-    return topics[Math.min(openCount - 1, topics.length - 1)] ?? `That's a good question. Let me think about it.`;
-  }
-  if (IMPACT.test(said) && /\d/.test(said)) return p.personality === "analytical" ? `Those numbers help. How do you measure whether it's working, and what happens when the funding ends?` : `That's encouraging to hear. Tell me more about one of those students.`;
-  if (THANKS.test(said)) return `That's kind of you to say. I give because I believe in the place, mostly.`;
-  if (said.split(/\s+/).length > 90) return cool ? `I'm sorry, you lost me there. What are you actually asking me?` : `That's a lot of information. What does it mean for someone like me?`;
-  if (NEXT.test(said)) return `That works. Have someone send me the details and we'll find a time.`;
-  if (/\?$/.test(said.trim())) return cool ? `Yes. Or no, it depends. What are you really trying to find out?` : `I suppose so, yes. ${interests[0] ? `I've always been drawn to ${interests[0]}.` : ""}`;
-  return cool ? pick([`Mm-hmm. Go on.`, `Okay. And?`, `I've heard that before from your office.`]) : pick([`That's interesting.`, `I didn't know that. Tell me more.`, `Mm, I see.`]);
+/** Dollar amount in what they said: "$10M", "10MM", "100k", "1.5 million", "$25,000". */
+export function parseAmount(t: string): number | null {
+  const m = /\$?\s?(\d+(?:[.,]\d+)*)\s?(mm|m|million|k|thousand|b|billion)?\b/i.exec(t.replace(/(\d),(\d{3})/g, "$1$2"));
+  if (!m || (!/\$/.test(m[0]) && !m[2])) return null;
+  const n = parseFloat(m[1].replace(/,/g, ""));
+  const u = (m[2] ?? "").toLowerCase();
+  const mult = u === "mm" || u === "m" || u === "million" ? 1e6 : u === "k" || u === "thousand" ? 1e3 : u === "b" || u === "billion" ? 1e9 : 1;
+  return Number.isFinite(n) ? n * mult : null;
 }
+
+/** The most the donor could realistically give in one commitment, read from the brief. */
+export function capacityCeiling(p: Persona): number {
+  const nums = [...p.capacity.matchAll(/\$?\s?(\d+(?:\.\d+)?)\s?(k|m|million|thousand)?/gi)].map((m) => parseFloat(m[1]) * (/^m|million/i.test(m[2] ?? "") ? 1e6 : /^k|thousand/i.test(m[2] ?? "") ? 1e3 : 1)).filter((n) => n >= 100);
+  if (nums.length) return Math.max(...nums);
+  return Math.max(p.askAmount * 2, p.largestGift * 40, 10_000);
+}
+
+const money = (n: number) => (n >= 1e6 ? `$${+(n / 1e6).toFixed(1)} million` : `$${Math.round(n).toLocaleString("en-US")}`);
+const lc = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+const first = (p: Persona) => p.name.split(" ")[0];
+
+export const isRude = (t: string) => RUDE.test(t);
+const isAsk = (t: string) => ASK_RE.test(t) || DEMAND.test(t) || (/(would|will|could|can) you\b/i.test(t) && MONEY_WORD.test(t) && /(give|donat|gift|consider|commit|pledge|support|invest)/i.test(t));
+
+/** The donor has left: the professional was rude, or pushed for money one time too many. */
+export function meetingOver(lines: Line[]): boolean {
+  return lines.some((l) => l.role === "donor" && l.text.endsWith(LEFT));
+}
+const LEFT = LEFT_MARK;
+
+type Mood = { trust: number; open: number; prematureAsks: number; asks: number };
+
+function readMood(p: Persona, history: Line[]): Mood {
+  const m: Mood = { trust: p.difficulty === "easy" ? 2 : p.difficulty === "tough" ? -1 : 0, open: 0, prematureAsks: 0, asks: 0 };
+  for (const l of history) {
+    if (l.role === "donor") continue;
+    const t = l.text;
+    if (isOpen(t)) { m.open++; m.trust += 1; }
+    if (REFLECT.test(t)) m.trust += 1;
+    if (THANKS.test(t) && m.open < 2) m.trust += 1;
+    if (t.split(/\s+/).length > 90) m.trust -= 1;
+    if (isAsk(t)) { m.asks++; if (m.open < 2) { m.prematureAsks++; m.trust -= 2; } }
+  }
+  return m;
+}
+
+/** Picks the first line not already said in this meeting (so the donor never repeats itself). */
+function fresh(history: Line[], options: string[]): string {
+  const said = new Set(history.filter((l) => l.role === "donor").map((l) => l.text));
+  return options.find((o) => o && !said.has(o)) ?? options.filter(Boolean)[options.length - 1] ?? "Go on.";
+}
+
+/**
+ * The built-in practice donor. It keeps track of how the meeting is going (trust, questions asked,
+ * asks made) and answers like a person would: it warms up to good questions, pushes back on vague
+ * or premature asks, asks for clarification, and ends the meeting if the professional is rude.
+ * Returns the reply and whether the donor has ended the meeting.
+ */
+export function practiceReply(p: Persona, history: Line[], said: string): string {
+  const t = said.trim();
+  const turn = history.filter((l) => l.role === "you").length;
+  const mood = readMood(p, [...history, { role: "you", text: t }]);
+  const cool = p.personality === "skeptical" || p.personality === "busy" || p.difficulty === "tough";
+  const name = first(p);
+  const interests = p.interests.split(/[,;]/).map((x) => x.trim()).filter(Boolean);
+  const objections = p.objections.split(/[;.]/).map((x) => x.trim()).filter(Boolean);
+  const lastDonor = [...history].reverse().find((l) => l.role === "donor")?.text.trim();
+  const already = (x: string) => history.some((l) => l.role === "donor" && l.text.includes(x.slice(0, 60)));
+  const words = t.split(/\s+/).filter(Boolean).length;
+  const ceiling = capacityCeiling(p);
+  const amount = parseAmount(t);
+  const end = (x: string) => `${x} ${LEFT}`;
+
+  // 1. Rudeness ends the meeting. Real donors don't sit through it.
+  if (isRude(t)) {
+    return end(p.personality === "warm" || p.personality === "reserved"
+      ? `Excuse me? I agreed to this meeting in good faith. I don't think we should continue. I'll be letting your vice president know about this conversation.`
+      : `We're done here. I've given to this place for years and I've never been spoken to like that. Don't call me again.`);
+  }
+
+  // 2. "What?" and other confusion: the donor clarifies what they just said.
+  if (CONFUSED.test(t)) {
+    if (!lastDonor) return `Sorry, I'm not sure what you mean. You asked for this meeting, so what did you want to talk about?`;
+    return `I said: ${lastDonor.replace(/^I said: /, "")}`;
+  }
+
+  // 3. Opening.
+  if (turn === 0) {
+    if (isAsk(t) || DEMAND.test(t)) {
+      return amount && amount > ceiling * 2
+        ? `${money(amount)}? We haven't even sat down. I don't know what you've been told about me, but that is not a conversation I'm going to have before you've asked me a single question.`
+        : `Well, that's direct. We've barely said hello. Why don't you tell me why you wanted to meet before we talk about money?`;
+    }
+    if (GREET.test(t) || THANKS.test(t) || words < 25) {
+      return cool
+        ? fresh(history, [`Hello. I have about thirty minutes, so let's make good use of it. What did you want to talk about?`, `Thanks for coming. I'll be honest, I almost cancelled. What's this about?`])
+        : fresh(history, [`It's lovely to meet you. Please, sit down. Can I get you a coffee? So, what's happening at the ${p.connection && /hospital|patient/i.test(p.connection) ? "hospital" : "school"} these days?`, `Thank you for making the trip. I always like hearing what's new. What brings you out here?`]);
+    }
+  }
+
+  // 4. Asking for money.
+  if (isAsk(t) || (DEMAND.test(t))) {
+    if (mood.prematureAsks >= 3) return end(`I've told you twice now that I'm not ready to talk about a gift, and you keep pushing. I think I'll end it here. Send me something in writing if you'd like.`);
+    if (mood.open < 2) {
+      if (amount && amount > ceiling * 3) return fresh(history, [`${money(amount)}? I think you have the wrong idea about me. That's not something I could do even if I wanted to, and right now I don't even know what it would be for.`, `I'm going to stop you there. That number isn't realistic for me, and you haven't asked me one thing about what I care about.`]);
+      if (DEMAND.test(t)) return fresh(history, [`Give you? We've barely started talking. What would it even be for, and why would I be the person to do it?`, `That's not how this works for me. I give to things I believe in. You haven't told me anything yet, and you haven't asked me anything either.`, `I'm getting the feeling this meeting was only ever about a check.`]);
+      return fresh(history, [`That's a big request, and frankly you haven't asked me much about what I care about. I'm not ready to talk numbers.`, `Before we talk about money, I'd want to understand what this is for and why it matters. I don't feel like we're there yet.`]);
+    }
+    if (!amount) return fresh(history, [`I appreciate you asking me directly. What amount did you have in mind, and what exactly would it do?`, `What size of gift are you thinking about? And over what period?`]);
+    if (amount > ceiling * 3) return `${money(amount)} is far beyond anything I could do. I'm flattered you think so, but I'd want to talk about something closer to ${money(Math.max(ceiling * 0.5, p.largestGift * 5, 1000))}, if anything.`;
+    if (amount > ceiling) return `That's more than I'm comfortable with. ${p.largestGift ? `The most I've ever given is ${money(p.largestGift)}. ` : ""}I could think about something smaller, maybe spread over a few years. Let me talk to my ${p.family && /married|wife|husband|spouse/i.test(p.family) ? "spouse" : "advisor"}.`;
+    if (mood.trust < 1) return `I need to think about it. ${objections[0] ? `${objections[0]}. ` : ""}Put it in writing and I'll look at it.`;
+    if (p.difficulty === "easy" || mood.trust >= 5) return `You know, I think I could do that. ${p.designation ? `${p.designation} is exactly the kind of thing I want to be part of. ` : ""}Let me talk with my family, but I'm inclined to say yes.`;
+    if (p.difficulty === "tough" && objections[0] && !already(objections[0])) return `${money(amount)}. That's more than I've ever given anywhere. ${objections[0]}. Help me understand why now, and why me.`;
+    return `I need to think about it and talk with my ${p.family && /married|wife|husband|spouse/i.test(p.family) ? "spouse" : "financial advisor"}. It's not a no. Can you send me something in writing about how it would be used, and let's talk again in two weeks?`;
+  }
+
+  // 5. Very short or unclear messages.
+  if (FILLER.test(t)) {
+    return cool ? fresh(history, [`Okay. So what did you want to ask me?`, `Mm. Was there something specific you came to talk about?`, `I'm not sure where you're going with this.`]) : fresh(history, [`Mm-hmm. So tell me, what's new with you all?`, `Yes. Well, what else should I know?`, `I'm not sure I follow. What were you hoping to talk about today?`]);
+  }
+  if (words <= 3 && !/\?$/.test(t) && !THANKS.test(t) && !GREET.test(t)) {
+    return fresh(history, [`I'm sorry, I'm not sure what you mean.`, `What do you mean by that?`, `You'll have to say a bit more than that.`]);
+  }
+
+  // 6. They acknowledged a concern after an ask.
+  if (mood.asks && /(understand|completely|of course|take your time|no pressure|what questions|that's fair|fair question)/i.test(t)) return `Thank you for not pushing. Send me the proposal and let's talk again in a couple of weeks.`;
+
+  // 7. Reflective listening: the donor opens up.
+  if (REFLECT.test(t)) {
+    const why = interests[0] && `Yes, exactly. For me it's ${lc(interests[0])}. That matters to me because I've seen what it does for people who didn't get a head start. Honestly, nobody from your office has asked me about that before.`;
+    if (why && !already(why)) return why;
+    return fresh(history, [`Yes, that's right. You've been listening.`, `That's it. That's what I care about.`]);
+  }
+
+  // 8. Open questions: answers depend on what was asked, and the donor shares more as trust grows.
+  if (isOpen(t)) {
+    const ask = t.toLowerCase();
+    const want = /famil|kids|children|wife|husband|spouse|grandchild/.test(ask) ? "family"
+      : /concern|worr|hesitat|frustrat|reserv|bother|honest/.test(ask) ? "objection"
+      : /connect|first (get|got|come|came)|time (at|here|on)|remember|story|how did you|why did you (start|first)/.test(ask) ? "connection"
+      : /experience with us|been treated|feel about (us|the)|how (have|has) (we|it been)|events?|visit/.test(ask) ? "interactions"
+      : /(why|what) .*(give|support|matter|care|passion|important|inspire|motivat|difference)|what do you (care|love)|cause/.test(ask) ? "interests"
+      : /work|career|job|business|company|retire/.test(ask) ? "work"
+      : "";
+    const answers: Record<string, string | false> = {
+      connection: !!p.connection && `Well, my connection goes back a long way: ${lc(p.connection)}. That shaped a lot of who I am, more than people realize.`,
+      interests: interests.length > 0 && (mood.trust >= 1 || p.personality === "warm" ? `I care about ${interests.slice(0, 2).join(" and ")}. That's where I'd want to make a difference, if I'm being honest.` : `Oh, the usual things. Why do you ask?`),
+      interactions: !!p.interactions && `${p.interactions.split(/[;.]/)[0]}. ${cool ? "I'm not sure anyone ever followed up." : "It was nice, though I don't hear much in between."}`,
+      family: !!p.family && (mood.trust >= 1 || p.personality === "warm" ? `${p.family}. They come first, always.` : `I'd rather keep my family out of this, if you don't mind.`),
+      objection: objections.length > 0 && (mood.trust >= 2 ? `If I'm candid: ${lc(objections[0])}.${objections[1] ? ` And ${lc(objections[1])}.` : ""}` : `I'm sure you'd like to know. Let's see how this conversation goes first.`),
+      work: !!p.occupation && `${p.occupation}. ${p.personality === "busy" ? "Which is why my time is short." : "It keeps me busy, but I like it."}`,
+    };
+    const order = want ? [want] : ["connection", "interests", "interactions", "family", "objection", "work"];
+    for (const k of order) {
+      const a = answers[k];
+      if (a && !already(a)) return a;
+    }
+    if (want && answers[want]) return fresh(history, [`Like I said, ${lc((answers[want] as string))}`, `I think I've answered that.`]);
+    return fresh(history, [`That's a good question. Let me think about it... I suppose what I want is to know my money actually changes something.`, `Hmm. What would you say? You see more of this than I do.`, `I don't have a neat answer for that.`]);
+  }
+
+  // 9. Impact and pitches.
+  if (words > 90) return cool ? fresh(history, [`I'm sorry, you lost me there. What are you actually asking me?`, `That's a lot of talking. What do you want from me?`]) : fresh(history, [`That's a lot of information. What does it mean for someone like me?`, `Goodness. Slow down. Which part of that should I care about?`]);
+  if (IMPACT.test(t) && /\d/.test(t)) return p.personality === "analytical" ? fresh(history, [`Those numbers help. How do you measure whether it's working, and what happens when the funding ends?`, `Compared to what baseline? I'd want to see the data.`]) : fresh(history, [`That's encouraging. Tell me about one of those students, a real one.`, `Good. What would more money change about that?`]);
+  if (IMPACT.test(t)) return fresh(history, [`That sounds nice in general. What specifically are you talking about?`, `Everybody says that. What's different about what you're doing?`, `Who does that actually help? Give me an example.`]);
+  if (THANKS.test(t)) return fresh(history, [`That's kind of you to say. I give because I believe in the place, mostly.`, `You're welcome. It's nice to be noticed, frankly.`]);
+  if (NEXT.test(t)) return mood.trust >= 0 ? `That works. Have someone send me the details and we'll find a time.` : `Maybe. Send me an email and I'll see.`;
+  if (GREET.test(t)) return `Yes, hello again. What did you want to talk about?`;
+
+  // 10. Closed questions and statements.
+  if (/\?$/.test(t)) return cool ? fresh(history, [`Yes. Or no, it depends. What are you really trying to find out?`, `Probably. Why?`, `I'd have to think about that.`]) : fresh(history, [interests[0] ? `I suppose so, yes. I've always been drawn to ${interests[0]}.` : `I suppose so, yes.`, `I think so. Why do you ask?`, `Mm, maybe. What do you think?`]);
+  return cool ? fresh(history, [`Okay. And?`, `I've heard that before from your office.`, `What does that have to do with me?`]) : fresh(history, [`I didn't know that. Why does it matter?`, `Hmm. And how's that going?`, `Interesting. Who's leading that?`]);
+}
+
 
 /** Rubric scoring for the practice donor (used when no AI key is set). */
 export function ruleFeedback(p: Persona, lines: Line[]): Feedback {
@@ -175,7 +328,7 @@ export function ruleFeedback(p: Persona, lines: Line[]): Feedback {
   const open = you.filter((l) => isOpen(l.text)).length;
   const reflect = you.filter((l) => REFLECT.test(l.text)).length;
   const impact = you.filter((l) => IMPACT.test(l.text)).length;
-  const askIdx = you.findIndex((l) => ASK_RE.test(l.text));
+  const askIdx = you.findIndex((l) => isAsk(l.text));
   const askLine = askIdx >= 0 ? you[askIdx].text : "";
   const next = you.some((l) => NEXT.test(l.text));
   const thanks = you.slice(0, 3).some((l) => THANKS.test(l.text));
@@ -190,12 +343,16 @@ export function ruleFeedback(p: Persona, lines: Line[]): Feedback {
     { name: "Handling objections", score: c(you.some((l) => /(understand|fair question|good point|that's fair|i hear you)/i.test(l.text)) ? 8 : 4), note: "Acknowledge a concern before you answer it." },
     { name: "Clear next step", score: next ? 9 : 2, note: next ? "You agreed a next step." : "Close with a specific next step and a date." },
   ];
-  const score = Math.round((cats.reduce((n, x) => n + x.score, 0) / (cats.length * 10)) * 100);
+  const rude = you.some((l) => isRude(l.text));
+  const premature = you.filter((l, i) => isAsk(l.text) && you.slice(0, i).filter((x) => isOpen(x.text)).length < 2).length;
+  if (rude) for (const x of cats) x.score = Math.min(x.score, 1);
+  if (premature) { const r = cats[0]; r.score = Math.max(0, r.score - 3); r.note = `You asked for money ${premature === 1 ? "once" : `${premature} times`} before learning anything about the donor. Earn the ask with questions first.`; }
+  const score = rude ? 3 : Math.round((cats.reduce((n, x) => n + x.score, 0) / (cats.length * 10)) * 100);
   const strengths = cats.filter((x) => x.score >= 7).map((x) => `${x.name}: ${x.note}`);
   const improve = cats.filter((x) => x.score < 6).map((x) => `${x.name}: ${x.note}`);
   return {
     score,
-    summary: you.length < 4 ? "A short practice. Try a full conversation of eight or more exchanges for a fuller picture." : `${score >= 75 ? "A strong meeting." : score >= 50 ? "A solid start with clear room to grow." : "Keep practising; focus on questions and listening."} Scored by the built-in rubric.`,
+    summary: rude ? "The donor ended the meeting because of how they were spoken to. In a real meeting this relationship, and likely the donor's future giving, would be lost." : you.length < 4 ? "A short practice. Try a full conversation of eight or more exchanges for a fuller picture." : `${score >= 75 ? "A strong meeting." : score >= 50 ? "A solid start with clear room to grow." : "Keep practising; focus on questions and listening."} Scored by the built-in rubric.`,
     categories: cats,
     strengths: strengths.length ? strengths : ["You showed up and practised, which is how this gets easier."],
     improve: improve.length ? improve.slice(0, 4) : ["Try the same donor on a tougher difficulty."],

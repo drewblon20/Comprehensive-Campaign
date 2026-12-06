@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import Link from "next/link";
 import { isStaff, LEVEL_ACCESS, TEAMS } from "@/lib/permissions";
 import { TIERS, tierName } from "@/lib/hierarchy";
-import { ROLE_LABEL } from "@/lib/format";
+import { ROLE_LABEL, firstName } from "@/lib/format";
 import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
 import { saveProfile } from "../../profile-actions";
@@ -20,7 +20,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
       <div className="wrap narrow">
         <div className="vh">
           <div>
-            <h1>{welcome ? `Welcome, ${m.user.name.split(" ")[0]}` : "Your profile"}</h1>
+            <h1>{welcome ? `Welcome, ${firstName(m.user.name)}` : "Your profile"}</h1>
             <p className="muted">{welcome ? "Set up your profile so your team, and other nonprofits if your roster is public, know who you are." : "Shown to your team, and to other organizations if your roster is public."}</p>
           </div>
         </div>
@@ -53,6 +53,14 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
               <input type="checkbox" name="openToTalk" defaultChecked={m.user.openToTalk} />
               <span><b>Open to conversation requests.</b> People at other organizations can ask you for a short video conversation to learn from you.</span>
             </label>
+            <fieldset className="field wide talkrange">
+              <legend>Who can request a conversation with you</legend>
+              <p className="small muted">Your seniority above is your own level. This is separate: it sets which levels of professionals at other organizations see you as available and can send you a request.</p>
+              <div className="row2">
+                <label>From tier<select name="talkMin" defaultValue={String(m.user.talkMinTier)}>{TIERS.map((t) => <option key={t.n} value={t.n}>{t.n}. {t.name}</option>)}</select></label>
+                <label>To tier<select name="talkMax" defaultValue={String(m.user.talkMaxTier)}>{TIERS.map((t) => <option key={t.n} value={t.n}>{t.n}. {t.name}</option>)}</select></label>
+              </div>
+            </fieldset>
             <Field name="talkTopics" label="Topics you can speak to" wide defaultValue={m.user.talkTopics} hint="Comma-separated, for example: planned giving, giving days, building a campaign cabinet" />
           </ActionForm>
         </div>

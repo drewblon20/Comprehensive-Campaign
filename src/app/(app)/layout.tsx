@@ -47,7 +47,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
       </header>
       <NavLinks links={links} />
-      {!s.profileDone && (
+      {!s.profileDone && !s.user.superAdmin && (
         <div className="banner" role="status">
           <div className="wrap">
             <span>Finish your profile so your team knows your title, team and experience.</span>

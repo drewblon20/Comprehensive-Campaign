@@ -56,6 +56,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
                     <p><a href={link} target="_blank" rel="noopener noreferrer">Watch the video</a></p>
                   ) : null}
                   {l.body && <div className="prose">{l.body.split(/\n\s*\n/).map((p, k) => <p key={k}>{p}</p>)}</div>}
+                  {l.takeaways.length > 0 && <div className="vscenario"><h4 className="teamh">Key takeaways</h4><ul className="brief">{l.takeaways.map((t) => <li key={t}>{t}</li>)}</ul></div>}
                   {staff && (
                     <details className="edit">
                       <summary>Edit lesson</summary>

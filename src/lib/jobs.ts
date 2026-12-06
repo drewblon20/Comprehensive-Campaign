@@ -4,12 +4,58 @@
 import { db } from "@/lib/db";
 import { parseFeed } from "@/lib/rss";
 
-/** Job feeds read each day (checked from production; HigherEdJobs, PND, CASE and AFP don't offer usable feeds). */
+/**
+ * Job feeds read each day: many searches on the boards that publish RSS (checked
+ * from production; HigherEdJobs, PND, CASE and AFP don't offer usable feeds).
+ * Each search returns the newest matches, so more searches mean more coverage.
+ */
 export const JOB_SOURCES: { name: string; url: string }[] = [
-  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=development+advancement" },
   { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=development" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=major+gifts" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=annual+giving" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=planned+giving" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=foundation+relations" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=grants" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=donor+relations" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=stewardship" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=prospect+research" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=development+director" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=chief+development+officer" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=vice+president+development" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=fundraising" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=capital+campaign" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=hospital+foundation" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=healthcare+philanthropy" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=advancement" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=philanthropy+officer" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=database" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=events+development" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=corporate+relations" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=membership" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=development+advancement" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=development+officer" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=alumni+relations" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=gift+planning" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=advancement+services" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=principal+gifts" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=corporate+foundation+relations" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=annual+fund" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=stewardship" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=vice+president+advancement" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=major+gifts" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=prospect+research" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=athletics+development" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=advancement+communications" },
   { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=advancement" },
   { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=development+officer" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=alumni" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=major+gifts" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=annual+giving" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=planned+giving" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=foundation+relations" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=advancement+services" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=donor+relations" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=vice+president+advancement" },
 ];
 
 /** Advancement areas, matched against the job title. */
@@ -45,8 +91,10 @@ function locationFrom(text: string): string {
 
 export async function refreshJobs(): Promise<{ added: number; sources: { source: string; found: number; error?: string }[] }> {
   const now = Date.now();
-  const results = await Promise.all(
-    JOB_SOURCES.map(async (src) => {
+  const results = await pool(
+    JOB_SOURCES,
+    6,
+    async (src) => {
       try {
         const res = await fetch(src.url, {
           headers: { "User-Agent": "TheComprehensiveCampaign/1.0 (+https://comprehensive-campaign.vercel.app)", Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml" },
@@ -59,21 +107,34 @@ export async function refreshJobs(): Promise<{ added: number; sources: { source:
         if (!/xml|rss|atom/i.test(type) && !/^\s*<\?xml|<rss|<feed/i.test(xml)) return { src, entries: [], error: "not a feed" };
         return { src, entries: parseFeed(xml, src.name) };
       } catch (e) {
-        return { src, entries: [], error: e instanceof Error ? e.name : "failed" };
+        return { src, entries: [] as ReturnType<typeof parseFeed>, error: e instanceof Error ? e.name : "failed" };
       }
-    }),
+    },
   );
   const rows = [];
+  const seen = new Set<string>();
   for (const { src, entries } of results) {
     for (const e of entries.slice(0, 80)) {
       const at = e.publishedAt ? Math.min(e.publishedAt.getTime(), now) : now;
-      if (at < now - 45 * 86_400_000) continue;
+      if (at < now - 31 * 86_400_000) continue;
       if (!RELEVANT.test(e.title) && !RELEVANT.test(e.summary)) continue;
+      if (seen.has(e.url)) continue;
+      seen.add(e.url);
       const t = split(e.title);
       rows.push({ url: e.url, title: t.title.slice(0, 200), employer: t.employer.slice(0, 120), location: locationFrom(`${e.title} ${e.summary}`).slice(0, 80), area: jobArea(t.title), source: src.name, summary: e.summary.slice(0, 280), postedAt: new Date(at) });
     }
   }
   const { count } = rows.length ? await db.job.createMany({ data: rows, skipDuplicates: true }) : { count: 0 };
   await db.job.deleteMany({ where: { postedById: null, postedAt: { lt: new Date(now - 60 * 86_400_000) } } });
-  return { added: count, sources: results.map((r) => ({ source: `${r.src.name} (${new URL(r.src.url).hostname})`, found: r.entries.length, ...(r.error ? { error: r.error } : {}) })) };
+  return { added: count, sources: results.map((r) => ({ source: `${new URL(r.src.url).hostname} ${new URL(r.src.url).searchParams.get("keywords")}`, found: r.entries.length, ...(r.error ? { error: r.error } : {}) })) };
+}
+
+/** Runs fn over items with at most n in flight, keeping order. */
+async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = new Array(items.length);
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
+    while (i < items.length) { const k = i++; out[k] = await fn(items[k]); }
+  }));
+  return out;
 }

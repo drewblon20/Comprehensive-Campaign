@@ -161,6 +161,9 @@ model User {
   openToTalk      Boolean             @default(false)
   /// Subjects they can speak to, comma-separated
   talkTopics      String              @default("")
+  /// Lowest and highest advancement tier of the people who may request a conversation (1-8)
+  talkMinTier     Int                 @default(1)
+  talkMaxTier     Int                 @default(8)
   meetingsAsked   Meeting[]           @relation("MeetingRequester")
   meetingsHosted  Meeting[]           @relation("MeetingHost")
   simSessions     SimSession[]
@@ -190,9 +193,14 @@ model Membership {
   /// Access bucket derived from the tier; decides what the person can see
   level         Level        @default(OFFICER)
   profileDoneAt DateTime?
+  /// The person this one reports to (another membership in the same organization)
+  reportsToId   String?
+  reportsTo     Membership?  @relation("ReportsTo", fields: [reportsToId], references: [id], onDelete: SetNull)
+  reports       Membership[] @relation("ReportsTo")
 
   @@unique([userId, orgId])
   @@index([orgId])
+  @@index([reportsToId])
 }
 
 model Session {
@@ -644,6 +652,11 @@ model SimSession {
   transcript Json         @default("[]")
   /// "ai" when a language model played the donor, "practice" for the built-in donor
   engine     String       @default("practice")
+  /// Video donor (Tavus): the conversation id and room URL, and when the call started and ended
+  videoId    String?
+  videoUrl   String?
+  videoStart DateTime?
+  videoEnd   DateTime?
   score      Int?
   feedback   Json?
   createdAt  DateTime     @default(now())

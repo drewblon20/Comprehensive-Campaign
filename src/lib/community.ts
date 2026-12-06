@@ -4,10 +4,16 @@
 export type Group = { slug: string; name: string; blurb: string; keywords: RegExp };
 
 export const GROUPS: Group[] = [
-  { slug: "campaigns", name: "Comprehensive campaigns", blurb: "Feasibility, quiet phase, public launch and finishing strong.", keywords: /\bcapital campaign|comprehensive campaign|campaign goal|feasibility|groundbreaking|quiet phase/i },
-  { slug: "higher-ed", name: "Higher education", blurb: "Advancement at colleges, universities and independent schools.", keywords: /\buniversit|college|campus|alumni|school district|independent school|scholarship/i },
-  { slug: "large-npo", name: "Large nonprofits", blurb: "Big shops: teams, systems, regions and boards at scale.", keywords: /\bhospital|health system|museum|united way|red cross|salvation army|habitat for humanity|ymca|national nonprofit|foundation announces|\$\d+(\.\d+)? (million|billion)/i },
-  { slug: "small-shops", name: "Small shops", blurb: "One- and two-person development offices doing it all.", keywords: /\bsmall nonprofit|local nonprofit|community group|food bank|food pantry|shelter|volunteer-run/i },
+  { slug: "campaigns", name: "Capital and comprehensive campaigns", blurb: "Feasibility, quiet phase, public launch, buildings and finishing strong.", keywords: /\bcapital campaign|comprehensive campaign|campaign goal|feasibility|groundbreaking|quiet phase/i },
+  { slug: "higher-ed", name: "Higher education", blurb: "Advancement at colleges and universities.", keywords: /\buniversit|college|campus|alumni|scholarship/i },
+  { slug: "health", name: "Hospitals and health", blurb: "Grateful patients, physician partners and health system foundations.", keywords: /\bhospital|health system|medical center|health foundation|grateful patient|cancer center|children's hospital|healthcare philanthropy|clinic\b|hospice/i },
+  { slug: "k12", name: "Independent and K-12 schools", blurb: "Parents, heads of school, annual funds and school campaigns.", keywords: /\bindependent school|private school|day school|prep school|preparatory|school district|education foundation|head of school|k-12|charter school/i },
+  { slug: "arts", name: "Arts and culture", blurb: "Museums, performing arts, libraries, public media and members.", keywords: /\bmuseum|symphony|orchestra|opera|theat(er|re)|ballet|arts (center|council|organization)|public radio|public media|library foundation|zoo\b|aquarium|botanical/i },
+  { slug: "human-services", name: "Human services", blurb: "Food, housing, youth, families and community organizations.", keywords: /\bfood bank|food pantry|shelter|homeless|united way|ymca|ywca|boys & girls|big brothers|habitat for humanity|youth|refugee|affordable housing|social services/i },
+  { slug: "faith", name: "Faith-based", blurb: "Congregations, dioceses, ministries and faith-rooted charities.", keywords: /\bchurch|congregation|diocese|parish|ministr|synagogue|mosque|jewish federation|catholic charities|faith-based|salvation army/i },
+  { slug: "environment", name: "Environment and conservation", blurb: "Land trusts, conservancies, parks and climate groups.", keywords: /\bconservancy|conservation|land trust|wildlife|national park|state park|climate|environmental|audubon|watershed/i },
+  { slug: "large-npo", name: "Large nonprofits", blurb: "Big shops: teams, systems, regions and boards at scale.", keywords: /\bred cross|national nonprofit|foundation announces|\$\d+(\.\d+)? (million|billion)/i },
+  { slug: "small-shops", name: "Small shops", blurb: "One- and two-person development offices doing it all.", keywords: /\bsmall nonprofit|local nonprofit|community group|volunteer-run|one-person shop/i },
   { slug: "marketing", name: "Nonprofit marketing", blurb: "Storytelling, email, social, video and the podcast.", keywords: /\bmarketing|social media|storytelling|brand|email|video|podcast|awareness|communications/i },
   { slug: "planned-giving", name: "Planned giving", blurb: "Bequests, gift annuities, IRA rollovers and legacy societies.", keywords: /\bplanned giving|bequest|estate|legacy|will\b|endowment|charitable remainder|gift annuit|ira rollover|qualified charitable/i },
   { slug: "major-gifts", name: "Major gifts", blurb: "Discovery, cultivation, the ask and stewardship.", keywords: /\bmajor gift|major donor|philanthropist|donates \$|gift of \$|pledge|largest gift|record gift/i },
@@ -21,7 +27,7 @@ export const GROUP_BY_SLUG = Object.fromEntries(GROUPS.map((g) => [g.slug, g])) 
 /** Picks the most fitting group for a headline, or "general". */
 export function classify(text: string): string {
   // Order matters: the more specific topics are checked before broad ones.
-  const order = ["planned-giving", "campaigns", "higher-ed", "annual-giving", "boards", "marketing", "major-gifts", "grants", "small-shops", "large-npo"];
+  const order = ["planned-giving", "campaigns", "health", "k12", "higher-ed", "arts", "faith", "environment", "human-services", "annual-giving", "boards", "marketing", "major-gifts", "grants", "small-shops", "large-npo"];
   for (const slug of order) if (GROUP_BY_SLUG[slug].keywords.test(text)) return slug;
   return "general";
 }

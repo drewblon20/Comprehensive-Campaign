@@ -1,0 +1,289 @@
+{
+ "number": 13,
+ "title": "Structuring the gift",
+ "description": "How to shape a major gift once the vehicle is clear: outright, pledge or blended; payment schedules; endowed, current-use or expendable; naming; gift agreements; and challenge and matching gifts that motivate others.",
+ "lessons": [
+  {
+   "title": "Outright, pledge or blended gift, and how to count each",
+   "minutes": 12,
+   "body": "Before you choose a vehicle, choose the shape of the gift. Almost every major gift is one of three shapes: an outright gift paid now, a pledge paid over time, or a blended gift that combines a current commitment with a deferred one. Choosing well lets donors give more than they thought possible, and counting honestly keeps your campaign credible.\n\nOutright gifts. The donor gives the full amount now, in cash, securities or other assets. Use this shape when the donor has liquidity, wants simplicity, or needs a deduction this year, and when your institution needs the money now (a building with a construction start date, an emergency need). Do not push an outright gift when it would force a donor to give less than they could over time or to sell assets at a bad moment.\n\nPledges. A pledge is a written commitment to give a specified amount on a schedule, usually over three to five years. Use it when the donor's capacity is stronger over time than in a single year: salary-driven professionals, business owners with annual distributions, donors who want to give each year from income. Pledges usually raise the size of the ask. \"Would you consider $50,000?\" can become \"Would you consider $250,000 over five years?\" Do not use a pledge when the donor's finances are uncertain or when the schedule would outlast what your campaign rules allow you to count.\n\nBlended gifts. A blended gift pairs a current gift or pledge with a deferred gift, such as a bequest, beneficiary designation, gift annuity or trust. This is often the most powerful shape for major donors over 60. The current portion meets an immediate need and lets the donor see impact; the deferred portion completes a larger vision, such as fully endowing a professorship.\n\nHow to raise it. \"Some donors in your position like to do part of a gift now, so they can see the impact, and complete it through their estate plan. Would a combination like that be worth exploring?\" Or: \"If $100,000 this year feels like a stretch, would $25,000 a year for four years work better?\"\n\nWho to bring in. Your gift planner shapes the deferred portion. Advancement services or your campaign counting officer confirms how each piece will be credited. The donor's financial advisor or CPA reviews payment timing and tax implications.\n\nCounting principles. CASE has published campaign reporting standards that most institutions follow in spirit. Your institution's counting policy, approved before the campaign starts, should set the details. The core principles:\n- Outright gifts count at their value when received.\n- Pledges count at face value when documented in writing, generally only if payable within a fixed period, often five years. Pledges payable beyond that window are typically excluded or reported separately.\n- Irrevocable deferred gifts (gift annuities, remainder trusts) are typically reported at face value and also at present value, with the method disclosed.\n- Revocable deferred gifts (bequests, beneficiary designations) are typically counted only if documented and the donor has reached a minimum age set by policy, and they are reported separately from outright gifts and pledges.\n- Never count the same dollars twice, for example a pledge and then its payments, or a bequest intention and then the realized bequest during the same campaign.\n\nWorked example. Dr. Samuel Ito, 67, a retired surgeon, wants to endow a $1.5 million nursing professorship at Meridian University. He has $300,000 in available investments he is comfortable giving and a $3 million IRA. His gift officer, Grace, proposes a blended gift: a five-year pledge of $100,000 a year to start the professorship as an expendable fund immediately, and naming Meridian as beneficiary of $1 million of his IRA to complete the endowment. Samuel's CPA suggests he pay part of the pledge by QCD once he reaches 70 and a half. The gift agreement records both parts. Under Meridian's counting policy, the campaign reports $500,000 in outright pledges and $1 million as a documented revocable deferred commitment, shown in separate columns, totaling $1.5 million in campaign commitments.\n\nCommon mistakes. Defaulting to a single-year ask because it is easier to close. Pledging a donor to a schedule they cannot sustain. Counting a ten-year pledge in full in a five-year campaign without checking policy. Reporting blended gifts as one number without separating current and deferred dollars. Forgetting to put the deferred piece in writing.",
+   "takeaways": [
+    "Choose the gift's shape first: outright, pledge or blended current and deferred.",
+    "Pledges often enlarge the gift by matching the donor's capacity over time; blended gifts let older donors see impact now and complete a larger vision later.",
+    "Count outright gifts and documented pledges at face value, report deferred gifts separately and disclose the method, following your approved counting policy.",
+    "Never count the same dollars twice, and put every part of a blended gift in writing."
+   ],
+   "script": "Before you decide on a vehicle, decide on a shape. Is this gift outright, paid now? A pledge, paid over a few years? Or blended, part now and part through the donor's estate? Shape changes size. A donor who hesitates at a hundred thousand this year may happily commit twenty-five thousand a year for four years. And for donors over sixty, a blended gift can be magic. They fund something now and see it work, then complete the vision through a bequest or beneficiary designation. Try, \"Some donors like to do part of a gift now and complete it through their estate plan. Would that be worth exploring?\" Then count honestly. Outright gifts and written pledges count at face value, usually if paid within the campaign window. Deferred gifts are reported separately, and revocable ones only if documented and the donor meets your policy's age threshold. Never count the same dollars twice. Your campaign's credibility depends on it.",
+   "questions": [
+    {
+     "q": "Angela Price, 45, a law firm partner, says she can't give $150,000 at once but earns well each year. What gift shape should her gift officer propose?",
+     "choices": [
+      "A smaller outright gift of $30,000",
+      "A bequest only",
+      "A multi-year pledge, such as $30,000 a year for five years",
+      "A charitable remainder trust"
+     ],
+     "answer": 2,
+     "why": "Her capacity is income-driven and stronger over time, which a pledge fits. A smaller outright gift is tempting because it closes quickly, but it leaves most of her capacity untapped."
+    },
+    {
+     "q": "During a campaign, Howard Lim signs a $200,000 bequest intention, and the campaign counts it. Two years later he dies and the $200,000 arrives during the same campaign. How should it be reported?",
+     "choices": [
+      "Count the $200,000 again as a new outright gift",
+      "Exclude it from campaign totals entirely",
+      "Count it as a pledge payment",
+      "Treat the realized bequest as fulfilling the commitment already counted, without adding it again to the campaign total"
+     ],
+     "answer": 3,
+     "why": "Counting both the intention and the realized bequest would double-count the same dollars. Counting it again is tempting because cash arrived, but it inflates campaign totals."
+    },
+    {
+     "q": "Rosa Delgado, 72, wants to endow a $1 million scholarship but has only $200,000 she is comfortable giving now. Which structure best fits?",
+     "choices": [
+      "A blended gift: a $200,000 current gift or pledge to start awards now, plus a documented deferred gift such as a bequest or beneficiary designation to complete the endowment",
+      "Wait until she can afford $1 million outright",
+      "Ask for a $1 million pledge over 20 years",
+      "Reduce the goal to $200,000"
+     ],
+     "answer": 0,
+     "why": "A blended gift lets her see impact now and complete the full vision through her estate. A 20-year pledge is tempting because it reaches $1 million, but it likely exceeds counting windows and her comfortable cash flow."
+    }
+   ]
+  },
+  {
+   "title": "Multi-year pledges and payment schedules",
+   "minutes": 11,
+   "body": "A pledge turns a donor's future capacity into a commitment today. Done well, it raises gift sizes, gives your institution predictable revenue, and keeps the donor engaged for years. Done poorly, it produces unpaid balances, awkward reminder calls and write-offs. The difference is in the schedule, the paperwork and the stewardship.\n\nWhen to use a pledge. Signals: the donor's wealth comes from income (salary, bonuses, business distributions) rather than accumulated assets; the donor says \"not all at once\" or \"I'd need to spread that out\"; the gift is large relative to the donor's annual giving; you are in a campaign and want commitments that can be counted now; the donor wants to time payments to tax years, bonuses or the sale of an asset.\n\nWhen not to use one. Avoid pledges with donors facing financial uncertainty (a pending divorce, an unstable business, an uncertain job). Avoid stretching a schedule beyond what your counting policy allows unless the donor understands the later years may not count in the campaign. And do not use a binding pledge when payments will come from a donor-advised fund or a private foundation where the donor is a disqualified person; work with your gift planner on an appropriate statement of intent or grant structure instead.\n\nDesigning the schedule.\n- Term: three to five years is standard. Five years is common in campaigns because many counting policies allow pledges payable within five years.\n- Frequency: annual, semiannual, quarterly or monthly. Monthly electronic payments improve fulfillment for mid-level pledges. Annual payments suit major donors who give stock or make year-end gifts.\n- Front-loading: when the project needs money early (construction), ask for larger early payments. \"Would you consider $100,000 this year and $50,000 a year for the next three?\"\n- Payment method: cash, credit card, securities, QCDs, or DAF grants (with the statement-of-intent caution above). Agree on the method in writing.\n- Reminders: agree on when and how the donor wants reminders, usually 30 to 45 days before each due date.\n\nWhat the pledge document should say. Donor name, total amount, purpose, payment schedule, payment method, what happens to unpaid balances at death (many institutions ask donors to make the pledge binding on their estate, if they wish), signature and date. For larger pledges, use a full gift agreement (next lessons). Many pledges include language that the donor may accelerate payments at any time.\n\nWho to bring in. Advancement services sets up the pledge and the reminder schedule. Your gift planner advises on asset-funded payments and estate provisions. The donor's CPA may suggest timing to fit tax years.\n\nHow to raise it. \"We'd be grateful if you'd consider a gift of $250,000 to the new clinic. Many donors find it easier to make a commitment like that over five years, which would be $50,000 a year. Would that schedule work, or would something else fit better with your finances?\"\n\nWorked example. The Okonkwo family owns three restaurants and has given $5,000 a year to the Riverside Boys and Girls Club. Their gift officer, Hannah, asks for $150,000 toward a new teen center over five years. Chidi Okonkwo says cash flow is seasonal and strongest in the fourth quarter. Hannah proposes payments each November: $40,000, $30,000, $30,000, $25,000, $25,000. The family agrees. The pledge document lists the schedule, the purpose (teen center construction), payment by check or business account, and reminders in early October. In year three, a slow season makes the family ask to shift $10,000 to year five. Hannah agrees promptly and updates the schedule; the full $150,000 is paid.\n\nFulfillment. Steward pledges actively. Send a report with each reminder showing what earlier payments accomplished. If a payment is missed, call personally before sending a second notice. Offer to restructure before writing anything off. Most institutions have a policy for when a pledge is reduced or cancelled; follow it, and record the change honestly in campaign reports.\n\nCommon mistakes. Accepting a vague \"I'll give $100,000 over a few years\" without a schedule. Forgetting to set up reminders. Letting reminders go out as cold invoices. Writing off a pledge without a conversation. Counting a pledge that is not in writing.",
+   "takeaways": [
+    "Use pledges when a donor's capacity is stronger over time than in any single year.",
+    "Keep terms to three to five years in most campaigns, and front-load when the project needs early money.",
+    "Every pledge needs a written schedule, payment method, purpose and agreed reminders.",
+    "Steward each payment, call personally if one is missed, and offer to restructure before writing anything off."
+   ],
+   "script": "A pledge is a promise that turns future capacity into a commitment today. It's how a donor who could give ten thousand this year ends up committing fifty thousand over five. But the magic is in the details. Agree on a clear schedule, three to five years in most campaigns. Ask about timing: when does the donor's money actually come in? A restaurant owner may want to pay every November. A professional may prefer monthly. If your project needs money early, ask for a bigger first payment. Then put it in writing: amount, purpose, schedule, payment method, and when they'd like reminders. Try, \"Many donors find it easier to make a commitment like this over five years. Would that schedule work, or would something else fit better?\" And steward every payment. Send each reminder with a short note on what their last payment made possible. If a payment slips, call. Don't just send another notice.",
+   "questions": [
+    {
+     "q": "Marisol Chen, a seasonal business owner, agrees to a $90,000 pledge to a land conservancy. Most of her income arrives in late summer. What is the best schedule to propose?",
+     "choices": [
+      "Monthly payments of $1,500 for five years",
+      "Annual payments timed for late summer or early fall, with reminders a month before",
+      "A single payment due January 1",
+      "No schedule; she can pay as she is able"
+     ],
+     "answer": 1,
+     "why": "Matching payments to her cash flow improves fulfillment. Leaving it open is tempting because it seems flexible and kind, but vague pledges are the ones most likely to go unpaid and cannot be reliably counted."
+    },
+    {
+     "q": "Two years into a $200,000 five-year pledge, Neil Barton misses a $40,000 payment. What should his gift officer do first?",
+     "choices": [
+      "Send a second written notice and then a third",
+      "Write off the remaining pledge",
+      "Call him personally, ask how he is doing, and offer to adjust the schedule if needed",
+      "Report it to the board as delinquent"
+     ],
+     "answer": 2,
+     "why": "A personal call preserves the relationship and often reveals a fixable reason. Sending more notices is the tempting routine step, but it feels like debt collection and can push a struggling donor away."
+    },
+    {
+     "q": "A hospital is building a new emergency department with construction starting next year. Dr. Farah Aziz offers $500,000 over five years. What adjustment might the gift officer suggest?",
+     "choices": [
+      "Ask whether she would consider larger payments in the first two years to align with construction",
+      "Ask her to extend to ten years to lower annual payments",
+      "Ask her to pay only at the end of five years",
+      "Decline the pledge because construction needs cash now"
+     ],
+     "answer": 0,
+     "why": "Front-loading aligns the gift with the project's cash needs. Extending to ten years is tempting because it makes payments easier, but it may fall outside the campaign window and does not help construction."
+    }
+   ]
+  },
+  {
+   "title": "Endowed, current-use and expendable gifts",
+   "minutes": 12,
+   "body": "Every gift has a time horizon. Is the donor's money meant to be spent now, spent over a set period, or invested permanently so that only a portion is spent each year? Getting this right shapes donor satisfaction and institutional health. Many donors default to \"endowment\" because it sounds permanent, and many institutions default to \"current use\" because they need money now. The right answer depends on the purpose and the donor.\n\nDefinitions.\n- Current-use (often called annual or unrestricted or restricted current-use): the gift is spent within the year or the near term. A $25,000 gift to the food pantry's operating budget, or to a specific program this year.\n- Expendable (sometimes called term or spend-down funds): the gift is spent over a defined period, such as a $300,000 fund to support a pilot program for three years.\n- Endowed: the principal is invested and held permanently (or until released under law). Each year, the institution distributes a portion under its spending policy, often in the range of 4 to 5 percent of a multi-year average value. A $1 million endowment might provide around $40,000 to $50,000 a year, forever.\n\nWhen endowment serves best. The purpose is permanent (scholarships, professorships, chairs, long-term maintenance); the donor wants a lasting legacy and naming; the gift is large enough to produce meaningful annual income (check your minimums for named funds); or the gift comes through an estate, where a permanent fund honors the donor's life.\n\nWhen endowment does not serve. The need is urgent or time-limited (a capital project, a startup program, a response to a crisis). The gift is too small to generate useful income; a $25,000 endowment produces roughly $1,000 a year, which may not fund much. The donor wants to see impact in their lifetime and the payout would feel tiny. Or the purpose is so narrow that it may not exist in 30 years.\n\nWhen current-use or expendable fits. The donor wants to see results soon; the institution needs to launch or test something; a gap year of funding is needed while an endowment builds; or the donor is under 60 and could later endow what they see working. Many institutions pair a current-use gift with an endowment pledge, so the program starts immediately while the endowment grows (sometimes called bridge funding).\n\nWho to bring in. The program lead or dean confirms what the money will do and whether the need is permanent. Your finance office explains spending policy, minimums and endowment management. Your gift planner helps with endowments funded through estates. For large restricted endowments, the board or its gift acceptance committee may need to approve.\n\nHow to raise it. Ask about the donor's hope and horizon: \"Would you like to see this work happen in the next few years, or are you thinking about making sure it continues long after us?\" Then explain the math kindly: \"A $500,000 endowment would provide about $20,000 to $25,000 a year under our current spending policy. If you'd like to see students helped right away, some donors give part now as current-use while the endowment builds.\"\n\nWorked example. Patricia and Leon Grant, in their 50s, offer $250,000 to Hillside Independent School for financial aid. Their gift officer, Omar, asks what they hope to see. They want to meet the students. Omar explains that $250,000 endowed would provide about $11,000 a year, roughly one partial award. Alternatively, $50,000 a year for five years, current-use, would fund four students annually and let them meet each cohort. They choose a blended approach: $30,000 a year current-use for five years, plus $100,000 to start a named endowed fund that they plan to add to through their estate. Omar documents both in a gift agreement.\n\nCommon mistakes. Endowing gifts too small to matter. Accepting narrow endowments that will become unusable. Overpromising what endowment income will provide. Ignoring the donor's wish to see impact. Calling everything endowment because it is easier to sell.",
+   "takeaways": [
+    "Current-use gifts are spent now, expendable gifts over a defined period, and endowed gifts are invested permanently with a portion spent each year.",
+    "Endow permanent purposes with enough principal to matter; use current-use or expendable gifts for urgent, time-limited or startup needs.",
+    "Explain spending-policy math plainly so donors know what an endowment will actually provide.",
+    "Blending current-use funding with an endowment lets donors see impact now while building permanence."
+   ],
+   "script": "Every gift has a clock. Should the money be spent now, spent over a few years, or invested forever? Donors often say \"endowment\" because it sounds permanent. But here's the math they may not know: under a typical spending policy, a twenty-five-thousand-dollar endowment produces about a thousand dollars a year. That might be wonderful or it might be meaningless, depending on the purpose. So ask about their horizon: \"Would you like to see this work happen in the next few years, or make sure it continues long after us?\" Endow permanent purposes, like scholarships and professorships, when the gift is large enough to matter. Use current-use or expendable gifts for urgent needs, pilots, and donors who want to see results. And often the best answer is both: fund the work now while an endowment builds. Bring in the program lead and your finance office, and be honest about the numbers.",
+   "questions": [
+    {
+     "q": "Gerald Fox wants to give $20,000 to create a permanent named endowment for the music department. The institution's minimum for named endowments is $50,000. What is the best approach?",
+     "choices": [
+      "Accept it as a named endowment anyway",
+      "Decline the gift",
+      "Tell him only endowments are recognized",
+      "Explain the minimum and offer options: a current-use gift now, or a pledge or estate commitment that reaches the minimum over time"
+     ],
+     "answer": 3,
+     "why": "Offering a path to the minimum respects policy and the donor's intent. Accepting it anyway is tempting to please him, but it creates an undersized fund that produces little and sets a precedent against your policy."
+    },
+    {
+     "q": "A human services agency needs $300,000 to pilot a new youth mentoring program over three years. Donor Clara Bell asks whether to endow it. What should the gift officer recommend?",
+     "choices": [
+      "Endow it so it lasts forever",
+      "An expendable gift spent over the three-year pilot, with a conversation about endowment later if the program succeeds",
+      "A bequest",
+      "Split it between general operating support and the board fund"
+     ],
+     "answer": 1,
+     "why": "An expendable gift matches a time-limited pilot. Endowing is tempting because it sounds permanent, but $300,000 endowed would produce only about $12,000 to $15,000 a year, too little to run the pilot."
+    },
+    {
+     "q": "Dr. Ravi Shah, 58, wants to fund nursing scholarships and says, 'I want to meet the students I help.' Which structure best matches his wishes?",
+     "choices": [
+      "Current-use scholarships now, possibly paired with an endowment that grows over time",
+      "A deferred gift through his will only",
+      "An endowment that will pay out in a few years",
+      "Unrestricted support for the general fund"
+     ],
+     "answer": 0,
+     "why": "Current-use funding lets him meet students now, and an endowment can add permanence. A will-only gift is tempting as a large commitment, but it would not let him see the impact he explicitly wants."
+    }
+   ]
+  },
+  {
+   "title": "Naming opportunities and how to price them",
+   "minutes": 12,
+   "body": "Naming a building, a space, a program or a position is one of the most powerful tools in major gift fundraising. A name honors a donor or a loved one, signals institutional priorities, and inspires others. It also binds your institution for decades. Pricing and policy matter as much as the pitch.\n\nWhen to use naming. Signals: the donor wants to honor a parent, spouse or mentor; the donor is motivated by visibility or legacy; a family business wants community recognition; you are seeking a lead gift that will set the tone for a campaign. Naming is also useful to make a large ask concrete: \"This is what $2 million names.\"\n\nWhen not to use it. Some donors are uncomfortable with recognition or prefer anonymity; for them, a name can feel like a transaction. Avoid naming when the gift does not substantially fund the purpose, when the donor or company carries reputational risk your institution has not reviewed, or when the space or program may not last (a temporary building, a program under review). And never offer a name that has not been approved through policy.\n\nPricing principles. Every institution should have a naming policy and a gift table approved by leadership and, for major names, the board.\n- Buildings and facilities: a common practice is to price naming at a significant share of project cost, often around half, since other donors and funds will cover the rest. Some institutions use a higher share for smaller projects.\n- Spaces within a building: price by size, visibility and use. A lobby or a main lecture hall commands more than a seminar room of the same size.\n- Endowed positions and programs: price so the endowment generates enough to fund the purpose. A named professorship might require the principal whose spending-policy payout covers a meaningful share of salary and support.\n- Scholarships and funds: set minimums so the named fund produces a useful annual award.\n- Review prices regularly; naming opportunities that were priced a decade ago are often far too low.\n\nPolicy terms to know. Duration (the life of the building, a fixed term, or perpetuity for endowments); what happens if the building is substantially renovated or replaced; standards for renaming or removing a name if the donor's conduct harms the institution; whether names may be sold or transferred; approval process for corporate names. Many institutions require that most of the gift be paid, or a defined portion, before a name goes up.\n\nWho to bring in. Your campaign leadership and president approve major names; the board approves the policy and the largest names. Facilities or the dean confirms project cost and timeline. Communications handles signage and announcements. The donor's attorney may review a gift agreement that includes naming terms.\n\nHow to raise it. \"We'd love to recognize your family in a way that means something. Naming the new pediatric wing would require a gift of $5 million. Is honoring your mother in that way something you'd consider?\" If the donor prefers not to be named: \"We'll honor whatever you prefer. Some donors choose a name that honors a person they love, rather than their own.\"\n\nWorked example. Riverside Arts Center is building a $12 million performance hall. Its naming table, approved by the board, prices the hall at $6 million, the lobby at $1.5 million, the education studio at $750,000 and seats at $5,000. Its gift officer, Imani, meets the Calloway family, whose matriarch Lillian was a jazz singer. The family offers $3 million. Imani does not discount the hall; she offers the education studio plus a $2.25 million endowment for youth music education, named \"The Lillian Calloway Youth Jazz Program.\" The family is moved; the gift creates permanent programming, and the hall naming remains available for a lead donor.\n\nCommon mistakes. Pricing names on the spot. Discounting a name to close a gift, which undermines your table and offends donors who paid full price. Putting up a name before payment terms are met. Omitting renaming or removal language. Naming a space after a corporate sponsor without board review. Forgetting to confirm how the donor wants the name to appear.",
+   "takeaways": [
+    "Naming is powerful but binds your institution for decades, so every name must follow an approved policy and gift table.",
+    "Price facilities as a meaningful share of project cost and endowed positions so the payout funds the purpose.",
+    "Never discount names to close a gift; offer a different opportunity that fits the donor's capacity.",
+    "Gift agreements should cover duration, renovation, renaming or removal, and payment before signage."
+   ],
+   "script": "A name on a building or a scholarship can be the most meaningful thing a donor ever does. It honors someone they love, and it tells everyone what your institution values. It also lasts for decades, so pricing and policy matter. Your institution should have an approved naming table. Buildings are often priced at a significant share of project cost. Endowed positions and scholarships are priced so the payout actually funds them. Then hold the line. If a family offers three million and the hall is priced at six, don't discount the hall. Offer something that fits, like a studio and an endowed program in their mother's name. Try, \"Naming the wing would require a gift of five million. Is honoring your mother in that way something you'd consider?\" And make sure the gift agreement covers duration, renovations, and what happens if a name ever needs to come down. Thoughtful naming builds trust with every donor who comes after.",
+   "questions": [
+    {
+     "q": "The Patel family offers $1.5 million and asks to name a new $8 million library, which the naming table prices at $4 million. What should the gift officer do?",
+     "choices": [
+      "Accept and name the library, since $1.5 million is a large gift",
+      "Ask leadership for a one-time discount",
+      "Thank them and present opportunities priced at their level, such as the reading room or an endowed collections fund, while keeping the library name available",
+      "Decline the gift"
+     ],
+     "answer": 2,
+     "why": "Offering appropriately priced opportunities honors the family and the naming policy. Seeking a discount is tempting to close a big gift, but it undermines the table and is unfair to donors who paid full price."
+    },
+    {
+     "q": "A regional bank offers $2 million to name a hospital's new cardiac center. Recent news reports raise questions about the bank's lending practices. What should happen?",
+     "choices": [
+      "Accept quickly before another donor emerges",
+      "Refer the proposed naming to the review process in the naming policy, which may include leadership and board review of reputational risk",
+      "Accept the money but not the name",
+      "Decline immediately without review"
+     ],
+     "answer": 1,
+     "why": "Corporate names with reputational questions require review under policy. Accepting quickly is tempting given the size, but a prominent name tied to controversy can harm the institution for years."
+    },
+    {
+     "q": "A donor's gift agreement for a named residence hall lacks any language on renovation, replacement or removal. Why is this a problem?",
+     "choices": [
+      "Without it, the institution may be bound in situations it can't foresee, such as replacing the building or the donor's conduct harming the institution",
+      "It's not a problem; names are permanent",
+      "It means the donor can sell the name",
+      "It prevents the donor from adding to the gift"
+     ],
+     "answer": 0,
+     "why": "Clear terms on duration, renovation and removal protect both parties. Assuming names are simply permanent is tempting, but buildings get replaced and situations change, and silence creates disputes."
+    }
+   ]
+  },
+  {
+   "title": "Gift agreements and donor intent",
+   "minutes": 13,
+   "body": "A gift agreement is the written record of what the donor is giving, what the institution will do with it, and how both will behave over time. It protects donor intent, protects the institution from commitments it cannot keep, and protects the relationship from fading memories when the original gift officer, dean and donor are gone. Most donor intent disputes come from vague or missing agreements.\n\nWhen to use a gift agreement. Use one for every restricted gift above your institution's threshold (often $25,000 or $50,000), every endowment, every naming, every multi-year pledge of significant size, and every blended gift. Smaller unrestricted gifts need only a pledge form or acknowledgment.\n\nWhen a full agreement is not the right tool. For DAF donors, the agreement may need to be a statement of intent because DAF grants cannot satisfy a binding personal pledge; involve your gift planner. For revocable bequest intentions, use a simpler letter of intent; the donor's will controls. For anonymous gifts, ensure the agreement records anonymity and who in the institution may know.\n\nWhat to put in writing.\n- Parties: the donor's name exactly as they wish, and your institution's legal name.\n- Amount and form: total, assets, payment schedule.\n- Purpose: clear and specific enough to honor, broad enough to last. \"To support financial aid for undergraduate students with demonstrated need, with preference for students from Marion County\" is better than \"for a student from Marion County majoring in agricultural journalism.\"\n- Fund type: current-use, expendable or endowed, with reference to the spending policy for endowments.\n- Selection and administration: who chooses recipients (always the institution, not the donor, to preserve the gift's charitable character and the deduction), and what role the donor has (for example, receiving reports or meeting recipients).\n- Naming and recognition, with duration and removal terms.\n- Reporting: what the donor will receive and how often.\n- Variance language: how the purpose can change if it becomes impossible, impractical or wasteful.\n- Signatures from the donor and an authorized institutional officer.\n\nRestrictions. Accept restrictions you can honor for the life of the fund. Avoid restrictions based on race, religion or other characteristics that may be unlawful or contrary to policy; your counsel will advise. Avoid restrictions that give the donor control over selection or hiring. And confirm with the program lead that the purpose aligns with real, lasting plans.\n\nVariance language. Sample: \"If, in the judgment of the Board of Trustees, the purpose of the fund becomes unlawful, impossible, impractical or wasteful, the Board may redirect the fund to a purpose that most closely reflects the donor's original intent, after consulting the donor if living.\" Most states' laws on institutional funds allow restrictions to be modified by donor consent or by court process; agreement language makes this smoother.\n\nWho to bring in. The program lead or dean confirms the purpose. Your gift planner or gift agreement office drafts using templates. Institutional counsel reviews unusual terms. The donor's attorney often reviews large agreements, and you should welcome it.\n\nHow to raise it. \"So we're sure we honor your wishes for years to come, we put every gift like this in a short written agreement. I'll send a draft for you and your advisor to review, and we can adjust anything that doesn't reflect what you want.\"\n\nWorked example. Sophie Turner, 70, wants to give $500,000 to Greenfield Community Hospital to endow a nurse residency program in her late wife's name. The first draft, written by an eager gift officer, restricts it to \"nurses from Greenfield High School.\" The gift planner, Alan, meets Sophie and learns that her real hope is to keep new nurses working in the region. The final agreement endows \"The Margaret Ellison Nurse Residency Fund\" to support residency training for newly licensed nurses at Greenfield, with preference for graduates of local schools, annual reports to Sophie, the hospital's selection of residents, and standard variance language. Sophie's attorney approves it in a week.\n\nCommon mistakes. Drafting from memory after a visit. Letting donors select recipients. Promising what the program lead has not confirmed. Omitting variance language. Leaving the agreement unsigned while money arrives.",
+   "takeaways": [
+    "Use a written gift agreement for every significant restricted, endowed, named or multi-year gift.",
+    "State purpose clearly but broadly enough to last, and keep selection of recipients with the institution.",
+    "Include variance language so the board can redirect a fund if its purpose becomes impossible or impractical, consulting the donor if living.",
+    "Confirm purpose with the program lead, use counsel for unusual terms, and welcome the donor's attorney's review."
+   ],
+   "script": "A gift agreement is how you keep a promise long after everyone in the room has moved on. It records what the donor is giving, what the money will do, and what happens if circumstances change. Use one for every significant restricted gift, every endowment, every naming and every large pledge. Keep the purpose clear but broad enough to last. Funding \"students with financial need, with preference for local students\" ages much better than funding one student from one high school in one major. Keep selection with your institution, not the donor. And always include variance language, so the board can redirect a fund if its purpose becomes impossible or impractical, consulting the donor if they're living. When you introduce the agreement, make it about honoring their wishes: \"So we're sure we honor your wishes for years to come, I'll send a draft for you and your advisor to review.\" Confirm details with the program lead before you write a word.",
+   "questions": [
+    {
+     "q": "Douglas Wren wants his $300,000 scholarship endowment to let him personally choose each year's recipient. What should the gift agreement provide?",
+     "choices": [
+      "Give Douglas sole selection authority",
+      "Let Douglas and his children alternate choosing",
+      "Decline the gift",
+      "Keep selection with the institution's scholarship committee, and offer Douglas reports on recipients and opportunities to meet them"
+     ],
+     "answer": 3,
+     "why": "Donor selection of recipients can jeopardize the gift's charitable character and deductibility, so the institution selects. Giving him authority is tempting to secure the gift, but reports and meetings meet his wish for connection without the risk."
+    },
+    {
+     "q": "A gift officer drafts an endowment agreement restricting a fund to 'students majoring in typewriter repair.' What is the best revision?",
+     "choices": [
+      "Keep it, since the donor asked",
+      "Talk with the donor about the underlying goal, broaden the purpose, and add variance language",
+      "Remove the restriction without telling the donor",
+      "Make the fund current-use instead"
+     ],
+     "answer": 1,
+     "why": "Broadening the purpose and adding variance language preserves intent and long-term usefulness. Removing the restriction quietly is tempting as a fix, but it violates donor trust and the agreement process."
+    },
+    {
+     "q": "Ruth Kaminski signs an agreement endowing a summer science camp. Twenty years later, the camp has closed. Her agreement includes standard variance language, and she is still living. What should the institution do?",
+     "choices": [
+      "Consult Ruth and redirect the fund, through the board, to the purpose closest to her original intent, such as other youth science programs",
+      "Move the fund to unrestricted operating support",
+      "Keep the money invested and spend nothing",
+      "Return the endowment to Ruth"
+     ],
+     "answer": 0,
+     "why": "Variance language allows the board to redirect to the closest purpose, after consulting a living donor. Moving it to operating support is tempting because it is easy, but it ignores her intent and the agreement's terms."
+    }
+   ]
+  },
+  {
+   "title": "Matching, challenge and leadership gifts that motivate others",
+   "minutes": 11,
+   "body": "Some gifts matter twice: once for the money and again for the giving they inspire. Leadership gifts set the scale of a campaign, challenge gifts create urgency, and matching gifts make every other donor's dollar feel larger. Structuring these well can move a campaign or an appeal faster than any brochure.\n\nLeadership gifts. A lead gift is typically the largest gift in a campaign or project, often 10 to 20 percent of the goal, and it usually comes early, during the quiet phase. It tells other donors that the project is real and that people close to it believe in it. When to use it: when you have a donor with strong affinity and capacity at the top of the gift range chart, ideally a board member or close insider. When not to: when the donor would be offended by public recognition or when the gift comes with conditions that would distort the project.\n\nChallenge gifts. A donor commits a sum that will be released only if the institution raises a specified amount from others by a deadline. \"If we raise $500,000 in new gifts by June 30, the Rivera Foundation will give $500,000.\" Challenges create urgency and are effective for closing a campaign's final stretch, building a new donor base, or reaching a specific segment (first-time donors, young alumni, a class reunion).\n\nMatching gifts. A donor matches other gifts dollar for dollar (or another ratio) up to a cap, usually during a defined period such as Giving Tuesday, a 24-hour day of giving, or year-end. Matches lift response rates and average gifts. Employer matching programs, where employers match their employees' gifts, are a related but separate source; include employer match prompts in every solicitation.\n\nWhen to propose a challenge or match. Signals: a donor wants their gift to leverage others; a donor is a natural leader (board chair, founder, respected alumnus); you need to move a stalled campaign or reach a new audience; the donor is willing to put their name forward. When not to: if you cannot realistically meet the challenge, or if the donor would rescind funds you cannot do without. Be careful about all-or-nothing structures for funds you have already budgeted.\n\nStructuring terms. Put every challenge or match in writing:\n- Amount and ratio (1:1, 2:1).\n- What qualifies: new gifts only, increased gifts, first-time donors, a certain segment; whether pledges count, and over what period they must be paid.\n- Deadline.\n- What happens if the target is not fully met. Best practice: the donor agrees in advance to give the matching amount proportionally, or to give the full amount regardless. Many donors will agree to \"we'll release whatever is matched, and we'd hope to discuss the rest.\"\n- Recognition and how the challenge will be publicized.\n\nHonesty matters. Do not claim a match that does not exist or overstate it. Use exact language: \"Every gift up to $50,000 will be matched dollar for dollar by the Lin family.\" If you exceed the cap, say so and thank donors.\n\nWho to bring in. Campaign leadership designs the challenge alongside the communications and annual giving teams. Advancement services sets up tracking codes. The donor's advisors may want to review terms; your gift planner can help if the challenge is funded by assets.\n\nHow to raise it. \"Your gift could inspire dozens of others. Would you consider offering it as a challenge, so that every new gift to the scholarship fund this spring is matched by you? Many donors find it deeply satisfying to watch their gift multiply.\"\n\nWorked example. Lakeview Community College needs $1 million for nursing labs and has raised $650,000. Board member Teresa Rivera offers $250,000. Her gift officer, Marcus, proposes a challenge: Teresa matches new and increased gifts 1:1 up to $150,000, with the rest as an outright gift. Gifts must arrive by April 30; pledges count if paid within 12 months. In six weeks, 420 donors give $168,000, of which $150,000 is matched. With Teresa's $250,000 total and the $168,000 raised, the college reaches $1,068,000. Marcus sends every donor a thank-you noting the challenge result.\n\nCommon mistakes. Vague terms that cause disputes. Matches that are not real. All-or-nothing challenges for budgeted funds. Counting challenge funds before they are earned. Forgetting to thank the challenger publicly.",
+   "takeaways": [
+    "Leadership gifts set the scale of a campaign and usually come early from insiders.",
+    "Challenge gifts create urgency by releasing funds only when others give; matching gifts multiply each donor's impact during a defined period.",
+    "Write down the amount, ratio, qualifying gifts, deadline and what happens if the target is missed.",
+    "Describe matches exactly as they exist and thank both the challenger and the donors who responded."
+   ],
+   "script": "Some gifts do double duty. They fund the work, and they inspire everyone else to give. A leadership gift, usually early and often from a board member, tells the world your project is real. A challenge gift says, \"I'll give if you raise this much by a deadline,\" and creates urgency. A match doubles every gift in a set window, which lifts both response and gift size. When you have a donor who wants their gift to leverage others, try, \"Would you consider offering your gift as a challenge, so every new gift this spring is matched by you?\" Then put everything in writing: amount, ratio, which gifts qualify, the deadline, and what happens if you fall short. Ideally the donor agrees to give proportionally or in full either way. And be scrupulously honest in how you describe it. Exact cap, exact ratio. Then thank everyone, the challenger publicly and every donor who answered the call.",
+   "questions": [
+    {
+     "q": "Board chair Ellen Park offers a $100,000 challenge for a homeless shelter's capital campaign, but wants it to be all-or-nothing: if the shelter raises less than $100,000 in new gifts by June 30, she gives nothing. The shelter has already budgeted her gift. What should the gift officer propose?",
+     "choices": [
+      "Accept all-or-nothing terms to maximize urgency",
+      "Ask her to consider releasing funds proportionally to what is raised, or giving the full amount regardless, so budgeted funds are not at risk",
+      "Decline the challenge",
+      "Accept and publicize it as an unconditional gift"
+     ],
+     "answer": 1,
+     "why": "Proportional or guaranteed terms protect budgeted funds while preserving urgency. Accepting all-or-nothing is tempting because it maximizes pressure, but a shortfall would leave a hole in the budget."
+    },
+    {
+     "q": "A university advertises that 'all gifts will be matched' on Giving Day, but the donor's match is capped at $25,000. Gifts reach $60,000 by noon. What should the university do?",
+     "choices": [
+      "Keep the message unchanged to avoid discouraging donors",
+      "Quietly count the extra gifts as matched",
+      "Update the message promptly to say the match has been met, thank donors, and invite continued giving",
+      "Stop accepting gifts"
+     ],
+     "answer": 2,
+     "why": "Accurate, timely communication keeps faith with donors. Leaving the message unchanged is tempting to maintain momentum, but it misleads donors about how their gifts are being used."
+    },
+    {
+     "q": "Which donor is the strongest candidate for a leadership gift at the start of a $20 million hospital campaign?",
+     "choices": [
+      "A board member with high capacity and deep engagement in the project, approached during the quiet phase",
+      "A first-time donor identified by a wealth screening",
+      "A corporate sponsor of last year's gala",
+      "Any donor who expresses interest after the public launch"
+     ],
+     "answer": 0,
+     "why": "Lead gifts typically come early from insiders with high capacity and commitment, setting the pace for others. The wealth-screened first-timer is tempting because of capacity, but without affinity or engagement, a lead ask is premature."
+    }
+   ]
+  }
+ ]
+}

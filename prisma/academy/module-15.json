@@ -1,0 +1,289 @@
+{
+ "number": 15,
+ "title": "Healthcare philanthropy",
+ "description": "How hospital and health-system fundraising works, from foundation structures and grateful patient programs to HIPAA rules, clinician partnerships, clinical priorities and naming, and ethics at the bedside.",
+ "lessons": [
+  {
+   "title": "How hospital and health-system foundations are organized",
+   "minutes": 11,
+   "body": "Healthcare philanthropy happens inside large, complex, heavily regulated organizations. Before you can raise money well, you need to understand where the foundation sits, who it answers to and how money moves from a donor to a patient care unit.\n\nMost hospital fundraising is done through one of three structures:\n- A separate 501(c)(3) foundation with its own board, which raises money for the hospital and grants it to the hospital. This is the most common model in community hospitals.\n- An integrated development office inside the hospital or health system, with no separate foundation, often seen in large systems that have consolidated.\n- A hybrid, where a system-level foundation coordinates several hospital-level foundations, each with a local board and local donors.\n\nEach model shapes your daily work. In a separate foundation, the foundation board controls fundraising priorities and investment of endowments, and the hospital submits funding requests. In an integrated office, the chief development officer usually reports to the system CEO, and priorities are set by hospital leadership. In a hybrid, you may serve two masters: a local board that wants money to stay at \"our hospital\" and a system that wants coordinated priorities.\n\nCommunity hospital versus academic medical center. The two are different fundraising environments.\n\nA community hospital typically has a smaller staff, a loyal local donor base, strong ties to civic and business leaders, and priorities such as emergency department renovations, imaging equipment, a cancer infusion center or a new birthing unit. Its gift officers often know donors personally through church, Rotary or school. Grateful patient giving is important, but so are local businesses, auxiliaries and events.\n\nAn academic medical center (AMC) is tied to a medical school and often a university. It has research, education and clinical missions, hundreds of faculty physicians, and priorities that include endowed chairs, research programs, fellowships and major clinical buildings. Donors may live anywhere because patients travel for specialized care. Fundraising is often organized by clinical area, with gift officers assigned to cardiology, neurosciences or cancer, working closely with department chairs. Gift agreements can be complex because they involve university policies, indirect cost rules on research and naming committees.\n\nWorked example. Sarah Lindqvist moved from Pine Ridge Community Hospital Foundation, where she was one of four fundraisers raising about $3 million a year, to the Midwest University Health cardiovascular institute, where she is one of five gift officers assigned to heart and vascular care alone. At Pine Ridge, a $250,000 gift for a new CT scanner was approved by the foundation board and announced in the local paper the next week. At Midwest University Health, a $250,000 gift to support a research fellowship required a gift agreement reviewed by the medical school's dean's office, the department chair's sign-off on the use of funds, and a check of whether the fellowship could be endowed at that level. Sarah learned to ask early: \"Who needs to approve this, and what is the minimum level for this kind of fund?\"\n\nKey relationships in any structure:\n- The hospital or system CEO, who sets the institutional priorities and should be part of top solicitations.\n- The chief financial officer, who decides how philanthropy fits capital plans and whether gifts are truly additive.\n- Physician and nursing leaders, who know patients and can describe clinical needs credibly.\n- Compliance and privacy officers, who will shape how you use patient information.\n- The foundation board, if there is one, which brings community leadership and governance.\n\nCommon mistakes:\n- Promising a donor a specific use before confirming the hospital will fund the operating costs, staff or space that the gift assumes.\n- Ignoring the auxiliary or volunteer guild, which may have decades of history and loyal donors.\n- At an AMC, treating physicians as employees who must help, rather than partners with their own priorities.\n- In a hybrid system, failing to explain to local donors how system-wide priorities still benefit their community.\n\nLearn your organization chart and your funding approval path in your first month. It will save you from making promises you cannot keep.",
+   "takeaways": [
+    "Hospital fundraising runs through a separate foundation, an integrated development office or a hybrid, and each shapes who sets priorities.",
+    "Community hospitals rely on local loyalty and clinical equipment and facility needs, while academic medical centers add research, education and complex approvals.",
+    "Learn the approval path for gifts early, including who must sign off and what minimums apply.",
+    "Never promise a use until the hospital has confirmed it can support the operating costs and space the gift assumes."
+   ],
+   "script": "If you are new to healthcare fundraising, start by learning how your organization is built. Some hospitals raise money through a separate foundation with its own board. Others have a development office inside the hospital. Many health systems use a mix, with a system foundation and local hospital foundations. Each model changes who sets priorities and who approves gifts. The setting matters too. A community hospital runs on local loyalty: neighbors, businesses and grateful patients funding a new emergency department or a mammography unit. An academic medical center adds research, teaching, endowed chairs and donors who may live across the country. Gifts there often need sign-off from department chairs, deans and finance. In your first month, find out who approves what, what the minimum levels are for endowments and named funds, and how the hospital decides whether it can support the staff and space a gift assumes. Then build relationships with the CEO, the CFO, physician and nursing leaders and your privacy officer. They are the partners who make your promises to donors real.",
+   "questions": [
+    {
+     "q": "A donor tells gift officer Ben Oduya at a community hospital foundation that she wants to give $400,000 to open a new sleep disorders clinic. The hospital has not budgeted for a clinic. What should Ben do?",
+     "choices": [
+      "Accept the gift and let the hospital figure out how to staff the clinic",
+      "Thank her, explore her interest, and check with hospital leadership about whether a clinic is planned and can be sustained before making any commitment",
+      "Tell her the hospital does not accept restricted gifts",
+      "Redirect her to the cancer center campaign without asking why she cares about sleep disorders"
+     ],
+     "answer": 1,
+     "why": "A gift that assumes staffing and space the hospital has not planned can leave the donor disappointed and the hospital burdened, so Ben should explore and confirm feasibility first. Accepting immediately is tempting because the money is real, but a gift the hospital cannot sustain damages trust far more than a short delay."
+    },
+    {
+     "q": "Lena Park moves from a small community hospital foundation to an academic medical center. A donor wants to endow a research fellowship in neurology with $200,000. What should Lena check first?",
+     "choices": [
+      "Whether the local newspaper will cover the gift",
+      "Whether the donor would rather fund equipment",
+      "Whether the neurology chair is willing to thank the donor personally",
+      "The minimum endowment level for a fellowship and the approvals required from the department and dean's office"
+     ],
+     "answer": 3,
+     "why": "Academic medical centers usually set minimums for named endowed funds and require departmental and dean approval, so Lena must confirm the gift can do what the donor wants. Asking for the chair's thank-you matters later, but it does no good if the fund cannot be created at that level."
+    },
+    {
+     "q": "In a health system with a system foundation and three local hospital foundations, a longtime donor to Oakdale Hospital complains that the system campaign is \"taking money away from our community.\" How should the Oakdale foundation director respond?",
+     "choices": [
+      "Explain concretely how system priorities benefit Oakdale patients and offer options to designate gifts to Oakdale-based programs",
+      "Agree with the donor and promise all her gifts will stay local regardless of policy",
+      "Tell her the system decides priorities and local foundations have no say",
+      "Suggest she stop giving until the campaign is over"
+     ],
+     "answer": 0,
+     "why": "Local donors need to see how shared priorities serve their community, and offering legitimate local designations respects their loyalty. Agreeing with her outright is tempting, but promising something outside policy creates a commitment the director may not be able to keep."
+    }
+   ]
+  },
+  {
+   "title": "Grateful patient programs",
+   "minutes": 12,
+   "body": "Grateful patient fundraising is the practice of identifying patients and families who have had a good experience of care and who may have the capacity and interest to give, and then building relationships with them. Done well, it gives patients a meaningful way to say thank you. Done badly, it feels like the billing office with better stationery.\n\nHow a grateful patient program works:\n- Screening. Within the rules described in the HIPAA lesson, the foundation receives limited patient information, typically demographic data, dates and department of service and treating physician, and screens it for wealth indicators and prior giving.\n- Filtering. Before any outreach, the list is filtered against opt-outs, deceased patients and outcome information so that no one is approached after a death or a poor outcome.\n- Referrals. Physicians, nurses and other caregivers refer patients who have expressed gratitude. Referrals are often the strongest leads.\n- Outreach. Gift officers make a warm, low-pressure introduction, usually a letter or call that thanks the patient for choosing the hospital and invites them to learn more.\n- Cultivation. Tours, meetings with the physician or care team, and briefings on research or clinical programs.\n- Solicitation and stewardship, often tied to the area of care the patient experienced.\n\nTiming matters. Most programs wait until the patient has recovered or is in a stable phase of care, often several weeks or months after discharge. A patient who is still undergoing treatment may be approached only if a clinician indicates they are ready and receptive.\n\nWorked example. Coastal Regional Medical Center's foundation ran a monthly screening of discharged patients. In April, the screening flagged Walter and Joan Pruitt, retired business owners with significant real estate holdings, after Walter's hip replacement. The filter confirmed no opt-out, a routine discharge and no prior gift. Gift officer Isabel Marsh sent a letter six weeks after discharge: \"On behalf of everyone at Coastal Regional, thank you for trusting us with your care. Many patients tell us they would like to know more about the people and programs behind their experience. If that is true for you, I would be glad to arrange a visit with the orthopedic team or simply to hear about your stay.\"\n\nJoan called a week later. She wanted to thank Walter's physical therapist, Dana. Isabel arranged a short visit and a tour of the new rehabilitation gym. Over the next eight months the Pruitts made a $5,000 gift, attended an orthopedic research briefing and later committed $150,000 to expand the joint replacement rehabilitation program. Isabel also made sure Dana received a copy of the Pruitts' thank-you note, which the therapist later said she kept on her bulletin board.\n\nWhat made it work: the screening was compliant, the letter was warm and specific without referring to Walter's diagnosis, the first contact asked for nothing, and the relationship centered on the care team the donor wanted to thank.\n\nSample language for a phone follow-up: \"I am calling from the foundation at Coastal Regional, not about your bill. We like to thank patients for choosing us and to see if there is anything about your experience you would like us to know.\"\n\nMeasuring the program. Track the number of patients screened, the number of qualified prospects, physician referrals per quarter, first visits, proposals and closed gifts. A healthy program will show that most major gifts come from a small number of well-cultivated patients, often after a year or more of relationship building.\n\nCommon mistakes:\n- Mentioning a diagnosis or procedure in outreach when the patient has not disclosed it to you.\n- Reaching out too soon, especially after an emergency or a difficult outcome.\n- Relying only on wealth screening and ignoring clinician referrals.\n- Making the physician feel like a sales channel rather than a partner.\n- Failing to honor an opt-out promptly and across every database and mailing list.",
+   "takeaways": [
+    "Grateful patient programs combine compliant screening, careful filtering and clinician referrals to find patients who may want to give.",
+    "Wait until patients are recovered or stable, and let the first contact thank them rather than ask.",
+    "Never reference a diagnosis or procedure in outreach unless the patient has shared it with you.",
+    "Connect donors with the caregivers they want to thank, and share the gratitude back with those caregivers."
+   ],
+   "script": "Grateful patient fundraising starts with something simple: many patients want to say thank you, and some can do it in a big way. Your job is to make that possible without ever making a patient feel targeted. Here is how good programs work. The foundation receives limited, allowed information about patients, screens it, and then filters it carefully, removing anyone who has opted out, anyone who has died and anyone with a difficult outcome. Physicians and nurses refer patients who have expressed gratitude, and those referrals are often your best leads. Then you reach out gently, usually weeks or months after discharge. Your first message thanks the patient. It does not mention their diagnosis and it does not ask for money. It invites them to learn more or to meet the team. From there, relationships grow at the patient's pace. And when a patient tells you how much a nurse or therapist meant to them, pass that back. Your caregivers deserve to hear it, and it makes them your partners.",
+   "questions": [
+    {
+     "q": "Gift officer Raj Patel sees that a high-capacity patient was discharged from the cardiac unit three days ago after bypass surgery. He wants to send a letter this week mentioning the excellent cardiac surgery team. What should he do instead?",
+     "choices": [
+      "Send the letter today so the experience is fresh",
+      "Call the patient at home to ask about recovery",
+      "Wait several weeks for recovery, and send a general thank-you that does not reference the surgery unless the patient has shared it",
+      "Ask the surgeon to bring up a gift at the follow-up appointment"
+     ],
+     "answer": 2,
+     "why": "Outreach should wait until the patient has recovered and should not reference a procedure the patient has not disclosed to the foundation. Sending it while the experience is fresh feels efficient, but it is too soon after surgery and the mention of cardiac surgery can feel intrusive."
+    },
+    {
+     "q": "At Lakeshore Health, the grateful patient program relies entirely on monthly wealth screening. Physician referrals are almost zero. What is the most useful next step?",
+     "choices": [
+      "Buy a more detailed wealth screening service",
+      "Build relationships with physicians and nurses, explain what a referral looks like, and report back when referrals lead to meaningful gifts",
+      "Require physicians to submit three referrals per quarter",
+      "Stop the screening, since it is not producing results"
+     ],
+     "answer": 1,
+     "why": "Clinician referrals identify patients who have actually expressed gratitude, and caregivers refer more when they understand the process and see the results. Mandating quotas seems decisive, but it turns physicians into reluctant salespeople and erodes the trust the program depends on."
+    },
+    {
+     "q": "A patient's daughter, Ellen Morrow, calls the foundation upset after receiving a fundraising letter two weeks after her father died in the ICU. What should the foundation do first?",
+     "choices": [
+      "Apologize sincerely, remove the family from solicitations, and review the filtering process that failed to catch the death",
+      "Explain that the letter was generated automatically",
+      "Offer to make a memorial gift in her father's name",
+      "Ask whether she would like to make a memorial gift instead"
+     ],
+     "answer": 0,
+     "why": "A sincere apology, immediate suppression and a review of the filtering process address both the family's pain and the cause. Explaining that it was automated is tempting because it is true, but it sounds like an excuse and does nothing to prevent it from happening to another family."
+    }
+   ]
+  },
+  {
+   "title": "HIPAA and fundraising: what you can and can't use",
+   "minutes": 13,
+   "body": "The HIPAA Privacy Rule governs how hospitals and other covered entities use protected health information, and it includes specific provisions for fundraising. Every healthcare fundraiser should understand them well enough to know when to ask the privacy officer. This lesson covers principles; your organization's privacy policies and counsel have the final word.\n\nWhat you may use without patient authorization. A covered entity may use, or disclose to an institutionally related foundation or a business associate, a limited set of information for its own fundraising:\n- Demographic information: name, address and other contact information, age, gender and date of birth.\n- Dates of health care provided to the patient.\n- Department of service, such as cardiology, oncology or orthopedics.\n- Treating physician.\n- Outcome information, used mainly to screen out patients who died or had a poor outcome.\n- Health insurance status.\n\nWhat you may not use without authorization. Diagnosis, nature of services, treatment details and other clinical information are off-limits for fundraising unless the patient has signed a written authorization. Department of service is allowed, but you should not infer and state a diagnosis from it. Knowing that a patient was seen in oncology does not permit a letter that says \"As someone who has battled cancer.\"\n\nThe opt-out. Every fundraising communication to a patient must include a clear and conspicuous way to opt out of future fundraising communications, and the method must not be burdensome. A toll-free number, an email address or a prepaid reply card are common. Requiring a written letter by mail is generally considered too burdensome. Once a patient opts out, the organization must honor it. Treatment and payment cannot be conditioned on whether a patient opts out. The hospital's notice of privacy practices must also tell patients that they may be contacted for fundraising and that they can opt out.\n\nWhen patients share information themselves. If a patient tells you about their diagnosis, that conversation is part of your relationship, but be careful about recording it. Many organizations limit clinical detail in donor records, and some prohibit it. Ask your privacy officer what your database may contain.\n\nAuthorizations. If you want to use clinical information, such as featuring a patient's story in a campaign video, obtain a signed HIPAA authorization that specifies what will be used and for what purpose. Media releases alone are not always sufficient.\n\nWorked example. Valley Health Foundation planned a mailing to 2,000 patients seen in the prior year. Development officer Chris Navarro drafted a letter that read: \"Your recent treatment for breast cancer at the Valley Cancer Institute was made possible by donors like you.\" The privacy officer, Rebecca Han, flagged three problems: the letter disclosed a diagnosis the foundation should not have used; it assumed a service the patient might not consider \"treatment\"; and it had no opt-out. The revised letter read: \"Thank you for choosing Valley Health. Generous neighbors help us bring advanced care close to home. If you would like to learn more, please call me at the number below.\" At the bottom: \"If you prefer not to receive fundraising communications from Valley Health Foundation, call 1-800-555-0144 or email optout@valleyhealthfdn.org.\" Chris also confirmed the list had been filtered against prior opt-outs and deceased patients before mailing.\n\nPractical checklist:\n- Confirm the notice of privacy practices mentions fundraising.\n- Use only permitted data elements in screening and outreach.\n- Include a simple opt-out in every fundraising communication, including emails, letters and calls.\n- Suppress opt-outs across every system, including event invitations used for fundraising.\n- Get written authorization before using clinical details in stories or media.\n- Train staff and volunteers, including board members, on what they can say and share.\n\nCommon mistakes:\n- Using department of service to target a mailing in a way that reveals a diagnosis.\n- Treating an opt-out as applying only to one mailing or one channel.\n- Sharing patient names with volunteers or board members for screening without considering privacy rules.\n- Recording clinical details in donor notes because a patient mentioned them in conversation.",
+   "takeaways": [
+    "HIPAA allows limited fundraising use of demographics, dates and department of service, treating physician, outcome and insurance status.",
+    "Diagnosis and treatment details require a signed patient authorization before any fundraising use.",
+    "Every fundraising communication must include a clear, easy opt-out, and opt-outs must be honored across every channel.",
+    "When in doubt, ask your privacy officer before using any patient information."
+   ],
+   "script": "HIPAA can feel intimidating, but the fundraising rules are workable once you know them. Here is the short version. Your hospital may use a limited set of patient information for fundraising: names and contact details, age and gender, dates of service, the department where someone was seen, the treating physician, outcome information and insurance status. That is enough to identify and screen prospects. What you cannot use, without a signed authorization, is diagnosis or treatment detail. Knowing someone was seen in oncology does not mean you can write to them about their cancer. Every fundraising communication must include a clear, easy way to opt out, like a phone number or an email address. When someone opts out, honor it everywhere, in every database and mailing. And if you want to tell a patient's story, with their diagnosis, in a video or a brochure, get a written authorization first. When something feels gray, call your privacy officer. They are not there to block you. They are there to protect your patients and your hospital's trust.",
+   "questions": [
+    {
+     "q": "Development officer Mia Torres wants to send a letter to patients seen in the cardiology department, opening with \"As someone living with heart disease, you know how important our work is.\" What is the problem?",
+     "choices": [
+      "Nothing, since department of service may be used for fundraising",
+      "The letter should be sent by email rather than mail",
+      "The letter must be signed by the treating physician",
+      "It states a diagnosis inferred from department of service, which is not permitted without authorization"
+     ],
+     "answer": 3,
+     "why": "Department of service may be used to select recipients, but stating a diagnosis in the communication goes beyond the permitted information. The first choice is tempting because department of service is permitted, but using it to assert a condition crosses into clinical information the patient never authorized."
+    },
+    {
+     "q": "A hospital foundation's opt-out instructions read: \"To be removed from future mailings, send a signed letter to the Foundation Office, P.O. Box 1200.\" What should the foundation change?",
+     "choices": [
+      "Add a simple method such as a toll-free number, email address or prepaid reply card, so opting out is not burdensome",
+      "Nothing, since an opt-out is included",
+      "Remove the opt-out because the notice of privacy practices covers it",
+      "Require the patient's medical record number to process the request"
+     ],
+     "answer": 0,
+     "why": "The opt-out must be clear and not burdensome, and requiring a signed letter by mail is generally considered too difficult. Leaving it as is seems acceptable because an opt-out exists, but the rule is about how easy it is to use, not just whether it is mentioned."
+    },
+    {
+     "q": "During a cultivation lunch, patient-donor Harold Jensen tells gift officer Amy Liu in detail about his prostate cancer treatment. Amy wants to record this in the donor database so colleagues understand his motivation. What should she do?",
+     "choices": [
+      "Record full details so the next gift officer is well informed",
+      "Record nothing at all about the conversation",
+      "Follow her organization's policy on clinical information in donor records, recording his interest in the cancer program without unnecessary medical detail",
+      "Ask Harold to sign a HIPAA authorization before lunch ends"
+     ],
+     "answer": 2,
+     "why": "Following policy and recording his philanthropic interest without unnecessary clinical detail protects his privacy while keeping useful context. Recording full detail feels helpful to colleagues, but it puts sensitive health information into a fundraising database where it may be widely visible."
+    }
+   ]
+  },
+  {
+   "title": "Partnering with physicians and nurses as champions",
+   "minutes": 11,
+   "body": "In healthcare philanthropy, clinicians are your most credible voices. A patient who might politely decline a gift officer will often listen carefully to the surgeon who saved their life or the nurse who sat with them at 3 a.m. But clinicians are busy, often skeptical of fundraising and wary of anything that might compromise the care relationship. A good partnership respects all of that.\n\nWhat clinicians can do:\n- Identify and refer grateful patients who have expressed a wish to give back.\n- Meet with prospects to describe their work, their vision and what philanthropy would make possible.\n- Host tours of units, labs and simulation centers.\n- Thank donors personally, by note or call.\n- Help define funding priorities and price them realistically.\n\nWhat clinicians should not be asked to do:\n- Solicit their own current patients for money during clinical encounters.\n- Share clinical information with the foundation beyond what patients have authorized.\n- Promise donors better access to care in exchange for a gift.\n\nMost organizations encourage clinicians to say something like: \"I am so glad you are feeling better. If you are ever interested in learning more about what we are trying to build here, I would love to introduce you to my colleague at the foundation.\" That keeps the clinician in the role of caregiver and passes the conversation to fundraising staff.\n\nBuilding the partnership. Start with physician and nurse leaders who already care about philanthropy, such as a department chair who wants to build a program or a chief nursing officer who wants a nursing education fund. Ask what they want to accomplish before you ask them for anything. Offer a short training, usually 30 to 45 minutes, on how referrals work, what HIPAA permits and what the foundation does with a referral. Then report back. Nothing builds clinician trust faster than hearing that a patient they referred made a gift that funded something they care about.\n\nWorked example. Dr. Kwame Asante, a cardiologist at Seaside General Hospital, was polite but uninterested when the foundation first approached him. Gift officer Laura Benson asked him one question: \"If you had $1 million to improve care in your department, what would you do with it?\" He said he would create a cardiac rehabilitation program for low-income patients who could not afford existing programs. Laura worked with him to cost the program at $180,000 a year, or about $4 million to endow. Over the next year Dr. Asante referred four patients. One of them, retired engineer Marilyn Choi, toured the proposed space with him and later pledged $1.5 million to launch the program. Dr. Asante became the foundation's most active physician champion, and he now co-leads a physician philanthropy committee that trains newer clinicians.\n\nThe nursing opportunity. Nurses are often overlooked as champions. Patients and families remember nurses vividly, and many grateful patient gifts are motivated by nursing care. Nurses can refer families, speak at donor events and help define priorities such as nursing scholarships, education funds and wellness programs. Recognition programs where patients nominate nurses for awards, also create natural opportunities for families to give in honor of a caregiver.\n\nCommon mistakes:\n- Treating clinicians as a source of names rather than as partners with goals of their own.\n- Asking a physician to make an ask in the exam room.\n- Never closing the loop, so clinicians never learn what happened to their referrals.\n- Ignoring nurses, therapists and other staff who often have the strongest patient relationships.\n- Overloading the same three enthusiastic physicians until they burn out.\n\nSimple metrics help: number of clinicians trained, referrals per quarter, referrals that become visits and gifts that originated from referrals. Share these with clinical leaders so they see the partnership working.",
+   "takeaways": [
+    "Clinicians are the most credible voices in healthcare philanthropy, and their role is to refer, describe the vision and thank, not to solicit patients in clinical settings.",
+    "Start by asking clinicians what they want to accomplish, then help cost and fund it.",
+    "Train clinicians briefly on referrals and privacy, and always report back on what their referrals produced.",
+    "Include nurses and other caregivers, who often have the strongest relationships with patients and families."
+   ],
+   "script": "Your best fundraising partners in a hospital are not on the foundation staff. They are the physicians, nurses and therapists that patients trust. But they are busy, and many are wary of anything that feels like selling. So start by asking them a question instead of asking for help. If you had a million dollars, what would you do for your patients? You will be surprised how quickly a skeptical physician becomes a partner when you are helping fund their dream. Be clear about roles. Clinicians refer patients who want to give back, describe their vision to donors and say thank you. They do not ask their patients for money in the exam room, and they never trade access for gifts. A simple line works: I would love to introduce you to my colleague at the foundation. Then close the loop. Tell them what happened. And do not forget nurses. Families remember the nurse who held their hand, and nurses can be powerful, natural champions for your mission.",
+   "questions": [
+    {
+     "q": "Dr. Helen Brooks, an oncologist, tells the foundation she would like to help but is uncomfortable \"asking patients for money.\" What is the best response from the gift officer?",
+     "choices": [
+      "Explain that most physicians get comfortable after a few asks",
+      "Assure her she will not be asked to solicit patients; her role is to refer interested patients and share her vision, while foundation staff handle any ask",
+      "Suggest she include a giving envelope with her discharge paperwork",
+      "Thank her and stop involving her since she is not comfortable"
+     ],
+     "answer": 1,
+     "why": "Physicians should not solicit their own patients, and clarifying the referral and vision role addresses her concern while keeping her engaged. Telling her she will get used to asking is tempting, but it pushes her toward a role that can compromise the care relationship."
+    },
+    {
+     "q": "A foundation receives about 40 physician referrals a year but has never told physicians what happened to them. Referrals are declining. What should the foundation do?",
+     "choices": [
+      "Offer physicians a gift card for each referral",
+      "Ask department chairs to require referrals",
+      "Send physicians a list of every patient who donated and how much",
+      "Close the loop with referring clinicians, sharing appropriate updates such as a visit, a gift or the program it funded, within donor confidentiality limits"
+     ],
+     "answer": 3,
+     "why": "Clinicians keep referring when they see their referrals matter, and appropriate updates respect donor confidentiality while building trust. Sending a full donor list seems transparent, but it shares confidential giving information far beyond what any referring physician needs."
+    },
+    {
+     "q": "A family wants to thank nurse Carla Ruiz, who cared for their mother in hospice. They ask the foundation how to do something meaningful. What is the best suggestion?",
+     "choices": [
+      "Invite a gift in Carla's honor to a nursing education or recognition fund, and make sure Carla and her manager learn of the tribute",
+      "Suggest they give Carla a cash gift directly",
+      "Recommend they give to the general fund since it is most flexible",
+      "Explain that gifts cannot be made in honor of staff"
+     ],
+     "answer": 0,
+     "why": "A tribute gift to a nursing fund honors Carla, supports her profession and lets her know her care mattered. A direct cash gift may seem personal, but most hospitals restrict staff from accepting cash gifts from patients and families."
+    }
+   ]
+  },
+  {
+   "title": "Funding clinical priorities and naming",
+   "minutes": 12,
+   "body": "Hospital fundraising priorities fall into a few families, and each has its own economics, donor appeal and pitfalls. Knowing the differences helps you match donors to opportunities and avoid promises that create problems later.\n\nEquipment. Imaging machines, surgical robots, monitors and specialty beds are concrete and easy for donors to understand. A community hospital might seek $1.2 million for a new MRI. Pitfalls: equipment depreciates and becomes obsolete in seven to ten years, so naming a machine is short-lived; some equipment would be purchased anyway through the capital budget, raising questions about whether the gift is truly additive. Be honest about whether philanthropy accelerates a purchase or simply substitutes for hospital funds.\n\nFacilities and centers. Cancer centers, emergency departments, heart institutes and birthing units are common campaign anchors. They offer prominent naming opportunities but require realistic costs, including construction, equipment and operating plans. Philanthropy usually covers a portion of the project, often 15 to 40 percent, with the rest from debt, operations or other sources. Tell donors that plainly.\n\nResearch. At academic medical centers and some large community hospitals, research gifts support pilot studies, lab equipment, research staff and clinical trials. Donors are motivated by hope for cures. Pitfalls: research timelines are long, outcomes are uncertain and indirect cost rules may apply. Do not promise breakthroughs. Promise rigorous work and regular updates.\n\nNursing and workforce endowments. Nursing scholarships, residency programs, continuing education and wellness funds address real workforce needs and appeal strongly to grateful families. A $250,000 endowment might produce about $10,000 to $12,500 a year at a typical payout rate, enough for several certification scholarships each year. Smaller endowments make these accessible to many donors.\n\nNaming policies. Every foundation should have a written naming policy approved by its board. Key elements:\n- Minimum gift levels for each named space or fund, usually tied to a percentage of project cost (commonly 25 to 50 percent for buildings) or to the amount needed to sustain an endowed fund.\n- Duration. Many policies name spaces for the useful life of the facility or a set number of years, and equipment for its service life.\n- Approval. Names are approved by the board or a naming committee, with due diligence on the donor's reputation.\n- Removal. A clause allowing the organization to remove a name if the donor's conduct would damage its reputation, or if the pledge is not paid.\n- Payment. Naming typically takes effect when a significant portion of the pledge is paid, or as stated in the gift agreement.\n\nWorked example. Granite Falls Medical Center is building a $28 million cancer center. Its naming policy sets the building name at $7 million, or 25 percent of project cost. Retired construction executive Frank Delaney and his wife Patricia want to name the center for their late daughter. Gift officer Simone Archer presents the options: \"The building name is $7 million, payable over five years. The infusion suite is $1.5 million. A $1 million endowment for patient navigators would provide about $40,000 to $50,000 a year, in perpetuity, to help patients through treatment.\" The Delaneys choose a $2.5 million package: the infusion suite plus a $1 million navigator endowment named for their daughter. Simone drafts a gift agreement specifying the name, the duration (life of the facility), payment schedule, reporting and the removal clause. Two years later, the hospital reports to the Delaneys that the navigators served 410 patients.\n\nCommon mistakes:\n- Naming spaces below policy minimums for a favored donor, which undermines every future negotiation.\n- Selling naming of equipment as permanent.\n- Failing to disclose that the hospital will cover part of a project, so donors believe they paid for everything.\n- Promising research outcomes or timelines.\n- Forgetting operating costs, so a donated program has no staff after the first year.",
+   "takeaways": [
+    "Equipment, facilities, research and nursing endowments each have different economics, appeal and pitfalls, so match donors accordingly.",
+    "Be honest about whether a gift is additive and what share of a project philanthropy covers.",
+    "A board-approved naming policy should set minimums, duration, approval, payment terms and a removal clause.",
+    "Put naming terms, payment schedules and reporting commitments in a written gift agreement."
+   ],
+   "script": "Hospital priorities come in a few families. Equipment is concrete and appealing, but it ages, so names on machines should last only as long as the machine does. Buildings and centers are campaign anchors, but philanthropy usually covers only part of the cost, and donors deserve to know that. Research inspires hope, but it moves slowly and outcomes are uncertain, so promise good work and honest updates, not cures. And nursing endowments are some of the most meaningful gifts you can offer grateful families, because they keep supporting caregivers every year. Whatever the priority, protect your naming policy. Set minimum levels, often tied to a share of project cost. Spell out how long a name lasts, who approves it and when it can be removed. Then hold to it, even for your favorite donor, because one exception becomes every donor's starting point. Put it all in a written gift agreement. Clear terms protect your donor, your hospital and the next gift officer who inherits the relationship.",
+   "questions": [
+    {
+     "q": "A donor offers $300,000 to name a new MRI machine \"in perpetuity\" for his late wife. The machine's expected service life is eight years. What should the gift officer propose?",
+     "choices": [
+      "Accept the perpetual naming to honor his wife",
+      "Decline because equipment cannot be named",
+      "Explain that equipment names last for the machine's service life, and offer an option such as an endowed fund or a named space for a lasting tribute",
+      "Name the MRI suite permanently at the $300,000 level"
+     ],
+     "answer": 2,
+     "why": "Equipment is replaced, so its name should match its service life, and offering an endowed fund or space gives the donor a lasting tribute. Accepting perpetual naming is tempting out of compassion, but it creates a promise the hospital cannot keep when the machine is retired."
+    },
+    {
+     "q": "A $20 million emergency department expansion will be funded by $8 million in philanthropy and $12 million in hospital bonds. A campaign brochure says \"Your gifts will build our new emergency department.\" What should the foundation adjust?",
+     "choices": [
+      "Nothing, since donors will help build it",
+      "Remove any mention of the emergency department",
+      "Increase the philanthropic goal to $20 million",
+      "Clarify that philanthropy is funding a significant share alongside hospital investment, so donors understand their role accurately"
+     ],
+     "answer": 3,
+     "why": "Donors should understand that their gifts fund part of the project, and clear language prevents later feelings of being misled. Leaving it as is seems harmless because it is broadly true, but it implies donors are paying for the whole project, which can surface awkwardly at dedication."
+    },
+    {
+     "q": "A board member asks the foundation to name the new pediatric wing for a longtime friend who has pledged $500,000. The naming policy sets the minimum at $2 million. What should the foundation president do?",
+     "choices": [
+      "Uphold the policy, explain it to the board member, and offer the friend naming options consistent with a $500,000 gift",
+      "Make an exception because the board member is influential",
+      "Name the wing temporarily until the friend can give more",
+      "Ask the board to lower the minimum to $500,000"
+     ],
+     "answer": 0,
+     "why": "Consistent naming policy protects the value of future naming opportunities and fairness to other donors, and a $500,000 gift can still carry meaningful recognition. Making an exception feels like good board relations, but it sets a precedent every future donor will cite."
+    }
+   ]
+  },
+  {
+   "title": "Ethics at the bedside",
+   "minutes": 12,
+   "body": "Healthcare fundraising often happens close to fear, pain and grief. Patients and families may be grateful, but they can also be vulnerable, exhausted or confused. Ethics in this setting means paying attention not just to whether a gift is legal, but to whether it is freely given, well timed and in the donor's genuine interest.\n\nTiming. A good rule is that clinical care always comes first and fundraising never interrupts it. Do not approach patients during acute treatment, in the emergency department, or in the first days after a frightening diagnosis. Wait for recovery or a stable phase, and let the patient or family initiate if possible. When a patient is in long-term treatment, such as chemotherapy, let the care team advise whether a conversation would be welcome.\n\nSome patients want to give while still in the hospital, often out of gratitude or a sense of mortality. You can accept a gift offered freely, but slow down large commitments. Sample language: \"That is incredibly generous, and I want to make sure we honor it properly. Would it be all right if we talked again in a few weeks, once you are home, and perhaps included your family or advisor?\"\n\nVulnerable patients. Be especially careful with patients who are elderly and living alone, have cognitive impairment, are on medications that affect judgment, or are in end-of-life care. Warning signs include confusion about details, inconsistent statements, large gifts disproportionate to past giving, or pressure from someone else. If you see warning signs, involve a supervisor and encourage the donor to consult their own attorney or financial advisor. For planned gifts and large outright gifts, many foundations require the donor's independent advisor to be involved.\n\nFamily dynamics. Families are often affected by a patient's gift, especially planned gifts. Adult children may feel a gift reduces their inheritance or was made under undue influence. You cannot control a family, but you can reduce risk: encourage donors to discuss significant gifts with family members, document that the donor initiated the gift, involve independent advisors and avoid being the only person in the room for major decisions.\n\nWhen a patient dies. After a death, families may want to give in memory, or they may be angry with the hospital. Pause all routine solicitations, respond to memorial inquiries warmly, and never approach a grieving family with an ask in the weeks after a loss.\n\nGifts to individuals. Patients sometimes want to give money or valuable items directly to a physician or nurse. Most hospitals restrict staff from accepting such gifts. Redirect them: \"Dr. Kim would be so touched. Hospital policy does not allow staff to accept personal gifts, but we can create a tribute in her honor that supports her department.\"\n\nWorked example. Eighty-seven-year-old Dorothy Fairbanks, recently widowed and recovering from a stroke at Brookhaven Hospital, told a volunteer she wanted to leave her house to the hospital. The volunteer passed this to gift officer Michael Tran. Michael visited Dorothy after she returned home and noticed she struggled to recall her daughter's name. He did not draft any documents. He thanked her, told his director, and suggested she talk with her own attorney and her daughter. Two months later Dorothy's attorney called; Dorothy had decided to include a $100,000 bequest in her will after discussing it with her daughter, who supported the gift. Michael's restraint protected Dorothy, her family and the hospital's reputation.\n\nCommon mistakes:\n- Accepting a large, unexpected commitment from a hospitalized patient without pause.\n- Drafting estate documents for a donor or recommending a specific attorney who has ties to the foundation.\n- Ignoring family members or treating them as obstacles.\n- Letting a physician's relationship with a patient be used to pressure a gift.\n- Recording only the gift, not how it originated, so the organization cannot later show it was voluntary.\n\nThe test is simple: if the donor's family, the press or a judge examined how this gift came about, would they see respect, patience and the donor's own wishes?",
+   "takeaways": [
+    "Clinical care comes first, so do not approach patients during acute treatment and wait for recovery or a stable phase.",
+    "Slow down large commitments from patients who may be vulnerable, and encourage independent advisors and family conversations.",
+    "Redirect gifts intended for individual caregivers to tribute funds in their honor, consistent with hospital policy.",
+    "Document how a significant gift originated so you can show it was the donor's own free decision."
+   ],
+   "script": "Healthcare fundraising happens close to people's most vulnerable moments, and that asks more of us. The first rule is simple: care comes first. We never interrupt treatment, and we do not approach patients in the middle of a crisis. We wait for recovery or a stable time, and whenever possible we let the patient come to us. When someone offers a big gift from a hospital bed, gratitude is real, but so are fear and medication and exhaustion. It is fine to say, this is so generous, let's talk again when you are home, and maybe include your family or your advisor. Watch for warning signs, like confusion or pressure from someone else, and bring in your supervisor. Encourage families to be part of significant decisions. And when a patient wants to give money to a nurse or a doctor, gently redirect it into a tribute fund. Ask yourself one question every time: if someone examined how this gift happened, would they see respect and patience? If the answer is yes, you are doing this work well.",
+   "questions": [
+    {
+     "q": "While still in the hospital after heart surgery, patient George Whitman tells gift officer Nina Castillo he wants to pledge $1 million to the cardiac unit and asks her to bring the paperwork tomorrow. What should Nina do?",
+     "choices": [
+      "Bring the pledge form tomorrow before he changes his mind",
+      "Thank him warmly and suggest continuing the conversation after he is home, ideally including his family or advisor",
+      "Decline the gift since patients cannot give while hospitalized",
+      "Ask his cardiologist to confirm he is competent to sign"
+     ],
+     "answer": 1,
+     "why": "Slowing down a large commitment made during hospitalization protects both the donor and the hospital, while still honoring his gratitude. Bringing the form tomorrow is tempting because the gift seems sincere, but a signature obtained in that setting is easy to question later and may not reflect his settled wishes."
+    },
+    {
+     "q": "The adult son of a recently deceased donor calls, angry that his mother left the hospital a large bequest. He believes a foundation staff member influenced her. What is the most important thing the foundation should have done in advance?",
+     "choices": [
+      "Kept the bequest confidential from the family",
+      "Required the donor to sign a statement that her family agreed",
+      "Documented that the donor initiated the gift, encouraged her to involve her own advisor and family, and avoided staff being the sole influence on her decision",
+      "Offered the son a refund to avoid conflict"
+     ],
+     "answer": 2,
+     "why": "Documentation, independent advice and family involvement are the best protection against claims of undue influence. Requiring family agreement sounds protective, but it gives relatives a veto over the donor's own wishes, which is not the foundation's role."
+    },
+    {
+     "q": "A grateful patient hands nurse Jamal Henderson an envelope with $500 in cash as thanks for his care. Jamal brings it to the foundation. What should the foundation suggest?",
+     "choices": [
+      "Let Jamal keep it, since it was meant for him",
+      "Return the cash to the patient without explanation",
+      "Deposit it in the general fund without telling the patient",
+      "Contact the patient to thank them, explain the staff gift policy, and offer to direct the gift to a fund in Jamal's honor, such as nursing education"
+     ],
+     "answer": 3,
+     "why": "Honoring the patient's intent through a tribute gift respects both the patient's gratitude and the policy restricting gifts to staff. Depositing it quietly seems efficient, but it changes the gift's purpose without the donor's consent and denies the patient the chance to honor Jamal."
+    }
+   ]
+  }
+ ]
+}

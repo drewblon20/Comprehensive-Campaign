@@ -1,0 +1,289 @@
+{
+ "number": 24,
+ "title": "Special situations",
+ "description": "How to handle the delicate moments that test a fundraising program's judgment: deaths, divorces, diminished capacity, anonymity, controversy, and gifts that cross borders. Each lesson pairs practical steps with the policies that protect donors and your organization.",
+ "lessons": [
+  {
+   "title": "When a donor dies mid-pledge",
+   "minutes": 12,
+   "body": "Sooner or later, a donor with an open pledge will die. How your organization handles the next few months says more about its values than any stewardship report. The goal is to treat the family with grace, honor the donor's intent where possible, and resolve the pledge cleanly on your books, in roughly that order.\n\nStart with the human response. Within a day or two of learning of the death, the gift officer or leader closest to the donor should send a handwritten condolence note, and attend or send a representative to the service if appropriate. No mention of the pledge. Flag the record immediately so no appeal, event invitation, or pledge reminder goes out in the donor's name. That single step prevents the most painful mistake in this situation.\n\nThen, usually several weeks later, sort out the pledge. Four questions guide you: - What does the pledge document say? Some pledge agreements state that the commitment is binding on the donor's estate. Others say the pledge ends at death. Many say nothing. - Was there a surviving spouse or partner who co-signed or jointly made the pledge? - Does the donor's estate plan include your organization? A bequest may already cover or exceed the remaining balance. - What has the organization already committed in reliance on the pledge, such as a named fund, a hired faculty member, or a construction contract?\n\nWhether an unpaid pledge can be enforced against an estate depends on state law and the facts, including whether the organization relied on the promise. In practice, most nonprofits do not pursue estates aggressively, because the reputational cost outweighs the money. But you should know your position, and your gift acceptance policy should say who decides. Legal counsel, not the gift officer, advises on enforceability.\n\nA worked example. Walter Brennan pledged 250,000 dollars to Lakeview Conservatory over five years to endow a piano scholarship in his late wife's name. He paid 100,000 dollars before he died suddenly. His pledge agreement included a clause stating the pledge was binding on his estate. The endowed fund had already been created and announced.\n\nGift officer Celia Ramos sent a condolence note, attended the memorial, and waited five weeks. Then the conservatory's planned giving director contacted the executor, Walter's nephew David, with a short letter: \"We were honored by Walter's commitment to the Eleanor Brennan Piano Scholarship, which has already supported two students. His pledge agreement provides for the remaining 150,000 dollars to be paid from his estate. We know settling an estate takes time and are glad to work with you on whatever schedule suits the family.\"\n\nDavid replied that the estate would pay. Had he said the estate could not, the conservatory had already decided to accept that and keep the fund at its current level, with a note inviting family members to add to it if they wished. Leadership agreed that suing a grieving family over a scholarship named for the donor's wife would undermine the very legacy it honored.\n\nGift accounting matters too. Your finance office records pledges receivable. When it becomes clear a balance will not be paid, finance writes it off according to your policy. For campaign reporting, follow your campaign counting policy, which should be consistent with CASE standards, and adjust the campaign total if a counted pledge is not fulfilled.\n\nSample language for a surviving spouse who was not on the pledge: \"Ms. Larkin, there's no obligation here. Gerald's pledge was his, and what he already gave is making a real difference. If at some point you'd like to talk about continuing his support, I'd be honored, but please know that's entirely up to you.\"\n\nCommon mistakes: - Sending an automated pledge reminder after the death. Suppress the record the day you learn of it. - Raising the pledge at the funeral or in the condolence note. - Assuming the estate owes nothing, or assuming it owes everything, without reading the agreement and asking counsel. - Stripping a name off a fund because the pledge was not completed, without a policy-based decision. Your gift agreement should address what happens to naming if a pledge is not fulfilled. - Losing track of the bequest. Ask the executor whether the estate plan includes your organization; it often does, and the will may already provide more than the pledge.\n\nGoing forward, your pledge agreements should state clearly whether a pledge binds the estate and what happens to naming if it is not fulfilled. Donors appreciate clarity, and families appreciate it even more.",
+   "takeaways": [
+    "Suppress the donor's record immediately and lead with condolence, never with the pledge.",
+    "Read the pledge agreement, check for a bequest, and ask counsel before deciding whether to request payment from the estate.",
+    "Most organizations do not pursue estates aggressively, and a policy should say who decides and what happens to naming.",
+    "Future pledge agreements should state clearly whether a pledge binds the estate."
+   ],
+   "script": "When a donor dies with a pledge still open, the first thing you do has nothing to do with money. Send a handwritten note. Show up if it is appropriate. And flag the record that same day, so no reminder, appeal, or gala invitation goes out in their name.\n\nA few weeks later, look at the pledge. What does the agreement say? Did a spouse sign it too? Is your organization already in the estate plan? What did you commit to because of this pledge?\n\nWhether an estate must pay is a legal question for counsel, and it depends on state law and the paperwork. But in practice, most organizations handle these situations gently. A respectful letter to the executor, a flexible timeline, and a willingness to accept no for an answer usually protects both the relationship and the donor's legacy.\n\nThen fix the problem for next time. Make sure your pledge agreements say clearly what happens if the donor dies before the pledge is complete.",
+   "questions": [
+    {
+     "q": "Gift officer Nathan Price learns that donor Ingrid Solberg died last week with 60,000 dollars remaining on a 100,000 dollar pledge. A pledge reminder is scheduled to mail on Friday. What should he do first?",
+     "choices": [
+      "Suppress her record from all mailings, including the reminder, and send a condolence note",
+      "Let the reminder go so the estate knows the balance",
+      "Call the family to ask about the pledge",
+      "Ask finance to write off the balance immediately"
+     ],
+     "answer": 0,
+     "why": "Suppressing the record prevents a painful automated reminder, and condolence comes first. Writing off the balance right away feels considerate, but it is premature, since the pledge agreement or a bequest may resolve the balance."
+    },
+    {
+     "q": "The executor for donor Felix Amari tells the Riverside Food Bank that the estate cannot pay the 40,000 dollar remaining pledge balance because of debts. The pledge agreement says it is binding on the estate. The food bank has not spent money in reliance on the pledge. What is the best response?",
+     "choices": [
+      "Have counsel send a demand letter citing the binding clause",
+      "Ask the executor to pay half as a compromise",
+      "Accept the executor's answer graciously, thank the family for Felix's support, and have finance write off the balance under policy",
+      "Remove Felix's name from the donor wall"
+     ],
+     "answer": 2,
+     "why": "With no reliance and an estate in debt, accepting graciously protects the organization's reputation and honors the donor. A demand letter is tempting because the clause exists, but the reputational and relational cost of pressing a struggling estate far outweighs a 40,000 dollar balance."
+    },
+    {
+     "q": "Marian Okoye's husband pledged 30,000 dollars to a private school and died after paying 10,000. Marian did not sign the pledge. She calls asking whether she 'owes the rest.' What should the gift officer say?",
+     "choices": [
+      "'Yes, the pledge is a family commitment.'",
+      "'We'll need to check with our lawyers and get back to you.'",
+      "'That's something to discuss with your estate attorney.'",
+      "'No, you don't owe anything. His gift is already making a difference, and if you ever want to talk about continuing it, that's entirely your choice.'"
+     ],
+     "answer": 3,
+     "why": "Marian was not party to the pledge, and reassuring her plainly is kind and accurate. Deferring to lawyers sounds cautious, but it leaves a grieving widow worried about a debt she does not have, and it damages the relationship."
+    }
+   ]
+  },
+  {
+   "title": "Divorce and separated couples",
+   "minutes": 11,
+   "body": "Divorce changes a donor relationship in ways that are easy to get wrong. Two people who gave together now have separate finances, separate loyalties, and sometimes strong feelings about each other's involvement with your organization. Your job is to stay neutral, keep both relationships intact if both people want them, and handle the practical questions about credit, recognition, and open pledges carefully.\n\nFirst, learn about it the right way. You may hear about a separation from a mutual friend or see a court notice. Do not act on gossip. Update records only when one of the donors tells you, or when the change is clearly public and affects how you must address them. Then ask, rather than assume: \"I want to make sure we're getting things right on our end. How would you like us to address correspondence going forward?\"\n\nPractical steps once you know: - Split the household record into two individual records, linked as former spouses only if your system needs it for history. - Ask each donor separately how they want to be addressed, which mailing address to use, and whether they want to receive invitations to the same events. - Decide how historical giving credit is shown. Most organizations keep joint gifts as joint in the history and give each person soft credit or shared credit going forward, as their gift policy describes. Do not reassign past credit to one person without a clear request and a policy basis. - Brief anyone who manages events so the two are not seated together unless they have asked to be.\n\nOpen pledges need careful handling. If a joint pledge is outstanding, payment may be disrupted. Some divorce proceedings restrict either spouse from moving marital assets while the case is pending. Do not press for payment during a contested divorce. Instead, note that the pledge exists and let the donors raise it when they are ready.\n\nA worked example. Daniel and Simone Hargrove pledged 200,000 dollars over four years to Crestview Hospital Foundation for a pediatric playroom, which is to be named \"The Hargrove Family Playroom.\" After two payments of 50,000 dollars, they separated. Simone called gift officer Tara Lindgren to say she still wanted to complete the gift; Daniel had not been in touch.\n\nTara did not ask about the divorce. She said: \"Thank you for letting me know, and I'm sorry you're going through this. Your commitment to the playroom means a great deal. There's no rush on the pledge. When you're ready, we can talk about what makes sense for you.\"\n\nFour months later, Simone asked whether she could complete the remaining 100,000 dollars on her own and change the name to \"The Simone Hargrove Playroom.\" The foundation's naming policy required consent from both original pledgors to change a name tied to a joint gift. Tara and her vice president met with Simone and explained this. Simone agreed to keep the family name, which she said honored her children, and the foundation added a recognition line acknowledging her completion of the gift. Daniel, when contacted later by the foundation's president, was grateful the name was unchanged and made a separate 5,000 dollar gift.\n\nWhat made this work: Tara stayed neutral, never discussed one spouse with the other, and relied on a written policy rather than improvising.\n\nSample language when one spouse asks about the other: \"I really appreciate you both, and I keep each of our conversations between us. I'd be glad to talk about what you'd like to do.\"\n\nCommon mistakes: - Sending invitations to \"Mr. and Mrs.\" for months after you know about the separation. - Sharing information about one spouse's giving or plans with the other. - Taking sides, even sympathetically. \"I can't believe he did that\" ends your relationship with half the household. - Removing a joint name from a building or fund at one spouse's request without consent and a policy decision. - Forgetting estate plans. If either spouse had named your organization in a will or trust, that plan may change. Gently ask each, in time, whether they would like to update you.\n\nYour gift agreements for joint gifts should say how naming and outstanding balances are handled if a couple separates. Many organizations add a short clause about this to every named-gift agreement.",
+   "takeaways": [
+    "Act on information the donor shares, not on gossip, and ask each person how they want to be addressed.",
+    "Stay strictly neutral and never share one spouse's information or plans with the other.",
+    "Do not press for joint pledge payments during a divorce, and rely on written policy for any naming changes.",
+    "Joint gift agreements should say what happens to naming and open balances if a couple separates."
+   ],
+   "script": "When donors divorce, your organization can easily become collateral damage. A misaddressed invitation, an awkward seating chart, or one careless comment can lose you both relationships.\n\nSo here is the approach. Wait until a donor tells you, or the change is clearly public. Then ask, simply and kindly, how they would like to be addressed. Split the record. Ask each person separately about mailings and events.\n\nStay neutral. Never share what one spouse said or gave with the other. Never take sides, even when someone is clearly hurting and wants a sympathetic ear.\n\nIf there is an open joint pledge, don't push. Assets may be tied up, and emotions definitely are. Let the donor raise it.\n\nAnd when someone asks to change a name on a joint gift, rely on your policy. Usually that means both original donors need to agree. Policy protects you, and it protects them from a decision made in a hard season.",
+   "questions": [
+    {
+     "q": "At a gala, a board member tells gift officer Jordan Pike that longtime donors Ray and Elena Voss are divorcing. The couple's record still shows a joint household. What should Jordan do?",
+     "choices": [
+      "Split the record into two individual records immediately",
+      "Wait until one of the donors shares the news or it is clearly public, and then ask how they'd like to be addressed",
+      "Call Elena to confirm",
+      "Add a note to the record that the couple is divorcing"
+     ],
+     "answer": 1,
+     "why": "Acting on secondhand information risks embarrassment and intrusion; the donor's own communication should drive changes. Calling Elena to confirm seems proactive, but it tells her people are discussing her marriage and puts her on the spot."
+    },
+    {
+     "q": "Martin Cole calls the Greenfield Arts Council asking whether his ex-wife has made any gifts since their separation. What should the development director say?",
+     "choices": [
+      "Share only the total amount, without dates",
+      "Confirm she has given but not the amount",
+      "Say she has not given, if that is true",
+      "Explain that the council keeps each donor's giving confidential, and offer to talk about his own involvement"
+     ],
+     "answer": 3,
+     "why": "Each donor's giving is confidential, and even a yes-or-no answer discloses information. Sharing that she has not given seems harmless if true, but any answer reveals her private choices and could be used in a dispute."
+    },
+    {
+     "q": "After a divorce, Lydia Park asks Westmore College to rename a scholarship from 'The Lydia and Arthur Park Scholarship' to 'The Lydia Park Scholarship.' Both contributed to the original joint pledge. What should the college do?",
+     "choices": [
+      "Follow its naming policy, which typically requires consent from both original donors before changing a joint name",
+      "Rename it immediately, since Lydia asked",
+      "Refuse and end the conversation",
+      "Rename it only if Lydia makes an additional gift"
+     ],
+     "answer": 0,
+     "why": "A joint gift's name belongs to both donors, and a written policy keeps the decision fair. Renaming it immediately pleases one donor, but it removes recognition from another without consent and invites a dispute."
+    }
+   ]
+  },
+  {
+   "title": "Donors with diminished capacity and protecting vulnerable adults",
+   "minutes": 13,
+   "body": "Many of your most loyal donors are older. Some will, over time, lose the ability to make sound financial decisions. A gift accepted from a donor who did not understand what they were doing is not a gift. It can be reversed, it can harm the donor, and it can do lasting damage to your organization's reputation. Every gift officer needs to recognize the signs and know what to do.\n\nSigns that warrant caution: - Repeating the same questions or stories within a single conversation - Confusion about dates, recent events, or prior gifts (\"I've never given to you before,\" from a ten-year donor) - Offering a gift far out of proportion to past giving, without a clear reason - Inability to explain basic facts about their finances they once handled easily - A new person, sometimes a recent acquaintance, who speaks for the donor or controls access - Family members expressing concern, or a donor saying \"Don't tell my kids\"\n\nNone of these proves incapacity. People have bad days, and generous impulses are normal. But each is a reason to slow down.\n\nWhat to do when you see the signs: - Do not accept a significant gift in that meeting. Say you'd like to send information and talk again. - Encourage the donor to involve a trusted advisor, attorney, or family member. \"Gifts of this size are important decisions, and we always encourage donors to talk them over with their advisor.\" - Document what you observed factually, without diagnosis. \"Asked three times when the building opened; did not recall her 2023 gift\" is appropriate. \"Has dementia\" is not. - Tell your supervisor. Your organization should have a policy that names who reviews these situations, often the planned giving director and counsel.\n\nIf someone else holds legal authority, understand its limits. A person with a power of attorney (an agent) can make gifts on the donor's behalf only if the document authorizes gifts, and often only within limits. A court-appointed guardian or conservator typically needs court approval for gifts. Before accepting a gift signed by an agent or guardian, ask your counsel to review the authority.\n\nProtecting vulnerable adults also means watching for exploitation, whether by others or, uncomfortably, by your own organization. Every state has an adult protective services agency, and in many states certain professionals are mandated reporters. If you believe a donor is being financially exploited by someone close to them, talk to your supervisor and counsel about reporting.\n\nA worked example. Eleanor Whitcomb, 88, had given 1,000 dollars a year to the Pinecrest Animal Shelter for twenty years. During a visit, she told gift officer Ahmed Rashid she wanted to give 400,000 dollars \"now, before my nephew takes it all.\" She asked twice during the hour whether the shelter still had the \"old building on Maple,\" which had been replaced eight years earlier.\n\nAhmed did not accept the gift. He said: \"Mrs. Whitcomb, I'm so touched you'd think of the shelter this way. A gift this size deserves careful thought. Would you be comfortable talking it over with your attorney first? I'd be glad to meet with you both.\" He recorded his observations factually and told his executive director.\n\nThe shelter's counsel advised that, given the comment about her nephew, staff should discuss whether a report to adult protective services was warranted. They decided to make one. Months later, Eleanor's attorney contacted the shelter. A guardian had been appointed, the nephew's access to her accounts had ended, and Eleanor's revised estate plan, made with her attorney while she was able, included a 100,000 dollar bequest to the shelter.\n\nCommon mistakes: - Accepting a large, sudden gift because the donor \"insisted.\" - Becoming the donor's helper with banking, transportation, or bills. That blurs boundaries and invites accusations. - Being named in a donor's will personally, or accepting personal gifts. Your policy should forbid both. - Excluding family entirely. Respect a donor's privacy, but encouraging trusted advisors protects everyone. - Writing medical conclusions in the record.\n\nYour gift acceptance policy should state that significant gifts from donors whose capacity is in question require review, and that staff will encourage independent advice. Following that policy is a kindness, not an obstacle.",
+   "takeaways": [
+    "Repeated confusion, sudden outsized gifts, and controlling new companions are signals to slow down, not proof of incapacity.",
+    "Do not accept a significant gift when capacity is in doubt; encourage the donor to involve an independent advisor and tell your supervisor.",
+    "Agents under a power of attorney and guardians can make gifts only as their legal authority allows, so have counsel review it.",
+    "Watch for financial exploitation, and know your organization's process for reporting to adult protective services."
+   ],
+   "script": "This is one of the hardest situations you will face, and one of the most important to get right.\n\nSome of your most loyal donors will, over time, lose the ability to make sound decisions about money. When that happens, a big gift is not generosity. It can be a mistake the donor would never have made, and it can be reversed.\n\nSo learn the signals. Repeating questions. Forgetting gifts they made. A sudden offer far beyond anything they've given before. A new friend who does all the talking.\n\nWhen you see them, slow down. Don't accept a major gift in that meeting. Encourage the donor to talk it over with their attorney or a trusted family member, and offer to meet with them together. Write down what you observed, plainly, without diagnosing anyone. Tell your supervisor.\n\nAnd if you think someone is taking advantage of a donor, talk with your leadership about reporting it. Protecting a vulnerable person is always the right call.",
+   "questions": [
+    {
+     "q": "During a visit, 91-year-old donor Harold Finch tells gift officer Bianca Reyes he wants to give 250,000 dollars today. He has given 500 dollars a year and twice asks Bianca her name. What should Bianca do?",
+     "choices": [
+      "Accept the gift, since he is clearly passionate",
+      "Thank him warmly, decline to accept it that day, suggest he discuss it with his attorney or a trusted advisor, and inform her supervisor",
+      "Accept it but hold the funds for 30 days",
+      "Call his children to ask whether he is competent"
+     ],
+     "answer": 1,
+     "why": "The signals suggest he may not fully understand the gift, so slowing down and encouraging independent advice protects him and the organization. Calling his children seems responsible but discloses his private intentions and makes a judgment about his capacity that Bianca is not qualified to make."
+    },
+    {
+     "q": "A man presents himself as donor Agnes Moore's agent under a power of attorney and wants to give 50,000 dollars from her accounts to the Lakeside Library Foundation. What should the foundation do?",
+     "choices": [
+      "Accept it, since an agent can act for her",
+      "Decline all gifts from agents",
+      "Have counsel review the power of attorney to confirm it authorizes gifts of this kind and amount",
+      "Ask Agnes to sign a thank-you note to confirm"
+     ],
+     "answer": 2,
+     "why": "An agent can make gifts only if the document permits it, often within limits, so counsel must review the authority. Simply accepting because an agent can act for her is tempting, but a power of attorney does not automatically include the power to make gifts."
+    },
+    {
+     "q": "Gift officer Marcus Fielding visits an elderly donor who has given loyally for years. A new 'friend' answers questions for her, says she wants to stop giving to charity, and asks Marcus to leave. Marcus is worried she is being exploited. What should he do?",
+     "choices": [
+      "Leave, record his observations factually, and raise his concern with his supervisor and counsel about whether to contact adult protective services",
+      "Return the next day without notice to check on her",
+      "Write in the record that the friend is stealing from her",
+      "Do nothing, since she has the right to stop giving"
+     ],
+     "answer": 0,
+     "why": "Factual documentation and an organizational decision about reporting protect a possibly vulnerable adult without overstepping. Doing nothing is tempting because donors may stop giving for any reason, but the issue here is her safety, not the lost gift."
+    }
+   ]
+  },
+  {
+   "title": "Anonymous gifts and confidentiality",
+   "minutes": 10,
+   "body": "Some donors want no public credit. Others want their name known to a few people but not printed anywhere. A few want even your own staff to know as little as possible. Honoring these wishes precisely is part of earning the next gift, and breaking them, even once, can end a relationship and become a story.\n\nAnonymity comes in degrees, so ask exactly what the donor means: - Public anonymity: no name in printed lists, donor walls, press releases, or websites, but leadership and relevant staff know. - Limited anonymity: the name may be shared with specific people, such as the scholarship recipient or the department chair, but not publicly. - Internal restriction: only a small number of staff, such as the gift officer, the gift processor, and the chief development officer, know the donor's identity. - Program or vehicle anonymity: the gift is made through a donor-advised fund or a family foundation, and the donor does not want the connection disclosed.\n\nAnonymity is never total. Your organization must still know who the donor is. You need that for gift acceptance due diligence, receipting, and the written acknowledgment the IRS requires for single gifts of 250 dollars or more. Finance and auditors will see the donor's identity. Explain this up front: \"Your name won't appear anywhere publicly, and only three people here will know it. Our finance office and auditors will see the gift record, as required, but they keep it confidential.\"\n\nPractical steps to protect an anonymous gift: - Record the anonymity preference in a dedicated field in your CRM, not just in a note, so every list pull excludes the donor's name automatically. - Put the terms in the gift agreement: what is anonymous, who may know, and whether the anonymity continues after the donor's death. - Review every honor roll, event program, and press release against the anonymity field before publication. Make this a named person's job. - Brief the program staff who will tell the gift's story, so they say \"an anonymous donor\" consistently. - For restricted internal access, use your CRM's record security settings rather than relying on discretion.\n\nA worked example. Gwen Albright gave 2 million dollars to Saint Ignatius Medical Center to fund a new infusion suite. She requested public anonymity, allowing only the foundation president, her gift officer Owen Patel, the CEO, and the gift processor to know her identity. She also asked that the suite be named \"The Hope Infusion Suite\" rather than for her.\n\nOwen wrote the terms into the gift agreement, including a provision that her anonymity would continue after her death unless her children chose otherwise. The record was marked anonymous with restricted access. At the ribbon cutting, the CEO thanked \"a generous friend who asked that the focus stay on our patients.\"\n\nTwo months later, a printer's proof of the annual report listed \"Gwen Albright, 1,000,000 dollars and above.\" The honor roll had been pulled from a gift report that ignored the anonymity flag. Because the foundation's process required the gift officer to review all donor listings before printing, Owen caught it. The foundation fixed the report query so that the anonymity field was applied to every list pull.\n\nSample language to clarify a donor's wishes: \"When you say anonymous, would it be all right for the scholarship student to know who you are, so they could write to you? Or would you prefer even they not know?\"\n\nCommon mistakes: - Treating anonymity as a note in the narrative rather than a coded field. - Telling a colleague, a board member, or a volunteer \"in confidence.\" - Hinting in public (\"a certain local business family\"). - Forgetting that anonymity may extend to the donor's spouse or business. - Not asking how long anonymity should last.\n\nConfidentiality applies beyond anonymous gifts, too. Every donor's gift amounts, plans, and conversations are confidential, and staff should never discuss specific donors outside of work.",
+   "takeaways": [
+    "Ask exactly what kind of anonymity the donor wants, because anonymity comes in degrees.",
+    "Your organization must still know and record the donor's identity for due diligence, receipts, and audits, and you should explain that up front.",
+    "Code anonymity in a CRM field, put the terms in the gift agreement, and have a named person review every public list.",
+    "All donor information is confidential, whether or not the gift is anonymous."
+   ],
+   "script": "When a donor says, 'I'd like to stay anonymous,' your next question should be: what does that mean to you?\n\nFor some donors, it means no name on the wall or in the annual report. For others, it means only two or three people inside your organization know. Some want the scholarship student to be able to thank them; others don't. Ask, and write the answer into the gift agreement, including how long the anonymity should last.\n\nBe honest about the limits. You still need to know who they are, to receipt the gift and to meet audit requirements. Tell them who will see the record and that those people keep it confidential.\n\nThen protect it with systems, not good intentions. Use a coded anonymity field in your database. Have a named person check every honor roll and program before it goes to print. Most breaches aren't malice. They're a report that missed a flag. Build the process so that doesn't happen to your donor.",
+   "questions": [
+    {
+     "q": "Retired engineer Paul Nakamura tells gift officer Ivy Chen he wants his 75,000 dollar scholarship gift to be anonymous. What should Ivy ask next?",
+     "choices": [
+      "'Would you like us to keep your gift out of our database entirely?'",
+      "'Can we still list you as a donor in a range?'",
+      "'Who, if anyone, would you be comfortable knowing, for example the scholarship recipients, and how long should this last?'",
+      "'Would you prefer to give through a donor-advised fund instead?'"
+     ],
+     "answer": 2,
+     "why": "Clarifying the degree and duration of anonymity lets Ivy honor his wishes precisely. Offering to keep the gift out of the database sounds respectful, but the organization must record the donor for receipting, due diligence, and audits."
+    },
+    {
+     "q": "The Fairhaven Youth Center's honor roll is about to print. An anonymous donor's preference is recorded only in a note in her contact reports. What is the biggest risk?",
+     "choices": [
+      "The donor might change her mind",
+      "The list pull may not exclude her name, because notes are not used to filter reports",
+      "Auditors will not see the gift",
+      "The donor will not receive a tax receipt"
+     ],
+     "answer": 1,
+     "why": "Report queries filter on coded fields, not narrative notes, so the name can easily slip into print. Worrying about receipts is tempting, but anonymity does not affect receipting; the donor still receives an acknowledgment."
+    },
+    {
+     "q": "At a staff lunch, a program director at Brightwater Hospice asks gift officer Rachel Dunn who gave the large anonymous gift for the new garden. Rachel knows the donor. What should she say?",
+     "choices": [
+      "Tell him, since he is staff",
+      "Give a hint, such as 'someone on the board'",
+      "Tell him privately after lunch",
+      "'The donor asked to stay anonymous, so I can't share that, but I'm happy to pass along any thanks.'"
+     ],
+     "answer": 3,
+     "why": "Internal colleagues outside the agreed circle are not entitled to know, and a polite, clear answer protects the donor. Telling him because he is staff is the tempting mistake; anonymity agreements often restrict internal knowledge too."
+    }
+   ]
+  },
+  {
+   "title": "Controversial donors and removing a name",
+   "minutes": 12,
+   "body": "Occasionally a donor's name becomes a liability. A business scandal, a criminal conviction, credible allegations of misconduct, or a source of wealth that the public comes to see as harmful can put your organization under pressure to return a gift, refuse a pending one, or take a name off a building. These are among the most consequential decisions a nonprofit makes. They should be made by leadership and the board, through a process decided in advance, not improvised under media pressure.\n\nPrevention starts at gift acceptance. Your gift acceptance policy should require due diligence on significant gifts and naming proposals, including a review of public records, news coverage, and sanctions lists, and it should name who decides when concerns arise. For named gifts, include a clause in the gift agreement allowing the organization to remove or modify a name if continuing it would harm the organization's reputation or mission. This is often called a morality or reputation clause. Donors rarely object when it is presented as standard.\n\nWhen concerns arise about an existing donor, a sound process looks like this: - Gather facts. Distinguish allegations from findings. A news report is not a conviction. Consult counsel. - Convene the right group. Usually a committee of senior leadership and board members, as defined in your naming policy. - Apply stated criteria. Common criteria include whether the conduct is substantially proven, whether it conflicts with the mission, whether the donor's continued recognition would harm the people you serve, and what the gift agreement allows. - Consider options short of removal. These might include pausing new recognition, declining future gifts, adding historical context, or removing the name. - Communicate with the donor or family before any public announcement, whenever possible. - Communicate clearly and briefly to the public, staff, and other donors.\n\nWhat happens to the money? Returning a gift is uncommon and can be legally complicated, especially if funds have been spent or endowed. Counsel must advise. Removing a name does not automatically require returning a gift; the gift agreement and state law govern.\n\nA worked example. In 2019, a regional businessman, Clifford Haynes, gave 3 million dollars to Ashford University to name the Haynes Center for Student Wellness. His gift agreement included a reputation clause. In 2025, Haynes pleaded guilty to federal fraud charges involving retirees' savings. Students organized a petition.\n\nAshford's naming committee met within two weeks. Counsel confirmed the guilty plea was a matter of public record and that the clause allowed removal. The committee found that the conduct, harming retirees financially, conflicted directly with the university's stated values and that the building served students in distress. The vice president for advancement called Haynes's attorney before any announcement: \"We want you to hear this from us directly. Under the terms of the gift agreement, the board has voted to remove the name from the wellness center. The gift will continue to support students as intended.\"\n\nThe public statement was three sentences and did not editorialize. The building became the Ashford Center for Student Wellness. The funds stayed in place for their purpose, as the agreement allowed.\n\nPending gifts are simpler. If due diligence reveals a serious concern before a gift is accepted, decline it politely and without detailed explanation. \"After careful review, we've decided we aren't able to accept this gift. We're grateful you thought of us.\"\n\nSample language for staff fielding donor questions: \"The board followed its naming policy and made a decision based on the facts. The gift continues to support students.\"\n\nCommon mistakes: - Reacting to the first headline. Allegations deserve investigation, not immediate action. - Making the decision at the staff level. Naming and gift return decisions belong to leadership and the board. - Letting the donor learn the outcome from the press. - Promising permanent naming in perpetuity without any exit clause. - Ignoring consistency. If you remove one name for certain conduct, you will be asked about others. Criteria applied evenly protect credibility.\n\nYou cannot predict every controversy. You can make sure your policies and agreements are ready when one arrives.",
+   "takeaways": [
+    "Due diligence at gift acceptance and a reputation clause in naming agreements prevent most crises.",
+    "Decisions about removing names or returning gifts belong to leadership and the board, following stated criteria and advice from counsel.",
+    "Distinguish allegations from established facts, and consider options short of removal.",
+    "Tell the donor or family before any public announcement, and keep the public statement brief and factual."
+   ],
+   "script": "No one wants to talk about taking a name off a building. But someday your organization may have to, and how you handle it will be remembered long after the headlines fade.\n\nThe best protection comes early. Do due diligence before accepting a major gift or naming. Put a reputation clause in every naming agreement, so the board has the authority to act if a donor's conduct later harms the mission. Present it as standard, because it is.\n\nWhen concerns arise, slow down. A news story is not a conviction. Gather facts, talk to counsel, and let the committee your policy names make the call using criteria decided in advance.\n\nIf the decision is to remove a name, tell the donor or family before the public hears it. Keep the statement short and factual. And remember that removing a name doesn't automatically mean returning the money. The agreement and the law decide that.\n\nGood process won't make this easy. It will make it fair.",
+   "questions": [
+    {
+     "q": "A news outlet reports allegations, not charges, of workplace harassment against Ronald Vance, whose name is on the Vance Gallery at the Coastal Museum of Art. Staff are calling for the name to come down tomorrow. What should the museum do?",
+     "choices": [
+      "Gather facts with counsel and refer the matter to the naming committee to apply its policy",
+      "Remove the name immediately to show leadership",
+      "Issue a statement defending Vance",
+      "Return his gift"
+     ],
+     "answer": 0,
+     "why": "Allegations deserve investigation through the established process before any decision. Immediate removal feels decisive, but acting on unproven allegations without process risks unfairness, legal exposure, and inconsistency in later cases."
+    },
+    {
+     "q": "Westlake Hospital's board voted to remove a donor's name after the donor's conviction. The gift agreement includes a reputation clause and the funds endowed a nursing fellowship. Several board members assume the hospital must return the money. What is most accurate?",
+     "choices": [
+      "The hospital must return the full gift",
+      "The hospital must return any unspent funds",
+      "Removing a name does not automatically require returning the gift; the agreement and counsel's advice govern",
+      "The hospital should transfer the funds to another charity"
+     ],
+     "answer": 2,
+     "why": "Name removal and gift return are separate questions, governed by the agreement and law. Returning unspent funds sounds like a fair compromise, but endowed funds carry legal restrictions, and nothing requires a return just because a name changes."
+    },
+    {
+     "q": "Gift officer Sofia Marquez is negotiating a 1 million dollar naming gift with a donor who balks at the reputation clause in the draft agreement. What should Sofia say?",
+     "choices": [
+      "Offer to remove the clause to close the gift",
+      "Tell the donor the clause is only for people with something to hide",
+      "Ask the donor to write his own version of the clause",
+      "Explain that the clause is standard in all of the organization's naming agreements and protects the mission and every named donor's legacy"
+     ],
+     "answer": 3,
+     "why": "Presenting the clause as a standard, protective term usually resolves concern without implying suspicion. Removing the clause to close the gift is tempting, but it leaves the organization without authority to act if problems arise."
+    }
+   ]
+  },
+  {
+   "title": "International donors and gifts from abroad: tax and compliance basics",
+   "minutes": 13,
+   "body": "Alumni, grateful patients, and supporters increasingly live outside the United States, and US donors increasingly want to support work abroad. Both situations raise tax and compliance questions that a gift officer should recognize, even though finance and counsel will handle the details.\n\nStart with the tax basics. A US income tax charitable deduction is generally available only for gifts to US charitable organizations. A donor who is not a US taxpayer usually gets no benefit from a US deduction, so what matters to them is the tax treatment in their own country. Some countries allow deductions for gifts to certain foreign charities through treaties or approved arrangements; for example, the US and Canadian tax treaty allows some cross-border deductions within limits. The donor's own tax advisor must confirm what applies.\n\nCommon structures for donors abroad: - Direct gifts to your US organization, which may or may not be deductible in the donor's country. - Gifts through an affiliated \"Friends of\" charity registered in the donor's country, which some universities and hospitals maintain. - Gifts through intermediary organizations that hold charitable status in several countries and pass funds to US charities, subject to their own review. - US citizens living abroad remain US taxpayers and can generally deduct gifts to US charities under the usual rules.\n\nCompliance obligations apply regardless of tax treatment: - Know your donor. Confirm the donor's identity and the source of funds for significant international gifts. Unusual structures, third-party payers, or pressure to move quickly are warning signs. - Sanctions screening. US organizations may not accept funds from people, entities, or countries subject to US sanctions administered by the Treasury Department's Office of Foreign Assets Control. Your finance office should screen international donors. - Higher education reporting. Colleges and universities that receive federal financial aid funds must report foreign gifts and contracts above a statutory threshold to the Department of Education. Rules and thresholds have been subject to change, so confirm current requirements with your compliance office. - Restrictions and influence. Gifts that come with conditions on research, curriculum, hiring, or access deserve careful review, especially from foreign governments or government-linked entities.\n\nPractical matters also matter. Wire fees and currency conversion can reduce the amount received; agree in advance who bears fees and which currency the pledge is denominated in. Gifts of foreign securities or real estate are complex and should go to your gift acceptance committee early.\n\nA worked example. Dr. Arjun Mehta, a Northfield University alumnus living in Singapore and not a US taxpayer, wanted to give 500,000 dollars to endow a fellowship in materials science. Gift officer Claire Donovan learned that Northfield had no affiliate in Singapore and that Arjun would receive no Singapore tax benefit for a gift to a US charity. Arjun said that was fine; he wanted to give regardless.\n\nClaire involved the gift acceptance team early. Finance screened Arjun against sanctions lists and confirmed the funds would come from his personal account at a Singapore bank. The gift agreement stated the pledge in US dollars, with Arjun covering wire fees. Because the gift exceeded the reporting threshold, Northfield's compliance office included it in the university's foreign gift report. The fellowship terms gave the university full control over selection, which avoided any concern about outside influence.\n\nSample language for a donor abroad: \"I'm not able to advise on how this gift will be treated in your country, but I'd be glad to share information about our organization that your tax advisor may need. Some donors in your region give through an affiliated charity; I can check whether that's an option.\"\n\nThe reverse situation also comes up. A US donor who wants to support your organization's work abroad should give to your US organization, which then funds the program under its own control and oversight. A US donor generally cannot deduct a gift made directly to a foreign charity, apart from limited treaty exceptions.\n\nCommon mistakes: - Promising a tax deduction to a donor abroad. - Accepting funds from a third party on the donor's behalf without understanding why. - Skipping sanctions screening because the donor is a loyal alumnus. - Forgetting currency and fee terms in a multiyear pledge. - Letting a foreign donor's conditions influence academic, clinical, or program decisions.",
+   "takeaways": [
+    "US charitable deductions generally require a gift to a US charity, and donors abroad must confirm their home-country tax treatment with their own advisor.",
+    "Screen international donors against US sanctions lists and confirm identity and source of funds for significant gifts.",
+    "Colleges and universities must report foreign gifts above a statutory threshold, so involve your compliance office.",
+    "Agree on currency and fees in advance, and review any conditions that could give a foreign donor undue influence."
+   ],
+   "script": "More of your donors live abroad than ever before, and more of your US donors care about the world beyond our borders. Here is what you need to know.\n\nFirst, tax. US charitable deductions generally require a gift to a US charity. A donor who isn't a US taxpayer usually gets no US benefit, and their own country's rules decide whether they get anything at home. Never promise a deduction. Send them to their advisor, and check whether your organization has an affiliated charity in their country.\n\nSecond, compliance. International gifts need sanctions screening and, for significant gifts, a look at who the donor is and where the money comes from. If you work at a college or university, foreign gifts above a certain size must be reported, so loop in your compliance office early.\n\nThird, the practical stuff. Set the pledge currency and decide who pays wire fees.\n\nAnd always protect your independence. A gift should support your mission, never steer it.",
+   "questions": [
+    {
+     "q": "Lucia Ferrante, an Italian citizen with no US income, asks gift officer Derek Wong whether her 100,000 dollar gift to his US hospital foundation will be tax-deductible. What should Derek say?",
+     "choices": [
+      "'Yes, all gifts to US charities are deductible.'",
+      "'I can't advise on Italian tax treatment, but I'm glad to provide information your advisor may need, and I'll check whether we have an affiliated charity in Italy.'",
+      "'No, foreign donors can never get a tax benefit.'",
+      "'It will be deductible on your US return.'"
+     ],
+     "answer": 1,
+     "why": "Derek should not give tax advice, but can support her advisor and explore affiliated structures. Saying foreign donors can never benefit is tempting because it sounds cautious, but it is inaccurate; some countries and treaties allow benefits under certain conditions."
+    },
+    {
+     "q": "A prospective donor living abroad proposes a 2 million dollar gift to Eastbrook College, with payment to come from a company in a third country that he says 'handles his affairs.' What should the gift officer do?",
+     "choices": [
+      "Accept it, since the gift is generous",
+      "Ask the donor to send the funds in several smaller wires",
+      "Refer it to the gift acceptance team for identity, source of funds, and sanctions review before accepting",
+      "Decline all gifts from abroad"
+     ],
+     "answer": 2,
+     "why": "A third-party payer in another country is a warning sign requiring due diligence and screening. Breaking the gift into smaller wires might seem to avoid problems, but it would look like an attempt to evade reporting and does not address the underlying concern."
+    },
+    {
+     "q": "US donor Graham Whitfield wants to give 50,000 dollars to support his university's field station in Kenya and asks whether he should send it directly to the Kenyan partner organization for a tax deduction. What is the best guidance?",
+     "choices": [
+      "Give to the US university, which funds the field station under its own control, so the gift is generally deductible",
+      "Send it directly to the Kenyan partner, which is equally deductible",
+      "Give it through his personal Kenyan bank account",
+      "Split it between the university and the Kenyan partner"
+     ],
+     "answer": 0,
+     "why": "Gifts to the US organization are generally deductible and keep program oversight with the university. Splitting the gift seems like a reasonable middle ground, but the portion sent directly to a foreign charity would generally not be deductible."
+    }
+   ]
+  }
+ ]
+}

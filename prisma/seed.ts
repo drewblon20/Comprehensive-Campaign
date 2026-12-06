@@ -3,7 +3,8 @@
 // Running it again replaces the demo organization; nothing else is touched.
 import { PrismaClient, type Stage } from "@prisma/client";
 import bcrypt from "bcryptjs";
-import { seedSchools } from "./seed-schools";
+import { seedReportingLines, seedSchools } from "./seed-schools";
+import { FIRST_ASK, PLANNED_GIVING, type TeamLesson } from "./seed-courses";
 
 const db = new PrismaClient();
 const DEMO_EMAIL = "demo@example.org";
@@ -151,29 +152,20 @@ async function main() {
       { orgId: org.id, title: "Giving Day 2026 kickoff", startsAt: d("2026-10-21"), status: "REPLAY", access: "PUBLIC", goal: 150000, raised: 186000 },
     ],
   });
-  const course = async (title: string, description: string, lessons: [string, string][], doneCount: number) => {
+  const course = async (title: string, description: string, lessons: TeamLesson[], doneCount: number) => {
     const c = await db.course.create({ data: { orgId: org.id, title, description } });
-    for (let i = 0; i < lessons.length; i++) {
-      const l = await db.lesson.create({ data: { courseId: c.id, title: lessons[i][0], body: lessons[i][1], sort: i } });
+    for (const [i, x] of lessons.entries()) {
+      const l = await db.lesson.create({ data: { courseId: c.id, title: x.title, body: x.body, minutes: x.minutes, takeaways: x.takeaways, sort: i } });
       if (i < doneCount) await db.lessonCompletion.create({ data: { userId: owner.id, lessonId: l.id } });
     }
   };
-  await course("Making your first ask", "Five short lessons for board members and volunteers.", [
-    ["Why people give", "People give to people they trust, for a cause they can picture. Your job is to help them picture it."],
-    ["Listening before asking", "Ask about their connection to Riverside before you talk about the campaign."],
-    ["Naming a specific amount", "Name a specific amount tied to something real: a scholarship year, a room, a semester of tutoring."],
-    ["Handling \"I need to think about it\"", "Thank them, agree on when you'll follow up, and send the case for support that day."],
-    ["Following up and saying thank you", "Thank within 48 hours, by phone if you can."],
-  ], 3);
-  await course("Talking about planned giving", "How to raise bequests and other legacy gifts with confidence.", [
-    ["Bequests in plain words", "A bequest is a gift in a will. Anyone can make one, at any amount."],
-    ["Starting the conversation", "Ask: have you ever thought about including Riverside in your plans?"],
-    ["When to bring in an advisor", "Bring in the planned giving advisor once a donor asks about specifics."],
-  ], 1);
+  await course("Making your first ask", "Five lessons for board members and volunteers: why people give, listening, naming an amount, handling hesitation and thanking.", FIRST_ASK, 3);
+  await course("Talking about planned giving", "Bequests, starting the conversation, gifts that pay income, and when to bring in an advisor.", PLANNED_GIVING, 1);
 
   await db.user.update({ where: { id: owner.id }, data: { openToTalk: true, talkTopics: "Running a first comprehensive campaign, community foundations" } });
   await seedPlatform(org.id);
   await seedSchools(db, hash, { demoOrgId: org.id, demoOwnerId: owner.id, demoOfficerId: officer.id });
+  await seedReportingLines(db, org.id);
   console.log(`Demo ready. Log in as ${DEMO_EMAIL} (owner) or board@example.org (board member), password: ${DEMO_PASSWORD}`);
 }
 

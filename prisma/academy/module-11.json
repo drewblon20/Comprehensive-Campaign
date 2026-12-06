@@ -1,0 +1,289 @@
+{
+ "number": 11,
+ "title": "Giving vehicles I: everyday and estate gifts",
+ "description": "The vehicles most gift officers should raise every week: bequests, beneficiary designations, IRA charitable distributions, appreciated securities, donor-advised funds and real estate. For each, when it fits, when it does not, who to bring in and what to say.",
+ "lessons": [
+  {
+   "title": "Bequests and will language",
+   "minutes": 12,
+   "body": "A bequest is a gift made through a will or living trust that takes effect at the donor's death. It is the most common planned gift in the country and the one most gift officers underuse, because it feels awkward to talk about death and because the gift does not show up in this year's numbers. Both reasons are weak. Bequest conversations are usually warm, and a documented bequest intention is one of the strongest predictors of a donor's lifetime giving to you.\n\nWhen to use it. Point a donor toward a bequest when you hear any of these: \"I'd love to do more, but I need to be careful with my savings\"; a donor with no children or whose children are well provided for; a long-time loyal annual donor (ten or more years of giving, any size); a donor who has just updated estate documents after a retirement, a death in the family or a move; a donor who wants to endow something but cannot part with the assets now. Loyalty matters more than gift size. Many of the largest bequests come from modest annual donors.\n\nWhen not to lead with it. Do not open with a bequest when the donor has signaled capacity and readiness for a current gift you need now, such as a building project with a fixed timeline. Lead with the current gift, and raise the bequest as a complement. Also avoid pushing a bequest at a first meeting with someone who barely knows you; it can feel like you are measuring them for a coffin.\n\nWho to bring in. The donor's own estate attorney drafts the language; you never do. Your planned giving officer or gift planner should review any language you receive, confirm the institution's exact legal name and tax ID, and handle documentation. If the donor wants a restricted bequest (a named scholarship, a specific program), loop in the program or dean early so the restriction is something you can honor for decades.\n\nKinds of bequest language. Give donors and their attorneys sample wording, kept on your website and in a one-page handout:\n- Specific: \"I give the sum of $50,000 to Lakeshore Community College Foundation, Inc., tax ID 00-0000000, Lakeshore, Ohio, for its general purposes.\"\n- Percentage of residue: \"I give ten percent of the residue of my estate to...\" Residuary gifts grow with the estate and survive inflation better than fixed sums.\n- Contingent: \"If my spouse does not survive me, I give my residuary estate to...\" This is how many donors with a spouse first provide for family.\nEncourage \"for its general purposes\" or a broad area of interest, plus a sentence that lets the board redirect the gift if the purpose becomes impossible or impractical. Narrow restrictions written twenty years before death are the main source of bequest headaches.\n\nHow to raise it. Ask about values and legacy, not death. \"Mrs. Okafor, you've supported our nursing scholarships for fifteen years. Have you ever thought about how that support might continue beyond your lifetime?\" Or, after a tour: \"A number of our alumni have included the school in their wills. Is that something you'd ever consider?\" If the answer is \"I already have,\" your response is \"Thank you. Would you be willing to tell us a little about it, so we can thank you properly and make sure we honor your wishes?\"\n\nWorked example. Harold Benning, 74, a retired machinist, has given $500 a year for 22 years to Riverbend Hospital's cardiac unit. He mentions his wife died last spring and he is \"redoing all the paperwork.\" His gift officer, Talia, asks whether he has thought about what he would like the hospital to have in his plan. Harold says his two sons are comfortable. Talia offers the hospital's sample language and suggests he talk to his attorney about a percentage of residue. Harold's attorney drafts a 20 percent residuary gift. Harold estimates his estate at about $900,000, so the expectancy is roughly $180,000. Talia records it as a documented bequest intention with the estimated value and the date, enrolls Harold in the legacy society, and keeps visiting. Campaign counting rules (follow your institution's policy, which should track CASE principles) typically count documented bequests only from donors above a set age, at an estimated value, and report them separately from outright gifts.\n\nCommon mistakes. Treating a \"yes\" as the end of the relationship; bequest donors who are stewarded are far less likely to change their wills. Accepting a verbal intention without asking for any documentation. Letting a donor write a restriction you cannot honor. Using an outdated legal name, which can cost months in probate. Forgetting that a will can be changed at any time, so a bequest is revocable and must be counted and reported that way.",
+   "takeaways": [
+    "Loyalty, not wealth, is the strongest signal that a donor is a bequest prospect.",
+    "Give donors sample language with your exact legal name and tax ID, and encourage broad purposes with a redirect clause.",
+    "Residuary percentage gifts usually outperform fixed sums and keep pace with the estate.",
+    "A bequest is revocable, so documented intentions must be stewarded and counted under your institution's conservative policy."
+   ],
+   "script": "Here is a fact that should change your Monday: most of the biggest bequests come from people who gave modestly for a long time. That loyal donor who has sent a check every December for twenty years may be your largest future gift. So ask. You do not need to say the word death. Try, \"You've supported this work for a long time. Have you thought about how that support might continue beyond your lifetime?\" Then listen. If they say they're redoing their estate plan, offer your sample language with the exact legal name and tax ID, and suggest they talk to their attorney about a percentage of the residue. Encourage broad purposes, because a narrow restriction written today can be impossible to honor in thirty years. And if someone tells you they've already included you, thank them, ask whether they'd share the details, and keep visiting. A bequest can be changed any time. Stewardship is how you keep it.",
+   "questions": [
+    {
+     "q": "Darnell, a gift officer at a community college, learns that Ruth Abernathy, 79, has given $250 a year for 18 years and has no children. Darnell's director wants him to focus on six-figure outright prospects. What should Darnell do with Ruth?",
+     "choices": [
+      "Drop Ruth from his portfolio because her annual giving is small",
+      "Raise a possible bequest with Ruth, since long loyalty and no children are strong bequest signals",
+      "Ask Ruth for a $100,000 outright gift to test her capacity",
+      "Send Ruth the planned giving brochure and wait for her to call"
+     ],
+     "answer": 1,
+     "why": "Long, consistent giving and no direct heirs are classic bequest signals, and small annual donors often leave large estate gifts. Dropping her is the tempting choice if you look only at gift size, but it ignores the best predictor of bequest giving."
+    },
+    {
+     "q": "Elena Vasquez tells her gift officer she wants to leave $200,000 in her will to fund 'scholarships for left-handed oboe students from Wyoming.' What is the best response?",
+     "choices": [
+      "Thank her and accept the language exactly as she wrote it",
+      "Draft revised will language for her and send it to her",
+      "Explore what she cares about, suggest a broader purpose with language letting the board redirect the gift if the purpose becomes impractical, and have the gift planner review it before her attorney finalizes",
+      "Tell her the restriction is impossible and decline the gift"
+     ],
+     "answer": 2,
+     "why": "Broadening the purpose and adding redirect language protects both her intent and the institution's ability to use the gift. Accepting as written is tempting because it pleases her now, but it may make the gift unusable decades later; and the gift officer should never draft will language."
+    },
+    {
+     "q": "Marcus Lee says, 'I've already put the hospital in my will.' What should his gift officer say next?",
+     "choices": [
+      "'Thank you. Would you be willing to share some details, so we can thank you properly and make sure we honor your wishes?'",
+      "'Great, then we can count you as a $1 million donor in the campaign.'",
+      "'Could you send us a copy of your entire will?'",
+      "'Thank you. We'll make a note and won't bother you about it again.'"
+     ],
+     "answer": 0,
+     "why": "A warm thank-you plus a gentle request for details opens documentation and stewardship. Demanding the whole will is tempting for documentation purposes but feels intrusive; a brief letter of intent or the relevant clause is usually enough."
+    }
+   ]
+  },
+  {
+   "title": "Beneficiary designations: retirement accounts and life insurance",
+   "minutes": 11,
+   "body": "Some of a donor's largest assets never pass through a will. Retirement accounts (IRAs, 401(k)s, 403(b)s), life insurance, annuities, and bank or brokerage accounts with payable-on-death or transfer-on-death designations go directly to whoever is named on the beneficiary form. Naming a charity on that form is often the simplest planned gift there is: no attorney, no will change, usually a one-page form from the account custodian.\n\nWhy retirement accounts are the best asset to leave to charity. Pre-tax retirement money is taxed as ordinary income when heirs withdraw it. Under current law most non-spouse heirs must empty an inherited account within ten years, often in their own peak earning years. A charity pays no income tax on the same dollars. So a donor who leaves $300,000 of IRA money to a nonprofit and $300,000 of other assets (a house or a brokerage account, which typically receive a stepped-up basis) to children gives each party more after-tax value than the reverse split. Donors find this persuasive once they hear it.\n\nWhen to use it. Look for: a donor who says \"I don't want to change my will\" or \"my attorney is expensive\"; donors with large retirement balances relative to their other assets; retired professors, physicians, teachers and public employees with 403(b) or pension-related accounts; donors who own old life insurance policies they no longer need because the mortgage is paid and children are grown; donors who want to make a gift now but keep full control of the asset during life.\n\nWhen not to use it. If the donor needs the life insurance proceeds to support a spouse or dependent, do not suggest redirecting them. If the donor is married and the account is a 401(k) or other employer plan, federal law generally requires the spouse's written consent to name anyone other than the spouse, so the conversation must include both people. And a beneficiary designation is completely revocable, so it is not the vehicle for a donor who wants to fund a named fund that must be guaranteed now.\n\nWho to bring in. The donor completes the form with their plan custodian or insurer; their financial advisor or CPA should confirm the effect on the overall plan. Your gift planner should give the donor your exact legal name, tax ID and address, and should know about partial designations (for example, \"Westbrook Land Trust, 25 percent; my children, 75 percent in equal shares\"). For donating ownership of a life insurance policy now (not just naming you as beneficiary), the gift planner must be involved, since valuation and premium issues are more complex.\n\nHow to raise it. \"Many of our donors find the easiest way to make a meaningful future gift is to name us as a beneficiary of a retirement account or life insurance policy. It's usually just a form from your plan administrator, and you can change it anytime.\" For tax-minded donors: \"If you're planning to leave something to both family and us, your advisor may tell you it's most efficient for the retirement account to come to us and the other assets to go to family. Would that be worth a conversation with them?\"\n\nWorked example. Dr. Priya Raman, 66, a recently retired pediatrician, has $1.2 million in a rollover IRA and a paid-off home. She wants to provide for her niece and support Cedar Hill Children's Clinic. Her gift officer, Owen, explains beneficiary designations and suggests she speak with her advisor. Priya names the clinic as 40 percent primary beneficiary of the IRA and her niece as 60 percent. At today's balance that is about $480,000 to the clinic. Owen sends the gift planner's one-page confirmation form, asks Priya to sign a letter of intent describing her wish to fund the clinic's adolescent mental health program, and records it as a revocable deferred commitment under the institution's counting policy. He also asks whether she would consider an annual gift now, which she makes at $10,000.\n\nCommon mistakes. Not asking donors to tell you about designations, so you learn of them only when a custodian calls. Failing to give a purpose: designations carry no instructions, so encourage a short signed letter of intent saying how the funds should be used. Forgetting spousal consent rules for employer plans. Overstating the tax picture; always say \"your advisor can confirm how this works for you.\" And assuming the designation is still in place years later without asking during stewardship visits.",
+   "takeaways": [
+    "Retirement accounts and life insurance pass by beneficiary form, not by will, so donors can make a future gift without an attorney.",
+    "Pre-tax retirement dollars are often the most tax-efficient asset to leave to charity, because heirs would pay income tax on them and a charity does not.",
+    "Ask for a short signed letter of intent so the designation comes with a purpose.",
+    "Employer plans may require spousal consent, and every designation is revocable, so steward and verify it."
+   ],
+   "script": "Some of the biggest assets your donors own will never go through their will. Retirement accounts and life insurance go to whoever is named on a beneficiary form. That gives you a remarkably easy gift to suggest: name us on the form. No lawyer required, and the donor can change it anytime. And here is the part donors love. Money in a traditional IRA is taxed as income when family members withdraw it. A charity pays no tax on it. So if someone plans to leave some money to family and some to you, the retirement account is often the smart piece to send your way, and their advisor can confirm that. Try saying, \"Many of our donors name us as a beneficiary of a retirement account. It's usually one form.\" Then ask them to sign a short letter of intent describing how they'd like the gift used, because a form carries no instructions. And keep checking in. Designations can quietly change.",
+   "questions": [
+    {
+     "q": "Glen Hartley, 70, wants to leave $200,000 to his alma mater and the rest of his estate to his daughter. His estate includes a $200,000 traditional IRA and a $200,000 taxable brokerage account. Which suggestion is most likely to give both the university and his daughter the most after-tax value?",
+     "choices": [
+      "Leave the brokerage account to the university and the IRA to his daughter",
+      "Split both accounts 50/50 between the university and his daughter",
+      "Name the university as beneficiary of the IRA and leave the brokerage account to his daughter, and confirm with his advisor",
+      "Cash out the IRA now and give the proceeds to the university"
+     ],
+     "answer": 2,
+     "why": "The charity receives IRA dollars tax-free while the daughter would owe income tax on them, and the brokerage account typically gets a stepped-up basis for heirs. A 50/50 split feels fair but leaves the daughter with taxable IRA money she did not need to inherit; cashing out now triggers income tax for Glen."
+    },
+    {
+     "q": "Teresa Wong, married, wants to name the arts center as 100 percent beneficiary of her 401(k). What should her gift officer flag?",
+     "choices": [
+      "Federal rules for employer plans generally require her spouse's written consent to name a beneficiary other than the spouse",
+      "401(k) accounts cannot name charities as beneficiaries",
+      "She must change her will first",
+      "The arts center must sign the beneficiary form"
+     ],
+     "answer": 0,
+     "why": "Employer plans like 401(k)s generally require spousal consent for a non-spouse beneficiary, so both spouses must be part of the conversation. Requiring a will change is tempting but wrong: beneficiary designations operate outside the will."
+    },
+    {
+     "q": "James Okoro names a food bank as beneficiary of a $150,000 life insurance policy. What is the most useful next step for the gift officer?",
+     "choices": [
+      "Record the $150,000 as a cash gift received this year",
+      "Ask James to transfer ownership of the policy to the food bank immediately",
+      "Do nothing until the food bank is notified by the insurer",
+      "Thank him, ask for a short signed letter of intent describing how he would like the proceeds used, and record it as a revocable deferred commitment under policy"
+     ],
+     "answer": 3,
+     "why": "A letter of intent gives the designation a purpose and supports proper recognition and counting. Recording it as cash received is tempting but wrong: the gift is revocable and has not been received."
+    }
+   ]
+  },
+  {
+   "title": "IRA qualified charitable distributions",
+   "minutes": 11,
+   "body": "A qualified charitable distribution, or QCD, is a transfer made directly from an IRA custodian to a qualified charity by an IRA owner who is age 70 and a half or older. The distribution is excluded from the donor's taxable income. Once the donor reaches the age at which required minimum distributions (RMDs) begin, a QCD counts toward that year's RMD. There is an annual per-person limit that is indexed for inflation, so always say \"an annually adjusted limit\" and have the donor confirm the current figure with their advisor or custodian.\n\nWhy donors care. A QCD lets a donor give from pre-tax money without ever reporting it as income. That benefits donors who do not itemize, which is most retirees, because they get the tax benefit through the exclusion rather than a deduction. It can also keep adjusted gross income lower, which may help with Medicare premium surcharges and the taxation of Social Security benefits. And it sidesteps limits that apply to itemized charitable deductions. For many older donors it is simply the best way to make their annual gift.\n\nWhen to use it. The signals: the donor is 70 and a half or older; they mention RMDs (\"I have to take money out of my IRA every year and I don't need it\"); they take the standard deduction; they are already giving by check from income each year; or they want to make a larger one-time gift up to the limit. Your fall appeal and year-end conversations with older donors should mention QCDs every time.\n\nWhen not to use it. A QCD cannot go to a donor-advised fund, a supporting organization, or a private foundation, so a donor who wants to fund their DAF needs a different asset. It cannot buy benefits: if the gift would include gala tickets or a dinner, the QCD should not cover that portion, because the entire distribution must be eligible for a charitable deduction. It is available only from IRAs (not directly from a 401(k) or 403(b); the donor would first roll funds to an IRA). And a donor younger than 70 and a half cannot make one, even if they have retired.\n\nWho to bring in. The donor initiates the QCD with their IRA custodian; many custodians have a form or a checkbook option. The donor's CPA should know, because the custodian's Form 1099-R does not identify the distribution as a QCD, and the donor must report it correctly on the tax return. Your gift processing team needs to know a QCD is coming, because checks from custodians often arrive with little or no donor information. Your gift planner can answer technical questions about life-income options that have special QCD rules.\n\nHow to raise it. \"Many of our donors over 70 and a half make their gift directly from their IRA. It comes out of your required distribution and isn't counted as income, which can be helpful even if you don't itemize. Your IRA custodian can send it directly to us; here's our legal name, tax ID and mailing address.\" For year-end: \"If you're planning a QCD this year, ask your custodian to send it by early December, since custodians get busy and the gift counts in the year it leaves your account.\"\n\nWorked example. Beatrice Kim, 76, gives $5,000 a year by check to Hope Street Family Services and takes the standard deduction. Her RMD this year is about $22,000, and she does not need all of it. Her gift officer, Andre, suggests she ask her advisor about a QCD. Beatrice directs her custodian to send $15,000 to Hope Street as a QCD. Her taxable income drops by $15,000 compared with taking the RMD and writing a check, and she tells Andre the $15,000 is more than she ever thought she could give. Andre's team sends an acknowledgment stating the amount and that no goods or services were provided, which she gives her CPA. Andre notes in the file to remind her each October.\n\nCommon mistakes. Telling donors under 70 and a half they can do this. Letting the donor withdraw the money and then write a check; that is a taxable distribution followed by an ordinary gift, not a QCD. Accepting a QCD for a gala table or event package. Losing the gift because the custodian's check arrived with only the IRA owner's name buried in a memo line; set up a QCD intake process. Overpromising on taxes rather than saying \"your advisor can confirm the details for you.\" ",
+   "takeaways": [
+    "QCDs are available from age 70 and a half, go directly from the IRA custodian to the charity, and count toward required minimum distributions once those begin.",
+    "They help donors who take the standard deduction, because the gift is excluded from income rather than deducted.",
+    "QCDs cannot go to donor-advised funds or supporting organizations and cannot pay for benefits such as event tickets.",
+    "Build a QCD intake process and remind older donors each fall, using an annually adjusted limit confirmed by their advisor."
+   ],
+   "script": "If you work with donors over seventy, the qualified charitable distribution should be one of your favorite tools. Once someone is seventy and a half, they can ask their IRA custodian to send money straight to your organization. It isn't counted as income, and once required distributions begin, it counts toward them. That matters most for donors who take the standard deduction, which is most retirees. Listen for, \"I have to take money out of my IRA and I don't need it.\" That's your cue. Say, \"Many of our donors make their gift directly from their IRA. Your custodian can send it straight to us.\" Then give them your legal name and tax ID. A few rules to keep straight: it can't go to a donor-advised fund, it can't pay for gala tickets, and the donor can't take the money out first and then write a check. Remind your older donors every fall, and tell your gift processing team to watch for those custodian checks.",
+   "questions": [
+    {
+     "q": "Walter Simms, 73, wants to use a QCD to pay for a $1,000 table at your annual gala, which includes dinner for eight. What should you tell him?",
+     "choices": [
+      "That's fine, since the gala is a fundraiser",
+      "A QCD can't be used to pay for benefits like a gala dinner, so the table should be paid another way; a QCD can be used for a separate gift with no benefits",
+      "He should send the QCD to his donor-advised fund first",
+      "He can use the QCD if he skips the dinner after paying"
+     ],
+     "answer": 1,
+     "why": "A QCD must be fully eligible for a charitable deduction, so it cannot buy benefits such as dinners. Calling it fine because the gala is a fundraiser is tempting, but the benefit still taints the distribution; and QCDs cannot go to DAFs at all."
+    },
+    {
+     "q": "Linda Carver, 68 and recently retired, says a friend told her to give from her IRA tax-free. What is the accurate response?",
+     "choices": [
+      "She can make a QCD now since she has retired",
+      "She can make a QCD only to a donor-advised fund",
+      "QCDs become available at 70 and a half; until then, she might consider other options with her advisor, such as appreciated securities",
+      "She should withdraw the money and give it, which works the same way"
+     ],
+     "answer": 2,
+     "why": "The QCD age threshold is 70 and a half regardless of retirement. Withdrawing and giving is the tempting workaround, but that is a taxable distribution plus an ordinary deduction, which is not the same and may not help a non-itemizer."
+    },
+    {
+     "q": "Your gift processing team receives a $12,000 check from an IRA custodian with only 'FBO R. Delgado' in the memo. What is the best practice?",
+     "choices": [
+      "Have an intake process that matches custodian checks to the donor, sends an acknowledgment to the IRA owner noting no goods or services were provided, and alerts the gift officer",
+      "Deposit it as an anonymous gift",
+      "Return it to the custodian for more information",
+      "Send the acknowledgment to the custodian"
+     ],
+     "answer": 0,
+     "why": "A QCD intake process ensures the donor is identified, properly thanked and receives the acknowledgment needed for tax reporting. Returning the check is tempting when information is missing, but it delays the gift and may push it into the wrong tax year."
+    }
+   ]
+  },
+  {
+   "title": "Gifts of appreciated securities and mutual funds",
+   "minutes": 12,
+   "body": "For donors who itemize, a gift of appreciated stock held more than one year is usually the most tax-efficient way to make a large outright gift. The donor can generally deduct the full fair market value and pays no capital gains tax on the appreciation. The charity sells the stock and pays no tax either. For a donor with low-basis shares, giving stock instead of cash is like getting a discount on the gift.\n\nHow it works in numbers. Gordon Ellis bought shares for $20,000 eleven years ago. They are worth $100,000 today. If he sells and gives the cash, he pays capital gains tax on $80,000 of gain. If he gives the shares, he avoids that tax and can generally deduct $100,000, subject to percentage-of-income limits for gifts of appreciated property, with a carryforward for any excess. His advisor will confirm the specifics, including how recent federal changes affect the value of his deduction, but the core advantage remains.\n\nWhen to use it. Signals: the donor mentions a \"big winner\" in their portfolio; they are rebalancing or want to reduce a concentrated position; they work or worked for a public company and hold company stock; they are planning a gift of five figures or more and they itemize; it is late in the year and they are thinking about taxes. Also useful for paying pledges: stock can satisfy a pledge payment.\n\nWhen not to use it. Do not suggest giving shares that have lost value. The donor should sell those, claim the loss, and give the cash. Do not suggest shares held one year or less; the deduction is generally limited to cost basis. Restricted stock or shares of closely held companies are a different gift with different rules (see the next module). And if the donor is giving a small amount and does not itemize, the extra steps may not be worth it; cash or a QCD may be simpler.\n\nTransfer mechanics. Most gifts move electronically through the DTC system from the donor's brokerage to your organization's brokerage account. Your institution should publish stock transfer instructions: your broker's name, DTC number, account number and account name, plus a contact. The steps:\n- The donor (or advisor) instructs their broker to transfer specific shares to your account.\n- The donor tells you separately, by email or a short form, what is coming, because transfers often arrive without the donor's name.\n- Your finance team identifies the gift. The gift date is generally the date the shares arrive in your account. The value for the receipt is the mean of the high and low trading prices on that date.\n- Your organization sells promptly under its investment policy.\n- The acknowledgment describes the shares (number and company) but not a dollar value; the donor and their advisor determine the deduction. Many institutions include the valuation in a separate internal gift report.\n\nMutual funds are slower. Many fund companies do not use DTC in the same way and may require a letter of authorization signed by the owner, sometimes with a medallion signature guarantee, and transfers can take several weeks. If the donor holds the fund at a brokerage, transfer is usually quick; if held directly at the fund company, start early. In December, tell donors: \"Mutual fund transfers can take three to four weeks, so please start by mid-November if you want it to count this year.\"\n\nWho to bring in. The donor's financial advisor or broker executes the transfer; the CPA confirms the deduction. Your finance office or gift processing handles receipt and sale. A gift planner helps when the donor holds many lots with different bases and wants to pick the lowest-basis shares.\n\nHow to raise it. \"Before you write a check, you might ask your advisor whether giving appreciated stock would be better for you. Many of our donors find it lets them give more at the same cost. Here are our transfer instructions.\"\n\nWorked example. In early December, Sun-Hee Park pledges $50,000 to the Ridgeview School library. Her gift officer, Mateo, asks whether she has appreciated stock. She holds shares bought for $9,000, now worth about $52,000. Mateo sends instructions and asks her to email when the transfer is initiated. The shares arrive on December 12 at a mean price that values the gift at $51,300. The school sells them the next day for $51,100. Sun-Hee is credited with $51,300 (the gift value), the library receives the sale proceeds, and her acknowledgment lists the shares.\n\nCommon mistakes. Receiving shares without knowing who sent them. Selling in a way that crediting depends on the sale price instead of the gift-date value. Writing a dollar amount for the deduction in the acknowledgment. Letting December mutual fund transfers miss the year. Recommending stock gifts without telling donors to check with their advisor.",
+   "takeaways": [
+    "Appreciated securities held more than a year are generally deductible at fair market value and avoid capital gains tax, which often makes them better than cash for itemizers.",
+    "Never suggest giving shares at a loss or held a year or less; sell losers and give cash.",
+    "Publish clear transfer instructions and ask the donor to notify you separately, because shares often arrive anonymously.",
+    "Mutual fund transfers can take weeks, so set an early year-end deadline."
+   ],
+   "script": "If a donor is about to write a big check, pause and ask one question: do you have any stock that's gone up a lot? Appreciated shares held more than a year are generally deductible at full market value, and the donor never pays capital gains on the growth. For an itemizer with low-basis stock, giving shares instead of cash can feel like a discount on their gift. Try, \"Before you write that check, it might be worth asking your advisor whether giving appreciated stock makes more sense.\" Then send your transfer instructions and ask the donor to email you when the transfer goes out, because shares often show up with no name attached. Two cautions. Never suggest giving stock that has lost value. They should sell it, take the loss, and give cash. And mutual funds can take weeks to move, so in December, get those started early. Your receipt lists the shares, not a dollar figure. The donor's advisor handles the deduction.",
+   "questions": [
+    {
+     "q": "Frank Delaney wants to give $30,000 to a land trust. He holds shares bought for $45,000 now worth $30,000, and shares bought for $8,000 now worth $30,000, both held for years. Which should his gift officer suggest he discuss with his advisor?",
+     "choices": [
+      "Give the shares that lost value, since they're worth the same today",
+      "Give the appreciated shares; separately, he could sell the losing shares to realize the loss",
+      "Sell both and give cash",
+      "Give half of each"
+     ],
+     "answer": 1,
+     "why": "Giving appreciated shares avoids capital gains on $22,000 of growth, while selling the loser lets Frank claim the loss. Giving the loser is tempting because the value is the same, but the donor would forfeit the tax loss."
+    },
+    {
+     "q": "On December 20, Aisha Monroe calls to say she just asked her fund company to transfer mutual fund shares she holds directly with them, and she wants the gift to count this year. What is the best answer?",
+     "choices": [
+      "Assure her it will count since she initiated it in December",
+      "Tell her the gift date is the day she called",
+      "Explain that the gift generally counts when the shares arrive in your account, that direct-held mutual funds can take weeks, and suggest she ask her advisor whether another asset could arrive in time",
+      "Advise her to sell the fund and give cash instead without consulting anyone"
+     ],
+     "answer": 2,
+     "why": "The gift date is generally when the shares reach the charity's account, and fund-company transfers can be slow. Assuring her it will count is the tempting reassurance, but it may be false and could cost her a deduction she was counting on."
+    },
+    {
+     "q": "Your finance office receives 400 shares from an unknown source. Two days later, alumnus Tom Reyes emails that he sent them. What should the acknowledgment to Tom contain?",
+     "choices": [
+      "The number of shares and the company name, the date received, and a statement that no goods or services were provided, without stating a deduction amount",
+      "The price at which the shares were later sold, labeled as his tax deduction",
+      "Nothing until he provides his cost basis",
+      "The value on the day he emailed"
+     ],
+     "answer": 0,
+     "why": "The acknowledgment describes the noncash property and confirms no benefits; the donor and advisor determine the deduction. Listing the sale price as the deduction is tempting but confuses the institution's sale with the donor's valuation, which is based on the gift date."
+    }
+   ]
+  },
+  {
+   "title": "Donor-advised funds: working with DAF donors and sponsors",
+   "minutes": 12,
+   "body": "A donor-advised fund is an account held by a sponsoring public charity, such as a community foundation, a national sponsor affiliated with a financial firm, or a religious or university-affiliated fund. The donor contributes assets, takes the charitable deduction in that year, and later recommends grants to charities. The legal point every gift officer must know: once assets go into a DAF, the sponsor owns and controls them. The donor advises; the sponsor decides. In practice sponsors approve nearly all appropriate recommendations, but that legal reality shapes what DAF grants can and cannot do.\n\nWhy DAFs matter. DAFs are one of the fastest growing sources of major gifts. Donors use them to bunch several years of giving into one tax year (which can help them clear itemizing thresholds), to give appreciated stock or complex assets once and then spread grants across many charities, and to involve children in philanthropy. If your prospect research does not identify DAF holders, you are missing donors.\n\nWhen to work with a DAF. Signals: a donor says \"I give through my fund\"; gifts arrive from a community foundation or a national sponsor with the donor's name in the grant letter; a donor recently sold a business or had a large bonus; a donor wants to give appreciated or complex assets but likes to decide on recipients over time. A DAF can be the right vehicle for a large current-use or endowment gift, and it can pay toward a pledge in the right circumstances.\n\nWhat DAF grants cannot do. Know these cold, and say them gently:\n- A DAF grant cannot fulfill a donor's personal legally binding pledge. If a donor signs a binding pledge and then pays it from a DAF, the sponsor is relieved of the donor's obligation, which is a prohibited benefit. Many institutions handle this by making pledge documents for DAF donors non-binding statements of intent, or by noting in the pledge that the donor anticipates recommending grants from their DAF and that the sponsor is not bound. Follow your gift planner's and counsel's guidance and the sponsor's own rules.\n- A DAF grant cannot buy benefits: no gala tickets, golf foursomes, dinners, or membership benefits with value. The donor must pay for those separately.\n- DAF grants do not generate a second tax deduction. The donor took the deduction when they funded the DAF.\n- QCDs cannot go into a DAF.\n\nWorking with sponsors. Treat the sponsor as a partner. Make sure your organization's legal name, tax ID and address are correct in the major sponsors' databases. Grants often come with limited information; set up a process to match grants to the advising donor. Send the acknowledgment or thank-you letter to the donor, making clear it is a thank-you and not a tax receipt (the sponsor provided that when the donor contributed). Many sponsors also accept multi-year grant recommendations, which is useful for pledges.\n\nWho to bring in. The donor's financial advisor often manages DAF assets. Your gift planner helps with pledge language and complex-asset gifts routed through a DAF. Your advancement services team handles crediting: most institutions credit the sponsor as the legal donor and give soft or recognition credit to the advising donor, consistent with CASE-based counting principles.\n\nHow to raise it. \"Some of our donors prefer to give through their donor-advised fund. If that works best for you, we're glad to work with your sponsor. Would you like us to make your commitment a statement of intent, so your fund can make grants toward it?\" For benefits: \"We'd love to have you at the gala. Because a fund grant can't cover the dinner, we'll send a separate invoice for the tickets, and your fund grant can go entirely to the scholarship.\"\n\nWorked example. Nathan and Leah Brightwater sold their software company and put $2 million of stock into a DAF at a national sponsor. They want to support Pine Ridge Environmental Alliance's watershed program at $250,000 over five years. Their gift officer, Keisha, works with Pine Ridge's gift planner to draft a non-binding letter of intent stating that the Brightwaters intend to recommend grants of $50,000 a year from their fund. Each year Keisha sends a short reminder and a program report. The couple also buy a $2,500 gala table with a personal credit card, not the DAF.\n\nCommon mistakes. Sending a DAF donor a binding pledge form without discussing how it will be paid. Accepting a DAF grant for event tickets. Issuing a tax receipt to the donor for a DAF grant. Ignoring DAF holders because the checks come from a foundation name. Assuming the donor controls the money and making promises on their behalf.",
+   "takeaways": [
+    "The DAF sponsor, not the donor, legally owns and controls the funds; donors recommend grants.",
+    "DAF grants cannot pay a donor's personal legally binding pledge or buy benefits such as tickets or dinners.",
+    "Use non-binding statements of intent for DAF-funded commitments, following your gift planner's guidance and the sponsor's rules.",
+    "Thank the advising donor warmly but do not issue a second tax receipt; set up a process to match sponsor grants to donors."
+   ],
+   "script": "Donor-advised funds are now one of the biggest sources of major gifts, so let's get the rules right. When a donor puts money into a DAF, they take their tax deduction right then, and the sponsor, the community foundation or financial firm's charity, legally owns the money. The donor recommends grants. That's why a DAF grant can't pay off a donor's personal binding pledge, and it can't buy gala tickets or dinners. So when you're working with a DAF donor on a multi-year gift, talk to your gift planner about a non-binding statement of intent. And if they're coming to the gala, say, \"Because a fund grant can't cover the dinner, we'll send a separate invoice for the tickets.\" When grants arrive, match them to the advising donor and send a heartfelt thank-you, but not a tax receipt. They already got that. DAF donors are often your most strategic givers. Treat the sponsor as a partner, and you'll get more of them.",
+   "questions": [
+    {
+     "q": "Rachel and David Stern want to commit $100,000 over four years to a museum and pay it from their donor-advised fund. The museum's standard form is a legally binding pledge. What should the gift officer do?",
+     "choices": [
+      "Have them sign the binding pledge; the DAF can pay it",
+      "Tell them DAF money can't be used for multi-year gifts",
+      "Ask the sponsor to sign the binding pledge on their behalf",
+      "Work with the gift planner on a non-binding statement of intent noting they plan to recommend grants from their fund"
+     ],
+     "answer": 3,
+     "why": "A DAF grant cannot fulfill a donor's personal legally binding pledge, so a non-binding statement of intent is the common solution. Having them sign the binding pledge is tempting because it is the standard process, but it sets up a prohibited benefit."
+    },
+    {
+     "q": "A $5,000 grant arrives from a community foundation, recommended by Gloria Fenn, who has asked that it pay for her two gala tickets ($600 total value) plus a gift. What should you do?",
+     "choices": [
+      "Apply $600 to the tickets and the rest as a gift",
+      "Apply the full grant as a gift and invoice Gloria separately for the tickets, explaining that a fund grant cannot cover event benefits",
+      "Return the grant",
+      "Issue Gloria a receipt for $4,400"
+     ],
+     "answer": 1,
+     "why": "DAF grants cannot buy benefits, so the tickets must be paid personally. Splitting the grant is tempting because it seems efficient, but it gives the donor a prohibited benefit from the DAF."
+    },
+    {
+     "q": "After a $25,000 DAF grant recommended by Victor Huang, what should Victor receive from your institution?",
+     "choices": [
+      "A warm thank-you letter that makes clear it is not a tax receipt, along with recognition credit under your counting policy",
+      "A tax receipt for $25,000",
+      "Nothing, because the sponsor is the legal donor",
+      "A receipt split between Victor and the sponsor"
+     ],
+     "answer": 0,
+     "why": "Victor already received his tax receipt from the sponsor when he funded the DAF, but he deserves thanks and recognition credit. Ignoring him because the sponsor is the legal donor is the tempting technical answer, and it is a stewardship failure."
+    }
+   ]
+  },
+  {
+   "title": "Gifts of real estate: outright gifts, due diligence and gift acceptance",
+   "minutes": 13,
+   "body": "Real estate is a large share of household wealth, and for some donors it is the only asset big enough to make a transformational gift. A gift of appreciated property held more than a year can generally be deducted at fair market value (subject to percentage-of-income limits), and the donor avoids capital gains tax. But real estate is also the gift most likely to hurt an institution if accepted carelessly. Carrying costs, environmental liability and unsellable property are real risks. Your job is to recognize the opportunity and route it through a disciplined process.\n\nWhen to use it. Signals: a donor owns a vacation home, rental property, farmland or commercial building they no longer want to manage; the property has appreciated greatly and selling would trigger a large capital gains bill; the donor is downsizing, moving to a retirement community, or tired of being a landlord; heirs do not want the property. Real estate can be given outright, as a fractional interest, through a retained life estate (a later lesson), or to fund a charitable remainder trust.\n\nWhen not to use it. Be cautious or decline when the property carries a mortgage (this can create a bargain sale and other tax problems, and the charity may take on debt); when there are environmental concerns such as old gas stations, dry cleaners, agricultural chemicals or underground tanks; when the property is in a weak market and could take years to sell; when the donor expects you to hold it indefinitely or use it for a purpose you do not need; or when the donor has already signed a contract to sell to a buyer, since the gain may be taxed to the donor anyway. Never let a donor's enthusiasm or deadline push you past your process.\n\nWho to bring in. Your gift planner and the gift acceptance committee lead the review. The donor's attorney and CPA advise the donor. Your institution's counsel reviews title and deed. A real estate broker gives a marketability opinion. An environmental consultant conducts a Phase I environmental site assessment for most non-residential and many residential properties. The donor separately obtains a qualified appraisal, since gifts over $5,000 generally require one for the deduction, and the institution signs IRS Form 8283 to acknowledge receipt (not to agree with the value).\n\nDue diligence checklist.\n- Title search and title insurance; confirm the donor owns it and there are no liens.\n- Mortgage, property taxes, HOA dues, insurance and carrying cost estimate for twelve to twenty-four months.\n- Phase I environmental assessment; Phase II if anything is flagged.\n- Site visit and inspection, zoning and access issues.\n- Broker's opinion of value and time to sell.\n- Plan for who pays carrying costs until sale. Many policies ask the donor to cover them or to add a cash gift for that purpose.\n- Gift acceptance committee approval before any commitment.\n\nHow to raise it. \"Some donors tell us the property that's grown the most in value is the one they least want to manage. A gift of real estate can sometimes let you avoid the capital gains and make a much larger gift. Would you be open to our gift planner meeting with you and your advisor to look at whether it fits?\" Always add: \"We do have a review process, so it usually takes a couple of months.\"\n\nWorked example. Lorraine Mitchell, 71, owns a lakeside cabin she bought for $90,000 in 1995. A broker estimates it at $480,000. Her children live across the country and do not want it. She is considering a gift to Northlake University. Her gift officer, Ben, brings in the gift planner, who orders a title search, a Phase I assessment (which finds an old heating oil tank, removed at Lorraine's expense), and a broker's marketability opinion estimating six months to sell. Lorraine agrees to give $15,000 in cash to cover carrying costs. Her qualified appraisal comes in at $470,000. The committee approves; she deeds the cabin to the university. It sells in five months for $462,000. Northlake funds an endowed scholarship in her late husband's name, and Lorraine avoids capital gains tax on roughly $380,000 of gain. Her CPA determines her deduction.\n\nCommon mistakes. Promising acceptance before review. Skipping the environmental assessment on a \"nice house.\" Accepting property with a mortgage without counsel. Agreeing to resell to a buyer the donor already lined up. Appraising the property yourself or suggesting a value for the deduction. Forgetting carrying costs, which can quietly consume a significant share of the gift.",
+   "takeaways": [
+    "Appreciated real estate can allow a large gift while the donor avoids capital gains, but it must go through gift acceptance review first.",
+    "Due diligence includes title, debt, carrying costs, marketability and a Phase I environmental assessment.",
+    "Be cautious with mortgaged property, environmental risk, weak markets and pre-arranged sales.",
+    "The donor obtains the qualified appraisal; the institution acknowledges receipt on Form 8283 and never sets the value."
+   ],
+   "script": "Real estate can turn a modest donor into a transformational one. That vacation cabin bought decades ago for ninety thousand and worth almost half a million today? If the donor sells it, they owe capital gains. If they give it, they generally avoid that tax and can make a much larger gift. Listen for donors who are tired of managing a property, downsizing, or whose kids don't want the place. Then say, \"Would you be open to our gift planner meeting with you and your advisor to see whether a gift of the property fits?\" And here's the rule that protects your institution: never promise acceptance on the spot. Every property goes through review. Title, debt, carrying costs, how fast it will sell, and an environmental assessment, because a buried oil tank can become your problem. The donor gets their own qualified appraisal. You never set the value. Go slow, and real estate gifts can be some of your best.",
+   "questions": [
+    {
+     "q": "Harvey Bloom offers your hospital foundation a small commercial building that once housed a dry cleaner. He wants to close the gift before December 31, three weeks away. What is the best response?",
+     "choices": [
+      "Accept it now and do the environmental review afterward",
+      "Decline because commercial property is never accepted",
+      "Ask him to sell it and give the cash, without exploring other options",
+      "Thank him, explain the review process including a Phase I environmental assessment given the prior dry-cleaning use, and be clear it may not close this year"
+     ],
+     "answer": 3,
+     "why": "A prior dry-cleaning use is a known environmental red flag, and the review cannot be rushed to meet a tax deadline. Accepting now is tempting to meet his deadline, but it could expose the institution to cleanup liability far exceeding the gift."
+    },
+    {
+     "q": "Diane Foster has signed a purchase agreement to sell her rental house and now wants to give the house to a university instead. What should the gift officer flag?",
+     "choices": [
+      "Nothing; the university can simply close the sale",
+      "With a sale already contracted, the gain may still be taxed to Diane, so she should talk with her advisor and the gift planner before proceeding",
+      "The university must cancel her sale contract",
+      "She should increase the sale price first"
+     ],
+     "answer": 1,
+     "why": "A pre-arranged sale can cause the gain to be attributed to the donor, eliminating the main tax benefit, so counsel and her advisor must weigh in. Closing the sale smoothly is the tempting answer, but it may give Diane a tax result she did not expect."
+    },
+    {
+     "q": "Antonio Ruiz's appraiser values his donated farmland at $640,000. Antonio asks your gift planner to sign Form 8283. What does the institution's signature mean?",
+     "choices": [
+      "It acknowledges receipt of the property and does not confirm the appraised value",
+      "It confirms the institution agrees with the $640,000 value",
+      "It guarantees Antonio's deduction",
+      "It means the institution must keep the land at least ten years"
+     ],
+     "answer": 0,
+     "why": "The donee signature acknowledges receipt; valuation is the donor's and appraiser's responsibility. Treating the signature as agreement with the value is a common misunderstanding and could lead staff to inappropriately weigh in on valuation."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "number": 14,
+ "title": "Capital and comprehensive campaigns",
+ "description": "How to plan, run and close a capital or comprehensive campaign, from feasibility and gift tables through the quiet phase, volunteer leadership, public launch and honest counting.",
+ "lessons": [
+  {
+   "title": "Campaign readiness and the feasibility study",
+   "minutes": 12,
+   "body": "A campaign is not a fundraising strategy you announce. It is a promise you make in public, and the time to find out whether you can keep it is before anyone hears about it. Readiness work answers three questions: Do we have priorities worth funding? Do we have the donors to fund them? Do we have the people and systems to carry the load for five to eight years?\n\nStart with an honest internal assessment before you hire anyone or interview a single donor. Look at five areas.\n\n- Case: Is there an approved strategic plan, and can leadership name the three to five priorities with costs attached? \"Expand student support\" is not a priority. \"Endow 40 need-based scholarships at $100,000 each\" is.\n- Pipeline: How many prospects are rated at each gift level, and how many have been qualified by an actual visit in the last 18 months?\n- Leadership: Is the chief executive willing to spend 30 to 50 percent of their time on fundraising? Will the board give first and give at a stretch level?\n- Staffing and systems: Do you have enough gift officers to manage the top of the pyramid, and can your database count gifts, pledges and planned gifts separately?\n- Track record: What has the organization raised in each of the last five years, and what was the largest single gift?\n\nThe feasibility study is the external half. A consultant, or an internal team that donors will speak to candidly, interviews 30 to 60 of the people whose gifts will decide the campaign: top prospects, board members, past major donors and a few community leaders. Each interview runs about an hour and follows a common guide built around a short draft case statement. The interviewer is listening for four things: reaction to the priorities, perceived strength of leadership, the interviewee's own likely giving range, and names of others who should be involved.\n\nSample language for the interview: \"We are testing an idea, not asking for a gift today. If the hospital moved forward with this plan, where would it rank among your own philanthropic priorities over the next five years?\" And later: \"Campaigns like this usually need a lead gift of about 20 percent of the goal. Would you consider being in that conversation?\"\n\nWorked example. Lakeview Community College Foundation wanted to raise $12 million for a new health sciences building and scholarship endowment. Its annual fundraising had averaged $1.4 million, and its largest gift ever was $750,000. Development director Rosa Iturbe ran a study with 38 interviews. The results: strong enthusiasm for the building, lukewarm interest in endowment, and stated giving ranges that added up to between $5.8 million and $7.6 million from the interviewees. Only one person, a retired hospital executive named Gerald Okafor, signaled capacity near $2 million. The study recommended a goal of $9 million, a two-year quiet phase, and three new board members with regional business ties before launch. The foundation accepted the lower number and later exceeded it, closing at $10.3 million. Had it announced $12 million, it would have spent the final two years apologizing.\n\nHow to read study results. A useful rule of thumb is that the interviewed group should signal at least 40 to 50 percent of the proposed goal, and the top three to five prospects should signal enough to cover the lead gifts on your gift table. Stated ranges are not pledges; discount them, and weight them by how specific the person was. \"Somewhere in six figures\" is weaker than \"I could see doing $250,000 over five years.\"\n\nCommon mistakes:\n- Treating the study as a formality to confirm a number the board already likes.\n- Interviewing only friendly people, which produces inflated optimism.\n- Skipping the internal assessment, so the study reveals problems you could have fixed months earlier.\n- Ignoring \"soft\" findings, such as concerns about the CEO or past broken promises, because they are uncomfortable.\n- Failing to follow up with interviewees, who were just cultivated and now expect to hear what happened.\n\nWhen the study says \"not yet,\" that is valuable. A one- to two-year runway to strengthen the board, add a gift officer and qualify 50 more prospects can turn a failed campaign into a successful one.",
+   "takeaways": [
+    "Run an honest internal readiness assessment of case, pipeline, leadership, staffing and track record before commissioning a study.",
+    "Feasibility interviews test priorities, leadership confidence, personal giving ranges and new names, and they are cultivation in their own right.",
+    "Discount stated giving ranges and set a goal that the top prospects can realistically carry, even if it is lower than the board hoped.",
+    "A study that says not yet buys you time to fix the weaknesses that would otherwise sink the campaign in public."
+   ],
+   "script": "Before any campaign goes public, you have to answer a hard question: can we actually do this? That is what readiness and feasibility work is for. Start inside the building. Do we have funded priorities with real price tags? Do we have enough qualified prospects at the top? Will our president and board give first and lead? Then go outside. A feasibility study puts a draft case in front of thirty to sixty of the people whose gifts will decide the outcome, and it listens. How do they react to the priorities? Do they trust leadership? What range might they give? Who else should be at the table? Take what you hear seriously, including the uncomfortable parts. Discount optimism. Stated ranges are not pledges. And if the honest answer is a smaller goal or a later start, take it. A campaign that sets a credible goal and beats it builds confidence for a decade. One that overreaches spends its final years explaining itself. The study is your chance to find out privately what the world would otherwise tell you publicly.",
+   "questions": [
+    {
+     "q": "The board of Harbor Arts Center wants a $20 million campaign. The feasibility study's 45 interviewees signaled combined ranges of $6 million to $8 million, and no one indicated capacity above $1 million. The board chair says, \"People always lowball in interviews.\" What should the director of development recommend?",
+     "choices": [
+      "Launch at $20 million anyway, since campaigns build momentum and new donors emerge",
+      "Recommend a lower goal or a longer quiet phase to develop lead gift prospects before setting the number",
+      "Commission a second study with a different consultant to get a better number",
+      "Announce $20 million but tell staff privately the real target is $10 million"
+     ],
+     "answer": 1,
+     "why": "The interviewed group signaled well under half the goal and no one can anchor the top of the gift table, so the honest recommendation is a lower goal or more time to build lead prospects. Launching at $20 million on hope is tempting because momentum is real, but momentum cannot create a lead gift that the study shows does not exist."
+    },
+    {
+     "q": "During a feasibility interview, retired surgeon Dr. Amara Wells says she loves the cancer center plan but is worried the hospital CEO will leave before it is finished. How should the interviewer handle this?",
+     "choices": [
+      "Reassure her that the CEO is committed and move on to the next question",
+      "Leave it out of the report because it is one person's opinion",
+      "Record it faithfully, probe what is behind it, and include leadership confidence as a theme if others raise it",
+      "Ask her for a gift on the spot to test whether the concern is serious"
+     ],
+     "answer": 2,
+     "why": "Concerns about leadership are exactly the soft findings a study exists to surface, so the interviewer should explore and report them. Reassuring and moving on feels polite, but it suppresses information the board needs and teaches donors that their candor was not wanted."
+    },
+    {
+     "q": "Marcus Lee, a new campaign director at a private university, is asked to prepare for a feasibility study. The university has no list of costed priorities, only a strategic plan with broad themes. What should he do first?",
+     "choices": [
+      "Work with the president and provost to translate the plan into a few costed, fundable priorities for a draft case",
+      "Begin interviews using the strategic plan themes so donors can shape the priorities",
+      "Hire a consultant to write a polished case statement with photos",
+      "Skip the study and start the quiet phase with the top prospects"
+     ],
+     "answer": 0,
+     "why": "A study tests a specific draft case; without costed priorities, donors have nothing concrete to react to and their giving ranges mean little. Letting donors shape priorities sounds donor-centered, but vague themes produce vague answers and make the study far less useful."
+    }
+   ]
+  },
+  {
+   "title": "Building the gift table and testing it against the pipeline",
+   "minutes": 13,
+   "body": "A gift table, sometimes called a gift range chart, shows how many gifts of each size you need to reach a goal. It is the single most useful planning tool in a campaign because it turns an abstract number into a list of conversations. If you cannot name the people who might fill the top rows, you do not yet have a campaign.\n\nMost campaign gift tables follow a familiar shape: a lead gift of 10 to 20 percent of the goal, the top ten or so gifts accounting for about half of the total, and the top hundred or so gifts accounting for 80 to 90 percent. The bottom of the table, where many donors give smaller amounts, matters for participation and future pipeline but rarely moves the total much.\n\nHow to build one, step by step:\n- Start with the lead gift. Set it at about 15 to 20 percent of the goal for most campaigns.\n- Work down by roughly halving the gift size at each row and doubling (or a bit more) the number of gifts.\n- Keep a running cumulative total, and adjust the lower rows until the table sums to the goal.\n- Add a prospects-needed column. A common planning ratio is three to four qualified prospects for every gift at the top levels and four to five at mid levels, because not everyone says yes or gives at the level you hope.\n\nWorked example. Riverside Children's Hospital Foundation is planning a $25 million campaign. Here is its table.\n\n- 1 gift of $5,000,000; cumulative $5,000,000; prospects needed 3\n- 2 gifts of $2,500,000; cumulative $10,000,000; prospects needed 6\n- 3 gifts of $1,000,000; cumulative $13,000,000; prospects needed 10\n- 6 gifts of $500,000; cumulative $16,000,000; prospects needed 20\n- 10 gifts of $250,000; cumulative $18,500,000; prospects needed 35\n- 20 gifts of $100,000; cumulative $20,500,000; prospects needed 70\n- 40 gifts of $50,000; cumulative $22,500,000; prospects needed 140\n- 60 gifts of $25,000; cumulative $24,000,000; prospects needed 200\n- Many gifts under $25,000; cumulative $25,000,000\n\nThe top 12 gifts produce $16 million, or 64 percent of the goal. That is a typical, slightly top-heavy shape.\n\nNow test it against the pipeline. Campaign director Naomi Feld pulls every prospect with a capacity rating of $1 million or more and a qualification visit in the past two years. She finds two people who could plausibly give $5 million, four at $2.5 million and eleven at $1 million. Measured against the prospects-needed column, the top row is thin (two prospects for a row that needs three), the second row is short (four against six), and the third row is close (eleven against ten). Her conclusion is not that the goal is wrong; it is that the top of the table depends on two families. She writes in her memo: \"If neither the Harrington nor the Vasquez family makes a lead gift, the campaign needs $5 million from rows two and three that we cannot currently see. We need six to eight more qualified prospects above $1 million in the next twelve months, or a goal closer to $20 million.\"\n\nThis is the conversation the gift table is supposed to force. Ratings are capacity estimates, not inclination, so cross-check with gift officers: has this person said anything that suggests interest in this project in this window of time?\n\nUses beyond planning. A good gift table also guides solicitation. Show a sanitized version to a prospective lead donor: \"For this campaign to succeed, one family needs to step forward at $5 million. We would like you to consider being that family.\" Volunteers use it to understand why the top 50 conversations matter more than the gala.\n\nCommon mistakes:\n- Building a table that sums to the goal but has no names behind the top rows.\n- Counting the same prospect in two rows, or treating capacity ratings as commitments.\n- Making the lead gift too small, such as 5 percent of the goal, which forces the table to rely on an unrealistically large number of mid-level gifts.\n- Never updating it. Revisit the table quarterly and mark which rows are filled, in conversation, or empty.\n- Showing the full table to the board as if it were a forecast. It is a model, and your forecast is the named-prospect pipeline beside it.",
+   "takeaways": [
+    "Build the table from the top down, with a lead gift of roughly 15 to 20 percent of the goal and a cumulative total on every row.",
+    "Add a prospects-needed column using ratios of about three or four to one at the top so you can see where the pipeline is thin.",
+    "Test every top row against named, qualified prospects, and flag any row that depends on one or two families.",
+    "Update the table quarterly and use it in solicitations to show a lead donor exactly where their gift fits."
+   ],
+   "script": "Every campaign goal is really a list of conversations, and the gift table is how you see that list. Start at the top. Your lead gift should usually be fifteen to twenty percent of the goal. Then step down, roughly halving the gift size and doubling the number of gifts, until the cumulative column reaches your target. You will notice something: the top dozen gifts often deliver half the money or more. Now add one more column, prospects needed. Not everyone you ask says yes, so plan on three or four qualified prospects for each gift at the top. Then do the honest part. Pull your actual prospects, by name, and set them beside each row. Where are you thin? Is the whole campaign resting on two families? That is not a reason to panic. It is a work plan. It tells you who to qualify, who to cultivate and where the board needs to open doors. Update the table every quarter, and use it with donors too. Showing someone exactly where their gift fits is one of the most persuasive things you can do.",
+   "questions": [
+    {
+     "q": "Priya Raman is drafting a gift table for a $10 million campaign at an independent school. Her first draft has a lead gift of $500,000 and relies on 120 gifts between $25,000 and $50,000. What is the most important problem with this table?",
+     "choices": [
+      "It needs more gifts under $25,000 to show broad participation",
+      "The lead gift is too small, so the table depends on an unrealistically large number of mid-level gifts",
+      "It should start with the smallest gifts and build up to the goal",
+      "It is fine as long as the cumulative total reaches $10 million"
+     ],
+     "answer": 1,
+     "why": "A lead gift of 5 percent of the goal flattens the table and pushes the burden onto far more mid-level gifts than most schools can secure. Reaching the goal on paper is the tempting answer, but any table can be made to sum; the test is whether its shape matches how real donors give."
+    },
+    {
+     "q": "Campaign director Tom Achebe's gift table calls for two gifts of $2 million. His database shows three prospects rated at $2 million or more, but gift officers say only one has shown any interest in the campaign priorities. What should Tom conclude?",
+     "choices": [
+      "The row is covered because three prospects exceed the two gifts needed",
+      "Capacity ratings alone are enough for planning purposes at this stage",
+      "The row is at risk, and he needs to identify and qualify more prospects at that level",
+      "He should lower all gift sizes so the table matches current interest"
+     ],
+     "answer": 2,
+     "why": "Ratings measure capacity, not inclination, and planning ratios assume three or four qualified prospects per gift, so one interested prospect for two gifts is a serious gap. Counting three names against two gifts is tempting arithmetic, but it ignores both the planning ratio and what gift officers actually know."
+    },
+    {
+     "q": "A foundation board member asks campaign VP Elena Brooks for a copy of the gift table to share at a community lunch to show how close they are to the goal. What should Elena do?",
+     "choices": [
+      "Explain that the table is a planning model rather than a forecast, and offer a progress summary of actual gifts and pledges instead",
+      "Send the full table with prospect names so the board member can speak knowledgeably",
+      "Send the table but remove the prospects-needed column",
+      "Decline and say campaign information is confidential until the public launch"
+     ],
+     "answer": 0,
+     "why": "The gift table models what is needed, not what has been raised, so presenting it as progress would mislead; a summary of actual commitments answers the real question. Sending a trimmed table seems harmless, but audiences will still read it as a forecast and may draw wrong conclusions about who has given."
+    }
+   ]
+  },
+  {
+   "title": "The quiet phase and nucleus gifts",
+   "minutes": 12,
+   "body": "The quiet phase is the period, usually 18 months to three years, when the organization solicits its closest and largest donors before announcing the campaign. The goal is to secure what are often called nucleus gifts: the lead and major commitments that together typically represent 40 to 60 percent of the goal at the time of public launch. Launching with half the money in hand is not a trick. It is what makes the public goal credible.\n\nWhat happens in the quiet phase:\n- The board and campaign leadership make their own commitments first. A common expectation is 100 percent board participation, with the board as a group often providing 10 to 25 percent of the goal, depending on the organization.\n- The top 25 to 100 prospects are solicited in a deliberate order, from the top of the gift table down.\n- The case is refined based on how donors react to actual asks.\n- The goal is tested. You do not announce a number until the quiet phase tells you it is achievable.\n\nSequencing matters. Ask the largest prospects first, because their decisions set the pace and the size of everyone else's gift. If a $500,000 donor commits before the lead donor, the lead donor may anchor on that number. A sound order is: chair and campaign leadership, other board members with significant capacity, the lead gift prospects, then the next rows of the table.\n\nWorked example. Northfield Land Trust is planning a $6 million campaign to protect 2,000 acres of river frontage and build a stewardship endowment. Executive director Hal Benedetti and board chair Corinne Yates lay out a quiet phase plan.\n\nMonths 1 to 4: All 14 board members are asked personally by Corinne and Hal. Together they commit $1.1 million, including Corinne's own $300,000 pledge, which she makes first so she can say so when she asks others.\n\nMonths 3 to 10: They approach the three lead prospects. The Maddox Family Foundation commits $1.2 million after a site visit and a proposal tied to a specific parcel. A second prospect declines; a third, Ruth Sandoval, commits $500,000 instead of the $1 million hoped for.\n\nMonths 8 to 20: Twenty-two prospects at the $50,000 to $250,000 level are solicited, producing $1.05 million.\n\nBy month 20 the trust holds $3.85 million, about 64 percent of $6 million. Because the second lead prospect declined, Hal and Corinne discuss lowering the goal to $5.5 million but decide to hold at $6 million after Ruth Sandoval indicates she may add a planned gift. They launch publicly in month 22.\n\nSample language for a quiet phase ask: \"We are not announcing this campaign yet. We are coming first to the people who will determine whether it can succeed. Before we go public, we want to know that the families closest to the trust are behind it. We are hoping you will consider a commitment of $250,000 over five years to protect the Miller Creek parcel.\"\n\nConfidentiality and tone. Ask donors to keep the campaign quiet until launch, but do not make the secrecy feel conspiratorial. Most people understand that announcing a goal without the money is risky. Staff should use the phrase \"planning for a campaign\" externally rather than denying it exists.\n\nCommon mistakes:\n- Starting the quiet phase before the board has given, which undercuts every later ask.\n- Soliciting mid-level donors early because they are easier, which lowers the ceiling for the top prospects.\n- Letting the quiet phase drift on for four or five years with no launch date, which exhausts volunteers and staff.\n- Counting soft verbal interest as nucleus money. Only signed pledges and received gifts should count toward the launch threshold.\n- Announcing early because a big gift arrived. One gift does not make 50 percent.\n\nThe quiet phase is where campaigns are won. Treat its calendar as seriously as you will treat the gala.",
+   "takeaways": [
+    "The quiet phase secures nucleus gifts, typically 40 to 60 percent of the goal, before any public announcement.",
+    "Ask the board first and then solicit from the top of the gift table down so large gifts set the pace.",
+    "Count only signed pledges and received gifts toward the launch threshold, never verbal interest.",
+    "Set a target launch date and adjust the goal if the quiet phase shows the original number is not achievable."
+   ],
+   "script": "The quiet phase is where most campaigns are actually won. Before you ever announce a goal, you go privately to the people closest to your organization and secure the lead and major gifts. Most campaigns aim to have forty to sixty percent of the goal committed before launch. That is what makes the public number believable. Order matters. The board gives first, because a board that has not given cannot ask anyone else. Then you go to your largest prospects, starting at the top of the gift table, because the first big gifts set the scale for everything that follows. If you ask the easier, smaller donors first, you quietly lower the ceiling. Keep it disciplined. Count only signed pledges and gifts in hand, not warm conversations. Set a launch window and hold yourself to it, so the quiet phase does not drift for years. And let the results talk to you. If the lead gift does not come through, it is far better to adjust the goal now, in private, than to fall short in public.",
+   "questions": [
+    {
+     "q": "Six months into the quiet phase of a $15 million university campaign, gift officer Dana Whitfield has a warm prospect ready to commit $100,000 and a lead prospect not yet ready for a $3 million ask. Her supervisor wants early wins. What is the best approach?",
+     "choices": [
+      "Close the $100,000 gift immediately to build momentum and tell the lead donor about it",
+      "Hold the $100,000 prospect indefinitely until the lead gift is secured",
+      "Delay asking other mid-level prospects until the lead gift is closed, no matter how long it takes",
+      "Keep cultivating the $100,000 prospect while focusing effort on moving the lead prospect to an ask, so the top gift is not anchored by smaller ones"
+     ],
+     "answer": 3,
+     "why": "Sequencing from the top down protects the size of lead gifts, so the effort should go to readying the lead ask while keeping the mid-level donor warm. Closing the easy gift for momentum is tempting, but sharing a $100,000 figure with a $3 million prospect can anchor that donor far lower."
+    },
+    {
+     "q": "The Westbrook Symphony board has 18 members. Twelve have pledged to the quiet phase. The executive director wants to begin soliciting the three lead prospects next month. What should she do first?",
+     "choices": [
+      "Proceed, since two-thirds board participation is strong",
+      "Work with the board chair to secure commitments from the remaining six members so she can tell lead prospects the board is fully behind it",
+      "Ask the lead prospects to help persuade the remaining board members",
+      "Count the remaining board members' expected gifts and proceed"
+     ],
+     "answer": 1,
+     "why": "Lead donors often ask whether the board has given, and being able to say every board member has committed is a powerful signal. Proceeding with two-thirds seems reasonable, but it leaves a visible gap that sophisticated donors will notice."
+    },
+    {
+     "q": "At month 18 of a planned two-year quiet phase, a hospital foundation has $7 million in signed pledges against a $20 million goal, plus verbal assurances totaling another $4 million. The CEO wants to launch at the spring gala. What is the best advice?",
+     "choices": [
+      "Launch at the gala, since $11 million including verbal assurances is over half",
+      "Launch but lower the goal to $14 million to make the percentage look better",
+      "Use the next several months to convert the verbal assurances to signed pledges and reassess the goal before setting a launch date",
+      "Extend the quiet phase indefinitely until $20 million is raised"
+     ],
+     "answer": 2,
+     "why": "Only signed commitments should count toward a launch threshold, and $7 million is 35 percent, so the right move is to convert verbal interest and then reassess. Counting verbal assurances is tempting because they are probably real, but some will shrink or vanish, and that would leave a public goal on a weak base."
+    }
+   ]
+  },
+  {
+   "title": "Recruiting and running a campaign cabinet",
+   "minutes": 11,
+   "body": "A campaign cabinet is a small group of volunteer leaders, usually 8 to 15 people, who lend their credibility, their own giving and their networks to the campaign. A cabinet is not an honorary committee and not a second board. Its job is narrow: open doors, help solicit top prospects and model generosity.\n\nWho belongs on a cabinet. Look for people who meet at least two of these three tests: they have made or will make a leadership gift, they have relationships with prospects on your top 100 list, and they are respected by peers. Diversity of networks matters more than diversity of titles. A cabinet with six bank presidents may reach the same 40 people six times. Aim for coverage across industries, geography, generations and the communities your organization serves.\n\nRoles to fill:\n- Campaign chair or co-chairs: the public face and the person who asks other cabinet members to give. Choose someone whose own gift will be among the top five.\n- Division or committee chairs: leaders for segments such as major gifts, planned giving, faculty and staff, or a regional effort.\n- Members at large: connectors who will take part in prospect reviews and two to five solicitations or introductions.\n\nRecruit in person, with a written role description. Sample language from a president to a prospective chair: \"We are asking you to chair this campaign because people will follow you. That means three things: making your own commitment early and at a level that sets the pace, asking about ten of our closest friends with me or with staff, and chairing six cabinet meetings a year. It runs about three years. I know that is a real ask, and I would not make it if I did not believe you are the right person.\"\n\nRunning the cabinet. Meetings should be about prospects, not presentations. A good 90-minute agenda:\n- 10 minutes: campaign progress against the gift table.\n- 45 minutes: prospect review. Each member gets a short list of names and is asked to indicate who they know, how well, and what role they would play.\n- 20 minutes: solicitation updates. Members report on calls they are part of.\n- 15 minutes: assignments and next steps, recorded by staff.\n\nStaff do the heavy lifting: research, briefing memos, proposals, scheduling and follow-up. The volunteer's job is the relationship and the ask, not the paperwork.\n\nWorked example. St. Brendan's Preparatory School is in a $30 million campaign. Head of school Monica Farrell recruits alumnus Damon Price, class of 1988, as chair. Damon pledges $3 million before the first meeting. The cabinet has 11 members. At the second meeting, staff circulate 80 names. Members flag 52 they know. Damon takes eight solicitations personally. Over three years, cabinet members take part in 61 solicitations that produce $14.2 million, nearly half the campaign total. Separately, the 11 members give $6.8 million themselves.\n\nTwo things made it work. First, Damon gave early and visibly, so when he said \"join me,\" it meant something. Second, the director of development, Leon Abara, sent every member a one-page brief 48 hours before any visit and followed up within a day after.\n\nCommon mistakes:\n- Recruiting big names who will not give or will not ask. A famous chair who never makes a call costs you a seat.\n- Overloading meetings with updates and slides so there is no time for prospect review.\n- Assigning too many prospects per volunteer. Five to eight active assignments is plenty.\n- Letting volunteers solicit alone before they are ready. Pair them with staff until they are comfortable.\n- Failing to thank and recognize the cabinet as a group at the campaign's close.\n\nA good cabinet multiplies the reach of your staff. A poorly run one becomes a monthly lunch with no results.",
+   "takeaways": [
+    "Recruit cabinet members who give at a leadership level, know top prospects and are respected by peers, and seek breadth of networks.",
+    "Recruit in person with a written role description that states the expected gift, solicitations and meeting commitment.",
+    "Spend most of every cabinet meeting on prospect review and solicitation updates rather than presentations.",
+    "Staff prepare briefings and handle follow-up so volunteers can focus on relationships and the ask."
+   ],
+   "script": "A campaign cabinet is your multiplier. Ten or twelve respected volunteers can open doors that no gift officer can open alone. But only if you choose them well and run them well. Choose people who give generously, who know your top prospects and whom others respect. Look for different networks, not the same circle twice. Recruit them in person and be honest about the job: an early gift that sets the pace, a handful of asks, and real meeting time. Then protect their time. A cabinet meeting should mostly be about names. Who do you know? How well? Will you open the door, join the visit or make the ask? Keep presentations short. Behind the scenes, staff do everything else: the research, the briefings, the proposals, the thank-you notes. When a volunteer walks into a meeting fully prepared, with a staff partner beside them, they succeed, and they want to do it again. When they are left on their own, they quietly stop calling. Your job is to make every volunteer look good.",
+   "questions": [
+    {
+     "q": "The president of Crestview University wants to name a well-known former governor as campaign chair. The former governor has never given to the university and has said he is happy to lend his name but cannot do solicitations. What should the vice president for advancement advise?",
+     "choices": [
+      "Name him chair, since his name will attract attention and donors",
+      "Name him co-chair with a working co-chair who will give and ask",
+      "Ask him to give a lead gift first and then decide",
+      "Consider an honorary role for him, and recruit as chair someone who will make a pace-setting gift and solicit others"
+     ],
+     "answer": 3,
+     "why": "The chair must give at a leadership level and ask others, so the working role should go to someone who will do both, with an honorary title possible for the governor. A co-chair arrangement is tempting, but it splits authority and still leaves a non-giving name at the top that donors will notice."
+    },
+    {
+     "q": "Cabinet member Felicia Grant says she knows a prospect, Arthur Kim, well and wants to visit him herself next week to ask for $500,000. She has never made a solicitation. What should the gift officer do?",
+     "choices": [
+      "Thank her, prepare a briefing, and offer to join the visit or plan the ask with her in advance",
+      "Let her go alone, since she knows Arthur best",
+      "Tell her solicitations are handled only by staff",
+      "Suggest she simply invite Arthur to an event instead"
+     ],
+     "answer": 0,
+     "why": "Pairing a first-time volunteer with staff support and a clear plan respects her relationship while protecting the ask. Letting her go alone honors her enthusiasm, but an unprepared first solicitation at that level can produce a lower gift or an awkward moment that is hard to repair."
+    },
+    {
+     "q": "A health system's campaign cabinet meets monthly. Meetings open with a 40-minute clinical presentation, followed by a financial update, and usually end without assignments. Attendance is falling. What change would most improve results?",
+     "choices": [
+      "Move meetings to quarterly so members are less burdened",
+      "Add a meal and guest speaker to make meetings more appealing",
+      "Restructure meetings to center on prospect review and solicitation updates, ending with recorded assignments",
+      "Replace members who do not attend with new recruits"
+     ],
+     "answer": 2,
+     "why": "Cabinet members stay engaged when meetings use their relationships and produce clear action, so the agenda itself needs to change. Meeting less often sounds respectful of time, but fewer unproductive meetings still produce no solicitations."
+    }
+   ]
+  },
+  {
+   "title": "The public launch, momentum and closing well",
+   "minutes": 12,
+   "body": "The public phase is when the campaign becomes a story the whole community can join. A good launch does three things at once: it announces a credible goal with substantial progress already made, it introduces the priorities in human terms, and it gives everyone a way to participate.\n\nPlanning the launch. Most organizations hold a launch event plus a coordinated set of announcements: a website, a printed or digital case, a letter from the chief executive, media coverage and social posts. Announce the total raised to date alongside the goal. \"We are launching a $40 million campaign, and we are proud to say that $23 million has already been committed by 140 families\" tells people the campaign is real and invites them to join a winning effort.\n\nChoose the launch moment for maximum reach: a homecoming, an anniversary, the opening of a project funded in the quiet phase. Feature donors only with permission, and show the impact of a quiet-phase gift if you can, such as a scholar who has already benefited.\n\nMaintaining momentum through the middle. The hardest part of most campaigns is the middle third, when the lead gifts are in and the remaining money must come from many more mid-level and leadership donors. Tactics that help:\n- Interim milestones. Celebrate 50, 75 and 90 percent publicly.\n- Challenge and matching gifts. A donor offers to match new gifts of a certain size, for example $1 for every $2 from first-time leadership donors up to $1 million.\n- Priority-specific mini-campaigns, such as a six-month push to finish the nursing scholarship endowment.\n- Regular prospect reviews to refresh the pipeline, since early asks inevitably miss some people.\n- Pipeline metrics, not just dollars: number of active solicitations, proposals outstanding, and average days from proposal to decision.\n\nWorked example. Mesa Verde Food Bank launched a $9 million campaign for a new distribution center with $5.2 million committed. Eighteen months later the total stood at $6.9 million and stalled. Development director Kenji Arakawa noticed that 38 donors who gave $10,000 to $50,000 in the quiet phase had never been asked to increase their pledges and that the building's cold-storage wing remained unfunded. He worked with board member Lillian Osei, who offered a $500,000 challenge: she would match every new or increased gift of $10,000 or more one-to-one for the cold-storage wing over nine months. Sample language from the letter: \"Lillian Osei has offered to double your gift for the cold-storage wing, which will let us accept 30 percent more fresh produce every week. Every dollar you give before June 30 becomes two.\" The challenge produced $640,000 in qualifying gifts plus the full $500,000 match. The campaign closed at $9.4 million, six months early.\n\nClosing well. Decide in advance how you will close: a fixed end date, a final event, and a final report. In the last six months, focus on three groups: prospects with open proposals, donors whose pledges are ending who might renew, and loyal donors who have not yet been asked for a campaign gift. Be careful with last-minute counting. If you are tempted to stretch definitions to hit the goal, you have a governance problem, not a fundraising one.\n\nCelebrate generously. Thank everyone, not just the top donors. Report impact as well as dollars: buildings opened, positions endowed, students served.\n\nCommon mistakes:\n- Launching with too little committed, so the public phase feels like a struggle from the start.\n- Treating the launch event as the campaign. Events build awareness; major gift solicitations build totals.\n- Letting the middle drift without new challenges, priorities or prospect reviews.\n- Extending the end date repeatedly instead of acknowledging what was raised and planning next steps.\n- Moving staff off the campaign the day it ends, so pledge reminders and stewardship collapse.",
+   "takeaways": [
+    "Launch publicly only when a substantial share of the goal is committed, and announce progress alongside the goal.",
+    "Use interim milestones, challenge gifts and focused mini-campaigns to carry momentum through the difficult middle phase.",
+    "Track pipeline activity such as open proposals and time to decision, not just dollars raised.",
+    "Close on a planned date with honest counting, broad thanks and a report on impact, not only totals."
+   ],
+   "script": "The public launch is your campaign's big moment, but it only works if the quiet phase did its job. Announce the goal and the progress together: here is our goal, and here is how much is already committed. That turns your campaign into an invitation to join something that is already succeeding. Then comes the hard part, the middle. The lead gifts are in, the excitement fades, and the rest of the money has to come from many more people. This is where good campaigns stay creative. Celebrate milestones. Ask a generous donor to offer a challenge match. Run a focused push to finish one priority. Go back to donors who gave early and have not been asked to do more. And watch your pipeline, not just your total. How many proposals are out? How quickly are they being decided? Finally, close with integrity. Pick your end date, count honestly, thank everyone, and show what the money is already doing. People remember how a campaign ended, and that memory shapes the next one.",
+   "questions": [
+    {
+     "q": "Midway through a $50 million university campaign, totals have flattened at $31 million. The VP wants to hold a second gala to restart momentum. Gift officer data show 60 open major gift proposals with no decision in over six months. What should the campaign director prioritize?",
+     "choices": [
+      "Plan the gala, since public excitement drives giving",
+      "Lower the goal to $40 million to avoid an embarrassing shortfall",
+      "Launch a broad direct mail appeal to all alumni",
+      "Work through the stalled proposals with gift officers and volunteers, and consider a challenge gift to create urgency"
+     ],
+     "answer": 3,
+     "why": "Sixty stalled proposals are the clearest source of remaining dollars, and a challenge can give donors a reason to decide now. A gala is tempting because it is visible, but events raise awareness far more than they move major gift decisions."
+    },
+    {
+     "q": "Two weeks before a community hospital's campaign closes, the foundation is $400,000 short of a $12 million goal. A staff member suggests counting a donor's expressed intention to leave something in her will, with no documentation, at $500,000. What should the foundation president do?",
+     "choices": [
+      "Count it, since the donor is sincere and the amount is reasonable",
+      "Decline to count undocumented intentions, focus on closing open proposals, and report honestly if the goal is not fully met",
+      "Extend the campaign by two years without announcing why",
+      "Count it at half value as a compromise"
+     ],
+     "answer": 1,
+     "why": "Counting requires documentation and consistent standards, and stretching definitions to hit a number undermines trust in every figure reported. Counting the bequest feels harmless because the donor is sincere, but undocumented intentions are not commitments, and doing it once invites the practice to spread."
+    },
+    {
+     "q": "Greenway Conservancy is preparing its campaign launch announcement. Which opening is strongest?",
+     "choices": [
+      "\"Today we launch a $15 million campaign, and thanks to 85 generous families, $9 million is already committed to protecting the Greenway for the next generation.\"",
+      "\"Today we launch our most ambitious campaign ever, and we need your help to reach $15 million.\"",
+      "\"We are thrilled to announce a $15 million campaign that will transform our organization.\"",
+      "\"Please give generously to our $15 million campaign so we do not have to cut programs.\""
+     ],
+     "answer": 0,
+     "why": "Announcing substantial progress alongside the goal shows the campaign is credible and invites people to join a successful effort. The plea for help sounds urgent, but without evidence of progress it signals risk rather than momentum."
+    }
+   ]
+  },
+  {
+   "title": "Counting, reporting and post-campaign planning",
+   "minutes": 12,
+   "body": "How you count a campaign determines whether anyone can trust the number. Professional reporting and counting standards for campaigns exist in the education sector and are widely borrowed by hospitals and nonprofits. You do not need to memorize clauses, but every campaign leader should understand the principles behind them and write a counting policy before the quiet phase begins.\n\nCore principles:\n- Define the campaign period. Set a start and end date, and count only commitments made within it. Gifts made before the start date are not reclaimed.\n- Report cash and commitments separately. A campaign total includes outright gifts and pledges, but your report should show how much has actually been received.\n- Set pledge limits. Count pledges payable within a defined window, commonly five years from the date of the pledge, and require them to be documented in writing.\n- Treat planned gifts transparently. Irrevocable deferred gifts, such as charitable remainder trusts and gift annuities, are usually reported at both face value and present value. Revocable commitments, such as bequest intentions, are typically counted only if the donor has reached a certain age and the intention is documented, and they should be reported in a separate category rather than blended into the headline total.\n- Exclude non-philanthropic money. Government grants, contracts, sponsorships with substantial benefits and investment returns are not campaign gifts.\n- Value noncash gifts honestly. Use appraised or fair market value, never what the donor hopes it is worth.\n- Be consistent. Apply the same rules from the first gift to the last.\n\nWorked example. Hillcrest College ran a $60 million campaign and published a final report showing $64.2 million. Advancement services director Janelle Ortiz broke it down:\n\n- Outright gifts received: $28.5 million\n- Pledges outstanding, payable within five years: $19.3 million\n- Irrevocable planned gifts at face value: $4.1 million (present value $2.2 million)\n- Documented bequest intentions from donors aged 65 and older: $12.3 million\n\nJanelle's memo to the president said: \"We met the goal under our counting policy. But only $28.5 million is in hand, and $12.3 million is revocable and may be realized decades from now. For budget planning, the academic deans should rely on the $47.8 million in cash and current pledges, adjusted for expected pledge shrinkage.\" She also recommended a pledge write-off reserve of about 5 percent, reflecting Hillcrest's history with past pledges.\n\nThis is what good reporting looks like: a celebratory headline that is defensible, plus a clear internal picture of what is spendable now.\n\nReporting during the campaign. Provide the board and cabinet a quarterly report with: total commitments by category, cash received, progress by priority (often the most revealing line, since some priorities fill quickly and others lag), number of donors by gift range compared with the gift table, and pledge payment status.\n\nPost-campaign planning. The months after a campaign closes are risky. Staff are tired, donors feel they have done their part, and leadership may assume revenue will stay at campaign levels. Plan for:\n- Pledge fulfillment. A campaign total is a promise until it is paid. Assign someone to steward pledge payments and remind donors respectfully.\n- Stewardship of every campaign donor. Send impact reports, host a celebration and show donors what their gifts built.\n- An honest look at the post-campaign dip. Giving often drops for a year or two after a campaign. Model it in the budget.\n- A debrief. Within six months, document what worked, which priorities underperformed and why, and how the gift table held up against reality.\n- The next pipeline. Identify donors who emerged late in the campaign or were not asked, and start cultivating for the next major effort.\n\nCommon mistakes:\n- Changing counting rules partway through to reach the goal.\n- Publishing a headline total that blends bequest intentions with cash, so the board budgets money that does not exist.\n- Ignoring unfunded priorities after the campaign closes.\n- Letting pledge reminders lapse, which can turn a successful campaign into a shortfall on the balance sheet.",
+   "takeaways": [
+    "Write a counting policy before the quiet phase that defines the campaign period, pledge windows, planned gift treatment and exclusions.",
+    "Report cash received, outstanding pledges, irrevocable planned gifts and revocable intentions as separate categories.",
+    "Give leadership a clear view of what is spendable now, adjusted for pledge shrinkage, alongside the headline total.",
+    "Plan for pledge fulfillment, stewardship, a post-campaign dip and a formal debrief as soon as the campaign closes."
+   ],
+   "script": "A campaign total is only as good as the rules behind it. That is why you write a counting policy before the first quiet-phase ask, not at the end when you are short. The principles are straightforward. Define your campaign dates. Count pledges only if they are in writing and payable within a set window, often five years. Report planned gifts openly, showing face value and present value for irrevocable gifts, and put bequest intentions in their own category. Leave out government grants, sponsorships and investment returns. Value noncash gifts honestly. And apply the same rules every time. When you report, give two pictures. One is the headline total you celebrate. The other is what is actually spendable: cash in hand plus current pledges, adjusted for the ones that will not be paid. Then plan for the time after the campaign. Steward every pledge payment. Show donors what they built. Budget for the post-campaign dip. And sit down as a team to learn what worked, so the next campaign starts stronger.",
+   "questions": [
+    {
+     "q": "Near the end of a campaign, the CFO of Bayside Medical Center Foundation suggests counting a $2 million federal research grant to the hospital toward the campaign total because \"it supports the same priority.\" What should the campaign director say?",
+     "choices": [
+      "Agree, since the grant funds a campaign priority",
+      "Count it only if the campaign is short of goal",
+      "Explain that government grants are not philanthropic gifts and are excluded under campaign counting principles, though the grant can be mentioned separately as related support",
+      "Count half of it as a compromise"
+     ],
+     "answer": 2,
+     "why": "Campaign totals are meant to measure philanthropy, so government grants are excluded even when they advance the same goal, though they can be reported separately. Counting it because it supports the priority sounds reasonable, but it inflates the total and makes the campaign incomparable with others and with its own policy."
+    },
+    {
+     "q": "A small college's campaign report shows a $25 million total. The board treasurer, Ray Delgado, proposes budgeting $5 million a year for five years in new spending. The total includes $9 million in documented bequest intentions. What should the advancement VP advise?",
+     "choices": [
+      "Separate spendable cash and current pledges from revocable bequest intentions, and budget only from the former, adjusted for expected pledge shrinkage",
+      "Approve the plan, since the campaign total is $25 million",
+      "Budget only from bequest intentions because they are the most certain",
+      "Delay any spending until all pledges are paid in full"
+     ],
+     "answer": 0,
+     "why": "Bequest intentions may not be realized for decades and can be revoked, so budgets should rest on cash and current pledges with a realistic reserve. Approving the plan uses the headline number the board already celebrated, but that number was never meant to be a spending forecast."
+    },
+    {
+     "q": "Six months after Ridgeline Academy's campaign closed above goal, annual giving is down 18 percent, and two donors have missed pledge payments. The head of school asks what went wrong. What is the most accurate response?",
+     "choices": [
+      "The campaign failed to inspire donors",
+      "The decline means the goal was set too high",
+      "Annual giving and pledges should be dropped as priorities now that the campaign is over",
+      "A post-campaign dip is common and should be planned for, and pledge payments need active stewardship and respectful reminders"
+     ],
+     "answer": 3,
+     "why": "A temporary dip after a campaign is normal and pledge fulfillment requires dedicated follow-up, so the fix is planning and stewardship rather than blame. Calling the goal too high is tempting, but the campaign closed above goal, and the drop reflects donor fatigue and lapsed stewardship, not overreach."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "number": 21,
+ "title": "Hard conversations",
+ "description": "How to handle the difficult moments in major gift work, from resetting timing and amount to family disagreements, angry donors, control requests, gifts to decline, and asking after a loss.",
+ "lessons": [
+  {
+   "title": "\"Not now\" and \"not this much\": resetting timing and amount",
+   "minutes": 12,
+   "body": "Most declines are not really declines. \"Not now\" and \"not this much\" are two of the most common responses to a major gift ask, and both are invitations to keep talking. The gift officer who hears them as rejection packs up and leaves. The gift officer who hears them as information asks one more question.\n\nHear the difference\n\n\"Not now\" is about timing. The donor may be waiting for a business sale, a bonus, the end of a tax year, a child's tuition to finish, or simply a clearer picture of their finances. \"Not this much\" is about amount. The donor may be stretched, may give more elsewhere, may not yet see the gift's value at that level, or may be testing whether you will negotiate.\n\nYour first response to either should be the same: thank them, then ask a clarifying question.\n\n- \"Thank you for being so honest. Can you help me understand what timing would work better for you?\"\n- \"I appreciate that. Is it the amount itself, or the way we've structured it?\"\n\nThen listen. The answer tells you which lever to pull.\n\nLevers for timing\n\n- Pledge now, pay later: a commitment today with the first payment after a liquidity event or next calendar year.\n- A multiyear schedule: five years instead of three.\n- A specific return date: \"Would it be all right if I followed up in March, after your fiscal year closes?\" Then put it in your calendar and keep the date.\n\nLevers for amount\n\n- Spread it: $100,000 over five years is $20,000 a year, which may feel more manageable than $33,333 over three.\n- Change the asset: appreciated securities held more than a year are generally deductible at fair market value and avoid capital gains tax, which can let a donor give more at lower net cost. For donors 70 and a half or older, an IRA qualified charitable distribution may fit. Encourage the donor to confirm details with their own advisor.\n- Blend outright and planned: a current pledge plus a documented bequest intention.\n- Change the scope: a smaller named opportunity, or a matching structure where their gift unlocks others.\n\nWorked example. Tomás Reyes, a major gift officer at Westbrook Medical Center Foundation, asked retired engineer Margaret Lindgren for $250,000 to name a cardiac rehabilitation gym. Margaret said, \"That's more than I can do right now.\" Tomás thanked her and asked whether the concern was the total or the timing. Margaret explained that most of her wealth was in a family business she expected to sell within two years, and she was cautious about committing cash now.\n\nTomás proposed two options in a follow-up letter. Option one: a $250,000 pledge, with $25,000 paid this year and the balance due within 90 days of the business closing, or by the end of year five, whichever came first. Option two: $100,000 over four years now, plus a bequest intention for the balance, with naming recognized at the $250,000 level only once the full amount was documented under the foundation's gift acceptance policy. Margaret chose option one. The business sold 20 months later and she paid in full.\n\nNotice that Tomás did not lower the amount in the room. He clarified, then returned with structure.\n\nWhen to lower the amount\n\nSometimes the honest answer is that you overestimated capacity or interest. If, after clarifying, the donor clearly signals a lower number, accept it gracefully and leave the door open: \"Thank you. A gift of $50,000 would be wonderful and would make a real difference for the program. I hope we can talk again in a couple of years about what else might be possible.\"\n\nCommon mistakes\n\n- Dropping the amount immediately. If you go from $250,000 to $100,000 in the same sentence, you have told the donor the first number was not serious.\n- Failing to set a specific follow-up date for \"not now.\" \"I'll be in touch\" is how prospects disappear from portfolios.\n- Offering complex planned gift options without a gift planner or the donor's advisor. Bring expertise in.\n- Treating a reduced gift as a failure. Many top donors started with a \"not this much\" that became a long relationship.",
+   "takeaways": [
+    "Treat \"not now\" and \"not this much\" as information, and respond with thanks and a clarifying question.",
+    "For timing, use deferred payment starts, longer schedules or a specific return date.",
+    "For amount, use payment spreading, a different asset, blended outright and planned gifts, or a different scope.",
+    "Avoid lowering the number in the room; come back with structured options instead."
+   ],
+   "script": "When a donor says 'not now' or 'not this much,' your instinct might be to apologize and back away. Don't. These are two of the most useful things a donor can tell you.\n\nStart the same way every time. Thank them, then ask: 'Is it the timing or the amount?' And then listen.\n\nIf it's timing, you have options. A pledge today with payments starting after a business sale. A longer schedule. Or a specific return date that you write in your calendar and actually keep.\n\nIf it's amount, you have options too. Spread the gift over more years. Use appreciated stock or, for donors over 70 and a half, an IRA distribution. Blend a current gift with a bequest. Or offer a different scope.\n\nWhat you shouldn't do is cut the number in the room. That tells the donor your first figure wasn't serious. Go back, think, and return with options. That's how a 'not now' becomes a yes.",
+   "questions": [
+    {
+     "q": "Joanna asks a longtime donor to a public library foundation for $75,000. The donor says, 'That's a lot right now.' What is Joanna's best immediate response?",
+     "choices": [
+      "'How about $40,000 instead?'",
+      "'Thank you for being candid. Is it the timing that's hard, or the total amount?'",
+      "'I understand. I'll check back next year.'",
+      "'Most donors at your level give that much.'"
+     ],
+     "answer": 1,
+     "why": "A clarifying question reveals whether timing or amount is the issue, which shapes the response. Offering $40,000 on the spot seems accommodating, but it signals the original ask was not serious and may leave money on the table."
+    },
+    {
+     "q": "A university donor tells Ravi he would like to make a $500,000 gift but will not have liquidity until his company is sold, likely in 18 months. What is the best structure to propose?",
+     "choices": [
+      "Wait 18 months and then ask again",
+      "Ask for $50,000 now and nothing more",
+      "A pledge now with a modest first payment and the balance due within a set period after the sale or by a fixed outside date",
+      "Suggest he borrow against his company to pay now"
+     ],
+     "answer": 2,
+     "why": "A pledge with a deferred, defined payment schedule captures the commitment while respecting timing. Simply waiting seems respectful, but it loses momentum and risks the funds being committed elsewhere."
+    },
+    {
+     "q": "After a $100,000 ask, a donor to a conservation group says, 'I can do $25,000, and that's really my limit.' The gift officer clarified and the donor confirmed it is about capacity. What should the gift officer do?",
+     "choices": [
+      "Thank the donor warmly, accept the $25,000 and express hope to talk about future possibilities",
+      "Explain that a $25,000 gift will not qualify for naming and ask again",
+      "Ask the donor to reconsider by Friday",
+      "Suggest the donor borrow from a retirement account"
+     ],
+     "answer": 0,
+     "why": "When capacity is the real limit, graceful acceptance builds the relationship for future gifts. Pressing again about naming is tempting, but it disrespects the donor's honest answer and can sour a lasting relationship."
+    }
+   ]
+  },
+  {
+   "title": "Spouses and family members who disagree",
+   "minutes": 12,
+   "body": "Large gifts are family decisions. Even when only one spouse has been your contact for years, the other spouse, adult children or a family office may have strong opinions, and sometimes those opinions differ. A gift officer who ignores the family dynamics risks a pledge that unravels, a donor who is embarrassed at home, or a family that later resents the institution.\n\nRecognize the signals early\n\n- \"I'll need to talk to my husband.\"\n- One spouse is warm while the other is silent or checking a phone.\n- Adult children are suddenly asking about the will.\n- The donor mentions that a financial advisor or family office \"handles that.\"\n- The couple support different causes, for example one gives to the hospital and the other to the arts.\n\nThese are not obstacles. They are a map of who else needs to be part of the conversation.\n\nInclude both spouses from the start\n\nFor gifts above a level your institution considers major, ask early whether both partners would like to meet. Sample language: \"Before we go further, would it be helpful to have Daniel join us? Gifts like this are often a shared decision, and I'd love to hear what matters to him too.\"\n\nEven if the second spouse declines, the invitation signals respect.\n\nWhen they disagree in the room\n\nDo not take sides. Name the difference neutrally and slow down. \"It sounds like you each have different priorities, which is very common. Would it help if I came back with a couple of options that reflect both?\"\n\nThen ask each of them a discovery question directly: \"Daniel, what would make a gift feel meaningful to you?\" Often the disagreement is not about whether to give but about what or how much. A split gift, two purposes or a blended structure frequently resolves it.\n\nWorked example. Leah Abernathy, a gift officer at Fairmont Hills University, had cultivated alumna Diane Corwin for three years toward a $1 million scholarship endowment. When Leah made the ask, Diane's husband Robert, who had not attended the university, said, \"We've talked about our church's building fund. I'm not sure this is where our money should go.\"\n\nLeah did not argue. She said, \"That makes complete sense. Your church obviously matters a great deal to you both. Would it be all right if I asked what you'd each like your giving to accomplish over the next few years?\" Diane talked about first-generation students. Robert talked about community and faith. Leah suggested that the couple take time to discuss and offered to return with options.\n\nThree weeks later, she proposed a $600,000 scholarship endowment over five years with a preference for first-generation students from the couple's region, structured so the couple could also complete their church pledge. Robert asked whether the university could include students from faith-based high schools in outreach for the scholarship. After the dean confirmed that outreach preference was consistent with university policy and nondiscrimination rules, the couple signed. Robert later attended the scholarship luncheon and told Leah, \"I didn't expect to feel part of this.\"\n\nAdult children and family offices\n\nWhen adult children are involved, especially in estate gifts, encourage the donor to talk with them and with their own advisors. Never pressure a donor to keep a gift secret from family. Gifts made in secret are more likely to be contested and can damage the institution's reputation. If you see signs that a donor may have diminished capacity or is being pressured by family members, either toward or away from a gift, involve your supervisor and gift planning staff, and follow your institution's ethics policy.\n\nCommon mistakes\n\n- Treating the spouse who has an alumni or patient connection as the only decision-maker.\n- Pressing a gift agreement for signature while one spouse is clearly unconvinced.\n- Discussing a couple's finances or disagreement with colleagues casually. Keep contact reports factual and respectful.\n- Assuming the quieter spouse is less influential.",
+   "takeaways": [
+    "Treat signals of family involvement as a map of who else belongs in the conversation.",
+    "Invite both spouses early for major gifts, and never take sides when they disagree.",
+    "Ask each person what would make the gift meaningful, then return with options that reflect both.",
+    "Never encourage secrecy from family, and escalate concerns about capacity or pressure to your supervisor."
+   ],
+   "script": "Big gifts are family decisions. Even if you've only ever met one spouse, the other one has a vote, and sometimes the adult kids do too.\n\nSo listen for the signals. 'I'll need to talk to my husband.' A spouse who's quiet in the meeting. Questions about the will. Each one is telling you who else belongs in the conversation.\n\nFor major gifts, invite both partners early. Even if they say no, you've shown respect.\n\nWhen a couple disagrees in front of you, don't pick a side. Name it gently. 'It sounds like you each have different priorities, which is really common.' Then ask each of them what would make a gift meaningful. Often the answer is a structure that honors both.\n\nAnd one firm rule. Never encourage a donor to keep a gift secret from family. If you sense pressure or confusion, talk to your supervisor. Doing right by the family is doing right by the institution.",
+   "questions": [
+    {
+     "q": "During a $300,000 ask for a hospital's cancer center, Mr. Alvarez is enthusiastic, but Mrs. Alvarez says, 'I think we should be focusing on our grandchildren's education.' What should the gift officer do?",
+     "choices": [
+      "Explain to Mrs. Alvarez why the cancer center is more urgent",
+      "Ask Mr. Alvarez to sign a pledge and work it out at home",
+      "Acknowledge the difference, ask each spouse what they'd want their giving to accomplish, and offer to return with options",
+      "Drop the ask and move on"
+     ],
+     "answer": 2,
+     "why": "Neutral acknowledgment and individual discovery questions can surface a structure that works for both. Pressing Mr. Alvarez to sign is tempting given his enthusiasm, but a pledge one spouse opposes is likely to unravel and damage the relationship."
+    },
+    {
+     "q": "An elderly widow tells a gift officer at an arts organization she wants to leave a large bequest but asks him not to mention it to her children, who 'won't understand.' What should he do?",
+     "choices": [
+      "Encourage her to discuss her plans with her own advisor and family, and avoid any role in keeping it secret",
+      "Agree to keep it confidential and help her draft the language",
+      "Tell her children yourself to avoid future conflict",
+      "Decline to discuss the bequest at all"
+     ],
+     "answer": 0,
+     "why": "Encouraging transparency with family and independent advisors protects the donor and the institution. Agreeing to secrecy may feel respectful of her wishes, but secret bequests are more likely to be contested and can expose the institution to claims of undue influence."
+    },
+    {
+     "q": "Brandon has cultivated a university alumnus for years. His wife, who did not attend, has never been at a meeting. Brandon is preparing a $500,000 ask. What is the best step?",
+     "choices": [
+      "Proceed with the alumnus alone, since he is the connection",
+      "Ask the alumnus to bring a signed pledge from both of them",
+      "Send the wife a separate proposal",
+      "Invite both spouses to the meeting, explaining that gifts of this size are often a shared decision"
+     ],
+     "answer": 3,
+     "why": "Including both spouses respects their shared decision-making and avoids a later surprise. Proceeding with the alumnus alone is tempting because he is the familiar contact, but it risks a pledge his wife does not support."
+    }
+   ]
+  },
+  {
+   "title": "The donor who is angry at the institution",
+   "minutes": 12,
+   "body": "Sooner or later you will sit across from a donor who is angry. Perhaps a grandchild was not admitted. Perhaps a beloved coach was fired, a hospital bill went to collections, a program was cut, or the institution made headlines they disagree with. The anger may be aimed at the institution, but you are the person in the chair. How you handle the next 20 minutes can preserve a relationship that took decades to build.\n\nRemember what anger usually means\n\nAn angry donor is an engaged donor. People who do not care about you do not bother to be upset. Anger is often grief or a feeling of being unheard. Your job is not to win the argument; it is to make sure the donor feels heard, to get accurate information, and to connect them to someone who can address the issue.\n\nA five-step approach\n\n1. Listen fully. Let them finish. Do not interrupt with explanations. Take notes if appropriate.\n2. Acknowledge the feeling, not necessarily the facts. \"I can hear how upsetting this has been for you and your family.\"\n3. Ask clarifying questions. \"Can you tell me more about what happened after the second call?\" You need specifics to help.\n4. Commit to a specific next step you can actually deliver. \"I'm going to share this with the dean of admissions today, and I'll call you by Friday with what I learn.\" Do not promise outcomes you do not control.\n5. Follow through and close the loop, even if the answer is not what they want.\n\nDo not ask for a gift in this meeting. If a scheduled solicitation turns into a complaint session, the ask waits.\n\nWhat you can and cannot share\n\nKnow your institution's limits. You usually cannot discuss admissions decisions, personnel matters, student records or patient information. Privacy laws such as FERPA in education and HIPAA in health care, and your institution's policies, apply. Sample language: \"I'm not able to share details about personnel decisions, and I know that's frustrating. What I can do is make sure the athletic director hears directly how this has affected longtime supporters like you.\"\n\nWorked example. Harold Benning had given $15,000 a year for 20 years to Crestview Regional Hospital. After his wife's emergency department visit, he received a $4,800 bill he believed was an error, went through three phone calls without a resolution, and then received a collections notice. He called the foundation and said he was \"done with the place.\"\n\nGift officer Keisha Monroe listened for ten minutes, thanked him for telling her, and said, \"Mr. Benning, I'm so sorry. That's not the experience anyone should have, especially after your wife's scare. I'm not able to look into billing myself, but I can make sure the right person at the hospital calls you directly, today if possible.\" She called the patient financial services director, who reviewed the account with Harold's permission, corrected a coding error and recalled the collection notice. Keisha called Harold two days later to confirm it was resolved. She did not mention his annual gift.\n\nThree months later Harold renewed at $15,000 and added, \"You people actually listened.\" The foundation also shared the case, without identifying details beyond what policy allowed, with hospital leadership, which led to a review of how billing disputes for donors and patients were escalated.\n\nNote that donor status should never buy special clinical or admissions treatment, and Keisha did not ask for one. She asked for a timely, normal process to work.\n\nWhen the anger is about values\n\nSometimes the donor disagrees with a decision the institution will not reverse, such as a speaker invitation or a policy change. Listen, share the institution's reasoning if it is public, and respect the donor's choice. Sample language: \"I understand if this changes how you feel about giving right now. I hope we can stay in touch, and I'll make sure your views reach the president.\"\n\nCommon mistakes\n\n- Defending the institution before the donor has finished speaking.\n- Blaming colleagues or leadership to align with the donor. It feels like empathy but erodes trust in everyone, including you.\n- Promising a reversal or exception.\n- Never circling back. A silent follow-up confirms the donor's belief that no one cares.",
+   "takeaways": [
+    "An angry donor is an engaged donor; your first job is to listen fully and acknowledge the feeling.",
+    "Commit to a specific next step you control, and close the loop even if the answer is unwelcome.",
+    "Respect privacy and policy limits, and never trade donor status for special admissions or clinical treatment.",
+    "Do not ask for a gift in a meeting that has turned into a complaint."
+   ],
+   "script": "At some point a donor is going to be angry with your institution, and you're going to be the person in the room.\n\nHere's the good news. Anger means they care. People who don't care don't bother.\n\nSo listen. All the way. Don't interrupt to explain. Then acknowledge the feeling: 'I can hear how upsetting this has been.' You're not admitting fault. You're showing you heard them.\n\nAsk questions so you know exactly what happened. Then commit to one specific next step you can actually deliver. 'I'll talk to the billing director today and call you Friday.' And then call on Friday, even if the news isn't what they wanted.\n\nKnow your limits on privacy. You can't share personnel or patient details, and you shouldn't promise special treatment.\n\nWhat you shouldn't do is ask for a gift. Not in that meeting. Fix the relationship first. The gift often follows.",
+   "questions": [
+    {
+     "q": "A longtime donor to Brookfield Academy calls Elise, furious that his granddaughter was not admitted, and says he will stop giving. What is Elise's best response?",
+     "choices": [
+      "Explain the admissions criteria in detail to show the decision was fair",
+      "Promise to ask the head of school to reconsider the decision",
+      "Tell him his giving should have made a difference and you'll look into it",
+      "Listen fully, acknowledge his disappointment, explain she cannot discuss admissions decisions, and offer to share his feelings with leadership"
+     ],
+     "answer": 3,
+     "why": "Listening and acknowledging while respecting admissions boundaries preserves trust. Promising a reconsideration is tempting to calm him, but it implies donors can influence admissions and sets up a broken promise."
+    },
+    {
+     "q": "Midway through a planned $50,000 solicitation, a donor to an environmental group spends 30 minutes criticizing a recent advocacy position. What should the gift officer do?",
+     "choices": [
+      "Listen, thank her for her honesty, commit to sharing her views with the executive director, and postpone the ask",
+      "Make the ask anyway, since the meeting was scheduled for it",
+      "Agree with her criticism to build rapport",
+      "Defend the advocacy position point by point"
+     ],
+     "answer": 0,
+     "why": "Postponing the ask and following through on a specific next step shows respect and preserves the relationship. Agreeing with her criticism feels like rapport-building, but it undermines the organization and the officer's own credibility."
+    },
+    {
+     "q": "A hospital donor angry about a billing error asks Jamal, a gift officer, to 'just make the bill go away since I've given so much.' What should Jamal do?",
+     "choices": [
+      "Ask the billing department to waive the bill",
+      "Explain that donations and billing are completely unrelated and end the call",
+      "Connect the donor promptly to the right billing contact for a normal review, follow up to confirm it was handled, and avoid offering special treatment",
+      "Suggest the donor deduct the bill from his next gift"
+     ],
+     "answer": 2,
+     "why": "Getting a fair, timely review through normal channels respects both the donor and compliance standards. Waiving the bill is tempting to save the relationship, but it ties donor status to special financial treatment, which creates ethical and compliance problems."
+    }
+   ]
+  },
+  {
+   "title": "The donor who wants control: hiring, curriculum and naming conditions",
+   "minutes": 13,
+   "body": "Donors are entitled to direct their gifts to purposes they care about. They are not entitled to run the institution. The line between a restricted gift and an improper condition can be blurry in conversation, so gift officers need a clear way to recognize when a donor is reaching for control and language to redirect them without losing the gift.\n\nAcceptable direction versus control\n\nAcceptable: a gift restricted to need-based scholarships for nursing students; an endowed professorship in environmental law; a named space; a donor's preference for a program to emphasize rural communities, consistent with institutional policy; reporting on how funds are used.\n\nProblematic: the right to select or approve a specific hire; approval over curriculum or course content; veto over research findings or publications; naming rights that can be changed by the donor at will or that require the institution to adopt a donor's views; scholarship criteria that violate nondiscrimination law or policy; conditions requiring the gift to be repaid if a particular person leaves.\n\nThe difference often comes down to who makes the final decision. Donors can shape purpose; the institution must retain authority over people, academic content and operations.\n\nKnow your policies before the conversation\n\nGift acceptance policies, naming policies and academic freedom statements exist for this reason. Read yours. Know which office reviews gift agreements with unusual terms, usually the gift agreement office, general counsel or a gift acceptance committee. When a condition is unclear, do not resolve it in the meeting.\n\nSample redirecting language\n\nOn hiring: \"We'd love for you to meet the candidates and share what you'd hope to see in this role. The final decision has to stay with the search committee, which actually protects the chair's credibility and your name on it.\"\n\nOn curriculum: \"Your gift can establish the focus of the program, and I'll make sure you hear from the faculty about what students are learning. Course content decisions stay with the faculty, which is what keeps the program respected in the field.\"\n\nOn naming conditions: \"Our naming policy lays out when names can be changed or removed. It applies to everyone, which is what makes the recognition meaningful.\"\n\nWorked example. Gerald Fontaine offered $3 million to Lakeview State University to endow a center for entrepreneurship. His draft letter included three conditions: he would approve the center director, he would sit on the committee approving curriculum, and he could withdraw the remaining pledge if the university hired \"people who don't understand business.\"\n\nGift officer Mei-Lin Zhou thanked him and said she would review the terms with the dean and the gift agreement office. The university proposed a revised agreement: Gerald would be invited to meet finalists and share his views, but the dean would make the hire; an advisory board including Gerald would offer input on programming, while faculty would own curriculum; and the pledge would follow the university's standard payment terms, with an annual impact report and a review meeting every three years. Mei-Lin explained the reasons in a meeting with the dean present: \"These protections are what make the center credible to students, employers and accreditors. A center seen as controlled by one donor is a center that struggles to recruit faculty.\"\n\nGerald accepted the revised terms and later increased his commitment by $1 million after attending the center's first pitch competition.\n\nWhen to walk away\n\nIf a donor insists on conditions that compromise academic freedom, medical judgment, nondiscrimination, or the institution's control of its own operations, the institution should decline the gift as structured. That decision belongs to leadership and the gift acceptance committee, not to the gift officer alone. Document the conversation and the reasons.\n\nCommon mistakes\n\n- Agreeing verbally to terms in a meeting to keep the donor happy, then hoping legal will fix it.\n- Writing vague gift agreement language such as \"in consultation with the donor\" without defining what it means.\n- Treating advisory boards as decision-making bodies.\n- Failing to escalate because the gift is large. Larger gifts make clear terms more important, not less.",
+   "takeaways": [
+    "Donors can shape the purpose of a gift; the institution must retain authority over hiring, academic content and operations.",
+    "Know your gift acceptance, naming and academic freedom policies before a negotiation begins.",
+    "Redirect control requests toward meaningful input, such as meeting candidates or serving on an advisory board.",
+    "Never agree to unusual terms in the room; route them to the gift agreement office and leadership."
+   ],
+   "script": "Donors have every right to say what their gift is for. What they can't do is run the institution.\n\nHere's a simple test. Who makes the final decision? A donor can fund a professorship in environmental law. They can't choose the professor. They can endow a program. They can't write the syllabus. They can name a building. They can't make the name contingent on the institution agreeing with them.\n\nWhen a donor reaches for control, don't argue and don't agree. Redirect. 'We'd love for you to meet the finalists and share your views. The final call stays with the search committee, and that's what protects your name.'\n\nThen take any unusual terms back to the office that reviews gift agreements. Never settle them in the room.\n\nAnd if a donor insists on conditions that compromise academic freedom, medical judgment or nondiscrimination, leadership may need to decline. A gift like that costs more than it gives.",
+   "questions": [
+    {
+     "q": "A donor offering $2 million to endow a chair in economics at a liberal arts college asks to approve the person hired into the chair. What should the gift officer say?",
+     "choices": [
+      "Agree, since the gift is significant",
+      "Offer the donor the chance to meet finalists and share views, explaining that the search committee makes the final decision",
+      "Decline the gift immediately",
+      "Say yes verbally and ask the provost to resolve it later"
+     ],
+     "answer": 1,
+     "why": "Meaningful input without decision-making authority preserves academic integrity and the gift. Agreeing because the gift is large is tempting, but it compromises academic freedom and would likely be rejected later, damaging trust."
+    },
+    {
+     "q": "A hospital donor wants to fund a new clinic and include a clause letting him remove his name if the hospital adopts policies he disagrees with. What is the best response?",
+     "choices": [
+      "Accept the clause since the donor can always stop giving anyway",
+      "Promise to avoid policies he dislikes",
+      "Remove all naming from the gift",
+      "Explain the hospital's naming policy, which applies to all donors, and route the proposed clause to the gift agreement office"
+     ],
+     "answer": 3,
+     "why": "Consistent naming policy and formal review protect the institution and the meaning of recognition. Accepting the clause seems harmless, but it creates leverage over hospital policy and an inconsistent precedent for other donors."
+    },
+    {
+     "q": "A donor to a community college wants to endow a scholarship restricted to students of a particular religion. What should the gift officer do?",
+     "choices": [
+      "Thank the donor and consult the gift agreement office or counsel about the criteria before agreeing to any terms",
+      "Accept the restriction as written",
+      "Tell the donor religion cannot be considered in any scholarship anywhere",
+      "Rewrite the criteria yourself to remove religion"
+     ],
+     "answer": 0,
+     "why": "Scholarship criteria can raise legal and policy issues that differ by institution, so review is required before commitment. Telling the donor outright that it is impossible sounds decisive, but it may be inaccurate for some institutions and closes off a lawful alternative structure."
+    }
+   ]
+  },
+  {
+   "title": "Gifts you should decline or slow down",
+   "minutes": 13,
+   "body": "Not every gift is a good gift. Some create conflicts of interest, some carry reputational risk, some come from sources you cannot verify, and some cost more to manage than they are worth. A professional fundraiser knows when to pause, and knows that the decision to decline belongs to the institution, not to the gift officer acting alone.\n\nCategories that should trigger a pause\n\n- Conflicts of interest: a vendor bidding on a contract offers a gift; a parent offers a large gift while their child's admission or discipline case is pending; a patient offers a gift to a specific physician during active treatment; a board member's company would benefit from the funded project.\n- Reputational risk: a donor under public investigation, facing credible allegations of misconduct, or associated with activities inconsistent with your mission.\n- Unclear source of funds: cash or wire transfers from unfamiliar foreign entities, gifts through shell companies, a donor who cannot explain the origin of funds, or a gift structured to avoid documentation.\n- Problematic assets: real estate with environmental issues, closely held stock with no market, artwork without provenance, or property carrying debt or ongoing costs.\n- Excessive restrictions: purposes the institution cannot fulfill, or terms covered in the previous lesson on control.\n- Quid pro quo: a gift tied to a benefit, such as admission, a contract or a job.\n\nSlow down, do not shut down\n\nYour role is to recognize the signal, avoid commitments, document what you know, and escalate. Most institutions have a gift acceptance policy and a committee or officer who reviews questionable gifts. Many also follow foreign gift reporting rules; for example, US colleges and universities have federal reporting obligations for certain foreign gifts and contracts. Your compliance office will know the current requirements.\n\nSample language while you escalate: \"Thank you. This is a generous offer, and I want to make sure we handle it properly. Gifts of this kind go through a standard review here. I'll get back to you by the end of next week.\"\n\nThat language is honest, routine and non-accusatory.\n\nDue diligence basics\n\n- Check public sources: news, court records, regulatory actions, sanctions lists.\n- For noncash gifts, involve your gift planning and finance offices early. Real estate typically requires environmental review. Most noncash gifts over $5,000 require the donor to obtain a qualified appraisal for their deduction.\n- Confirm the donor's identity and the source of funds for unusual transactions.\n- Document the review and the decision.\n\nWorked example. Arturo Delgado, major gift officer at Southport Children's Museum, was approached by Vincent Kraus, whose construction firm was bidding on the museum's $4 million expansion. Vincent offered $250,000 to name the new atrium. Arturo thanked him and said that because Vincent's firm was in an active bid process, any gift discussion would need to wait until the contract was awarded, so neither the gift nor the bid could be questioned. He documented the conversation and informed the CFO and the executive director. After the contract went to another firm, Arturo reopened the conversation. Vincent made a $150,000 gift a year later and was gracious about the delay: \"Honestly, it made me trust you more.\"\n\nA second example. A first-time donor offered Ellison Health Foundation $500,000 by wire from an overseas account belonging to a company with no web presence, and asked for a quick public announcement. The gift officer, Priya Raman, paused, escalated to the compliance office, and requested documentation of the source of funds. The donor stopped responding. The foundation was spared a potential money-laundering or reputational problem.\n\nWhen to decline outright\n\nLeadership may decline when a gift's conditions are unacceptable, when reputational harm outweighs value, when the source cannot be verified, or when acceptance would violate law or policy. A decline should be polite, prompt and documented: \"After careful review, we're not able to accept the gift as proposed. We're grateful you thought of us.\"\n\nCommon mistakes\n\n- Accepting first and asking questions later.\n- Treating a large gift as too important to slow down.\n- Making the decision alone, in either direction.\n- Accusing the donor. Use the language of standard process.",
+   "takeaways": [
+    "Pause for conflicts of interest, reputational risk, unclear sources of funds, problematic assets and quid pro quo terms.",
+    "Your job is to recognize the signal, avoid commitments, document what you know and escalate.",
+    "Use neutral language about standard review so the donor never feels accused.",
+    "Declines are institutional decisions and should be prompt, polite and documented."
+   ],
+   "script": "Not every gift is a good gift. That can be hard to say out loud in a profession built on yes.\n\nWatch for a few signals. A vendor bidding on a contract wants to give. A parent offers a big gift while their child's case is pending. A wire arrives from a company you can't find anywhere. Real estate with unknown environmental issues. Or a gift that comes with a favor attached.\n\nWhen you see one, slow down. Don't commit, don't accuse. Say something like, 'This is generous, and gifts like this go through a standard review. I'll come back to you by next Friday.' Then document what you know and take it to your gift acceptance process.\n\nThe decision to decline isn't yours alone. But the decision to pause is.\n\nAnd here's something you'll find: donors who are acting in good faith usually respect a careful process. The ones who push back hard on a simple review are telling you something important.",
+   "questions": [
+    {
+     "q": "A parent at Harborview Day School offers a $200,000 gift while the school is considering whether to expel her son for a serious disciplinary violation. What should the advancement director do?",
+     "choices": [
+      "Accept the gift since it is unrelated to discipline",
+      "Ask the head of school to resolve the discipline case quickly so the gift can proceed",
+      "Thank her, explain that gift discussions must wait until the matter is resolved, document it, and inform the head of school",
+      "Accept the gift but keep it confidential"
+     ],
+     "answer": 2,
+     "why": "Pausing avoids any appearance of a quid pro quo during a pending decision. Accepting because the gift is technically unrelated is tempting, but the timing alone creates a serious perception of influence."
+    },
+    {
+     "q": "A new donor offers a large cash gift to a museum through an unfamiliar overseas company and asks for an immediate public announcement. What is the best first step?",
+     "choices": [
+      "Thank the donor, explain the standard review process, and escalate to compliance with a request for source-of-funds documentation",
+      "Accept the gift and announce it to build momentum",
+      "Ignore the offer",
+      "Accept the gift but delay the announcement"
+     ],
+     "answer": 0,
+     "why": "Unclear source of funds and pressure for publicity call for due diligence before acceptance. Accepting but delaying the announcement may seem like a cautious compromise, but it still takes in funds whose origin is unknown."
+    },
+    {
+     "q": "A donor offers a rural parcel of land to an environmental nonprofit. The gift officer learns the property was once used for fuel storage. What should the gift officer do?",
+     "choices": [
+      "Accept the land since it fits the mission",
+      "Ask the donor to sell it and donate the proceeds without further review",
+      "Decline the gift outright without consulting anyone",
+      "Avoid any commitment and involve gift planning and finance to arrange an environmental review under the gift acceptance policy"
+     ],
+     "answer": 3,
+     "why": "Real estate with potential contamination requires review because the organization could inherit cleanup liability. Accepting because it fits the mission is tempting, but environmental liability can far exceed the property's value."
+    }
+   ]
+  },
+  {
+   "title": "Asking for a gift after a loss, illness or major life change",
+   "minutes": 12,
+   "body": "Donors live full lives. Over a multiyear relationship, many will lose a spouse, face a serious illness, retire, divorce, sell a business or move. These moments often change their philanthropy, sometimes dramatically. A gift officer needs to know when to step back, how to stay present, and when it is appropriate to talk about giving again.\n\nThe first rule: the relationship comes first\n\nWhen you learn of a loss or illness, respond as a person, not as a fundraiser. Send a handwritten note. Attend the service if the relationship warrants it and the family welcomes it. Pause any pending solicitation. Flag the record in your database so no one sends an ask, an event invitation with a ticket price, or an automated renewal letter in the next few weeks. This step is often forgotten, and a cheerful appeal arriving the week after a funeral can end a relationship.\n\nHow long to wait\n\nThere is no fixed rule, but a few principles help:\n\n- Let the donor set the pace. If they raise giving, follow their lead. Many grieving donors want to create a memorial and will bring it up first.\n- For a death, a common practice is to keep contact personal and non-solicitous for at least three to six months.\n- For illness, stay in touch with brief, warm notes, and do not raise giving unless the donor does.\n- For positive changes such as retirement or a business sale, a conversation about giving may be welcome sooner, but still lead with congratulations, not a proposal.\n\nMemorial and tribute gifts\n\nBereaved donors often want to honor someone. Be prepared with options: a named endowed fund, a memorial scholarship, a tribute garden, or an annual gift in memory. Listen first for what the person loved.\n\nSample language when a widow raises the idea: \"I'd be honored to help you think about that. What do you think Frank would have wanted people to remember about him?\"\n\nFor hospitals: be especially careful. HIPAA allows certain limited information to be used for fundraising, with an opt-out in every solicitation, but it does not permit using diagnosis details without authorization. Never reference a patient's specific condition in a solicitation unless the donor has shared it with you directly and authorized its use where required. Follow your foundation's privacy policy.\n\nWorked example. Janet Whitaker had given $5,000 a year for a decade to Pine Ridge Community Foundation's youth fund. Her husband, Frank, died suddenly. Gift officer Dev Patel sent a handwritten note, attended the memorial, flagged her record to suppress appeals for six months, and called once a month just to check in. Four months later, Janet said, \"Frank coached Little League for 30 years. I keep wondering if there's a way to keep that going.\"\n\nDev listened, then returned with three options: an annual $5,000 youth sports grant in Frank's name, a $50,000 endowed fund that would generate grants in perpetuity, or a combination. Janet chose a $50,000 endowed fund, paid over two years, and invited Frank's former players to contribute. Ninety-four people gave an additional $31,000. At the first grant ceremony, Janet said it was the first time since the funeral that she felt she had done something for Frank.\n\nWatch for vulnerability\n\nGrief, illness and cognitive decline can make donors vulnerable. If a donor seems confused, pressured by others, or makes a sudden very large commitment out of character, slow down. Encourage them to involve family and independent advisors, and consult your supervisor and gift planning staff. A gift made in a vulnerable moment and later regretted harms the donor and the institution.\n\nCommon mistakes\n\n- Letting automated appeals continue after a death.\n- Assuming that the surviving spouse shares the late spouse's interests.\n- Proposing a memorial gift before the donor has expressed interest.\n- Rushing a decision during treatment or immediately after a loss.\n- Losing touch entirely. Silence can feel like abandonment, especially when the donor gave for years.",
+   "takeaways": [
+    "After a loss or illness, respond as a person first and suppress appeals in the database right away.",
+    "Let the donor set the pace, and follow their lead on memorial or tribute ideas.",
+    "In health care, never use diagnosis details in a solicitation without proper authorization.",
+    "Slow down if a donor seems vulnerable, and encourage family and independent advisors to be involved."
+   ],
+   "script": "Over a long relationship, your donors are going to face hard things. A spouse dies. A diagnosis. A divorce. These moments change everything, including their giving.\n\nWhen it happens, be a person first. Send a handwritten note. Show up if it's appropriate. And here's the step people forget: flag the record so no automated appeal lands in their mailbox the week after the funeral.\n\nThen let the donor set the pace. Stay in touch, warmly, without an agenda. Many grieving donors will bring up a memorial gift themselves. When they do, ask what the person they lost loved most, and come back with options.\n\nIf you work in a hospital, be extra careful. Never use diagnosis details in a solicitation unless the donor has shared them and authorized it where required.\n\nAnd watch for vulnerability. If a gift seems sudden, out of character, or pressured, slow down and bring in family and advisors. Doing this right is how lifelong relationships are made.",
+   "questions": [
+    {
+     "q": "Two weeks after a major donor's husband dies, a gift officer at a university notices the annual fund's year-end appeal is scheduled to mail to her next week. What should he do?",
+     "choices": [
+      "Let the appeal go out since it is automated",
+      "Suppress her record from appeals and events with ticket prices for several months and send a personal note",
+      "Add a handwritten condolence line to the appeal",
+      "Call her to ask whether she still wants appeals"
+     ],
+     "answer": 1,
+     "why": "Suppressing solicitations and sending a personal note respects her grief. Adding a condolence line to the appeal seems thoughtful, but it still delivers an ask at a deeply painful time."
+    },
+    {
+     "q": "Four months after her husband's death, a donor to a community foundation says she'd like to do something in his memory. What is the best first response?",
+     "choices": [
+      "Present a $100,000 naming proposal at the next meeting",
+      "Suggest she wait a year before deciding",
+      "Recommend a gift amount based on her prior giving",
+      "Ask what she would most like people to remember about him, then return with a few options"
+     ],
+     "answer": 3,
+     "why": "Listening first lets the memorial reflect the person and the donor's wishes. Suggesting she wait a year sounds protective, but it ignores her expressed interest and the healing that a well-designed tribute can provide."
+    },
+    {
+     "q": "A longtime hospital donor who is now a patient tells a gift officer about his diagnosis during a friendly call. Later, the officer is drafting a solicitation for the cancer center. What should she do?",
+     "choices": [
+      "Avoid referencing his diagnosis in the solicitation and follow the foundation's privacy policy, which may require authorization before using such information",
+      "Reference his diagnosis to make the appeal more personal",
+      "Mention his diagnosis only in the cover letter",
+      "Share the information with the oncology team to coordinate"
+     ],
+     "answer": 0,
+     "why": "HIPAA and privacy policy restrict use of diagnosis information for fundraising, so the officer should not rely on it without proper authorization. Referencing it seems more personal because he shared it voluntarily, but that does not by itself authorize its use in fundraising."
+    }
+   ]
+  }
+ ]
+}

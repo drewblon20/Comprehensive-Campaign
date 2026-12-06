@@ -6,12 +6,13 @@ export const FEATURES = [
   { key: "NEWS", label: "Publishing and public page", hint: "News, stories and the public campaign page" },
   { key: "LIVE", label: "Live calendar and conversations", hint: "CC live events, registration, and video conversations with other professionals" },
   { key: "PODCAST", label: "Own podcast", hint: "Their own podcast studio; needs CC approval" },
-  { key: "ACADEMY", label: "CC Academy", hint: "The 60-lesson fundraising program with knowledge checks" },
+  { key: "ACADEMY", label: "CC Academy", hint: "The 150-lesson fundraising program, giving vehicles guide and scenario bank" },
   { key: "TRAINING", label: "Team courses", hint: "Their own courses and lessons for their team" },
   { key: "JOBS", label: "Jobs board", hint: "Advancement and nonprofit openings from across the web" },
   { key: "COMMUNITY", label: "Community", hint: "Discussion groups and daily questions" },
   { key: "LEADERSHIP", label: "Leadership page", hint: "Executive summary and team activity" },
   { key: "SIMULATOR", label: "Donor meeting simulator", hint: "Practice conversations with a donor you build, scored with feedback" },
+  { key: "SIMULATOR_VIDEO", label: "Video donor (Tavus)", hint: "Face-to-face practice with a talking video donor; billed by the minute, capped per organization each month" },
 ] as const;
 
 export type Feature = (typeof FEATURES)[number]["key"];

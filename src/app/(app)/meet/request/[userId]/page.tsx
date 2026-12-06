@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { firstName } from "@/lib/format";
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -14,10 +15,12 @@ export default async function RequestMeeting({ params }: { params: Promise<{ use
   const { userId } = await params;
   const host = await db.user.findUnique({
     where: { id: userId },
-    select: { id: true, name: true, openToTalk: true, talkTopics: true, memberships: { take: 1, select: { title: true, tier: true, org: { select: { name: true } } } } },
+    select: { id: true, name: true, openToTalk: true, talkTopics: true, talkMinTier: true, talkMaxTier: true, memberships: { take: 1, select: { title: true, tier: true, org: { select: { name: true } } } } },
   });
   if (!host || !host.openToTalk || host.id === s.user.id) notFound();
   const m = host.memberships[0];
+  const mine = (await db.membership.findUnique({ where: { userId_orgId: { userId: s.user.id, orgId: s.org.id } }, select: { tier: true } }))?.tier ?? null;
+  if (mine !== null && (mine < host.talkMinTier || mine > host.talkMaxTier)) notFound();
   return (
     <main className="band">
       <div className="wrap narrow">
@@ -38,7 +41,7 @@ export default async function RequestMeeting({ params }: { params: Promise<{ use
             <Field name="minutes" label="Length" type="select" defaultValue="30" options={[["15", "15 minutes"], ["30", "30 minutes"], ["45", "45 minutes"], ["60", "1 hour"]]} />
             <label className="check wide">
               <input type="checkbox" name="openToAll" />
-              <span><b>Open it to everyone.</b> Others on The Comprehensive Campaign can join to listen and learn. {host.name.split(" ")[0]} sees this before accepting.</span>
+              <span><b>Open it to everyone.</b> Others on The Comprehensive Campaign can join to listen and learn. {firstName(host.name)} sees this before accepting.</span>
             </label>
           </ActionForm>
         </div>

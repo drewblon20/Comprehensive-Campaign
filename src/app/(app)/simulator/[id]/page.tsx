@@ -2,14 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { PERSONALITIES, PURPOSES, type Feedback, type Line, type Persona } from "@/lib/simulator";
-import { endSim, practiceAgain } from "@/app/sim-actions";
-import { initials } from "@/lib/format";
+import { meetingOver, PERSONALITIES, PURPOSES, type Feedback, type Line, type Persona } from "@/lib/simulator";
+import { endSim, practiceAgain, startVideoMeeting, videoMinutesUsed } from "@/app/sim-actions";
+import { VIDEO_CALL_MINUTES, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
+import { initials, firstName } from "@/lib/format";
 import { Chat } from "./Chat";
 
 export const metadata = { title: "Practice meeting" };
 
-export default async function SimRoom({ params }: { params: Promise<{ id: string }> }) {
+export default async function SimRoom({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ video?: string }> }) {
   const s = await requireFeature("SIMULATOR");
   const { id } = await params;
   const sim = await db.simSession.findFirst({ where: { id, userId: s.user.id } });
@@ -17,6 +18,10 @@ export default async function SimRoom({ params }: { params: Promise<{ id: string
   const p = sim.persona as Persona;
   const lines = sim.transcript as Line[];
   const fb = sim.feedback as Feedback | null;
+  const { video } = await searchParams;
+  const canVideo = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
+  const minutesLeft = canVideo ? Math.max(0, VIDEO_ORG_MINUTES - (await videoMinutesUsed(s.org.id))) : 0;
+  const live = Boolean(sim.videoUrl && !sim.endedAt && !sim.videoEnd);
   const purpose = PURPOSES.find((x) => x[0] === p.purpose)?.[1];
   return (
     <main className="band">
@@ -30,9 +35,26 @@ export default async function SimRoom({ params }: { params: Promise<{ id: string
         </div>
         <div className="simgrid">
           <aside className="panel simside">
-            {/* Video avatar slot: when a Tavus or HeyGen interactive-avatar key is added, the donor's face and voice stream here. */}
-            <div className="simavatar" aria-hidden="true"><span>{initials(p.name)}</span></div>
-            <p className="small muted center">Video donor (Tavus or HeyGen) appears here when enabled. Until then, the donor speaks with your browser&apos;s voice.</p>
+            {live ? (
+              <div className="simvideo">
+                <iframe src={sim.videoUrl!} title={`Video meeting with ${p.name}`} allow="camera; microphone; autoplay; fullscreen; display-capture" />
+              </div>
+            ) : (
+              <div className="simavatar" aria-hidden="true"><span>{initials(p.name)}</span></div>
+            )}
+            {!sim.endedAt && !live && (canVideo ? (
+              sim.videoEnd ? <p className="small muted center">The video call has ended. End the meeting to get your feedback.</p> : (
+              <form action={startVideoMeeting} className="center">
+                <input type="hidden" name="id" value={sim.id} />
+                <button className="btn sm" type="submit" disabled={minutesLeft < 1}>Meet {firstName(p.name)} on video</button>
+                <p className="small muted">Up to {VIDEO_CALL_MINUTES} minutes. {minutesLeft} video minutes left for your organization this month.</p>
+                {video === "limit" && <p className="small msg err">Your organization has used this month&apos;s video minutes.</p>}
+                {video === "error" && <p className="small msg err">The video donor couldn&apos;t start. Use the text conversation, or try again in a minute.</p>}
+              </form>)
+            ) : (
+              <p className="small muted center">Video practice with a talking donor is available on request. Until then, the donor can speak aloud with your browser&apos;s voice.</p>
+            ))}
+            {live && <p className="small muted center">Allow your camera and microphone. When you&apos;re done, end the meeting below to get your feedback.</p>}
             <h2 className="teamh">Your brief</h2>
             <dl className="brief-dl small">
               {p.age && <><dt>Age</dt><dd>{p.age}</dd></>}
@@ -63,11 +85,11 @@ export default async function SimRoom({ params }: { params: Promise<{ id: string
                     <form action={practiceAgain}><input type="hidden" name="id" value={sim.id} /><button className="btn sm" type="submit">Practise this donor again</button></form>
                   </div>
                 )}
-                <div className="panel chatlog">{lines.map((l, i) => <p key={i} className={"bubble " + l.role}><b>{l.role === "you" ? "You" : p.name.split(" ")[0]}:</b> {l.text}</p>)}</div>
+                <div className="panel chatlog">{lines.map((l, i) => <p key={i} className={"bubble " + l.role}><b>{l.role === "you" ? "You" : firstName(p.name)}:</b> {l.text}</p>)}</div>
               </>
             ) : (
               <>
-                <Chat id={sim.id} donor={p.name} initial={lines} />
+                <Chat id={sim.id} donor={p.name} initial={lines} initialOver={meetingOver(lines)} />
                 <form action={endSim} style={{ marginTop: 12 }}>
                   <input type="hidden" name="id" value={sim.id} />
                   <button className="btn ghost" type="submit">End the meeting and get feedback</button>

@@ -6,8 +6,9 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireFeature } from "@/lib/auth";
 import { aiEnabled, askClaude } from "@/lib/ai";
-import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, PERSONALITIES, PRESETS, PURPOSES, practiceReply, ruleFeedback, type Feedback, type Line, type Persona } from "@/lib/simulator";
+import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, PERSONALITIES, PRESETS, PURPOSES, practiceReply, ruleFeedback, meetingOver, isRude, LEFT_MARK, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import type { FormState } from "./actions";
+import { endVideo, startVideo, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 
 const MAX_TURNS = 40;
 
@@ -57,7 +58,7 @@ async function own(id: string) {
 }
 
 /** One exchange: the professional speaks, the donor answers. */
-export async function simSay(id: string, text: string): Promise<{ reply?: string; error?: string }> {
+export async function simSay(id: string, text: string): Promise<{ reply?: string; error?: string; over?: boolean }> {
   const sim = await own(id);
   if (!sim) return { error: "This practice meeting wasn't found." };
   if (sim.endedAt) return { error: "This meeting has ended. Start a new one to keep practising." };
@@ -65,9 +66,10 @@ export async function simSay(id: string, text: string): Promise<{ reply?: string
   if (!said) return { error: "Say something first." };
   const persona = sim.persona as Persona;
   const lines = sim.transcript as Line[];
+  if (meetingOver(lines)) return { error: `${persona.name} has left. End the meeting to get your feedback.`, over: true };
   if (lines.filter((l) => l.role === "you").length >= MAX_TURNS) return { error: `That's ${MAX_TURNS} exchanges. End the meeting to get your feedback.` };
   let reply: string | null = null;
-  if (sim.engine === "ai") {
+  if (sim.engine === "ai" && !isRude(said)) {
     reply = await askClaude({
       system: donorSystemPrompt(persona),
       effort: "low",
@@ -75,9 +77,33 @@ export async function simSay(id: string, text: string): Promise<{ reply?: string
       messages: [...lines, { role: "you", text: said }].map((l) => ({ role: l.role === "you" ? "user" : "assistant", content: l.text })),
     });
   }
-  reply ??= practiceReply(persona, lines, said);
+  if (!reply?.trim()) reply = practiceReply(persona, lines, said);
+  if (sim.engine === "ai" && reply.includes(LEFT_MARK)) reply = reply.slice(0, reply.indexOf(LEFT_MARK)).trim() + " " + LEFT_MARK;
   await db.simSession.update({ where: { id }, data: { transcript: [...lines, { role: "you", text: said }, { role: "donor", text: reply }] } });
-  return { reply };
+  const next = [...lines, { role: "you" as const, text: said }, { role: "donor" as const, text: reply }];
+  return { reply, over: meetingOver(next) };
+}
+
+/** Minutes of video practice an organization has used this calendar month. */
+export async function videoMinutesUsed(orgId: string): Promise<number> {
+  const now = new Date();
+  const from = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const rows = await db.simSession.findMany({ where: { orgId, videoStart: { gte: from } }, select: { videoStart: true, videoEnd: true, endedAt: true } });
+  return Math.round(rows.reduce((n, r) => n + ((r.videoEnd ?? r.endedAt ?? now).getTime() - r.videoStart!.getTime()) / 60_000, 0));
+}
+
+/** Starts the video donor for this meeting (Tavus), within the organization's monthly minutes. */
+export async function startVideoMeeting(fd: FormData) {
+  const s = await requireFeature("SIMULATOR_VIDEO");
+  const id = String(fd.get("id") ?? "");
+  const sim = await own(id);
+  if (!sim || sim.endedAt || sim.videoUrl || !videoEnabled()) redirect(`/simulator/${id}`);
+  if ((await videoMinutesUsed(s.org.id)) >= VIDEO_ORG_MINUTES) redirect(`/simulator/${id}?video=limit`);
+  const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const r = await startVideo(sim.id, sim.persona as Persona, base);
+  if ("error" in r) redirect(`/simulator/${id}?video=error`);
+  await db.simSession.update({ where: { id: sim.id }, data: { videoId: r.id, videoUrl: r.url, videoStart: new Date() } });
+  redirect(`/simulator/${id}`);
 }
 
 /** Ends the meeting and scores it. */
@@ -85,6 +111,10 @@ export async function endSim(fd: FormData) {
   const id = String(fd.get("id") ?? "");
   const sim = await own(id);
   if (!sim || sim.endedAt) redirect(`/simulator/${id}`);
+  if (sim.videoId && !sim.videoEnd) {
+    await endVideo(sim.videoId);
+    await db.simSession.update({ where: { id: sim.id }, data: { videoEnd: new Date() } });
+  }
   const persona = sim.persona as Persona;
   const lines = sim.transcript as Line[];
   let fb: Feedback | null = null;

@@ -16,6 +16,8 @@ export default async function Meet({ searchParams }: { searchParams: Promise<{ q
   const term = q.trim().slice(0, 60);
   const soon = new Date(Date.now() - 3600_000);
   const userSel = { select: { id: true, name: true } } as const;
+  const me = await db.membership.findUnique({ where: { userId_orgId: { userId: s.user.id, orgId: s.org.id } }, select: { tier: true } });
+  const myTier = me?.tier ?? null;
   const [incoming, upcoming, outgoing, open, people] = await Promise.all([
     db.meeting.findMany({ where: { hostId: s.user.id, status: "PENDING" }, include: { requester: userSel }, orderBy: { createdAt: "asc" } }),
     db.meeting.findMany({ where: { status: "ACCEPTED", scheduledAt: { gte: soon }, OR: [{ hostId: s.user.id }, { requesterId: s.user.id }] }, include: { requester: userSel, host: userSel }, orderBy: { scheduledAt: "asc" } }),
@@ -25,10 +27,11 @@ export default async function Meet({ searchParams }: { searchParams: Promise<{ q
       where: {
         openToTalk: true,
         id: { not: s.user.id },
+        ...(myTier !== null ? { talkMinTier: { lte: myTier }, talkMaxTier: { gte: myTier } } : {}),
         memberships: { some: { org: { suspendedAt: null } } },
         ...(term ? { OR: [{ talkTopics: { contains: term, mode: "insensitive" as const } }, { name: { contains: term, mode: "insensitive" as const } }, { memberships: { some: { title: { contains: term, mode: "insensitive" as const } } } }] } : {}),
       },
-      select: { id: true, name: true, credentials: true, yearsExperience: true, talkTopics: true, memberships: { take: 1, select: { title: true, tier: true, team: true, org: { select: { name: true } } } } },
+      select: { id: true, name: true, credentials: true, yearsExperience: true, talkTopics: true, talkMinTier: true, talkMaxTier: true, memberships: { take: 1, select: { title: true, tier: true, team: true, org: { select: { name: true } } } } },
       orderBy: { name: "asc" },
       take: 48,
     }),
@@ -97,6 +100,7 @@ export default async function Meet({ searchParams }: { searchParams: Promise<{ q
                   <article key={p.id} className="card person-card">
                     <div className="pc-top"><span className="avatar ink" aria-hidden="true">{initials(p.name)}</span><div><h3><Link href={`/people/${p.id}`}>{p.name}</Link>{p.credentials ? <span className="creds">, {p.credentials}</span> : null}</h3><p className="small muted">{m?.title}{m ? ` · ${m.org.name}` : ""}</p></div></div>
                     <p className="small">{tierName(m?.tier)}{p.yearsExperience !== null ? ` · ${p.yearsExperience} years` : ""}</p>
+                    {(p.talkMinTier > 1 || p.talkMaxTier < 8) && <p className="small muted">Takes requests from tiers {p.talkMinTier}–{p.talkMaxTier}</p>}
                     {p.talkTopics && <p className="pmeta small">{p.talkTopics.split(",").map((t) => t.trim()).filter(Boolean).slice(0, 5).map((t) => <span key={t} className="tag">{t}</span>)}</p>}
                     <Link href={`/meet/request/${p.id}`} className="btn sm" style={{ marginTop: 10 }}>Request a conversation</Link>
                   </article>

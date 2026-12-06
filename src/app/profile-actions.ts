@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth";
 import { canManageTeam, isStaff } from "@/lib/permissions";
 import { isTier, tierLevel } from "@/lib/hierarchy";
+import { makesCycle } from "@/lib/orgchart";
 import type { FormState } from "./actions";
 
 const TIER = z.string().refine((v) => isTier(+v), "Choose a tier.");
@@ -27,6 +28,8 @@ export async function saveProfile(_: FormState, fd: FormData): Promise<FormState
       seniority: z.union([TIER, z.literal("")]),
       openToTalk: z.string().optional(),
       talkTopics: z.string().trim().max(300),
+      talkMin: z.string().optional(),
+      talkMax: z.string().optional(),
       yearsExperience: z
         .string()
         .trim()
@@ -39,10 +42,13 @@ export async function saveProfile(_: FormState, fd: FormData): Promise<FormState
   if ("error" in r) return r;
   const d = r.data;
   if (isStaff(s.role) && !d.seniority) return { error: "Choose your seniority." };
+  const lo = isTier(+(d.talkMin ?? 1)) ? +(d.talkMin ?? 1) : 1;
+  const hi = isTier(+(d.talkMax ?? 8)) ? +(d.talkMax ?? 8) : 8;
+  if (lo > hi) return { error: "In “who can request a conversation”, the lowest tier must be at or below the highest." };
   await db.$transaction([
     db.user.update({
       where: { id: s.user.id },
-      data: { name: d.name, credentials: d.credentials, bio: d.bio, yearsExperience: d.yearsExperience === "" ? null : +d.yearsExperience, openToTalk: d.openToTalk === "on", talkTopics: d.talkTopics },
+      data: { name: d.name, credentials: d.credentials, bio: d.bio, yearsExperience: d.yearsExperience === "" ? null : +d.yearsExperience, openToTalk: d.openToTalk === "on", talkTopics: d.talkTopics, talkMinTier: lo, talkMaxTier: hi },
     }),
     db.membership.update({
       where: { userId_orgId: { userId: s.user.id, orgId: s.org.id } },
@@ -56,13 +62,23 @@ export async function saveProfile(_: FormState, fd: FormData): Promise<FormState
 /** Admins approve the tier, which decides what someone can see. */
 export async function setAccess(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireSession(canManageTeam);
-  const r = parse(z.object({ id: z.string(), tier: TIER, team: z.string().trim().max(80) }), fd);
+  const r = parse(z.object({ id: z.string(), tier: TIER, team: z.string().trim().max(80), reportsTo: z.string().optional() }), fd);
   if ("error" in r) return r;
   const m = await db.membership.findFirst({ where: { id: r.data.id, orgId: s.org.id } });
   if (!m) return { error: "That person isn't on your team." };
   const tier = +r.data.tier;
   if (m.role === "OWNER" && tierLevel(tier) !== "EXECUTIVE") return { error: "The owner always has executive access (tier 7 or 8)." };
-  await db.membership.update({ where: { id: m.id }, data: { tier, level: tierLevel(tier), team: r.data.team } });
+  let reportsToId: string | null | undefined = undefined;
+  if (r.data.reportsTo !== undefined) {
+    reportsToId = r.data.reportsTo || null;
+    if (reportsToId) {
+      const all = await db.membership.findMany({ where: { orgId: s.org.id }, select: { id: true, reportsToId: true, role: true } });
+      const boss = all.find((x) => x.id === reportsToId);
+      if (!boss || !isStaff(boss.role)) return { error: "Choose a staff member on your team as the manager." };
+      if (makesCycle(all, m.id, reportsToId)) return { error: "That would make a loop: the manager already reports to this person." };
+    }
+  }
+  await db.membership.update({ where: { id: m.id }, data: { tier, level: tierLevel(tier), team: r.data.team, ...(reportsToId !== undefined ? { reportsToId } : {}) } });
   revalidatePath("/team");
   return { ok: "Saved." };
 }

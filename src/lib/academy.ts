@@ -10,11 +10,26 @@ import m7 from "../../prisma/academy/module-07.json";
 import m8 from "../../prisma/academy/module-08.json";
 import m9 from "../../prisma/academy/module-09.json";
 import m10 from "../../prisma/academy/module-10.json";
+import m11 from "../../prisma/academy/module-11.json";
+import m12 from "../../prisma/academy/module-12.json";
+import m13 from "../../prisma/academy/module-13.json";
+import m14 from "../../prisma/academy/module-14.json";
+import m15 from "../../prisma/academy/module-15.json";
+import m16 from "../../prisma/academy/module-16.json";
+import m17 from "../../prisma/academy/module-17.json";
+import m18 from "../../prisma/academy/module-18.json";
+import m19 from "../../prisma/academy/module-19.json";
+import m20 from "../../prisma/academy/module-20.json";
+import m21 from "../../prisma/academy/module-21.json";
+import m22 from "../../prisma/academy/module-22.json";
+import m23 from "../../prisma/academy/module-23.json";
+import m24 from "../../prisma/academy/module-24.json";
+import m25 from "../../prisma/academy/module-25.json";
 
 export type Question = { q: string; choices: string[]; answer: number; why: string };
 type ModuleFile = { number: number; title: string; description: string; lessons: { title: string; minutes: string | number; body: string; takeaways: string[]; script: string; questions: Question[] }[] };
 
-export const MODULES = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10] as unknown as ModuleFile[];
+export const MODULES = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23, m24, m25] as unknown as ModuleFile[];
 export const ACADEMY_LESSONS = MODULES.reduce((n, m) => n + m.lessons.length, 0);
 /** Academy courses are the platform organization's courses sorted from 1000. */
 export const ACADEMY_SORT = 1000;

@@ -3,6 +3,7 @@
 // CRM-style prospect data for the AI strategist, usage, conversations and jobs.
 // Running it again replaces these schools; nothing else is touched.
 import type { PrismaClient, Plan, Role, Stage } from "@prisma/client";
+import { buildChart } from "../src/lib/orgchart";
 
 const ALL = ["PIPELINE", "GIFTS", "LIVE", "ACADEMY", "TRAINING", "NEWS", "COMMUNITY", "LEADERSHIP", "JOBS"];
 
@@ -130,6 +131,7 @@ export async function seedSchools(db: PrismaClient, passwordHash: string, link: 
       const level = tier >= 7 ? "EXECUTIVE" : tier >= 5 ? "DIRECTOR" : tier === 2 ? "ASSOCIATE" : "OFFICER";
       await db.membership.create({ data: { userId: u.id, orgId: org.id, role, title, team, tier, seniorityTier: tier, level, profileDoneAt: today } });
     }
+    await seedReportingLines(db, org.id);
     // A pending invite, so the admin page shows one.
     await db.invite.create({ data: { orgId: org.id, email: `newhire@${sc.domain}`, role: "STAFF", tier: 3, level: "OFFICER", tokenHash: `seed-${sc.slug}-${Date.now()}`, expiresAt: new Date(Date.now() + 14 * 86_400_000) } });
 
@@ -225,4 +227,17 @@ export async function seedSchools(db: PrismaClient, passwordHash: string, link: 
     ],
   });
   console.log(`Sample schools ready: ${SCHOOLS.map((s) => s.name).join(", ")}`);
+}
+
+/** Writes the reporting lines the org chart would infer (team lead, else the top), so the demo has them on file. */
+export async function seedReportingLines(db: PrismaClient, orgId: string) {
+  const ms = await db.membership.findMany({ where: { orgId }, include: { user: { select: { name: true } } } });
+  const { roots } = buildChart(ms.map((m) => ({ id: m.id, userId: m.userId, name: m.user.name, title: m.title, team: m.team, tier: m.tier, staff: m.role !== "BOARD" && m.role !== "VOLUNTEER", reportsToId: m.reportsToId })));
+  const walk = async (n: (typeof roots)[number]) => {
+    for (const c of n.children) {
+      await db.membership.update({ where: { id: c.p.id }, data: { reportsToId: n.p.id } });
+      await walk(c);
+    }
+  };
+  for (const r of roots) await walk(r);
 }

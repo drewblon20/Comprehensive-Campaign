@@ -11,7 +11,7 @@ import { setAccess } from "../../profile-actions";
 import { ActionForm } from "@/components/ActionForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { Field } from "@/components/Field";
-import { byTeam, PersonCard, toPerson } from "@/components/PersonCard";
+import { OrgChart, type ChartMember } from "./OrgChart";
 
 export const metadata = { title: "Team" };
 
@@ -32,7 +32,12 @@ export default async function Team() {
   ]);
   const plan = PLANS[s.org.plan];
   const staffSeats = members.filter((m) => isStaff(m.role)).length + invites.filter((i) => isStaff(i.role)).length;
-  const groups = byTeam(members.map(toPerson));
+  const chart: ChartMember[] = members.map((m) => ({
+    id: m.id, userId: m.userId, name: m.user.name, title: m.title, team: m.team, tier: m.tier, staff: isStaff(m.role), reportsToId: m.reportsToId,
+    email: m.user.email, role: m.role, roleLabel: ROLE_LABEL[m.role], tierLabel: tierName(m.tier), credentials: m.user.credentials, years: m.user.yearsExperience,
+    bio: m.user.bio, topics: m.user.talkTopics, openToTalk: m.user.openToTalk, joined: formatDate(m.createdAt),
+  }));
+  const staffMembers = members.filter((m) => isStaff(m.role)).sort((a, b) => b.tier - a.tier || a.user.name.localeCompare(b.user.name));
   const requests = members.filter((m) => isStaff(m.role) && m.seniorityTier && m.seniorityTier !== m.tier);
 
   return (
@@ -42,18 +47,13 @@ export default async function Team() {
           <div>
             <h1>Team</h1>
             <p className="muted">
-              Everyone on {s.org.name}, by team. {org.rosterPublic ? <>Your roster is <b>public</b>: other organizations can see it in the <Link href="/directory">directory</Link>.</> : <>Your roster is private to your team.</>}
+              Everyone on {s.org.name} and who they report to. Click a name to see their details. {org.rosterPublic ? <>Your roster is <b>public</b>: other organizations can see it in the <Link href="/directory">directory</Link>.</> : <>Your roster is private to your team.</>}
             </p>
           </div>
           <Link href="/directory" className="btn ghost">Nonprofit directory</Link>
         </div>
 
-        {groups.map(([team, people]) => (
-          <section key={team} aria-label={team}>
-            <h2 className="teamh">{team} <span className="muted">· {people.length}</span></h2>
-            <div className="people">{people.map((p) => <PersonCard key={p.userId} p={p} />)}</div>
-          </section>
-        ))}
+        <OrgChart members={chart} />
 
         {admin && (
           <>
@@ -102,6 +102,10 @@ export default async function Team() {
                                 {(m.role === "OWNER" ? TIER_OPTS.filter(([v]) => +v >= 7) : TIER_OPTS).map(([v, t]) => <option key={v} value={v}>{t}</option>)}
                               </select>
                               <input name="team" defaultValue={m.team} list="teams" aria-label={`Team for ${m.user.name}`} placeholder="Team" style={{ width: "11em" }} />
+                              <select name="reportsTo" defaultValue={m.reportsToId ?? ""} aria-label={`${m.user.name} reports to`} style={{ width: "auto", maxWidth: "14em" }}>
+                                <option value="">Reports to: by team</option>
+                                {staffMembers.filter((x) => x.id !== m.id).map((x) => <option key={x.id} value={x.id}>Reports to {x.user.name}</option>)}
+                              </select>
                             </ActionForm>
                           ) : (
                             <span className="muted">{m.team || "No team"}</span>
