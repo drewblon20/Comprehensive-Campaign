@@ -77,6 +77,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<{ a
           </select></label>
           <div className="tools"><button className="btn sm">Show jobs</button>{filtered && <Link className="small" href="/jobs">Clear</Link>}</div>
         </form>
+        {all.some((j) => j.source === "Adzuna") && <p className="small muted">Some listings: <a href="https://www.adzuna.com" target="_blank" rel="noopener">Jobs by Adzuna</a></p>}
         <p className="small muted" aria-live="polite">{jobs.length.toLocaleString("en-US")} {jobs.length === 1 ? "opening" : "openings"}{jobs.length > shown.length ? `, newest ${shown.length} shown` : ""}</p>
         <div className="grid2">
           <section aria-label="Openings">

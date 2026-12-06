@@ -181,38 +181,6 @@ export const JOB_SOURCES: { name: string; url: string }[] = [
   { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=gift+officer&page=3" },
   { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=grant&page=2" },
   { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=grant&page=3" },
-  { name: "AHP Career Center", url: "https://jobs.ahp.org/jobsrss/?keywords=development" },
-  { name: "AHP Career Center", url: "https://jobs.ahp.org/jobsrss/?keywords=fundraising" },
-  { name: "AHP Career Center", url: "https://jobs.ahp.org/jobsrss/?keywords=philanthropy" },
-  { name: "AHP Career Center", url: "https://jobs.ahp.org/jobs/?display=rss&keywords=development" },
-  { name: "AFP Career Center", url: "https://careers.afpglobal.org/jobsrss/?keywords=development" },
-  { name: "AFP Career Center", url: "https://careers.afpglobal.org/jobsrss/?keywords=fundraising" },
-  { name: "AFP Career Center", url: "https://careers.afpglobal.org/jobsrss/?keywords=philanthropy" },
-  { name: "AFP Career Center", url: "https://careers.afpglobal.org/jobs/?display=rss&keywords=development" },
-  { name: "CASE Jobs", url: "https://jobs.case.org/jobsrss/?keywords=development" },
-  { name: "CASE Jobs", url: "https://jobs.case.org/jobsrss/?keywords=fundraising" },
-  { name: "CASE Jobs", url: "https://jobs.case.org/jobsrss/?keywords=philanthropy" },
-  { name: "CASE Jobs", url: "https://jobs.case.org/jobs/?display=rss&keywords=development" },
-  { name: "NAIS Career Center", url: "https://jobs.nais.org/jobsrss/?keywords=development" },
-  { name: "NAIS Career Center", url: "https://jobs.nais.org/jobsrss/?keywords=fundraising" },
-  { name: "NAIS Career Center", url: "https://jobs.nais.org/jobsrss/?keywords=philanthropy" },
-  { name: "NAIS Career Center", url: "https://jobs.nais.org/jobs/?display=rss&keywords=development" },
-  { name: "AAM JobHQ", url: "https://careers.aam-us.org/jobsrss/?keywords=development" },
-  { name: "AAM JobHQ", url: "https://careers.aam-us.org/jobsrss/?keywords=fundraising" },
-  { name: "AAM JobHQ", url: "https://careers.aam-us.org/jobsrss/?keywords=philanthropy" },
-  { name: "AAM JobHQ", url: "https://careers.aam-us.org/jobs/?display=rss&keywords=development" },
-  { name: "Council of Nonprofits Jobs", url: "https://jobs.councilofnonprofits.org/jobsrss/?keywords=development" },
-  { name: "Council of Nonprofits Jobs", url: "https://jobs.councilofnonprofits.org/jobsrss/?keywords=fundraising" },
-  { name: "Council of Nonprofits Jobs", url: "https://jobs.councilofnonprofits.org/jobsrss/?keywords=philanthropy" },
-  { name: "Council of Nonprofits Jobs", url: "https://jobs.councilofnonprofits.org/jobs/?display=rss&keywords=development" },
-  { name: "Council on Foundations Jobs", url: "https://careers.cof.org/jobsrss/?keywords=development" },
-  { name: "Council on Foundations Jobs", url: "https://careers.cof.org/jobsrss/?keywords=fundraising" },
-  { name: "Council on Foundations Jobs", url: "https://careers.cof.org/jobsrss/?keywords=philanthropy" },
-  { name: "Council on Foundations Jobs", url: "https://careers.cof.org/jobs/?display=rss&keywords=development" },
-  { name: "NonProfit Times Jobs", url: "https://jobs.nonprofittimes.com/jobsrss/?keywords=development" },
-  { name: "NonProfit Times Jobs", url: "https://jobs.nonprofittimes.com/jobsrss/?keywords=fundraising" },
-  { name: "NonProfit Times Jobs", url: "https://jobs.nonprofittimes.com/jobsrss/?keywords=philanthropy" },
-  { name: "NonProfit Times Jobs", url: "https://jobs.nonprofittimes.com/jobs/?display=rss&keywords=development" },
 ];
 
 /** Advancement areas, matched against the job title. */
@@ -253,6 +221,42 @@ function locationFrom(text: string): string {
   return m ? m[1].trim() : "";
 }
 
+/**
+ * Adzuna job search API (optional): covers job boards and employer sites across every kind
+ * of nonprofit. Used when ADZUNA_APP_ID and ADZUNA_APP_KEY are set (free developer key from
+ * developer.adzuna.com). About 30 calls a run.
+ */
+const ADZUNA_QUERIES = ["fundraising", "development officer", "director of development", "development director", "development coordinator", "development associate", "development manager", "major gifts", "annual giving", "planned giving", "grant writer", "grants manager", "donor relations", "advancement", "philanthropy", "foundation relations", "corporate relations nonprofit", "alumni relations", "prospect research", "chief development officer"];
+type AdzunaJob = { title?: string; redirect_url?: string; created?: string; description?: string; company?: { display_name?: string }; location?: { display_name?: string; area?: string[] } };
+const plain = (t: string) => t.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
+async function adzuna(now: number) {
+  const id = process.env.ADZUNA_APP_ID, key = process.env.ADZUNA_APP_KEY;
+  if (!id || !key) return [];
+  const calls = ADZUNA_QUERIES.flatMap((q) => [1, 2].map((page) => ({ q, page })));
+  return pool(calls, 6, async ({ q, page }) => {
+    const u = `https://api.adzuna.com/v1/api/jobs/us/search/${page}?${new URLSearchParams({ app_id: id, app_key: key, results_per_page: "50", what_phrase: q, max_days_old: "31", sort_by: "date", "content-type": "application/json" })}`;
+    try {
+      const res = await fetch(u, { signal: AbortSignal.timeout(15_000), cache: "no-store" });
+      if (!res.ok) return { source: `adzuna ${q} p${page}`, error: `HTTP ${res.status}`, rows: [] };
+      const j = (await res.json()) as { results?: AdzunaJob[] };
+      const rows = (j.results ?? []).filter((r) => r.title && r.redirect_url).map((r) => {
+        const area = r.location?.area ?? [];
+        const city = area.length >= 3 ? area[area.length - 1] : "";
+        const state = area[1] ?? "";
+        return {
+          url: r.redirect_url!, title: plain(r.title!).slice(0, 200), employer: (r.company?.display_name ?? "").slice(0, 120),
+          location: (city && state ? `${city}, ${state}` : r.location?.display_name ?? "").slice(0, 80),
+          summary: plain(r.description ?? "").slice(0, 280), postedAt: new Date(Math.min(Date.parse(r.created ?? "") || now, now)),
+        };
+      });
+      return { source: `adzuna ${q} p${page}`, rows };
+    } catch (e) {
+      return { source: `adzuna ${q} p${page}`, error: e instanceof Error ? e.name : "failed", rows: [] };
+    }
+  });
+}
+
 export async function refreshJobs(): Promise<{ added: number; sources: { source: string; found: number; fresh: number; error?: string }[] }> {
   const now = Date.now();
   const results = await pool(
@@ -290,9 +294,20 @@ export async function refreshJobs(): Promise<{ added: number; sources: { source:
       rows.push({ url: e.url, title: t.title.slice(0, 200), employer: t.employer.slice(0, 120), location: locationFrom(`${e.title} ${e.summary}`).slice(0, 80), area: jobArea(t.title), source: src.name, summary: e.summary.slice(0, 280), postedAt: new Date(at) });
     }
   }
+  const az = await adzuna(now);
+  for (const r of az) {
+    let n = 0;
+    for (const j of r.rows) {
+      if (j.postedAt.getTime() < now - 31 * 86_400_000 || !isFundraisingJob(j.title) || seen.has(j.url)) continue;
+      seen.add(j.url);
+      n++;
+      rows.push({ ...j, area: jobArea(j.title), source: "Adzuna" });
+    }
+    (r as { fresh?: number }).fresh = n;
+  }
   const { count } = rows.length ? await db.job.createMany({ data: rows, skipDuplicates: true }) : { count: 0 };
   await db.job.deleteMany({ where: { postedById: null, postedAt: { lt: new Date(now - 60 * 86_400_000) } } });
-  return { added: count, sources: results.map((r) => ({ source: `${new URL(r.src.url).hostname} ${new URL(r.src.url).searchParams.get("keywords")}${new URL(r.src.url).searchParams.get("page") ? " p" + new URL(r.src.url).searchParams.get("page") : ""}`, found: r.entries.length, fresh: fresh.get(r.src.url) ?? 0, ...(r.error ? { error: r.error } : {}) })) };
+  return { added: count, sources: [...az.map((r) => ({ source: r.source, found: r.rows.length, fresh: (r as { fresh?: number }).fresh ?? 0, ...(r.error ? { error: r.error } : {}) })), ...results.map((r) => ({ source: `${new URL(r.src.url).hostname} ${new URL(r.src.url).searchParams.get("keywords")}${new URL(r.src.url).searchParams.get("page") ? " p" + new URL(r.src.url).searchParams.get("page") : ""}`, found: r.entries.length, fresh: fresh.get(r.src.url) ?? 0, ...(r.error ? { error: r.error } : {}) }))] };
 }
 
 /** Runs fn over items with at most n in flight, keeping order. */
