@@ -5,6 +5,7 @@ import { PrismaClient, type Stage } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { seedReportingLines, seedSchools } from "./seed-schools";
 import { FIRST_ASK, PLANNED_GIVING, type TeamLesson } from "./seed-courses";
+import { seedReadiness } from "./seed-readiness";
 
 const db = new PrismaClient();
 const DEMO_EMAIL = "demo@example.org";
@@ -166,6 +167,7 @@ async function main() {
   await seedPlatform(org.id);
   await seedSchools(db, hash, { demoOrgId: org.id, demoOwnerId: owner.id, demoOfficerId: officer.id });
   await seedReportingLines(db, org.id);
+  await seedReadiness(db);
   console.log(`Demo ready. Log in as ${DEMO_EMAIL} (owner) or board@example.org (board member), password: ${DEMO_PASSWORD}`);
 }
 

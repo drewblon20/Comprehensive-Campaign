@@ -2,27 +2,34 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { Logo } from "@/components/Logo";
+import { ACADEMY_LESSONS, MODULES } from "@/lib/academy";
+import { SCENARIOS, VEHICLES } from "@/lib/guides";
+import { PilotForm } from "@/components/PilotForm";
 
-const FEATURES: { t: string; d: string; k: string }[] = [
-  { k: "chart", t: "Gift range chart", d: "Built from your goal and filled in automatically as gifts arrive, so everyone can see which gifts the campaign still needs." },
-  { k: "pipe", t: "Donor pipeline", d: "Every major-gift prospect, their stage, ask and relationship owner. Quiet relationships are flagged before they go cold." },
-  { k: "feed", t: "Team feed", d: "News, episodes, live events, new gifts and quick updates from staff, board and volunteers in one timeline." },
-  { k: "pod", t: "Podcast studio", d: "Record episodes in the browser, publish them to your campaign page, and send them to Apple Podcasts and Spotify." },
-  { k: "news", t: "News and publications", d: "Campaign news, donor stories, reports, insights and strategy notes, published to your public page with one click." },
-  { k: "live", t: "Live events", d: "Stream a giving-day kickoff or a site tour from YouTube or Vimeo, with a live giving bar beside the video." },
-  { k: "train", t: "Board and volunteer training", d: "Short courses with video and checklists that get your people ready to tell the story and make the ask." },
-  { k: "page", t: "Public campaign page", d: "A page for donors with your progress, priorities, stories, episodes and events. Donor names are never shown." },
+const STEPS: { k: string; t: string; d: string }[] = [
+  { k: "train", t: "Learn", d: `CC Academy: ${MODULES.length} modules and ${ACADEMY_LESSONS} eight-minute lessons, from discovery visits and gift planning to leading a campaign, each ending with a knowledge check built on real situations.` },
+  { k: "pod", t: "Practice", d: "Meet a realistic donor in the simulator before you meet a real one. Build the prospect, run the visit, make the ask and get a scored debrief with the line you should have said." },
+  { k: "chart", t: "Measure", d: "Managers assign modules with due dates and see each person's readiness: lessons, knowledge-check accuracy and practice scores over time." },
+];
+
+const ALSO: { k: string; t: string; d: string }[] = [
+  { k: "pipe", t: "Donors", d: "A pipeline and gift tracking that import from your CRM's spreadsheet export, with an AI strategist that drafts the next move for each prospect." },
+  { k: "feed", t: "Feed and community", d: "Philanthropy news from across the sector and discussions with advancement professionals at other organizations." },
+  { k: "live", t: "Live sessions", d: "Live trainings and conversations with experienced leaders, on a shared calendar." },
+  { k: "news", t: "Jobs", d: "Hundreds of current fundraising openings, filtered by area, level, sector and state." },
+  { k: "page", t: "Campaign site", d: "A public page for donors with your progress, stories and podcast episodes." },
+  { k: "chart2", t: "Gift range chart", d: "Built from your goal and filled in as gifts arrive, so everyone sees which gifts the campaign still needs." },
 ];
 
 function Icon({ k }: { k: string }) {
   const c = { fill: "none", stroke: "currentColor", strokeWidth: 1.8 } as const;
   return (
     <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-      {k === "chart" && <><rect x="11" y="3" width="6" height="6" fill="currentColor" /><rect x="7" y="11" width="6" height="6" fill="currentColor" /><rect x="15" y="11" width="6" height="6" {...c} /><rect x="3" y="19" width="6" height="6" fill="currentColor" /><rect x="11" y="19" width="6" height="6" {...c} /><rect x="19" y="19" width="6" height="6" {...c} /></>}
+      {(k === "chart" || k === "chart2") && <><rect x="3" y="17" width="5" height="8" fill="currentColor" /><rect x="11" y="11" width="5" height="14" fill="currentColor" /><rect x="19" y="4" width="5" height="21" {...c} /></>}
       {k === "pipe" && <><rect x="3" y="5" width="22" height="4" {...c} /><rect x="3" y="12" width="15" height="4" {...c} /><rect x="3" y="19" width="8" height="4" fill="currentColor" /></>}
       {k === "feed" && <><circle cx="7" cy="7" r="3" fill="currentColor" /><path d="M13 6h12M13 9h8M3 15h22M3 19h18M3 23h12" {...c} /></>}
-      {k === "pod" && <><rect x="10" y="3" width="8" height="13" rx="4" {...c} /><path d="M6 13a8 8 0 0 0 16 0M14 21v4M10 25h8" {...c} /></>}
-      {k === "news" && <><rect x="3" y="4" width="22" height="20" {...c} /><rect x="7" y="8" width="8" height="6" fill="currentColor" /><path d="M18 9h3M18 13h3M7 18h14" {...c} /></>}
+      {k === "pod" && <><path d="M4 6h14v10H9l-5 4z" {...c} /><path d="M12 19h7l5 4V11h-3" {...c} /></>}
+      {k === "news" && <><rect x="3" y="8" width="22" height="16" {...c} /><path d="M10 8V5h8v3M3 14h22" {...c} /></>}
       {k === "live" && <><rect x="3" y="6" width="22" height="16" {...c} /><path d="M12 10l6 4-6 4z" fill="currentColor" /></>}
       {k === "train" && <><path d="M3 9l11-5 11 5-11 5z" {...c} /><path d="M8 12v6c3 3 9 3 12 0v-6" {...c} /></>}
       {k === "page" && <><rect x="3" y="4" width="22" height="20" {...c} /><path d="M3 9h22" {...c} /><rect x="7" y="13" width="14" height="3" fill="currentColor" /></>}
@@ -32,7 +39,6 @@ function Icon({ k }: { k: string }) {
 
 export default async function Home() {
   if (await getSession()) redirect("/dashboard");
-  const rows = [1, 2, 4, 8];
   return (
     <>
       <header className="top landhero">
@@ -41,18 +47,18 @@ export default async function Home() {
             <Logo light size={32} />
             <div className="who">
               <Link href="/login">Log in</Link>
-              <Link href="/signup" className="btn sm hot">Get started</Link>
+              <a href="#pilot" className="btn sm hot">Request a pilot</a>
             </div>
           </div>
           <div className="landgrid">
             <div>
-              <h1 className="landtitle">Raise the whole campaign together.</h1>
+              <h1 className="landtitle">Make every fundraiser ready for the big ask.</h1>
               <p className="landlede">
-                One home for your goal, your donors, your stories and your people: the gift chart, the pipeline, a podcast studio, news, live events and training for your board.
+                Training, realistic donor practice and a readiness dashboard for advancement teams at universities, hospitals, schools and nonprofits. New gift officers get up to speed faster, and managers can see who is ready.
               </p>
-              <div className="who" style={{ marginTop: 28, gap: 16 }}>
-                <Link href="/signup" className="btn hot">Get started</Link>
-                <span className="muted">Board members and volunteers always join free.</span>
+              <div className="who" style={{ marginTop: 28, gap: 16, flexWrap: "wrap" }}>
+                <a href="#pilot" className="btn hot">Request a free 60-day pilot</a>
+                <Link href="/signup" className="landlink">or start on your own</Link>
               </div>
             </div>
             <div className="landart">
@@ -63,11 +69,20 @@ export default async function Home() {
         </div>
       </header>
       <main>
+        <section className="band proofband" aria-label="What's inside">
+          <div className="wrap proof">
+            <div><b>{ACADEMY_LESSONS}</b><span>lessons in {MODULES.length} modules</span></div>
+            <div><b>{SCENARIOS.length}</b><span>practice scenarios</span></div>
+            <div><b>{VEHICLES.length}</b><span>giving vehicles explained</span></div>
+            <div><b>1:1</b><span>donor simulator with scored debriefs</span></div>
+          </div>
+        </section>
         <section className="band">
           <div className="wrap">
-            <h2 className="sechead">Everything a comprehensive campaign runs on</h2>
-            <div className="features">
-              {FEATURES.map((f) => (
+            <h2 className="sechead">Learn. Practice. Measure.</h2>
+            <p className="muted landsub">Gift officers usually learn by watching a colleague and practicing on real donors. CC gives them a curriculum, a safe place to rehearse and a way for their manager to see progress.</p>
+            <div className="features three">
+              {STEPS.map((f) => (
                 <div key={f.k} className="feature">
                   <span className="ficon"><Icon k={f.k} /></span>
                   <h3>{f.t}</h3>
@@ -78,16 +93,41 @@ export default async function Home() {
           </div>
         </section>
         <section className="band tint">
-          <div className="wrap steps">
-            <div><b className="stepno">1</b><h3>Set your goal</h3><p className="muted">Your gift range chart and priorities are ready in a minute.</p></div>
-            <div><b className="stepno">2</b><h3>Bring in your people</h3><p className="muted">Invite staff, board members and volunteers. Each sees what they need.</p></div>
-            <div><b className="stepno">3</b><h3>Tell the story</h3><p className="muted">Publish news, episodes and live events to your public campaign page.</p></div>
+          <div className="wrap">
+            <h2 className="sechead">Who it&rsquo;s for</h2>
+            <div className="steps">
+              <div><h3>Advancement leaders</h3><p className="muted">Onboard new gift officers in weeks instead of months, assign learning before a campaign push and see readiness across the team.</p></div>
+              <div><h3>Gift officers</h3><p className="muted">Rehearse discovery visits, asks and objections with a donor who reacts the way real people do, and get a debrief after every meeting.</p></div>
+              <div><h3>Small shops and boards</h3><p className="muted">A complete fundraising education for the one-person office, with board members and volunteers always free.</p></div>
+            </div>
           </div>
         </section>
-        <section className="band ctaband">
-          <div className="wrap hrow" style={{ alignItems: "center" }}>
-            <h2 style={{ fontSize: "clamp(26px,3.4vw,38px)", maxWidth: "20ch" }}>Start your campaign today.</h2>
-            <Link href="/signup" className="btn hot">Get started</Link>
+        <section className="band">
+          <div className="wrap">
+            <h2 className="sechead">Also included</h2>
+            <div className="features">
+              {ALSO.map((f) => (
+                <div key={f.k} className="feature">
+                  <span className="ficon"><Icon k={f.k} /></span>
+                  <h3>{f.t}</h3>
+                  <p className="muted">{f.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="band" id="pilot" aria-labelledby="pl">
+          <div className="wrap pilotgrid">
+            <div>
+              <h2 id="pl" className="sechead">Request a pilot</h2>
+              <p className="muted">Sixty days, free, for your whole team. Board members and volunteers always join free. We set up your organization, load your team and assign a starter path. At the end you&rsquo;ll see readiness before and after.</p>
+              <ul className="checks">
+                <li>Set up in one call</li>
+                <li>Bring your prospects from a spreadsheet export</li>
+                <li>No card needed</li>
+              </ul>
+            </div>
+            <PilotForm />
           </div>
         </section>
       </main>

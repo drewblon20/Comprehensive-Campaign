@@ -108,6 +108,7 @@ model Organization {
   plan               Plan                @default(STARTER)
   createdAt          DateTime            @default(now())
   memberships        Membership[]
+  assignments        Assignment[]
   invites            Invite[]
   campaign           Campaign?
   sessions           Session[]
@@ -144,6 +145,8 @@ model User {
   passwordHash    String
   createdAt       DateTime            @default(now())
   memberships     Membership[]
+  assignedToMe    Assignment[]    @relation("AssignedTo")
+  assignedByMe    Assignment[]    @relation("AssignedBy")
   sessions        Session[]
   prospects       Prospect[]          @relation("ProspectOwner")
   posts           Post[]
@@ -326,8 +329,45 @@ model Course {
   orgId       String
   org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
   lessons     Lesson[]
+  assignments Assignment[]
 
   @@index([orgId])
+}
+
+/// Learning a manager has asked a person (or the whole organization) to finish by a date.
+model Assignment {
+  id           String       @id @default(cuid())
+  orgId        String
+  courseId     String
+  /// Empty means everyone in the organization.
+  userId       String?
+  dueDate      DateTime
+  note         String       @default("")
+  assignedById String
+  createdAt    DateTime     @default(now())
+  org          Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  course       Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user         User?        @relation("AssignedTo", fields: [userId], references: [id], onDelete: Cascade)
+  assignedBy   User         @relation("AssignedBy", fields: [assignedById], references: [id], onDelete: Cascade)
+
+  @@index([orgId, dueDate])
+  @@index([userId])
+}
+
+/// A request for a pilot sent from the public site.
+model PilotRequest {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  organization String
+  title        String   @default("")
+  sector       String   @default("")
+  teamSize     String   @default("")
+  message      String   @default("")
+  status       String   @default("NEW")
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model Lesson {

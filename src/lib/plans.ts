@@ -19,7 +19,7 @@ export const PLANS: Record<Plan, PlanInfo> = {
     base: 0,
     included: 2,
     extraSeat: null,
-    features: ["Campaign overview and gift range chart", "Donor pipeline, up to 250 prospects", "Gift and pledge tracking", "Unlimited board members and volunteers"],
+    features: ["CC Academy: 180 lessons, giving vehicles and scenarios", "Campaign overview and gift range chart", "Donor pipeline, up to 250 prospects", "Gift and pledge tracking", "Unlimited board members and volunteers"],
   },
   PRO: {
     id: "PRO",
@@ -27,7 +27,7 @@ export const PLANS: Record<Plan, PlanInfo> = {
     base: 99,
     included: 5,
     extraSeat: 15,
-    features: ["Everything in Starter, unlimited prospects", "Podcast hosting and RSS", "AI coach and writing", "Board and volunteer training", "Email newsletters"],
+    features: ["Everything in Starter, unlimited prospects", "AI donor simulator with scored debriefs", "Team readiness and assigned learning", "Podcast hosting and RSS", "AI coach and writing", "Board and volunteer training", "Email newsletters"],
   },
   CAMPAIGN: {
     id: "CAMPAIGN",

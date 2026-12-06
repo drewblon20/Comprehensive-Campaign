@@ -29,7 +29,7 @@ const GIVING = new RegExp(
     String.raw`\b(matched|match) (up to )?[$£€]`,
     String.raw`\bscholarship fund|\bstudent aid fund|\bgiving\b.*\b(record|total|year-end)`,
     String.raw`\b(toy|food|coat|clothing) drive\b`,
-    String.raw`\bunited way|\bgofundme|\bgiving machine`,
+    String.raw`\bunited way|\bgiving machine`,
   ].join("|"),
   "i",
 );
@@ -44,6 +44,8 @@ const OFF_TOPIC = new RegExp(
     String.raw`\bgift (guide|ideas?|cards?|sets?|baskets?)\b|\bgifts? for (him|her|kids|mom|dad|men|women|everyone|fans)|\bbest gifts\b|\bblack friday|\bcyber monday|\bdeals?\b.*\b(off|sale)\b`,
     // Elections and political money
     String.raw`\bcampaign (donations?|contributions?|finance|donors?)\b|\bsuper ?pac\b|\bpolitical (donors?|donations?)\b|\b(gop|republican|democratic|trump|biden|harris) (megadonors?|donors?)\b|\bmegadonors?\b|\bfundraising (haul|quarter)\b.*\b(senate|house|governor|campaign|candidate)|\b(senate|house|gubernatorial|mayoral|presidential) (race|campaign)\b`,
+    // Personal crowdfunding for one family, not organized philanthropy
+    String.raw`\bgofundme\b|\bfundraiser (launched|set up|started|created|organized) for\b|\braised for (the )?(devastated |grieving |local )?(family|families|victims?|man|woman|boy|girl|teen|chef|officer|employee)\b`,
     // Medical "donors"
     String.raw`\b(blood|organ|plasma|kidney|liver|marrow|egg|sperm|stem cell)s? (drive|donors?|donations?|donated|transplant)\b|\bdonor (heart|kidney|liver|organ)s?\b`,
   ].join("|"),

@@ -26,6 +26,8 @@ const drop = [
   "Trump megadonor pledges $50 million to super PAC",
   "Organ donors honored at hospital ceremony",
   "Warren Buffett quietly funneled billions to anti-cop protests",
+  "Nearly $2M raised for devastated family of NYC chef killed in vicious subway beating",
+  "Fundraiser launched for longtime Richmond police employee after house fire",
   "College football winners, losers: Georgia locks down No. 1",
 ];
 

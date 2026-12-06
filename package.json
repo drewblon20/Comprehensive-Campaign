@@ -9,7 +9,7 @@
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "node scripts/migrate.mjs",
-    "db:seed": "tsx prisma/seed.ts",
+    "db:seed": "tsx --conditions=react-server prisma/seed.ts",
     "postinstall": "prisma generate",
     "vercel-build": "prisma generate && node scripts/migrate.mjs && next build",
     "db:migrate:dev": "prisma migrate dev"
@@ -36,6 +36,6 @@
   },
   "private": true,
   "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "seed": "tsx --conditions=react-server prisma/seed.ts"
   }
 }

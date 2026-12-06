@@ -647,3 +647,41 @@ input[list]::-webkit-calendar-picker-indicator { opacity: 0.6; }
 .subtabs { border-top: 1px solid var(--line); gap: 2px; }
 .tabs .subtabs a { padding: 9px 12px; font-size: 14px; border-bottom-width: 2px; }
 .tabs .subtabs a[aria-current="page"] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+
+/* Team readiness */
+.rscore { display: inline-flex; align-items: center; gap: 8px; }
+.rscore b { font-size: 20px; }
+.meter { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; max-width: 9em; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--gold); }
+.rb-ready { border-color: #2e7d4f; color: #2e7d4f; }
+.rb-building { border-color: #9a6b00; color: #9a6b00; }
+.rb-getting { color: var(--mut); }
+.up { color: #2e7d4f; font-size: 13px; font-weight: 700; }
+.down { color: #b3261e; font-size: 13px; font-weight: 700; }
+.late { color: #b3261e; font-weight: 600; }
+.assignlist { list-style: none; padding: 0; margin: 0; }
+.assignlist li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.assignlist li:first-child { border-top: 0; }
+.assignlist .tools { display: flex; align-items: center; gap: 10px; }
+.panel.assigned { border-left: 4px solid var(--gold); }
+.tablewrap { overflow-x: auto; }
+form.inline { display: flex; gap: 6px; align-items: center; }
+/* Home page */
+.proofband { padding-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); gap: 20px; }
+.proof b { display: block; font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
+.proof span { color: var(--mut); }
+.landsub { max-width: 60ch; margin: -8px 0 24px; font-size: 17px; }
+.landlink { color: inherit; text-decoration: underline; }
+.features.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr)); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); gap: 16px; }
+.plan { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 8px; padding: 22px; }
+.plan:nth-child(2) { border-top-color: var(--gold); }
+.plan h3 { font-size: 20px; }
+.planprice { margin: 8px 0 2px; }
+.planprice b { font-size: 34px; font-weight: 800; }
+.plan ul { padding-left: 18px; margin: 14px 0 0; display: grid; gap: 6px; }
+.pilotgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
+.checks { padding-left: 18px; display: grid; gap: 6px; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 800px) { .pilotgrid { grid-template-columns: minmax(0, 1fr); } }

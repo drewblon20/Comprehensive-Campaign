@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireSession } from "@/lib/auth";
 import { ROLE_LABEL } from "@/lib/format";
-import { canEditCampaignData, canManageTeam, canSeeLeadership, seesAllProspects } from "@/lib/permissions";
+import { canEditCampaignData, canManageTeam, canSeeLeadership, canSeeTeamActivity, seesAllProspects } from "@/lib/permissions";
 import { ensureOrgSlug } from "@/lib/slug";
 import { NavLinks } from "@/components/NavLinks";
 import { Logo } from "@/components/Logo";
@@ -33,7 +33,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       ),
     },
     { label: "Jobs", tabs: tabs(on("JOBS") && { href: "/jobs", label: "Jobs" }) },
-    { label: "Team", tabs: tabs({ href: "/team", label: "Org chart" }, on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" }, { href: "/directory", label: "Directory" }, { href: "/roles", label: "Roles guide" }) },
+    { label: "Team", tabs: tabs({ href: "/team", label: "Org chart" }, (canManageTeam(s.role) || canSeeTeamActivity(s)) && { href: "/team/readiness", label: "Readiness" }, on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" }, { href: "/directory", label: "Directory" }, { href: "/roles", label: "Roles guide" }) },
     { label: "Campaign site", tabs: tabs(on("NEWS") && { href: "/news", label: "Stories" }, { href: "/podcast", label: "Podcast" }) },
     { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }) },
   ].filter((x) => x.tabs.length);
