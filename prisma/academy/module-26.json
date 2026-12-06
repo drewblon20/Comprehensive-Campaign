@@ -1,0 +1,289 @@
+{
+ "number": 26,
+ "title": "Donor psychology and inclusive fundraising",
+ "description": "How behavioral science, generation, gender, race, sexual orientation, faith and family shape why and how people give, and how to build respectful, effective relationships with every donor.",
+ "lessons": [
+  {
+   "title": "Why and how people give: behavioral science used ethically",
+   "minutes": 13,
+   "body": "Donors are not spreadsheets. They do not compare the cost per outcome of every charity and then pick the most efficient one. They give because a gift says something about who they are, because people they respect are giving, because the request was framed in a way that made the decision feel easy, and because someone they trust asked. Behavioral science gives names to these patterns. A good fundraiser uses them to remove friction and to tell the truth more clearly, never to trick anyone.\n\nFive ideas that show up again and again\n\n- Identity. People give to causes that confirm who they believe they are: a nurse, a proud alumna, a parent, a person of faith, a neighbor. Language that names the identity (\"as someone who trained here\") tends to outperform language about the institution's needs.\n- Social proof. When people learn that others like them give, they are more likely to give. \"Two out of three members of the Class of 2004 have already made a gift\" is more persuasive than \"please give.\"\n- Framing. The same facts land differently depending on how they are presented. A concrete unit (\"$60 covers a week of after-school tutoring for one child\") beats an abstract total (\"help us raise $400,000\"). One identifiable person usually moves people more than a statistic about thousands.\n- Matching. Field experiments have repeatedly found that announcing a match raises response rates, while increasing the ratio from one-to-one to two-to-one or three-to-one tends to add little. The existence of a credible match matters more than its size.\n- Defaults. People tend to stick with whatever is preselected. Which amount is highlighted on a gift form, whether \"make this monthly\" is offered first, and the order of the ask string all shape the result.\n\nUsing them ethically\n\nThe test is simple: would the donor feel respected if they saw exactly how and why you built the request? Social proof must be true. A match must be real, documented and spent as described; a \"match\" that the matching donor would have given regardless should be described honestly, for example as a challenge gift that a lead donor has committed to the campaign. Deadlines must be real. A default amount should be reasonable for that donor, not a figure designed to slip past their attention. Pre-checked recurring boxes that a donor might miss are a trap, not a nudge, and they produce refunds, complaints and lost trust.\n\nWorked example. Imani Okafor runs the annual fund at Riverside Community College. Last spring her appeal said, \"Please support our students,\" with an ask string of $25, $50, $100 and \"other.\" It brought in 412 gifts averaging $71.\n\nFor the fall, she made four changes. She opened with an identity line for alumni: \"You know what it is to work full time and still make it to an 8 a.m. class.\" She added a true social proof line: \"Last year 1,140 alumni and friends gave, and most gave less than $100.\" She framed the ask around a unit, \"$150 covers textbooks for one student for a semester,\" and highlighted $150 on the reply form while keeping $50 and $100 visible. Finally, she secured a real $25,000 challenge from the college's foundation board, announced as \"every new or increased gift will be matched dollar for dollar until we reach $25,000.\"\n\nThe fall appeal brought 538 gifts averaging $96. Imani tracked the results by segment and noticed that the highlighted amount lifted average gifts among prior donors but slightly lowered response among people who had never given. Next time she will highlight $50 for non-donors and $150 for renewing donors. That is behavioral science done well: a hypothesis, an honest test, and an adjustment.\n\nSample language that respects the donor\n\n- \"Many of your classmates have already given. Would you join them?\"\n- \"Thanks to a $25,000 challenge from our board, your gift will go twice as far until December 31.\"\n- \"If a monthly gift works for you, $15 a month keeps a student in tutoring all year. If a single gift is better, that is wonderful too.\"\n\nCommon mistakes\n\n- Inventing or inflating social proof (\"thousands of donors\" when it is hundreds).\n- Calling a gift a match when no additional money depends on it.\n- Using fake urgency, such as a deadline that keeps moving.\n- Overloading one appeal with every technique at once. Test one change at a time so you learn what worked.\n- Forgetting that these patterns apply to major donors too. A peer who says \"I gave, and I hope you will\" is the most powerful social proof there is.",
+   "takeaways": [
+    "People give to express identity, follow people like them, and respond to concrete framing, credible matches and sensible defaults.",
+    "The existence of a real match matters more than a high match ratio.",
+    "Every behavioral technique must pass a simple test: would the donor feel respected if they saw how the request was built?",
+    "Test one change at a time and segment results, because what lifts one group can lower another."
+   ],
+   "script": "Here's a truth that surprises some new fundraisers. People don't give like accountants. They give because a gift says something about who they are, because people like them are giving, and because the request made saying yes feel easy.\n\nBehavioral science gives us names for these patterns. Identity: speak to who the donor is. Social proof: tell them, truthfully, that others are giving. Framing: one student's textbooks beats a big abstract goal. Matching: a real match lifts response, and the ratio matters less than you'd think. Defaults: the amount you highlight on the form shapes what people choose.\n\nNow the important part. Every one of these can be abused. Fake matches, inflated numbers, deadlines that never end, a monthly box checked without the donor noticing. Don't do it.\n\nUse one simple test. If the donor saw exactly how you built this request, would they feel respected? If yes, go ahead. Then test one change at a time and learn from it.",
+   "questions": [
+    {
+     "q": "Owen manages annual giving at a regional food bank. A board member offers $10,000 to 'match' year-end gifts, but tells Owen she would have given the $10,000 anyway. How should Owen describe it in the appeal?",
+     "choices": [
+      "As a dollar-for-dollar match that doubles every gift",
+      "As a challenge gift: a board member has committed $10,000 and hopes others will join her",
+      "Leave it out, since matches only work if the ratio is high",
+      "As a two-to-one match, which tests better than one-to-one"
+     ],
+     "answer": 1,
+     "why": "Describing it as a challenge from a committed leader uses real social proof without implying that donors' gifts unlock extra money. Calling it a dollar-for-dollar match is tempting because matches lift response, but it would mislead donors about the effect of their gift."
+    },
+    {
+     "q": "Lucia's online giving form at a children's museum preselects $250 and a pre-checked 'make this monthly' box. Refund requests have tripled. What is the best fix?",
+     "choices": [
+      "Keep the settings and add a refund policy link",
+      "Remove all suggested amounts so donors are not influenced",
+      "Leave the monthly box unchecked and visible, and set the highlighted amount to a level typical for that audience",
+      "Raise the default to $500 to offset refunds"
+     ],
+     "answer": 2,
+     "why": "An unchecked but prominent monthly option and a realistic default keep the helpful nudge while respecting donor choice. Removing all suggested amounts seems neutral, but it adds friction and usually lowers both response and gift size."
+    },
+    {
+     "q": "A university appeal Dev is drafting says '9,000 alumni gave last year.' He finds the real number was 4,300 alumni plus 4,700 parents and friends. What should he do?",
+     "choices": [
+      "Change it to '9,000 alumni, parents and friends gave last year' or cite the alumni number alone",
+      "Keep the original line, since the total is accurate",
+      "Remove social proof entirely",
+      "Round the alumni figure up to 5,000"
+     ],
+     "answer": 0,
+     "why": "Social proof only works ethically when it is true, and either accurate version keeps its power. Keeping the original line is tempting because the total is right, but it misstates who gave and could embarrass the institution if questioned."
+    }
+   ]
+  },
+  {
+   "title": "Generations of donors: boomers, Gen X, millennials and Gen Z",
+   "minutes": 12,
+   "body": "Generational labels are useful shorthand and dangerous stereotypes. A 72-year-old may give entirely online and a 27-year-old may prefer a handwritten letter. Still, people who came of age in the same decades share some experiences that shape how they relate to institutions, how they want to be asked and what they expect afterward. Use generations as a starting hypothesis, then let each donor correct you.\n\nRough birth years, for orientation: baby boomers 1946 to 1964, Gen X 1965 to 1980, millennials 1981 to 1996, Gen Z 1997 to about 2012. The years are approximate and people near the edges often identify with either side.\n\nBoomers\n\nBoomers hold a large share of current giving capacity and are the core of most planned giving pipelines. Many grew up with institutional loyalty and still respond to mail, phone calls, events and recognition. As they move through retirement, their giving often shifts from cash to assets: IRA qualified charitable distributions, available from age 70 and a half, appreciated securities and bequests. Conversations about legacy, family values and what will outlast them tend to resonate. Many are also caring for aging parents and helping adult children, which can make them cautious about large outright commitments.\n\nGen X\n\nGen X is often overlooked, squeezed between boomers who hold the wealth and millennials who get the attention. Many are in peak earning years with college tuition, mortgages and aging parents at once. They tend to be skeptical of hype and want straight talk, evidence and a clear plan. They often give online but read mail. They are also the next wave of major and planned donors, and many are already stepping into board and volunteer leadership. If your pipeline has a gap, it is probably here.\n\nMillennials\n\nMillennials tend to want to see how their gift connects to results, often in a story, a photo or a short update. Many first engage through volunteering, peer-to-peer fundraising or a cause rather than an institution. Monthly giving and workplace giving suit them. Some have inherited or earned significant wealth early, especially in technology and finance, and may use donor-advised funds. Remember that DAF sponsors legally control the grants, and DAF grants cannot pay for event tickets or fulfil a personal legally binding pledge.\n\nGen Z\n\nThe oldest of Gen Z are now in their late twenties. They give smaller amounts, often through mobile and social platforms, often in response to a moment, and often alongside activism and volunteering. They notice whether an organization's values show up in its hiring, its partners and how it treats the people it serves. Your best long-term investment with Gen Z is involvement: student philanthropy councils, young alumni boards, internships and peer campaigns.\n\nWorked example. Harbor Light Family Services ran the same year-end ask for everyone: a four-page letter. Development director Sunita Varma split the file. Donors over 65 received the letter plus a separate insert explaining IRA qualified charitable distributions, with a line encouraging them to confirm details with their advisor. Gen X donors received a two-page letter with a simple chart showing how many families moved into stable housing and the cost per family. Donors under 40 received an email series with a 45-second video from a case manager and a monthly giving option at $20.\n\nResults compared with the prior year: QCD gifts rose from 6 to 19, totaling $86,000. Gen X retention rose from 54 percent to 61 percent. Under-40 donors were fewer, 212 versus 240, but 71 of them chose monthly giving, worth about $17,000 a year if they stay.\n\nSample language\n\n- To a boomer: \"What would you most like this place to look like twenty years from now?\"\n- To Gen X: \"Here is exactly what $5,000 does and how we will report back to you.\"\n- To a millennial or Gen Z donor: \"Would you like to see the program before you decide? Come volunteer with us on a Saturday.\"\n\nCommon mistakes\n\n- Treating age as a channel decision only. Content, tone and evidence matter as much as mail versus email.\n- Ignoring Gen X because they are not yet the wealthiest cohort.\n- Writing off young donors because their gifts are small. Lifetime value and peer influence are large.\n- Assuming older donors are not digital, or that younger donors never want a personal visit.",
+   "takeaways": [
+    "Use generational patterns as a starting hypothesis, then let each donor's behavior correct you.",
+    "Boomers anchor planned giving and asset-based gifts such as QCDs, appreciated stock and bequests.",
+    "Gen X is the most overlooked pipeline: straight talk, evidence and leadership roles keep them engaged.",
+    "Millennials and Gen Z respond to visible results, involvement and monthly giving; their lifetime value is large."
+   ],
+   "script": "Let's talk about generations, carefully. Labels like boomer and Gen Z are useful shorthand, and terrible stereotypes. Start with the pattern, then let the person in front of you correct it.\n\nBoomers hold much of today's giving capacity and fill most planned giving pipelines. Talk legacy, and talk assets: IRA charitable distributions from 70 and a half, appreciated stock, bequests.\n\nGen X is the generation most organizations forget. They're in peak earning years, stretched in every direction, and allergic to hype. Give them a straight answer and a clear plan. They're your next major donors.\n\nMillennials want to see what their gift did. Show them a person, a result, a short update. Monthly giving fits.\n\nGen Z gives smaller amounts, often on a phone, often in a moment. Involve them now: volunteer days, student philanthropy councils, young alumni boards.\n\nAnd whatever the age, don't make it only a channel decision. The message, the evidence and the respect matter just as much.",
+   "questions": [
+    {
+     "q": "Renee, 51, is a vice president at a logistics firm and a steady $2,500 donor to a hospital foundation. She skips events but always opens the annual impact report. What approach best fits her?",
+     "choices": [
+      "Invite her to the gala, since events build loyalty",
+      "Send her a text-to-give link",
+      "Wait until she retires to discuss a larger gift",
+      "Meet with her briefly to share specific outcomes and costs, and ask whether she would consider a larger, clearly defined commitment"
+     ],
+     "answer": 3,
+     "why": "Her behavior suggests a Gen X preference for evidence and directness, and she is in peak earning years. Waiting for retirement seems respectful of her busy life, but it ignores current capacity and lets another organization build the relationship first."
+    },
+    {
+     "q": "Marcus, 74, has given $1,000 a year by check to a library foundation for 20 years. What is the most useful thing to add to his next renewal?",
+     "choices": [
+      "A note about IRA qualified charitable distributions as an option, encouraging him to confirm details with his advisor",
+      "A request to switch to monthly giving by app",
+      "A suggestion to give through a donor-advised fund instead",
+      "Nothing, since long-time donors dislike change"
+     ],
+     "answer": 0,
+     "why": "At 74 he is eligible for QCDs, which may let him give more efficiently from his IRA. Suggesting a donor-advised fund may sound sophisticated, but it adds a step and an IRA distribution cannot go to a DAF as a QCD anyway."
+    },
+    {
+     "q": "A young alumni coordinator at a liberal arts college sees that graduates from the last five years give at very low rates. Which plan is most likely to build long-term giving?",
+     "choices": [
+      "Stop soliciting young alumni until they are 35",
+      "Launch a peer-led young alumni challenge with volunteer roles, small suggested gifts and quick impact updates",
+      "Send them the same letter older alumni receive",
+      "Ask only for gifts of $1,000 or more to raise the average"
+     ],
+     "answer": 1,
+     "why": "Peer leadership, involvement and visible results match how many younger donors engage and build a habit of giving. Pausing solicitation seems kind to people with student debt, but habits formed early predict later giving, and silence lets the connection fade."
+    }
+   ]
+  },
+  {
+   "title": "Women's philanthropy and couples who give together",
+   "minutes": 12,
+   "body": "For decades, fundraising systems were built around a default donor: one man, often the alumnus or the business owner, whose name went first on the record and whose wife was listed as \"Mrs.\" That default was always inaccurate, and it costs organizations money. Women control a large and growing share of wealth, make or share most household giving decisions, and are often the person who decides whether a gift happens at all. Couples, of every kind, increasingly decide together.\n\nWhat research and practice suggest\n\nStudies of household giving have generally found that women are at least as likely as men to give, and that single women tend to give more than comparable single men. Many women donors describe giving as collaborative and relational: they want to understand the problem, meet the people involved, learn alongside peers and see results. They are often less interested in recognition for its own sake and more interested in whether the gift will be used well. These are tendencies, not rules. Plenty of women want their name on the building.\n\nPractical implications\n\n- Learn alongside. Giving circles, learning salons and site visits let donors build knowledge with peers before committing.\n- Expect questions. A donor who asks detailed questions about outcomes, staffing or budget is engaged, not difficult.\n- Do not route through a spouse. If she is the decision-maker, she should be the person you meet and ask.\n- Plan for longevity. Women on average live longer than men, so many become the sole decision-maker for a couple's estate. The relationship you build with both partners now matters later.\n\nGetting the record right\n\nData choices send messages. Ask each donor how they want to be addressed and credited. Use both full names in salutations, in the order the couple prefers: \"Dr. Angela Ruiz and Mr. Thomas Ruiz\" or \"Angela and Tom.\" Record each partner's own affiliations; a spouse who is not an alumna may be a nurse, a business owner or a board member elsewhere. Follow your institution's crediting rules for joint gifts so that both partners receive appropriate credit and recognition.\n\nCouples who give together\n\nEven long-married couples often have different interests. The goal is not to pick the \"real\" donor but to find the overlap and design a gift that honors both. Meet with both early. Ask each partner directly about their hopes. Watch for who answers which questions; it often reveals who handles finances, who holds the values question and who will make the final call.\n\nWorked example. Gift officer Nadia Rahman at Lakeshore University had a decade-old record for \"Mr. and Mrs. Paul Brennan,\" with Paul as the alumnus and the primary contact. Their giving was a steady $5,000 a year to athletics. When Nadia finally met both of them, Catherine Brennan turned out to be a retired pediatric nurse who had built and sold a home health agency. She had made most of the family's investment decisions for twenty years.\n\nNadia updated the record to list Catherine's own business history and preferred salutation, \"Catherine and Paul Brennan,\" and invited her to a small learning dinner on the nursing school's rural health program. Catherine asked detailed questions about clinical placements and graduate retention. Six months later Nadia met with both Brennans and proposed a $400,000 commitment over four years: $300,000 to endow rural clinical placements for nursing students and $100,000 for the athletics program Paul loved. Catherine said, \"Nobody from this university has ever asked me what I care about.\" They signed within a month.\n\nSample language\n\n- \"Before we meet, would you both like to join? I want to hear what matters to each of you.\"\n- \"How would you like your names to appear in our records and on recognition lists?\"\n- \"Catherine, you've asked great questions about outcomes. Would it help to meet the program director?\"\n\nCommon mistakes\n\n- Defaulting to \"Mr. and Mrs. His Name\" or listing only the alumnus.\n- Addressing all questions to one partner in a meeting.\n- Treating detailed questions as resistance.\n- Creating \"women's events\" that are social only, with no substance.\n- Assuming same-sex couples or unmarried partners fit the same templates without asking.",
+   "takeaways": [
+    "Women make or share most household giving decisions; a system built around one male default loses gifts.",
+    "Expect and welcome detailed questions, and offer peer learning opportunities such as giving circles and site visits.",
+    "Ask each donor how they want to be named and credited, and record each partner's own affiliations.",
+    "With couples, meet both early, ask each about their hopes and design a gift that honors the overlap."
+   ],
+   "script": "Quick question. In your database, how many records still say 'Mr. and Mrs.' followed by the husband's name? For a lot of shops, the answer is: too many.\n\nThat habit is costing you gifts. Women make or share most household giving decisions, and many become the sole decision-maker for a family's estate.\n\nSo start with the record. Ask donors how they'd like to be named and credited. Record each partner's own career and affiliations. A spouse who didn't attend your university may have built a company.\n\nIn meetings, invite both partners and ask each one directly what they care about. If a donor asks lots of detailed questions about outcomes and budgets, that's not resistance. That's engagement. Answer well, and bring in the program people.\n\nMany women donors like to learn alongside peers, so try giving circles, site visits and small learning dinners with real substance.\n\nAnd with couples, don't look for the 'real' donor. Look for the overlap, and design a gift that honors both of them.",
+   "questions": [
+    {
+     "q": "Sofia, a gift officer at an art museum, has a record for 'Mr. and Mrs. Gerald Hsu.' Gerald has been her only contact. Before a planned $150,000 ask, what should she do first?",
+     "choices": [
+      "Ask Gerald to share the proposal with his wife after the meeting",
+      "Send Mrs. Hsu a separate, smaller proposal",
+      "Proceed with Gerald, since he has always been the contact",
+      "Invite both partners to meet, learn Mrs. Hsu's own name, interests and preferences, and update the record"
+     ],
+     "answer": 3,
+     "why": "Meeting both partners and correcting the record respects shared decision-making and may reveal new interests. Proceeding with Gerald is tempting because he is familiar, but it risks a decision being made without the person who may control it."
+    },
+    {
+     "q": "At a learning dinner for a children's hospital, a widow asks a dozen pointed questions about staffing ratios and how the foundation tracks outcomes. The gift officer's manager calls her 'high maintenance.' What is the best interpretation and next step?",
+     "choices": [
+      "She is engaged; arrange a meeting with the program director and follow up with the data she asked about",
+      "She is not ready to give; move her to a lower priority",
+      "She is skeptical; send a glossy brochure",
+      "She is testing the officer; avoid giving specifics until she commits"
+     ],
+     "answer": 0,
+     "why": "Detailed questions usually signal serious interest and a desire to give well. Downgrading her priority seems efficient, but it treats engagement as resistance and loses a donor who is doing her homework."
+    },
+    {
+     "q": "A couple meeting with Jerome from a conservation nonprofit disagree: one wants to fund land acquisition, the other wants environmental education for local schools. What should Jerome propose?",
+     "choices": [
+      "Ask them to decide between themselves and call him back",
+      "Recommend land acquisition, since it is the larger priority",
+      "Explore a gift that funds both, for example land acquisition with an education program on the protected site",
+      "Suggest two separate small gifts from each partner"
+     ],
+     "answer": 2,
+     "why": "A combined gift honors both partners' values and often grows the total. Recommending the organization's larger priority is tempting, but it effectively picks a side and leaves one partner disengaged."
+    }
+   ]
+  },
+  {
+   "title": "Philanthropy in communities of color: relationships, not outreach campaigns",
+   "minutes": 13,
+   "body": "Communities of color in the United States have deep, long-standing traditions of giving: churches and mosques that fund schools and housing, mutual aid societies, hometown associations, giving circles, scholarship clubs, remittances to family abroad, and countless informal gifts to neighbors and relatives. Many donors of color give generously and often. What they have frequently not received is a serious, respectful relationship from mainstream institutions. Too often the institution shows up once, with a single event or a \"diversity outreach\" mailing, and wonders why it did not work.\n\nStart with the right mindset\n\nNobody is a monolith. Black, Latino, Asian American, Native American, Middle Eastern and North African, and multiracial donors bring different histories, and within each group there are enormous differences of nationality, faith, generation and class. Treat each donor as an individual whose giving history, interests and experience with your institution you need to learn.\n\nAlso be honest about history. Some donors have had painful experiences with your institution, whether as students, patients or neighbors. Others have been asked only for \"diversity\" causes, as though their interests ended there. Acknowledge that, listen, and avoid defensiveness.\n\nWhat a real relationship looks like\n\n- Long horizon. Plan for years, not a campaign cycle. Show up at community events because you care, not only when you need something.\n- Shared power. Invite donors of color into real decision-making roles: boards, campaign cabinets, gift committees, and grant review panels.\n- Full menu of interests. A donor of color may want to fund cancer research, the orchestra or engineering. Do not assume an affinity fund is the only option.\n- Visible accountability. Report on outcomes that matter to the community, including who benefits, who is hired and who leads.\n- Staff and volunteers who reflect the community, supported and trained, not tokenized or assigned only to \"diverse\" prospects.\n\nCheck your data\n\nWealth screening tools often undercount wealth in communities of color because assets may be held in closely held businesses, real estate, or family arrangements that public data miss. Giving to churches, mutual aid groups and family abroad often does not appear in philanthropic databases. Do not let a low screening score decide who gets a visit. Use peer reviews and relationship knowledge.\n\nWorked example. Brookhaven Regional Medical Center had a foundation board with one Black member and almost no major donors from the city's large Black and Latino neighborhoods, though more than half its patients came from them. A past \"community gala\" had raised $40,000 and left a bad taste; several guests felt they had been invited to be seen, not heard.\n\nThe new chief development officer, Adaeze Nwosu, took a different path. Over 18 months she and two gift officers held 64 listening visits with business owners, pastors, physicians and civic leaders, asking: \"What would you need to see from this hospital to trust it with a significant gift?\" Three themes emerged: expand the maternal health clinic in the east side neighborhood, hire from the neighborhood, and put community leaders in real governance roles.\n\nThe foundation added four community leaders to its board, two of whom joined the gift committee. It created a maternal health fund with an advisory council of donors and patients. In the second year, 31 new donors gave a combined $1.2 million, including a $250,000 gift from a local funeral home owner, Carlos Medina, who said, \"You came to listen before you came to ask.\"\n\nSample language\n\n- \"We haven't always shown up well in your community. I'd like to understand what that has looked like from your side.\"\n- \"What would you want this gift to change, and who should be in the room deciding how it's used?\"\n\nCommon mistakes\n\n- A one-time event or mailing branded as outreach, with no follow-through.\n- Asking donors of color only about diversity-related funds.\n- Relying on wealth screening that misses community wealth.\n- Assigning all donors of color to the one staff member of color.\n- Asking before listening, and listening without acting on what you heard.",
+   "takeaways": [
+    "Communities of color have long traditions of generous giving; the gap is usually in how institutions build relationships.",
+    "Build long-horizon relationships with shared power, a full menu of interests and visible accountability.",
+    "Do not let wealth screening tools decide who gets a visit, since they often miss community wealth.",
+    "Listen before asking, and act visibly on what you hear."
+   ],
+   "script": "Let's start with a fact many institutions forget. Communities of color have long, deep traditions of giving. Churches, mutual aid societies, giving circles, scholarship clubs, support for family abroad. Generosity is not the gap.\n\nThe gap is how institutions show up. Too often it's one gala, one mailing labeled outreach, and then silence.\n\nSo do it differently. Plan for years, not a campaign. Go to listen before you go to ask. And then act on what you hear, visibly.\n\nShare real power. Put community leaders on boards and gift committees, not just on the host committee.\n\nDon't assume a donor of color only cares about diversity programs. They might want to fund cancer research or the symphony. Ask.\n\nWatch your data. Screening tools often miss wealth held in family businesses and real estate. Don't let a score decide who gets a visit.\n\nAnd remember, every donor is an individual. Your job is to learn their story.",
+   "questions": [
+    {
+     "q": "Kendra, a gift officer at a university, meets a Black alumnus who owns three car dealerships. Before the visit, her manager suggests pitching the multicultural scholarship fund. What should Kendra do?",
+     "choices": [
+      "Pitch the multicultural scholarship fund as suggested",
+      "Avoid mentioning scholarships to prevent stereotyping",
+      "Ask open questions about his experience as a student and what he cares about now, and present options that match his answers",
+      "Send him a brochure listing every fund"
+     ],
+     "answer": 2,
+     "why": "Discovery lets his interests, which may include diversity scholarships or something else entirely, drive the conversation. Pitching the multicultural fund is tempting because it may fit, but assuming it does treats his identity as his only interest."
+    },
+    {
+     "q": "A hospital foundation's wealth screening rates a Vietnamese American restaurant owner as low capacity, but a board member says she owns several commercial properties and is a leading donor at her temple. What should the gift officer do?",
+     "choices": [
+      "Rely on the peer knowledge, research further, and prioritize a discovery visit",
+      "Follow the screening score, since it is objective",
+      "Ask the board member to solicit her for a small annual gift",
+      "Send her an annual fund appeal and wait for a response"
+     ],
+     "answer": 0,
+     "why": "Screening often misses wealth held in real estate and family businesses and giving to faith communities, so peer knowledge is valuable. Trusting the score feels objective, but it builds a known blind spot into who gets attention."
+    },
+    {
+     "q": "An arts center's leadership wants to 'reach the Latino community' with a single bilingual gala next spring. What should the development director recommend?",
+     "choices": [
+      "Hold the gala and follow up with a mailing",
+      "Cancel any effort, since outreach rarely works",
+      "Translate the existing annual appeal and send it citywide",
+      "Begin with listening visits to community leaders and artists, and build a multiyear plan that includes governance roles and programming they help shape"
+     ],
+     "answer": 3,
+     "why": "A long-horizon, shared-power approach builds trust that a single event cannot. The gala is tempting because it is visible and quick, but a one-time event without follow-through is the outreach pattern that leaves communities feeling used."
+    }
+   ]
+  },
+  {
+   "title": "LGBTQ+ donors, chosen families and estate planning differences",
+   "minutes": 12,
+   "body": "LGBTQ+ donors give across every cause, not only to LGBTQ+ organizations, and many are loyal, generous supporters of universities, hospitals, arts groups and human services. Fundraisers serve them well when they get three things right: respectful and accurate records, awareness that family structures may differ from the template, and knowledge of the estate planning issues that can affect gift planning.\n\nRecords and language\n\n- Use forms that allow \"spouse or partner,\" not only \"husband\" and \"wife,\" and let donors name their own family members.\n- Ask how people want to be addressed. Use the names and pronouns donors use, and correct the record when they change.\n- Never record sexual orientation or gender identity from assumption or gossip. If your institution collects this information, it should be self-reported, voluntary and protected, and should be used only for purposes the donor would expect.\n- Remember that being out is personal and contextual. A donor may be fully out with you and not with colleagues or extended family. Ask before listing names together in an honor roll or tagging a couple in a photo.\n\nChosen family\n\nMany LGBTQ+ people, especially those who were rejected by relatives earlier in life, rely on chosen family: close friends, former partners, mentors and community members who function as family. When you ask, \"Who matters most to you?\", do not assume the answer is a spouse and children. Memorial and tribute gifts may honor a friend who cared for someone through illness, or a mentor from a support group.\n\nEstate planning differences\n\nSame-sex marriage has been recognized nationwide since 2015, and married same-sex couples now generally have the same federal tax and inheritance treatment as other married couples. But not everyone is married. Many long-term couples, of every orientation, have chosen not to marry, and older LGBTQ+ adults are more likely than their peers to be single and to have no children.\n\nSeveral consequences matter for gift planning:\n\n- Without a will or beneficiary designations, state intestacy laws typically pass property to legal relatives, not to an unmarried partner or chosen family. Planning documents matter even more.\n- Transfers to an unmarried partner do not receive the unlimited marital deduction that applies between spouses, which can affect estate planning for larger estates. Donors should work through this with their own attorney.\n- Donors without children often think carefully about where their estate should go, and many gift planners find that they are open to a meaningful charitable bequest or a retirement plan beneficiary designation.\n- Charitable remainder trusts can provide income to a partner for life, with the remainder to charity, which some unmarried couples find helpful. Always involve the donor's advisors.\n\nWorked example. Martin Okeke, 68, has given $1,500 a year to the Eastbrook Symphony for 25 years. He and his partner of 30 years, Raymond, never married. At a planned giving lunch, gift planner Theresa Lindqvist asked Martin what he hoped his giving would accomplish over time. He mentioned that he and Raymond had no children and that his sister, who had not spoken to him since the 1980s, would likely inherit under his current, outdated will.\n\nTheresa did not give legal advice. She said, \"It sounds like updating your plan is important. Many people in your situation work with an estate attorney to make sure the people and causes they care about are protected. If the symphony is part of that, I'd be glad to share our sample language.\" Martin and Raymond updated their wills, named each other as primary beneficiaries, and named the symphony as beneficiary of 25 percent of Martin's IRA. The symphony's estimate of the future gift was $180,000. Martin asked to be listed in the legacy society as \"Martin Okeke and Raymond Shaw.\"\n\nSample language\n\n- \"Is there anyone you'd like to include in our records or invite to events with you?\"\n- \"How would you like your names to appear on our recognition list?\"\n\nCommon mistakes\n\n- Forms with only \"Mr. and Mrs.\" or \"husband and wife\" options.\n- Outing a donor by listing names together without permission.\n- Assuming the person who cared for a donor is a relative.\n- Giving legal advice about unmarried partner planning instead of referring to advisors.",
+   "takeaways": [
+    "Use inclusive forms and salutations, and never record orientation or gender identity from assumption.",
+    "Ask before publicly pairing names, because being out is personal and contextual.",
+    "Chosen family may be central to a donor's life and to memorial or tribute gifts.",
+    "Unmarried partners face different estate rules; encourage updated plans with the donor's own attorney."
+   ],
+   "script": "LGBTQ+ donors support every kind of cause: hospitals, universities, symphonies, food banks. Serving them well comes down to three things.\n\nFirst, get the records right. Use forms that say spouse or partner. Use the names and pronouns donors use. And never record someone's sexual orientation from an assumption. Ask before listing two names together in an honor roll; being out is personal, and it varies by setting.\n\nSecond, understand chosen family. For many LGBTQ+ people, the people who matter most are close friends, mentors, community. When you ask who matters, don't assume the answer.\n\nThird, know the estate planning picture. Married same-sex couples generally get the same federal treatment as other married couples. But many long-term partners never married, and without a will, state law usually passes property to legal relatives, not to a partner or chosen family.\n\nThat's not your cue to give legal advice. It's your cue to say, 'It sounds like updating your plan matters. An estate attorney can help, and we'd be glad to share our sample language.'",
+   "questions": [
+    {
+     "q": "Alana, a gift officer at a university, meets alumnus Derek and his husband at a reunion. Both are warm and engaged. Later she wants to feature them in a donor profile with a photo. What should she do?",
+     "choices": [
+      "Use the photo, since they were open at a public event",
+      "Ask both of them how they would like to be named and whether they are comfortable being featured together",
+      "Feature Derek alone to avoid any issue",
+      "Avoid featuring them at all"
+     ],
+     "answer": 1,
+     "why": "Asking respects that comfort with public visibility is personal and lets them decide. Using the photo because they were open at reunion is tempting, but openness in one setting does not mean consent to a public profile."
+    },
+    {
+     "q": "A longtime donor to an AIDS service organization, Phil, 71, is unmarried, has no children and mentions that his will is twenty years old and leaves everything to a cousin he rarely sees. What is the best response?",
+     "choices": [
+      "Suggest that he leave everything to the organization",
+      "Explain how intestacy and marital deductions work in his state",
+      "Offer to have the organization's attorney draft a new will for him",
+      "Encourage him to review his plan with his own estate attorney and offer sample bequest language if he wants to include the organization"
+     ],
+     "answer": 3,
+     "why": "Encouraging independent advice protects Phil and the organization while keeping the door open to a gift. Having the organization's attorney draft his will seems helpful, but it creates a conflict of interest and could invite a challenge of undue influence."
+    },
+    {
+     "q": "A hospital donor asks to make a tribute gift honoring 'my friend Lisa, who took care of me through chemo.' The gift entry clerk wants to code Lisa as a family member. What is the best practice?",
+     "choices": [
+      "Record Lisa as the donor describes her, a friend and honoree, and ask how the donor wants the tribute worded",
+      "Code Lisa as a relative so she receives family mailings",
+      "Leave Lisa off the record to protect privacy",
+      "Ask the donor to choose a relative to honor instead"
+     ],
+     "answer": 0,
+     "why": "Recording the relationship as the donor describes it respects chosen family and the donor's wishes. Coding her as a relative seems harmless, but it misrepresents the relationship and can trigger inappropriate mailings."
+    }
+   ]
+  },
+  {
+   "title": "Culturally responsive cultivation: faith, family decisions and first-generation donors",
+   "minutes": 13,
+   "body": "Every donor brings a cultural framework to giving: beliefs about obligation, who decides, how to talk about money, whether recognition is welcome and what the relationship with an institution should feel like. Culturally responsive cultivation means noticing those frameworks and adapting to them, rather than expecting every donor to fit your standard moves. It does not mean memorizing rules about ethnic groups. It means asking, observing and adjusting.\n\nFaith and giving\n\nFor many donors, giving is a religious practice. Many Christians tithe to their congregations. Many Muslims give zakat, an annual obligatory gift, and sadaqah, voluntary charity, often during Ramadan. Jewish traditions of tzedakah frame giving as justice and obligation. Hindu, Sikh, Buddhist and other traditions have their own practices, from seva, selfless service, to giving at temples and festivals.\n\nPractical implications: some donors give a portion to their faith community first and to other causes after. Some prefer anonymity because tradition values modesty in giving. Some ask whether a gift qualifies for a religious obligation; that is a question for their religious adviser, not for you. Respect religious calendars when scheduling visits and asks, and never imply that your institution is an appropriate substitute for a donor's faith obligations unless the donor raises it.\n\nFamily decision-making\n\nIn many families, major gifts are decided collectively: elders, adult children, siblings or extended family may all weigh in. A donor who says, \"I need to talk with my family\" may be describing a real process, not deflecting. Plan for it: offer to meet the family, provide materials that can be shared, and allow time. In some families the eldest or the most senior member expects to be addressed first; in others the person who built the wealth defers to a spouse or a parent. Observe and ask: \"Who else would you like to include in this conversation?\"\n\nImmigrant and first-generation donors\n\nImmigrant donors often support family and communities in their country of origin, through remittances, hometown associations or building projects. That giving is real philanthropy, even if it does not appear in your database. Trust in institutions may be shaped by experience in a country where charities were unreliable or government-controlled, so transparency and personal relationships carry extra weight.\n\nFirst-generation college graduates, the first in their families to earn a degree, often feel deep gratitude and a strong pull to help students like them. They may also carry family financial responsibilities that limit capacity early in their careers. Many respond powerfully to scholarships, emergency aid and mentoring programs.\n\nWorked example. Sanjay and Meera Raghunathan, both physicians, had given $2,000 a year to Fairhaven College, where Sanjay had been a first-generation scholarship student after immigrating at 14. Gift officer Lauren Fitzgerald prepared a $250,000 ask for an endowed scholarship. In the first meeting, Sanjay said, \"We'll need to discuss it with my father.\" Lauren had planned to press for a decision timeline. Instead she asked, \"Would your father like to visit campus? We'd be honored to host him.\"\n\nSanjay's father, a retired engineer, came for a tour, met two current first-generation scholarship students, and asked many questions about how students were selected. He told Lauren, \"In our family, education is the gift that cannot be taken away.\" Three weeks later the family committed $300,000 over five years to establish the Raghunathan Family Scholarship for first-generation students, with the father's name included. They declined a public event, choosing a private lunch with the students instead.\n\nSample language\n\n- \"Is there anyone in your family who would want to be part of this decision?\"\n- \"Some donors prefer to give quietly. How would you like your gift to be recognized, if at all?\"\n- \"We know Ramadan is coming up. Would it be better to meet after Eid?\"\n\nCommon mistakes\n\n- Pressing for a quick decision when family consultation is part of the process.\n- Assuming every donor wants public recognition.\n- Treating faith-based or overseas giving as competition rather than evidence of generosity.\n- Applying generalizations about a culture to an individual without asking.",
+   "takeaways": [
+    "Culturally responsive cultivation means asking, observing and adjusting, not memorizing rules about groups.",
+    "Respect faith practices and calendars, and refer questions about religious obligations to the donor's own religious adviser.",
+    "When family decision-making is part of the process, include the family and allow time.",
+    "Recognize immigrant and first-generation donors' giving to family and community as real philanthropy."
+   ],
+   "script": "Every donor brings a cultural framework to giving. Who decides. Whether to talk about money directly. Whether recognition feels good or feels wrong. Your job isn't to memorize rules about groups. It's to ask, watch and adjust.\n\nFaith shapes giving for many donors. Tithing, zakat, tzedakah, seva. Some will give to their faith community first. Some prefer to give quietly. Respect religious calendars when you schedule visits. And if a donor asks whether a gift meets a religious obligation, that's a question for their religious adviser, not you.\n\nFamily matters too. When a donor says, 'I need to talk with my family,' it may be a real decision process, not a brush-off. So offer to include them. Invite a parent to campus. Give them time.\n\nFor immigrant and first-generation donors, remember that giving to family and communities abroad is real philanthropy. And for first-gen graduates, scholarships and mentoring often speak straight to the heart.\n\nAsk who should be in the room, and how they'd like to be thanked.",
+   "questions": [
+    {
+     "q": "Aisha, a gift officer at a children's hospital, plans a solicitation meeting with a Muslim donor family. She realizes the date falls in the last week of Ramadan. What should she do?",
+     "choices": [
+      "Keep the date, since the family has not objected",
+      "Ask the family whether a different time would suit them better, and offer dates after Eid",
+      "Add a line to the proposal suggesting the gift could count as zakat",
+      "Cancel the meeting without explanation"
+     ],
+     "answer": 1,
+     "why": "Asking shows respect for religious practice and lets the family choose. Suggesting the gift counts as zakat may seem culturally attuned, but whether a gift meets a religious obligation is for the donor and their religious adviser to decide."
+    },
+    {
+     "q": "A first-generation graduate who now runs a small accounting firm tells Hector, a gift officer at a state university, that he sends money to his parents and supports his younger siblings' tuition. He gives $250 a year. What is the best approach?",
+     "choices": [
+      "Treat him as a low-capacity donor and reduce contact",
+      "Ask for a $10,000 gift to test his capacity",
+      "Suggest he redirect his family support to the university",
+      "Acknowledge his family commitments, involve him in mentoring first-generation students, and keep the relationship growing as his capacity changes"
+     ],
+     "answer": 3,
+     "why": "Respecting his obligations while building engagement sets up a lasting relationship and future gifts. Reducing contact seems efficient, but it ignores his strong connection to the cause and his rising earning potential."
+    },
+    {
+     "q": "During a $500,000 proposal meeting, a Korean American donor says she will need to discuss the gift with her mother and brothers. What should the development director at a community foundation do?",
+     "choices": [
+      "Offer to meet with the family or provide materials they can review together, and agree on a time to follow up",
+      "Ask her to decide on her own, since the gift is from her",
+      "Reduce the ask to $100,000 so family approval is not needed",
+      "Set a firm deadline to keep momentum"
+     ],
+     "answer": 0,
+     "why": "Supporting a family decision process builds trust and often leads to a stronger commitment. A firm deadline is tempting to maintain momentum, but it pressures the donor to bypass a process that matters to her and can end the gift."
+    }
+   ]
+  }
+ ]
+}

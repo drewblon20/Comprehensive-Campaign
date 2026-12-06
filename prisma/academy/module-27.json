@@ -1,0 +1,289 @@
+{
+ "number": 27,
+ "title": "Writing and storytelling for fundraising",
+ "description": "How to write the documents and stories that move donors, from the case for support and major gift proposals to appeals, impact stories, leader briefings and video. Each lesson gives structures, sample language and common mistakes.",
+ "lessons": [
+  {
+   "title": "The case for support: structure, testing and versions for each audience",
+   "minutes": 13,
+   "body": "The case for support is the argument for why someone should give a significant gift to your organization now. It is not a brochure, a strategic plan or a history. It is a persuasive document that answers the donor's unspoken questions: Why does this matter? Why you? Why now? What exactly will my money do? Every proposal, appeal, speech and video in a campaign should draw from it, so getting it right saves months of inconsistent messaging later.\n\nA structure that works\n\n- The opening: a single compelling idea, in one or two sentences, that a board member could repeat at dinner.\n- The need or opportunity: what is happening in the world, with a few well-chosen facts and one human example.\n- Why us: what your organization does that others cannot, with evidence of results.\n- The plan: specific priorities, each with what it will accomplish and what it costs.\n- Why now: the timing, such as a building that is failing, a rising enrollment, a matching opportunity or a leadership moment.\n- What a gift makes possible: concrete outcomes at several levels, and how donors will see results.\n- The invitation: a direct closing that asks the reader to join.\n\nKeep the master case to about 8 to 15 pages. Write it in plain language, with short paragraphs and active verbs. If a sentence would fit equally well in any other nonprofit's case, cut it. \"We are committed to excellence\" says nothing. \"Our graduates pass the nursing licensure exam at 96 percent, eleven points above the state average\" says something.\n\nTesting it with donors\n\nBefore you finalize the case, test it with 15 to 40 prospective lead donors and community leaders, often as part of a campaign planning or feasibility study. A good test interview takes about 45 minutes and asks:\n\n- \"What is most compelling to you here? What is least?\"\n- \"What questions does this raise for you?\"\n- \"Is anything missing?\"\n- \"If you were to support this, which priority would interest you most?\"\n\nListen for patterns. If six of ten interviewees ask the same question about operating costs, the case needs a clear answer. If no one mentions a priority, it may need reframing or may not belong. Testing also builds ownership: people who helped shape a case are far more likely to fund it.\n\nVersions for each audience\n\nFrom the master case, create shorter versions:\n\n- A leadership case of four to eight pages for major gift prospects, often designed and printed.\n- A one-page summary for volunteers, with the opening idea, three priorities and key numbers.\n- Unit-specific cases for a school, department or program, using the same frame.\n- Digital versions: a campaign web page, short videos and a slide deck for presentations.\n- Talking points of five or six sentences for leaders and volunteers.\n\nEach version should carry the same core message and numbers. Inconsistent figures erode trust quickly.\n\nWorked example. Westfield Botanical Garden planned a $28 million campaign for a new education center, a conservation lab and endowment. The first draft of the case opened with the garden's 1932 founding and spent three pages on history. In test interviews, 14 of 22 donors said the most powerful line was buried on page six: \"Every year we turn away 9,000 schoolchildren because we have no room to teach them.\" Several asked why the conservation lab mattered to local residents.\n\nCampaign director Rosalind Achebe rewrote the opening around the 9,000 children, added a section showing how the lab's seed bank protects native plants threatened by local development, and moved history to a single sidebar. She created a six-page leadership case, a one-page volunteer summary and a two-minute video. The lead donor, who had been noncommittal in her test interview, made a $4 million gift and told Rosalind, \"You actually listened to what I said.\"\n\nCommon mistakes\n\n- Writing an institutional autobiography instead of an argument.\n- Listing priorities without costs or outcomes.\n- Skipping donor testing because the timeline is tight.\n- Letting every department add a paragraph until the case loses its point.\n- Using different numbers in different versions.",
+   "takeaways": [
+    "The case for support answers why this matters, why you, why now and what a gift will do.",
+    "Lead with one compelling idea and back it with specific evidence, priorities and costs.",
+    "Test the case with prospective lead donors, and revise based on patterns in what they say.",
+    "Create shorter versions for each audience, all carrying the same message and numbers."
+   ],
+   "script": "Every campaign needs a case for support. Think of it as the argument for why someone should give a significant gift to you, now.\n\nA good case answers four questions. Why does this matter? Why us? Why now? And what, exactly, will my money do?\n\nLead with one idea a board member could repeat at dinner. Then back it up: a few facts, one real person, a plan with costs, and a clear reason the timing matters. Cut any sentence that could appear in another nonprofit's case unchanged.\n\nThen test it. Sit down with prospective lead donors and ask: What's most compelling? What's missing? What questions does this raise? Listen for patterns, and rewrite. Donors who shape a case are more likely to fund it.\n\nFinally, build versions. A leadership piece for major donors. A one-pager for volunteers. A web page, a video, talking points. Different lengths, same message, same numbers. That's how a campaign speaks with one voice.",
+   "questions": [
+    {
+     "q": "In case test interviews for a hospital campaign, seven of twelve prospects ask how the new cancer pavilion will be staffed and funded after it opens. What should the campaign director do?",
+     "choices": [
+      "Add a clear section explaining operating support and staffing plans, and test the revision with a few prospects",
+      "Ignore the question, since the case is about the building",
+      "Remove the pavilion from the case",
+      "Answer the question only if a donor raises it in a solicitation"
+     ],
+     "answer": 0,
+     "why": "A pattern of identical questions signals a gap the case must address. Answering only when asked seems efficient, but it leaves every other reader with an unspoken doubt that weakens the case."
+    },
+    {
+     "q": "Simone is drafting the case for an independent school's $15 million campaign. The head of school wants to open with the school's 1890 founding and its mission statement. What should Simone suggest?",
+     "choices": [
+      "Open with the founding, then the mission, then the priorities",
+      "Open with a list of all six campaign priorities and their costs",
+      "Open with a vivid, specific statement of the need or opportunity, and move the history to a brief sidebar",
+      "Open with a letter from the board chair thanking past donors"
+     ],
+     "answer": 2,
+     "why": "A case opens strongest with the compelling reason to give now, while history supports credibility. Opening with the founding is tempting because it honors tradition, but it delays the argument and loses readers before they reach it."
+    },
+    {
+     "q": "A university's engineering school and the central campaign office are using different totals for the same scholarship priority, $12 million and $15 million. What is the right fix?",
+     "choices": [
+      "Let each unit use its own figure for its audience",
+      "Use the higher number, since donors respond to ambition",
+      "Remove the figure from all materials",
+      "Agree on one figure in the master case and update every version to match it"
+     ],
+     "answer": 3,
+     "why": "One source of truth for numbers protects credibility across every version. Using the higher figure seems motivating, but inconsistent numbers make donors question everything else in the case."
+    }
+   ]
+  },
+  {
+   "title": "Proposals for individual major donors: length, structure and the ask on page one",
+   "minutes": 12,
+   "body": "A proposal to an individual is not a grant application. A foundation program officer reads proposals for a living, follows a set of guidelines and compares your request with dozens of others. An individual donor reads your proposal at the kitchen table, often with a spouse, after a conversation with you. They want to know what you are asking for, why it matters to them, and what happens next. Write for that reader.\n\nWhen to send a proposal\n\nIn most major gift work, the ask happens in person or by video, and the proposal follows. It confirms the conversation, gives the donor something to share with family or advisors, and makes the details clear. Sending a proposal cold, before any conversation, usually produces silence. A common sequence: discovery and cultivation, a verbal ask, a proposal within a week, a follow-up call, then a gift agreement.\n\nLength and format\n\nTwo to four pages is usually right for gifts up to several million dollars. Longer proposals are rarely read in full. Use a letter format or a simple designed document, addressed personally, with the donor's name in the first line. Avoid jargon, acronyms and internal program names. If you need detail, put it in a one-page attachment such as a budget.\n\nA structure that works\n\n- Page one, first paragraph: the ask. \"Thank you for our conversation last Tuesday. As we discussed, we invite you to consider a gift of $500,000 over five years to establish the Gonzalez Family Endowed Fund for Student Emergency Aid.\"\n- Why this matters, connected to the donor: their own words from your conversations, the problem, and one specific person or example.\n- What the gift will do: outcomes, in concrete numbers and over time.\n- How it works: the plan, the people responsible, and a simple budget.\n- Recognition and stewardship: naming, how the donor will hear about results, and how often.\n- Gift options: payment schedule, assets such as appreciated securities, and, when appropriate, a blend of current and planned gifts, with a note encouraging the donor to consult their own advisor.\n- Next steps: what you will do and when.\n\nKeep the tone warm and personal. The proposal should sound like the gift officer and the leader who made the ask, not like a committee.\n\nOffering options\n\nTwo or three options can help a donor choose without a flat no. For example: Option A, $500,000 over five years to endow the fund; Option B, $250,000 over five years for current-use emergency aid; Option C, $250,000 now plus a documented bequest intention, with naming at the endowed level only once the full amount is documented under policy. Make the first option the one you most hope for.\n\nWorked example. Teresa Gonzalez, a retired pharmacist, had told gift officer Malik Johnson at Eastridge State University that her daughter nearly dropped out after a car repair bill. Malik and the dean of students made the ask in person: $500,000 over five years for student emergency aid. Teresa said she was interested but wanted to talk with her financial advisor.\n\nMalik's proposal was three pages. The first paragraph restated the ask. The second quoted Teresa: \"Nobody should have to leave school over a $900 repair.\" It showed that 640 students had received emergency grants the previous year, averaging $740, and that 91 percent of recipients stayed enrolled. A one-page attachment showed the payout from a $500,000 endowment under the university's spending policy and how many grants it would fund annually. Malik offered two payment options and noted that gifts of appreciated stock held more than a year generally avoid capital gains tax and are deductible at fair market value, encouraging her to confirm with her advisor. He called nine days later. Teresa committed $500,000, funded partly with appreciated stock.\n\nCommon mistakes\n\n- Burying the ask on page three after background and history.\n- Recycling a grant proposal with institutional language.\n- Writing more than the donor will read.\n- Leaving the next step vague: \"Let us know what you think.\"\n- Promising recognition that the naming policy does not allow.",
+   "takeaways": [
+    "An individual proposal follows a personal conversation; it confirms the ask rather than replacing it.",
+    "State the ask in the first paragraph of page one, in specific terms.",
+    "Keep it to two to four pages, personal in tone, with the donor's own words and concrete outcomes.",
+    "Offer clear options and a specific next step with a date."
+   ],
+   "script": "A proposal to an individual is not a grant proposal. A foundation officer reads proposals for a living. Your donor reads yours at the kitchen table, maybe with a spouse, after a conversation with you.\n\nSo make the ask first. Page one, paragraph one. 'Thank you for our conversation. As we discussed, we invite you to consider a gift of five hundred thousand dollars over five years.' Don't make them hunt for it.\n\nThen connect it to them. Use their own words. Show one real example and real numbers. Explain how the gift works, how they'll be recognized, and how they'll hear about results.\n\nKeep it short. Two to four pages. If you need detail, attach a one-page budget.\n\nOffer options if they help, with your first choice first. Mention gift assets like appreciated stock, and encourage them to talk with their advisor.\n\nAnd end with a real next step. Not 'let us know.' Instead: 'I'll call you next Thursday.' Then call on Thursday.",
+   "questions": [
+    {
+     "q": "Brian, a gift officer at a performing arts center, has just made a verbal $200,000 ask to a donor couple. His manager hands him the center's 18-page foundation grant narrative to adapt. What should Brian do?",
+     "choices": [
+      "Send the grant narrative with a personalized cover letter",
+      "Write a new three-page proposal that opens with the ask and draws on the couple's own words",
+      "Send nothing and wait for the couple to call",
+      "Condense the grant narrative to ten pages"
+     ],
+     "answer": 1,
+     "why": "A short, personal proposal reflecting the conversation is what an individual donor needs. Using the grant narrative with a cover letter seems efficient, but it buries the ask in institutional language written for a different reader."
+    },
+    {
+     "q": "A draft proposal to a hospital donor opens with two pages on the hospital's history and rankings, then introduces the $1 million ask on page three. What is the most important revision?",
+     "choices": [
+      "Add more rankings to strengthen credibility",
+      "Add a table of contents",
+      "Move the specific ask, with purpose and term, into the first paragraph of page one",
+      "Shorten the history to one page and keep the ask on page two"
+     ],
+     "answer": 2,
+     "why": "Donors should never have to search for the ask, and stating it first frames everything that follows. Shortening the history helps, but it still delays the purpose of the document."
+    },
+    {
+     "q": "Valerie offers a donor three options in a proposal for a community college. Which arrangement is best?",
+     "choices": [
+      "Put the option she most hopes for first, followed by alternatives that keep the donor engaged at other levels",
+      "Put the smallest option first so the donor feels comfortable",
+      "Offer five or six options so the donor has maximum choice",
+      "List options without amounts and let the donor decide"
+     ],
+     "answer": 0,
+     "why": "Leading with the preferred option anchors the conversation while alternatives prevent a flat no. Starting with the smallest option feels gentle, but it anchors the donor low and often reduces the final gift."
+    }
+   ]
+  },
+  {
+   "title": "Appeal letters and emails that get read: voice, the single ask, the P.S. and testing",
+   "minutes": 12,
+   "body": "Most appeal letters are written for the people who approve them, not for the people who receive them. They are formal, crowded with institutional achievements and signed by committee. The appeals that raise the most money read like a letter from one person to another, about one need, with one clear ask.\n\nVoice: one person to one person\n\nChoose a real signer whose voice you can write in: a program director, a nurse, a teacher, a student, the executive director. Write in the first person, to \"you.\" Use short sentences and short paragraphs. Read it aloud. If you would not say it across a kitchen table, rewrite it.\n\nMake the donor the hero. Compare \"Our award-winning program served 1,200 families\" with \"Because of you, 1,200 families had a safe place to sleep last winter.\" Count the number of times you say \"we\" and \"our\" versus \"you.\" In a strong appeal, \"you\" wins.\n\nThe single ask\n\nAsk for one thing, clearly and more than once. A good appeal asks early, in the first page, again in the middle and again near the end. Tie it to a specific outcome: \"Will you give $75 today to keep a family in safe housing for a week?\" Avoid asking for a gift, a volunteer sign-up and a survey in the same letter. Each additional request reduces the response to the main one.\n\nThe P.S.\n\nMany readers look at the salutation, the signature and the postscript before deciding whether to read the rest. Use the P.S. to restate the ask, add urgency or mention a match: \"P.S. Thanks to a $20,000 challenge from our board, every gift made by December 31 will be matched up to that amount.\"\n\nFormat and length\n\nFor mail, a letter of one to two pages, with a reply device that restates the ask and makes giving easy. For email, a short message of 150 to 300 words, a single prominent button, a subject line that sounds personal, and a sender name that is a real person. Use generous white space and avoid large blocks of text. Subheads, underlining sparingly and short bulleted outcomes can help skimmers.\n\nTesting\n\nYou cannot know what works without testing. Test one variable at a time with random splits large enough to be meaningful; for most mail tests, aim for at least a few thousand records per version, and for email, look at gifts and revenue, not only opens and clicks. Good variables to test include signer, ask amount strategy, opening line, subject line, P.S. content and reply device design. Keep a simple log of tests and results so you build institutional knowledge.\n\nWorked example. Northfield Animal Rescue's year-end letter, signed by the board chair, opened, \"As we celebrate our 35th year of compassionate service...\" It raised $62,000 from 14,000 households, a 2.9 percent response rate.\n\nDevelopment manager Carmen Delgado tested a new version against the old one with 7,000 households each. The new letter was signed by Dr. Ruth Abara, the shelter veterinarian, and opened, \"Last Tuesday a dog we named Pepper came to us with a broken leg and no one looking for her.\" It asked for $50 to cover a week of medical care for one animal, repeated the ask twice, and included a P.S. about a $15,000 board challenge. The new version drew a 3.8 percent response and an average gift of $68, compared with 2.7 percent and $61 for the control. Carmen rolled out the new approach and planned her next test: email subject lines.\n\nCommon mistakes\n\n- Opening with institutional history or a quotation.\n- Multiple asks or an ask that never states an amount.\n- A reply device that does not repeat the ask or that is hard to use.\n- Judging an email by its open rate.\n- Changing several variables at once and not knowing which one worked.",
+   "takeaways": [
+    "Write appeals from one real person to one reader, in plain, warm language that makes the donor the hero.",
+    "Make one specific ask, repeat it, and tie it to a concrete outcome.",
+    "Use the P.S. to restate the ask, add urgency or mention a real match.",
+    "Test one variable at a time with adequate samples, and judge results by gifts and revenue."
+   ],
+   "script": "Here's a secret about appeal letters. Most are written for the people who approve them. The ones that raise money are written for the person who opens them.\n\nSo pick one real signer. A nurse, a teacher, the shelter vet. Write in their voice, to one reader. Short sentences. Short paragraphs. Read it out loud.\n\nMake the donor the hero. Not 'our award-winning program.' Instead, 'because of you, a family slept safely last night.'\n\nMake one ask. Say the amount. Tie it to something real, like a week of care for one animal. Ask early, ask again in the middle, and ask again at the end.\n\nDon't skip the P.S. Many people read it before anything else. Restate the ask, or mention a real match.\n\nThen test. One change at a time. Signer, opening line, subject line. And judge by gifts and dollars, not opens and clicks. Keep notes, and keep getting better.",
+   "questions": [
+    {
+     "q": "Gavin's year-end email for a youth mentoring program had a 42 percent open rate but raised less than last year's version with a 31 percent open rate. What should he conclude?",
+     "choices": [
+      "The new email is better because more people opened it",
+      "Open rates prove the subject line worked, so keep everything else",
+      "Email is no longer effective for this audience",
+      "Judge by gifts and revenue, so the older version performed better; look at the body and ask to find out why"
+     ],
+     "answer": 3,
+     "why": "The goal is gifts, so revenue and response are the measures that matter. Treating the higher open rate as success is tempting because it is easy to see, but opens do not pay for mentoring."
+    },
+    {
+     "q": "An appeal draft for a hospice asks readers to give, sign up as a volunteer and complete a survey about end-of-life care. What should the annual giving director recommend?",
+     "choices": [
+      "Keep all three asks, since some readers will do each",
+      "Focus the appeal on a single, specific gift ask and move volunteering and the survey to separate communications",
+      "Make the survey the main ask to build engagement first",
+      "Put the gift ask only in the P.S."
+     ],
+     "answer": 1,
+     "why": "A single clear ask maximizes response to the gift request. Keeping all three seems to cast a wider net, but competing requests dilute attention and reduce giving."
+    },
+    {
+     "q": "Lena wants to test a new appeal for a museum against the old one. Which plan is best?",
+     "choices": [
+      "Split the list randomly, send both versions that differ only in signer, and compare response rate and average gift",
+      "Send the new version to top donors and the old version to everyone else",
+      "Change signer, ask amount, opening and envelope at once to maximize the lift",
+      "Send the new version this year and compare it with last year's results"
+     ],
+     "answer": 0,
+     "why": "A random split with a single variable isolates the effect of the change. Changing everything at once may produce a bigger lift, but you will not know which change caused it and cannot repeat the success reliably."
+    }
+   ]
+  },
+  {
+   "title": "Impact stories: finding them, getting consent and writing without poverty tourism",
+   "minutes": 12,
+   "body": "A good story makes a gift feel real. A bad one can embarrass the person it describes, mislead donors or reinforce stereotypes about the very people your organization serves. Writing impact stories well is a skill, and it begins long before the writing.\n\nFinding stories\n\nThe best stories rarely come from the development office. They come from program staff, clinicians, teachers, case managers and the people served. Build a story pipeline:\n\n- Ask program staff a simple monthly question: \"Who made progress this month that surprised you?\"\n- Keep a story bank with the person's role, consent status, date and any restrictions.\n- Go see the work. Visit a class, a clinic or a site, and listen.\n- Look beyond the most dramatic cases. Ordinary, steady progress is often more honest and more representative.\n\nConsent\n\nConsent is not a signature on a release form handed over in a hurry. It is an informed choice, freely made.\n\n- Explain exactly how the story and photo will be used, where, and for how long.\n- Make it clear that saying no will not affect services, grades, treatment or benefits. Ideally, someone other than the person's caseworker or clinician asks.\n- Get written consent. For minors, get a parent or guardian's consent and the young person's agreement.\n- Let the person review the final draft when possible, and honor requests to change or withdraw it later.\n- Follow sector rules. Hospitals need HIPAA authorization to use patient health information in fundraising stories. Schools and universities must respect FERPA for student records. When in doubt, ask your privacy or compliance office.\n\nWriting with dignity\n\nPoverty tourism is storytelling that presents people mainly as objects of pity, using their hardship to move donors without respecting their agency, privacy or complexity. Watch for these signs: a focus on the worst moment, photos of people at their most vulnerable, details shared for shock value, and a storyline in which the donor is the rescuer and the person is passive.\n\nInstead:\n\n- Show the person as the main actor. They made choices, worked hard and used the help available.\n- Include strengths, goals and context, not only problems.\n- Use the person's own words where possible.\n- Show the program's role accurately, without exaggeration.\n- Share only details that serve the story. Leave out identifying information that the person has not agreed to share.\n- Use respectful, person-first or community-preferred language, such as \"people experiencing homelessness.\"\n\nWorked example. Harbor City Literacy Project's appeal once featured a photo of a tearful adult learner under the headline \"She couldn't read her child's report card.\" The learner later told staff she felt humiliated when a coworker saw it.\n\nCommunications manager Yusuf Kamara rebuilt the approach. He asked tutors to suggest learners who might want to share their stories, had the program coordinator, not the tutor, explain the consent process, and offered every participant a chance to review drafts. One learner, Denise Holloway, 44, agreed to be featured. Yusuf interviewed her for an hour and wrote a story that began, \"Denise Holloway had a plan: pass the forklift certification test and earn the $4 an hour raise that came with it.\" It described her 14 months of evening sessions, quoted her (\"I wasn't going to let one test decide my life\"), credited her tutor and closed with her promotion. Denise approved it, chose her own photo and asked that her children's names be left out.\n\nThe appeal raised 18 percent more than the previous one. Denise later volunteered as a speaker at the spring breakfast.\n\nCommon mistakes\n\n- Treating consent as a formality.\n- Asking for consent in a way that feels connected to services.\n- Using the saddest photo available.\n- Inventing composite stories without disclosing that they are composites.\n- Exaggerating the organization's role to flatter donors.",
+   "takeaways": [
+    "Build a story pipeline with program staff, and look for honest stories, not only dramatic ones.",
+    "Consent must be informed, written, voluntary and revocable, and separate from access to services.",
+    "Avoid poverty tourism: show people as capable actors with strengths, goals and their own words.",
+    "Follow HIPAA, FERPA and organizational privacy rules, and let people review their stories."
+   ],
+   "script": "Impact stories are powerful. That's exactly why they need care.\n\nStart by finding them in the right places. Ask program staff every month, 'Who made progress that surprised you?' Visit the work. And look beyond the most dramatic cases. Steady, real progress is often the more honest story.\n\nThen get real consent. Explain how and where the story will be used. Make it clear that saying no won't affect services in any way, and have someone other than the person's caseworker ask. Get it in writing. For kids, get a parent's consent too. In hospitals, you need HIPAA authorization. In schools, respect FERPA.\n\nWhen you write, avoid poverty tourism. That's when a story uses someone's worst moment to move donors, and treats them like a passive object of pity. Instead, show the person as the hero. Their goals, their work, their words.\n\nAnd let them see the draft. If they wouldn't be proud of it, don't publish it.",
+   "questions": [
+    {
+     "q": "A nonprofit food pantry wants to feature a client's story in a year-end appeal. Who should ask for the client's consent?",
+     "choices": [
+      "Her caseworker, who knows her best",
+      "The executive director, to show the request is important",
+      "A staff member not involved in her services, who explains that declining will not affect her access to food",
+      "No one, since the story will not include her last name"
+     ],
+     "answer": 2,
+     "why": "Separating the consent request from service delivery helps make the choice truly voluntary. The caseworker seems like the natural choice because of trust, but that same relationship can make the client feel she cannot say no."
+    },
+    {
+     "q": "A children's hospital foundation writer, Paolo, has a moving story from a parent about her son's surgery. The parent emailed it to him directly. Before using it in an appeal, what is required?",
+     "choices": [
+      "Proper HIPAA authorization and written consent from the parent, following the foundation's privacy policy",
+      "Nothing, since the parent volunteered the story",
+      "Removing the child's last name",
+      "Approval from the surgeon only"
+     ],
+     "answer": 0,
+     "why": "Using patient health information in fundraising generally requires authorization, and the parent's consent must be documented. Assuming her email is enough is tempting, but voluntarily sharing a story does not by itself authorize its use in a solicitation."
+    },
+    {
+     "q": "A draft appeal for a housing nonprofit opens with a photo of a man sleeping in a doorway and the line, 'Without you, Ray has nothing.' Ray agreed to share his story. How should the writer revise it?",
+     "choices": [
+      "Keep it, since Ray consented",
+      "Replace Ray with a stock photo",
+      "Use a sadder image to increase response",
+      "Feature Ray as an active participant, in his own words, with his goals and progress, and with a photo he chooses"
+     ],
+     "answer": 3,
+     "why": "Consent does not remove the obligation to portray Ray with dignity and agency. Keeping the draft because Ray agreed is tempting, but he may not have understood how he would be portrayed, and pity-based framing can harm him and the community."
+    }
+   ]
+  },
+  {
+   "title": "Writing for your president, dean or CEO: briefings, talking points and ghostwritten notes",
+   "minutes": 12,
+   "body": "Senior leaders are among your most powerful fundraising assets, and among the busiest people in your institution. When a president, dean, CEO or head of school meets a donor, the quality of that meeting depends heavily on what you put in their hands beforehand. Writing for leaders is a craft: short, accurate and in their voice.\n\nThe briefing memo\n\nA briefing should fit on one page, two at most for a complex situation. Leaders often read it in the car on the way to the meeting. Put the most important information first.\n\n- Purpose and ask: \"Purpose: ask Dr. and Mr. Kapoor for $2 million to name the new simulation center. You make the ask; I will discuss options and next steps.\"\n- Meeting logistics: time, place, who attends, length.\n- Who they are: two or three sentences on background, family, connection to the institution, interests.\n- Giving history: total lifetime giving, largest gift, recent gifts, any pledges outstanding.\n- Relationship notes: what they said last time, what they care about, sensitivities.\n- Suggested flow: opening, discussion points, the ask, the close.\n- Things to avoid: a recent complaint, a family situation, a topic the donor finds sensitive.\n\nDo not paste in raw research reports, entire contact histories or wealth screening details beyond what the leader needs.\n\nTalking points\n\nTalking points are short, speakable sentences, not paragraphs. Write them for the ear: \"Your gift would let us train 300 more nurses every year in simulated emergency care before they ever touch a patient.\" Include two or three proof points, one story, and the exact language of the ask. Leaders appreciate an ask they can say naturally: \"Would you consider a gift of $2 million to name the center?\"\n\nGhostwritten notes\n\nMany leaders sign thank-you letters, condolence notes and personal messages drafted by advancement staff. Good ghostwriting sounds like the leader, not like the institution. Learn their voice by reading their speeches, emails and notes. Do they use first names? Do they write long sentences or short ones? Do they use humor?\n\nA personal note should be short, specific and handwritten when possible. A strong handwritten thank-you from a president is three to five sentences: \"Dear Aileen, Thank you for your gift to the Teaching Fellows program. Watching Marcus lead his first class last week, I thought of you. You made that possible. With gratitude, Ruth.\" Give the leader the draft and the card, and let them change words. Personal edits make it authentic.\n\nWorked example. Dean Philip Andersen of the Calder School of Business had a reputation for walking into donor meetings unprepared. Gift officer Camila Ortega noticed that her previous five-page briefings went unread. She switched to a one-page format with the ask in bold in the first line, typed in a larger font, and three bulleted talking points. She also stopped by his office for five minutes before each meeting to walk through it.\n\nAt his next meeting with alumnus Jonathan Pierce, the dean opened by mentioning Jonathan's daughter, who had just started at the school, a detail from the briefing. He used the talking points almost word for word and made a $750,000 ask for an entrepreneurship fellowship. Jonathan committed $600,000 over three years. Afterward, the dean asked Camila to use the one-page format for every meeting.\n\nCommon mistakes\n\n- Long briefings that bury the ask.\n- Talking points written for reading, not speaking.\n- Notes that sound like a form letter.\n- Including sensitive research details that would embarrass the leader or the donor if seen.\n- Failing to debrief after the meeting and record what happened.",
+   "takeaways": [
+    "Briefings should fit on one page, with the purpose and ask first and only what the leader needs.",
+    "Write talking points for the ear: short, speakable, with proof points, a story and the exact ask.",
+    "Ghostwritten notes should sound like the leader, be specific and short, and allow personal edits.",
+    "Prepare leaders in person when possible, and debrief after every meeting."
+   ],
+   "script": "When your president or dean meets a donor, the meeting is only as good as what you put in their hands.\n\nStart with the briefing. One page. Purpose and ask at the top, in plain words. 'You'll ask the Kapoors for two million dollars to name the simulation center.' Then who they are, their giving history, what they care about, and anything to avoid. Leave out raw research the leader doesn't need.\n\nNext, talking points. Write them to be spoken, not read. Short sentences. One story. Two proof points. And the exact words of the ask, so your leader can say it naturally.\n\nThen the notes. When you ghostwrite a thank-you or a condolence card, sound like the leader, not the institution. Learn their voice. Keep it short and specific. And let them change your words. Their edits are what make it real.\n\nFinally, take five minutes before the meeting to walk through it, and debrief right after. That's how leaders get great at this.",
+   "questions": [
+    {
+     "q": "Isabel prepares briefings for her hospital CEO. The CEO says she never has time to read them. Isabel's current format is a five-page memo with the ask on page four. What should Isabel change first?",
+     "choices": [
+      "Send the memo a week earlier",
+      "Rewrite it as a one-page briefing with the purpose and ask at the top and only essential background",
+      "Add an executive summary to the existing five pages",
+      "Stop sending briefings and brief the CEO verbally only"
+     ],
+     "answer": 1,
+     "why": "A one-page briefing led by the ask matches how busy leaders read. Adding an executive summary seems like a quick fix, but it keeps the length that causes the problem and still suggests the rest is required reading."
+    },
+    {
+     "q": "A college president asks Tariq to draft a handwritten note to a donor whose scholarship student just graduated. Which draft is best?",
+     "choices": [
+      "'On behalf of the entire college, please accept our sincere gratitude for your continued generous support of our students.'",
+      "A full-page letter summarizing the scholarship program's outcomes",
+      "A typed letter with a printed signature",
+      "'Dear Helen, I watched Jamal cross the stage on Saturday and thought of you. He's heading to medical school, and your scholarship helped him get there. Thank you. Grace'"
+     ],
+     "answer": 3,
+     "why": "Short, specific and personal notes in the leader's voice are what donors remember. The formal institutional line seems safe, but it sounds like a form letter and wastes the value of a president's personal note."
+    },
+    {
+     "q": "Before a dean's meeting with a donor, the research office provides a detailed wealth profile including property values and estimated net worth. What belongs in the dean's briefing?",
+     "choices": [
+      "A brief, relevant summary of capacity and the recommended ask, without detailed personal financial data",
+      "The full research profile, so the dean is fully informed",
+      "No information about capacity at all",
+      "The property values, so the dean can reference them in conversation"
+     ],
+     "answer": 0,
+     "why": "Leaders need enough to understand the ask, not sensitive details that could surface awkwardly in conversation. Including the full profile seems thorough, but it risks the dean referencing private details and embarrassing the donor and the institution."
+    }
+   ]
+  },
+  {
+   "title": "Video, social and virtual donor meetings: what works on camera and in short form",
+   "minutes": 12,
+   "body": "Many donors now meet your organization first, and sometimes only, through a screen: a short video in a feed, a thank-you clip in an inbox, a virtual site visit or a video call with a gift officer. The same principles of good fundraising apply, but the format changes what works.\n\nShort video\n\nShort videos for social media and email work best when they are simple and human.\n\n- Hook in the first three seconds. Start with a face, a question or an action, not a logo.\n- Keep it short: 30 to 90 seconds for most social and email videos.\n- Add captions. Many people watch without sound, and captions also make videos accessible.\n- One message per video. One story, one fact, one ask or call to action.\n- Authentic beats polished. A phone video of a nurse explaining a new monitor often outperforms an expensive production.\n- Shoot vertically for most social platforms and horizontally for presentations and websites.\n- Get consent from everyone who appears, following the same rules you use for written stories.\n\nPersonalized video thank-yous\n\nA 30-second video from a student, nurse or program leader, addressed to a donor by name, can be a memorable way to thank. Keep them sincere and brief: \"Hi Mr. Delaney, I'm Ana, a second-year nursing student. Your scholarship meant I could drop my second job this semester. Thank you.\" Track whether donors open them and whether retention improves.\n\nSocial media\n\nSocial media is better for cultivation, stewardship and peer fundraising than for major gift asks. Use it to show the work, celebrate donors who want to be recognized, and support giving days and peer campaigns. Respond to comments. Never discuss individual donor information or gifts publicly without permission.\n\nVirtual donor meetings\n\nVideo calls have become a normal way to meet donors, especially those who live far away. They work well for discovery, updates and even solicitations, when prepared carefully.\n\n- Set up: camera at eye level, light in front of you, a quiet and uncluttered background, and a reliable connection. Test it beforehand.\n- Look at the camera when making key points, especially the ask.\n- Keep slides to a minimum. Share your screen only to show something specific, then stop sharing so you can see each other.\n- Keep meetings to 30 to 45 minutes.\n- For an ask, include the leader or program expert, rehearse who says what, and send the proposal by email immediately after.\n- Offer a virtual site visit: a live walk through a lab or clinic with a phone, or a short conversation with a student or researcher.\n\nWorked example. Ellen Marsh, a gift officer at Cascade Children's Hospital Foundation, had a donor in Arizona, Robert Lindahl, who could not travel. She arranged a 40-minute video call with the director of the neonatal unit. Ellen tested the connection the day before and sent Robert a short agenda.\n\nThe director walked Robert through the unit on a tablet, introducing a nurse who explained how the new transport incubators would cut transfer times. Back at her desk, Ellen made the ask while looking into the camera: \"Robert, would you consider a gift of $300,000 to fund two transport incubators?\" She stopped talking and waited. Robert said he wanted to talk with his wife. Ellen emailed a two-page proposal within an hour. Robert and his wife committed $300,000 two weeks later. The foundation later sent a 60-second video of the first incubator in use, with the nurse's thanks.\n\nCommon mistakes\n\n- Videos that open with a logo and a long introduction.\n- No captions.\n- Reading from slides in a virtual meeting.\n- Looking at the donor's image on screen instead of the camera during the ask.\n- Using social media for asks that belong in personal conversations.",
+   "takeaways": [
+    "Short videos should hook in seconds, carry one message, include captions and feel authentic.",
+    "Personalized video thank-yous and virtual site visits can deepen relationships with distant donors.",
+    "Use social media for cultivation, stewardship and peer giving, not major gift asks.",
+    "Prepare virtual meetings carefully: test the setup, limit slides, look at the camera for the ask and follow up quickly."
+   ],
+   "script": "More and more donors meet you on a screen. A video in their feed. A thank-you in their inbox. A video call with you.\n\nFor short video, hook them fast. A face, a question, an action, in the first three seconds. Keep it under ninety seconds. One message. And always add captions, because lots of people watch with the sound off. Authentic beats polished. A nurse on a phone can beat a big production.\n\nSocial media is great for showing the work and thanking donors who want to be thanked. It's not the place for a major gift ask.\n\nVirtual meetings work, even for asks, if you prepare. Camera at eye level. Light in front of you. Test the connection. Keep slides to a minimum. Bring the program expert, and maybe a live tour on a tablet.\n\nWhen you make the ask, look at the camera, not the screen. Then stop talking. And send the proposal within the hour.",
+   "questions": [
+    {
+     "q": "A university's 2-minute campaign video opens with 15 seconds of logo animation and has no captions. It performs poorly on social media. What revision would help most?",
+     "choices": [
+      "Add music and keep the logo animation",
+      "Make it longer to tell the full story",
+      "Cut it to about 60 seconds, open with a student speaking in the first three seconds, and add captions",
+      "Post it more often without changes"
+     ],
+     "answer": 2,
+     "why": "A fast hook, shorter length and captions match how people watch social video. Adding music is tempting to improve mood, but many viewers watch with sound off, and the slow opening still loses them."
+    },
+    {
+     "q": "Rafael is preparing a virtual solicitation for a donor who lives overseas. Which plan is best?",
+     "choices": [
+      "Share a 25-slide deck for the full meeting",
+      "Test the setup in advance, bring the program leader, keep visuals brief, make the ask looking into the camera and email the proposal right after",
+      "Send the proposal by email instead of meeting",
+      "Make the ask by text message to save time"
+     ],
+     "answer": 1,
+     "why": "Preparation, a short visual, a direct ask and quick follow-up make virtual asks effective. A full slide deck feels thorough, but it turns a conversation into a presentation and hides faces at the moment that matters most."
+    },
+    {
+     "q": "A donor tells Keiko, a gift officer at a zoo, that she loved a personalized video thank-you from a keeper. Keiko wants to post the video publicly to inspire others. What should she do?",
+     "choices": [
+      "Ask the donor and the keeper for permission before posting it publicly",
+      "Post it, since the donor liked it",
+      "Post it with the donor's name blurred",
+      "Post it only on the zoo's internal channels"
+     ],
+     "answer": 0,
+     "why": "Public posting of a donor-specific message needs the donor's and the staff member's consent. Posting because the donor liked it is tempting, but enjoying a private thank-you does not mean she wants her gift shared publicly."
+    }
+   ]
+  }
+ ]
+}

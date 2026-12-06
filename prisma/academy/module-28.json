@@ -1,0 +1,289 @@
+{
+ "number": 28,
+ "title": "Events, volunteers and peer-to-peer fundraising",
+ "description": "How to decide which events are worth running, make galas and small cultivation events produce lasting relationships, build peer-to-peer programs and volunteer teams, and follow the tax rules that apply to event gifts.",
+ "lessons": [
+  {
+   "title": "When an event is worth it: cost per dollar raised, staff time and cultivation value",
+   "minutes": 12,
+   "body": "Events are the most visible thing a development office does, and often the least examined. A gala, a golf outing or a spring luncheon can feel like a success because the room was full and the board was happy. Whether it was worth it is a different question, and it has three parts: what it really cost, what it really raised, and what it did for relationships that will produce gifts later.\n\nStart with the true cost\n\nMost event budgets count only direct expenses: venue, catering, printing, entertainment, decor. That understates the real cost, sometimes by half. Add the staff time. Ask everyone who touched the event to estimate their hours, including the executive director, the gift officers who sold tables and the database staff who processed registrations. Multiply by a loaded hourly rate (salary plus benefits, divided by working hours). Your finance office can give you a reasonable figure.\n\nThen calculate cost per dollar raised: total cost divided by gross revenue. If an event cost 60,000 dollars and grossed 150,000 dollars, it cost 40 cents to raise each dollar. Fundraising benchmarks vary widely, but events are almost always among the most expensive ways to raise money, and a direct major gift solicitation is almost always among the cheapest. That does not make events bad. It means they need a reason beyond net revenue.\n\nCount the cultivation value honestly\n\nThe best argument for an event is what happens afterward. Track it with the same discipline you apply to revenue: - How many attendees were new to your database? - How many new names were qualified by a gift officer within 90 days? - How many existing prospects took a meaningful next step, such as a visit or a proposal, because of the event? - What did event attendees give in the following 12 months, outside the event itself?\n\nIf you cannot answer these questions, the cultivation value is a hope, not a fact.\n\nA worked example\n\nRiverbend Community College Foundation held a spring scholarship luncheon every April. Development director Paulette Okafor ran the numbers for the board. Gross revenue: 182,000 dollars from tables, sponsors and a fund-a-scholarship appeal. Direct costs: 61,000 dollars. Staff time: about 940 hours across six people, at a loaded rate of 46 dollars an hour, or 43,240 dollars. True total cost: 104,240 dollars. True net: 77,760 dollars. Cost per dollar raised: 57 cents.\n\nThen she looked at cultivation. Of 410 guests, 126 were new to the foundation's records. Gift officers qualified 18 of them within three months, and two became major gift prospects who together gave 65,000 dollars the following year. Meanwhile, the four gift officers had spent roughly 160 hours selling tables in February and March, a period when they historically closed several major gifts.\n\nPaulette presented three options rather than a verdict: keep the luncheon as is, keep it but cut the decor and printed program and move table sales to volunteers, or replace it with four smaller scholarship-student dinners. The board chose the second option. The next year's direct costs dropped to 44,000 dollars and gift officer hours fell by half.\n\nA simple decision framework\n\nBefore you approve or renew any event, answer four questions in writing: - What is the primary purpose: net revenue, acquisition, cultivation, stewardship or visibility? Pick one. Events that try to do everything usually do none of it well. - What is the true net, after direct costs and staff time? - What is the opportunity cost? What would the same staff have done with those hours? - What is the measurable relationship yield, and who is responsible for the follow-up?\n\nThen sort the event into keep, fix or retire.\n\nTalking to the board about it\n\nEvent decisions are emotional. Board members and volunteers often have years invested. Lead with data and options, not judgment: \"The luncheon brings in about 78,000 dollars net when we count staff time, and it introduces us to over a hundred new people. I want to make sure we keep what's working and reduce what it costs us. Here are three ways we could do that.\"\n\nCommon mistakes\n\n- Reporting gross revenue as if it were net.\n- Ignoring the gift officer hours, which are your most expensive and scarcest resource.\n- Counting sponsorships from companies that would have given anyway as event revenue, then claiming the event created them.\n- Having no named owner for post-event follow-up, so new names sit in a spreadsheet.\n- Keeping an event because it has always existed. Every event should earn its renewal each year.",
+   "takeaways": [
+    "Calculate the true cost of an event by adding loaded staff time to direct expenses, then divide by gross revenue to get cost per dollar raised.",
+    "Measure cultivation value with specific follow-up numbers, such as new names qualified and gifts made in the following year.",
+    "Name one primary purpose for every event and weigh the opportunity cost of gift officer time.",
+    "Bring the board options to keep, fix or retire an event, backed by data rather than opinion."
+   ],
+   "script": "Here's a question worth asking about every event on your calendar: was it worth it? Not \"did people have fun,\" but \"what did it really cost, and what did it really produce?\"\n\nStart with cost. Add up the direct expenses, then add staff time. Ask everyone who worked on it for their hours and multiply by a loaded hourly rate. Divide the total by gross revenue and you have your cost per dollar raised. For many events, that number is a surprise.\n\nThen measure the relationship value. How many new names came in? How many did a gift officer actually qualify within 90 days? What did attendees give over the next year?\n\nFinally, think about opportunity cost. If your gift officers spent two months selling tables, what major gifts didn't happen?\n\nNone of this means events are bad. It means every event needs one clear purpose and has to earn its place each year. Bring your board the numbers and a few options, and let the data lead the conversation.",
+   "questions": [
+    {
+     "q": "Marisol, development director at a youth soccer nonprofit, reports that the annual golf outing 'raised 95,000 dollars.' Direct costs were 38,000 dollars and staff logged 700 hours at a loaded rate of 40 dollars an hour. A board member asks what the outing actually netted. What should Marisol say?",
+     "choices": [
+      "About 95,000 dollars, since that is what came in",
+      "About 57,000 dollars, after direct costs",
+      "About 29,000 dollars, after direct costs and staff time",
+      "It cannot be calculated until next year's gifts come in"
+     ],
+     "answer": 2,
+     "why": "True net subtracts both direct costs (38,000) and staff time (28,000) from gross, leaving 29,000 dollars. The 57,000 figure is tempting because it is the number most event budgets report, but it ignores staff time, which is a real cost."
+    },
+    {
+     "q": "Grant, a major gift officer at a children's hospital foundation, has been asked to sell eight tables for the fall gala, which will take most of his September and October. He has three proposals for 100,000 dollars or more that he planned to present during those months. What is the best course of action?",
+     "choices": [
+      "Raise the conflict with his director, quantify the time and the proposals at risk, and suggest volunteers or event staff handle most table sales",
+      "Sell the tables first, since the gala is a fixed date",
+      "Quietly skip the table sales and focus on proposals",
+      "Ask his major gift prospects to buy tables instead of making their gifts"
+     ],
+     "answer": 0,
+     "why": "Making the opportunity cost visible lets leadership decide with full information and often shifts table sales to people whose time costs less. Simply selling the tables first seems cooperative, but it delays far larger gifts and may cost the organization more than the gala raises."
+    },
+    {
+     "q": "Dev, executive director of a regional land trust, is reviewing a member picnic that nets almost nothing. His board says it is 'great for cultivation.' Which step best tests that claim?",
+     "choices": [
+      "Survey attendees about whether they enjoyed the picnic",
+      "Cancel it immediately because it does not make money",
+      "Double the ticket price",
+      "Track how many attendees were new, how many were qualified by staff afterward, and what attendees gave in the following year"
+     ],
+     "answer": 3,
+     "why": "Concrete follow-up numbers show whether the picnic actually moves relationships toward gifts. A satisfaction survey is tempting and easy, but enjoyment does not show cultivation value; people can love an event and never give more."
+    }
+   ]
+  },
+  {
+   "title": "Galas and benefit dinners: sponsorships, paddle raises and following up with every guest",
+   "minutes": 13,
+   "body": "A well-run gala raises money in three ways: sponsorships before the night, the paddle raise during it, and the gifts that come from the follow-up afterward. Most organizations work hard on the first two and neglect the third, which is where much of the long-term value sits.\n\nSponsorships: sell the audience, not the logo\n\nCorporate sponsors buy access to an audience and an association with your mission. Build a sponsorship menu with three to five levels, and make each level's benefits concrete: number of seats, placement of the company name, a speaking moment or a mention from the podium. Price levels from what similar events in your region charge, not from what you need to raise.\n\nThe best sponsor prospects are companies with an existing connection: vendors, board members' employers, local firms whose employees volunteer with you. Approach them six to nine months out, before budgets close. A simple opening: \"Our gala brings together about 400 of the region's health care and business leaders. I'd like to show you how a sponsorship could put your company in front of that group while supporting our nurse residency program.\"\n\nKeep sponsor recognition to names, logos and neutral descriptions. Lesson six of this module covers why that matters for tax purposes.\n\nThe paddle raise: plan it like a solicitation\n\nThe paddle raise, sometimes called fund-a-need, is often the single largest revenue line of the evening. It works when it is scripted, seeded and short.\n\n- Pick one concrete need with a clear unit cost: a year of tutoring for one student costs 2,500 dollars.\n- Set the giving levels, usually five or six, starting high and descending: 25,000, 10,000, 5,000, 2,500, 1,000 and 250.\n- Secure lead gifts in advance. Ask two or three donors privately to raise their paddles at the top levels. Nothing primes a room like seeing the first paddle go up immediately.\n- Use a skilled auctioneer or a confident emcee, and keep the raise under 15 minutes.\n- Place it after a short, moving program moment, such as a student speaker, and before dessert, while energy is high.\n- Have spotters record every paddle number at every level, and reconcile the lists before guests leave.\n\nA worked example\n\nEastgate Literacy Project held its first gala at a hotel ballroom with 320 guests. Development director Hannah Lindqvist sold six sponsorships for 72,000 dollars and tables for 96,000 dollars. For the paddle raise, she secured two 10,000 dollar commitments in advance from board members Arturo Vance and Celia Brandt, who agreed to raise their paddles first. The raise brought in 118,500 dollars from 141 paddles. Direct costs were 84,000 dollars.\n\nHannah then did something most first-year galas skip. Within 48 hours, every guest who raised a paddle received an email thanking them and confirming their amount. Within two weeks, board members made personal thank-you calls to every donor at 1,000 dollars or more. Every guest who did not give received a short note with a photo from the evening and an invitation to visit a tutoring session. Eleven non-donor guests came on visits that spring, and four made gifts of 1,000 dollars or more within the year.\n\nFollowing up with every guest\n\nTreat the guest list as a prospect list. Within one week of the event: - Thank every paddle donor in writing, with the amount and any required tax language. - Send invoices or payment links to paddle donors who have not paid. Collect quickly; collection rates drop the longer you wait. - Assign every guest who gave 1,000 dollars or more, or who is a known prospect, to a gift officer or board member for a personal call. - Send non-donors a warm follow-up with a specific invitation, not an appeal letter. - Thank table hosts and ask them which of their guests seemed most engaged.\n\nSample note for a guest who did not give: \"It was wonderful to have you with us on Saturday. If you'd like to see the program up close, we'd love to have you visit a tutoring session one afternoon. I'll hold a spot for you.\"\n\nCommon mistakes\n\n- Running the paddle raise without seeded lead gifts, so the room sits silent at the top level.\n- Losing paddle numbers because no one reconciled spotter sheets.\n- Mailing a generic appeal to all guests a month later instead of personal follow-up.\n- Letting the gala crowd out major gift time for months.\n- Forgetting that a guest at a sponsor's table is not yet your donor and may never have heard of you.",
+   "takeaways": [
+    "Sell sponsorships as access to a specific audience, starting with companies that already have a connection to you.",
+    "Plan the paddle raise like a solicitation: one concrete need, descending levels, and lead gifts secured in advance.",
+    "Thank and invoice every paddle donor within days and reconcile spotter records before guests leave.",
+    "Treat the full guest list as a prospect list, with personal follow-up assigned to named people."
+   ],
+   "script": "A gala raises money three ways: sponsorships before the night, the paddle raise during it, and the follow-up afterward. Most of us forget the third one.\n\nFor sponsorships, sell the audience. Tell a company exactly who will be in the room and how they'll be recognized, and start with businesses that already know you.\n\nFor the paddle raise, treat it like a real ask. Pick one need with a clear price, like a year of tutoring for one student. Set descending levels. And before the night, ask two or three donors to raise their paddles first at the top. That first paddle going up changes the whole room.\n\nThen, the follow-up. Thank every paddle donor within 48 hours. Invoice anyone who hasn't paid. Assign your larger donors to someone for a personal call. And for guests who didn't give, send a warm invitation to come see the work.\n\nThe night itself is just the beginning. The guest list is your real prize.",
+   "questions": [
+    {
+     "q": "Yusuf is planning the first paddle raise for a community health clinic's dinner. He has a strong emcee and a moving patient speaker. What is the most important thing he should do before the night?",
+     "choices": [
+      "Print the giving levels on every table card",
+      "Secure commitments from two or three donors to raise their paddles first at the top levels",
+      "Lower the top level to 1,000 dollars so more people can participate",
+      "Ask the emcee to keep the raise going until it reaches a target"
+     ],
+     "answer": 1,
+     "why": "Seeded lead gifts show the room that the top levels are real and set the pace. Lowering the top level seems inclusive, but it caps what generous guests will give and leaves money on the table."
+    },
+    {
+     "q": "Two weeks after a museum gala, Priya, the development officer, notices that 38 guests raised paddles but 14 have not paid. Nobody has contacted them. What should she do first?",
+     "choices": [
+      "Wait until the year-end appeal and remind them then",
+      "Remove the unpaid amounts from the event report",
+      "Ask the board chair to call all 14 at once",
+      "Send each a personal thank-you with the amount they pledged and an easy way to pay, then follow up by phone if needed"
+     ],
+     "answer": 3,
+     "why": "A prompt thank-you that confirms the amount and makes payment easy collects most unpaid paddle pledges. Waiting for the year-end appeal is tempting because it saves effort, but collection rates fall quickly with time and the donor may forget the commitment."
+    },
+    {
+     "q": "At an independent school's benefit dinner, 60 of 280 guests made no gift. Head of advancement Colette is deciding how to follow up with them. What is the best approach?",
+     "choices": [
+      "Send each a warm note with a photo from the evening and a specific invitation, such as a classroom visit, and assign known prospects to a gift officer",
+      "Add them to the next appeal mailing",
+      "Do nothing, since they already declined to give",
+      "Call each and ask why they did not give"
+     ],
+     "answer": 0,
+     "why": "Non-donor guests have shown interest by attending; a personal invitation deepens that interest before any ask. Adding them to an appeal mailing is tempting and efficient, but it treats a warm contact as a cold list and rarely starts a relationship."
+    }
+   ]
+  },
+  {
+   "title": "Cultivation and stewardship events that move donors (small dinners, site visits, behind-the-scenes)",
+   "minutes": 12,
+   "body": "The events that move major donors are rarely the big ones. They are a dinner for ten at a trustee's home, a morning in a research lab, a tour of a new shelter before it opens, a conversation with the students a scholarship supports. These events cost little, take a fraction of the staff time a gala does, and produce more next steps per guest than almost anything else you can plan.\n\nWhy small events work\n\nMajor donors give when they understand the work, trust the people doing it and see where they fit. A small event creates all three conditions. Guests can ask questions, meet the people closest to the mission and talk with each other. A gift officer can watch who leans in, who asks about cost or scale, and who lingers afterward. Those signals are hard to see across a ballroom.\n\nThree types worth building\n\n- The small dinner: eight to twelve guests, a host who is a respected donor or trustee, one featured speaker (a surgeon, a teacher, a researcher), and a short, honest talk about a need. No ask at the table.\n- The site visit: a guided look at the work in progress, ideally led by the people who do it, with time for guests to talk with them directly.\n- The behind-the-scenes experience: access donors cannot buy, such as an open rehearsal, a pre-opening walk through a building, or an hour in the archives with a curator.\n\nPlan every guest's next step before the event\n\nThe difference between a pleasant evening and a cultivation event is what you plan for each guest. Before the event, write a one-line objective for every invitee: \"Learn whether the Ostranders are interested in the early childhood program.\" \"Introduce Mr. Gaines to the dean so she can follow up on the lab naming.\" Brief the host, speaker and staff on these objectives so they can steer conversations naturally.\n\nAfter the event, debrief within 24 hours. Who said what? What signals did you see? What is the next step for each guest and who owns it? Enter contact reports the same day.\n\nA worked example\n\nNorthfield Animal Rescue was planning a 4 million dollar campaign for a new adoption and veterinary center. Major gift officer Lorenzo Pike identified 14 prospects rated at 50,000 dollars or more. Rather than inviting them to the annual gala, he organized three Saturday morning visits to the old facility, each limited to five guests, led by the head veterinarian, Dr. Ama Mensah. She showed them the cramped surgery room and explained that it limited the shelter to 22 spay and neuter surgeries a week, while the new center would allow 70.\n\nBefore each visit, Lorenzo wrote objectives for every guest and briefed Dr. Mensah. Afterward, he sent each guest a handwritten note and a one-page summary of the new center's plans. Within two months, nine of the 14 had agreed to a follow-up meeting, and four eventually made gifts totaling 1.15 million dollars. Total cost of the three visits: about 600 dollars for coffee, pastries and printing.\n\nStewardship events\n\nThe same formats work for thanking donors. A scholarship lunch where donors sit with their students, a lab open house for donors who funded equipment, or a ribbon-cutting for a named space all show donors what their gifts did. Stewardship events also cultivate the next gift: a donor who sees impact is far more likely to give again. Plan objectives for stewardship guests too.\n\nSample invitation language: \"Dr. Mensah is hosting a small group at the shelter on Saturday morning, the 14th, to show where the new center's surgery suite will make the biggest difference. I immediately thought of you. Would you be able to join us from 9:30 to 11?\"\n\nCommon mistakes\n\n- Inviting too many people. Past about 15 guests, conversation becomes a presentation.\n- Letting the program run long. Keep remarks to 15 minutes and leave the rest for conversation.\n- Making an ask at the event. Use the event to set up the meeting where the ask happens.\n- Not briefing the speaker, who may spend the time on technical detail instead of the need.\n- Failing to debrief, which means the signals you saw are forgotten within a week.",
+   "takeaways": [
+    "Small dinners, site visits and behind-the-scenes experiences produce more donor movement per guest than large events.",
+    "Write a one-line objective for every guest and brief the host and speaker on those objectives in advance.",
+    "Debrief within 24 hours and assign a specific next step and owner for each guest.",
+    "Use the same formats for stewardship so donors see the impact of past gifts."
+   ],
+   "script": "If you want to move a major donor, think small. A dinner for ten. A Saturday morning at the shelter. An hour with the researcher whose lab needs new equipment.\n\nSmall events let donors ask real questions and meet the people closest to the work. And they let you see signals you'd never catch in a ballroom: who leans in, who asks what something costs, who stays late.\n\nThe secret is planning. Before the event, write one sentence for each guest: what do you want to learn or what step do you want them to take? Share those objectives with your host and your speaker so they can guide conversations.\n\nThen debrief within a day. Who said what? What's the next step, and who owns it? Get it into your contact reports while it's fresh.\n\nAnd don't make the ask at the event. The event sets up the meeting where the ask happens. Small, focused, followed up. That's how events move donors.",
+   "questions": [
+    {
+     "q": "Beatrix, a gift officer at a university medical school, is organizing a dinner at a trustee's home for 11 prospects interested in cancer research. What should she do before the dinner to make it a cultivation event rather than a social one?",
+     "choices": [
+      "Prepare a detailed slide presentation on the research program",
+      "Write an objective for each guest and brief the trustee host and the featured researcher on those objectives",
+      "Prepare pledge cards to hand out after dessert",
+      "Invite 30 more guests to increase reach"
+     ],
+     "answer": 1,
+     "why": "Guest-specific objectives and a briefed host and speaker turn conversation into cultivation. A slide presentation seems thorough, but it turns an intimate dinner into a lecture and cuts the conversation that reveals donor interest."
+    },
+    {
+     "q": "During a site visit to a new transitional housing program, prospect Walter Kim asks the program director twice how much it costs to house one family for a year. What should the gift officer, Alana, do next?",
+     "choices": [
+      "Ask Walter for a gift on the spot while he is interested",
+      "Ignore it, since he may only be curious",
+      "Note it in her debrief as a strong signal and follow up within a week with the cost information and a request to meet",
+      "Send him the organization's audited financial statements"
+     ],
+     "answer": 2,
+     "why": "A repeated question about cost is a buying signal; prompt follow-up with the answer and a meeting moves him toward an ask in the right setting. Asking on the spot is tempting while interest is high, but it pressures him in a group setting and can feel like an ambush."
+    },
+    {
+     "q": "A community foundation's donor relations team wants to strengthen relationships with scholarship fund donors. Which event plan is most likely to lead to renewed and increased giving?",
+     "choices": [
+      "A small lunch where each donor sits with a student their fund supports, with a staff objective for each donor and follow-up afterward",
+      "A large reception with a slideshow of all scholarship recipients",
+      "A mailed annual report listing every fund",
+      "An online survey asking donors what kind of event they would like"
+     ],
+     "answer": 0,
+     "why": "Personal contact with the student shows impact directly, and planned objectives and follow-up turn stewardship into cultivation for the next gift. A large reception reaches more donors, which is tempting, but it rarely creates the personal connection that motivates renewed giving."
+    }
+   ]
+  },
+  {
+   "title": "Peer-to-peer and crowdfunding: runs, rides, birthday fundraisers and online campaigns",
+   "minutes": 12,
+   "body": "Peer-to-peer fundraising turns your supporters into fundraisers. Instead of the organization asking, a participant asks their friends, family and coworkers. It covers walks, runs and rides where participants raise money to take part, birthday and memorial fundraisers on social platforms, and time-limited online crowdfunding campaigns. Done well, it reaches thousands of people you would never reach on your own. Done poorly, it produces a lot of activity, small dollars and very few retained donors.\n\nHow the economics work\n\nMost peer-to-peer revenue comes from a small share of participants. A common pattern is that the top 10 to 20 percent of fundraisers bring in well over half the money, while many participants raise nothing beyond their own registration. That means your best investment is in the people most likely to become strong fundraisers: returning participants, team captains and people with a personal connection to the cause.\n\nThe second key fact is that the donors your participants recruit are giving to their friend, not to you. Retention of these donors is usually low. If you want them to stay, you have to build a relationship with them after the event, starting with a thank-you that comes from you as well as from the participant.\n\nBuilding a strong program\n\n- Set a fundraising minimum or a strong suggested goal. Participants raise more when they have a clear target.\n- Recruit team captains early and coach them. A captain who recruits eight teammates is worth more than eight individual sign-ups.\n- Make asking easy: give participants a personal page with their own story and photo, sample emails and posts, and a schedule of reminders.\n- Coach the first ask: a participant's own gift, made first, makes their page look active and gives others permission to follow.\n- Celebrate milestones publicly and send personal notes when participants hit their goals.\n- Thank donors who give to participants directly from the organization within a few days.\n\nBirthday and social fundraisers\n\nSupporters can run fundraisers on social media platforms for birthdays, anniversaries or memorials. These bring in modest amounts but reach new people. Check how the platform passes donor information to you; some share names and email addresses only if donors opt in, which limits your follow-up. Thank the organizer personally, and consider a simple guide on your website: \"Thinking about a birthday fundraiser? Here's how to tell your friends why this matters to you.\"\n\nOnline crowdfunding campaigns\n\nShort campaigns, often 24 to 72 hours or a giving day, work best with a specific goal, a deadline, a matching gift and a running progress bar. Secure the match from a major donor or board members in advance, and use it to create urgency: \"Every gift until midnight will be matched by the Whitfield family, up to 25,000 dollars.\"\n\nA worked example\n\nRidgeline Children's Hospital Foundation ran a 5K that had stalled at about 900 participants and 140,000 dollars. Annual giving manager Sofia Haddad looked at the data and found that 112 participants, mostly team captains and families of former patients, raised 61 percent of the total, while 480 participants raised nothing beyond registration.\n\nShe made three changes. She created a captain program with a kickoff breakfast, a monthly coaching email and a personal call from staff to each captain. She added a suggested goal of 250 dollars for every participant, with reminders tied to the date. And she sent every participant's donors a thank-you from the hospital, with a short story about a patient, within five days. The next year, participation rose modestly to 980, but revenue rose to 196,000 dollars, and 14 percent of first-time donors to participants gave again directly within a year, up from 5 percent.\n\nCommon mistakes\n\n- Treating participants as an audience instead of a fundraising team that needs coaching.\n- Spending heavily on swag and logistics while giving participants no tools to ask.\n- Letting participant donors receive nothing from the organization after the event.\n- Measuring success by participant count instead of dollars raised and donors retained.\n- Forgetting to identify major gift prospects among top fundraisers and their donors. A participant who raises 8,000 dollars from her network is someone your gift officers should know.",
+   "takeaways": [
+    "In most peer-to-peer programs, a small share of participants raises most of the money, so invest in captains, returning participants and personally connected fundraisers.",
+    "Give participants goals, personal pages, sample messages and coaching, and encourage them to make their own gift first.",
+    "Thank donors who give to participants directly from the organization within days to improve retention.",
+    "Use matching gifts, deadlines and clear goals to create urgency in online campaigns."
+   ],
+   "script": "Peer-to-peer fundraising means your supporters do the asking. Runs, rides, birthday fundraisers, giving days. It can reach thousands of people you'd never meet on your own.\n\nBut here's what the data usually shows: a small group of participants raises most of the money. So invest in them. Recruit team captains early. Call them. Coach them. Give every participant a goal, a personal page, and sample emails so asking feels easy. And encourage them to make their own gift first.\n\nNow remember who the donors are giving to. They're supporting their friend, not you. If you want to keep them, thank them yourself, within a few days, with a real story about the work.\n\nFor online campaigns, urgency matters. A clear goal, a deadline, and a matching gift lined up in advance.\n\nAnd don't forget to look at your top fundraisers. Someone who raises thousands from their network might be your next major donor.",
+   "questions": [
+    {
+     "q": "Keisha manages a cycling fundraiser for a cancer research nonprofit. She has budget to improve one thing next year. Data shows that 15 percent of riders raised 65 percent of the money. Which investment is likely to raise the most?",
+     "choices": [
+      "Better jerseys and rest-stop food for all riders",
+      "Paid social media ads to recruit more first-time riders",
+      "A lower registration fee",
+      "A coaching program for returning riders and team captains, with goals, tools and personal staff contact"
+     ],
+     "answer": 3,
+     "why": "Investing in the riders most likely to raise significant money produces the biggest return. Recruiting more first-time riders is tempting because participant numbers look good, but many new riders raise little beyond registration."
+    },
+    {
+     "q": "After a giving day, the development team at a rural public library notices that 420 people gave through supporters' personal pages, and almost none of them have heard from the library since. What should the team do?",
+     "choices": [
+      "Send each donor a thank-you from the library with a short story about what their gift supports, and invite them to stay connected",
+      "Add them all to the monthly appeal list without any introduction",
+      "Leave them alone, since they were giving to their friends",
+      "Ask the participants to thank them instead"
+     ],
+     "answer": 0,
+     "why": "A direct thank-you from the library starts a relationship with donors who came through a friend. Adding them to the appeal list is tempting and efficient, but asking again before thanking them treats them as a list rather than donors and lowers retention."
+    },
+    {
+     "q": "Before a 48-hour online campaign for a youth arts program, development director Tobias has a board member willing to give 20,000 dollars. How should he use it?",
+     "choices": [
+      "Announce the gift after the campaign ends to show strong board support",
+      "Use it as a match announced from the start, so every gift during the campaign is doubled up to 20,000 dollars",
+      "Count it quietly toward the goal without mentioning it",
+      "Save it for the year-end appeal"
+     ],
+     "answer": 1,
+     "why": "A match announced at the start gives donors urgency and a reason to give now. Announcing it afterward is tempting as a show of board support, but it wastes the gift's power to motivate others during the campaign."
+    }
+   ]
+  },
+  {
+   "title": "Recruiting, training and keeping fundraising volunteers (not board members)",
+   "minutes": 12,
+   "body": "Beyond the board, most organizations rely on volunteers to help raise money: event committees, phone-a-thon callers, alumni class agents, campaign committee members, hospital auxiliaries, parent associations, and peer screeners who help identify prospects. These volunteers can multiply your reach. They can also consume enormous staff time if they are recruited loosely, trained poorly or given vague jobs. This lesson covers how to do it well.\n\nStart with the job, not the person\n\nBefore recruiting anyone, write a short role description: what the volunteer will do, how much time it takes, for how long, what support they will get from staff, and how success will be measured. For example: \"Reunion class agent: from September to May, personally contact 20 classmates by phone, email or note to encourage reunion attendance and a class gift. About two hours a month. A staff member will provide contact lists, sample messages and monthly updates.\"\n\nClear roles attract the right people and make it easy for the wrong people to say no.\n\nRecruit people who are already engaged\n\nThe best fundraising volunteers are donors themselves. People who have given are more credible and more comfortable asking. Look for: - Consistent donors who attend events or ask good questions. - Grateful patients and families, alumni or parents who have told you their story. - Peer-to-peer participants who raised well above their goal. - People recommended by current strong volunteers.\n\nAsk in person or by phone, explain why you thought of them, and share the role description. \"You've been one of the most loyal supporters of our food pantry, and people listen to you. We're forming a small group to help introduce new neighbors to our work. Could I tell you what it would involve?\"\n\nTrain before they act\n\nVolunteers who are asked to raise money without training usually do one of two things: they avoid asking, or they ask badly. A one- or two-hour orientation should cover the case for support in plain language, the specific task with practice, what to say when someone says no, how to report back, and what they must not do, such as promising naming, discussing other donors' gifts or accepting checks without recording them. Give them a one-page guide they can keep.\n\nRole-play matters. Have volunteers practice the first 30 seconds of a call with each other. It feels awkward and it works.\n\nKeep them with structure and recognition\n\n- Set a regular rhythm: a short monthly email with progress, reminders and a story.\n- Make reporting easy: a simple form or reply-to email, not a login to a database.\n- Report results back to them: \"Your class has reached 41 percent participation, the highest of any reunion year.\"\n- Thank them often and specifically, and include them in stewardship events.\n- Ask every volunteer at the end of the term whether they want to continue, change roles or step back. A graceful exit is better than a quiet disappearance.\n\nA worked example\n\nSt. Brendan's Preparatory School had 30 class agents, but only nine were active. Associate director Margaret Osei found that most had been recruited by email with no description and had never been trained. She rewrote the role, held two evening orientations with role-play, and set up a monthly progress email that ranked classes by participation. She also had the head of school call each agent personally in December. Within a year, 24 of 30 agents were active, alumni participation rose from 14 to 19 percent, and four agents were later identified as major gift prospects themselves.\n\nCommon mistakes\n\n- Recruiting volunteers before you know what you need them to do.\n- Assuming that enthusiasm replaces training.\n- Giving volunteers lists of prospects with sensitive information they do not need. Share only what the task requires, and follow your institution's data policies.\n- Measuring volunteers by effort rather than results, or never sharing results at all.\n- Letting volunteer management fall entirely on one overloaded staff member. Budget staff time for it explicitly.",
+   "takeaways": [
+    "Write a clear role description with tasks, time commitment and staff support before recruiting any fundraising volunteer.",
+    "Recruit engaged donors and personally connected supporters, and ask them in person or by phone.",
+    "Train volunteers with plain-language case points, role-play and clear limits on what they may promise or share.",
+    "Keep volunteers with a regular rhythm of updates, easy reporting, specific results and frequent thanks."
+   ],
+   "script": "Fundraising volunteers can multiply your reach. Class agents, event committees, phone-a-thon callers, hospital auxiliaries. But only if you set them up to succeed.\n\nStart with the job. Before you recruit anyone, write a short role description: what they'll do, how many hours, for how long, and what support they'll get from you. A clear role makes it easier for the right people to say yes.\n\nRecruit people who already give. Donors are more credible and more comfortable asking. And ask them personally, not with a mass email.\n\nThen train them. Give them the case in plain language, let them practice the first 30 seconds of a call, and tell them what not to do, like promising naming or sharing information about other donors.\n\nFinally, keep them. Send a short monthly update, make reporting easy, and tell them their results. Thank them often. A well-supported volunteer will come back next year, and bring friends.",
+   "questions": [
+    {
+     "q": "Rosalind, a development officer at a hospital foundation, needs volunteers for a grateful patient outreach committee. Her director suggests sending a recruitment email to the full donor list. What should she do first?",
+     "choices": [
+      "Send the email as suggested to reach as many people as possible",
+      "Recruit staff members instead",
+      "Write a role description with tasks, time and support, then personally ask a few engaged donors who have shared their stories",
+      "Post the opportunity on social media"
+     ],
+     "answer": 2,
+     "why": "A clear role plus personal recruitment of engaged donors produces committed, credible volunteers. A mass email is tempting because it reaches many people quickly, but it attracts volunteers who do not know what is expected and rarely produces committed askers."
+    },
+    {
+     "q": "A volunteer on a university's reunion committee tells classmates that anyone giving 50,000 dollars 'can get a room named after them.' The gift officer, Darnell, hears about it. What is the best response?",
+     "choices": [
+      "Thank the volunteer for her enthusiasm, explain that naming is set by policy and approved by the university, and give her accurate language to use",
+      "Remove her from the committee immediately",
+      "Ignore it, since it might encourage bigger gifts",
+      "Tell classmates the volunteer was wrong in a group email"
+     ],
+     "answer": 0,
+     "why": "Correcting the volunteer privately and supportively protects the institution and keeps a motivated volunteer. Ignoring it is tempting because it might help fundraising, but promises the university cannot keep create donor disappointment and possible disputes."
+    },
+    {
+     "q": "An environmental nonprofit's phone-a-thon volunteers have dropped from 40 to 15 over two years. Exit comments say 'I never knew if my calls made a difference.' What change would help most?",
+     "choices": [
+      "Provide better snacks and a nicer room",
+      "Recruit a new group of volunteers each year",
+      "Shorten the calling sessions",
+      "Report results back to volunteers after each session and in a regular update, and thank them specifically for what their calls produced"
+     ],
+     "answer": 3,
+     "why": "Volunteers stay when they see the results of their work. Recruiting a new group each year is tempting because it seems to solve the shortage, but it wastes training time and keeps repeating the problem that drove volunteers away."
+    }
+   ]
+  },
+  {
+   "title": "Event gifts and the rules: quid pro quo disclosures, auction items, raffles and sponsorship acknowledgments",
+   "minutes": 13,
+   "body": "Events mix buying and giving, and the tax rules follow the mix. Donors rely on your receipts and disclosures to file their returns, and the organization can face penalties for getting them wrong. You do not need to be a tax expert, but you need to know the basic rules, apply them consistently and bring in your finance office and advisors when something is unusual. This lesson covers US federal rules in general terms; state rules, especially for raffles, vary.\n\nQuid pro quo disclosures\n\nWhen a donor makes a payment of more than 75 dollars that is partly a gift and partly in exchange for goods or services, the organization must give a written disclosure. It must state that the deductible amount is limited to the amount paid minus the value of what the donor received, and it must give a good-faith estimate of that value. Example: a gala ticket costs 300 dollars, and the dinner and entertainment are worth 110 dollars. The disclosure says the deductible portion is generally 190 dollars.\n\nPut this language on the invitation, the ticket confirmation and the receipt. Estimate fair market value from what the guest would pay for a similar dinner and program elsewhere, not from your own cost. If a celebrity performs or a donated venue is used, the value is still what a guest would pay for a comparable experience.\n\nSeparately, the IRS requires a written acknowledgment for any single gift of 250 dollars or more, stating whether goods or services were provided and their estimated value.\n\nTwo related points: - A guest who buys a ticket and does not attend has still received the right to attend. Unless they decline the benefit before the event, the value usually still applies. Offer a \"decline the dinner and give the full amount\" option on the reply card. - Donor-advised fund grants cannot pay for tickets or anything else that gives the donor a benefit. Ask DAF donors to buy tickets personally, and check with your finance office before agreeing to any arrangement that splits one payment between a DAF and the donor.\n\nAuction items\n\nFor buyers: a guest who buys an auction item can generally deduct only the amount paid above its fair market value, and only if they intended to pay more than the value. Publish a fair market value for each item in the catalog so buyers have a basis. Most auction purchases at or below value have no deductible portion at all.\n\nFor people who donate items: deduction rules depend on the type of property and how it is used, and the donor should confirm with their advisor. Two common points to share in general terms: donated services, such as a lawyer's time or a chef's dinner, are not deductible as gifts, and neither is the donated use of property, such as a week at a vacation home. Your acknowledgment letter should describe the item but should not state its value as a deduction.\n\nRaffles\n\nRaffle tickets are not deductible, because the buyer is paying for a chance to win. Say so on the tickets. Raffles are also gambling under most state laws, and many states require a license, limit who can run them, or ban certain formats. Check with your state before selling a single ticket. Large prizes can trigger tax reporting and withholding obligations for the organization; confirm the current thresholds with your finance office.\n\nSponsorship acknowledgments\n\nCorporate sponsorship payments are generally treated as gifts to the organization, not taxable business income, when the sponsor receives only acknowledgment: its name, logo, address, phone number, website and neutral descriptions of its products. Problems can arise when acknowledgment becomes advertising, such as comparative or qualitative language (\"the best bank in town\"), price information or a call to action (\"stop by for 10 percent off\"). Substantial benefits such as tables and dinners also have value. Keep sponsor copy neutral and run anything unusual by your finance office.\n\nA worked example\n\nGreenway Watershed Alliance sold gala tickets for 250 dollars and a top sponsorship for 15,000 dollars that included a table of ten. Events manager Corinne Abara set ticket value at 95 dollars per seat. Her invitation read: \"The estimated value of goods and services is 95 dollars per ticket. The amount deductible for federal income tax purposes is generally limited to the excess of your payment over this value.\" The sponsor received a letter acknowledging 15,000 dollars and noting that goods and services valued at 950 dollars were provided. When the sponsor's marketing manager asked to include \"the region's most trusted credit union\" in the program, Corinne used \"proud supporter of clean water in the Greenway region\" instead.\n\nCommon mistakes\n\n- Omitting disclosure language because \"everyone knows dinner isn't deductible.\"\n- Valuing benefits at your cost rather than fair market value.\n- Running a raffle without checking state law.\n- Telling auction donors what their item is \"worth for tax purposes.\"\n- Writing promotional sponsor copy because the sponsor asked for it.",
+   "takeaways": [
+    "For payments over 75 dollars that are partly gifts, give a written disclosure with a good-faith estimate of the fair market value of benefits.",
+    "Publish fair market values for auction items, and do not tell item donors what they can deduct; donated services and use of property are not deductible.",
+    "Raffle tickets are not deductible and raffles are regulated by state law, so check requirements before selling tickets.",
+    "Keep sponsor recognition to names, logos and neutral descriptions, and acknowledge the value of any tables or benefits sponsors receive."
+   ],
+   "script": "Events mix buying and giving, and the tax rules follow that mix. Here are the basics.\n\nWhen someone pays more than 75 dollars and gets something back, like a gala dinner, you owe them a written disclosure. Tell them the fair market value of what they received and that their deduction is generally limited to the amount above that. Value the benefit at what a guest would pay elsewhere, not what it cost you.\n\nAt auctions, publish a fair market value for every item. Buyers can generally deduct only what they knowingly paid above that value. And people who donate their services or a week at their vacation home can't deduct that.\n\nRaffle tickets aren't deductible at all, and raffles are regulated by state law, so check before you sell a ticket.\n\nFor sponsors, stick to names, logos and neutral descriptions. Avoid advertising language.\n\nWhen anything is unusual, call your finance office. Getting it right protects your donors and your organization.",
+   "questions": [
+    {
+     "q": "A historical society sells dinner tickets for 175 dollars each. The caterer is donating the meal, so the society's cost is zero. A comparable dinner at a local restaurant would cost about 70 dollars. What should the society's disclosure say?",
+     "choices": [
+      "The full 175 dollars is deductible because the meal was donated",
+      "No disclosure is needed because the ticket is under 250 dollars",
+      "The estimated value of the dinner is about 70 dollars, and the deductible amount is generally limited to the payment above that value",
+      "The value is whatever the caterer would have charged the society"
+     ],
+     "answer": 2,
+     "why": "Disclosure is required for payments over 75 dollars that are partly gifts, and value is based on what a guest would pay for a comparable experience. Treating the ticket as fully deductible is tempting because the society's cost was zero, but the guest still received a dinner of real value."
+    },
+    {
+     "q": "Henrik donated a week at his lake cabin to a school auction. He asks Jolene, the development officer, for a letter stating the 'deductible value' of 3,000 dollars. What should Jolene do?",
+     "choices": [
+      "Thank Henrik, send an acknowledgment describing the donated week without stating a deductible value, and suggest he confirm treatment with his tax advisor",
+      "Write the letter stating 3,000 dollars as requested",
+      "Refuse to acknowledge the donation at all",
+      "Ask the auction buyer to provide the letter instead"
+     ],
+     "answer": 0,
+     "why": "The donated use of property is generally not deductible, and the organization should describe the item without assigning a deduction. Writing the letter as requested is tempting to keep Henrik happy, but it could mislead him on his return and put the school in a difficult position."
+    },
+    {
+     "q": "A hospital auxiliary volunteer wants to raffle a donated car at the spring fair and sell tickets online. What should development staff do first?",
+     "choices": [
+      "Print tickets noting that they are tax deductible",
+      "Start selling tickets online immediately to build momentum",
+      "Ask the car dealer to run the raffle instead",
+      "Check state raffle and gaming rules, including licensing and online sales, and confirm prize reporting obligations with the finance office"
+     ],
+     "answer": 3,
+     "why": "Raffles are regulated by state law, online sales may be restricted, and a car prize may trigger tax reporting. Starting sales right away is tempting to build momentum, but a raffle run without checking state rules can expose the organization to penalties."
+    }
+   ]
+  }
+ ]
+}

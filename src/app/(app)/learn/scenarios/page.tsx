@@ -16,7 +16,7 @@ export default async function Scenarios({ searchParams }: { searchParams: Promis
         <div className="vh">
           <div>
             <h1>Scenario practice</h1>
-            <p className="muted">{SCENARIOS.length} real situations across {SCENARIO_CATEGORIES.length} areas: choosing the right gift, first visits, the ask, objections, stewardship, ethics, campaigns, healthcare, boards, foundations, annual giving and leading a team. Read the situation, choose what you would do, and see why.</p>
+            <p className="muted">{SCENARIOS.length} real situations across {SCENARIO_CATEGORIES.length} areas, from choosing the right gift and making the ask to events, wealth, writing and your own career. Read the situation, choose what you would do, and see why.</p>
           </div>
         </div>
         <nav className="chips" aria-label="Choose an area" style={{ marginBottom: 16 }}>

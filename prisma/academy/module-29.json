@@ -1,0 +1,289 @@
+{
+ "number": 29,
+ "title": "Understanding wealth and working with advisors",
+ "description": "How wealthy donors actually hold their money, how liquidity events, advisors, family structures and the donor's financial calendar shape major gifts, and how to read your own organization's finances well enough to answer donors' questions.",
+ "lessons": [
+  {
+   "title": "How wealthy people actually hold their money: income versus assets, liquidity, and what that means for the ask",
+   "minutes": 12,
+   "body": "Many gift officers picture a donor's capacity as a pile of cash. In reality, most wealthy people hold very little of their net worth in cash, and their largest gifts rarely come from their checking account. Understanding where wealth actually sits helps you size an ask, choose the right asset to request and time the conversation.\n\nIncome versus assets\n\nAnnual gifts usually come from income: salary, bonuses, dividends, business distributions. Major and principal gifts usually come from assets: stock, real estate, business interests, retirement accounts and accumulated savings. A surgeon earning 900,000 dollars a year may give 10,000 dollars annually from income without much thought, but a 1 million dollar gift will almost certainly come from assets. A retired teacher with a modest pension but a paid-off house and an inherited stock portfolio may have far more capacity for a major gift than her income suggests.\n\nWhen you assess capacity, ask two separate questions: what can this person give from income each year, and what could they give from assets once, or over a pledge period?\n\nWhere wealth tends to sit\n\nEvery family is different, but common holdings include: - Publicly traded stocks and mutual funds, often with large unrealized gains. - A primary residence, vacation homes or investment real estate. - A privately held business, which for many entrepreneurs is the majority of their net worth. - Retirement accounts such as IRAs and 401(k)s. - Cash and bonds, usually a small share, held for spending and safety. - Less common assets: farmland, art, partnership interests, life insurance.\n\nLiquidity: what can actually move\n\nLiquidity is how easily an asset can be turned into a gift without loss or delay. Cash and publicly traded stock are highly liquid. Real estate and private business interests are not; they may take months or years to sell and may be the donor's home or livelihood. A donor with 20 million dollars in a family manufacturing company and 400,000 dollars in a brokerage account is wealthy, but may feel cash-poor.\n\nWhat this means for the ask\n\n- Ask for the asset, not just the amount. \"Many of our donors find it makes sense to give appreciated stock\" opens a conversation that \"Would you consider 100,000 dollars?\" does not.\n- Appreciated securities held more than a year are generally deductible at fair market value and avoid capital gains tax, so they often let donors give more at lower cost.\n- For illiquid wealth, consider pledges timed to future liquidity, gifts of real estate or business interests (with careful review), or planned gifts that use those assets later.\n- For donors 70 and a half or older, an IRA qualified charitable distribution may be an efficient source of annual or pledge payments.\n- Always encourage the donor to confirm the approach with their own advisors.\n\nA worked example\n\nClarence and Dolores Whitaker had given 2,500 dollars a year to Lakemont University's nursing school for a decade. Their household income in retirement was about 140,000 dollars, and a prospect researcher's screening flagged them only as mid-level donors. In a discovery visit, gift officer Ines Navarro learned that Clarence had bought shares in a regional bank in the 1980s that had since grown to more than 3 million dollars, and that the couple worried about the capital gains if they sold.\n\nInes did not ask from their income. She asked about the stock: \"Some of our donors have found that giving appreciated shares lets them make a much larger gift than they expected, without the capital gains bill. Would it be helpful if our gift planning director met with you and your advisor?\" Eight months later, the Whitakers gave 400,000 dollars in bank stock to endow a nursing scholarship, while continuing their annual gift.\n\nReading signals\n\nListen for clues to where wealth sits: a donor mentions selling a building, inheriting from a parent, worrying about a concentrated stock position, a business partner retiring, or a vacation home they no longer use. Each points to an asset and a possible gift. Record these in contact reports accurately and discreetly.\n\nCommon mistakes\n\n- Sizing major gift asks from income alone.\n- Assuming a donor with large wealth on paper has cash available.\n- Asking only for cash when appreciated assets would serve the donor better.\n- Giving tax advice. Explain general concepts and bring in your gift planner and the donor's advisor.\n- Treating wealth screening results as facts. They estimate; conversations confirm.",
+   "takeaways": [
+    "Annual gifts usually come from income, while major gifts usually come from assets such as stock, real estate, business interests and retirement accounts.",
+    "Liquidity determines when and how an asset can become a gift, so wealthy donors can still feel cash-poor.",
+    "Ask about assets, especially appreciated securities held more than a year, not just about a dollar amount.",
+    "Listen for signals about where wealth sits and bring in a gift planner and the donor's advisors for anything complex."
+   ],
+   "script": "Here's something that changes how you think about capacity: most wealthy people don't keep much of their wealth in cash.\n\nAnnual gifts usually come from income. Major gifts usually come from assets: stock, real estate, a family business, retirement accounts. So when you size up a prospect, ask two questions. What can they give from income each year? And what could they give from assets?\n\nThen think about liquidity. Stock can move in a day. A building or a family company might take years. A donor can be worth millions on paper and still feel short of cash.\n\nThat's why the best asks often name an asset, not just an amount. Appreciated stock held more than a year can let a donor give more at a lower cost. For donors 70 and a half and older, an IRA distribution may fit.\n\nListen for clues: an inheritance, a building sale, a big stock position. And always bring in your gift planner and the donor's advisors.",
+   "questions": [
+    {
+     "q": "Lorraine is preparing a major gift ask for Mr. Adebayo, a retired engineer with a modest pension. During discovery he mentioned that his tech company shares, bought decades ago, now make up most of his net worth and he dreads the capital gains if he sells. What approach makes the most sense?",
+     "choices": [
+      "Size the ask from his pension income",
+      "Explore a gift of appreciated shares, involving the gift planner and suggesting he consult his own advisor",
+      "Ask him to sell the shares and give cash",
+      "Avoid discussing assets because it is too personal"
+     ],
+     "answer": 1,
+     "why": "A gift of long-held appreciated shares is generally deductible at fair market value and avoids capital gains, matching both his wealth and his concern. Sizing the ask from pension income is tempting because income is easy to see, but it badly understates his capacity."
+    },
+    {
+     "q": "Wealth screening shows that Bettina Ruiz owns real estate valued at 12 million dollars, mostly apartment buildings she manages. She tells gift officer Marcus she 'never has cash lying around.' What is the most helpful next step?",
+     "choices": [
+      "Ask for a 1 million dollar cash gift anyway, since she clearly has capacity",
+      "Conclude she has little capacity and move on",
+      "Ask her to donate one of her buildings immediately",
+      "Ask open questions about her plans for the properties, such as future sales or estate plans, to find a gift that fits her liquidity"
+     ],
+     "answer": 3,
+     "why": "Learning about her plans for illiquid assets can reveal timing and structures that fit, such as a pledge tied to a sale or a planned gift. Asking for a large cash gift is tempting because her net worth is high, but it ignores her liquidity and is likely to produce a no."
+    },
+    {
+     "q": "A community college foundation's prospect researcher rates a donor at 5 million dollars capacity based on a screening tool. Gift officer Tamsin has never met him. How should she use the rating?",
+     "choices": [
+      "Treat it as an estimate to test in discovery conversations before setting an ask amount",
+      "Ask for 500,000 dollars at the first meeting",
+      "Ignore it entirely",
+      "Share the rating with the donor to show the foundation's interest"
+     ],
+     "answer": 0,
+     "why": "Screening ratings are estimates; conversations confirm what the donor holds, how liquid it is and what they care about. Asking for a large gift right away is tempting because the number looks solid, but it skips the discovery that makes an ask appropriate."
+    }
+   ]
+  },
+  {
+   "title": "Business owners and liquidity events: sales, IPOs and the window for a gift",
+   "minutes": 13,
+   "body": "For many entrepreneurs, most of their wealth is tied up in the company they built. That wealth becomes available for giving at a liquidity event: a sale of the business, an initial public offering, a recapitalization, or a partner buyout. These moments produce some of the largest gifts institutions ever receive, and the window to plan them is often shorter than gift officers expect.\n\nWhy timing matters so much\n\nBefore a liquidity event, an owner's wealth is illiquid and uncertain. After it, the owner may have a large amount of cash and a large tax bill. The most tax-efficient gifts often happen before the sale, when the owner gives shares of the company to a charity or a charitable trust, which then participates in the sale. But that approach generally has to happen well before the sale becomes legally binding. If a donor gives shares after a deal is effectively settled, tax law may treat the gain as the donor's anyway. Advisors look closely at this timing, and it is one reason to be in conversation with business owners long before a deal is signed.\n\nAfter the sale, donors can still make significant gifts of cash or securities, and the large income in the year of the sale can make a charitable deduction especially useful that year. Changes in federal law beginning in 2026, including a floor on itemized charitable deductions and a cap on the value of the deduction for the highest bracket, may affect how advisors structure these gifts, so let the donor's advisors lead on the numbers.\n\nSignals to watch for\n\n- News of acquisitions, private equity investment or IPO filings in your region or among your alumni.\n- A donor mentioning succession planning, \"taking some chips off the table,\" or bringing in investors.\n- A business owner who suddenly hires a wealth manager or estate attorney.\n- Changes in title, such as founder to chairman, or a new CEO from outside.\n\nStay current with prospect research on your business-owner prospects and set alerts for their companies.\n\nThe IPO version\n\nWhen a company goes public, early employees and founders often cannot sell their shares for a period after the offering, commonly several months, under a lockup agreement. Insiders may also face trading windows and securities rules. Gifts of shares may be possible but need coordination with the company's counsel. The practical lesson: an IPO does not mean the donor has cash tomorrow. Plan conversations around the lockup and the donor's broader financial plan.\n\nHow to raise the topic\n\nYou do not need to know the details of the deal, and you should not ask for confidential information. You can say: \"Many business owners we work with find that the time to plan a meaningful gift is before a transition, not after. If that's ever on your horizon, our gift planning team would be glad to talk with you and your advisors about the options.\"\n\nA worked example\n\nDariusz Kowalczyk founded a logistics software company and had been a 5,000 dollar annual donor to Marlowe College, where he studied engineering. In a stewardship visit, he told gift officer Felicia Grant that he was \"starting to talk with some private equity people.\" Felicia did not ask about valuation. She mentioned that the college's gift planning director often worked with owners before a transition and offered an introduction. Over the next six months, the gift planning director met with Dariusz and his attorney. Well before a letter of intent was signed, Dariusz transferred company shares worth an appraised 1.8 million dollars to a charitable remainder unitrust that would pay him income for life, with the remainder to fund an engineering scholarship endowment. A qualified appraisal was required because the shares were a noncash gift worth more than 5,000 dollars. After the sale, he also made a 500,000 dollar outright gift of cash to name the engineering design lab.\n\nCommon mistakes\n\n- Waiting for the press release. By then, the most efficient options may be gone.\n- Asking for confidential deal details. Ask about plans and priorities, not terms.\n- Promising tax results. Pre-sale gifts are complex; the donor's attorney and accountant decide.\n- Forgetting that a sale can also bring stress, family decisions and a crowded calendar. Be patient.\n- Losing touch after the sale, when many owners start thinking seriously about philanthropy and their next chapter.",
+   "takeaways": [
+    "Liquidity events such as a business sale or IPO can produce some of the largest gifts, and the planning window opens well before the deal closes.",
+    "Gifts of shares before a sale generally need to happen before the sale becomes legally binding, so stay in conversation early and let advisors lead on timing.",
+    "After an IPO, lockups and insider rules often delay liquidity, so plan around the donor's actual ability to sell or give shares.",
+    "Raise the topic by offering planning help, never by asking for confidential deal terms or promising tax results."
+   ],
+   "script": "For a lot of business owners, nearly all their wealth is in the company. That wealth becomes available at a liquidity event: a sale, an IPO, a buyout. And those moments can produce transformational gifts.\n\nThe catch is timing. Some of the most efficient options, like giving company shares to a charitable trust before the sale, generally have to happen well before the deal becomes binding. Wait for the press release, and those options may be gone.\n\nSo watch for signals. A donor talking about succession, private equity interest, hiring an estate attorney.\n\nWhen you hear one, don't ask about the deal terms. Offer help instead: \"Many owners find the best time to plan a gift is before a transition. Our gift planning team would be glad to meet with you and your advisors.\"\n\nFor IPOs, remember lockup periods. A public company doesn't mean cash tomorrow.\n\nAnd stay close after the sale. That's often when owners start thinking about what comes next.",
+   "questions": [
+    {
+     "q": "During a visit, longtime donor Ingrid Haugen mentions that her family's construction firm has 'had a couple of offers this year.' Gift officer Reuben is excited. What should he say?",
+     "choices": [
+      "'What's the sale price? That will help me plan an ask.'",
+      "'Congratulations. Let me know after it closes, and we can talk about a gift then.'",
+      "'Many owners find it's helpful to plan a gift before a transition. Would it be useful for our gift planning director to talk with you and your advisors?'",
+      "'You should give some shares to us right away to save on taxes.'"
+     ],
+     "answer": 2,
+     "why": "Offering planning help respects confidentiality and keeps pre-sale options open. Waiting until after closing is tempting because it seems polite, but it may forfeit the most tax-efficient structures, which generally must be in place before the sale is binding."
+    },
+    {
+     "q": "Elliot, a startup founder and university alumnus, says his company went public last month and he wants to make a 'big gift soon.' What should the gift officer, Naomi, keep in mind?",
+     "choices": [
+      "He likely has full access to cash now, so ask immediately",
+      "He may be subject to a lockup period and insider trading restrictions, so coordinate timing with his advisors and company counsel",
+      "IPO shares cannot be given to charity",
+      "She should ask the company's investor relations office for his share count"
+     ],
+     "answer": 1,
+     "why": "Lockups and insider rules often limit when founders can sell or transfer shares, so planning must fit those constraints. Asking immediately is tempting because the IPO is fresh news, but he may not be able to act yet and an ill-timed ask can create pressure and confusion."
+    },
+    {
+     "q": "A business owner has signed a binding agreement to sell her company, closing next month. She now asks gift officer Paolo whether she can give shares to the foundation to avoid the capital gains. What should Paolo do?",
+     "choices": [
+      "Assure her the gift will avoid capital gains",
+      "Tell her it is too late to give anything",
+      "Accept the shares immediately before closing",
+      "Explain that timing rules may limit the tax benefit at this stage and connect her and her advisors with the gift planning director, while noting that a gift of cash after the sale may still be valuable"
+     ],
+     "answer": 3,
+     "why": "Once a sale is legally binding, a gift of shares may not avoid the gain, so the donor's advisors need to assess it, and other options remain. Assuring her the gift will avoid capital gains is tempting because it is what she wants to hear, but it may be wrong and could harm her and the foundation's credibility."
+    }
+   ]
+  },
+  {
+   "title": "Working with financial advisors, attorneys and accountants as partners, not gatekeepers",
+   "minutes": 12,
+   "body": "Behind most large gifts are professionals: a financial advisor or wealth manager, an estate planning attorney, a certified public accountant, sometimes a trust officer at a bank. Gift officers often see these advisors as obstacles who slow down gifts or talk donors into smaller ones. That is usually a mistake. Advisors have a duty to their client, and when they understand the donor's charitable goals and your organization's competence, they become some of your most valuable partners.\n\nWhat advisors care about\n\nAn advisor's job is to protect and serve the client. They worry about whether a gift fits the client's overall plan, whether the donor can afford it without risk to their retirement or family, whether the gift structure will work as intended, and whether the charity is reliable. Advisors also have their own practices to run; a charity that makes them look good to their client earns their trust.\n\nRules for working with advisors\n\n- Get the donor's permission first. Never contact a donor's advisor without the donor's explicit consent, and agree on what you will share.\n- Respect the advisor's role. You represent the charity, not the donor. Say so: \"I work for the hospital foundation, so I want to be clear about that. Your job is to look after Ms. Abbott's interests, and we want to make sure this gift works well for her.\"\n- Be prepared and precise. Send your gift acceptance policy, sample gift agreement language, the organization's tax ID, wire and stock transfer instructions, and your gift planner's contact information.\n- Bring your own expert. For anything beyond a simple outright gift, involve your gift planning director or planned giving counsel.\n- Do not give legal or tax advice. Describe options in general terms and let the advisor apply them to the client.\n- Respond quickly and follow up in writing.\n\nHow advisors become partners\n\nAn advisor who has a good experience with you on one client may bring you others, or help another client think about charitable options. Many institutions build professional advisor networks through occasional seminars on charitable planning topics, a short newsletter, or simply by being the charity that returns calls the same day. Some organizations form a professional advisory council of local attorneys and planners who help review policies and offer referrals; keep it advisory and avoid any arrangement that pays advisors for referring donors.\n\nA worked example\n\nEleanor Abbott, 78, told Graystone Regional Hospital Foundation's planned giving officer, Rashid Bello, that she wanted to leave 1 million dollars to the cardiac unit and also make a current gift. She asked him to \"work it out with Phil,\" her financial advisor. Rashid confirmed with Eleanor in writing that she wanted him to speak with Phil Durand and what information she was comfortable sharing.\n\nOn the first call, Phil was guarded. He worried about Eleanor's long-term care costs. Rashid listened, then said: \"That's an important concern, and the foundation would never want a gift to put Ms. Abbott at risk. Would it help if we looked at options that keep her flexibility?\" They discussed three: naming the foundation as beneficiary of part of her IRA, which can be changed later; using qualified charitable distributions from her IRA for current gifts, since she was over 70 and a half and needed to take required distributions; and a charitable gift annuity, which would provide fixed payments. Phil liked the first two. Eleanor ultimately named the foundation as 40 percent beneficiary of her IRA, documented as a bequest intention, and began a 25,000 dollar annual QCD.\n\nSix months later, Phil called Rashid about another client.\n\nCommon mistakes\n\n- Treating advisors as the enemy. If you go around them, the gift usually fails.\n- Contacting an advisor without the donor's permission.\n- Overpromising tax results. Advisors notice, and you lose credibility.\n- Sending vague information. Advisors want specifics: documents, instructions, contacts.\n- Arranging any payment, finder's fee or commission to an advisor for a gift. This is unethical and can create legal problems for both sides.",
+   "takeaways": [
+    "Advisors protect their clients, so show that your gift proposal serves the donor's broader financial plan.",
+    "Always get the donor's permission before contacting an advisor, and be clear that you represent the charity.",
+    "Arrive prepared with policies, documents, transfer instructions and your own gift planning expert.",
+    "Never give legal or tax advice, and never pay advisors for referrals."
+   ],
+   "script": "Behind most big gifts are advisors: a wealth manager, an estate attorney, an accountant. It's tempting to see them as gatekeepers. Don't. They can be your best partners.\n\nStart by understanding their job. They're protecting their client. They want to know the gift fits the donor's plan, won't put the donor at risk, and that your organization is reliable.\n\nSo, first, get the donor's permission before you call any advisor. Then be clear about who you represent: you work for the charity, they work for the donor.\n\nCome prepared. Send your gift acceptance policy, transfer instructions, and your gift planner's contact. Don't give tax or legal advice. Explain options in general terms and let the advisor apply them.\n\nAnd listen to their concerns. If an advisor worries about the donor's future costs, look for flexible options, like a beneficiary designation or IRA distributions.\n\nTreat advisors well, and they'll trust you. Sometimes, they'll even call you about their next client.",
+   "questions": [
+    {
+     "q": "Gift officer Coralie learns that a prospect, Mr. Liang, works with a well-known estate attorney in town. She knows the attorney from a community board. What should she do before discussing Mr. Liang's gift with the attorney?",
+     "choices": [
+      "Call the attorney informally, since they already know each other",
+      "Get Mr. Liang's explicit permission and agree on what information can be shared",
+      "Send the attorney the foundation's planned giving brochure for Mr. Liang",
+      "Ask the attorney to encourage Mr. Liang to give more"
+     ],
+     "answer": 1,
+     "why": "Advisors work for their clients, and contacting them without consent breaches trust with both the donor and the advisor. An informal call is tempting because of the existing relationship, but it puts the attorney in an awkward position and can damage the donor relationship."
+    },
+    {
+     "q": "A donor's financial advisor tells gift officer Simone that he is worried a proposed 300,000 dollar pledge could strain his 80-year-old client's resources if she needs care. What is the best response?",
+     "choices": [
+      "Acknowledge the concern and explore flexible options, such as a beneficiary designation, a smaller current gift with a planned gift, or IRA qualified charitable distributions",
+      "Remind him that the donor has already said yes",
+      "Ask the donor to find a different advisor",
+      "Reduce the pledge to 50,000 dollars without discussing alternatives"
+     ],
+     "answer": 0,
+     "why": "Addressing the advisor's legitimate concern with flexible structures keeps the donor safe and the gift possible. Pointing to the donor's yes is tempting, but it treats the advisor as an obstacle and is likely to end the conversation."
+    },
+    {
+     "q": "A local wealth manager offers to refer clients to a children's museum's planned giving program if the museum pays him 1 percent of resulting gifts. What should the planned giving director, Abdul, do?",
+     "choices": [
+      "Accept, since the referrals could produce large gifts",
+      "Accept, but only for gifts over 100,000 dollars",
+      "Ask the board to approve the arrangement",
+      "Decline the payment arrangement while welcoming the relationship, explaining that the museum does not pay commissions or finder's fees for gifts"
+     ],
+     "answer": 3,
+     "why": "Paying advisors for gift referrals is unethical and can create legal and donor trust problems. Asking the board to approve it is tempting because it seems to share responsibility, but approval does not make the practice appropriate."
+    }
+   ]
+  },
+  {
+   "title": "Family offices, family foundations and next-generation family members",
+   "minutes": 12,
+   "body": "As families accumulate wealth, their giving often moves from personal checkbooks to structures: a family foundation, a donor-advised fund, or a family office that manages investments, taxes and philanthropy for several generations. These structures change who you talk to, how decisions are made and what a gift can and cannot pay for. They also bring in the next generation, whose interests may differ from their parents'.\n\nFamily offices\n\nA family office is a private firm that manages a wealthy family's affairs. Some are large staffs serving one family; others serve several families. Staff may include investment managers, accountants and a philanthropy director. When a donor tells you, \"Talk to my office,\" take it seriously. The office handles due diligence, paperwork and payments, and its staff often shape which proposals reach the family.\n\nTreat family office staff as professionals with real influence. Ask what they need: \"What information would be most helpful as you prepare this for the family?\" Send clear budgets, outcomes and reporting plans. Respect their process and timelines. Keep the family member informed too, so the relationship does not shift entirely to staff.\n\nFamily foundations\n\nA private family foundation is a separate legal entity, usually governed by family members as trustees. Key points for gift officers: - Private foundations must distribute a minimum amount each year, roughly 5 percent of their assets, so they need good grantees. - Decisions are usually made by the board, sometimes at set meetings once or twice a year. Learn the calendar. - Strict rules on self-dealing apply. A foundation generally cannot pay a family member's personal legally binding pledge or buy benefits for family members, such as gala tickets or dinners. If a family member wants to attend an event, they should pay for the ticket personally. - Grant agreements may include reporting requirements. Meet them on time.\n\nA donor-advised fund is different: the sponsor, not the donor, legally controls grants, and DAF grants also cannot fulfil a personal legally binding pledge or buy benefits. Pledge agreements that may be paid from a DAF or foundation are usually written as nonbinding intentions; check with your gift agreement office.\n\nThe next generation\n\nMany families want their children and grandchildren involved in philanthropy. Next-generation members may join foundation boards, have their own discretionary grants, or influence their parents' decisions. They often care about different causes, want more evidence of impact, prefer hands-on involvement and expect digital communication.\n\nEngage them deliberately and with the parents' blessing: - Invite them to site visits and small events with their parents, then on their own. - Ask about their interests, not just their family's. - Offer volunteer or advisory roles that use their skills. - Remember they may become principal donors in their own right over the next 20 years.\n\nA worked example\n\nThe Okonkwo Family Foundation had made grants of 50,000 dollars a year to Brightwater Conservancy for a decade, driven by founder Patrick Okonkwo. When Patrick turned 80, gift officer Leila Moreno learned from the family office's philanthropy director, Jonah Weiss, that the board was adding Patrick's three adult children and would review all grants. Leila asked Jonah how the new trustees preferred to learn about grantees. On his suggestion, she invited the family to a field day at a restored wetland, where the conservancy's young restoration ecologist led the walk. Patrick's daughter Adaeze asked detailed questions about carbon measurement. Leila followed up with Adaeze directly, with Patrick's encouragement, and sent her monitoring data. The next year, the foundation renewed its grant and added a 200,000 dollar, three-year grant for wetland carbon research, championed by Adaeze.\n\nCommon mistakes\n\n- Going around family office staff to the family member. It damages trust.\n- Asking a foundation to pay for gala tickets for the family.\n- Ignoring the next generation until the founder dies, at which point the relationship may be gone.\n- Assuming children share their parents' interests.\n- Missing the foundation's board meeting and grant deadlines.",
+   "takeaways": [
+    "Family office staff manage due diligence and shape decisions, so treat them as professionals and keep the family member informed.",
+    "Private foundations must distribute a minimum share of assets each year and follow strict self-dealing rules, so they cannot pay personal pledges or buy benefits for family members.",
+    "Learn a foundation's decision calendar and reporting requirements, and meet them reliably.",
+    "Engage next-generation family members early, with their parents' blessing, around their own interests."
+   ],
+   "script": "As families get wealthier, their giving often moves into structures: a family foundation, a donor-advised fund, or a family office that handles everything from investments to philanthropy.\n\nWhen a donor says, \"Talk to my office,\" take it seriously. Those staff shape what reaches the family. Ask what they need, send clear budgets and outcomes, and respect their timelines. But keep the family member in the loop too.\n\nWith family foundations, learn the board calendar and the rules. Foundations generally can't pay a family member's personal pledge, and they can't buy gala tickets or dinners for the family. If family members want to attend, they pay personally.\n\nAnd then there's the next generation. Children and grandchildren may join the foundation board, and they often care about different things. Invite them to site visits, ask about their interests, and give them real roles.\n\nBuild those relationships now. The founder's grandchildren may be your principal donors in twenty years.",
+   "questions": [
+    {
+     "q": "Marguerite Ellis, a trustee of her family foundation, asks a theater's development director, Owen, if the foundation can pay for her 10 tickets to the gala along with its annual grant. What should Owen say?",
+     "choices": [
+      "Yes, the foundation can pay for everything in one check",
+      "Explain that private foundation rules generally prevent paying for benefits for family members, and suggest she buy the tickets personally while the foundation makes its grant",
+      "Offer the tickets for free to avoid the issue",
+      "Suggest she pay through her donor-advised fund instead"
+     ],
+     "answer": 1,
+     "why": "Self-dealing rules generally bar a private foundation from paying for personal benefits like gala tickets for family members. A DAF is tempting as a workaround, but DAF grants also cannot buy benefits, so it creates the same problem."
+    },
+    {
+     "q": "A donor tells gift officer Femi that all proposals now go through his family office's philanthropy director, Ms. Castillo. Femi has a strong personal relationship with the donor. What should he do?",
+     "choices": [
+      "Keep sending proposals directly to the donor, since their relationship is strong",
+      "Stop contacting the donor entirely and work only with Ms. Castillo",
+      "Ask the donor to overrule Ms. Castillo",
+      "Meet Ms. Castillo, learn her process and needs, submit through her, and keep the donor personally informed with updates"
+     ],
+     "answer": 3,
+     "why": "Working through the family office while staying in touch with the donor respects both the process and the relationship. Going directly to the donor is tempting because of their history, but it undermines the office the donor chose and can damage trust."
+    },
+    {
+     "q": "A foundation started by the late founder of a regional grocery chain is now governed by his four grandchildren, ages 28 to 40. A hospital gift officer, Wren, has worked only with the founder's widow. What is the best next step?",
+     "choices": [
+      "Ask the widow's blessing to meet the grandchildren and learn their individual interests, then invite them to a small, hands-on visit",
+      "Send the grandchildren the same proposal the founder funded for years",
+      "Wait until the widow passes away",
+      "Ask the widow to tell her grandchildren to keep funding the hospital"
+     ],
+     "answer": 0,
+     "why": "Learning the grandchildren's own interests, with family support, builds relationships with the people who now decide. Sending the same proposal is tempting because it worked before, but the new trustees may care about different things and expect to be engaged directly."
+    }
+   ]
+  },
+  {
+   "title": "Timing: the donor's tax year, year-end, bonuses, required distributions and market swings",
+   "minutes": 12,
+   "body": "Good asks arrive at the right moment for the donor, not just for your fiscal year. Donors' finances follow calendars of their own: tax years, bonus cycles, required retirement distributions, business cycles and the stock market. A gift officer who understands these rhythms can time conversations so that saying yes is easier. The details always belong to the donor's advisors; your job is to know enough to ask good questions.\n\nThe donor's tax year\n\nFor most individuals, the tax year is the calendar year. A gift counts for the year in which it is completed, which matters a great deal in late December. As general guidance to share with donors: - A check is generally treated as given when it is mailed, if it clears. - A credit card gift is generally made when it is charged. - Stock is generally given when it arrives in the charity's account, not when the donor instructs the broker. Transfers can take days, so year-end stock gifts should start in early December. - A pledge is not a deductible gift until it is paid.\n\nYear-end\n\nMany donors make their largest decisions in the last quarter, when they and their advisors have a clear picture of income and taxes. Start year-end conversations in September or October, not December 28. Ask: \"Is year-end usually when you and your advisor think about charitable gifts?\" Federal tax changes beginning in 2026 add new considerations: people who do not itemize can deduct a limited amount of cash gifts, itemizers face a floor of 0.5 percent of adjusted gross income before charitable deductions count, and the deduction's value is capped for the top bracket. Some advisors may suggest bunching several years of gifts into one year, often through a donor-advised fund. Mention these only in general terms and refer donors to their advisors.\n\nBonuses and business cycles\n\nExecutives in finance, law and many corporations receive bonuses at predictable times, often early in the calendar year. Partners in firms may receive distributions after the firm's year closes. Business owners have strong and weak seasons. Learn these cycles in discovery: \"When in the year do you usually have the clearest picture of your finances?\"\n\nRequired minimum distributions and QCDs\n\nOwners of traditional IRAs must begin taking required minimum distributions at an age set by law. Many do not need the income. From age 70 and a half, an IRA owner can make a qualified charitable distribution directly from the IRA to a charity, up to an annually adjusted limit. A QCD is not taxed as income to the donor, and once required distributions begin it counts toward them. QCDs cannot go to donor-advised funds or supporting organizations, and the funds must go directly from the IRA custodian to the charity. Encourage donors to initiate QCDs well before year-end, and make sure your gift processing team can identify them, because checks sometimes arrive from a custodian without a clear donor name.\n\nMarket swings\n\nWhen markets rise, donors with appreciated stock may feel wealthier and have larger unrealized gains, which can make stock gifts attractive. When markets fall, donors may feel cautious. Do not stop asking in a downturn, but listen more closely. Offer flexible structures: a longer pledge period, a delayed first payment, or a planned gift. And remember that a donor who gives in a hard year is remembering you as a priority.\n\nA worked example\n\nHarold Brennan, 74, had given 5,000 dollars every December to Saint Agnes Community Services by check. In a September visit, development director Yvette Lam asked about his giving plans and learned that he took his required distribution each year and did not need it. With his permission, she shared general information about QCDs and suggested he talk with his accountant. Harold arranged a 30,000 dollar QCD in November, covering his gift to Saint Agnes for a new job training program, and the funds arrived with a cover note identifying him. Yvette's team logged it the same day and sent an acknowledgment confirming that no goods or services were provided.\n\nCommon mistakes\n\n- Starting year-end conversations in late December.\n- Telling donors when to make a gift for tax reasons instead of suggesting they ask their advisor.\n- Failing to warn donors that stock transfers take time.\n- Losing QCD checks in processing because no one recognized the custodian's name.\n- Pausing all asks during a market downturn instead of offering flexible options.",
+   "takeaways": [
+    "Start year-end conversations in early fall and remind donors that stock and IRA transfers take time to arrive.",
+    "Learn each donor's financial calendar, including bonuses, business cycles and when they review taxes with advisors.",
+    "QCDs are available from age 70 and a half, count toward required distributions once those begin, and cannot go to donor-advised funds or supporting organizations.",
+    "In market downturns, keep the conversation going and offer flexible structures rather than stopping asks altogether."
+   ],
+   "script": "Timing matters. Not your fiscal year, but the donor's calendar.\n\nFor most people, the tax year ends December 31. And a gift counts when it's completed. A stock transfer can take days to land, so year-end stock gifts should start in early December. Better yet, start year-end conversations in September or October, when donors and their advisors are planning.\n\nLearn each donor's rhythm. When do bonuses come? When does the business have its strong season? Just ask: \"When do you usually have the clearest picture of your finances?\"\n\nFor donors 70 and a half and older, IRA qualified charitable distributions can be a great fit, especially if they don't need their required distributions. Just remember: QCDs can't go to donor-advised funds, and they need to come straight from the IRA custodian.\n\nAnd when markets drop, don't go silent. Listen, and offer flexibility: a longer pledge, a later start.\n\nThe right moment can turn a hard decision into an easy yes.",
+   "questions": [
+    {
+     "q": "On December 27, donor Phyllis Grant tells gift officer Antoine that she just asked her broker to transfer 50,000 dollars of stock to the university for this tax year. What should Antoine do?",
+     "choices": [
+      "Assure her the gift counts for this year since she gave the instruction before December 31",
+      "Tell her to cancel the transfer and give next year instead",
+      "Thank her, send transfer instructions to her broker immediately, alert gift processing, and let her know the gift generally counts when the shares arrive, so she may want to check with her advisor",
+      "Ask her to write a check instead"
+     ],
+     "answer": 2,
+     "why": "Stock is generally given when it arrives in the charity's account, so speed and honesty about timing matter. Assuring her it counts based on her instruction is tempting because it reassures her, but it may be wrong if the transfer lands after December 31."
+    },
+    {
+     "q": "Victor, 76, wants to make a QCD from his IRA to his donor-advised fund at a community foundation so he can recommend grants later. What should the gift officer explain?",
+     "choices": [
+      "QCDs cannot be made to donor-advised funds, but he could make a QCD directly to a charity he supports and talk with his advisor about other options",
+      "That works well and is a common strategy",
+      "He must be 80 to make a QCD",
+      "QCDs can go to a DAF only at year-end"
+     ],
+     "answer": 0,
+     "why": "QCDs cannot go to donor-advised funds or supporting organizations, but they can go directly to an eligible charity. Saying it works is tempting because DAFs are flexible, but it would give Victor incorrect information and could create tax problems for him."
+    },
+    {
+     "q": "After a sharp market decline in October, gift officer Lucinda is preparing to meet a donor who had discussed a 250,000 dollar gift of stock. What is the best approach?",
+     "choices": [
+      "Cancel the meeting until markets recover",
+      "Press for the full gift by December 31 to meet the campaign goal",
+      "Lower the ask to 50,000 dollars without discussion",
+      "Keep the meeting, listen to how the donor feels, and offer flexible options such as a longer pledge or a delayed first payment"
+     ],
+     "answer": 3,
+     "why": "Listening and offering flexibility keeps the gift possible while respecting the donor's situation. Canceling the meeting is tempting because it avoids an awkward conversation, but it signals the relationship depends on market conditions and loses momentum."
+    }
+   ]
+  },
+  {
+   "title": "Reading a nonprofit's own finances (the 990, audited statements) so you can answer donor questions about overhead and reserves",
+   "minutes": 13,
+   "body": "Sophisticated donors read financial documents, and their advisors read them more closely. A gift officer who cannot explain the organization's own finances loses credibility at exactly the moment it matters most. You do not need to be an accountant. You need to know where to find the main numbers, what they mean, and how to answer the common questions honestly.\n\nThe Form 990\n\nMost tax-exempt organizations file an annual Form 990 with the IRS. It is public, and organizations must make recent returns available on request. Donors and advisors often find it online. Know your own organization's latest 990 and where these items are: - Revenue, expenses and net assets, summarized on the first page. - A statement of functional expenses, which divides spending into program services, management and general, and fundraising. - Compensation of officers, directors and key employees. - Governance questions, such as whether the organization has conflict of interest and whistleblower policies. - Schedules on public support, endowment funds and other topics.\n\nThe 990 reflects a fiscal year that may have ended many months earlier, so be ready to explain what has changed.\n\nAudited financial statements\n\nLarger organizations have an independent audit each year. The audited statements include a statement of financial position (assets, liabilities, net assets), a statement of activities (revenue and expenses), a statement of cash flows, and notes. Two items donors increasingly ask about: - Net assets are divided into those without donor restrictions and those with donor restrictions. Restricted net assets, including endowment, cannot be spent freely. - A note on liquidity explains what financial assets are available for general spending in the coming year.\n\nOverhead questions\n\nDonors often ask, \"What percent of my gift goes to programs?\" Find the program, management and general, and fundraising percentages in your 990 or audit, and know them. Then answer honestly and add context: \"About 82 percent of our spending last year went directly to programs, 11 percent to management and 7 percent to fundraising. The management side includes things like financial audits, data security and supervision, which help us run programs well.\"\n\nBe careful. Low overhead is not always good; an organization that underinvests in systems and staff often struggles to deliver. Explain what your administrative spending buys. Never inflate program percentages by shifting costs between categories.\n\nReserves questions\n\nDonors also ask, \"Why should I give when you have so much money in the bank?\" or the opposite, \"Are you financially stable?\" A common measure is months of operating reserves: unrestricted, available cash and investments divided by average monthly operating expenses. Many organizations aim for three to six months, though the right level depends on the organization. Distinguish operating reserves from endowment, which is usually restricted and invested for the long term, with only a portion spent each year under a spending policy.\n\nA worked example\n\nBenjamin Achterberg, a retired CFO, told Haverford Arts Center's development director, Simone Duval, that he was considering a 150,000 dollar gift but had read the 990 and saw 9 million dollars in net assets. \"Why do you need my money?\" Simone had prepared. She explained that 6.4 million dollars was endowment with donor restrictions, of which about 4 percent was spent each year under the board's spending policy; 1.9 million was the building, net of depreciation; and only about 700,000 dollars was unrestricted and available, equal to about three months of operating expenses. She showed him the liquidity note in the audit. She then explained that his gift would fund an education program that the endowment could not support. Benjamin appreciated the transparency and made the gift, asking for an annual report on the program's budget.\n\nPreparing yourself\n\n- Read your latest 990 and audit once a year with someone from your finance office.\n- Ask finance for a one-page summary of key numbers that gift officers can use.\n- Know your endowment size, spending policy and reserve target.\n- When you do not know an answer, say so and follow up with finance in writing.\n\nCommon mistakes\n\n- Guessing at numbers in a donor meeting.\n- Claiming that all of a gift goes to programs when it does not.\n- Confusing endowment with spendable reserves.\n- Being defensive about overhead instead of explaining what it pays for.\n- Ignoring the 990 because \"donors never read it.\" The ones with the most capacity often do.",
+   "takeaways": [
+    "Know where your organization's Form 990 and audited statements show revenue, functional expenses, compensation, net assets and liquidity.",
+    "Answer overhead questions with accurate percentages and context about what administrative spending makes possible.",
+    "Distinguish restricted net assets and endowment from unrestricted, available reserves, and know your months of operating reserves.",
+    "Review the financials annually with your finance office and follow up in writing when you do not know an answer."
+   ],
+   "script": "Sophisticated donors read your 990 and your audit. Some of them read it more closely than you do. So let's fix that.\n\nThe Form 990 is public. It shows revenue, expenses, compensation, and how spending divides between programs, management, and fundraising. Your audited statements show net assets, split into restricted and unrestricted, and a note on liquidity.\n\nWhen a donor asks what percent goes to programs, know the number. Then add context: what your management spending actually pays for, like audits, data security, and supervision. Don't be defensive, and never inflate the figure.\n\nWhen a donor says, \"You have millions in the bank,\" be ready to explain what's endowment, what's the building, and what's actually available. Months of operating reserves is a simple, useful measure.\n\nOnce a year, sit down with your finance office and walk through the numbers. Ask for a one-page summary. And if you don't know an answer, say so, and follow up. Transparency builds trust.",
+   "questions": [
+    {
+     "q": "A donor to a food bank tells gift officer Mateo, 'Your 990 shows 4 million dollars in net assets. Why are you asking me for 25,000 dollars?' Mateo knows most of it is restricted endowment and the warehouse. What should he do?",
+     "choices": [
+      "Tell the donor the 990 is out of date and can be ignored",
+      "Explain the breakdown of net assets into restricted endowment, the building and available reserves, and show how the gift funds a need those assets cannot",
+      "Say the finance office handles those questions",
+      "Offer to reduce the ask to 10,000 dollars"
+     ],
+     "answer": 1,
+     "why": "A clear breakdown of what is restricted, what is fixed assets and what is available answers the concern and shows why the gift matters. Referring the donor to finance is tempting if Mateo feels unsure, but it signals he does not understand his organization's finances and may lose the donor's confidence."
+    },
+    {
+     "q": "A prospect asks gift officer Hye-jin, 'Will 100 percent of my gift go to the scholarship program?' The college's audit shows 78 percent of spending on programs. What is the most accurate answer?",
+     "choices": [
+      "'Yes, every dollar goes to scholarships.'",
+      "'I'm not sure; I'll have to check.'",
+      "'If you restrict your gift to scholarships, it will be used for scholarships, and the college's overall spending is about 78 percent programs, with the rest supporting the operations that make programs possible. Let me explain what that includes.'",
+      "'Overhead doesn't matter for good organizations.'"
+     ],
+     "answer": 2,
+     "why": "Explaining how a restriction works and giving the accurate overall figure with context is honest and builds trust. Saying every dollar goes to scholarships is tempting because donors like hearing it, but if a gift fee or shared costs apply, it could be misleading."
+    },
+    {
+     "q": "Before meeting a prospect who is a retired auditor, development director Owen wants to be ready for financial questions. Which preparation is most useful?",
+     "choices": [
+      "Review the latest 990 and audit with the finance office and get a one-page summary of key figures, including reserves, endowment and functional expense percentages",
+      "Memorize the total revenue figure",
+      "Bring a copy of the strategic plan instead",
+      "Plan to avoid financial topics in the meeting"
+     ],
+     "answer": 0,
+     "why": "Walking through the documents with finance gives Owen accurate numbers and context for a knowledgeable donor's questions. Memorizing total revenue is tempting because it is quick, but one figure will not answer questions about reserves, restrictions or overhead."
+    }
+   ]
+  }
+ ]
+}
