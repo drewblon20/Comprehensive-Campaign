@@ -1,0 +1,170 @@
+[
+ {
+  "category": "Prospect research and capacity",
+  "title": "The same-name match",
+  "situation": "An AI search for your prospect Michael Grant, a 1990 alumnus in Cleveland, returns a Michael Grant who is CEO of a public company in Atlanta with $45 million in stock.",
+  "question": "What should you do with the result?",
+  "choices": [
+   "Apply it and rate him A",
+   "Apply half the stock value to be cautious",
+   "Hold it until you confirm identity with another matching detail, such as age, education or a Cleveland connection",
+   "Delete Michael Grant from the pipeline"
+  ],
+  "answer": 2,
+  "why": "A name match with a mismatched city is a warning sign. Confirm identity before any figure goes in the file."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "One big house",
+  "situation": "The only signal for a prospect is a home assessed at $4 million. She has given $500 a year for six years.",
+  "question": "How should you treat the capacity estimate?",
+  "choices": [
+   "As high confidence, because the house is expensive",
+   "As low confidence: one signal, mortgages unknown, so look for a second signal and qualify through a visit",
+   "As irrelevant, because her giving is small",
+   "As proof she can give $1 million"
+  ],
+  "answer": 1,
+  "why": "Real estate is a medium signal and debts are invisible. One signal means low confidence and a need for more evidence."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "The foundation filing",
+  "situation": "Research shows your prospect and his spouse are trustees of a family foundation with $8 million in assets. Its 990-PF shows 40 grants last year, mostly $5,000 to $25,000, to local arts groups.",
+  "question": "What does this suggest for strategy?",
+  "choices": [
+   "Ask the foundation for $2 million immediately",
+   "The foundation is a likely channel for part of a gift; learn its interests and grant cycle, and expect gifts in the range it usually makes unless the family's own interest grows",
+   "Ignore the foundation; only personal gifts count",
+   "Assume they will fund anything you propose"
+  ],
+  "answer": 1,
+  "why": "A 990-PF shows how a foundation actually gives: size, focus and timing. Use it to shape the approach and set realistic expectations."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "The donor brings it up",
+  "situation": "On a first visit, the prospect says, 'I assume you've looked me up.'",
+  "question": "What is the best response?",
+  "choices": [
+   "'Yes, we know your house is worth about $3 million.'",
+   "'Of course not.'",
+   "'We do some basic public research, like most nonprofits, but I'd much rather hear about you from you. What's keeping you busy these days?'",
+   "Change the subject without answering"
+  ],
+  "answer": 2,
+  "why": "Be honest without reciting what you found, and turn the conversation back to the donor's own story."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "The rumored sale",
+  "situation": "Two local blogs say a prospect's company 'reportedly sold for around $100 million.' No official announcement exists.",
+  "question": "How should this go into research?",
+  "choices": [
+   "Record a $100 million business value as fact",
+   "Record it as an unconfirmed report with both links, keep confidence low, and listen for confirmation on a visit",
+   "Leave it out entirely",
+   "Ask the donor directly how much the company sold for"
+  ],
+  "answer": 1,
+  "why": "Two reports of the same rumor are not independent evidence. Note it as unconfirmed and let the conversation confirm or correct it."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "Capacity versus inclination",
+  "situation": "Prospect A: capacity $2 million, never given, ignored three invitations. Prospect B: capacity $300,000, gave every year for 22 years, serves on an alumni board.",
+  "question": "Who should get your next visit this month?",
+  "choices": [
+   "Prospect A, because the capacity is higher",
+   "Prospect B, with a plan to attempt a warm introduction to Prospect A as well",
+   "Neither until research is complete",
+   "Whoever lives closer"
+  ],
+  "answer": 1,
+  "why": "Inclination predicts giving. Prospect B is likely to make a significant gift soon; Prospect A needs a different, time-limited approach."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "The tempting detail",
+  "situation": "While researching, you find a public obituary showing the prospect's spouse died last year, and a crowdfunding page for a grandchild's medical bills.",
+  "question": "What belongs in the research file?",
+  "choices": [
+   "Both details, since they are public",
+   "Neither medical nor family details; if the spouse's death is relevant to stewardship, the gift officer can note 'widowed' only if the donor shares it",
+   "Only the medical bills, since they affect capacity",
+   "The crowdfunding page link"
+  ],
+  "answer": 1,
+  "why": "Health and family matters do not belong in research, even when public. Let the donor share what they choose."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "Setting the first ask",
+  "situation": "Research rates a prospect at about $500,000 with high confidence. Affinity is moderate: she attends events and gives $2,500 a year, but hasn't expressed interest in a specific priority.",
+  "question": "What is a sensible plan?",
+  "choices": [
+   "Ask for $500,000 at the next meeting",
+   "Cultivate toward a priority she cares about; a first major ask around $100,000 to $175,000 is realistic once interest is confirmed",
+   "Ask for $2,500 again",
+   "Wait until she volunteers to give more"
+  ],
+  "answer": 1,
+  "why": "With moderate inclination, ask for a share of capacity and build toward a larger gift as the connection deepens."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "The retired teacher",
+  "situation": "A retired teacher, 78, has given $200 a year for 31 years. Research finds no wealth signals except a paid-off house worth $650,000.",
+  "question": "What is the best next step?",
+  "choices": [
+   "Remove her from major gift work",
+   "Thank her personally and explore a planned gift, such as a bequest, with your gift planner",
+   "Ask her for $50,000 outright",
+   "Ask her to sell her house"
+  ],
+  "answer": 1,
+  "why": "Deep loyalty plus assets in an older donor is the classic planned gift profile. Assets matter more than income here."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "Pasting into a chatbot",
+  "situation": "A new gift officer wants to paste your top 50 prospects' names, giving and research into a free online chatbot to draft visit plans.",
+  "question": "What should you tell them?",
+  "choices": [
+   "Go ahead; it saves time",
+   "Remove the names first, then it's fine to paste giving and research",
+   "Use your organization's approved tools only; donor data shouldn't go into consumer AI tools that may keep or train on it",
+   "Only paste the top 10"
+  ],
+  "answer": 2,
+  "why": "Donor information should stay in systems your organization controls and has approved."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "Research changes after a visit",
+  "situation": "Research rated a prospect B based on a large stock holding. On a visit, he mentions that most of his shares are pledged as collateral for a business loan.",
+  "question": "What should happen next?",
+  "choices": [
+   "Nothing; the filing is still accurate",
+   "Update the research file with the new context, lower confidence or the estimate, and adjust the strategy",
+   "Ask him for a copy of the loan agreement",
+   "Remove him from the portfolio"
+  ],
+  "answer": 1,
+  "why": "The conversation corrected the research. The file and the strategy should always reflect the best current information."
+ },
+ {
+  "category": "Prospect research and capacity",
+  "title": "Too much research, no visit",
+  "situation": "A gift officer has spent three weeks building a detailed research profile on one prospect but hasn't requested a meeting.",
+  "question": "What would a good director say?",
+  "choices": [
+   "Keep researching until the profile is complete",
+   "Research has done its job; it's time for a qualification visit to learn what no file can show",
+   "Hand the prospect to someone else",
+   "Buy a more expensive screening"
+  ],
+  "answer": 1,
+  "why": "Research gives a hypothesis. Only a conversation shows inclination, timing and what the donor actually cares about."
+ }
+]

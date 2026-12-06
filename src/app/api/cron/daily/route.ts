@@ -3,6 +3,8 @@
 import { timingSafeEqual } from "node:crypto";
 import { ensurePrompts, refreshWire } from "@/lib/wire";
 import { refreshJobs } from "@/lib/jobs";
+import { pausedFeatures } from "@/lib/settings";
+import { sendWeeklyDigests } from "@/lib/digest";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -18,6 +20,9 @@ function authorized(req: Request) {
 export async function GET(req: Request) {
   if (!authorized(req)) return new Response("Unauthorized", { status: 401 });
   await ensurePrompts();
-  const [wire, jobs] = await Promise.all([refreshWire(), refreshJobs().catch((e) => ({ error: String(e) }))]);
-  return Response.json({ ok: true, ...wire, jobs });
+  // A paused jobs board is left exactly as it was (no refresh, no pruning).
+  const jobsPaused = (await pausedFeatures()).includes("JOBS");
+  const [wire, jobs] = await Promise.all([refreshWire(), jobsPaused ? Promise.resolve("paused") : refreshJobs().catch((e) => ({ error: String(e) }))]);
+  const digest = await sendWeeklyDigests().catch((e) => `error: ${String(e)}`);
+  return Response.json({ ok: true, ...wire, jobs, digest });
 }

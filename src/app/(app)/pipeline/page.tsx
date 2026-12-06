@@ -4,7 +4,7 @@ import { loadCampaign } from "@/lib/data";
 import { sum } from "@/lib/campaign";
 import { daysBetween, todayUTC } from "@/lib/dates";
 import { money, moneyFull, STAGES, STAGE_LABEL } from "@/lib/format";
-import { seesAllProspects } from "@/lib/permissions";
+import { isStaff, seesAllProspects } from "@/lib/permissions";
 import { nextMove } from "@/lib/moves";
 
 export const metadata = { title: "Donor pipeline" };
@@ -28,7 +28,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
         <div className="vh">
           <div>
             <h1>{staff ? "Donor pipeline" : "My prospects"}</h1>
-            <p className="muted">{staff ? "Every major-gift prospect, the next move with each, and who owns it." : "The people you're building relationships with and your next move with each."} Use Prepare before a visit: it pulls the right Academy lessons and lets you rehearse with a practice donor built from the prospect&rsquo;s record.</p>
+            <p className="muted">{staff ? "Every major-gift prospect, the next move with each, and who owns it." : "The people you're building relationships with and your next move with each."} Use Research to estimate capacity from public sources and get the next step, and Prepare before a visit to brush up and rehearse with a practice donor built from the prospect&rsquo;s record.</p>
           </div>
           <form className="tools" role="search">
             <input className="search" type="search" name="q" defaultValue={q} placeholder="Search prospects" aria-label="Search prospects" />
@@ -60,7 +60,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
                       <td data-l="Priority">{p.priorityId ? prio.get(p.priorityId) : ""}</td>
                       <td data-l="Owner">{p.owner?.name ?? <span className="muted">Unassigned</span>}</td>
                       <td data-l="Next move"><span className={move.urgent ? "nm urgent" : "nm"}>{move.text}</span><br /><span className={"small " + (stale ? "late" : "muted")}>{d === null ? "Never contacted" : `Last contact ${d} days ago`}</span></td>
-                      <td className="acts"><Link href={`/pipeline/${p.id}/rehearse`} className="btn sm">Prepare</Link> <Link href={`/pipeline/${p.id}`} className="btn ghost sm">Edit</Link></td>
+                      <td className="acts"><Link href={`/pipeline/${p.id}/rehearse`} className="btn sm">Prepare</Link> {isStaff(s.role) && <Link href={`/pipeline/${p.id}/research`} className="btn ghost sm">Research</Link>} <Link href={`/pipeline/${p.id}`} className="btn ghost sm">Edit</Link></td>
                     </tr>
                   );
                 })}

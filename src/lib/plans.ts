@@ -19,7 +19,7 @@ export const PLANS: Record<Plan, PlanInfo> = {
     base: 0,
     included: 2,
     extraSeat: null,
-    features: ["CC Academy: 180 lessons, giving vehicles and scenarios", "Campaign overview and gift range chart", "Donor pipeline, up to 250 prospects", "Gift and pledge tracking", "Unlimited board members and volunteers"],
+    features: ["CC Academy: 186 lessons, giving vehicles and scenarios", "Campaign overview and gift range chart", "Donor pipeline, up to 250 prospects", "Gift and pledge tracking", "Unlimited board members and volunteers"],
   },
   PRO: {
     id: "PRO",

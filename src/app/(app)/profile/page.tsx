@@ -5,6 +5,7 @@ import { isStaff, LEVEL_ACCESS, TEAMS } from "@/lib/permissions";
 import { TIERS, tierName } from "@/lib/hierarchy";
 import { ROLE_LABEL, firstName } from "@/lib/format";
 import { ActionForm } from "@/components/ActionForm";
+import { setDigest } from "@/app/account-actions";
 import { Field } from "@/components/Field";
 import { saveProfile } from "../../profile-actions";
 
@@ -72,6 +73,13 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
             <p className="small muted" style={{ marginTop: 8 }}>You entered tier {m.seniorityTier}. An admin on your team approves tiers.</p>
           )}
           <p className="small" style={{ marginTop: 8 }}><Link href="/roles">How the advancement tiers and areas work</Link></p>
+        </div>
+        <div className="panel" style={{ marginTop: 20 }}>
+          <h2 className="sech">Email</h2>
+          <form action={setDigest} className="tools">
+            <label className="check"><input type="checkbox" name="digest" defaultChecked={m.user.emailDigest} /> <span>Send me &ldquo;Your week&rdquo; every Monday: my next moves, assigned learning and upcoming live sessions</span></label>
+            <button className="btn sm">Save</button>
+          </form>
         </div>
       </div>
     </main>

@@ -1,0 +1,37 @@
+// Spreadsheet export of an organization's own prospects or gifts, for owners and admins.
+import { getSession } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { canManageTeam } from "@/lib/permissions";
+import { audit } from "@/lib/audit";
+import { STAGE_LABEL } from "@/lib/format";
+
+export const dynamic = "force-dynamic";
+
+const cell = (v: unknown) => {
+  let s = v == null ? "" : v instanceof Date ? v.toISOString().slice(0, 10) : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // keep spreadsheets from running formulas
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+const csv = (rows: unknown[][]) => "﻿" + rows.map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
+
+export async function GET(req: Request) {
+  const s = await getSession();
+  if (!s || !canManageTeam(s.role)) return new Response("Not allowed", { status: 403 });
+  const type = new URL(req.url).searchParams.get("type");
+  const c = await db.campaign.findUnique({ where: { orgId: s.org.id }, select: { id: true } });
+  if (!c) return new Response("No campaign", { status: 404 });
+  let body: string;
+  if (type === "prospects") {
+    const ps = await db.prospect.findMany({ where: { campaignId: c.id }, orderBy: { name: "asc" }, include: { owner: { select: { name: true } }, priority: { select: { name: true } } } });
+    body = csv([
+      ["Name", "Stage", "Ask", "Priority", "Owner", "Last contact", "CRM ID", "Location", "Capacity", "Lifetime giving", "Largest gift", "Last gift date", "Years of giving", "Events attended", "Alumni", "Volunteer", "Board or committee", "Notes"],
+      ...ps.map((p) => [p.name, STAGE_LABEL[p.stage], Number(p.ask), p.priority?.name, p.owner?.name, p.lastContact, p.externalId, p.location, p.capacity == null ? "" : Number(p.capacity), Number(p.lifetimeGiving), Number(p.largestGift), p.lastGiftDate, p.giftYears, p.eventsAttended, p.alumni ? "Yes" : "No", p.volunteer ? "Yes" : "No", p.boardOrCommittee ? "Yes" : "No", p.notes]),
+    ]);
+  } else if (type === "gifts") {
+    const gs = await db.gift.findMany({ where: { campaignId: c.id }, orderBy: { date: "asc" }, include: { priority: { select: { name: true } } } });
+    body = csv([["Date", "Donor", "Amount", "Kind", "Source", "Priority", "Number of gifts", "Notes"], ...gs.map((g) => [g.date, g.donorName, Number(g.amount), g.kind, g.source, g.priority?.name, g.giftCount, g.notes])]);
+  } else return new Response("Unknown export", { status: 400 });
+  await audit(s, `export.${type}`, "", "");
+  const day = new Date().toISOString().slice(0, 10);
+  return new Response(body, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${type}-${day}.csv"`, "Cache-Control": "no-store" } });
+}

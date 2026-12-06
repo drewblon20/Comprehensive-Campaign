@@ -12,6 +12,7 @@ import { readiness } from "@/lib/readiness";
 import { weekMoves, type Move } from "@/lib/moves";
 import { dayKey } from "@/lib/community";
 import { ensurePrompts } from "@/lib/wire";
+import { pausedFeatures } from "@/lib/settings";
 import { LocalTime } from "@/components/LocalTime";
 
 export const metadata = { title: "Your week" };
@@ -111,6 +112,9 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     nextLive: ev ? { title: ev.title, when: ev.startsAt.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET", href: `/live/e/${ev.id}`, registered: ev.registrations.length > 0 } : null,
     question: question ? { title: question.title, href: `/community/t/${question.id}`, answers: question.replyCount } : null,
     teamOverdue,
+    toResearch: on("PIPELINE") && isStaff(s.role)
+      ? await db.prospect.findFirst({ where: { id: { in: pool.map((p) => p.id) }, stage: "IDENTIFIED", capacity: null, research: null }, orderBy: { ask: "desc" }, select: { id: true, name: true } })
+      : null,
   });
 
   // Momentum this week.
@@ -124,7 +128,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   return (
     <>
       {offLabel && (
-        <div className="banner" role="status"><div className="wrap"><span>{offLabel} isn&rsquo;t turned on for {s.org.name}. Contact The Comprehensive Campaign to add it.</span></div></div>
+        <div className="banner" role="status"><div className="wrap"><span>{(await pausedFeatures()).includes(off as never) ? `${offLabel} is paused for now and will be back soon.` : <>{offLabel} isn&rsquo;t turned on for {s.org.name}. Contact The Comprehensive Campaign to add it.</>}</span></div></div>
       )}
       <section className="band top weektop" aria-label="Your week">
         <div className="wrap weekhead">

@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { newToken, requireSuperAdmin, sha256 } from "@/lib/auth";
 import { tierLevel } from "@/lib/hierarchy";
 import { FEATURE_KEYS } from "@/lib/features";
+import { setPausedFeatures } from "@/lib/settings";
 import { slugify } from "@/lib/slug";
 import type { FormState } from "./actions";
 
@@ -30,6 +31,15 @@ export async function setFeatures(_: FormState, fd: FormData): Promise<FormState
   });
   refresh();
   return { ok: "Saved. Changes apply on their next page view." };
+}
+
+/** Pauses sections for every organization. Their data is kept. */
+export async function setPaused(_: FormState, fd: FormData): Promise<FormState> {
+  await requireSuperAdmin();
+  const paused = FEATURE_KEYS.filter((f) => fd.get("p_" + f) === "on");
+  await setPausedFeatures(paused);
+  refresh();
+  return { ok: paused.length ? `Paused for everyone: ${paused.length} ${paused.length === 1 ? "section" : "sections"}. Data is kept.` : "Nothing is paused." };
 }
 
 export async function setSuspended(fd: FormData) {

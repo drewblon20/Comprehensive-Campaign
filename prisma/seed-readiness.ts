@@ -32,6 +32,7 @@ export async function seedReadiness(db: PrismaClient) {
         },
       });
     }
+    await seedHistory(db, org.id, n);
     if (await db.simSession.count({ where: { orgId: org.id, score: { not: null } } })) continue;
     const r = rng(n * 7919 + 3);
     const now = Date.now();
@@ -69,4 +70,42 @@ export async function seedReadiness(db: PrismaClient) {
 if (process.argv[1]?.endsWith("seed-readiness.ts")) {
   const db = new PrismaClient();
   seedReadiness(db).then(() => db.$disconnect()).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
+}
+
+const PREV: Record<string, "IDENTIFIED" | "CULTIVATING" | "ASK_READY" | "ASKED"> = { CULTIVATING: "IDENTIFIED", ASK_READY: "CULTIVATING", ASKED: "ASK_READY", CLOSED: "ASKED" };
+
+/**
+ * Stage history for the sample pipeline (each prospect's last move, by its
+ * owner, at a random date in the last six months) and one researched prospect.
+ * Only runs when the organization has no stage history yet.
+ */
+async function seedHistory(db: PrismaClient, orgId: string, n: number) {
+  if (await db.stageEvent.count({ where: { prospect: { campaign: { orgId } } } })) return;
+  const r = rng(n * 104729 + 11);
+  const now = Date.now();
+  const ps = await db.prospect.findMany({ where: { campaign: { orgId }, stage: { not: "IDENTIFIED" }, ownerId: { not: null } }, select: { id: true, stage: true, ownerId: true } });
+  await db.stageEvent.createMany({
+    data: ps.map((p) => ({ prospectId: p.id, from: PREV[p.stage], to: p.stage, userId: p.ownerId, at: new Date(now - Math.floor(r() * 180) * 86_400_000) })),
+  });
+  const top = await db.prospect.findFirst({ where: { campaign: { orgId }, research: null }, orderBy: { ask: "desc" }, select: { id: true, name: true } });
+  if (!top) return;
+  await db.prospectResearch.create({
+    data: {
+      prospectId: top.id,
+      title: "Founder and former chief executive",
+      employer: "Harbor Logistics (sold 2025)",
+      career: "private_owner",
+      realEstate: 3_400_000,
+      properties: 2,
+      business: 28_000_000,
+      publicGifts: [{ org: "City Art Museum", amount: 100_000, year: 2025 }, { org: "Regional Food Bank", amount: 25_000, year: 2024 }],
+      affiliations: "Trustee, City Art Museum. Advisory board, regional chamber of commerce.",
+      sources: [
+        { label: "Sample: county property record", url: "https://example.org/sample/property" },
+        { label: "Sample: business journal on the 2025 sale", url: "https://example.org/sample/sale" },
+        { label: "Sample: museum annual report, $100,000+ donors", url: "https://example.org/sample/honor-roll" },
+      ],
+      summary: `Sample research for a fictional prospect. ${top.name} founded a regional logistics company and sold it in 2025, a liquidity event that often opens a window for a major gift. Two properties and a six-figure gift to the art museum confirm capacity; the next step is a qualification visit to learn whether this campaign is among their priorities.`,
+    },
+  });
 }

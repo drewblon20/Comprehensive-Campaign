@@ -7,6 +7,7 @@ import bcrypt from "bcryptjs";
 import type { Level, Role } from "@prisma/client";
 import { orgFeatures, type Feature } from "./features";
 import { db } from "./db";
+import { pausedFeatures } from "./settings";
 
 const COOKIE = "cc_session";
 const SESSION_DAYS = 30;
@@ -59,9 +60,10 @@ export const getSession = cache(async (): Promise<SessionInfo | null> => {
   const m = await db.membership.findUnique({ where: { userId_orgId: { userId: s.userId, orgId: s.orgId } } });
   if (!m) return null;
   if (s.org.suspendedAt && !s.user.isSuperAdmin) return null;
+  const paused = await pausedFeatures();
   return {
     user: { id: s.user.id, name: s.user.name, email: s.user.email, superAdmin: s.user.isSuperAdmin },
-    org: { id: s.org.id, name: s.org.name, plan: s.org.plan, isPlatform: s.org.isPlatform, features: orgFeatures(s.org) },
+    org: { id: s.org.id, name: s.org.name, plan: s.org.plan, isPlatform: s.org.isPlatform, features: orgFeatures(s.org).filter((f) => !paused.includes(f)) },
     role: m.role,
     level: m.level,
     team: m.team,

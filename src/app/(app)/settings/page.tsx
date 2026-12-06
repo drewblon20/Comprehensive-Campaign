@@ -59,6 +59,9 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           <div className="ph"><h2>Public campaign page</h2><Link href="/site">Manage it under Campaign site →</Link></div>
         </div>
         <div className="panel" style={{ marginTop: 20 }}>
+          <div className="ph"><h2>Your data</h2><Link href="/settings/data">Download it and see who accessed research →</Link></div>
+        </div>
+        <div className="panel" style={{ marginTop: 20 }}>
           <div className="ph"><h2>Team and directory</h2></div>
           <ActionForm action={saveOrgPrefs} submitLabel="Save">
             <Field name="emailDomain" label="Work email domain" defaultValue={org.emailDomain} wide hint="Staff invites must use this domain, for example riverside.org. Separate several with commas. Leave empty to allow any address." />

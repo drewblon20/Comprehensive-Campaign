@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireSession } from "@/lib/auth";
-import { db } from "@/lib/db";
-import { daysBetween, formatDate, todayUTC, toDateInput } from "@/lib/dates";
-import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
+import { daysBetween, formatDate, toDateInput } from "@/lib/dates";
+import { ACADEMY_SORT } from "@/lib/academy";
+import { teamReadiness } from "@/lib/readiness-data";
 import { canManageTeam, canSeeTeamActivity } from "@/lib/permissions";
-import { readiness, teamTrend } from "@/lib/readiness";
+import { teamTrend } from "@/lib/readiness";
 import { tierName } from "@/lib/hierarchy";
 import { ROLE_LABEL } from "@/lib/format";
 import { assignLearning, removeAssignment } from "../../../readiness-actions";
@@ -17,51 +17,8 @@ export const metadata = { title: "Readiness" };
 export default async function Readiness() {
   const s = await requireSession();
   if (!(canManageTeam(s.role) || canSeeTeamActivity(s))) redirect("/team");
-  const academyOrg = await ensureAcademy();
   const now = new Date();
-  const today = todayUTC();
-  const [members, modules, assignments] = await Promise.all([
-    db.membership.findMany({ where: { orgId: s.org.id }, include: { user: { select: { id: true, name: true, lastSeenAt: true } } }, orderBy: { createdAt: "asc" } }),
-    academyOrg ? db.course.findMany({ where: { orgId: academyOrg, sort: { gte: ACADEMY_SORT } }, orderBy: { sort: "asc" }, select: { id: true, title: true, sort: true, lessons: { select: { id: true } } } }) : Promise.resolve([]),
-    db.assignment.findMany({ where: { orgId: s.org.id }, orderBy: { dueDate: "asc" }, include: { course: { select: { title: true, lessons: { select: { id: true } } } }, user: { select: { name: true } } } }),
-  ]);
-  const ids = members.map((m) => m.userId);
-  const academyLessons = new Set(modules.flatMap((m) => m.lessons.map((l) => l.id)));
-  const [completions, sims] = await Promise.all([
-    db.lessonCompletion.findMany({ where: { userId: { in: ids } }, select: { userId: true, lessonId: true, score: true, total: true } }),
-    db.simSession.findMany({ where: { orgId: s.org.id, userId: { in: ids }, score: { not: null } }, orderBy: { createdAt: "asc" }, select: { userId: true, score: true, createdAt: true } }),
-  ]);
-  const doneBy = new Map<string, Set<string>>();
-  const quiz = new Map<string, { right: number; asked: number }>();
-  for (const c of completions) {
-    if (!doneBy.has(c.userId)) doneBy.set(c.userId, new Set());
-    doneBy.get(c.userId)!.add(c.lessonId);
-    if (academyLessons.has(c.lessonId) && c.total) {
-      const q = quiz.get(c.userId) ?? { right: 0, asked: 0 };
-      quiz.set(c.userId, { right: q.right + (c.score ?? 0), asked: q.asked + c.total });
-    }
-  }
-  const simBy = new Map<string, number[]>();
-  for (const x of sims) simBy.set(x.userId, [...(simBy.get(x.userId) ?? []), x.score!]);
-
-  const progressOf = (userId: string, lessonIds: string[]) => lessonIds.filter((l) => doneBy.get(userId)?.has(l)).length;
-  const rows = members.map((m) => {
-    const mine = assignments.filter((a) => !a.userId || a.userId === m.userId);
-    let assignedDone = 0, assignedTotal = 0, overdue = 0;
-    for (const a of mine) {
-      const ls = a.course.lessons.map((l) => l.id);
-      const d = progressOf(m.userId, ls);
-      assignedDone += d;
-      assignedTotal += ls.length;
-      if (d < ls.length && a.dueDate < today) overdue++;
-    }
-    const done = doneBy.get(m.userId) ?? new Set();
-    const lessonsDone = [...done].filter((l) => academyLessons.has(l)).length;
-    const q = quiz.get(m.userId) ?? { right: 0, asked: 0 };
-    const r = readiness({ lessonsDone, lessonsTotal: academyLessons.size, right: q.right, asked: q.asked, simScores: simBy.get(m.userId) ?? [], assignedDone, assignedTotal, overdue });
-    return { m, r, lessonsDone, assignedDone, assignedTotal, overdue, sessions: (simBy.get(m.userId) ?? []).length };
-  });
-  rows.sort((a, b) => b.r.score - a.r.score);
+  const { today, members, modules, assignments, sims, rows, progressOf } = await teamReadiness(s.org.id);
   const trend = teamTrend(sims.map((x) => ({ score: x.score!, at: x.createdAt })), now);
   const teamScore = rows.length ? Math.round(rows.reduce((n, r) => n + r.r.score, 0) / rows.length) : 0;
   const active = members.filter((m) => m.user.lastSeenAt && daysBetween(m.user.lastSeenAt, today) <= 14).length;

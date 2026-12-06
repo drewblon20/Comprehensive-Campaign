@@ -110,6 +110,7 @@ model Organization {
   memberships        Membership[]
   assignments        Assignment[]
   videos             VideoTraining[]
+  audits             AuditEvent[]
   siteViews          SiteView[]
   /// Public campaign page: where the Give button goes, the case for support, and which sections show
   giveUrl            String              @default("")
@@ -156,6 +157,10 @@ model User {
   scenarioAnswers ScenarioAnswer[]
   genScenarios    GeneratedScenario[]
   videoViews      VideoView[]
+  resets          PasswordReset[]
+  audits          AuditEvent[]
+  /// Weekly "Your week" email
+  emailDigest     Boolean             @default(true)
   sessions        Session[]
   prospects       Prospect[]          @relation("ProspectOwner")
   posts           Post[]
@@ -544,6 +549,8 @@ model Prospect {
   alumni           Boolean   @default(false)
   volunteer        Boolean   @default(false)
   boardOrCommittee Boolean   @default(false)
+  research         ProspectResearch?
+  stageEvents      StageEvent[]
 
   @@unique([campaignId, externalId])
   @@index([campaignId])
@@ -804,4 +811,85 @@ model Job {
   createdAt  DateTime @default(now())
 
   @@index([postedAt])
+}
+
+/// Platform-wide switches set by CC admins. key "paused" holds a comma list of
+/// features hidden for everyone (their data is kept).
+model Setting {
+  key   String @id
+  value String @default("")
+}
+
+/// Prospect research from public sources, entered by staff or suggested by AI
+/// and confirmed by staff. Never holds health, religion, politics beyond public
+/// filings, or anything not from a public source.
+model ProspectResearch {
+  prospectId       String    @id
+  prospect         Prospect  @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  title            String    @default("")
+  employer         String    @default("")
+  /// public_exec, private_owner, senior, professional, retired, other
+  career           String    @default("")
+  /// Estimated value of real estate owned (public property records)
+  realEstate       Decimal?  @db.Decimal(14, 2)
+  properties       Int       @default(0)
+  /// Public company stock held as an insider (SEC filings)
+  stock            Decimal?  @db.Decimal(14, 2)
+  /// Value of a business owned, or proceeds from a reported sale
+  business         Decimal?  @db.Decimal(14, 2)
+  /// Assets of a family foundation they direct (IRS Form 990-PF)
+  foundation       Decimal?  @db.Decimal(14, 2)
+  /// Gifts to other organizations found in annual reports and donor lists: [{org, amount, year}]
+  publicGifts      Json      @default("[]")
+  /// Nonprofit boards and other affiliations
+  affiliations     String    @default("")
+  /// [{label, url}]
+  sources          Json      @default("[]")
+  summary          String    @default("")
+  /// Last AI research run, and its unconfirmed suggestions
+  aiAt             DateTime?
+  aiDraft          Json?
+  updatedAt        DateTime  @updatedAt
+  updatedById      String?
+}
+
+/// Each stage change on a prospect, for results reporting.
+model StageEvent {
+  id         String   @id @default(cuid())
+  prospectId String
+  prospect   Prospect @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  from       Stage
+  to         Stage
+  userId     String?
+  at         DateTime @default(now())
+
+  @@index([prospectId])
+  @@index([at])
+}
+
+/// Who looked at or changed sensitive donor information.
+model AuditEvent {
+  id        String       @id @default(cuid())
+  orgId     String
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  target    String       @default("")
+  detail    String       @default("")
+  createdAt DateTime     @default(now())
+
+  @@index([orgId, createdAt])
+}
+
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
 }

@@ -17,6 +17,7 @@ import {
 } from "@/lib/auth";
 import { parseDateInput, todayUTC } from "@/lib/dates";
 import { SOURCES, STAGES } from "@/lib/format";
+import { layout, sendEmail } from "@/lib/email";
 import { canEditCampaignData, canManageTeam, isStaff, seesAllProspects, STAFF_ROLES } from "@/lib/permissions";
 import { PLANS, seatsAllowed, STARTER_PROSPECT_LIMIT } from "@/lib/plans";
 
@@ -233,8 +234,10 @@ export async function saveProspect(_: FormState, fd: FormData): Promise<FormStat
   if (id) {
     // Board members and volunteers may only update prospects assigned to them.
     const where = staff ? { id, campaignId: c.id } : { id, campaignId: c.id, ownerId: s.user.id };
+    const before = await db.prospect.findFirst({ where, select: { stage: true } });
     const res = await db.prospect.updateMany({ where, data });
     if (!res.count) return { error: "You can't edit that prospect." };
+    if (before && before.stage !== data.stage) await db.stageEvent.create({ data: { prospectId: id, from: before.stage, to: data.stage, userId: s.user.id } });
   } else {
     if (s.org.plan === "STARTER" && (await db.prospect.count({ where: { campaignId: c.id } })) >= STARTER_PROSPECT_LIMIT) {
       return { error: `Your plan holds up to ${STARTER_PROSPECT_LIMIT} prospects. Contact us to raise the limit.` };
@@ -281,7 +284,14 @@ export async function createInvite(_: FormState, fd: FormData): Promise<FormStat
   });
   revalidatePath("/team");
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
-  return { ok: `Invite created for ${em}. Send them this link (it works for 14 days):`, link: `${base}/invite/${token}` };
+  const link = `${base}/invite/${token}`;
+  const sent = await sendEmail(em, `${s.user.name} invited you to ${s.org.name} on The Comprehensive Campaign`, layout({
+    heading: `Join ${s.org.name}`,
+    paragraphs: [`${s.user.name} invited you to join ${s.org.name} on The Comprehensive Campaign, where fundraising teams learn, practice donor conversations and work their campaign together.`, "The link works for 14 days."],
+    button: { label: "Accept the invite", url: link },
+    footer: "If you weren't expecting this, you can ignore this email.",
+  }));
+  return { ok: sent ? `Invite emailed to ${em}. You can also send them this link (it works for 14 days):` : `Invite created for ${em}. Send them this link (it works for 14 days):`, link };
 }
 
 export async function revokeInvite(fd: FormData) {

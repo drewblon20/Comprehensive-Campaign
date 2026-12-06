@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { seesAllProspects } from "@/lib/permissions";
+import Link from "next/link";
+import { isStaff, seesAllProspects } from "@/lib/permissions";
 import { deleteProspect } from "../../../actions";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { ProspectForm } from "../ProspectForm";
@@ -23,12 +24,16 @@ export default async function EditProspect({ params }: { params: Promise<{ id: s
       <div className="wrap narrow">
         <div className="vh">
           <h1>{p.name}</h1>
+          <div className="tools">
+          <Link href={`/pipeline/${p.id}/rehearse`} className="btn sm">Prepare</Link>
+          {isStaff(s.role) && <Link href={`/pipeline/${p.id}/research`} className="btn ghost sm">Research</Link>}
           {staff && (
             <form action={deleteProspect}>
               <input type="hidden" name="id" value={p.id} />
               <ConfirmButton label="Delete prospect" confirmLabel="Click again to delete" />
             </form>
           )}
+          </div>
         </div>
         <div className="panel">
           <ProspectForm

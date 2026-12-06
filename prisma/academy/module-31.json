@@ -1,0 +1,283 @@
+{
+ "number": 31,
+ "title": "Prospect research in practice",
+ "description": "Use public sources to estimate what a prospect could give, confirm you have the right person, turn the rating into a strategy and the right next step, run the qualification visit without revealing your research, and use AI research responsibly. Built to match the Research page on every prospect.",
+ "lessons": [
+  {
+   "title": "Public sources and what each one tells you",
+   "minutes": 10,
+   "body": "Prospect research starts with a simple question: what can we responsibly learn from public information about this person's ability to give? The answer is usually more than people expect, and much less than a full picture of anyone's finances. Knowing which source tells you what keeps your estimates honest.\n\nThe most useful public sources, and what they show:\n\n- Property records. County assessor and recorder sites show who owns a property and its assessed value. Real estate listings and sale records show market value. Property is the most widely available wealth signal, but mortgages are not shown, so a large house may carry a large loan.\n- SEC filings. For officers, directors and major shareholders of public companies, the annual proxy statement lists pay and share ownership, and Form 4 reports each purchase or sale of company stock. These are among the most reliable wealth figures you will find.\n- Business news and registries. Founding a company, selling it, taking it public or receiving investment is usually reported. A sale is a liquidity event: the owner suddenly has cash, and often a tax reason to give.\n- Private foundation filings. A family foundation files IRS Form 990-PF every year. It shows total assets, every grant made, typical grant size and the trustees. Candid and ProPublica's Nonprofit Explorer make these easy to search.\n- Donor lists. Annual reports, honor rolls, building plaques and gift announcements show gifts to other organizations, often in ranges. A $100,000 gift to the city museum tells you about both capacity and what the person cares about.\n- Professional information. Job title, employer, board seats and professional licenses come from company sites, news and professional profiles.\n\nSome sources are public but off limits for most organizations. Political contributions are published by the Federal Election Commission, and some researchers use them as a sign of discretionary wealth, but recording someone's party or candidates in a donor file creates risk and adds little. Social media posts, family details, health and anything about children do not belong in a research file at all, even when you can find them.\n\nEach source has a typical error. Property values lag the market. Stock holdings change daily. Donor lists use ranges, so record the bottom of the range. Business values in the news are often rumors. Write down where each number came from so a colleague can check it, and so you can update it later.\n\nFinally, remember what research cannot see: debts, divorce settlements, inheritances not yet received, private investments, and the competing obligations every family has. Two people with identical houses and titles can have very different capacity. That is why the next lessons treat every estimate as a range, and why the qualification visit always matters more than the research file.",
+   "takeaways": [
+    "Property records, SEC filings, business news, 990-PF filings and donor lists are the core public wealth and giving sources.",
+    "Record the source of every figure and use the bottom of any listed range.",
+    "Public does not mean appropriate: leave out political, family, health and social media information."
+   ],
+   "script": "Good prospect research starts with knowing what each public source can tell you. Property records show what someone owns, but not what they owe. SEC filings show stock held by executives and directors, and they're among the most reliable numbers you'll find. Business news tells you about sales and IPOs, which are the best moments to talk about a gift. A family foundation's 990-PF shows its assets and every grant it made. And donor lists in annual reports show what people gave elsewhere, usually as a range, so write down the bottom of it. Some things are public but don't belong in a donor file: political giving, family details, health, anything from social media. And always write down where each number came from. Research is a set of clues, not a bank statement.",
+   "questions": [
+    {
+     "q": "You find that a prospect is listed in a hospital's annual report in the '$100,000 to $249,999' giving range. What should you record?",
+     "choices": [
+      "$249,999, since they might have given the maximum",
+      "$175,000, the middle of the range",
+      "$100,000 to the hospital, with the annual report as the source",
+      "Nothing, because ranges are not precise enough to use"
+     ],
+     "answer": 2,
+     "why": "Use the bottom of a listed range and record the source. It keeps estimates conservative and lets colleagues verify the figure."
+    },
+    {
+     "q": "Which public source is generally the most reliable for the value of stock a corporate executive holds in their own company?",
+     "choices": [
+      "A news profile describing them as wealthy",
+      "SEC proxy statements and Form 4 filings",
+      "Their home's assessed value",
+      "A guess based on their job title"
+     ],
+     "answer": 1,
+     "why": "Companies must report insider holdings and trades to the SEC, which makes these filings among the most dependable wealth figures available."
+    },
+    {
+     "q": "A colleague suggests adding a prospect's recent political contributions and the candidates they supported to the research file. What is the best response?",
+     "choices": [
+      "Add them, since FEC records are public",
+      "Add only the candidates, not the amounts",
+      "Leave them out: they create risk, can feel invasive to the donor, and add little that other sources don't show",
+      "Add them but mark the file confidential"
+     ],
+     "answer": 2,
+     "why": "Being public does not make information appropriate. Partisan details in a donor file create reputational risk and rarely change the strategy."
+    }
+   ]
+  },
+  {
+   "title": "Turning signals into a capacity estimate",
+   "minutes": 11,
+   "body": "Capacity is an estimate of what a person could give over about five years if your organization were among their top priorities. It is always a range, and it is always built from signals. CC's research page uses a small set of rules that are common in prospect research, so you can see exactly where each number comes from and challenge it when you know better.\n\nThe rules, each giving a five-year range:\n\n- Real estate: 5 to 10% of total real estate value. A second home raises the top of the range to 15%, because it signals wealth beyond the primary residence.\n- Public stock holdings: 5 to 10% of the value reported in SEC filings.\n- A business owned or sold: 5 to 10% of its value or sale price.\n- A family foundation: up to 25% of its assets over five years, because foundations must pay out about 5% a year, shared among all their grantees.\n- Giving history: 3 to 10 times the largest known gift, to your organization or anyone else. People make their largest gifts to their top priority, so a $50,000 gift to the museum suggests more is possible for a cause they love.\n- Career alone: a weak guess, used only when nothing better is known. A title tells you little; many senior executives have modest assets and many quiet savers have a lot.\n\nHow the signals combine: the estimate starts from the strongest evidence. The bottom of the range is the highest floor any signal sets, and the top is the highest ceiling. The single estimate sits between them. Career only counts if there is no other signal at all.\n\nA worked example. Dana Whitfield, a fictional prospect, owns a home assessed at $2.4 million and a lake house worth $900,000. SEC filings show $6 million in stock in the company where she is chief financial officer. She is listed at $50,000 to $99,999 in a children's hospital's annual report.\n\n- Real estate: $3.3 million across two properties gives $165,000 to $495,000.\n- Stock: $6 million gives $300,000 to $600,000.\n- Giving: a $50,000 largest known gift gives $150,000 to $500,000.\n\nThe floor is $300,000 (from stock) and the ceiling $600,000. The estimate lands around $400,000, a D rating ($250,000 to $500,000) with high confidence, because three independent signals agree and each has a source.\n\nTwo cautions. First, the estimate is what Dana could give, not what she will give. Inclination decides that, and you learn it in conversation. Second, update the estimate when you learn more. If Dana tells you she is paying for three children's college, or that she just sold a company, the research file should change.",
+   "takeaways": [
+    "Capacity is a five-year range built from signals: real estate, stock, business, foundation, giving history, and career only as a last resort.",
+    "The strongest evidence sets the floor; independent signals that agree raise confidence.",
+    "Capacity is what someone could give. Inclination, learned in conversation, decides what they will give."
+   ],
+   "script": "Capacity is a range for what someone could give over about five years. Each signal gives part of the picture. Real estate: five to ten percent of what they own, more with a second home. Stock from SEC filings and business value: five to ten percent. A family foundation: up to a quarter of its assets over five years. And giving history: three to ten times the largest gift you can find, here or anywhere. The strongest evidence sets the floor. So if stock says three hundred thousand and the house says a hundred and sixty-five, the floor is three hundred. When three independent signals agree and each has a source, confidence is high. Just remember: capacity is what they could give. Whether they will depends on inclination, and you learn that by listening.",
+   "questions": [
+    {
+     "q": "A prospect's only known signal is a $25,000 gift to a local land trust. Using CC's rules, what is a reasonable five-year capacity range?",
+     "choices": [
+      "$25,000 exactly",
+      "$75,000 to $250,000",
+      "$2.5 million",
+      "Nothing can be estimated from a gift elsewhere"
+     ],
+     "answer": 1,
+     "why": "Giving history suggests 3 to 10 times the largest known gift, because people make their biggest gifts to their top priorities."
+    },
+    {
+     "q": "Research shows a $1.5 million home and the title 'Senior Vice President' at a public company, with no SEC filing listing them. How should the title affect the estimate?",
+     "choices": [
+      "It should double the estimate",
+      "It should replace the real estate estimate",
+      "Very little: titles are a weak signal and the real estate is better evidence",
+      "It means the prospect must be rated A"
+     ],
+     "answer": 2,
+     "why": "Titles say little about wealth on their own. When real evidence such as property exists, the career signal is set aside."
+    },
+    {
+     "q": "Two prospects have the same capacity estimate of $500,000. One has given every year for 20 years; the other has never given. What does the capacity estimate tell you about who will make a gift first?",
+     "choices": [
+      "They are equally likely, since capacity is the same",
+      "The non-donor, because they have more unused capacity",
+      "Nothing: capacity shows ability, while inclination, such as loyal giving, shows likelihood",
+      "Whoever has more real estate"
+     ],
+     "answer": 2,
+     "why": "Capacity measures ability. Inclination, shown by loyalty, engagement and conversation, predicts who will actually give."
+    }
+   ]
+  },
+  {
+   "title": "Confirming identity and confidence",
+   "minutes": 9,
+   "body": "The most common research error is not a wrong number. It is the wrong person. There are dozens of people named Robert Chen or Maria Lopez in every large city, and property records, news stories and donor lists do not come with photographs. Before you trust any figure, confirm it belongs to your prospect.\n\nWays to confirm identity:\n\n- Match at least two details you already know, such as city, age, employer, spouse's name or graduation year.\n- Be suspicious of a perfect match on one detail and a mismatch on another. A Robert Chen at the right company but in the wrong state is probably someone else.\n- Check middle initials, suffixes like Jr. and Sr., and previous addresses.\n- When AI or a screening vendor returns a match, look at the source yourself before applying it.\n\nConfidence is how much you would bet on the estimate. CC shows it as None, Low, Medium or High, based on how many independent signals you have and whether they are sourced:\n\n- None: no wealth or giving signals yet.\n- Low: one signal, or career alone.\n- Medium: two independent signals, or three without enough sources.\n- High: three or more independent signals with at least two recorded sources.\n\nIndependent means the signals come from different evidence. A house and a stock filing are independent. Two news stories repeating the same rumored sale price are not.\n\nWhy sources matter: research is shared work. A gift officer, a director and a prospect researcher may all rely on the same file, sometimes years apart. A figure with a link can be checked and updated. A figure without one becomes a rumor that grows each time it is repeated.\n\nLow confidence is not a failure. It tells you what to do next: confirm identity, find a second signal, or simply ask good questions on a visit. A low-confidence estimate should never drive an ask amount on its own.",
+   "takeaways": [
+    "Confirm identity with at least two matching details before using any figure.",
+    "Confidence rises with independent, sourced signals; record at least two sources.",
+    "Low confidence tells you the next research or discovery step. It should never set an ask on its own."
+   ],
+   "script": "The biggest research mistake isn't a wrong number. It's the wrong person. There are a lot of people with the same name, so match at least two things you already know, like city and employer, before you trust any figure. That goes double for anything AI or a screening service finds. Check the source yourself. Confidence is how much you'd bet on the estimate. One signal is low. Two independent signals are medium. Three, with sources written down, is high. And sources matter because research gets reused, sometimes years later. A number with a link can be checked. A number without one turns into a rumor. Low confidence isn't bad. It just tells you what to do next.",
+   "questions": [
+    {
+     "q": "An AI search returns a James Ortega who sold a software company for $40 million. Your prospect James Ortega is a 1994 graduate living in Tucson. The article describes a James Ortega in Boston who founded the company in 2015 after leaving Microsoft. What should you do?",
+     "choices": [
+      "Apply it; the name matches",
+      "Apply it, but lower the amount by half to be safe",
+      "Don't apply it until you can match another detail, such as city, age or education",
+      "Delete the prospect"
+     ],
+     "answer": 2,
+     "why": "One matching detail (the name) and a mismatched one (the city) suggests a different person. Confirm with additional details before using the figure."
+    },
+    {
+     "q": "Which pair of signals counts as independent evidence?",
+     "choices": [
+      "Two news articles quoting the same rumored sale price",
+      "A county property record and an SEC Form 4 filing",
+      "A LinkedIn title and a company website listing the same title",
+      "Two estimates from the same screening vendor a year apart"
+     ],
+     "answer": 1,
+     "why": "A property record and an SEC filing come from different evidence, so they confirm each other. Repeated reports of one fact do not."
+    },
+    {
+     "q": "Your prospect's rating is B with Low confidence, based only on a screening vendor's estimate. Your director wants to ask for $1 million at the first meeting. What is the best response?",
+     "choices": [
+      "Agree; the rating supports it",
+      "Suggest a qualification visit first and look for a second signal before setting an ask",
+      "Ask for $2 million to leave room to negotiate",
+      "Remove the prospect from the portfolio"
+     ],
+     "answer": 1,
+     "why": "A single unconfirmed signal should not set a seven-figure ask. Confirm capacity and learn inclination first."
+    }
+   ]
+  },
+  {
+   "title": "From rating to strategy: choosing the next step",
+   "minutes": 10,
+   "body": "A capacity rating is only useful if it changes what you do next. Combining capacity with inclination tells you which kind of conversation to have, and CC's research page suggests a next step for exactly this reason.\n\nThe four situations:\n\n- High capacity, low inclination: qualification. The money may be there; the connection isn't yet. Book a qualification visit to learn what they care about and whether your organization is among their priorities. Do not ask. Set a limit: if two or three attempts produce nothing, move on.\n- High capacity, some inclination: cultivation. Involve them in something tied to their interests: a tour, a briefing with a faculty member or physician, an advisory role. Test interest in a specific priority before proposing anything.\n- High capacity, strong inclination: prepare the ask. Choose the priority, the amount and the person who should ask. Rehearse it.\n- Modest capacity, strong inclination: steward and upgrade. Thank them well, show impact, invite a leadership annual gift, and consider planned giving. Loyal donors with modest incomes often have significant assets.\n\nSetting the ask range. A common approach is to ask for a share of estimated capacity that reflects inclination: close to the full estimate for a donor whose top priority is clearly your organization, around 60% for strong inclination, and a third or less while interest is still developing. CC suggests an ask on this basis, rounded to an amount people actually ask for. It is a starting point for the strategy conversation with your director, not a rule.\n\nOther signals that change the strategy:\n\n- A family foundation: read its grant history. The gift may come partly from the foundation and partly from the family, on the foundation's calendar.\n- Age 70 or older, or retired: assets often matter more than income. Discuss planned gifts such as bequests, IRA gifts and gift annuities alongside outright gifts.\n- A recent business sale or stock vesting: timing matters. The year of a liquidity event is often the year a donor most needs a charitable deduction.\n\nWrite the strategy down in a sentence: who, what priority, roughly how much, by whom and by when. For example: 'Qualify Dana Whitfield by March; if she shows interest in pediatric research, cultivate with a lab visit and plan a $250,000 to $400,000 ask by fall, made by the dean.' That sentence is what the next person needs when they pick up the file.",
+   "takeaways": [
+    "Capacity plus inclination decides the conversation: qualify, cultivate, ask, or steward and upgrade.",
+    "Ask amounts start from a share of capacity that reflects inclination, then get refined with your director.",
+    "Foundations, age and liquidity events change the vehicle and the timing; write the strategy in one sentence."
+   ],
+   "script": "A rating only matters if it changes what you do. High capacity and low connection? Book a qualification visit, and don't ask. Some connection? Cultivate: get them involved in something they care about. Strong connection and real capacity? Prepare the ask. And loyal donors with modest capacity? Thank them, upgrade them, and think about planned gifts. For the ask amount, start with a share of capacity that matches how close they are to you: most of it for someone whose top priority is your cause, maybe a third while interest is still growing. Then look at the extras: a family foundation, age, or a recent business sale can change how and when they give. Finish by writing the strategy in one sentence: who, for what, about how much, asked by whom, and when.",
+   "questions": [
+    {
+     "q": "Research rates a prospect at $1 million to $2 million in capacity. She has never given, attended one event in 2011, and did not answer two emails. What is the right next step?",
+     "choices": [
+      "Send a proposal for $1 million",
+      "A qualification visit, ideally through a warm introduction, to learn her interests before any ask",
+      "Remove her from the portfolio immediately",
+      "Add her to the annual fund mailing only"
+     ],
+     "answer": 1,
+     "why": "High capacity with little inclination calls for qualification. A warm introduction raises the chance of a meeting, and there is no basis for an ask yet."
+    },
+    {
+     "q": "A donor with an estimated $400,000 capacity has given for 15 years and has told you the scholarship fund is 'the cause closest to my heart.' Roughly what ask range does CC's approach suggest?",
+     "choices": [
+      "About $25,000",
+      "About $100,000",
+      "About $250,000 to $400,000",
+      "$1 million"
+     ],
+     "answer": 2,
+     "why": "With strong inclination toward a specific priority, the ask can approach the full capacity estimate, refined with your director."
+    },
+    {
+     "q": "Research shows a prospect sold his company for $30 million this year. Why does that matter for strategy beyond capacity?",
+     "choices": [
+      "It doesn't; only the capacity number matters",
+      "Timing: the year of a liquidity event is often when a charitable gift is most useful to the donor",
+      "It means he will certainly give",
+      "It means you should wait several years before contacting him"
+     ],
+     "answer": 1,
+     "why": "A sale creates both cash and a large taxable gain, so the same year is often the best window for a significant gift."
+    }
+   ]
+  },
+  {
+   "title": "The qualification visit after research",
+   "minutes": 10,
+   "body": "Research gives you a hypothesis. The qualification visit tests it. The goal of the visit is to learn whether the person has the capacity and the interest for a major gift in the next few years, and to leave with a clear next step or a clear decision to move on.\n\nBefore the visit, read the research file and choose two or three things you most need to learn. For example: is the lake house a sign of wealth or a family property shared by four siblings? Is she still at the company, or about to retire? Which of our priorities fits what she cares about?\n\nDuring the visit, never reveal what you looked up. Saying 'I saw your house sold for $3 million' or 'I noticed you gave $100,000 to the museum' makes a donor feel watched, and it ends trust quickly. Instead, ask open questions that let them tell you:\n\n- 'What's keeping you busy these days?' often brings up work, retirement plans or a recent sale.\n- 'What organizations matter most to you?' reveals other commitments and what they value.\n- 'What do you remember about your time here?' tells you about inclination.\n- 'If you could change one thing in this community, what would it be?' shows where a gift might fit.\n\nListen for capacity signals in their own words: a business sold, children through college, a recent retirement, a foundation they run with their family. Listen equally for inclination: warmth or indifference about your organization, interest in a specific program, curiosity about the campaign.\n\nQualifying out is a good result. Some prospects have less capacity than research suggested, or none of the interest. Saying so, recording why and moving on frees your time for people who will give. A portfolio full of unqualified names is not a pipeline.\n\nAfter the visit, update the record the same day:\n\n- A contact report with what you learned, in neutral, factual language.\n- Corrections to the research file if the visit changed the picture, such as 'the lake house is jointly owned with three siblings.'\n- The stage, the next step and a date.\n\nOn CC, that means updating the prospect so the next move and Your week reflect it, and adjusting research if the capacity estimate changed. The research file and the conversation should always agree.",
+   "takeaways": [
+    "Use research to choose what to learn on the visit, but never reveal what you looked up.",
+    "Open questions let donors tell you about capacity and inclination in their own words.",
+    "Qualifying out is a good result; update the record, research and next step the same day."
+   ],
+   "script": "Research gives you a hunch. The qualification visit tests it. Before you go, pick the two or three things you most need to learn. Then, during the visit, never mention what you looked up. 'I saw your house sold for three million' will end the trust right there. Instead ask open questions. 'What's keeping you busy these days?' 'What organizations matter most to you?' 'What do you remember about your time here?' Let them tell you about the business they sold or the grandkids starting college. And remember, deciding someone isn't a prospect right now is a good result. It frees your time. Afterward, update everything the same day: the contact report, the research if anything changed, and the next step.",
+   "questions": [
+    {
+     "q": "On a qualification visit, which opening best uses what you learned from research?",
+     "choices": [
+      "'I noticed you gave $100,000 to the art museum last year. Would you do the same for us?'",
+      "'Our research shows your capacity is about $500,000.'",
+      "'What organizations in town matter most to you these days?'",
+      "'Your house must be worth a lot. How long have you lived there?'"
+     ],
+     "answer": 2,
+     "why": "An open question invites the donor to share their priorities without revealing that you researched them."
+    },
+    {
+     "q": "After two visits, you learn the prospect's wealth is mostly tied up in a family farm shared with siblings, and she has little interest in your organization's priorities. What should you do?",
+     "choices": [
+      "Keep visiting every quarter in case she changes her mind",
+      "Qualify her out, record why in neutral language, and update the research file",
+      "Ask for a gift of the farm",
+      "Delete all notes about her"
+     ],
+     "answer": 1,
+     "why": "Disqualifying with a clear, factual record is a good outcome. It keeps the portfolio focused and helps the next person who looks at the file."
+    },
+    {
+     "q": "Which contact report sentence is written appropriately?",
+     "choices": [
+      "'She seemed stressed; I think her marriage is in trouble.'",
+      "'Mentioned she retired from the firm in June and is interested in nursing scholarships.'",
+      "'Obviously very rich. Push hard next time.'",
+      "'Her son has health problems, so money may be tight.'"
+     ],
+     "answer": 1,
+     "why": "Factual, relevant and neutral. Speculation, personal judgments and health or family details do not belong in contact reports."
+    }
+   ]
+  },
+  {
+   "title": "Using AI research responsibly",
+   "minutes": 9,
+   "body": "AI tools can now search public sources, read filings and summarize what they find in a minute or two. That saves hours, and it also makes some old mistakes faster and easier to make. Using AI well means treating it as a fast research assistant whose work you check, not as an authority.\n\nWhat AI does well:\n\n- Finding the public sources worth reading: property records, SEC filings, foundation 990-PFs, donor lists and news.\n- Pulling figures and dates out of long documents.\n- Summarizing a career or philanthropic history in plain language.\n\nWhere AI goes wrong:\n\n- The wrong person. AI is very good at finding someone with your prospect's name. It is less reliable at telling whether it is the same person. Check the identity confidence and the details it used to match.\n- Confident errors. AI can state a figure that no source supports, or misread a range. On CC, only links the search actually returned are kept as sources, and you should still open them before applying.\n- Over-collection. AI may surface personal details that are public but inappropriate. CC's research instructions tell the AI to leave out health, religion, family matters, politics and anything about children, and you should never add them back.\n\nA simple routine for AI research on CC:\n\n- Add any details that help identify the right person, such as city, employer or class year.\n- Run the search and read the identity note first. If identity is low, stop and add details.\n- Open at least two of the source links and confirm the key figures.\n- Apply the suggestions only if they hold up, then adjust anything that's off by hand.\n- Look at the rating, confidence and next step, and decide what you will actually do.\n\nPrivacy and trust. Donors increasingly know that organizations research them, and in many places they can ask to see what you hold. Keep research to what you would be comfortable showing them, store it only in your organization's systems, and never paste donor information into consumer AI tools that may keep or train on it. CC logs who views and changes research so your organization can show it handles donor information carefully.\n\nAI makes research faster, not more certain. The judgment about whether a figure is right, and what to do with it, stays with you.",
+   "takeaways": [
+    "Treat AI as a fast research assistant: check identity first and open the sources before applying anything.",
+    "AI can find the wrong person or state unsupported figures; only sourced, confirmed facts belong in the file.",
+    "Keep research to what you'd show the donor, and never paste donor data into consumer AI tools."
+   ],
+   "script": "AI can search public sources and summarize what it finds in a minute or two. That's a big help, as long as you check its work. The most common problem is the wrong person: AI is great at finding someone with your prospect's name, and not as good at knowing it's the same person. So read the identity note first. If it's low, add details like city or employer and try again. Then open at least two of the source links before you apply anything. AI can also find things that are public but inappropriate, like health or family matters. Those never go in the file. And never paste donor information into a consumer AI tool. AI makes research faster. It doesn't make it certain. The judgment is still yours.",
+   "questions": [
+    {
+     "q": "AI research returns a strong wealth profile with identity confidence 'low.' What should you do first?",
+     "choices": [
+      "Apply the suggestions and lower the estimate slightly",
+      "Add identifying details such as employer, city or class year and search again, or confirm identity yourself",
+      "Ignore the identity note; the figures look reasonable",
+      "Send the profile to the donor to confirm"
+     ],
+     "answer": 1,
+     "why": "Low identity confidence means the figures may belong to someone else. Confirm the person before using anything."
+    },
+    {
+     "q": "A colleague pastes a list of major donors, with giving histories, into a free consumer chatbot to get ideas for asks. What is the main problem?",
+     "choices": [
+      "Chatbots are bad at math",
+      "Donor information may be stored or used outside your organization's control, which breaks donor trust and possibly policy",
+      "The list is probably too long",
+      "Nothing, if the chatbot is popular"
+     ],
+     "answer": 1,
+     "why": "Donor data belongs in systems your organization controls. Consumer tools may keep or train on what you paste."
+    },
+    {
+     "q": "Which item from an AI research summary should never be applied to a donor record, even if it is accurate and public?",
+     "choices": [
+      "Serves on the board of the regional food bank",
+      "Sold her accounting firm in 2024",
+      "Recently completed treatment for cancer, according to a blog post",
+      "Listed as a $25,000+ donor to the symphony"
+     ],
+     "answer": 2,
+     "why": "Health information does not belong in donor research, however it was found. The other items are appropriate professional and philanthropic information."
+    }
+   ]
+  }
+ ]
+}

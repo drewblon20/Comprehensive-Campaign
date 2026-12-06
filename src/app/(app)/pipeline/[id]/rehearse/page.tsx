@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { seesAllProspects } from "@/lib/permissions";
+import { isStaff, seesAllProspects } from "@/lib/permissions";
 import { todayUTC, formatDate } from "@/lib/dates";
 import { moneyFull, STAGE_LABEL } from "@/lib/format";
 import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
@@ -83,6 +83,7 @@ export default async function Rehearse({ params }: { params: Promise<{ id: strin
             <h2 id="facts" className="sech">What you know</h2>
             <dl className="prepdl">{facts.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
             {p.notes && <p style={{ marginTop: 12 }}>{p.notes}</p>}
+            {isStaff(s.role) && <p className="small" style={{ marginTop: 12 }}><Link href={`/pipeline/${p.id}/research`}>Research {p.name}&rsquo;s capacity</Link> to check the ask amount.</p>}
           </aside>
         </div>
       </div>

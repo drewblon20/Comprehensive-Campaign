@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { ACADEMY_LESSONS, MODULES } from "@/lib/academy";
 import { SCENARIOS, VEHICLES } from "@/lib/guides";
 import { PilotForm } from "@/components/PilotForm";
+import { pausedFeatures } from "@/lib/settings";
 
 const STEPS: { k: string; t: string; d: string }[] = [
   { k: "train", t: "Learn", d: `CC Academy: ${MODULES.length} modules and ${ACADEMY_LESSONS} eight-minute lessons, from discovery visits and gift planning to leading a campaign, each ending with a knowledge check built on real situations.` },
@@ -12,11 +13,11 @@ const STEPS: { k: string; t: string; d: string }[] = [
   { k: "chart", t: "Measure", d: "Managers assign modules with due dates and see each person's readiness: lessons, knowledge-check accuracy and practice scores over time." },
 ];
 
-const ALSO: { k: string; t: string; d: string }[] = [
+const ALSO: { k: string; f?: string; t: string; d: string }[] = [
   { k: "pipe", t: "Donors", d: "A pipeline and gift tracking that import from your CRM's spreadsheet export, with an AI strategist that drafts the next move for each prospect." },
   { k: "feed", t: "Feed and community", d: "Philanthropy news from across the sector and discussions with advancement professionals at other organizations." },
   { k: "live", t: "Live sessions", d: "Live trainings and conversations with experienced leaders, on a shared calendar." },
-  { k: "news", t: "Jobs", d: "Hundreds of current fundraising openings, filtered by area, level, sector and state." },
+  { k: "news", f: "JOBS", t: "Jobs", d: "Hundreds of current fundraising openings, filtered by area, level, sector and state." },
   { k: "page", t: "Campaign site", d: "A public page for donors with your progress, stories and podcast episodes." },
   { k: "chart2", t: "Gift range chart", d: "Built from your goal and filled in as gifts arrive, so everyone sees which gifts the campaign still needs." },
 ];
@@ -39,6 +40,7 @@ function Icon({ k }: { k: string }) {
 
 export default async function Home() {
   if (await getSession()) redirect("/dashboard");
+  const paused: string[] = await pausedFeatures();
   return (
     <>
       <header className="top landhero">
@@ -106,7 +108,7 @@ export default async function Home() {
           <div className="wrap">
             <h2 className="sechead">Also included</h2>
             <div className="features">
-              {ALSO.map((f) => (
+              {ALSO.filter((f) => !f.f || !paused.includes(f.f)).map((f) => (
                 <div key={f.k} className="feature">
                   <span className="ficon"><Icon k={f.k} /></span>
                   <h3>{f.t}</h3>
@@ -131,7 +133,7 @@ export default async function Home() {
           </div>
         </section>
       </main>
-      <footer className="foot"><div className="wrap hrow"><Logo size={20} /><span>© {new Date().getFullYear()} The Comprehensive Campaign</span></div></footer>
+      <footer className="foot"><div className="wrap hrow"><Logo size={20} /><span>© {new Date().getFullYear()} The Comprehensive Campaign · <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/security">Security</Link></span></div></footer>
     </>
   );
 }

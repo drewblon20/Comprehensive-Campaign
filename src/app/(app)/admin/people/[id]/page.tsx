@@ -8,6 +8,8 @@ import { tierName } from "@/lib/hierarchy";
 import { duration } from "@/lib/usage";
 import { secondsByDay, secondsBySection, secondsByUser } from "@/lib/usage-data";
 import { setSuperAdmin } from "../../../../admin-actions";
+import { adminResetLink } from "../../../../account-actions";
+import { ActionForm } from "@/components/ActionForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { DayBars, SectionBars } from "@/components/UsageCharts";
 import { LocalTime } from "@/components/LocalTime";
@@ -72,6 +74,11 @@ export default async function AdminPerson({ params }: { params: Promise<{ id: st
                 </dl>
               ))}
               <p className="small muted">{threads} discussions · {replies} replies · {comments} comments · {shares} shared posts · {lessons} lessons done · {regs} event registrations</p>
+            </section>
+            <section className="panel" aria-labelledby="pw">
+              <h2 id="pw" className="sech">Password</h2>
+              <p className="small muted">Make a one-time link for {u.name} to choose a new password (works for 24 hours). Useful when email isn&rsquo;t reaching them.</p>
+              <ActionForm action={adminResetLink} submitLabel="Make a reset link"><input type="hidden" name="userId" value={u.id} /></ActionForm>
             </section>
             <section className="panel" aria-labelledby="sa">
               <h2 id="sa" className="sech">CC admin access</h2>

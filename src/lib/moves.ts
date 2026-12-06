@@ -108,6 +108,8 @@ export function weekMoves(x: {
   nextLive: { title: string; when: string; href: string; registered: boolean } | null;
   question: { title: string; href: string; answers: number } | null;
   teamOverdue?: number;
+  /** A new prospect with no capacity research yet (staff only). */
+  toResearch?: { id: string; name: string } | null;
 }): Move[] {
   const out: Move[] = [];
   for (const o of x.overdue.slice(0, 2)) out.push({ key: "o" + o.href, kind: "learn", title: `Overdue: ${o.title}`, detail: "Assigned by your manager. Finishing it lifts your readiness.", href: o.href, cta: "Continue", urgent: true });
@@ -127,6 +129,7 @@ export function weekMoves(x: {
       secondary: x.simulator ? { href: `/pipeline/${p.id}/rehearse`, cta: "Rehearse" } : undefined,
     });
   }
+  if (x.toResearch) out.push({ key: "r" + x.toResearch.id, kind: "donor", title: `Research ${x.toResearch.name} before a first visit`, detail: "Estimate capacity from public sources and get the right next step.", href: `/pipeline/${x.toResearch.id}/research`, cta: "Research" });
   for (const a of x.assigned.slice(0, 1)) out.push({ key: "a" + a.href, kind: "learn", title: a.title, detail: `Assigned, due ${a.due.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}.`, href: a.href, cta: "Start" });
   if (x.simulator && (!x.lastPractice || x.today.getTime() - x.lastPractice.getTime() > 7 * DAY))
     out.push({ key: "sim", kind: "practice", title: "Run a practice meeting", detail: x.lastPractice ? "It's been more than a week. Ten minutes keeps your asks sharp." : "Meet a realistic donor, make the ask and get a scored debrief.", href: "/simulator", cta: "Practice" });

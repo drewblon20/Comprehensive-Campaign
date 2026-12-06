@@ -34,7 +34,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       ),
     },
     { label: "Jobs", tabs: tabs(on("JOBS") && { href: "/jobs", label: "Jobs" }) },
-    { label: "Team", tabs: tabs({ href: "/team", label: "Your team" }, (canManageTeam(s.role) || canSeeTeamActivity(s)) && { href: "/team/readiness", label: "Readiness" }, on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" }) },
+    { label: "Team", tabs: tabs({ href: "/team", label: "Your team" }, (canManageTeam(s.role) || canSeeTeamActivity(s)) && { href: "/team/readiness", label: "Readiness" }, (canManageTeam(s.role) || canSeeTeamActivity(s)) && { href: "/team/results", label: "Results" }, on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" }) },
     { label: "Campaign site", tabs: tabs({ href: "/site", label: "Public page" }, on("NEWS") && { href: "/news", label: "Stories" }, { href: "/podcast", label: "Podcast" }) },
     { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }) },
   ].filter((x) => x.tabs.length);
