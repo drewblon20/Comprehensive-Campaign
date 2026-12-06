@@ -17,9 +17,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const tabs = (...t: (Tab | false)[]) => t.filter(Boolean) as Tab[];
   // Eight sections; each section's own tabs appear underneath when it's open.
   const sections = [
-    { label: "Overview", tabs: tabs({ href: "/dashboard", label: "Overview" }) },
+    { label: "Your week", tabs: tabs({ href: "/dashboard", label: "Your week" }) },
     { label: "Feed", tabs: tabs({ href: "/feed", label: "News and posts" }, on("COMMUNITY") && { href: "/community", label: "Community discussions" }) },
-    { label: seesAllProspects(s) ? "Donors" : "My prospects", tabs: tabs(on("PIPELINE") && { href: "/pipeline", label: seesAllProspects(s) ? "Pipeline" : "My prospects" }, staff && on("GIFTS") && { href: "/gifts", label: "Gifts" }, on("STRATEGIST") && staff && { href: "/strategy", label: "AI strategist" }) },
+    { label: seesAllProspects(s) ? "Donors" : "My prospects", tabs: tabs(on("PIPELINE") && { href: "/pipeline", label: seesAllProspects(s) ? "Pipeline" : "My prospects" }, staff && { href: "/campaign", label: "Campaign progress" }, staff && on("GIFTS") && { href: "/gifts", label: "Gifts" }, on("STRATEGIST") && staff && { href: "/strategy", label: "AI strategist" }) },
     {
       label: "Learn and Connect",
       tabs: tabs(
@@ -27,14 +27,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         on("ACADEMY") && { href: "/learn/vehicles", label: "Giving vehicles" },
         on("ACADEMY") && { href: "/learn/scenarios", label: "Scenarios" },
         on("SIMULATOR") && { href: "/simulator", label: "Donor simulator" },
-        on("TRAINING") && { href: "/training", label: "Team courses" },
+        { href: "/learn/videos", label: "Video trainings" },
         on("LIVE") && { href: "/live", label: "Live calendar" },
         on("LIVE") && { href: "/meet", label: "Conversations" },
+        { href: "/directory", label: "Peer directory" },
       ),
     },
     { label: "Jobs", tabs: tabs(on("JOBS") && { href: "/jobs", label: "Jobs" }) },
-    { label: "Team", tabs: tabs({ href: "/team", label: "Org chart" }, (canManageTeam(s.role) || canSeeTeamActivity(s)) && { href: "/team/readiness", label: "Readiness" }, on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" }, { href: "/directory", label: "Directory" }, { href: "/roles", label: "Roles guide" }) },
-    { label: "Campaign site", tabs: tabs(on("NEWS") && { href: "/news", label: "Stories" }, { href: "/podcast", label: "Podcast" }) },
+    { label: "Team", tabs: tabs({ href: "/team", label: "Your team" }, (canManageTeam(s.role) || canSeeTeamActivity(s)) && { href: "/team/readiness", label: "Readiness" }, on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" }) },
+    { label: "Campaign site", tabs: tabs({ href: "/site", label: "Public page" }, on("NEWS") && { href: "/news", label: "Stories" }, { href: "/podcast", label: "Podcast" }) },
     { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }) },
   ].filter((x) => x.tabs.length);
   return (

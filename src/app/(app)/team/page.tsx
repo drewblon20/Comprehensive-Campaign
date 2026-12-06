@@ -45,12 +45,12 @@ export default async function Team() {
       <div className="wrap">
         <div className="vh">
           <div>
-            <h1>Team</h1>
+            <h1>Your team</h1>
             <p className="muted">
-              Everyone on {s.org.name} and who they report to. Click a name to see their details. {org.rosterPublic ? <>Your roster is <b>public</b>: other organizations can see it in the <Link href="/directory">directory</Link>.</> : <>Your roster is private to your team.</>}
+              Everyone at {s.org.name}, who they report to and their advancement tier. Click a name for details.{admin ? " Below the chart you invite people, approve tiers and set reporting lines." : ""} {org.rosterPublic ? <>Your roster is <b>public</b>: other organizations can see it in the <Link href="/directory">directory</Link>.</> : <>Your roster is private to your team.</>}
             </p>
           </div>
-          <Link href="/directory" className="btn ghost">Nonprofit directory</Link>
+          <Link href="/roles" className="btn ghost">What the eight tiers mean</Link>
         </div>
 
         <OrgChart members={chart} />

@@ -1,5 +1,7 @@
 "use server";
 
+import { SITE_SECTIONS } from "@/lib/site";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -288,12 +290,14 @@ export async function toggleLesson(fd: FormData) {
 
 export async function savePublicPage(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireSession(canManageTeam);
-  const r = parse(z.object({ slug: z.string().trim().toLowerCase(), tagline: text(240) }), fd);
+  const r = parse(z.object({ slug: z.string().trim().toLowerCase(), tagline: text(240), giveUrl: text(500), caseStatement: text(4000) }), fd);
   if ("error" in r) return r;
   if (!SLUG_RE.test(r.data.slug)) return { error: "Use 3 to 48 lowercase letters, numbers and dashes for the web address." };
+  if (r.data.giveUrl && !/^https:\/\/\S+$/i.test(r.data.giveUrl)) return { error: "The giving page link must start with https://" };
   const taken = await db.organization.findFirst({ where: { slug: r.data.slug, NOT: { id: s.org.id } } });
   if (taken) return { error: "That web address is taken. Try another." };
-  await db.organization.update({ where: { id: s.org.id }, data: { slug: r.data.slug, tagline: r.data.tagline } });
+  const siteHidden = SITE_SECTIONS.map(([k]) => k).filter((k) => fd.get(`show_${k}`) !== "on");
+  await db.organization.update({ where: { id: s.org.id }, data: { slug: r.data.slug, tagline: r.data.tagline, giveUrl: r.data.giveUrl, caseStatement: r.data.caseStatement, siteHidden } });
   revalidatePath("/", "layout");
   return { ok: "Public page updated." };
 }

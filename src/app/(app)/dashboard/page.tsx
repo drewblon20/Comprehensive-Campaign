@@ -1,122 +1,189 @@
 import Link from "next/link";
 import { requireSession } from "@/lib/auth";
+import { db } from "@/lib/db";
 import { FEATURE_LABEL } from "@/lib/features";
 import { loadCampaign } from "@/lib/data";
-import { byPriority, bySource, giftBands, insights, pct, sum, totals } from "@/lib/campaign";
-import { formatDate, todayUTC } from "@/lib/dates";
+import { totals } from "@/lib/campaign";
+import { todayUTC } from "@/lib/dates";
 import { money } from "@/lib/format";
-import { canEditCampaignData } from "@/lib/permissions";
+import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
+import { canManageTeam, canSeeTeamActivity, seesAllProspects, isStaff } from "@/lib/permissions";
+import { readiness } from "@/lib/readiness";
+import { weekMoves, type Move } from "@/lib/moves";
+import { dayKey } from "@/lib/community";
+import { ensurePrompts } from "@/lib/wire";
+import { LocalTime } from "@/components/LocalTime";
 
-export const metadata = { title: "Overview" };
+export const metadata = { title: "Your week" };
 
-export default async function Dashboard({ searchParams }: { searchParams: Promise<{ off?: string }> }) {
+const DAY = 86_400_000;
+const KIND_LABEL: Record<Move["kind"], string> = { learn: "Learn", donor: "Donor", practice: "Practice", live: "Live", community: "Community", team: "Team" };
+
+function Ring({ value }: { value: number }) {
+  const r = 52, c = 2 * Math.PI * r;
+  return (
+    <svg viewBox="0 0 120 120" className="ring" role="img" aria-label={`Readiness ${value} out of 100`}>
+      <circle cx="60" cy="60" r={r} className="ring-bg" />
+      <circle cx="60" cy="60" r={r} className="ring-fg" strokeDasharray={`${(value / 100) * c} ${c}`} transform="rotate(-90 60 60)" />
+      <text x="60" y="58" textAnchor="middle" className="ring-n">{value}</text>
+      <text x="60" y="78" textAnchor="middle" className="ring-l">readiness</text>
+    </svg>
+  );
+}
+
+export default async function Overview({ searchParams }: { searchParams: Promise<{ off?: string }> }) {
   const s = await requireSession();
   const { off } = await searchParams;
   const offLabel = off && off in FEATURE_LABEL ? FEATURE_LABEL[off as keyof typeof FEATURE_LABEL] : null;
-  const c = await loadCampaign(s.org.id);
+  const on = (f: (typeof s.org.features)[number]) => s.org.features.includes(f);
   const today = todayUTC();
+  const now = new Date();
+  const weekAgo = new Date(now.getTime() - 7 * DAY);
+  await ensurePrompts();
+  const academyOrg = on("ACADEMY") ? await ensureAcademy() : null;
+
+  const [c, modules, completions, sims, assignments, events, question, teamAssignments] = await Promise.all([
+    loadCampaign(s.org.id),
+    academyOrg ? db.course.findMany({ where: { orgId: academyOrg, sort: { gte: ACADEMY_SORT } }, orderBy: { sort: "asc" }, select: { title: true, sort: true, lessons: { orderBy: { sort: "asc" }, select: { id: true, title: true } } } }) : Promise.resolve([]),
+    db.lessonCompletion.findMany({ where: { userId: s.user.id }, select: { lessonId: true, score: true, total: true, createdAt: true } }),
+    db.simSession.findMany({ where: { userId: s.user.id }, orderBy: { createdAt: "asc" }, select: { score: true, createdAt: true, persona: true } }),
+    db.assignment.findMany({ where: { orgId: s.org.id, OR: [{ userId: s.user.id }, { userId: null }] }, orderBy: { dueDate: "asc" }, include: { course: { select: { title: true, lessons: { orderBy: { sort: "asc" }, select: { id: true } } } } } }),
+    on("LIVE") ? db.liveEvent.findMany({ where: { startsAt: { gte: now }, status: "SCHEDULED", OR: [{ orgId: s.org.id }, { org: { isPlatform: true }, access: "PUBLIC" }] }, orderBy: { startsAt: "asc" }, take: 1, include: { registrations: { where: { userId: s.user.id }, select: { userId: true } } } }) : Promise.resolve([]),
+    on("COMMUNITY") ? db.thread.findUnique({ where: { promptDate: dayKey(now) }, select: { id: true, title: true, replyCount: true } }) : Promise.resolve(null),
+    canManageTeam(s.role) || canSeeTeamActivity(s) ? db.assignment.findMany({ where: { orgId: s.org.id, dueDate: { lt: today } }, include: { course: { select: { lessons: { select: { id: true } } } } } }) : Promise.resolve([]),
+  ]);
+
+  // Personal readiness, same measure managers see.
+  const done = new Set(completions.map((x) => x.lessonId));
+  const academyIds = new Set(modules.flatMap((m) => m.lessons.map((l) => l.id)));
+  const lessonsDone = [...done].filter((id) => academyIds.has(id)).length;
+  const quiz = completions.filter((x) => academyIds.has(x.lessonId) && x.total);
+  const scores = sims.filter((x) => x.score !== null).map((x) => x.score!);
+  let assignedDone = 0, assignedTotal = 0;
+  const overdue: { title: string; href: string }[] = [];
+  const openAssigned: { title: string; href: string; due: Date }[] = [];
+  for (const a of assignments) {
+    const ls = a.course.lessons.map((l) => l.id);
+    const d = ls.filter((id) => done.has(id)).length;
+    assignedDone += d;
+    assignedTotal += ls.length;
+    const next = ls.find((id) => !done.has(id));
+    if (!next) continue;
+    if (a.dueDate < today) overdue.push({ title: a.course.title, href: `/learn/${next}` });
+    else openAssigned.push({ title: a.course.title, href: `/learn/${next}`, due: a.dueDate });
+  }
+  const r = readiness({ lessonsDone, lessonsTotal: academyIds.size, right: quiz.reduce((n, x) => n + (x.score ?? 0), 0), asked: quiz.reduce((n, x) => n + (x.total ?? 0), 0), simScores: scores, assignedDone, assignedTotal, overdue: overdue.length });
+
+  // Next Academy lesson.
+  let nextLesson: { title: string; module: string; href: string } | null = null;
+  for (const m of modules) {
+    const l = m.lessons.find((x) => !done.has(x.id));
+    if (l) { nextLesson = { title: l.title, module: `Module ${m.sort - ACADEMY_SORT}: ${m.title}`, href: `/learn/${l.id}` }; break; }
+  }
+
+  // My prospects (or everyone's for leaders with no portfolio of their own).
+  const rehearsed = new Set(sims.map((x) => (x.persona as { prospectId?: string })?.prospectId).filter(Boolean));
+  const mine = c.prospects.filter((p) => p.ownerId === s.user.id);
+  const pool = on("PIPELINE") ? (mine.length || !seesAllProspects(s) ? mine : c.prospects) : [];
+  const prio = new Map(c.priorities.map((p) => [p.id, p.name]));
+  const prospects = pool.map((p) => ({ ...p, ask: Number(p.ask), capacity: p.capacity === null ? null : Number(p.capacity), lifetimeGiving: Number(p.lifetimeGiving), largestGift: Number(p.largestGift), priority: p.priorityId ? prio.get(p.priorityId) ?? null : null, rehearsed: rehearsed.has(p.id) }));
+
+  const ev = events[0];
+  // Past-due assignments someone on the team hasn't finished.
+  let teamOverdue = 0;
+  if (teamAssignments.length) {
+    const memberIds = (await db.membership.findMany({ where: { orgId: s.org.id }, select: { userId: true } })).map((m) => m.userId);
+    for (const a of teamAssignments) {
+      const people = a.userId ? [a.userId] : memberIds;
+      const ls = a.course.lessons.map((l) => l.id);
+      const n = await db.lessonCompletion.count({ where: { userId: { in: people }, lessonId: { in: ls } } });
+      if (n < people.length * ls.length) teamOverdue++;
+    }
+  }
+  const moves = weekMoves({
+    today,
+    overdue,
+    assigned: openAssigned,
+    nextLesson: on("ACADEMY") ? nextLesson : null,
+    prospects,
+    lastPractice: sims.length ? sims[sims.length - 1].createdAt : null,
+    simulator: on("SIMULATOR"),
+    nextLive: ev ? { title: ev.title, when: ev.startsAt.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET", href: `/live/e/${ev.id}`, registered: ev.registrations.length > 0 } : null,
+    question: question ? { title: question.title, href: `/community/t/${question.id}`, answers: question.replyCount } : null,
+    teamOverdue,
+  });
+
+  // Momentum this week.
+  const lessonsWeek = completions.filter((x) => x.createdAt >= weekAgo).length;
+  const practiceWeek = sims.filter((x) => x.createdAt >= weekAgo).length;
+  const contactsWeek = mine.filter((p) => p.lastContact && p.lastContact >= new Date(today.getTime() - 7 * DAY)).length;
   const t = totals(c.goal, c.startDate, c.endDate, today, c.gifts);
-  const bands = giftBands(c.goal, c.gifts, c.prospects);
-  const prios = byPriority(c.priorities, c.gifts);
-  const sources = bySource(c.gifts);
-  const ins = insights({ totals: t, bands, prospects: c.prospects, priorities: prios, gifts: c.gifts, today });
-  const top = sum(bands.map((b) => b.min * b.count));
-  const smallest = bands[bands.length - 1]?.min ?? 0;
-  const small = sum(c.gifts.filter((g) => g.giftCount > 1 || g.amount < smallest).map((g) => g.amount));
-  const maxSource = sources[0]?.amount ?? 1;
-  const staff = canEditCampaignData(s.role);
+  const first = s.user.name.replace(/^(Dr\.|Mr\.|Ms\.|Mrs\.)\s+/, "").split(" ")[0];
+  const greet = now.getUTCHours() < 16 ? "Good morning" : now.getUTCHours() < 22 ? "Good afternoon" : "Good evening";
 
   return (
     <>
       {offLabel && (
         <div className="banner" role="status"><div className="wrap"><span>{offLabel} isn&rsquo;t turned on for {s.org.name}. Contact The Comprehensive Campaign to add it.</span></div></div>
       )}
-      <section className="band top" aria-label="Campaign progress">
-        <div className="wrap">
-          <h1>{c.name}</h1>
-          <p className="muted">{formatDate(c.startDate)} to {formatDate(c.endDate)}</p>
-          <div className="hero">
-            <div className="big">
-              <strong>{money(t.committed)}</strong>
-              <span>committed toward <b>{money(t.goal)}</b></span>
-            </div>
-            <div className="facts">
-              <div><b>{Math.round(t.pctOfGoal)}%</b><span>of goal</span></div>
-              <div><b>{money(Math.max(0, t.goal - t.committed))}</b><span>to go</span></div>
-              <div><b>{t.daysLeft.toLocaleString("en-US")}</b><span>days left</span></div>
+      <section className="band top weektop" aria-label="Your week">
+        <div className="wrap weekhead">
+          <div>
+            <p className="kicker">Your week · <LocalTime iso={now.toISOString()} withTime={false} /></p>
+            <h1>{greet}, {first}.</h1>
+            <p className="lede">{moves.length ? `Here ${moves.length === 1 ? "is the one thing" : `are the ${moves.length} things`} most worth your time this week, from your learning, your donors and your team.` : "You're all caught up. Pick something to learn or practice below."}</p>
+            <div className="momentum" aria-label="This week">
+              <div><b>{lessonsWeek}</b><span>lessons this week</span></div>
+              <div><b>{practiceWeek}</b><span>practice meetings</span></div>
+              {on("PIPELINE") && <div><b>{contactsWeek}</b><span>donors contacted</span></div>}
+              {r.growth !== null && <div><b className={r.growth >= 0 ? "up" : "down"}>{r.growth >= 0 ? "+" : ""}{r.growth}</b><span>practice score since you started</span></div>}
             </div>
           </div>
-          <div className="meter" role="img" aria-label={`${Math.round(t.pctOfGoal)}% of goal committed, ${Math.round(t.timePct)}% of campaign time elapsed`}>
-            <div className="fill" style={{ width: `${t.pctOfGoal}%` }} />
-            <div className="tick" style={{ left: `calc(${t.timePct.toFixed(1)}% - 1px)` }}><span>Time elapsed</span></div>
-          </div>
+          <Link href={on("ACADEMY") ? "/learn" : "/simulator"} className="ringlink" aria-label="Your readiness: see how to raise it">
+            <Ring value={r.score} />
+            <span className="small">{r.band}. Learning {r.learning}% · checks {r.accuracy ?? "–"}{r.accuracy !== null ? "%" : ""} · practice {r.practice ?? "–"}</span>
+          </Link>
         </div>
       </section>
       <main className="band">
-        <div className="wrap stackgap">
-          {c.gifts.length === 0 && staff && (
-            <div className="msg ok">
-              <p>
-                Your gift chart is ready. <Link href="/gifts/new">Record your first gift</Link> or <Link href="/pipeline/new">add a prospect</Link> to see it fill in.
-              </p>
-            </div>
-          )}
-          <div className="grid2">
-            <div className="panel">
-              <div className="ph">
-                <h2>Gift range chart</h2>
-                <p className="muted small">{sum(bands.map((b) => b.count))} gifts of {money(smallest)} or more make up {Math.round(pct(top, c.goal))}% of the goal</p>
-              </div>
-              <div className="gr hd"><span>Gift level</span><span className="sq">Gifts</span><span className="num">Secured</span><span className="num">Prospects</span></div>
-              {bands.map((b) => (
-                <div className="gr" key={b.min}>
-                  <div className="lv"><b>{money(b.min)}+</b><small>{b.count} gift{b.count > 1 ? "s" : ""} · {money(b.min * b.count)}</small></div>
-                  <div className="sq" aria-label={`${b.secured} of ${b.count} gifts secured`}>
-                    {Array.from({ length: Math.max(b.count, b.secured) }, (_, k) => <i key={k} className={k < b.secured ? (k < b.count ? "on" : "x") : ""} />)}
-                  </div>
-                  <div className="num"><b>{b.secured}</b> of {b.count}</div>
-                  <div className={"num" + (b.secured < b.count && b.prospects < (b.count - b.secured) * 3 ? " low" : "")}>{b.prospects} / {b.prospectsNeeded}</div>
-                </div>
-              ))}
-              <div className="gr">
-                <div className="lv"><b>Under {money(smallest)}</b><small>Many gifts · {money(Math.max(0, c.goal - top))}</small></div>
-                <div className="row" style={{ margin: 0 }}><div className="bar"><span className="a" style={{ width: `${pct(small, c.goal - top)}%` }} /></div></div>
-                <div className="num"><b>{money(small)}</b></div>
-                <div />
-              </div>
-              <div className="legend">
-                <span><i className="on" />Gift secured</span><span><i />Gift still needed</span>
-                <span>Prospects: open prospects at that level, against the 3 to 4 per gift most campaigns need</span>
-              </div>
-            </div>
-            <div className="side">
-              <div className="panel">
-                <h2>Campaign priorities</h2>
-                {prios.map((p) => (
-                  <div className="row" key={p.id}>
-                    <span>{p.name}</span>
-                    <b>{money(p.raised)} <span className="muted">/ {money(p.goal)}</span></b>
-                    <div className="bar"><span style={{ width: `${p.pct}%` }} /></div>
-                  </div>
+        <div className="wrap grid2">
+          <section aria-labelledby="moves">
+            <h2 id="moves" className="sech">Your next moves</h2>
+            {moves.length ? (
+              <ol className="moves">
+                {moves.map((m) => (
+                  <li key={m.key} className={`move k-${m.kind}${m.urgent ? " urgent" : ""}`}>
+                    <span className="mkind">{KIND_LABEL[m.kind]}</span>
+                    <div className="mbody"><b>{m.title}</b><span className="muted small">{m.detail}</span></div>
+                    <div className="mact">
+                      {m.secondary && <Link href={m.secondary.href} className="btn sm">{m.secondary.cta}</Link>}
+                      <Link href={m.href} className={m.secondary ? "btn ghost sm" : "btn sm"}>{m.cta}</Link>
+                    </div>
+                  </li>
                 ))}
-              </div>
-              <div className="panel">
-                <h2>Where the money comes from</h2>
-                {sources.length ? sources.map((x) => (
-                  <div className="row" key={x.source}>
-                    <span>{x.source}</span><b>{money(x.amount)}</b>
-                    <div className="bar"><span className={x.source === "Podcast" ? "a" : ""} style={{ width: `${pct(x.amount, maxSource)}%` }} /></div>
-                  </div>
-                )) : <p className="muted" style={{ marginTop: 10 }}>No gifts yet.</p>}
-              </div>
-            </div>
-          </div>
-          <div className="panel">
-            <div className="ph"><h2>Campaign coach</h2></div>
-            <ul className="ins">
-              {ins.map((i) => <li key={i.title} className={i.warn ? "warn" : ""}><b>{i.title}</b>{i.body}</li>)}
-            </ul>
-          </div>
+              </ol>
+            ) : <p className="empty">Nothing urgent. A practice meeting or the next lesson is always a good use of ten minutes.</p>}
+          </section>
+          <aside className="side">
+            {on("PIPELINE") && isStaff(s.role) && (
+              <Link href="/campaign" className="panel pulse">
+                <span className="kicker">Campaign pulse</span>
+                <b>{money(t.committed)} <span className="muted">of {money(t.goal)}</span></b>
+                <div className="bar"><span className="a" style={{ width: `${Math.min(100, t.pctOfGoal)}%` }} /></div>
+                <span className="small muted">{Math.round(t.pctOfGoal)}% raised · {Math.round(t.timePct)}% of time gone · {t.daysLeft.toLocaleString("en-US")} days left →</span>
+              </Link>
+            )}
+            <section className="panel" aria-labelledby="quick">
+              <h2 id="quick" className="sech">Ten minutes free?</h2>
+              <ul className="quick">
+                {on("SIMULATOR") && <li><Link href="/simulator">Practice a donor meeting</Link><span className="muted small">Scored debrief at the end</span></li>}
+                {on("ACADEMY") && <li><Link href="/learn/scenarios">Try a scenario</Link><span className="muted small">What would you do?</span></li>}
+                {on("ACADEMY") && nextLesson && <li><Link href={nextLesson.href}>{nextLesson.title}</Link><span className="muted small">Your next lesson</span></li>}
+                <li><Link href="/learn/videos">Watch a video training</Link><span className="muted small">From The Comprehensive Campaign</span></li>
+                {on("COMMUNITY") && <li><Link href="/community">Ask the community</Link><span className="muted small">Fundraisers everywhere</span></li>}
+              </ul>
+            </section>
+          </aside>
         </div>
       </main>
     </>

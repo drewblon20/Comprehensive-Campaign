@@ -22,6 +22,16 @@ export async function seedReadiness(db: PrismaClient) {
   for (const [n, slug] of SAMPLE.entries()) {
     const org = await db.organization.findUnique({ where: { slug }, include: { memberships: { where: { role: { in: ["OWNER", "ADMIN", "STAFF"] } }, orderBy: { createdAt: "asc" } } } });
     if (!org) continue;
+    // A case for support and a Give button on the public page, if the organization has none.
+    if (!org.caseStatement) {
+      await db.organization.update({
+        where: { id: org.id },
+        data: {
+          giveUrl: org.giveUrl || `https://example.org/give/${slug}`,
+          caseStatement: `${org.name} has always opened doors for people who were told the door was closed. Today more students and families depend on us than at any time in our history, and the spaces and support they need have not kept pace.\n\nThis campaign changes that. It builds the places where people learn and heal, funds the scholarships that make the difference between enrolling and walking away, and gives our best people the means to stay.\n\nWe are asking now because the need is here now. Every gift, at every level, moves the campaign and the people it serves forward.`,
+        },
+      });
+    }
     if (await db.simSession.count({ where: { orgId: org.id, score: { not: null } } })) continue;
     const r = rng(n * 7919 + 3);
     const now = Date.now();

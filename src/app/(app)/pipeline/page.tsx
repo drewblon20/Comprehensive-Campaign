@@ -5,6 +5,7 @@ import { sum } from "@/lib/campaign";
 import { daysBetween, todayUTC } from "@/lib/dates";
 import { money, moneyFull, STAGES, STAGE_LABEL } from "@/lib/format";
 import { seesAllProspects } from "@/lib/permissions";
+import { nextMove } from "@/lib/moves";
 
 export const metadata = { title: "Donor pipeline" };
 
@@ -27,7 +28,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
         <div className="vh">
           <div>
             <h1>{staff ? "Donor pipeline" : "My prospects"}</h1>
-            <p className="muted">{staff ? "Every major-gift prospect, where they stand, and who owns the next step." : "The people you're building relationships with. Update the stage and last contact after each conversation."}</p>
+            <p className="muted">{staff ? "Every major-gift prospect, the next move with each, and who owns it." : "The people you're building relationships with and your next move with each."} Use Prepare before a visit: it pulls the right Academy lessons and lets you rehearse with a practice donor built from the prospect&rsquo;s record.</p>
           </div>
           <form className="tools" role="search">
             <input className="search" type="search" name="q" defaultValue={q} placeholder="Search prospects" aria-label="Search prospects" />
@@ -45,11 +46,12 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
         <div className="panel scroll">
           {list.length ? (
             <table className="stack">
-              <thead><tr><th>Prospect</th><th>Stage</th><th className="n">Ask</th><th>Priority</th><th>Owner</th><th>Last contact</th><th /></tr></thead>
+              <thead><tr><th>Prospect</th><th>Stage</th><th className="n">Ask</th><th>Priority</th><th>Owner</th><th>Next move</th><th /></tr></thead>
               <tbody>
                 {list.map((p) => {
                   const d = p.lastContact ? daysBetween(p.lastContact, today) : null;
                   const stale = p.stage !== "CLOSED" && (d === null || d > 60);
+                  const move = nextMove(p, today);
                   return (
                     <tr key={p.id}>
                       <td data-l="Prospect"><b>{p.name}</b>{p.notes && <><br /><span className="muted small">{p.notes}</span></>}</td>
@@ -57,8 +59,8 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
                       <td data-l="Ask" className="n">{moneyFull(p.ask)}</td>
                       <td data-l="Priority">{p.priorityId ? prio.get(p.priorityId) : ""}</td>
                       <td data-l="Owner">{p.owner?.name ?? <span className="muted">Unassigned</span>}</td>
-                      <td data-l="Last contact"><span className={stale ? "tag hot" : ""}>{d === null ? "Never" : `${d} days ago`}</span></td>
-                      <td className="acts"><Link href={`/pipeline/${p.id}`} className="btn ghost sm">Edit</Link></td>
+                      <td data-l="Next move"><span className={move.urgent ? "nm urgent" : "nm"}>{move.text}</span><br /><span className={"small " + (stale ? "late" : "muted")}>{d === null ? "Never contacted" : `Last contact ${d} days ago`}</span></td>
+                      <td className="acts"><Link href={`/pipeline/${p.id}/rehearse`} className="btn sm">Prepare</Link> <Link href={`/pipeline/${p.id}`} className="btn ghost sm">Edit</Link></td>
                     </tr>
                   );
                 })}

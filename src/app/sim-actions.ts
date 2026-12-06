@@ -8,6 +8,8 @@ import { requireFeature } from "@/lib/auth";
 import { aiEnabled, askClaude } from "@/lib/ai";
 import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, PERSONALITIES, PRESETS, PURPOSES, practiceReply, ruleFeedback, meetingOver, isRude, LEFT_MARK, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import type { FormState } from "./actions";
+import { personaFromProspect } from "@/lib/moves";
+import { seesAllProspects } from "@/lib/permissions";
 import { endVideo, startVideo, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 
 const MAX_TURNS = 40;
@@ -44,6 +46,18 @@ export async function buildDonor(_: FormState, fd: FormData): Promise<FormState>
   const r = PersonaSchema.safeParse(Object.fromEntries(fd));
   if (!r.success) return { error: r.error.issues[0]?.message ?? "Check the form." };
   return start(r.data);
+}
+
+/** Rehearse the next visit with a real prospect: the practice donor is built from their record. */
+export async function rehearseProspect(fd: FormData) {
+  const s = await requireFeature("SIMULATOR");
+  const id = String(fd.get("id") ?? "");
+  const p = await db.prospect.findFirst({
+    where: { id, campaign: { orgId: s.org.id }, ...(seesAllProspects(s) ? {} : { ownerId: s.user.id }) },
+    include: { priority: { select: { name: true } } },
+  });
+  if (!p) return;
+  await start(personaFromProspect({ ...p, ask: Number(p.ask), capacity: p.capacity === null ? null : Number(p.capacity), lifetimeGiving: Number(p.lifetimeGiving), largestGift: Number(p.largestGift), priority: p.priority?.name ?? null }));
 }
 
 export async function startPreset(fd: FormData) {

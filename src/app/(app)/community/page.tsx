@@ -1,23 +1,21 @@
-import { isFundraisingStory } from "@/lib/news-filter";
 import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { dayKey, GROUPS, GROUP_BY_SLUG } from "@/lib/community";
-import { ensurePrompts, refreshWireIfStale } from "@/lib/wire";
+import { ensurePrompts } from "@/lib/wire";
+import { StartDiscussion } from "./StartDiscussion";
 import { myCohortIds, visibleThreads } from "@/lib/cohorts";
-import { CommunityTabs, StoryItem, ThreadList, threadSelect } from "./ui";
+import { ThreadList, threadSelect } from "./ui";
 
 export const metadata = { title: "Community" };
 
 export default async function Community() {
   const s = await requireFeature("COMMUNITY");
   await ensurePrompts();
-  await refreshWireIfStale();
-  const [today, recent, counts, stories] = await Promise.all([
+  const [today, recent, counts] = await Promise.all([
     db.thread.findUnique({ where: { promptDate: dayKey(new Date()) }, select: threadSelect }),
     db.thread.findMany({ where: await visibleThreads(s), orderBy: { lastActivityAt: "desc" }, take: 15, select: threadSelect }),
     db.thread.groupBy({ by: ["group"], where: { cohortId: null }, _count: { _all: true }, _max: { lastActivityAt: true } }),
-    db.story.findMany({ orderBy: { publishedAt: "desc" }, take: 400 }).then((r) => r.filter((st) => st.commentCount > 0 || isFundraisingStory(st)).slice(0, 5)),
   ]);
   const cohorts = await db.cohort.findMany({ where: s.user.superAdmin ? {} : { id: { in: await myCohortIds(s) } }, orderBy: { name: "asc" }, include: { _count: { select: { threads: true, orgs: true } } } });
   const byGroup = Object.fromEntries(counts.map((c) => [c.group, c._count._all]));
@@ -27,10 +25,9 @@ export default async function Community() {
         <div className="vh">
           <div>
             <h1>Community discussions</h1>
-            <p className="muted">Talk shop with fundraisers from every organization on The Comprehensive Campaign. A new question is posted every morning. Your name and organization are shown with what you post.</p>
+            <p className="muted">Talk shop with fundraisers from every organization on The Comprehensive Campaign. Ask a question, share what worked or answer the question of the day. Your name and organization are shown with what you post.</p>
           </div>
         </div>
-        <CommunityTabs on="discuss" />
         {today && (
           <Link href={`/community/t/${today.id}`} className="dailyq">
             <span className="dq-label">Today&rsquo;s question · {GROUP_BY_SLUG[today.group]?.name}</span>
@@ -40,6 +37,7 @@ export default async function Community() {
         )}
         <div className="grid2">
           <section aria-labelledby="recent">
+            <StartDiscussion />
             <h2 id="recent" className="sech">Latest discussions</h2>
             <ThreadList threads={recent} />
           </section>
@@ -67,11 +65,6 @@ export default async function Community() {
                   </li>
                 ))}
               </ul>
-            </section>
-            <section className="panel" aria-labelledby="sector">
-              <h2 id="sector" className="sech">Sector news</h2>
-              {stories.length ? stories.map((s) => <StoryItem key={s.id} s={s} />) : <p className="muted">Headlines from across the nonprofit world will appear here shortly.</p>}
-              <p className="small"><Link href="/feed?tab=news">All sector news →</Link></p>
             </section>
           </aside>
         </div>

@@ -6,7 +6,7 @@ import { canSeeCohort } from "@/lib/cohorts";
 import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
 import { startThread } from "../../../../community-actions";
-import { CommunityTabs, ThreadList, threadSelect } from "../../ui";
+import { ThreadList, threadSelect } from "../../ui";
 
 export const metadata = { title: "Group · Community" };
 
@@ -26,7 +26,6 @@ export default async function CohortPage({ params }: { params: Promise<{ slug: s
             <p className="muted">{c.description || "A private group."} Only the {c.orgs.length} member organizations can see these discussions.</p>
           </div>
         </div>
-        <CommunityTabs on="discuss" />
         <div className="grid2">
           <section aria-label="Discussions"><ThreadList threads={threads} showGroup={false} /></section>
           <aside className="side">

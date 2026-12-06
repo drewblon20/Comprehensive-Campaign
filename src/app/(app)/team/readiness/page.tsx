@@ -20,10 +20,9 @@ export default async function Readiness() {
   const academyOrg = await ensureAcademy();
   const now = new Date();
   const today = todayUTC();
-  const [members, modules, ownCourses, assignments] = await Promise.all([
+  const [members, modules, assignments] = await Promise.all([
     db.membership.findMany({ where: { orgId: s.org.id }, include: { user: { select: { id: true, name: true, lastSeenAt: true } } }, orderBy: { createdAt: "asc" } }),
     academyOrg ? db.course.findMany({ where: { orgId: academyOrg, sort: { gte: ACADEMY_SORT } }, orderBy: { sort: "asc" }, select: { id: true, title: true, sort: true, lessons: { select: { id: true } } } }) : Promise.resolve([]),
-    db.course.findMany({ where: { orgId: s.org.id }, orderBy: { sort: "asc" }, select: { id: true, title: true, sort: true, lessons: { select: { id: true } } } }),
     db.assignment.findMany({ where: { orgId: s.org.id }, orderBy: { dueDate: "asc" }, include: { course: { select: { title: true, lessons: { select: { id: true } } } }, user: { select: { name: true } } } }),
   ]);
   const ids = members.map((m) => m.userId);
@@ -70,7 +69,6 @@ export default async function Readiness() {
   const onTrackPct = onTrack.length ? Math.round((onTrack.filter((r) => r.overdue === 0).length / onTrack.length) * 100) : null;
   const courseOpts: [string, string][] = [
     ...modules.map((m): [string, string] => [m.id, `Academy ${m.sort - ACADEMY_SORT}: ${m.title}`]),
-    ...ownCourses.map((c): [string, string] => [c.id, `Team course: ${c.title}`]),
   ];
   const personOpts: [string, string][] = [["", "Everyone on the team"], ...members.map((m): [string, string] => [m.userId, m.user.name])];
   const in2weeks = new Date(today.getTime() + 14 * 86_400_000);

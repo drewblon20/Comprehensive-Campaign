@@ -1,4 +1,3 @@
-import { isFundraisingStory } from "@/lib/news-filter";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
@@ -8,7 +7,8 @@ import { ensurePrompts } from "@/lib/wire";
 import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
 import { startThread } from "../../../community-actions";
-import { CommunityTabs, StoryItem, ThreadList, threadSelect } from "../ui";
+import { ThreadList, threadSelect } from "../ui";
+import { StartDiscussion } from "../StartDiscussion";
 
 export async function generateMetadata({ params }: { params: Promise<{ group: string }> }) {
   const g = GROUP_BY_SLUG[(await params).group];
@@ -21,9 +21,8 @@ export default async function GroupPage({ params }: { params: Promise<{ group: s
   if (!g) notFound();
   await requireFeature("COMMUNITY");
   await ensurePrompts();
-  const [threads, stories] = await Promise.all([
+  const [threads] = await Promise.all([
     db.thread.findMany({ where: { group, cohortId: null }, orderBy: { lastActivityAt: "desc" }, take: 50, select: threadSelect }),
-    db.story.findMany({ where: { topic: group }, orderBy: { publishedAt: "desc" }, take: 40 }).then((r) => r.filter((st) => st.commentCount > 0 || isFundraisingStory(st)).slice(0, 4)),
   ]);
   return (
     <main className="band">
@@ -35,29 +34,11 @@ export default async function GroupPage({ params }: { params: Promise<{ group: s
             <p className="muted">{g.blurb}</p>
           </div>
         </div>
-        <CommunityTabs on="discuss" />
-        <div className="grid2">
+        <div className="narrow">
           <section aria-label="Discussions">
+            <StartDiscussion group={group} />
             <ThreadList threads={threads} showGroup={false} />
           </section>
-          <aside className="side">
-            <section className="panel" aria-labelledby="start">
-              <h2 id="start" className="sech">Start a discussion</h2>
-              <ActionForm action={startThread} submitLabel="Post" className="form one">
-                <input type="hidden" name="group" value={group} />
-                <Field name="title" label="Question or topic" required />
-                <Field name="body" label="Details" type="textarea" required />
-                <p className="small muted">Everyone on The Comprehensive Campaign can read this. Leave out donor names and anything confidential.</p>
-              </ActionForm>
-            </section>
-            {stories.length > 0 && (
-              <section className="panel" aria-labelledby="sector">
-                <h2 id="sector" className="sech">In the news</h2>
-                {stories.map((s) => <StoryItem key={s.id} s={s} />)}
-                <p className="small"><Link href={`/feed?tab=news&topic=${group}`}>More {g.name.toLowerCase()} news →</Link></p>
-              </section>
-            )}
-          </aside>
         </div>
       </div>
     </main>

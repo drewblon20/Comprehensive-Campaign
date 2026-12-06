@@ -5,15 +5,6 @@ import { excerpt, initials } from "@/lib/format";
 import { LogoMark } from "@/components/Logo";
 import { LocalTime } from "@/components/LocalTime";
 
-export function CommunityTabs({ on }: { on: "discuss" | "news" }) {
-  return (
-    <nav className="chips" aria-label="Community sections">
-      <Link href="/community" aria-current={on === "discuss" ? "page" : undefined}>Discussions</Link>
-      <Link href="/feed?tab=news" aria-current={on === "news" ? "page" : undefined}>Sector news</Link>
-    </nav>
-  );
-}
-
 export function Who({ name }: { name: string | null }) {
   return name ? (
     <span className="avatar soft" aria-hidden="true">{initials(name)}</span>

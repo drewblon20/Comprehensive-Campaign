@@ -21,7 +21,7 @@ export const loadPublic = cache(async (slug: string) => {
   ]);
   const raisedFor = (id: string) => Number(byPrio.find((b) => b.priorityId === id)?._sum.amount ?? 0);
   return {
-    org: { name: org.name, tagline: org.tagline, slug },
+    org: { id: org.id, name: org.name, tagline: org.tagline, slug, giveUrl: org.giveUrl, caseStatement: org.caseStatement, hidden: org.siteHidden },
     campaign: { name: c.name, goal: Number(c.goal), startDate: c.startDate, endDate: c.endDate },
     committed: Number(total._sum.amount ?? 0),
     gifts: total._sum.giftCount ?? 0,
@@ -31,3 +31,13 @@ export const loadPublic = cache(async (slug: string) => {
     events: events.map((e) => ({ ...e, goal: Number(e.goal), raised: Number(e.raised) })),
   };
 });
+
+/** Counts a visit to the public page (one row per organization per day). */
+export async function countView(orgId: string) {
+  const day = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z");
+  try {
+    await db.siteView.upsert({ where: { orgId_day: { orgId, day } }, create: { orgId, day, count: 1 }, update: { count: { increment: 1 } } });
+  } catch {
+    // A visit that can't be counted shouldn't break the page.
+  }
+}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireSession } from "@/lib/auth";
 import { loadCampaign } from "@/lib/data";
 import { toDateInput } from "@/lib/dates";
@@ -55,14 +56,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           </ActionForm>
         </div>
         <div className="panel" style={{ marginTop: 20 }}>
-          <div className="ph"><h2>Public campaign page</h2><a href={`/c/${slug}`} target="_blank" rel="noopener">View page ↗</a></div>
-          <p className="muted" style={{ marginBottom: 14 }}>
-            Donors see your progress, priorities, published news, podcast episodes and public live events here. Gifts and donor names are never shown.
-          </p>
-          <ActionForm action={savePublicPage} submitLabel="Save public page">
-            <Field name="slug" label="Web address" defaultValue={slug} wide required hint={`${base}/c/your-address`} />
-            <Field name="tagline" label="One-line description" defaultValue={org.tagline} wide hint="For example: Building a learning center and scholarships for the next generation." />
-          </ActionForm>
+          <div className="ph"><h2>Public campaign page</h2><Link href="/site">Manage it under Campaign site →</Link></div>
         </div>
         <div className="panel" style={{ marginTop: 20 }}>
           <div className="ph"><h2>Team and directory</h2></div>

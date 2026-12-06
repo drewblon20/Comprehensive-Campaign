@@ -8,8 +8,8 @@ import { postUpdate, deleteUpdate } from "../../content-actions";
 import { ActionForm } from "@/components/ActionForm";
 import { LocalTime } from "@/components/LocalTime";
 import { db } from "@/lib/db";
-import { dayKey, GROUP_BY_SLUG } from "@/lib/community";
-import { ensurePrompts, refreshWireIfStale } from "@/lib/wire";
+import { GROUP_BY_SLUG } from "@/lib/community";
+import { refreshWireIfStale } from "@/lib/wire";
 import { DeskCard } from "../community/ui";
 import { GROUPS, TOPIC_LABEL } from "@/lib/community";
 import { DESK, type DeskItem } from "@/lib/desk";
@@ -98,9 +98,8 @@ function Item({ it, me, staff }: { it: FeedItem; me: string; staff: boolean }) {
 }
 
 const TABS = [
-  ["all", "Everything"],
-  ["org", "Your organization"],
   ["news", "Sector news"],
+  ["org", "Your organization"],
   ["shared", "Shared by nonprofits"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
@@ -126,16 +125,14 @@ function withDesk(entries: Entry[]): Entry[] {
 export default async function Feed({ searchParams }: { searchParams: Promise<{ tab?: string; topic?: string }> }) {
   const s = await requireSession();
   const sp = await searchParams;
-  const tab: Tab = (TABS.find(([k]) => k === sp.tab)?.[0] ?? "all") as Tab;
+  const tab: Tab = (TABS.find(([k]) => k === sp.tab)?.[0] ?? "news") as Tab;
   const topic = sp.topic && (sp.topic === "general" || sp.topic === "policy" || GROUP_BY_SLUG[sp.topic]) ? sp.topic : undefined;
-  await ensurePrompts();
   await refreshWireIfStale();
   const shareInclude = { author: { select: { name: true } }, org: { select: { name: true } } } as const;
-  const [items, today, stories, shares] = await Promise.all([
-    tab === "all" || tab === "org" ? loadFeed(s.org.id, s.role) : Promise.resolve([]),
-    db.thread.findUnique({ where: { promptDate: dayKey(new Date()) }, select: { id: true, title: true, group: true, replyCount: true } }),
-    tab === "all" || tab === "news" ? db.story.findMany({ where: topic ? { topic } : {}, orderBy: { publishedAt: "desc" }, take: tab === "news" ? 90 : 24 }) : Promise.resolve([]),
-    tab === "all" || tab === "shared" ? db.share.findMany({ orderBy: { createdAt: "desc" }, take: 40, include: shareInclude }) : Promise.resolve([]),
+  const [items, stories, shares] = await Promise.all([
+    tab === "org" ? loadFeed(s.org.id, s.role) : Promise.resolve([]),
+    tab === "news" ? db.story.findMany({ where: topic ? { topic } : {}, orderBy: { publishedAt: "desc" }, take: 90 }) : Promise.resolve([]),
+    tab === "shared" ? db.share.findMany({ orderBy: { createdAt: "desc" }, take: 40, include: shareInclude }) : Promise.resolve([]),
   ]);
   const staff = canEditCampaignData(s.role);
   const entries = withDesk(
@@ -146,7 +143,6 @@ export default async function Feed({ searchParams }: { searchParams: Promise<{ t
     ].sort((a, b) => b.at.getTime() - a.at.getTime()),
   );
   const intro: Record<Tab, string> = {
-    all: "Your campaign, stories from across the nonprofit world, and what other organizations are sharing, in one place.",
     org: `Everything happening at ${s.org.name}: news, episodes, live events${staff ? ", new gifts" : ""} and team updates.`,
     news: "Stories about nonprofits from news sites across the web, refreshed through the day. After every six, a tip or post from us.",
     shared: "Links, stories and videos posted by people at every organization on The Comprehensive Campaign.",
@@ -161,22 +157,15 @@ export default async function Feed({ searchParams }: { searchParams: Promise<{ t
           </div>
         </div>
         <nav className="chips" aria-label="Feed sections">
-          {TABS.map(([k, label]) => <Link key={k} href={k === "all" ? "/feed" : `/feed?tab=${k}`} aria-current={tab === k ? "page" : undefined}>{label}</Link>)}
+          {TABS.map(([k, label]) => <Link key={k} href={k === "news" ? "/feed" : `/feed?tab=${k}`} aria-current={tab === k ? "page" : undefined}>{label}</Link>)}
         </nav>
         {tab === "news" && (
           <nav className="chips" aria-label="Filter by topic">
-            <Link href="/feed?tab=news" aria-current={!topic ? "page" : undefined}>All topics</Link>
-            {["general", "policy", ...GROUPS.map((g) => g.slug)].map((t) => <Link key={t} href={`/feed?tab=news&topic=${t}`} aria-current={topic === t ? "page" : undefined}>{TOPIC_LABEL[t]}</Link>)}
+            <Link href="/feed" aria-current={!topic ? "page" : undefined}>All topics</Link>
+            {["general", "policy", ...GROUPS.map((g) => g.slug)].map((t) => <Link key={t} href={`/feed?topic=${t}`} aria-current={topic === t ? "page" : undefined}>{TOPIC_LABEL[t]}</Link>)}
           </nav>
         )}
-        {tab === "all" && today && (
-          <Link href={`/community/t/${today.id}`} className="dailyq">
-            <span className="dq-label">Today&rsquo;s community question · {GROUP_BY_SLUG[today.group]?.name}</span>
-            <span className="dq-title">{today.title}</span>
-            <span className="dq-foot">{today.replyCount ? `${today.replyCount} ${today.replyCount === 1 ? "answer" : "answers"} from fundraisers so far` : "Be the first to answer"} →</span>
-          </Link>
-        )}
-        {(tab === "all" || tab === "org") && (
+        {(tab === "org") && (
           <div className="panel composer">
             <Avatar name={s.user.name} />
             <ActionForm action={postUpdate} submitLabel="Post update" className="form one">
@@ -187,7 +176,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<{ t
             </ActionForm>
           </div>
         )}
-        {(tab === "all" || tab === "shared") && (
+        {(tab === "shared") && (
           <details className="panel sharebox" open={tab === "shared"}>
             <summary>Share a link, story or video with every nonprofit</summary>
             <ActionForm action={shareWithEveryone} submitLabel="Share with everyone">
