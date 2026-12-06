@@ -1,3 +1,4 @@
+import { isFundraisingStory } from "@/lib/news-filter";
 import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -16,7 +17,7 @@ export default async function Community() {
     db.thread.findUnique({ where: { promptDate: dayKey(new Date()) }, select: threadSelect }),
     db.thread.findMany({ where: await visibleThreads(s), orderBy: { lastActivityAt: "desc" }, take: 15, select: threadSelect }),
     db.thread.groupBy({ by: ["group"], where: { cohortId: null }, _count: { _all: true }, _max: { lastActivityAt: true } }),
-    db.story.findMany({ orderBy: { publishedAt: "desc" }, take: 5 }),
+    db.story.findMany({ orderBy: { publishedAt: "desc" }, take: 400 }).then((r) => r.filter((st) => st.commentCount > 0 || isFundraisingStory(st)).slice(0, 5)),
   ]);
   const cohorts = await db.cohort.findMany({ where: s.user.superAdmin ? {} : { id: { in: await myCohortIds(s) } }, orderBy: { name: "asc" }, include: { _count: { select: { threads: true, orgs: true } } } });
   const byGroup = Object.fromEntries(counts.map((c) => [c.group, c._count._all]));

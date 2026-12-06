@@ -6,7 +6,9 @@ import { db } from "@/lib/db";
 import { classify, dayKey, isPolicy, promptFor } from "@/lib/community";
 import { parseFeed } from "@/lib/rss";
 import { fetchPreview } from "@/lib/og";
+import { isFundraisingStory } from "@/lib/news-filter";
 
+const gnews = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(q + " when:7d")}&hl=en-US&gl=US&ceid=US:en`;
 const bing = (q: string) => `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&qft=interval%3d%228%22`;
 
 /** Public feeds read for Sector news. `topic` is used when a headline matches no group. */
@@ -35,6 +37,21 @@ export const SOURCES: { name: string; url: string; topic?: string }[] = [
   { name: "Bing News: endowment tax", url: bing('"endowment tax" university'), topic: "policy" },
   { name: "Bing News: CASE", url: bing('"Council for Advancement and Support of Education"'), topic: "policy" },
   { name: "Bing News: giving research", url: bing('"Giving USA" OR "Fundraising Effectiveness Project" OR "voluntary support of education"'), topic: "policy" },
+  { name: "Google News: major gifts", url: gnews('"million gift" OR "largest gift" OR "record gift"'), topic: "major-gifts" },
+  { name: "Google News: university gifts", url: gnews('university OR college "gift" donor endowment'), topic: "higher-ed" },
+  { name: "Google News: capital campaigns", url: gnews('"capital campaign"'), topic: "campaigns" },
+  { name: "Google News: comprehensive campaigns", url: gnews('"comprehensive campaign" OR "fundraising campaign" university OR hospital'), topic: "campaigns" },
+  { name: "Google News: hospital philanthropy", url: gnews('hospital foundation donation OR gift OR philanthropy'), topic: "health" },
+  { name: "Google News: school foundations", url: gnews('"education foundation" OR "independent school" donation OR gift OR campaign'), topic: "k12" },
+  { name: "Google News: arts philanthropy", url: gnews('museum OR orchestra OR theatre donation OR gift OR "capital campaign"'), topic: "arts" },
+  { name: "Google News: planned giving", url: gnews('bequest OR "estate gift" OR "planned gift" charity'), topic: "planned-giving" },
+  { name: "Google News: philanthropy", url: gnews("philanthropy nonprofit donors") },
+  { name: "Google News: fundraising", url: gnews("nonprofit fundraising donors") },
+  { name: "Google News: giving trends", url: gnews('"charitable giving" OR "Giving USA" OR "donor retention"'), topic: "policy" },
+  { name: "Google News: foundation grants", url: gnews('foundation announces grants nonprofits'), topic: "grants" },
+  { name: "Google News: year-end giving", url: gnews('"year-end giving" OR "GivingTuesday" OR "giving day"'), topic: "annual-giving" },
+  { name: "Google News: human services giving", url: gnews('"food bank" OR shelter OR "united way" donation OR fundraiser'), topic: "human-services" },
+  { name: "Google News: conservation philanthropy", url: gnews('"land trust" OR conservancy donation OR gift'), topic: "environment" },
   { name: "Nonprofit Quarterly", url: "https://nonprofitquarterly.org/feed/" },
   { name: "The NonProfit Times", url: "https://thenonprofittimes.com/feed/" },
   { name: "NonProfit PRO", url: "https://www.nonprofitpro.com/feed/" },
@@ -79,6 +96,7 @@ export async function refreshWire(): Promise<{ added: number; images: number; so
       if (at < now - 21 * 24 * HOUR) continue;
       const key = norm(e.title);
       if (seen.has(key)) continue;
+      if (!isFundraisingStory({ title: e.title, summary: e.summary, source: e.source || src.name })) continue;
       seen.add(key);
       const topic = classify(`${e.title} ${e.summary}`);
       rows.push({ url: e.url, title: e.title, source: e.source || src.name, summary: e.summary, imageUrl: e.imageUrl, topic: src.topic === "policy" || isPolicy(e.title) ? "policy" : topic === "general" && src.topic ? src.topic : topic, publishedAt: new Date(at) });
@@ -86,9 +104,18 @@ export async function refreshWire(): Promise<{ added: number; images: number; so
   }
   const { count } = rows.length ? await db.story.createMany({ data: rows, skipDuplicates: true }) : { count: 0 };
   await db.story.deleteMany({ where: { publishedAt: { lt: new Date(now - KEEP_DAYS * 24 * HOUR) } } });
+  await pruneOffTopic();
   const images = await fillImages(40);
   return {
     images, added: count, sources: results.map((r) => ({ source: r.src.name, found: r.entries.length, ...(r.error ? { error: r.error } : {}) })) };
+}
+
+/** Removes stored stories that the current relevance rules would not let in. */
+export async function pruneOffTopic(): Promise<number> {
+  const all = await db.story.findMany({ where: { commentCount: 0 }, select: { id: true, title: true, summary: true, source: true } });
+  const ids = all.filter((s) => !isFundraisingStory(s)).map((s) => s.id);
+  if (ids.length) await db.story.deleteMany({ where: { id: { in: ids } } });
+  return ids.length;
 }
 
 /** Looks up the article picture for recent stories whose feed had none. */
@@ -98,7 +125,8 @@ export async function fillImages(limit: number): Promise<number> {
   for (let i = 0; i < missing.length; i += 8) {
     await Promise.all(
       missing.slice(i, i + 8).map(async (st) => {
-        const p = await fetchPreview(st.url);
+        // Google News links open through a script, so there is no article picture to read.
+        const p = /^https:\/\/news\.google\.com\//.test(st.url) ? null : await fetchPreview(st.url);
         // "-" marks "looked, nothing found" so it isn't fetched again.
         await db.story.update({ where: { id: st.id }, data: { imageUrl: p?.image || "-" } });
         if (p?.image) found++;

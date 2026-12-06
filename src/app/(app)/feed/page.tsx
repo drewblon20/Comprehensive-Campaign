@@ -1,3 +1,4 @@
+import { isFundraisingStory } from "@/lib/news-filter";
 import Link from "next/link";
 import { requireSession } from "@/lib/auth";
 import { loadFeed, type FeedItem } from "@/lib/feed";
@@ -140,7 +141,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<{ t
   const entries = withDesk(
     [
       ...items.map((it): Entry => ({ k: "org", at: it.at, it })),
-      ...stories.map((st): Entry => ({ k: "story", at: st.publishedAt, s: st })),
+      ...stories.filter((st) => st.commentCount > 0 || isFundraisingStory(st)).map((st): Entry => ({ k: "story", at: st.publishedAt, s: st })),
       ...shares.map((sh): Entry => ({ k: "share", at: sh.createdAt, s: sh })),
     ].sort((a, b) => b.at.getTime() - a.at.getTime()),
   );

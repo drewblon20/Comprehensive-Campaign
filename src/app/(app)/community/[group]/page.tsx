@@ -1,3 +1,4 @@
+import { isFundraisingStory } from "@/lib/news-filter";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
@@ -22,7 +23,7 @@ export default async function GroupPage({ params }: { params: Promise<{ group: s
   await ensurePrompts();
   const [threads, stories] = await Promise.all([
     db.thread.findMany({ where: { group, cohortId: null }, orderBy: { lastActivityAt: "desc" }, take: 50, select: threadSelect }),
-    db.story.findMany({ where: { topic: group }, orderBy: { publishedAt: "desc" }, take: 4 }),
+    db.story.findMany({ where: { topic: group }, orderBy: { publishedAt: "desc" }, take: 40 }).then((r) => r.filter((st) => st.commentCount > 0 || isFundraisingStory(st)).slice(0, 4)),
   ]);
   return (
     <main className="band">
