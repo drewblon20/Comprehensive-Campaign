@@ -1,0 +1,15 @@
+Constituent ID,Constituent name,Related constituent ID,Related constituent name,Relationship,Reciprocal
+RCF-1000,Hector Ashford,RCF-1038,Helen Sterling,Sibling,Sibling
+RCF-1004,Mei Wainwright,RCF-1039,Bianca Castellanos,Friend,Friend
+RCF-2000,The Chen Family,RCF-1019,Ada Kowalski,Friend,Friend
+RCF-1013,Thomas Prescott,RCF-1015,Alicia Halvorsen,Spouse,Spouse
+RCF-1031,Rosa Underwood,RCF-1005,Felix Nakamura,Classmate,Classmate
+RCF-1024,Mei Abernathy,RCF-1009,Omar Prescott,Business partner,Business partner
+RCF-1011,Grace Halvorsen,RCF-1022,Helen Brennan,Classmate,Classmate
+RCF-1040,Peter Thibodeaux,RCF-1037,Ingrid Whitaker,Classmate,Classmate
+RCF-1020,Daniel Ashford,RCF-1041,Victor Okafor,Board colleague,Board colleague
+RCF-1039,Bianca Castellanos,RCF-1030,Naomi Nakamura,Friend,Friend
+RCF-1007,Sofia Nakamura,RCF-1020,Daniel Ashford,Spouse,Spouse
+RCF-1003,Ada Underwood,RCF-1012,Elliot Quintero,Friend,Friend
+RCF-1006,Grace Wainwright,RCF-1001,Robert Iverson,Spouse,Spouse
+RCF-1041,Victor Okafor,RCF-1015,Alicia Halvorsen,Sibling,Sibling

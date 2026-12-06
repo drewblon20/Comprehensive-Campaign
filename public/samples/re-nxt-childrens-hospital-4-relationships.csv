@@ -1,0 +1,15 @@
+Constituent ID,Constituent name,Related constituent ID,Related constituent name,Relationship,Reciprocal
+MVH-1020,Yolanda Rasmussen,MVH-1014,Gordon Hale,Business partner,Business partner
+MVH-1020,Yolanda Rasmussen,MVH-1015,Marcus Fairbanks,Friend,Friend
+MVH-1036,Alicia Thibodeaux,MVH-2000,The Chen Family,Friend,Friend
+MVH-1038,Bianca Thibodeaux,MVH-1036,Alicia Thibodeaux,Classmate,Classmate
+MVH-1033,Lillian Prescott,MVH-1024,Keiko Underwood,Sibling,Sibling
+MVH-1001,Grace Zielinski,MVH-1021,Desmond Nakamura,Business partner,Business partner
+MVH-1014,Gordon Hale,MVH-1017,Rosa Castellanos,Spouse,Spouse
+MVH-1035,Gordon Okafor,MVH-1032,Grace Nakamura,Business partner,Business partner
+MVH-1034,Lillian Vasquez,MVH-1033,Lillian Prescott,Sibling,Sibling
+MVH-1027,Rashid Wainwright,MVH-1039,Ingrid Okafor,Friend,Friend
+MVH-1005,Hector Vasquez,MVH-1039,Ingrid Okafor,Board colleague,Board colleague
+MVH-1017,Rosa Castellanos,MVH-1012,Victor Delgado,Friend,Friend
+MVH-1025,Walter Thibodeaux,MVH-1016,Yolanda Castellanos,Classmate,Classmate
+MVH-1021,Desmond Nakamura,MVH-1018,Marcus Rasmussen,Classmate,Classmate

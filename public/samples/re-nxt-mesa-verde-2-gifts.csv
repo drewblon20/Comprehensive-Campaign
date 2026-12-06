@@ -1,0 +1,153 @@
+Gift ID,Constituent ID,Constituent name,Gift date,Gift amount,Gift type,Fund,Campaign,Appeal
+MVC-G50001,MVC-1000,Samuel Rasmussen,11/20/2022,$250,Cash,Emergency grants,Comprehensive campaign,Giving day
+MVC-G50002,MVC-1000,Samuel Rasmussen,10/4/2024,$250,Cash,Nursing program,Comprehensive campaign,Giving day
+MVC-G50003,MVC-1000,Samuel Rasmussen,7/4/2022,$250,Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50004,MVC-1000,Samuel Rasmussen,6/25/2025,$250,Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50005,MVC-1000,Samuel Rasmussen,1/9/2025,$500,Cash,Workforce training,Comprehensive campaign,Event
+MVC-G50006,MVC-1000,Samuel Rasmussen,6/21/2023,$250,Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50007,MVC-1001,Elliot Osei,3/23/2021,"$50,000",Pledge,Emergency grants,Comprehensive campaign,Year-end appeal
+MVC-G50008,MVC-1002,Lillian Kowalski,5/24/2026,$25,Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50009,MVC-1003,Lillian Sterling,8/25/2021,$50,Cash,Workforce training,Comprehensive campaign,Personal solicitation
+MVC-G50010,MVC-1003,Lillian Sterling,11/13/2024,$500,Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50011,MVC-1003,Lillian Sterling,5/18/2021,$50,Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50012,MVC-1003,Lillian Sterling,10/4/2025,$125,Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50013,MVC-1003,Lillian Sterling,2/15/2025,$125,Cash,Workforce training,Comprehensive campaign,Event
+MVC-G50014,MVC-1003,Lillian Sterling,8/5/2024,$50,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVC-G50015,MVC-1004,Elliot Okafor,9/11/2024,$100,Cash,Workforce training,Comprehensive campaign,Event
+MVC-G50016,MVC-1005,Naomi Castellanos,3/11/2022,"$10,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50017,MVC-1005,Naomi Castellanos,5/18/2026,"$50,000",Cash,Workforce training,Comprehensive campaign,Event
+MVC-G50018,MVC-1005,Naomi Castellanos,3/15/2025,"$25,000",Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50019,MVC-1005,Naomi Castellanos,11/23/2022,"$10,000",Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50020,MVC-1006,Ingrid Rasmussen,10/8/2023,"$2,500",Cash,Nursing program,Comprehensive campaign,Event
+MVC-G50021,MVC-1006,Ingrid Rasmussen,3/25/2026,"$12,500",Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50022,MVC-1006,Ingrid Rasmussen,9/9/2021,"$25,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50023,MVC-1006,Ingrid Rasmussen,2/16/2024,"$25,000",Pledge,Nursing program,Comprehensive campaign,Giving day
+MVC-G50024,MVC-1007,Omar Thibodeaux,9/11/2023,"$25,000",Pledge,Annual fund,Comprehensive campaign,Year-end appeal
+MVC-G50025,MVC-1007,Omar Thibodeaux,7/23/2025,"$50,000",Pledge,Nursing program,Comprehensive campaign,Personal solicitation
+MVC-G50026,MVC-1007,Omar Thibodeaux,8/17/2023,"$50,000",Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50027,MVC-1007,Omar Thibodeaux,10/14/2022,"$10,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50028,MVC-1007,Omar Thibodeaux,1/10/2026,"$10,000",Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50029,MVC-1008,Robert Iverson,1/20/2026,$125,Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50030,MVC-1008,Robert Iverson,1/23/2026,$62,Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50031,MVC-1008,Robert Iverson,2/27/2022,$250,Cash,Workforce training,Comprehensive campaign,Personal solicitation
+MVC-G50032,MVC-1008,Robert Iverson,1/28/2024,$250,Cash,Emergency grants,Comprehensive campaign,Year-end appeal
+MVC-G50033,MVC-1008,Robert Iverson,10/27/2022,$62,Cash,Nursing program,Comprehensive campaign,Year-end appeal
+MVC-G50034,MVC-1008,Robert Iverson,8/19/2025,$62,Cash,Emergency grants,Comprehensive campaign,Giving day
+MVC-G50035,MVC-1009,Victor Moreau,9/22/2023,$100,Cash,Annual fund,Comprehensive campaign,Giving day
+MVC-G50036,MVC-1009,Victor Moreau,6/24/2023,$250,Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50037,MVC-1010,Theresa Iverson,7/16/2024,$25,Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50038,MVC-1010,Theresa Iverson,9/13/2021,$25,Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50039,MVC-1011,Samuel Hale,11/23/2023,"$5,000",Cash,Nursing program,Comprehensive campaign,Year-end appeal
+MVC-G50040,MVC-1011,Samuel Hale,11/23/2021,"$5,000",Cash,Emergency grants,Comprehensive campaign,Giving day
+MVC-G50041,MVC-1011,Samuel Hale,9/21/2022,"$1,250",Cash,Emergency grants,Comprehensive campaign,Year-end appeal
+MVC-G50042,MVC-1011,Samuel Hale,9/3/2021,"$2,500",Cash,Emergency grants,Comprehensive campaign,Year-end appeal
+MVC-G50043,MVC-1012,Helen Rasmussen,10/14/2024,$50,Cash,Nursing program,Comprehensive campaign,Giving day
+MVC-G50044,MVC-1013,Lillian Whitaker,11/19/2021,"$10,000",Cash,Nursing program,Comprehensive campaign,Personal solicitation
+MVC-G50045,MVC-1013,Lillian Whitaker,4/12/2023,"$1,000",Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50046,MVC-1014,Rosa Whitaker,5/15/2022,$50,Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50047,MVC-1014,Rosa Whitaker,8/7/2023,$50,Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50048,MVC-1014,Rosa Whitaker,2/19/2024,$50,Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50049,MVC-1014,Rosa Whitaker,11/9/2023,$125,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50050,MVC-1015,Robert Wainwright,1/26/2021,$500,Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50051,MVC-1015,Robert Wainwright,11/2/2024,$500,Cash,Workforce training,Comprehensive campaign,Personal solicitation
+MVC-G50052,MVC-1015,Robert Wainwright,1/23/2021,$50,Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50053,MVC-1015,Robert Wainwright,7/22/2024,$50,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVC-G50054,MVC-1015,Robert Wainwright,9/12/2026,$250,Cash,Workforce training,Comprehensive campaign,Event
+MVC-G50055,MVC-1016,Samuel Lindqvist,6/20/2025,"$2,500",Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50056,MVC-1016,Samuel Lindqvist,8/5/2024,"$12,500",Cash,Emergency grants,Comprehensive campaign,Year-end appeal
+MVC-G50057,MVC-1017,Hector Rasmussen,2/13/2026,$25,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVC-G50058,MVC-1017,Hector Rasmussen,2/26/2023,$25,Cash,Annual fund,Comprehensive campaign,Giving day
+MVC-G50059,MVC-1017,Hector Rasmussen,3/1/2021,$50,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50060,MVC-1017,Hector Rasmussen,2/21/2026,$100,Cash,Emergency grants,Comprehensive campaign,Event
+MVC-G50061,MVC-1017,Hector Rasmussen,7/2/2021,$25,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50062,MVC-1017,Hector Rasmussen,3/15/2025,$100,Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50063,MVC-1019,Theresa Patel,1/24/2026,$625,Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50064,MVC-1019,Theresa Patel,6/6/2024,"$1,250",Cash,Nursing program,Comprehensive campaign,Giving day
+MVC-G50065,MVC-1019,Theresa Patel,1/3/2026,$625,Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50066,MVC-1020,Daniel Vasquez,1/1/2022,$125,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVC-G50067,MVC-1020,Daniel Vasquez,8/15/2025,$62,Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50068,MVC-1020,Daniel Vasquez,4/3/2023,$250,Cash,Nursing program,Comprehensive campaign,Event
+MVC-G50069,MVC-1020,Daniel Vasquez,7/1/2022,$125,Cash,Nursing program,Comprehensive campaign,Personal solicitation
+MVC-G50070,MVC-1020,Daniel Vasquez,8/17/2022,$25,Cash,Nursing program,Comprehensive campaign,Personal solicitation
+MVC-G50071,MVC-1020,Daniel Vasquez,11/16/2025,$62,Cash,Nursing program,Comprehensive campaign,Event
+MVC-G50072,MVC-1021,Priya Sterling,6/1/2026,$100,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50073,MVC-1021,Priya Sterling,2/15/2025,$100,Cash,Nursing program,Comprehensive campaign,Giving day
+MVC-G50074,MVC-1021,Priya Sterling,7/1/2024,$100,Cash,Annual fund,Comprehensive campaign,Giving day
+MVC-G50075,MVC-1021,Priya Sterling,9/13/2026,"$1,000",Cash,Workforce training,Comprehensive campaign,Personal solicitation
+MVC-G50076,MVC-1021,Priya Sterling,1/14/2023,"$1,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50077,MVC-1021,Priya Sterling,7/15/2021,$100,Cash,Emergency grants,Comprehensive campaign,Event
+MVC-G50078,MVC-1022,Carmen Whitaker,9/3/2026,$100,Cash,Annual fund,Comprehensive campaign,Giving day
+MVC-G50079,MVC-1022,Carmen Whitaker,4/28/2022,"$1,000",Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50080,MVC-1023,Peter Castellanos,2/6/2025,$125,Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50081,MVC-1023,Peter Castellanos,10/14/2024,$25,Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50082,MVC-1023,Peter Castellanos,5/5/2024,$25,Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50083,MVC-1023,Peter Castellanos,2/23/2026,$62,Cash,Emergency grants,Comprehensive campaign,Giving day
+MVC-G50084,MVC-1024,Ingrid Hale,9/8/2021,"$5,000",Cash,Workforce training,Comprehensive campaign,Event
+MVC-G50085,MVC-1024,Ingrid Hale,3/19/2026,"$25,000",Pledge,Workforce training,Comprehensive campaign,Personal solicitation
+MVC-G50086,MVC-1024,Ingrid Hale,11/6/2024,"$12,500",Cash,Nursing program,Comprehensive campaign,Giving day
+MVC-G50087,MVC-1024,Ingrid Hale,5/26/2026,"$5,000",Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50088,MVC-1024,Ingrid Hale,9/2/2021,"$50,000",Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50089,MVC-1025,Ingrid Moreau,6/18/2024,$500,Cash,Emergency grants,Comprehensive campaign,Year-end appeal
+MVC-G50090,MVC-1026,Robert Quintero,4/12/2026,$250,Cash,Emergency grants,Comprehensive campaign,Event
+MVC-G50091,MVC-1026,Robert Quintero,5/22/2024,$125,Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50092,MVC-1026,Robert Quintero,6/20/2024,$125,Cash,Nursing program,Comprehensive campaign,Giving day
+MVC-G50093,MVC-1027,Andre Okafor,6/1/2023,"$25,000",Pledge,Nursing program,Comprehensive campaign,Giving day
+MVC-G50094,MVC-1027,Andre Okafor,6/23/2024,"$25,000",Cash,Emergency grants,Comprehensive campaign,Event
+MVC-G50095,MVC-1027,Andre Okafor,1/3/2024,"$25,000",Cash,Nursing program,Comprehensive campaign,Event
+MVC-G50096,MVC-1027,Andre Okafor,11/27/2022,"$12,500",Cash,Nursing program,Comprehensive campaign,Personal solicitation
+MVC-G50097,MVC-1028,Margaret Moreau,11/1/2026,"$50,000",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVC-G50098,MVC-1028,Margaret Moreau,11/2/2023,"$100,000",Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50099,MVC-1028,Margaret Moreau,1/9/2022,"$10,000",Cash,Emergency grants,Comprehensive campaign,Event
+MVC-G50100,MVC-1028,Margaret Moreau,11/21/2024,"$25,000",Pledge,Emergency grants,Comprehensive campaign,Event
+MVC-G50101,MVC-1028,Margaret Moreau,4/16/2024,"$10,000",Cash,Workforce training,Comprehensive campaign,Personal solicitation
+MVC-G50102,MVC-1028,Margaret Moreau,6/11/2025,"$10,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50103,MVC-1029,Yolanda Hale,6/26/2022,"$2,500",Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50104,MVC-1029,Yolanda Hale,8/20/2023,"$2,500",Cash,Workforce training,Comprehensive campaign,Event
+MVC-G50105,MVC-1029,Yolanda Hale,1/28/2022,"$5,000",Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50106,MVC-1029,Yolanda Hale,4/24/2022,"$2,500",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVC-G50107,MVC-1029,Yolanda Hale,6/23/2025,"$2,500",Cash,Emergency grants,Comprehensive campaign,Year-end appeal
+MVC-G50108,MVC-1030,Grace Vasquez,10/28/2024,"$5,000",Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50109,MVC-1030,Grace Vasquez,11/26/2024,"$2,500",Cash,Emergency grants,Comprehensive campaign,Giving day
+MVC-G50110,MVC-1030,Grace Vasquez,6/9/2025,"$5,000",Cash,Emergency grants,Comprehensive campaign,Event
+MVC-G50111,MVC-1030,Grace Vasquez,2/22/2022,"$1,000",Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50112,MVC-1030,Grace Vasquez,5/24/2026,"$10,000",Cash,Nursing program,Comprehensive campaign,Year-end appeal
+MVC-G50113,MVC-1032,Andre Fairbanks,11/23/2022,$500,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVC-G50114,MVC-1032,Andre Fairbanks,9/23/2024,"$2,500",Cash,Emergency grants,Comprehensive campaign,Year-end appeal
+MVC-G50115,MVC-1032,Andre Fairbanks,5/10/2025,"$2,500",Cash,Workforce training,Comprehensive campaign,Personal solicitation
+MVC-G50116,MVC-1032,Andre Fairbanks,7/26/2025,"$5,000",Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50117,MVC-1032,Andre Fairbanks,10/8/2021,$500,Cash,Workforce training,Comprehensive campaign,Personal solicitation
+MVC-G50118,MVC-1032,Andre Fairbanks,5/26/2022,"$5,000",Cash,Nursing program,Comprehensive campaign,Event
+MVC-G50119,MVC-1033,Felix Nakamura,10/17/2026,"$12,500",Cash,Annual fund,Comprehensive campaign,Giving day
+MVC-G50120,MVC-1033,Felix Nakamura,5/6/2024,"$6,250",Cash,Nursing program,Comprehensive campaign,Personal solicitation
+MVC-G50121,MVC-1033,Felix Nakamura,8/13/2023,"$12,500",Cash,Nursing program,Comprehensive campaign,Year-end appeal
+MVC-G50122,MVC-1033,Felix Nakamura,11/9/2023,"$6,250",Cash,Nursing program,Comprehensive campaign,Event
+MVC-G50123,MVC-1033,Felix Nakamura,1/28/2023,"$6,250",Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50124,MVC-1033,Felix Nakamura,3/28/2023,"$2,500",Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50125,MVC-1034,Mei Castellanos,8/8/2025,"$2,500",Cash,Nursing program,Comprehensive campaign,Personal solicitation
+MVC-G50126,MVC-1034,Mei Castellanos,9/2/2022,"$5,000",Cash,Nursing program,Comprehensive campaign,Giving day
+MVC-G50127,MVC-1035,Carmen Moreau,5/19/2024,$250,Cash,Nursing program,Comprehensive campaign,Year-end appeal
+MVC-G50128,MVC-1035,Carmen Moreau,6/16/2026,$250,Cash,Nursing program,Comprehensive campaign,Event
+MVC-G50129,MVC-1035,Carmen Moreau,7/7/2023,$250,Cash,Nursing program,Comprehensive campaign,Year-end appeal
+MVC-G50130,MVC-1035,Carmen Moreau,6/19/2022,$50,Cash,Nursing program,Comprehensive campaign,Personal solicitation
+MVC-G50131,MVC-1035,Carmen Moreau,9/2/2026,$50,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50132,MVC-1036,Omar Osei,7/8/2021,$50,Cash,Emergency grants,Comprehensive campaign,Event
+MVC-G50133,MVC-1036,Omar Osei,6/9/2021,$50,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50134,MVC-1037,Samuel Kowalski,1/6/2026,"$25,000",Cash,Emergency grants,Comprehensive campaign,Year-end appeal
+MVC-G50135,MVC-1037,Samuel Kowalski,5/13/2022,"$50,000",Pledge,Nursing program,Comprehensive campaign,Event
+MVC-G50136,MVC-1037,Samuel Kowalski,2/1/2021,"$25,000",Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50137,MVC-1037,Samuel Kowalski,3/1/2021,"$5,000",Cash,Nursing program,Comprehensive campaign,Personal solicitation
+MVC-G50138,MVC-1037,Samuel Kowalski,10/11/2021,"$5,000",Cash,Nursing program,Comprehensive campaign,Event
+MVC-G50139,MVC-1037,Samuel Kowalski,5/14/2023,"$50,000",Cash,Emergency grants,Comprehensive campaign,Giving day
+MVC-G50140,MVC-1038,Helen Vasquez,2/8/2026,"$2,500",Cash,Emergency grants,Comprehensive campaign,Personal solicitation
+MVC-G50141,MVC-1039,Elliot Marchetti,4/13/2023,"$50,000",Pledge,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50142,MVC-1039,Elliot Marchetti,4/22/2025,"$100,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVC-G50143,MVC-1039,Elliot Marchetti,9/2/2021,"$50,000",Pledge,Emergency grants,Comprehensive campaign,Year-end appeal
+MVC-G50144,MVC-1040,Naomi Moreau,6/19/2022,"$2,500",Cash,Annual fund,Comprehensive campaign,Event
+MVC-G50145,MVC-1040,Naomi Moreau,6/22/2021,"$5,000",Cash,Nursing program,Comprehensive campaign,Personal solicitation
+MVC-G50146,MVC-1041,Daniel Underwood,4/14/2024,"$6,250",Cash,Nursing program,Comprehensive campaign,Giving day
+MVC-G50147,MVC-1041,Daniel Underwood,5/28/2025,"$2,500",Cash,Workforce training,Comprehensive campaign,Event
+MVC-G50148,MVC-1041,Daniel Underwood,11/7/2026,"$2,500",Cash,Nursing program,Comprehensive campaign,Giving day
+MVC-G50149,MVC-2000,The Chen Family,9/22/2025,"$12,500",Cash,Workforce training,Comprehensive campaign,Giving day
+MVC-G50150,MVC-2000,The Chen Family,8/14/2021,"$25,000",Cash,Workforce training,Comprehensive campaign,Year-end appeal
+MVC-G50151,MVC-2000,The Chen Family,1/23/2026,"$25,000",Pledge,Annual fund,Comprehensive campaign,Giving day
+MVC-G50152,MVC-2000,The Chen Family,3/1/2023,"$5,000",Cash,Workforce training,Comprehensive campaign,Year-end appeal

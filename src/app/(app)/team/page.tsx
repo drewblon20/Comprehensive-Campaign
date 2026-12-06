@@ -30,12 +30,15 @@ export default async function Team() {
     admin ? db.invite.findMany({ where: { orgId: s.org.id, acceptedAt: null, expiresAt: { gt: new Date() } }, orderBy: { createdAt: "desc" } }) : Promise.resolve([]),
     db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { rosterPublic: true, emailDomain: true, slug: true } }),
   ]);
+  const done = await db.lessonCompletion.groupBy({ by: ["userId"], where: { userId: { in: members.map((m) => m.userId) } }, _count: { _all: true } });
+  const doneBy = new Map(done.map((d) => [d.userId, d._count._all]));
   const plan = PLANS[s.org.plan];
   const staffSeats = members.filter((m) => isStaff(m.role)).length + invites.filter((i) => isStaff(i.role)).length;
   const chart: ChartMember[] = members.map((m) => ({
     id: m.id, userId: m.userId, name: m.user.name, title: m.title, team: m.team, tier: m.tier, staff: isStaff(m.role), reportsToId: m.reportsToId,
     email: m.user.email, role: m.role, roleLabel: ROLE_LABEL[m.role], tierLabel: tierName(m.tier), credentials: m.user.credentials, years: m.user.yearsExperience,
     bio: m.user.bio, topics: m.user.talkTopics, openToTalk: m.user.openToTalk, joined: formatDate(m.createdAt),
+    location: m.user.location, specialties: m.user.specialties, mentor: m.user.mentorAvailable, lessons: doneBy.get(m.userId) ?? 0,
   }));
   const staffMembers = members.filter((m) => isStaff(m.role)).sort((a, b) => b.tier - a.tier || a.user.name.localeCompare(b.user.name));
   const requests = members.filter((m) => isStaff(m.role) && m.seniorityTier && m.seniorityTier !== m.tier);

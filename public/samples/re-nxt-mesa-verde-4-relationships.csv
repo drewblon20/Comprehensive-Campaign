@@ -1,0 +1,15 @@
+Constituent ID,Constituent name,Related constituent ID,Related constituent name,Relationship,Reciprocal
+MVC-1036,Omar Osei,MVC-1015,Robert Wainwright,Classmate,Classmate
+MVC-1014,Rosa Whitaker,MVC-1000,Samuel Rasmussen,Friend,Friend
+MVC-1000,Samuel Rasmussen,MVC-1024,Ingrid Hale,Classmate,Classmate
+MVC-1000,Samuel Rasmussen,MVC-1017,Hector Rasmussen,Classmate,Classmate
+MVC-1037,Samuel Kowalski,MVC-1020,Daniel Vasquez,Friend,Friend
+MVC-1035,Carmen Moreau,MVC-1028,Margaret Moreau,Business partner,Business partner
+MVC-1004,Elliot Okafor,MVC-1009,Victor Moreau,Board colleague,Board colleague
+MVC-1041,Daniel Underwood,MVC-1010,Theresa Iverson,Business partner,Business partner
+MVC-1039,Elliot Marchetti,MVC-1012,Helen Rasmussen,Friend,Friend
+MVC-1020,Daniel Vasquez,MVC-1009,Victor Moreau,Business partner,Business partner
+MVC-1026,Robert Quintero,MVC-1022,Carmen Whitaker,Classmate,Classmate
+MVC-1033,Felix Nakamura,MVC-1029,Yolanda Hale,Classmate,Classmate
+MVC-1009,Victor Moreau,MVC-1030,Grace Vasquez,Spouse,Spouse
+MVC-1031,Margaret Zielinski,MVC-1038,Helen Vasquez,Board colleague,Board colleague

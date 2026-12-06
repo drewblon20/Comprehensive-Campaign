@@ -39,6 +39,22 @@ export default function Privacy() {
       <h2>Security</h2>
       <p>See our <a href="/security">Security page</a> for how we protect information.</p>
 
+      <h2>Cookies</h2>
+      <p>We use only the cookies needed to keep you signed in and secure. We don&rsquo;t use advertising or cross-site tracking cookies. Public campaign pages count visits without identifying visitors.</p>
+
+      <h2>Your rights</h2>
+      <p>Depending on where you live, you may have the right to know what information we hold about you, get a copy, correct it, delete it, or object to or limit how it is used. Residents of California and other US states with privacy laws have these rights under those laws, and people in the EU and UK have them under the GDPR. We don&rsquo;t sell or &ldquo;share&rdquo; personal information for targeted advertising. To use your rights, contact us; we will verify your request and answer within 45 days (30 days in the EU and UK). We won&rsquo;t treat you differently for using them.</p>
+      <p>If you are a donor or prospect of an organization that uses the platform, that organization controls your information. Contact it directly; we will help it respond.</p>
+
+      <h2>International users</h2>
+      <p>We store and process information in the United States. Where the law requires, we protect transfers with the European Commission&rsquo;s Standard Contractual Clauses, which are part of our <a href="/dpa">Data Processing Agreement</a>.</p>
+
+      <h2>Students and education records</h2>
+      <p>The platform is not designed to hold student education records. Institutions subject to FERPA should not upload them unless they have decided the use is permitted, in which case CC acts as a school official under the institution&rsquo;s direct control.</p>
+
+      <h2>Breaches</h2>
+      <p>If a security incident affects your information, we will tell affected organizations within 72 hours of confirming it, and help them notify people where the law requires.</p>
+
       <h2>Children</h2>
       <p>The platform is for professionals and volunteers and is not intended for anyone under 18.</p>
 

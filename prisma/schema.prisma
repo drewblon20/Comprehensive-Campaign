@@ -143,6 +143,12 @@ model Organization {
   registrations      EventRegistration[]
   eventNotes         EventNote[]
   simSessions        SimSession[]
+  policyAccepts      PolicyAcceptance[]
+  opportunities      Opportunity[]
+  /// Public site: hero photo URL and credit, and impact stories [{title, body, photo, credit, quote, who}]
+  heroPhoto          String              @default("")
+  heroCredit         String              @default("")
+  impactStories      Json                @default("[]")
 }
 
 model User {
@@ -161,6 +167,23 @@ model User {
   audits          AuditEvent[]
   /// Weekly "Your week" email
   emailDigest     Boolean             @default(true)
+  /// Email me when: something is assigned to me, someone mentions me, someone requests a conversation
+  notifyAssign    Boolean             @default(true)
+  notifyMention   Boolean             @default(true)
+  notifyMeeting   Boolean             @default(true)
+  /// Richer profile
+  location        String              @default("")
+  education       String              @default("")
+  /// What they're known for, comma-separated, e.g. "Planned giving, Corporate relations"
+  specialties     String              @default("")
+  languages       String              @default("")
+  linkedinUrl     String              @default("")
+  /// Biggest gifts or campaigns worked on, short text
+  highlights      String              @default("")
+  mentorAvailable Boolean             @default(false)
+  photoUrl        String              @default("")
+  policyAccepts   PolicyAcceptance[]
+  reports         ContactReport[]
   sessions        Session[]
   prospects       Prospect[]          @relation("ProspectOwner")
   posts           Post[]
@@ -551,6 +574,13 @@ model Prospect {
   boardOrCommittee Boolean   @default(false)
   research         ProspectResearch?
   stageEvents      StageEvent[]
+  reports          ContactReport[]
+  mentionsOut      Mention[]       @relation("MentionSource")
+  mentionsIn       Mention[]       @relation("MentionTarget")
+  relationsFrom    Relationship[]  @relation("RelFrom")
+  relationsTo      Relationship[]  @relation("RelTo")
+  /// Interests and affiliations, comma-separated (from the CRM or added by hand), used to suggest ways to engage
+  interests        String          @default("")
 
   @@unique([campaignId, externalId])
   @@index([campaignId])
@@ -892,4 +922,88 @@ model PasswordReset {
   createdAt DateTime  @default(now())
 
   @@index([userId])
+}
+
+/// A user's agreement to one version of a policy. DPA rows are for the whole organization.
+model PolicyAcceptance {
+  id         String        @id @default(cuid())
+  userId     String
+  orgId      String?
+  doc        String
+  version    String
+  acceptedAt DateTime      @default(now())
+  ip         String        @default("")
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org        Organization? @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([orgId, doc])
+}
+
+/// A visit, call, email, event or note about a prospect.
+model ContactReport {
+  id         String    @id @default(cuid())
+  prospectId String
+  authorId   String?
+  date       DateTime  @db.Date
+  /// VISIT, CALL, EMAIL, EVENT, NOTE
+  kind       String    @default("VISIT")
+  summary    String
+  nextStep   String    @default("")
+  /// From a CRM import (e.g. a Raiser's Edge action)
+  externalId String?
+  createdAt  DateTime  @default(now())
+  prospect   Prospect  @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  author     User?     @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  mentions   Mention[]
+
+  @@unique([prospectId, externalId])
+  @@index([prospectId, date])
+}
+
+/// Another prospect named in a contact report: connects people nobody linked by hand.
+model Mention {
+  id         String        @id @default(cuid())
+  reportId   String
+  sourceId   String
+  targetId   String
+  snippet    String
+  report     ContactReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  source     Prospect      @relation("MentionSource", fields: [sourceId], references: [id], onDelete: Cascade)
+  target     Prospect      @relation("MentionTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@unique([reportId, targetId])
+  @@index([targetId])
+}
+
+/// A known relationship between two prospects (spouse, business partner, classmate...).
+model Relationship {
+  id     String   @id @default(cuid())
+  fromId String
+  toId   String
+  label  String
+  from   Prospect @relation("RelFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to     Prospect @relation("RelTo", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@unique([fromId, toId])
+  @@index([toId])
+}
+
+/// Something going on at the organization that a donor could join: an event, trip, class visit, volunteer role, board.
+model Opportunity {
+  id          String       @id @default(cuid())
+  orgId       String
+  title       String
+  /// EVENT, TRIP, VOLUNTEER, BOARD, CLASS, TOUR, OTHER
+  kind        String       @default("EVENT")
+  date        DateTime?    @db.Date
+  location    String       @default("")
+  /// Who it suits, comma-separated tags, e.g. "business, entrepreneurs, San Francisco"
+  tags        String       @default("")
+  description String       @default("")
+  contact     String       @default("")
+  createdAt   DateTime     @default(now())
+  org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, date])
 }

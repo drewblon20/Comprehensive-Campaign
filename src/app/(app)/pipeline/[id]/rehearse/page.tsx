@@ -10,6 +10,7 @@ import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
 import { nextMove, STAGE_MODULE, STAGE_PURPOSE } from "@/lib/moves";
 import { PURPOSES } from "@/lib/simulator";
 import { rehearseProspect } from "@/app/sim-actions";
+import { coachCards, oneSentenceAsk, skillScores, type Fb, type Line } from "@/lib/coach";
 
 export const metadata = { title: "Prepare for the visit" };
 
@@ -26,7 +27,13 @@ export default async function Rehearse({ params }: { params: Promise<{ id: strin
   const purpose = PURPOSES.find(([k]) => k === STAGE_PURPOSE[p.stage])?.[1] ?? "";
   const academy = s.org.features.includes("ACADEMY") ? await ensureAcademy() : null;
   const mod = academy ? await db.course.findFirst({ where: { orgId: academy, sort: ACADEMY_SORT + STAGE_MODULE[p.stage] }, include: { lessons: { orderBy: { sort: "asc" }, select: { id: true, title: true, completions: { where: { userId: s.user.id }, select: { userId: true } } } } } }) : null;
-  const past = (await db.simSession.findMany({ where: { userId: s.user.id, persona: { path: ["prospectId"], equals: p.id } }, orderBy: { createdAt: "desc" }, take: 5, select: { id: true, score: true, createdAt: true } }));
+  const past = (await db.simSession.findMany({ where: { userId: s.user.id, persona: { path: ["prospectId"], equals: p.id } }, orderBy: { createdAt: "desc" }, take: 5, select: { id: true, score: true, createdAt: true, feedback: true, transcript: true } }));
+  const recent = past.some((x) => x.feedback) ? past : await db.simSession.findMany({ where: { userId: s.user.id, score: { not: null }, engine: { not: "drill" } }, orderBy: { createdAt: "desc" }, take: 5, select: { id: true, score: true, createdAt: true, feedback: true, transcript: true } });
+  const cards = coachCards(recent.map((x) => ({ feedback: x.feedback as Fb | null, transcript: (x.transcript as Line[]) ?? [] })));
+  const mine = await db.simSession.findMany({ where: { userId: s.user.id, score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
+  const skills = skillScores(mine.map((x) => x.feedback as Fb | null));
+  const weakest = skills[0];
+  const askLine = Number(p.ask) ? oneSentenceAsk({ name: p.name, ask: Number(p.ask), priority: p.priority?.name }) : null;
   const sim = s.org.features.includes("SIMULATOR");
   const facts: [string, string][] = [
     ["Stage", STAGE_LABEL[p.stage]],
@@ -66,6 +73,26 @@ export default async function Rehearse({ params }: { params: Promise<{ id: strin
                 </>
               )}
             </section>
+            <section className="panel" aria-labelledby="r15">
+              <h2 id="r15" className="sech">What to say differently</h2>
+              {cards.count ? (
+                <>
+                  <p className="small muted">From your {past.some((x) => x.feedback) ? `practice meetings with ${p.name}` : "latest practice meetings"}.</p>
+                  <div className="kst">
+                    <div className="k"><b className="eyebrow">Keep saying</b>{cards.keep.length ? cards.keep.map((x) => <p key={x}>{x}</p>) : <p className="small">Practice once to see what's working.</p>}</div>
+                    <div className="s"><b className="eyebrow">Stop saying</b>{cards.stop.length ? cards.stop.map((x) => <p key={x}>{x}</p>) : <p className="small">Nothing to drop. Nice.</p>}</div>
+                    <div className="t"><b className="eyebrow">Try saying</b>{cards.tries.map((x) => <p key={x}>{x}</p>)}</div>
+                  </div>
+                </>
+              ) : <p className="muted">Rehearse once and you&rsquo;ll get three cards here: what to keep saying, what to stop saying and what to try instead.</p>}
+              {askLine && <div className="askline"><b className="eyebrow">Your ask in one sentence</b><p>{askLine}</p></div>}
+              {weakest && (
+                <div className="drillcall">
+                  <div><b>Your weakest skill: {weakest.skill}</b> <span className="small muted">({weakest.score}/100 across {weakest.n} meetings)</span></div>
+                  <Link href={`/simulator/drill?skill=${encodeURIComponent(weakest.skill)}`} className="btn sm">Do a 2-minute drill</Link>
+                </div>
+              )}
+            </section>
             {mod && (
               <section className="panel" aria-labelledby="r2">
                 <h2 id="r2" className="sech">2. Brush up: {mod.title}</h2>
@@ -76,7 +103,7 @@ export default async function Rehearse({ params }: { params: Promise<{ id: strin
             )}
             <section className="panel" aria-labelledby="r3">
               <h2 id="r3" className="sech">3. After the visit</h2>
-              <p>Log the date of contact and move the stage so your next move updates. <Link href={`/pipeline/${p.id}`}>Update {p.name}</Link>{s.org.features.includes("STRATEGIST") && <> or <Link href="/strategy">ask the AI strategist</Link> what comes next</>}.</p>
+              <p>Log the date of contact and move the stage so your next move updates. <Link href={`/pipeline/${p.id}`}>Update {p.name}</Link>{s.org.features.includes("STRATEGIST") && <> or <Link href="/strategy">see research and strategy</Link></>}.</p>
             </section>
           </div>
           <aside className="panel" aria-labelledby="facts">

@@ -11,6 +11,9 @@ export const AUDIT_LABEL: Record<string, string> = {
   "research.capacity": "Set capacity from research",
   "export.prospects": "Exported prospects",
   "export.gifts": "Exported gifts",
+  "policy.accept": "Agreed to policies",
+  "report.save": "Wrote a contact report",
+  "import.crm": "Imported CRM records",
 };
 
 /** Records who looked at or changed sensitive donor information. Never throws. */

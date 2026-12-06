@@ -8,7 +8,9 @@ import { aiEnabled } from "@/lib/ai";
 import { money, moneyFull, STAGE_LABEL } from "@/lib/format";
 import { importCrm, writeBrief, type Brief } from "@/app/strategy-actions";
 
-export const metadata = { title: "AI strategist" };
+export const metadata = { title: "Research and strategy" };
+
+const SAMPLES = [["lakeshore", "University"], ["hollins-ridge", "Small college"], ["mesa-verde", "Community college foundation"], ["riverside", "Community foundation"], ["childrens-hospital", "Children's hospital foundation"], ["human-services", "Human services nonprofit"]] as const;
 
 const SEG = [
   { key: "ask", label: "Ready to ask", hint: "High capacity, strong affinity" },
@@ -35,14 +37,20 @@ export default async function Strategy({ searchParams }: { searchParams: Promise
   const ai = aiEnabled();
   const totalCap = scored.reduce((n, x) => n + x.sc.capacity, 0);
   const imported = ps.filter((p) => p.crm).length;
+  const researched = new Set((await db.prospectResearch.findMany({ where: { prospectId: { in: ps.map((p) => p.id) } }, select: { prospectId: true } })).map((r) => r.prospectId));
+  const queue = scored.filter((x) => !researched.has(x.p.id) && x.sc.capacity >= 100_000).slice(0, 6);
+  const [reports, links] = await Promise.all([
+    db.contactReport.count({ where: { prospect: { campaignId: c.id } } }),
+    db.mention.count({ where: { source: { campaignId: c.id } } }),
+  ]);
 
   return (
     <main className="band">
       <div className="wrap">
         <div className="vh">
           <div>
-            <h1>AI strategist</h1>
-            <p className="muted">Bring in your CRM, see every prospect scored for wealth (capacity) and affinity, and get a recommended next move, ask amount and asker for each. {ai ? "The AI strategist writes your campaign brief." : "Briefs are written from the scoring rules until an AI key is added."}</p>
+            <h1>Research and strategy</h1>
+            <p className="muted">Everything about who to ask, in one place: import your CRM, see each prospect scored for capacity and affinity, research the top ones, and get the campaign strategy brief. {ai ? "The AI strategist writes the brief." : "Briefs are written from the scoring rules until an AI key is added."}</p>
           </div>
           <div className="tools"><Link href="/pipeline" className="btn ghost sm">Pipeline</Link></div>
         </div>
@@ -57,6 +65,20 @@ export default async function Strategy({ searchParams }: { searchParams: Promise
             );
           })}
         </div>
+
+        {staff && queue.length > 0 && (
+          <section className="panel" aria-labelledby="rq" style={{ marginBottom: 24 }}>
+            <div className="vh"><h2 id="rq">Research next</h2><span className="small muted">Highest capacity with no research yet</span></div>
+            <ul className="rqueue">
+              {queue.map(({ p, sc }) => (
+                <li key={p.id}>
+                  <div><b>{p.name}</b><span className="small muted">{[p.location, `${money(sc.capacity)} capacity`, `affinity ${sc.affinity}`].filter(Boolean).join(" · ")}</span></div>
+                  <Link href={`/pipeline/${p.id}/research`} className="btn sm">Research</Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="grid2" style={{ marginBottom: 24 }}>
           <section className="panel" aria-labelledby="br">
@@ -84,7 +106,7 @@ export default async function Strategy({ searchParams }: { searchParams: Promise
             <h2 id="im">Import from your CRM</h2>
             {staff ? (
               <>
-                <p className="small muted">Export constituents with their giving summary as a CSV. We recognise the standard column names from each system; re-importing the same file updates records by CRM ID instead of duplicating them. {imported ? `${imported} prospects came from a CRM import.` : ""}</p>
+                <p className="small muted">Drop in any CSV export. We work out what it is from the columns: <b>constituents</b> (people and giving summary), <b>gifts</b>, <b>actions</b> (contact reports) or <b>relationships</b>. Import constituents first. Re-importing updates records by CRM ID instead of duplicating them. {imported ? `${imported} prospects came from a CRM import` : ""}{reports ? `, ${reports} contact reports, ${links} connections found in them` : ""}{imported ? "." : ""}</p>
                 <ActionForm action={importCrm} submitLabel="Import">
                   <label className="field"><span>Exported from</span>
                     <select name="crm" id="f_crm" defaultValue="Raiser's Edge NXT">{CRM_SYSTEMS.map((x) => <option key={x}>{x}</option>)}</select>
@@ -101,6 +123,15 @@ export default async function Strategy({ searchParams }: { searchParams: Promise
                     <li><b>Virtuous, Neon and others:</b> any contact export with name, ID and giving totals.</li>
                   </ul>
                   <p><a href="/strategy/template">Download a template CSV</a> to see every column we read.</p>
+                </details>
+                <details className="small" style={{ marginTop: 8 }}>
+                  <summary>Practice files (fictional Raiser&apos;s Edge exports)</summary>
+                  <p>Made-up donors for trying the import, research, timeline and connections. Import the files in order: 1, 2, 3, 4.</p>
+                  <ul className="brief">
+                    {SAMPLES.map(([key, label]) => (
+                      <li key={key}><b>{label}:</b> {["constituents", "gifts", "actions", "relationships"].map((k, i) => <span key={k}>{i ? " · " : ""}<a href={`/samples/re-nxt-${key}-${i + 1}-${k}.csv`} download>{i + 1}. {k}</a></span>)}</li>
+                    ))}
+                  </ul>
                 </details>
               </>
             ) : <p className="muted">Your campaign staff can import CRM exports here. You see scores for the prospects you own.</p>}
@@ -129,7 +160,7 @@ export default async function Strategy({ searchParams }: { searchParams: Promise
                     <td data-l="Segment"><span className={"tag" + (sc.segment === "ask" ? " hot" : "")}>{sc.segmentLabel}</span>{sc.flags.map((f) => <span key={f} className="tag" style={{ marginLeft: 4 }}>{f}</span>)}</td>
                     <td data-l="Suggested ask" className="n">{moneyFull(sc.suggestedAsk)}</td>
                     <td data-l="Next move"><span className="small">{sc.nextMove}</span><br /><span className="small muted">{sc.asker}</span></td>
-                    <td className="acts"><Link href={`/pipeline/${p.id}`} className="btn ghost sm">Open</Link></td>
+                    <td className="acts"><Link href={`/pipeline/${p.id}`} className="btn ghost sm">Open</Link> <Link href={`/pipeline/${p.id}/research`} className={"btn sm" + (researched.has(p.id) ? " ghost" : "")}>Research</Link></td>
                   </tr>
                 ))}
               </tbody>

@@ -1,0 +1,44 @@
+Constituent ID,Name,First name,Last name,Preferred city,Preferred state,Age,Constituent codes,Class of,Wealth rating,Total giving,Largest gift amount,First gift date,Last gift date,Consecutive years given,Events attended,Volunteer,Board member,Interests,Notes
+HRC-1000,Rashid Yamada,Rashid,Yamada,Denver,CO,47,Friend,,"$5,000,000","$10,000","$5,000",9/16/2012,4/26/2021,14,9,Yes,No,"alumni, environment",Partner at a law firm.
+HRC-1001,Gordon Sterling,Gordon,Sterling,Denver,CO,39,Alumni,1977,"$500,000","$100,000","$25,000",4/10/2024,6/3/2022,2,7,No,No,"the arts, faculty research",Engineer at a tech company.
+HRC-1002,Mei Vasquez,Mei,Vasquez,Austin,TX,63,Alumni,2004,"$100,000","$30,000","$10,000",12/21/2013,1/26/2026,13,4,Yes,No,"libraries, writing",Partner at a law firm.
+HRC-1003,Peter Rasmussen,Peter,Rasmussen,Boston,MA,81,Friend,,"$1,000,000","$50,000","$10,000",2/2/2019,8/13/2026,7,6,No,No,"libraries, writing",Retired cfo.
+HRC-1004,Andre Marchetti,Andre,Marchetti,Chicago,IL,50,Alumni,1967,"$500,000",$700,$100,9/7/2015,3/17/2023,11,9,No,No,"scholarships, libraries",Restaurant group owner.
+HRC-1005,Desmond Patel,Desmond,Patel,Boston,MA,75,Alumni,1997,,"$3,500",$500,12/5/2014,10/1/2026,12,9,No,No,"alumni, scholarships",Hospital administrator.
+HRC-1006,Julian Yamada,Julian,Yamada,Columbus,OH,56,Friend,,"$5,000,000",$200,$100,6/19/2024,3/14/2026,2,8,No,No,"libraries, environment",Nonprofit executive.
+HRC-1007,Robert Rasmussen,Robert,Rasmussen,Phoenix,AZ,81,Friend; Trustee,,"$2,500,000","$1,500",$500,5/12/2005,4/8/2025,21,8,No,No,"faculty research, the arts",Hospital administrator.
+HRC-1008,Alicia Okafor,Alicia,Okafor,Columbus,OH,69,Alumni,1982,"$250,000","$10,000","$5,000",2/10/2014,3/12/2026,12,5,Yes,No,"libraries, environment",Hospital administrator.
+HRC-1009,Imani Okafor,Imani,Okafor,Boston,MA,67,Alumni,2006,"$50,000","$7,500","$2,500",9/1/2012,10/13/2026,14,5,Yes,No,"writing, libraries",Partner at a law firm.
+HRC-1010,Victor Hale,Victor,Hale,San Francisco,CA,85,Parent; Friend,,"$1,000,000","$700,000","$100,000",7/13/2012,6/24/2022,14,5,Yes,No,"startups, entrepreneurs, business",Founder of a software company.
+HRC-1011,Mei Rasmussen,Mei,Rasmussen,Denver,CO,42,Alumni,1990,"$5,000,000","$400,000","$100,000",12/3/2009,3/1/2026,17,4,Yes,Yes,"scholarships, libraries",Real estate developer.
+HRC-1012,Raymond Quintero,Raymond,Quintero,San Francisco,CA,41,Alumni,1966,"$100,000","$150,000","$50,000",9/19/2024,7/27/2026,2,2,No,No,"startups, entrepreneurs, business",Founder of a software company.
+HRC-1013,Ingrid Yamada,Ingrid,Yamada,Raleigh,NC,47,Alumni; Parent,1985,"$100,000","$35,000","$5,000",3/28/2010,11/6/2026,16,2,Yes,No,"alumni, environment",Hospital administrator.
+HRC-1014,Julian Rasmussen,Julian,Rasmussen,Boston,MA,82,Alumni,1986,"$250,000","$3,000","$1,000",12/23/2013,1/27/2024,13,0,No,No,"writing, scholarships",Partner at a law firm.
+HRC-1015,Ingrid Halvorsen,Ingrid,Halvorsen,Raleigh,NC,83,Friend,,,"$17,500","$2,500",11/2/2009,11/6/2026,17,7,No,No,"the arts, libraries",Investment banker.
+HRC-1016,Marcus Hale,Marcus,Hale,Seattle,WA,81,Alumni; Trustee,1982,"$2,500,000","$15,000","$2,500",9/7/2002,8/3/2026,24,0,No,Yes,"the arts, writing",Retired cfo.
+HRC-1017,Theresa Quintero,Theresa,Quintero,Chicago,IL,80,Alumni,1991,,"$500,000","$100,000",9/20/2001,9/28/2026,25,1,Yes,No,"scholarships, environment",Orthopedic surgeon.
+HRC-1018,Grace Whitaker,Grace,Whitaker,San Francisco,CA,40,Alumni; Parent,1975,"$100,000","$35,000","$5,000",3/18/2020,11/22/2024,6,3,No,No,"startups, entrepreneurs, business",Founder of a software company.
+HRC-1019,Victor Thibodeaux,Victor,Thibodeaux,Ithaca,NY,79,Alumni,1998,"$100,000","$50,000","$25,000",10/18/2022,2/6/2026,4,8,Yes,No,"the arts, environment",Partner at a law firm.
+HRC-1020,Margaret Abernathy,Margaret,Abernathy,Charlotte,NC,41,Alumni,2010,"$50,000","$500,000","$100,000",12/8/2005,11/20/2026,21,0,No,No,"the arts, libraries",Hospital administrator.
+HRC-1021,Elliot Prescott,Elliot,Prescott,Chicago,IL,41,Alumni,1971,"$250,000","$30,000","$10,000",4/16/2002,1/21/2026,24,4,Yes,No,"alumni, libraries",Pediatrician.
+HRC-1022,Julian Nakamura,Julian,Nakamura,Denver,CO,84,Alumni,1984,"$50,000","$60,000","$10,000",9/15/2006,6/25/2026,20,5,Yes,No,"writing, the arts",Nonprofit executive.
+HRC-1023,Sofia Zielinski,Sofia,Zielinski,Denver,CO,44,Alumni,1977,"$2,500,000","$5,000","$1,000",8/28/2020,5/20/2026,6,7,Yes,Yes,"the arts, environment",Hospital administrator.
+HRC-1024,Frank Underwood,Frank,Underwood,San Francisco,CA,67,Friend,,"$100,000","$10,000","$5,000",2/5/2002,12/23/2023,24,4,No,No,"the arts, scholarships",Retired cfo.
+HRC-1025,Sofia Lindqvist,Sofia,Lindqvist,Boston,MA,63,Alumni,1966,"$500,000","$100,000","$25,000",11/2/2007,1/23/2020,19,4,No,No,"faculty research, libraries",Founder of a software company.
+HRC-1026,Walter Iverson,Walter,Iverson,San Francisco,CA,58,Friend,,"$1,000,000",$200,$100,5/25/2015,8/11/2025,11,2,Yes,No,"the arts, libraries",Hospital administrator.
+HRC-1027,Grace Ashford,Grace,Ashford,Phoenix,AZ,80,Alumni,2011,"$50,000","$70,000","$10,000",10/24/2004,6/19/2020,22,7,Yes,No,"faculty research, alumni",Venture capitalist.
+HRC-1028,Andre Rasmussen,Andre,Rasmussen,Ithaca,NY,76,Friend,,"$250,000","$80,000","$10,000",5/22/2022,11/27/2026,4,7,Yes,No,"the arts, environment",Venture capitalist.
+HRC-1029,Leah Zielinski,Leah,Zielinski,Charlotte,NC,34,Alumni; Parent,1988,,$200,$100,8/16/2010,9/10/2026,16,7,Yes,No,"alumni, faculty research",Venture capitalist.
+HRC-1030,Elliot Nakamura,Elliot,Nakamura,Columbus,OH,81,Alumni,1995,"$500,000","$200,000","$25,000",5/9/2019,7/11/2026,7,1,Yes,No,"the arts, writing",Retired teacher.
+HRC-1031,Grace Marchetti,Grace,Marchetti,San Francisco,CA,82,Friend,,"$2,500,000","$20,000","$2,500",3/11/2015,7/25/2026,11,1,No,No,"writing, the arts",Owner of a construction firm.
+HRC-1032,Bianca Kowalski,Bianca,Kowalski,Seattle,WA,87,Alumni,1981,"$1,000,000","$1,000",$500,11/26/2004,4/25/2026,22,9,No,No,"scholarships, alumni",Founder of a software company.
+HRC-1033,Naomi Kowalski,Naomi,Kowalski,Columbus,OH,49,Friend; Trustee,,"$5,000,000","$15,000","$2,500",4/14/2010,2/9/2026,16,8,No,No,"environment, alumni",Investment banker.
+HRC-1034,Daniel Moreau,Daniel,Moreau,Columbus,OH,72,Alumni,1984,,"$400,000","$50,000",3/22/2020,7/26/2023,6,2,No,No,"writing, libraries",Hospital administrator.
+HRC-1035,Victor Lindqvist,Victor,Lindqvist,Columbus,OH,44,Friend,,"$50,000","$125,000","$25,000",2/18/2013,5/23/2026,13,5,Yes,No,"faculty research, libraries",Engineer at a tech company.
+HRC-1036,Ada Whitaker,Ada,Whitaker,Columbus,OH,48,Friend,,,$200,$100,3/16/2016,1/12/2026,10,2,No,No,"the arts, scholarships",Nonprofit executive.
+HRC-1037,Leah Delgado,Leah,Delgado,Raleigh,NC,56,Alumni,1984,"$100,000","$40,000","$5,000",8/3/2022,8/21/2026,4,6,No,No,"environment, scholarships",Real estate developer.
+HRC-1038,Keiko Nakamura,Keiko,Nakamura,Charlotte,NC,58,Alumni,1976,"$1,000,000","$1,500",$500,9/19/2005,11/18/2024,21,1,No,No,"alumni, libraries",Owner of a construction firm.
+HRC-1039,Rosa Moreau,Rosa,Moreau,Atlanta,GA,60,Alumni,1976,"$2,500,000","$300,000","$100,000",3/14/2020,11/4/2020,6,6,No,Yes,"libraries, faculty research",Engineer at a tech company.
+HRC-1040,Elliot Lindqvist,Elliot,Lindqvist,Charlotte,NC,39,Friend,,"$1,000,000",$600,$100,2/1/2004,8/11/2026,22,2,No,No,"scholarships, environment",Partner at a law firm.
+HRC-1041,Curtis Yamada,Curtis,Yamada,Raleigh,NC,79,Friend,,"$250,000",$200,$100,10/16/2021,6/5/2024,5,8,No,No,"writing, scholarships",Partner at a law firm.
+HRC-2000,The Chen Family,,Chen,San Francisco,CA,,Parent; Friend; Trustee,,"$2,500,000","$310,000","$50,000",9/18/2012,9/18/2022,14,6,No,Yes,"scholarships, startups",Family business owners.

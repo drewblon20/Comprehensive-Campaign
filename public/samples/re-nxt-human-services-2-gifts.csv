@@ -1,0 +1,144 @@
+Gift ID,Constituent ID,Constituent name,Gift date,Gift amount,Gift type,Fund,Campaign,Appeal
+HLS-G50001,HLS-1000,Rashid Castellanos,5/18/2025,$25,Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50002,HLS-1000,Rashid Castellanos,5/10/2022,$100,Cash,Food pantry,Comprehensive campaign,Year-end appeal
+HLS-G50003,HLS-1000,Rashid Castellanos,3/3/2024,$50,Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50004,HLS-1000,Rashid Castellanos,9/24/2022,$25,Cash,Job training,Comprehensive campaign,Giving day
+HLS-G50005,HLS-1000,Rashid Castellanos,2/7/2026,$100,Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50006,HLS-1001,Carmen Patel,11/1/2024,"$1,000",Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50007,HLS-1001,Carmen Patel,4/27/2025,"$10,000",Cash,Food pantry,Comprehensive campaign,Giving day
+HLS-G50008,HLS-1001,Carmen Patel,2/13/2021,"$10,000",Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50009,HLS-1001,Carmen Patel,2/24/2023,"$10,000",Cash,Family shelter,Comprehensive campaign,Personal solicitation
+HLS-G50010,HLS-1001,Carmen Patel,11/16/2024,"$1,000",Cash,Annual fund,Comprehensive campaign,Event
+HLS-G50011,HLS-1001,Carmen Patel,6/20/2025,"$1,000",Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50012,HLS-1002,Hector Iverson,8/24/2025,$50,Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50013,HLS-1002,Hector Iverson,8/18/2024,$250,Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50014,HLS-1002,Hector Iverson,10/8/2021,$50,Cash,Food pantry,Comprehensive campaign,Personal solicitation
+HLS-G50015,HLS-1002,Hector Iverson,9/8/2025,$500,Cash,Job training,Comprehensive campaign,Event
+HLS-G50016,HLS-1002,Hector Iverson,10/14/2021,$250,Cash,Annual fund,Comprehensive campaign,Giving day
+HLS-G50017,HLS-1002,Hector Iverson,10/8/2025,$500,Cash,Job training,Comprehensive campaign,Giving day
+HLS-G50018,HLS-1003,Elliot Brennan,5/12/2025,"$2,500",Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50019,HLS-1003,Elliot Brennan,4/19/2021,"$1,000",Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50020,HLS-1003,Elliot Brennan,9/1/2022,"$5,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HLS-G50021,HLS-1004,Elliot Kowalski,11/9/2025,"$25,000",Pledge,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50022,HLS-1004,Elliot Kowalski,8/24/2024,"$12,500",Cash,Family shelter,Comprehensive campaign,Giving day
+HLS-G50023,HLS-1004,Elliot Kowalski,3/18/2025,"$5,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HLS-G50024,HLS-1004,Elliot Kowalski,4/8/2023,"$50,000",Cash,Family shelter,Comprehensive campaign,Giving day
+HLS-G50025,HLS-1004,Elliot Kowalski,4/24/2025,"$12,500",Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50026,HLS-1005,Rosa Ndiaye,9/17/2023,"$12,500",Cash,Job training,Comprehensive campaign,Personal solicitation
+HLS-G50027,HLS-1006,Margaret Marchetti,5/9/2022,$25,Cash,Family shelter,Comprehensive campaign,Personal solicitation
+HLS-G50028,HLS-1006,Margaret Marchetti,9/15/2022,$25,Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50029,HLS-1006,Margaret Marchetti,3/27/2026,$100,Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50030,HLS-1006,Margaret Marchetti,2/16/2021,$25,Cash,Food pantry,Comprehensive campaign,Personal solicitation
+HLS-G50031,HLS-1007,Rashid Kowalski,4/1/2023,$250,Cash,Job training,Comprehensive campaign,Event
+HLS-G50032,HLS-1007,Rashid Kowalski,6/3/2023,$25,Cash,Food pantry,Comprehensive campaign,Year-end appeal
+HLS-G50033,HLS-1007,Rashid Kowalski,4/28/2026,$125,Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50034,HLS-1007,Rashid Kowalski,4/27/2026,$25,Cash,Job training,Comprehensive campaign,Event
+HLS-G50035,HLS-1008,Omar Quintero,5/11/2026,$250,Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50036,HLS-1008,Omar Quintero,2/18/2024,"$2,500",Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50037,HLS-1009,Naomi Osei,3/14/2023,$125,Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50038,HLS-1009,Naomi Osei,9/21/2024,$25,Cash,Food pantry,Comprehensive campaign,Personal solicitation
+HLS-G50039,HLS-1009,Naomi Osei,11/13/2026,$62,Cash,Food pantry,Comprehensive campaign,Year-end appeal
+HLS-G50040,HLS-1010,Robert Yamada,7/6/2025,"$12,500",Cash,Family shelter,Comprehensive campaign,Personal solicitation
+HLS-G50041,HLS-1010,Robert Yamada,9/14/2021,"$12,500",Cash,Job training,Comprehensive campaign,Event
+HLS-G50042,HLS-1010,Robert Yamada,8/6/2026,"$12,500",Cash,Annual fund,Comprehensive campaign,Event
+HLS-G50043,HLS-1010,Robert Yamada,7/12/2021,"$25,000",Cash,Annual fund,Comprehensive campaign,Event
+HLS-G50044,HLS-1010,Robert Yamada,11/20/2022,"$25,000",Cash,Food pantry,Comprehensive campaign,Personal solicitation
+HLS-G50045,HLS-1010,Robert Yamada,7/28/2021,"$50,000",Cash,Annual fund,Comprehensive campaign,Giving day
+HLS-G50046,HLS-1011,Felix Marchetti,8/27/2023,"$25,000",Cash,Job training,Comprehensive campaign,Giving day
+HLS-G50047,HLS-1011,Felix Marchetti,7/7/2025,"$25,000",Pledge,Food pantry,Comprehensive campaign,Giving day
+HLS-G50048,HLS-1011,Felix Marchetti,5/17/2026,"$10,000",Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50049,HLS-1011,Felix Marchetti,10/19/2025,"$10,000",Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50050,HLS-1011,Felix Marchetti,8/27/2021,"$50,000",Cash,Job training,Comprehensive campaign,Personal solicitation
+HLS-G50051,HLS-1012,Ingrid Yamada,4/24/2025,"$1,250",Cash,Food pantry,Comprehensive campaign,Year-end appeal
+HLS-G50052,HLS-1013,Grace Delgado,3/12/2021,$250,Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50053,HLS-1013,Grace Delgado,11/2/2026,$25,Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50054,HLS-1014,Evelyn Marchetti,7/9/2021,$62,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HLS-G50055,HLS-1014,Evelyn Marchetti,11/14/2026,$62,Cash,Annual fund,Comprehensive campaign,Giving day
+HLS-G50056,HLS-1014,Evelyn Marchetti,10/10/2026,$62,Cash,Job training,Comprehensive campaign,Event
+HLS-G50057,HLS-1014,Evelyn Marchetti,4/14/2023,$62,Cash,Job training,Comprehensive campaign,Event
+HLS-G50058,HLS-1014,Evelyn Marchetti,5/7/2025,$25,Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50059,HLS-1014,Evelyn Marchetti,2/20/2024,$25,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HLS-G50060,HLS-1015,Mei Patel,5/1/2025,$25,Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50061,HLS-1016,Ada Delgado,11/9/2023,$500,Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50062,HLS-1016,Ada Delgado,2/24/2022,$500,Cash,Food pantry,Comprehensive campaign,Giving day
+HLS-G50063,HLS-1016,Ada Delgado,6/8/2021,"$1,250",Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50064,HLS-1017,Bianca Halvorsen,7/20/2023,"$25,000",Cash,Job training,Comprehensive campaign,Personal solicitation
+HLS-G50065,HLS-1017,Bianca Halvorsen,6/17/2024,"$5,000",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+HLS-G50066,HLS-1018,Carmen Prescott,9/7/2024,"$25,000",Pledge,Family shelter,Comprehensive campaign,Giving day
+HLS-G50067,HLS-1018,Carmen Prescott,10/8/2026,"$12,500",Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50068,HLS-1019,Ada Quintero,4/17/2026,"$6,250",Cash,Family shelter,Comprehensive campaign,Personal solicitation
+HLS-G50069,HLS-1020,Imani Brennan,11/17/2025,$500,Cash,Annual fund,Comprehensive campaign,Event
+HLS-G50070,HLS-1020,Imani Brennan,6/2/2022,$50,Cash,Family shelter,Comprehensive campaign,Giving day
+HLS-G50071,HLS-1020,Imani Brennan,7/24/2022,$125,Cash,Job training,Comprehensive campaign,Event
+HLS-G50072,HLS-1020,Imani Brennan,8/5/2026,$50,Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50073,HLS-1021,Carmen Nakamura,5/19/2026,"$1,250",Cash,Job training,Comprehensive campaign,Giving day
+HLS-G50074,HLS-1021,Carmen Nakamura,5/1/2022,$500,Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50075,HLS-1021,Carmen Nakamura,9/2/2023,$500,Cash,Family shelter,Comprehensive campaign,Giving day
+HLS-G50076,HLS-1021,Carmen Nakamura,8/26/2025,"$2,500",Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50077,HLS-1021,Carmen Nakamura,9/25/2024,"$1,250",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+HLS-G50078,HLS-1021,Carmen Nakamura,4/27/2025,$500,Cash,Job training,Comprehensive campaign,Giving day
+HLS-G50079,HLS-1022,Leah Kowalski,4/14/2025,$250,Cash,Annual fund,Comprehensive campaign,Event
+HLS-G50080,HLS-1023,Mei Yamada,10/22/2024,"$2,500",Cash,Family shelter,Comprehensive campaign,Personal solicitation
+HLS-G50081,HLS-1023,Mei Yamada,7/16/2022,"$2,500",Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50082,HLS-1023,Mei Yamada,5/19/2026,"$2,500",Cash,Job training,Comprehensive campaign,Giving day
+HLS-G50083,HLS-1024,Evelyn Okafor,11/13/2022,"$6,250",Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50084,HLS-1024,Evelyn Okafor,4/15/2026,"$2,500",Cash,Food pantry,Comprehensive campaign,Personal solicitation
+HLS-G50085,HLS-1024,Evelyn Okafor,7/7/2024,"$2,500",Cash,Food pantry,Comprehensive campaign,Personal solicitation
+HLS-G50086,HLS-1024,Evelyn Okafor,8/27/2024,"$25,000",Cash,Family shelter,Comprehensive campaign,Giving day
+HLS-G50087,HLS-1025,Desmond Moreau,1/13/2021,$250,Cash,Food pantry,Comprehensive campaign,Giving day
+HLS-G50088,HLS-1025,Desmond Moreau,2/5/2023,"$1,250",Cash,Annual fund,Comprehensive campaign,Giving day
+HLS-G50089,HLS-1025,Desmond Moreau,11/28/2025,"$2,500",Cash,Food pantry,Comprehensive campaign,Giving day
+HLS-G50090,HLS-1025,Desmond Moreau,1/21/2023,$250,Cash,Annual fund,Comprehensive campaign,Giving day
+HLS-G50091,HLS-1025,Desmond Moreau,4/4/2025,"$2,500",Cash,Job training,Comprehensive campaign,Event
+HLS-G50092,HLS-1026,Marcus Underwood,4/22/2023,"$5,000",Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50093,HLS-1027,Imani Halvorsen,7/9/2021,"$2,500",Cash,Job training,Comprehensive campaign,Personal solicitation
+HLS-G50094,HLS-1027,Imani Halvorsen,2/27/2025,$625,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+HLS-G50095,HLS-1027,Imani Halvorsen,8/3/2025,$250,Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50096,HLS-1028,Curtis Halvorsen,7/26/2026,$250,Cash,Food pantry,Comprehensive campaign,Giving day
+HLS-G50097,HLS-1029,Walter Thibodeaux,1/7/2023,"$1,000",Cash,Job training,Comprehensive campaign,Event
+HLS-G50098,HLS-1029,Walter Thibodeaux,1/22/2025,"$10,000",Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50099,HLS-1029,Walter Thibodeaux,3/12/2023,"$2,500",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HLS-G50100,HLS-1029,Walter Thibodeaux,2/11/2021,"$5,000",Cash,Food pantry,Comprehensive campaign,Personal solicitation
+HLS-G50101,HLS-1029,Walter Thibodeaux,8/2/2026,"$2,500",Cash,Family shelter,Comprehensive campaign,Personal solicitation
+HLS-G50102,HLS-1029,Walter Thibodeaux,2/14/2023,"$10,000",Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50103,HLS-1030,Andre Wainwright,8/20/2021,$250,Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50104,HLS-1030,Andre Wainwright,3/3/2023,$125,Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50105,HLS-1030,Andre Wainwright,8/3/2023,$62,Cash,Food pantry,Comprehensive campaign,Personal solicitation
+HLS-G50106,HLS-1031,Victor Vasquez,7/27/2023,$250,Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50107,HLS-1032,Curtis Fairbanks,6/27/2026,"$10,000",Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50108,HLS-1032,Curtis Fairbanks,11/26/2025,"$5,000",Cash,Job training,Comprehensive campaign,Personal solicitation
+HLS-G50109,HLS-1032,Curtis Fairbanks,5/4/2025,"$10,000",Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50110,HLS-1032,Curtis Fairbanks,1/20/2022,"$10,000",Cash,Annual fund,Comprehensive campaign,Giving day
+HLS-G50111,HLS-1033,Alicia Abernathy,10/8/2022,$125,Cash,Job training,Comprehensive campaign,Personal solicitation
+HLS-G50112,HLS-1033,Alicia Abernathy,9/23/2023,$250,Cash,Annual fund,Comprehensive campaign,Giving day
+HLS-G50113,HLS-1033,Alicia Abernathy,10/23/2026,$25,Cash,Family shelter,Comprehensive campaign,Event
+HLS-G50114,HLS-1034,Keiko Castellanos,10/2/2025,$25,Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50115,HLS-1034,Keiko Castellanos,6/21/2025,$62,Cash,Job training,Comprehensive campaign,Event
+HLS-G50116,HLS-1035,Andre Iverson,3/6/2022,$50,Cash,Family shelter,Comprehensive campaign,Personal solicitation
+HLS-G50117,HLS-1035,Andre Iverson,8/26/2025,$125,Cash,Family shelter,Comprehensive campaign,Giving day
+HLS-G50118,HLS-1035,Andre Iverson,5/2/2024,$50,Cash,Food pantry,Comprehensive campaign,Giving day
+HLS-G50119,HLS-1035,Andre Iverson,3/23/2023,$50,Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50120,HLS-1035,Andre Iverson,7/14/2021,$250,Cash,Annual fund,Comprehensive campaign,Event
+HLS-G50121,HLS-1035,Andre Iverson,2/17/2022,$125,Cash,Job training,Comprehensive campaign,Personal solicitation
+HLS-G50122,HLS-1036,Curtis Patel,1/5/2023,"$50,000",Pledge,Food pantry,Comprehensive campaign,Event
+HLS-G50123,HLS-1036,Curtis Patel,3/25/2021,"$12,500",Cash,Annual fund,Comprehensive campaign,Giving day
+HLS-G50124,HLS-1037,Helen Lindqvist,4/4/2023,$50,Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50125,HLS-1037,Helen Lindqvist,1/13/2024,$25,Cash,Food pantry,Comprehensive campaign,Personal solicitation
+HLS-G50126,HLS-1037,Helen Lindqvist,8/6/2025,$100,Cash,Annual fund,Comprehensive campaign,Event
+HLS-G50127,HLS-1037,Helen Lindqvist,8/1/2024,$25,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+HLS-G50128,HLS-1038,Peter Prescott,11/17/2022,"$100,000",Pledge,Annual fund,Comprehensive campaign,Giving day
+HLS-G50129,HLS-1038,Peter Prescott,3/13/2024,"$25,000",Cash,Food pantry,Comprehensive campaign,Event
+HLS-G50130,HLS-1038,Peter Prescott,8/28/2023,"$10,000",Cash,Family shelter,Comprehensive campaign,Giving day
+HLS-G50131,HLS-1039,Yolanda Sterling,7/14/2024,"$25,000",Pledge,Family shelter,Comprehensive campaign,Event
+HLS-G50132,HLS-1039,Yolanda Sterling,3/13/2022,"$25,000",Cash,Food pantry,Comprehensive campaign,Year-end appeal
+HLS-G50133,HLS-1039,Yolanda Sterling,4/17/2022,"$2,500",Cash,Job training,Comprehensive campaign,Personal solicitation
+HLS-G50134,HLS-1040,Carmen Hale,6/18/2021,"$5,000",Cash,Annual fund,Comprehensive campaign,Event
+HLS-G50135,HLS-1040,Carmen Hale,3/19/2026,"$5,000",Cash,Job training,Comprehensive campaign,Event
+HLS-G50136,HLS-1040,Carmen Hale,11/10/2021,$500,Cash,Family shelter,Comprehensive campaign,Giving day
+HLS-G50137,HLS-1040,Carmen Hale,10/12/2024,"$1,250",Cash,Family shelter,Comprehensive campaign,Year-end appeal
+HLS-G50138,HLS-1041,Felix Underwood,2/28/2026,$625,Cash,Job training,Comprehensive campaign,Giving day
+HLS-G50139,HLS-1041,Felix Underwood,3/3/2025,$250,Cash,Food pantry,Comprehensive campaign,Personal solicitation
+HLS-G50140,HLS-1041,Felix Underwood,10/1/2021,$250,Cash,Family shelter,Comprehensive campaign,Personal solicitation
+HLS-G50141,HLS-2000,The Chen Family,2/2/2021,"$25,000",Pledge,Job training,Comprehensive campaign,Personal solicitation
+HLS-G50142,HLS-2000,The Chen Family,2/2/2023,"$5,000",Cash,Job training,Comprehensive campaign,Year-end appeal
+HLS-G50143,HLS-2000,The Chen Family,4/2/2023,"$12,500",Cash,Food pantry,Comprehensive campaign,Giving day

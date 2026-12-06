@@ -15,6 +15,12 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
   const m = ms.find((x) => x.orgId === s.org.id) ?? ms.find((x) => x.org.rosterPublic) ?? (s.user.superAdmin || ms[0]?.user.openToTalk ? ms[0] : undefined);
   if (!m) notFound();
   const own = m.orgId === s.org.id;
+  const [done, boss, reports] = await Promise.all([
+    db.lessonCompletion.count({ where: { userId: m.userId } }),
+    own && m.reportsToId ? db.membership.findUnique({ where: { id: m.reportsToId }, select: { userId: true, title: true, user: { select: { name: true } } } }) : null,
+    own ? db.membership.findMany({ where: { reportsToId: m.id }, select: { userId: true, title: true, user: { select: { name: true } } } }) : [],
+  ]);
+  const list = (t: string) => t.split(",").map((x) => x.trim()).filter(Boolean);
   return (
     <main className="band">
       <div className="wrap narrow">
@@ -30,8 +36,17 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
           {seniorityText(m) && <div><dt>Seniority</dt><dd>{seniorityText(m)}</dd></div>}
           {m.user.yearsExperience !== null && <div><dt>Experience</dt><dd>{m.user.yearsExperience} {m.user.yearsExperience === 1 ? "year" : "years"}</dd></div>}
           {m.team && <div><dt>Team</dt><dd>{m.team}</dd></div>}
+          {m.user.location && <div><dt>Based in</dt><dd>{m.user.location}</dd></div>}
+          {m.user.education && <div><dt>Education</dt><dd>{m.user.education}</dd></div>}
+          {m.user.languages && <div><dt>Languages</dt><dd>{m.user.languages}</dd></div>}
+          <div><dt>CC Academy</dt><dd>{done} {done === 1 ? "lesson" : "lessons"} completed</dd></div>
+          {boss && <div><dt>Reports to</dt><dd><Link href={`/people/${boss.userId}`}>{boss.user.name}</Link></dd></div>}
+          {reports.length > 0 && <div><dt>Leads</dt><dd>{reports.map((r, i) => <span key={r.userId}>{i ? ", " : ""}<Link href={`/people/${r.userId}`}>{r.user.name}</Link></span>)}</dd></div>}
           {own && <div><dt>Email</dt><dd><a href={`mailto:${m.user.email}`}>{m.user.email}</a></dd></div>}
+          {m.user.linkedinUrl && <div><dt>LinkedIn</dt><dd><a href={m.user.linkedinUrl} target="_blank" rel="noopener noreferrer">Profile ↗</a></dd></div>}
         </dl>
+        {(m.user.specialties || m.user.mentorAvailable) && <p className="pmeta small" style={{ marginBottom: 12 }}>{m.user.mentorAvailable && <span className="tag hot">Open to mentoring</span>}{list(m.user.specialties).map((t) => <span key={t} className="tag">{t}</span>)}</p>}
+        {m.user.highlights && <section className="panel" style={{ margin: "12px 0" }}><h2 className="sech">Career highlights</h2><p style={{ whiteSpace: "pre-line" }}>{m.user.highlights}</p></section>}
         {m.user.talkTopics && <p className="pmeta small" style={{ marginBottom: 12 }}>{m.user.talkTopics.split(",").map((t) => t.trim()).filter(Boolean).map((t) => <span key={t} className="tag">{t}</span>)}</p>}
         {m.user.bio && <div className="prose">{m.user.bio.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}</div>}
         {m.userId === s.user.id && <Link href="/profile" className="btn ghost">Edit your profile</Link>}

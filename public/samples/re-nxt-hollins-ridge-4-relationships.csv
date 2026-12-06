@@ -1,0 +1,15 @@
+Constituent ID,Constituent name,Related constituent ID,Related constituent name,Relationship,Reciprocal
+HRC-1009,Imani Okafor,HRC-1018,Grace Whitaker,Friend,Friend
+HRC-1037,Leah Delgado,HRC-1005,Desmond Patel,Friend,Friend
+HRC-1033,Naomi Kowalski,HRC-1025,Sofia Lindqvist,Board colleague,Board colleague
+HRC-1009,Imani Okafor,HRC-1005,Desmond Patel,Spouse,Spouse
+HRC-1012,Raymond Quintero,HRC-1021,Elliot Prescott,Friend,Friend
+HRC-1003,Peter Rasmussen,HRC-1037,Leah Delgado,Business partner,Business partner
+HRC-1001,Gordon Sterling,HRC-1036,Ada Whitaker,Sibling,Sibling
+HRC-1000,Rashid Yamada,HRC-1023,Sofia Zielinski,Friend,Friend
+HRC-1016,Marcus Hale,HRC-1008,Alicia Okafor,Classmate,Classmate
+HRC-1033,Naomi Kowalski,HRC-1007,Robert Rasmussen,Board colleague,Board colleague
+HRC-1028,Andre Rasmussen,HRC-1020,Margaret Abernathy,Business partner,Business partner
+HRC-1018,Grace Whitaker,HRC-1022,Julian Nakamura,Board colleague,Board colleague
+HRC-1031,Grace Marchetti,HRC-1028,Andre Rasmussen,Classmate,Classmate
+HRC-1001,Gordon Sterling,HRC-1015,Ingrid Halvorsen,Spouse,Spouse

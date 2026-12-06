@@ -1,0 +1,44 @@
+Constituent ID,Name,First name,Last name,Preferred city,Preferred state,Age,Constituent codes,Class of,Wealth rating,Total giving,Largest gift amount,First gift date,Last gift date,Consecutive years given,Events attended,Volunteer,Board member,Interests,Notes
+MVH-1000,Thomas Yamada,Thomas,Yamada,Denver,CO,85,Friend,,"$100,000","$20,000","$10,000",6/12/2016,10/3/2026,10,0,No,No,"research, cancer research",Orthopedic surgeon.
+MVH-1001,Grace Zielinski,Grace,Zielinski,Columbus,OH,75,Friend,,,"$2,000",$250,5/12/2006,5/2/2020,20,0,No,No,"grateful patient family, NICU",Restaurant group owner.
+MVH-1002,Helen Ndiaye,Helen,Ndiaye,Boston,MA,60,Friend,,"$1,000,000","$15,000","$5,000",6/18/2007,9/20/2026,19,0,Yes,No,"research, grateful patient family",Hospital administrator.
+MVH-1003,Ingrid Marchetti,Ingrid,Marchetti,Denver,CO,72,Friend,,"$250,000","$1,000",$500,3/8/2008,11/8/2026,18,1,No,No,"pediatrics, NICU",Restaurant group owner.
+MVH-1004,Naomi Whitaker,Naomi,Whitaker,Charlotte,NC,46,Friend,,"$1,000,000","$20,000","$5,000",9/2/2024,4/25/2026,2,1,No,No,"mental health, NICU",Retired cfo.
+MVH-1005,Hector Vasquez,Hector,Vasquez,Charlotte,NC,45,Friend; Trustee,,"$2,500,000","$1,500",$500,10/15/2019,10/18/2019,7,0,No,No,"cancer research, mental health",Owner of a construction firm.
+MVH-1006,Sofia Chen,Sofia,Chen,Columbus,OH,37,Friend,,"$2,500,000","$3,000",$500,6/7/2020,11/22/2026,6,2,Yes,No,"nursing, pediatrics",Founder of a software company.
+MVH-1007,Margaret Lindqvist,Margaret,Lindqvist,Phoenix,AZ,79,Friend,,"$100,000","$1,250",$250,8/27/2024,7/28/2026,2,6,No,No,"mental health, NICU",Pediatrician.
+MVH-1008,Curtis Iverson,Curtis,Iverson,Charlotte,NC,35,Friend,,"$100,000","$20,000","$10,000",3/20/2017,10/14/2021,9,7,No,No,"NICU, research",Owner of a construction firm.
+MVH-1009,Felix Sterling,Felix,Sterling,Phoenix,AZ,46,Parent; Friend,,,"$200,000","$100,000",8/22/2001,10/8/2026,25,7,No,No,"grateful patient family, pediatrics",Hospital administrator.
+MVH-1010,Robert Okafor,Robert,Okafor,Denver,CO,53,Friend,,"$100,000","$800,000","$100,000",1/21/2024,2/11/2026,2,1,Yes,No,"mental health, research",Investment banker.
+MVH-1011,Naomi Quintero,Naomi,Quintero,Chicago,IL,58,Friend,,,"$80,000","$10,000",11/13/2004,10/28/2026,22,5,No,No,"cancer research, NICU",Owner of a construction firm.
+MVH-1012,Victor Delgado,Victor,Delgado,Chicago,IL,85,Parent; Friend,,"$50,000","$8,000","$1,000",8/12/2019,4/7/2026,7,1,Yes,No,"cancer research, mental health",Nonprofit executive.
+MVH-1013,Helen Quintero,Helen,Quintero,San Francisco,CA,49,Friend,,"$1,000,000","$150,000","$50,000",9/12/2004,10/13/2021,22,7,No,No,"startups, entrepreneurs, business",Founder of a software company.
+MVH-1014,Gordon Hale,Gordon,Hale,Chicago,IL,38,Friend,,"$250,000","$500,000","$100,000",3/12/2024,3/6/2026,2,0,No,No,"cancer research, mental health",Hospital administrator.
+MVH-1015,Marcus Fairbanks,Marcus,Fairbanks,Denver,CO,38,Friend,,"$1,000,000","$600,000","$100,000",3/13/2002,9/1/2022,24,8,Yes,No,"nursing, grateful patient family",Orthopedic surgeon.
+MVH-1016,Yolanda Castellanos,Yolanda,Castellanos,San Francisco,CA,51,Friend,,"$50,000",$0,$0,,,0,6,No,No,"startups, entrepreneurs, business",Founder of a software company.
+MVH-1017,Rosa Castellanos,Rosa,Castellanos,Charlotte,NC,65,Friend,,"$2,500,000",$300,$100,7/18/2004,8/20/2021,22,1,No,No,"cancer research, NICU",Venture capitalist.
+MVH-1018,Marcus Rasmussen,Marcus,Rasmussen,Boston,MA,85,Friend,,,"$1,000",$250,1/26/2012,8/15/2023,14,8,No,No,"pediatrics, cancer research",Hospital administrator.
+MVH-1019,Grace Castellanos,Grace,Castellanos,Denver,CO,64,Friend,,,"$20,000","$2,500",8/5/2023,9/11/2026,3,7,No,No,"grateful patient family, NICU",Retired teacher.
+MVH-1020,Yolanda Rasmussen,Yolanda,Rasmussen,Denver,CO,71,Parent; Friend,,"$100,000","$2,000",$500,5/7/2008,1/21/2026,18,5,No,No,"cancer research, pediatrics",Orthopedic surgeon.
+MVH-1021,Desmond Nakamura,Desmond,Nakamura,Ithaca,NY,86,Friend,,"$100,000","$8,000","$1,000",9/12/2019,4/20/2026,7,8,No,No,"NICU, pediatrics",Nonprofit executive.
+MVH-1022,Walter Ndiaye,Walter,Ndiaye,Columbus,OH,42,Friend,,"$50,000","$2,000","$1,000",4/15/2003,12/24/2022,23,3,No,No,"NICU, grateful patient family",Nonprofit executive.
+MVH-1023,Margaret Yamada,Margaret,Yamada,Boston,MA,45,Friend,,"$2,500,000","$1,000",$500,7/25/2020,1/19/2026,6,0,No,Yes,"mental health, grateful patient family",Nonprofit executive.
+MVH-1024,Keiko Underwood,Keiko,Underwood,Charlotte,NC,49,Friend,,,"$1,000",$500,3/16/2013,11/23/2025,13,1,Yes,No,"mental health, NICU",Retired teacher.
+MVH-1025,Walter Thibodeaux,Walter,Thibodeaux,Denver,CO,77,Friend,,"$50,000","$400,000","$50,000",5/18/2020,8/9/2026,6,5,No,No,"pediatrics, mental health",Restaurant group owner.
+MVH-1026,Mei Whitaker,Mei,Whitaker,Seattle,WA,83,Friend,,"$500,000","$50,000","$25,000",3/20/2004,8/4/2026,22,4,Yes,No,"research, nursing",Investment banker.
+MVH-1027,Rashid Wainwright,Rashid,Wainwright,San Francisco,CA,84,Friend,,"$1,000,000","$30,000","$5,000",11/24/2005,5/10/2026,21,2,No,No,"startups, entrepreneurs, business",Founder of a software company.
+MVH-1028,Grace Abernathy,Grace,Abernathy,Boston,MA,65,Friend; Trustee,,"$5,000,000","$1,000",$500,10/7/2007,4/18/2021,19,0,No,No,"grateful patient family, pediatrics",Owner of a construction firm.
+MVH-1029,Yolanda Moreau,Yolanda,Moreau,Boston,MA,39,Friend,,,$200,$100,1/9/2018,1/3/2023,8,5,No,No,"nursing, pediatrics",Pediatrician.
+MVH-1030,Theresa Osei,Theresa,Osei,Ithaca,NY,57,Friend,,"$50,000","$4,000","$1,000",10/9/2016,10/5/2026,10,5,No,No,"mental health, pediatrics",Founder of a software company.
+MVH-1031,Omar Whitaker,Omar,Whitaker,San Francisco,CA,66,Parent; Friend,,,$750,$250,9/22/2012,7/14/2025,14,8,No,No,"pediatrics, nursing",Retired cfo.
+MVH-1032,Grace Nakamura,Grace,Nakamura,Columbus,OH,78,Friend,,,"$8,000","$1,000",11/12/2010,3/21/2026,16,1,No,No,"NICU, grateful patient family",Partner at a law firm.
+MVH-1033,Lillian Prescott,Lillian,Prescott,San Francisco,CA,69,Friend,,"$100,000",$500,$100,5/5/2021,10/9/2019,5,5,No,No,"mental health, research",Nonprofit executive.
+MVH-1034,Lillian Vasquez,Lillian,Vasquez,Ithaca,NY,74,Parent; Friend,,,"$10,000","$5,000",7/7/2019,9/6/2026,7,2,Yes,No,"cancer research, mental health",Hospital administrator.
+MVH-1035,Gordon Okafor,Gordon,Okafor,San Francisco,CA,45,Friend,,"$100,000","$300,000","$50,000",5/16/2018,8/7/2026,8,7,Yes,No,"NICU, mental health",Owner of a construction firm.
+MVH-1036,Alicia Thibodeaux,Alicia,Thibodeaux,Phoenix,AZ,43,Friend,,,"$300,000","$100,000",11/21/2014,10/24/2021,12,0,Yes,No,"research, mental health",Partner at a law firm.
+MVH-1037,Keiko Castellanos,Keiko,Castellanos,Denver,CO,49,Friend,,"$50,000",$750,$250,7/13/2008,3/3/2021,18,3,Yes,No,"NICU, mental health",Retired teacher.
+MVH-1038,Bianca Thibodeaux,Bianca,Thibodeaux,Atlanta,GA,46,Friend,,"$1,000,000","$1,750",$250,3/15/2006,9/9/2026,20,9,No,No,"mental health, NICU",Nonprofit executive.
+MVH-1039,Ingrid Okafor,Ingrid,Okafor,Raleigh,NC,53,Friend,,"$100,000","$1,250",$250,2/20/2017,8/25/2026,9,6,No,No,"research, pediatrics",Partner at a law firm.
+MVH-1040,Victor Wainwright,Victor,Wainwright,Boston,MA,40,Friend; Trustee,,"$2,500,000","$20,000","$2,500",9/7/2004,5/28/2026,22,0,Yes,Yes,"NICU, grateful patient family",Owner of a construction firm.
+MVH-1041,Yolanda Lindqvist,Yolanda,Lindqvist,Seattle,WA,36,Friend,,"$500,000","$1,750",$250,12/12/2013,8/6/2022,13,1,No,No,"NICU, grateful patient family",Founder of a software company.
+MVH-2000,The Chen Family,,Chen,San Francisco,CA,,Friend; Trustee,,"$2,500,000","$310,000","$50,000",11/19/2012,10/25/2026,14,6,No,Yes,"scholarships, startups",Family business owners.

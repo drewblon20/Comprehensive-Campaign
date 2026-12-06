@@ -1,0 +1,15 @@
+Constituent ID,Constituent name,Related constituent ID,Related constituent name,Relationship,Reciprocal
+LSU-1015,Samuel Patel,LSU-1039,Ada Delgado,Spouse,Spouse
+LSU-1020,Grace Quintero,LSU-1034,Bianca Thibodeaux,Business partner,Business partner
+LSU-2000,The Chen Family,LSU-1035,Evelyn Iverson,Classmate,Classmate
+LSU-1025,Andre Abernathy,LSU-1031,Victor Abernathy,Friend,Friend
+LSU-1018,Priya Chen,LSU-1010,Andre Quintero,Board colleague,Board colleague
+LSU-1019,Curtis Ndiaye,LSU-1024,Helen Abernathy,Sibling,Sibling
+LSU-1012,Raymond Yamada,LSU-1005,Walter Iverson,Business partner,Business partner
+LSU-1027,Victor Moreau,LSU-1001,Hector Whitaker,Board colleague,Board colleague
+LSU-1021,Lillian Kowalski,LSU-1008,Helen Wainwright,Sibling,Sibling
+LSU-1002,Andre Fairbanks,LSU-1022,Yolanda Ndiaye,Classmate,Classmate
+LSU-1018,Priya Chen,LSU-1014,Carmen Abernathy,Classmate,Classmate
+LSU-1028,Victor Chen,LSU-1041,Robert Okafor,Spouse,Spouse
+LSU-1028,Victor Chen,LSU-1037,Daniel Halvorsen,Board colleague,Board colleague
+LSU-1017,Julian Lindqvist,LSU-1022,Yolanda Ndiaye,Spouse,Spouse

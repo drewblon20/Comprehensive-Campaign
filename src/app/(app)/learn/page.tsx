@@ -65,7 +65,7 @@ export default async function Learn() {
               <li key={m.id} className="panel">
                 <div className="lessonhead">
                   <span className="lessonno">{i + 1}</span>
-                  <div><h2>{m.title}</h2><p className="small muted">{m.description}</p></div>
+                  <div><h2>{m.title}</h2><p className="small muted">{m.description}</p><Link href={`/learn/intro/${i + 1}`} className="small">▶ Module intro video</Link></div>
                   <span className={"tag" + (d === m.lessons.length ? " ok" : "")}>{d}/{m.lessons.length}</span>
                 </div>
                 <ol className="lessonlist">

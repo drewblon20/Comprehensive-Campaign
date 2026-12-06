@@ -49,7 +49,17 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
             )}
             <Field name="yearsExperience" label="Years of experience in fundraising" type="number" defaultValue={m.user.yearsExperience ?? ""} />
             <Field name="credentials" label="Credentials" defaultValue={m.user.credentials} hint="For example: CFRE, MBA, CAP" />
+            <Field name="location" label="Where you're based" defaultValue={m.user.location} hint="City, State" />
+            <Field name="education" label="Education" defaultValue={m.user.education} hint="For example: BA, Ohio State; MPA, Indiana" />
+            <Field name="specialties" label="What you're known for" wide defaultValue={m.user.specialties} hint="Comma-separated: major gifts, planned giving, corporate partnerships, grateful patients" />
+            <Field name="highlights" label="Career highlights" type="textarea" wide defaultValue={m.user.highlights} hint="Campaigns, gifts or programs you're proud of. No donor names." />
+            <Field name="languages" label="Languages" defaultValue={m.user.languages} />
+            <Field name="linkedinUrl" label="LinkedIn" defaultValue={m.user.linkedinUrl} hint="https://www.linkedin.com/in/…" />
             <Field name="bio" label="About you" type="textarea" wide defaultValue={m.user.bio} />
+            <label className="check wide">
+              <input type="checkbox" name="mentorAvailable" defaultChecked={m.user.mentorAvailable} />
+              <span><b>Open to mentoring.</b> Newer colleagues on your team can see you&rsquo;re happy to help.</span>
+            </label>
             <label className="check wide">
               <input type="checkbox" name="openToTalk" defaultChecked={m.user.openToTalk} />
               <span><b>Open to conversation requests.</b> People at other organizations can ask you for a short video conversation to learn from you.</span>
@@ -77,7 +87,12 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
         <div className="panel" style={{ marginTop: 20 }}>
           <h2 className="sech">Email</h2>
           <form action={setDigest} className="tools">
-            <label className="check"><input type="checkbox" name="digest" defaultChecked={m.user.emailDigest} /> <span>Send me &ldquo;Your week&rdquo; every Monday: my next moves, assigned learning and upcoming live sessions</span></label>
+            <div className="checks">
+              <label className="check"><input type="checkbox" name="digest" defaultChecked={m.user.emailDigest} /> <span>&ldquo;Your week&rdquo; every Monday: my next moves, assigned learning and upcoming live sessions</span></label>
+              <label className="check"><input type="checkbox" name="notifyAssign" defaultChecked={m.user.notifyAssign} /> <span>When someone assigns me learning or a prospect</span></label>
+              <label className="check"><input type="checkbox" name="notifyMention" defaultChecked={m.user.notifyMention} /> <span>When someone replies to or mentions me in a discussion</span></label>
+              <label className="check"><input type="checkbox" name="notifyMeeting" defaultChecked={m.user.notifyMeeting} /> <span>When someone requests a conversation with me</span></label>
+            </div>
             <button className="btn sm">Save</button>
           </form>
         </div>

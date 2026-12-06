@@ -4,7 +4,9 @@ import { db } from "@/lib/db";
 import { ensureOrgSlug } from "@/lib/slug";
 import { canManageTeam } from "@/lib/permissions";
 import { SITE_SECTIONS } from "@/lib/site";
-import { savePublicPage } from "@/app/content-actions";
+import { savePageStories, savePublicPage } from "@/app/content-actions";
+import { PHOTOS, photoById } from "@/lib/photos";
+import { MAX_STORIES, parseStories } from "@/lib/stories";
 import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
 import { CopyLink } from "./CopyLink";
@@ -18,7 +20,7 @@ export default async function Site() {
   const url = `${base}/c/${slug}`;
   const since = new Date(Date.now() - 30 * 86_400_000);
   const [org, campaign, posts, recent, episodes, views] = await Promise.all([
-    db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true, giveUrl: true, caseStatement: true, siteHidden: true } }),
+    db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true, giveUrl: true, caseStatement: true, siteHidden: true, heroPhoto: true, heroCredit: true, impactStories: true } }),
     db.campaign.findUnique({ where: { orgId: s.org.id }, include: { priorities: true } }),
     db.post.count({ where: { orgId: s.org.id, status: "PUBLISHED", kind: { not: "UPDATE" } } }),
     db.post.count({ where: { orgId: s.org.id, status: "PUBLISHED", kind: { not: "UPDATE" }, publishedAt: { gte: since } } }),
@@ -35,6 +37,10 @@ export default async function Site() {
     { ok: posts >= 3, text: `At least three published stories (${posts} so far)`, fix: { href: "/news/new?kind=DONOR_STORY", label: "Write a donor story" } },
     { ok: recent > 0, text: "A new story in the last 30 days, so the page feels alive", fix: { href: "/news/new", label: "Publish something" } },
   ];
+  const stories = parseStories(org.impactStories);
+  checks.push({ ok: !!org.heroPhoto, text: "A photo at the top of the page", fix: { href: "#photos", label: "Choose one" } });
+  checks.push({ ok: stories.length >= 2, text: `At least two impact stories (${stories.length} so far)`, fix: { href: "#photos", label: "Add stories" } });
+  const ownHero = !!org.heroPhoto && !photoById(org.heroPhoto);
   const score = checks.filter((c) => c.ok).length;
   return (
     <main className="band">
@@ -85,6 +91,37 @@ export default async function Site() {
                       <label key={k} className="check"><input type="checkbox" name={`show_${k}`} defaultChecked={!org.siteHidden.includes(k)} /> <span>{label}</span></label>
                     ))}
                   </fieldset>
+                </ActionForm>
+              </section>
+            )}
+            {admin && (
+              <section className="panel" aria-labelledby="photosh" id="photos">
+                <h2 id="photosh" className="sech">Photo and impact stories</h2>
+                <p className="small muted">Real faces raise more than any chart. Pick a photo for the top of the page and tell up to three short stories: one person, one change, in their words if you can. Get permission from anyone named or pictured.</p>
+                <ActionForm action={savePageStories} submitLabel="Save photo and stories">
+                  <fieldset className="field wide">
+                    <legend>Photo at the top</legend>
+                    <div className="photopick">
+                      <label><input type="radio" name="heroPhoto" value="" defaultChecked={!org.heroPhoto} /><span className="none">No photo</span></label>
+                      {PHOTOS.map((ph) => <label key={ph.id}><input type="radio" name="heroPhoto" value={ph.id} defaultChecked={org.heroPhoto === ph.id} /><img src={ph.src} alt={ph.alt} loading="lazy" /></label>)}
+                      <label><input type="radio" name="heroPhoto" value="own" defaultChecked={ownHero} /><span className="none">Your own</span></label>
+                    </div>
+                  </fieldset>
+                  <Field name="heroUrl" label="Your own photo (https link to a .jpg, .png or .webp)" defaultValue={ownHero ? org.heroPhoto : ""} wide />
+                  <Field name="heroCredit" label="Credit for your own photo" defaultValue={org.heroCredit} wide hint="Library photos are credited for you at the bottom of the page." />
+                  {Array.from({ length: MAX_STORIES }, (_, i) => {
+                    const x = stories[i];
+                    return (
+                      <fieldset key={i} className="field wide storyset">
+                        <legend>Story {i + 1}</legend>
+                        <Field name={`story_${i}_title`} label="Headline" defaultValue={x?.title ?? ""} wide hint={i === 0 ? "For example: First in her family to graduate" : undefined} />
+                        <Field name={`story_${i}_body`} label="The story or quote" type="textarea" defaultValue={x?.body ?? ""} wide />
+                        <Field name={`story_${i}_name`} label="Name" defaultValue={x?.name ?? ""} />
+                        <Field name={`story_${i}_role`} label="Who they are" defaultValue={x?.role ?? ""} hint="For example: Scholarship recipient, Class of 2027" />
+                        <label className="field"><span>Photo</span><select name={`story_${i}_photo`} defaultValue={x?.photo ?? ""}><option value="">No photo</option>{PHOTOS.map((ph) => <option key={ph.id} value={ph.id}>{ph.alt}</option>)}</select></label>
+                      </fieldset>
+                    );
+                  })}
                 </ActionForm>
               </section>
             )}

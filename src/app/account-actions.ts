@@ -65,6 +65,6 @@ export async function adminResetLink(_: FormState, fd: FormData): Promise<FormSt
 
 export async function setDigest(fd: FormData) {
   const s = await requireSession();
-  await db.user.update({ where: { id: s.user.id }, data: { emailDigest: fd.get("digest") === "on" } });
+  await db.user.update({ where: { id: s.user.id }, data: { emailDigest: fd.get("digest") === "on", notifyAssign: fd.get("notifyAssign") === "on", notifyMention: fd.get("notifyMention") === "on", notifyMeeting: fd.get("notifyMeeting") === "on" } });
   revalidatePath("/profile");
 }

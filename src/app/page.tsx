@@ -6,6 +6,7 @@ import { ACADEMY_LESSONS, MODULES } from "@/lib/academy";
 import { SCENARIOS, VEHICLES } from "@/lib/guides";
 import { PilotForm } from "@/components/PilotForm";
 import { pausedFeatures } from "@/lib/settings";
+import { PHOTOS } from "@/lib/photos";
 
 const STEPS: { k: string; t: string; d: string }[] = [
   { k: "train", t: "Learn", d: `CC Academy: ${MODULES.length} modules and ${ACADEMY_LESSONS} eight-minute lessons, from discovery visits and gift planning to leading a campaign, each ending with a knowledge check built on real situations.` },
@@ -43,7 +44,11 @@ export default async function Home() {
   const paused: string[] = await pausedFeatures();
   return (
     <>
-      <header className="top landhero">
+      <header className="top landhero vidhero">
+        <video className="herovid" autoPlay muted loop playsInline preload="metadata" poster="/video/hero-poster.jpg" aria-hidden="true">
+          <source src="/video/hero.mp4" type="video/mp4" />
+        </video>
+        <div className="herotint" aria-hidden="true" />
         <div className="wrap">
           <div className="hrow" style={{ alignItems: "center" }}>
             <Logo light size={32} />
@@ -64,8 +69,12 @@ export default async function Home() {
               </div>
             </div>
             <div className="landart">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/cc-logo.jpg" alt="The Comprehensive Campaign: inside the biggest gifts and campaigns" className="landlogo" />
+              <a href="#tour" className="tourcard" aria-label="Watch the one-minute product tour">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/video/tour-poster.jpg" alt="" />
+                <span className="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M8 5l14 8-14 8z" fill="currentColor" /></svg></span>
+                <span className="tourlabel">Watch the 1-minute tour</span>
+              </a>
             </div>
           </div>
         </div>
@@ -78,6 +87,29 @@ export default async function Home() {
             <div><b>{VEHICLES.length}</b><span>giving vehicles explained</span></div>
             <div><b>1:1</b><span>donor simulator with scored debriefs</span></div>
           </div>
+        </section>
+        <section className="band" id="tour" aria-labelledby="tourh">
+          <div className="wrap">
+            <h2 id="tourh" className="sechead">See it in action</h2>
+            <p className="muted landsub">One minute through a gift officer&rsquo;s week: what to do next, a donor&rsquo;s whole story on one timeline, the connections hidden in other donors&rsquo; contact reports, practice before the ask, and the campaign page donors see.</p>
+            <div className="tourframe">
+              <video controls preload="none" poster="/video/tour-poster.jpg" playsInline>
+                <source src="/video/tour.mp4" type="video/mp4" />
+                <track kind="captions" src="/video/tour.vtt" srcLang="en" label="English" />
+              </video>
+            </div>
+          </div>
+        </section>
+        <section className="band photostrip" aria-label="The people campaigns serve">
+          <div className="strip">
+            {PHOTOS.map((ph) => (
+              <figure key={ph.id}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={ph.src} alt={ph.alt} loading="lazy" />
+              </figure>
+            ))}
+          </div>
+          <p className="small muted wrap">Photos: {PHOTOS.map((ph, i) => <span key={ph.id}>{i ? "; " : ""}<a href={ph.link} rel="noopener">{ph.credit}</a> ({ph.license})</span>)}. Used under open licenses.</p>
         </section>
         <section className="band">
           <div className="wrap">
@@ -133,7 +165,7 @@ export default async function Home() {
           </div>
         </section>
       </main>
-      <footer className="foot"><div className="wrap hrow"><Logo size={20} /><span>© {new Date().getFullYear()} The Comprehensive Campaign · <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/security">Security</Link></span></div></footer>
+      <footer className="foot"><div className="wrap hrow"><Logo size={20} /><span>© {new Date().getFullYear()} The Comprehensive Campaign · <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/acceptable-use">Acceptable use</Link> · <Link href="/security">Security</Link> · <Link href="/dpa">DPA</Link></span></div></footer>
     </>
   );
 }

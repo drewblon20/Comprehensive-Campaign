@@ -28,6 +28,24 @@ export default async function AdminHome() {
     db.organization.findMany({ where: { podcastRequestedAt: { not: null } }, select: { id: true, name: true, podcastRequestedAt: true, podcastRequestNote: true } }),
     db.organization.findMany({ where: { isPlatform: false }, orderBy: { createdAt: "desc" }, take: 6, select: { id: true, name: true, createdAt: true, _count: { select: { memberships: true } } } }),
   ]);
+  const fortnight = new Date(today.getTime() - 13 * 86_400_000);
+  const health = (await db.organization.findMany({
+    where: { isPlatform: false },
+    select: { id: true, name: true, createdAt: true, memberships: { select: { user: { select: { lastSeenAt: true } } } }, policyAccepts: { where: { doc: "DPA" }, select: { id: true }, take: 1 }, campaign: { select: { _count: { select: { prospects: true } } } } },
+  })).map((o) => {
+    const seen = o.memberships.map((m) => m.user.lastSeenAt?.getTime() ?? 0);
+    const active = seen.filter((t) => t >= fortnight.getTime()).length;
+    const last = Math.max(0, ...seen);
+    const prospects = o.campaign?._count.prospects ?? 0;
+    const people = o.memberships.length;
+    const reasons = [
+      !last || last < fortnight.getTime() ? "no one active in 14 days" : people >= 3 && active / people < 0.3 ? "under 30% of people active" : "",
+      prospects === 0 ? "no prospects yet" : "",
+      o.policyAccepts.length === 0 ? "DPA not accepted" : "",
+    ].filter(Boolean);
+    return { id: o.id, name: o.name, people, active, last, prospects, reasons };
+  }).sort((a, b) => b.reasons.length - a.reasons.length || a.active - b.active);
+  const atRisk = health.filter((h) => h.reasons.length);
   const paused = await pausedFeatures();
   const jobsKept = paused.includes("JOBS") ? await db.job.count() : null;
   const topOrgIds = [...byOrg.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
@@ -43,6 +61,23 @@ export default async function AdminHome() {
           <div><b>{activeToday}</b><span>active today</span></div>
           <div><b>{activeWeek}</b><span>active in the last 7 days</span></div>
         </div>
+        <section className="panel" style={{ marginBottom: 20 }} aria-labelledby="health">
+          <h2 id="health" className="sech">Organization health</h2>
+          <p className="small muted">{health.length - atRisk.length} of {health.length} organizations look healthy. An organization needs attention when no one has signed in for 14 days, fewer than 30% of its people are active, it has no prospects, or its owner has not accepted the Data Processing Agreement.</p>
+          <table>
+            <thead><tr><th>Organization</th><th className="num">People</th><th className="num">Active (14 days)</th><th className="num">Prospects</th><th>Last seen</th><th>Status</th></tr></thead>
+            <tbody>{health.slice(0, 12).map((h) => (
+              <tr key={h.id}>
+                <td><Link href={`/admin/orgs/${h.id}`}>{h.name}</Link></td>
+                <td className="num">{h.people}</td>
+                <td className="num">{h.active}</td>
+                <td className="num">{h.prospects}</td>
+                <td className="small">{h.last ? <LocalTime iso={new Date(h.last).toISOString()} withTime={false} /> : "Never"}</td>
+                <td>{h.reasons.length ? <span className="tag hot">Needs attention: {h.reasons.join(", ")}</span> : <span className="tag">Healthy</span>}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </section>
         {requests.length > 0 && (
           <section className="panel" style={{ marginBottom: 20 }} aria-labelledby="req">
             <h2 id="req" className="sech">Podcast requests</h2>

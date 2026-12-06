@@ -1,6 +1,8 @@
 "use server";
 
 import { SITE_SECTIONS } from "@/lib/site";
+import { resolvePhoto } from "@/lib/photos";
+import { storiesFromForm } from "@/lib/stories";
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -300,6 +302,22 @@ export async function savePublicPage(_: FormState, fd: FormData): Promise<FormSt
   await db.organization.update({ where: { id: s.org.id }, data: { slug: r.data.slug, tagline: r.data.tagline, giveUrl: r.data.giveUrl, caseStatement: r.data.caseStatement, siteHidden } });
   revalidatePath("/", "layout");
   return { ok: "Public page updated." };
+}
+
+/** Hero photo and impact stories for the public page. */
+export async function savePageStories(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canManageTeam);
+  const choice = String(fd.get("heroPhoto") ?? "");
+  const own = String(fd.get("heroUrl") ?? "").trim();
+  const heroPhoto = choice === "own" ? own : choice;
+  const heroCredit = String(fd.get("heroCredit") ?? "").trim().slice(0, 160);
+  if (heroPhoto && !resolvePhoto(heroPhoto, heroCredit)) return { error: "Use a photo from the library, or a link to your own image that starts with https:// and ends in .jpg, .png or .webp." };
+  if (choice === "own" && own && !heroCredit) return { error: "Add a photo credit for your own image (the photographer, or your organization if you own it)." };
+  const stories = storiesFromForm(fd);
+  for (const x of stories) if (x.photo && !resolvePhoto(x.photo)) return { error: `The photo for "${x.title || "a story"}" isn't one from the library.` };
+  await db.organization.update({ where: { id: s.org.id }, data: { heroPhoto, heroCredit: choice === "own" ? heroCredit : "", impactStories: stories } });
+  revalidatePath("/", "layout");
+  return { ok: stories.length ? `Saved. ${stories.length} ${stories.length === 1 ? "story is" : "stories are"} on your page.` : "Saved." };
 }
 
 // ---------- podcast requests ----------

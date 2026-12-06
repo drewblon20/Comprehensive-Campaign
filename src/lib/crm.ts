@@ -48,7 +48,7 @@ const ALIASES: Record<string, string[]> = {
   location: ["location", "region"],
   age: ["age"],
   birthdate: ["birthdate", "dateofbirth", "dob", "birthday"],
-  capacity: ["capacity", "estimatedcapacity", "wealthcapacity", "givingcapacity", "capacityrating", "estimatedgivingcapacity", "capacityrange", "wealthscreeningcapacity", "dsrating", "wealthrating"],
+  capacity: ["wealthrating", "capacity", "estimatedcapacity", "wealthcapacity", "givingcapacity", "capacityrating", "estimatedgivingcapacity", "capacityrange", "wealthscreeningcapacity", "dsrating", "wealthrating"],
   lifetimeGiving: ["lifetimegiving", "totalgiving", "totalgifts", "lifetimegifts", "npo02totaloppamountc", "totaloppamount", "lifetimerevenue", "totalrevenue", "gifttotal", "lifetimegiftamount", "totalamount", "lifetimevalue"],
   largestGift: ["largestgift", "largestgiftamount", "npo02largestamountc", "largestamount", "maxamt", "maxgift", "highestgift", "largestgiftamt"],
   lastGiftDate: ["lastgiftdate", "npo02lastclosedatec", "lastclosedate", "lasttransactiondate", "lastgiftdt", "mostrecentgiftdate", "lastdonationdate"],
@@ -61,7 +61,8 @@ const ALIASES: Record<string, string[]> = {
   alumni: ["alumni", "isalumni", "alum"],
   volunteer: ["volunteer", "isvolunteer", "volunteerhours"],
   board: ["board", "boardmember", "trustee", "committee", "boardorcommittee"],
-  notes: ["notes", "summary", "interests", "description", "background"],
+  notes: ["notes", "summary", "description", "background", "constituentnotes"],
+  interests: ["interests", "interest", "affiliations", "attributes", "constituentattributes", "hobbies"],
 };
 
 export type ImportedProspect = {
@@ -80,6 +81,7 @@ export type ImportedProspect = {
   volunteer: boolean;
   boardOrCommittee: boolean;
   notes: string;
+  interests: string;
 };
 
 const num = (v: string | undefined): number | null => {
@@ -145,6 +147,7 @@ export function mapRows(table: string[][]): ImportResult {
       volunteer: yes(get(r, "volunteer")) || (num(get(r, "volunteer")) ?? 0) > 0 || /volunteer/.test(codes),
       boardOrCommittee: yes(get(r, "board")) || /board|trustee|committee|council|regent/.test(codes),
       notes: (get(r, "notes") ?? "").slice(0, 1000),
+      interests: (get(r, "interests") ?? "").replace(/;/g, ",").slice(0, 300),
     });
   }
   return { rows, matched: [...idx.keys()], skipped, total: body.length };
@@ -245,4 +248,91 @@ export function scoreProspect(p: Scorable, now = Date.now()): Score {
     : segment === "steward" ? (flags.includes("Planned giving candidate") ? "Thank them personally and open a conversation about a legacy gift." : "Thank them personally, show impact, and invite an upgrade to a leadership annual gift.")
     : flags.includes("Lapsed") ? "Win back with a personal note and an impact story before the next appeal." : "Keep in the annual appeal and watch for engagement.";
   return { affinity, affinityWhy: why, capacity, capacitySource: screened ? "screening" : "giving", band, segment, segmentLabel, suggestedAsk, asker, nextMove, flags };
+}
+
+// ---------- Other CRM exports: gifts, actions (contact reports) and relationships ----------
+
+export type FileKind = "constituents" | "gifts" | "actions" | "relationships";
+export const FILE_KIND_LABEL: Record<FileKind, string> = { constituents: "Constituents (people and giving summary)", gifts: "Gifts", actions: "Actions or contact reports", relationships: "Relationships" };
+
+const has = (head: string[], ...names: string[]) => names.some((n) => head.map(norm).includes(n));
+
+/** Which kind of export a file is, from its column names. */
+export function detectKind(head: string[]): FileKind {
+  if (has(head, "relatedconstituentid", "relatedconstituentname", "relatedcontactid", "reciprocal", "relationshiptype") && has(head, "relationship", "relationshiptype", "reciprocal")) return "relationships";
+  if (has(head, "actionid", "actiondate", "actiontype", "actioncategory", "contactreportid", "interactiondate", "activitydate", "visitdate")) return "actions";
+  if (has(head, "giftid", "giftdate", "giftamount", "donationdate", "transactiondate", "closedate") && has(head, "giftamount", "amount", "donationamount", "transactionamount")) return "gifts";
+  return "constituents";
+}
+
+function indexer(head: string[], aliases: Record<string, string[]>) {
+  const idx = new Map<string, number>();
+  head.forEach((h, i) => { const n = norm(h); for (const [f, names] of Object.entries(aliases)) if (!idx.has(f) && names.includes(n)) idx.set(f, i); });
+  return { idx, get: (r: string[], f: string) => { const i = idx.get(f); return i === undefined ? undefined : r[i]?.trim(); } };
+}
+
+export type ImportedGift = { externalId: string | null; constituentId: string | null; donorName: string; amount: number; date: Date; pledge: boolean; fund: string };
+export function mapGifts(table: string[][]) {
+  const [head = [], ...body] = table;
+  const { idx, get } = indexer(head, {
+    externalId: ["giftid", "giftsystemrecordid", "transactionid", "donationid", "opportunityid"],
+    constituentId: ["constituentid", "constituentlookupid", "contactid", "accountid", "donorid"],
+    name: ["constituentname", "name", "donorname", "contactname", "accountname"],
+    amount: ["giftamount", "amount", "donationamount", "transactionamount"],
+    date: ["giftdate", "date", "donationdate", "transactiondate", "closedate"],
+    type: ["gifttype", "type", "transactiontype", "paymenttype"],
+    fund: ["fund", "funddescription", "designation", "campaign", "purpose"],
+  });
+  const rows: ImportedGift[] = [];
+  let skipped = 0;
+  for (const r of body) {
+    const amount = num(get(r, "amount")); const d = date(get(r, "date"));
+    if (!amount || amount <= 0 || !d) { skipped++; continue; }
+    rows.push({ externalId: get(r, "externalId") || null, constituentId: get(r, "constituentId") || null, donorName: (get(r, "name") || "Anonymous").slice(0, 120), amount, date: d, pledge: /pledge/i.test(get(r, "type") ?? ""), fund: (get(r, "fund") ?? "").slice(0, 120) });
+  }
+  return { rows, matched: [...idx.keys()], skipped, total: body.length };
+}
+
+export type ImportedAction = { externalId: string | null; constituentId: string | null; name: string; date: Date; kind: string; summary: string; nextStep: string; solicitor: string };
+const ACTION_KIND = (t: string) => /meet|visit|lunch|dinner|coffee|tour/i.test(t) ? "VISIT" : /phone|call/i.test(t) ? "CALL" : /e-?mail|letter|mail/i.test(t) ? "EMAIL" : /event|reception|gala/i.test(t) ? "EVENT" : "NOTE";
+export function mapActions(table: string[][]) {
+  const [head = [], ...body] = table;
+  const { idx, get } = indexer(head, {
+    externalId: ["actionid", "actionsystemrecordid", "contactreportid", "interactionid", "activityid"],
+    constituentId: ["constituentid", "constituentlookupid", "contactid", "accountid", "donorid"],
+    name: ["constituentname", "name", "contactname", "donorname"],
+    date: ["actiondate", "date", "interactiondate", "activitydate", "visitdate", "contactdate"],
+    category: ["actioncategory", "category", "contacttype", "interactiontype"],
+    type: ["actiontype", "type", "method"],
+    summary: ["summary", "description", "notes", "actionnotes", "comments", "report", "contactreport"],
+    next: ["nextstep", "nextsteps", "followup", "followupaction"],
+    solicitor: ["solicitor", "solicitors", "fundraiser", "actionsolicitor", "owner", "staff", "assignedto"],
+  });
+  const rows: ImportedAction[] = [];
+  let skipped = 0;
+  for (const r of body) {
+    const d = date(get(r, "date")); const summary = (get(r, "summary") ?? "").trim();
+    if (!d || !summary || (!get(r, "constituentId") && !get(r, "name"))) { skipped++; continue; }
+    rows.push({ externalId: get(r, "externalId") || null, constituentId: get(r, "constituentId") || null, name: get(r, "name") ?? "", date: d, kind: ACTION_KIND(`${get(r, "category") ?? ""} ${get(r, "type") ?? ""}`), summary: summary.slice(0, 4000), nextStep: (get(r, "next") ?? "").slice(0, 300), solicitor: get(r, "solicitor") ?? "" });
+  }
+  return { rows, matched: [...idx.keys()], skipped, total: body.length };
+}
+
+export type ImportedRelation = { fromId: string; toId: string; label: string };
+export function mapRelationships(table: string[][]) {
+  const [head = [], ...body] = table;
+  const { idx, get } = indexer(head, {
+    from: ["constituentid", "constituentlookupid", "contactid"],
+    to: ["relatedconstituentid", "relatedconstituentlookupid", "relatedcontactid"],
+    label: ["relationship", "relationshiptype", "type"],
+    recip: ["reciprocal", "reciprocalrelationship"],
+  });
+  const rows: (ImportedRelation & { reciprocal: string })[] = [];
+  let skipped = 0;
+  for (const r of body) {
+    const from = get(r, "from"), to = get(r, "to");
+    if (!from || !to || from === to) { skipped++; continue; }
+    rows.push({ fromId: from, toId: to, label: (get(r, "label") || "Related").slice(0, 60), reciprocal: (get(r, "recip") ?? "").slice(0, 60) });
+  }
+  return { rows, matched: [...idx.keys()], skipped, total: body.length };
 }

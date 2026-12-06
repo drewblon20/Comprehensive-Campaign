@@ -1,0 +1,44 @@
+Constituent ID,Name,First name,Last name,Preferred city,Preferred state,Age,Constituent codes,Class of,Wealth rating,Total giving,Largest gift amount,First gift date,Last gift date,Consecutive years given,Events attended,Volunteer,Board member,Interests,Notes
+HLS-1000,Rashid Castellanos,Rashid,Castellanos,Ithaca,NY,55,Friend,,,$600,$100,5/5/2017,3/24/2026,9,4,Yes,No,"faith community, children",Orthopedic surgeon.
+HLS-1001,Carmen Patel,Carmen,Patel,Columbus,OH,73,Friend,,,"$30,000","$10,000",3/14/2015,4/26/2026,11,6,No,No,"faith community, veterans",Restaurant group owner.
+HLS-1002,Hector Iverson,Hector,Iverson,Raleigh,NC,50,Friend,,"$100,000","$2,000",$500,9/8/2007,11/17/2026,19,0,No,No,"faith community, children",Real estate developer.
+HLS-1003,Elliot Brennan,Elliot,Brennan,Austin,TX,74,Parent; Friend,,"$50,000","$60,000","$10,000",1/13/2009,2/5/2021,17,7,Yes,No,"children, mental health",Restaurant group owner.
+HLS-1004,Elliot Kowalski,Elliot,Kowalski,Seattle,WA,56,Friend,,"$250,000","$100,000","$50,000",5/24/2004,9/24/2026,22,4,Yes,No,"children, veterans",Nonprofit executive.
+HLS-1005,Rosa Ndiaye,Rosa,Ndiaye,Columbus,OH,56,Friend,,,"$400,000","$50,000",3/21/2011,10/23/2026,15,9,No,No,"faith community, veterans",Engineer at a tech company.
+HLS-1006,Margaret Marchetti,Margaret,Marchetti,Denver,CO,82,Friend,,"$100,000",$800,$100,1/14/2007,4/25/2025,19,6,No,No,"food security, job training",Hospital administrator.
+HLS-1007,Rashid Kowalski,Rashid,Kowalski,Columbus,OH,70,Friend,,,"$1,750",$250,7/10/2004,2/14/2026,22,4,No,No,"housing, job training",Venture capitalist.
+HLS-1008,Omar Quintero,Omar,Quintero,Austin,TX,40,Friend,,"$1,000,000","$20,000","$2,500",1/23/2024,4/7/2023,2,7,No,No,"faith community, housing",Engineer at a tech company.
+HLS-1009,Naomi Osei,Naomi,Osei,Ithaca,NY,47,Friend,,"$500,000","$2,000",$250,10/27/2019,11/28/2026,7,3,No,No,"housing, job training",Engineer at a tech company.
+HLS-1010,Robert Yamada,Robert,Yamada,Austin,TX,51,Friend,,"$50,000","$300,000","$50,000",7/11/2020,5/9/2026,6,1,No,No,"faith community, job training",Hospital administrator.
+HLS-1011,Felix Marchetti,Felix,Marchetti,Atlanta,GA,70,Friend,,,"$700,000","$100,000",10/13/2021,5/6/2026,5,0,No,No,"food security, faith community",Pediatrician.
+HLS-1012,Ingrid Yamada,Ingrid,Yamada,Austin,TX,54,Friend,,"$100,000","$20,000","$5,000",9/14/2015,1/18/2026,11,6,Yes,No,"housing, food security",Real estate developer.
+HLS-1013,Grace Delgado,Grace,Delgado,Denver,CO,86,Friend,,"$250,000","$1,000",$250,6/25/2001,5/4/2026,25,3,No,No,"housing, mental health",Retired cfo.
+HLS-1014,Evelyn Marchetti,Evelyn,Marchetti,Chicago,IL,62,Friend,,"$500,000","$2,000",$250,10/15/2005,3/5/2026,21,7,No,No,"job training, mental health",Hospital administrator.
+HLS-1015,Mei Patel,Mei,Patel,Atlanta,GA,62,Friend,,,$800,$100,6/5/2006,4/11/2025,20,2,No,No,"food security, job training",Orthopedic surgeon.
+HLS-1016,Ada Delgado,Ada,Delgado,Chicago,IL,36,Parent; Friend,,,"$25,000","$5,000",12/11/2020,10/9/2026,6,6,No,No,"children, mental health",Founder of a software company.
+HLS-1017,Bianca Halvorsen,Bianca,Halvorsen,Phoenix,AZ,81,Friend,,"$2,500,000","$400,000","$50,000",5/23/2024,4/12/2020,2,9,Yes,No,"veterans, housing",Engineer at a tech company.
+HLS-1018,Carmen Prescott,Carmen,Prescott,Ithaca,NY,45,Friend,,"$2,500,000","$350,000","$50,000",3/11/2008,9/6/2022,18,0,No,Yes,"housing, mental health",Founder of a software company.
+HLS-1019,Ada Quintero,Ada,Quintero,Chicago,IL,51,Parent; Friend,,,"$125,000","$25,000",4/13/2011,2/18/2026,15,8,Yes,No,"children, job training",Hospital administrator.
+HLS-1020,Imani Brennan,Imani,Brennan,Atlanta,GA,50,Parent; Friend,,"$5,000,000","$3,500",$500,7/17/2005,5/5/2026,21,3,No,Yes,"mental health, children",Retired teacher.
+HLS-1021,Carmen Nakamura,Carmen,Nakamura,Austin,TX,60,Friend,,,"$25,000","$5,000",10/10/2020,8/7/2026,6,6,No,No,"job training, children",Hospital administrator.
+HLS-1022,Leah Kowalski,Leah,Kowalski,Austin,TX,53,Friend,,"$500,000",$500,$250,10/18/2007,11/17/2026,19,6,No,No,"food security, housing",Retired teacher.
+HLS-1023,Mei Yamada,Mei,Yamada,Atlanta,GA,82,Friend,,"$250,000","$40,000","$10,000",2/1/2003,6/19/2026,23,5,No,No,"mental health, children",Investment banker.
+HLS-1024,Evelyn Okafor,Evelyn,Okafor,Atlanta,GA,45,Parent; Friend,,,"$125,000","$25,000",6/7/2014,10/2/2024,12,4,Yes,No,"food security, veterans",Real estate developer.
+HLS-1025,Desmond Moreau,Desmond,Moreau,Chicago,IL,79,Friend,,"$5,000,000","$10,000","$2,500",12/6/2021,4/5/2026,5,9,Yes,No,"food security, veterans",Investment banker.
+HLS-1026,Marcus Underwood,Marcus,Underwood,Ithaca,NY,63,Friend,,"$50,000","$250,000","$50,000",6/10/2025,4/15/2026,1,0,No,No,"housing, faith community",Retired cfo.
+HLS-1027,Imani Halvorsen,Imani,Halvorsen,Atlanta,GA,80,Friend,,,"$10,000","$2,500",5/1/2021,7/21/2020,5,0,No,No,"food security, faith community",Restaurant group owner.
+HLS-1028,Curtis Halvorsen,Curtis,Halvorsen,Phoenix,AZ,70,Friend,,"$2,500,000","$17,500","$2,500",6/21/2020,4/13/2026,6,8,No,Yes,"job training, children",Venture capitalist.
+HLS-1029,Walter Thibodeaux,Walter,Thibodeaux,Atlanta,GA,72,Friend,,"$50,000","$50,000","$10,000",7/21/2013,7/16/2020,13,9,Yes,No,"job training, faith community",Nonprofit executive.
+HLS-1030,Andre Wainwright,Andre,Wainwright,Austin,TX,58,Friend,,"$250,000","$1,000",$250,10/25/2011,7/1/2025,15,9,No,No,"veterans, mental health",Orthopedic surgeon.
+HLS-1031,Victor Vasquez,Victor,Vasquez,Columbus,OH,79,Friend,,"$500,000","$2,000",$500,2/16/2014,10/5/2026,12,6,No,No,"housing, faith community",Orthopedic surgeon.
+HLS-1032,Curtis Fairbanks,Curtis,Fairbanks,Seattle,WA,73,Friend,,"$250,000","$80,000","$10,000",1/6/2020,2/27/2026,6,0,Yes,No,"faith community, mental health",Pediatrician.
+HLS-1033,Alicia Abernathy,Alicia,Abernathy,Charlotte,NC,85,Parent; Friend,,"$100,000","$1,500",$250,10/12/2002,4/1/2026,24,1,No,No,"mental health, children",Pediatrician.
+HLS-1034,Keiko Castellanos,Keiko,Castellanos,Charlotte,NC,36,Friend,,,"$1,000",$250,2/8/2024,5/8/2026,2,9,No,No,"children, faith community",Partner at a law firm.
+HLS-1035,Andre Iverson,Andre,Iverson,Denver,CO,86,Friend,,,"$2,500",$500,5/13/2010,7/21/2022,16,9,No,No,"mental health, housing",Retired teacher.
+HLS-1036,Curtis Patel,Curtis,Patel,Columbus,OH,86,Friend; Trustee,,"$5,000,000","$200,000","$50,000",6/14/2006,10/27/2026,20,8,Yes,Yes,"faith community, housing",Partner at a law firm.
+HLS-1037,Helen Lindqvist,Helen,Lindqvist,Denver,CO,61,Friend,,"$250,000",$500,$100,6/1/2020,9/24/2020,6,3,No,No,"veterans, food security",Partner at a law firm.
+HLS-1038,Peter Prescott,Peter,Prescott,Ithaca,NY,68,Friend,,"$1,000,000","$400,000","$100,000",6/16/2006,3/1/2022,20,6,Yes,No,"housing, faith community",Pediatrician.
+HLS-1039,Yolanda Sterling,Yolanda,Sterling,Charlotte,NC,88,Friend,,,"$50,000","$25,000",7/13/2005,4/8/2021,21,1,No,No,"housing, children",Owner of a construction firm.
+HLS-1040,Carmen Hale,Carmen,Hale,Chicago,IL,77,Friend,,"$1,000,000","$15,000","$5,000",8/16/2022,8/16/2026,4,9,No,No,"children, job training",Hospital administrator.
+HLS-1041,Felix Underwood,Felix,Underwood,Columbus,OH,81,Friend,,"$50,000","$17,500","$2,500",6/1/2019,11/28/2026,7,1,Yes,No,"children, food security",Pediatrician.
+HLS-2000,The Chen Family,,Chen,San Francisco,CA,,Friend,,"$2,500,000","$310,000","$50,000",7/14/2012,2/14/2025,14,6,Yes,No,"startups, entrepreneurs, business",Founder of a software company.

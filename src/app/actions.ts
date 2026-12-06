@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { Role } from "@prisma/client";
 import { db } from "@/lib/db";
+import { missingPolicies } from "@/lib/policies";
 import {
   createSession,
   destroySession,
@@ -105,7 +106,7 @@ export async function signup(_: FormState, fd: FormData): Promise<FormState> {
     return { user, org };
   });
   await createSession(user.id, org.id);
-  redirect("/settings?welcome=1");
+  redirect(`/agree?next=${encodeURIComponent("/settings?welcome=1")}`);
 }
 
 export async function login(_: FormState, fd: FormData): Promise<FormState> {
@@ -120,7 +121,9 @@ export async function login(_: FormState, fd: FormData): Promise<FormState> {
     return { error: "That email and password don't match an account." };
   }
   await createSession(user.id, user.memberships[0].orgId);
-  redirect("/dashboard");
+  // Straight to the agreements when a policy is new or changed, without passing through the dashboard.
+  const owed = await missingPolicies(user.id, user.memberships[0].orgId, user.memberships[0].role === "OWNER");
+  redirect(owed.all.length ? "/agree" : "/dashboard");
 }
 
 export async function logout() {
@@ -352,5 +355,5 @@ export async function acceptInvite(_: FormState, fd: FormData): Promise<FormStat
     db.invite.update({ where: { id: invite.id }, data: { acceptedAt: new Date() } }),
   ]);
   await createSession(userId, invite.orgId);
-  redirect("/profile?welcome=1");
+  redirect(`/agree?next=${encodeURIComponent("/profile?welcome=1")}`);
 }

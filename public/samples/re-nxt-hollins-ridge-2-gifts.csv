@@ -1,0 +1,133 @@
+Gift ID,Constituent ID,Constituent name,Gift date,Gift amount,Gift type,Fund,Campaign,Appeal
+HRC-G50001,HRC-1000,Rashid Yamada,9/2/2024,$500,Cash,Library renewal,Comprehensive campaign,Giving day
+HRC-G50002,HRC-1000,Rashid Yamada,6/20/2026,"$2,500",Cash,Scholarships,Comprehensive campaign,Event
+HRC-G50003,HRC-1000,Rashid Yamada,5/11/2024,"$2,500",Cash,Annual fund,Comprehensive campaign,Event
+HRC-G50004,HRC-1000,Rashid Yamada,9/12/2025,$500,Cash,Arts center,Comprehensive campaign,Giving day
+HRC-G50005,HRC-1000,Rashid Yamada,5/12/2022,"$5,000",Cash,Arts center,Comprehensive campaign,Event
+HRC-G50006,HRC-1001,Gordon Sterling,9/25/2025,"$25,000",Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50007,HRC-1001,Gordon Sterling,1/3/2021,"$2,500",Cash,Scholarships,Comprehensive campaign,Event
+HRC-G50008,HRC-1002,Mei Vasquez,4/2/2021,"$5,000",Cash,Scholarships,Comprehensive campaign,Year-end appeal
+HRC-G50009,HRC-1002,Mei Vasquez,11/9/2024,"$2,500",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HRC-G50010,HRC-1003,Peter Rasmussen,6/2/2022,"$1,000",Cash,Library renewal,Comprehensive campaign,Event
+HRC-G50011,HRC-1003,Peter Rasmussen,11/3/2024,"$2,500",Cash,Arts center,Comprehensive campaign,Event
+HRC-G50012,HRC-1003,Peter Rasmussen,10/17/2021,"$2,500",Cash,Scholarships,Comprehensive campaign,Giving day
+HRC-G50013,HRC-1003,Peter Rasmussen,3/18/2023,"$1,000",Cash,Scholarships,Comprehensive campaign,Personal solicitation
+HRC-G50014,HRC-1004,Andre Marchetti,3/3/2024,$25,Cash,Scholarships,Comprehensive campaign,Event
+HRC-G50015,HRC-1004,Andre Marchetti,8/15/2023,$25,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HRC-G50016,HRC-1004,Andre Marchetti,11/24/2023,$25,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HRC-G50017,HRC-1004,Andre Marchetti,9/9/2025,$100,Cash,Scholarships,Comprehensive campaign,Event
+HRC-G50018,HRC-1005,Desmond Patel,1/14/2026,$500,Cash,Library renewal,Comprehensive campaign,Event
+HRC-G50019,HRC-1005,Desmond Patel,1/12/2026,$50,Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50020,HRC-1006,Julian Yamada,5/1/2023,$25,Cash,Scholarships,Comprehensive campaign,Year-end appeal
+HRC-G50021,HRC-1006,Julian Yamada,4/7/2024,$50,Cash,Scholarships,Comprehensive campaign,Year-end appeal
+HRC-G50022,HRC-1007,Robert Rasmussen,8/24/2022,$250,Cash,Scholarships,Comprehensive campaign,Giving day
+HRC-G50023,HRC-1007,Robert Rasmussen,1/12/2021,$125,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HRC-G50024,HRC-1007,Robert Rasmussen,2/4/2022,$250,Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50025,HRC-1008,Alicia Okafor,7/14/2021,"$1,250",Cash,Library renewal,Comprehensive campaign,Event
+HRC-G50026,HRC-1008,Alicia Okafor,5/12/2026,$500,Cash,Arts center,Comprehensive campaign,Event
+HRC-G50027,HRC-1009,Imani Okafor,8/23/2024,$625,Cash,Library renewal,Comprehensive campaign,Year-end appeal
+HRC-G50028,HRC-1009,Imani Okafor,8/23/2026,$625,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+HRC-G50029,HRC-1009,Imani Okafor,10/11/2021,$625,Cash,Arts center,Comprehensive campaign,Event
+HRC-G50030,HRC-1009,Imani Okafor,10/26/2026,"$1,250",Cash,Library renewal,Comprehensive campaign,Year-end appeal
+HRC-G50031,HRC-1010,Victor Hale,3/28/2024,"$10,000",Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50032,HRC-1011,Mei Rasmussen,2/12/2022,"$10,000",Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50033,HRC-1011,Mei Rasmussen,6/18/2026,"$10,000",Cash,Annual fund,Comprehensive campaign,Event
+HRC-G50034,HRC-1012,Raymond Quintero,4/25/2021,"$5,000",Cash,Library renewal,Comprehensive campaign,Giving day
+HRC-G50035,HRC-1012,Raymond Quintero,11/1/2025,"$50,000",Cash,Scholarships,Comprehensive campaign,Personal solicitation
+HRC-G50036,HRC-1013,Ingrid Yamada,2/25/2025,"$2,500",Cash,Scholarships,Comprehensive campaign,Year-end appeal
+HRC-G50037,HRC-1013,Ingrid Yamada,7/1/2023,"$5,000",Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50038,HRC-1013,Ingrid Yamada,4/3/2025,"$1,250",Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50039,HRC-1014,Julian Rasmussen,11/18/2021,"$1,000",Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50040,HRC-1014,Julian Rasmussen,11/27/2021,"$1,000",Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50041,HRC-1014,Julian Rasmussen,8/9/2025,$500,Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50042,HRC-1014,Julian Rasmussen,11/17/2024,$500,Cash,Library renewal,Comprehensive campaign,Event
+HRC-G50043,HRC-1014,Julian Rasmussen,7/26/2022,$100,Cash,Scholarships,Comprehensive campaign,Year-end appeal
+HRC-G50044,HRC-1015,Ingrid Halvorsen,5/18/2025,"$1,250",Cash,Scholarships,Comprehensive campaign,Personal solicitation
+HRC-G50045,HRC-1015,Ingrid Halvorsen,7/18/2021,$625,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HRC-G50046,HRC-1015,Ingrid Halvorsen,6/22/2026,$250,Cash,Arts center,Comprehensive campaign,Giving day
+HRC-G50047,HRC-1016,Marcus Hale,1/10/2026,"$1,250",Cash,Annual fund,Comprehensive campaign,Event
+HRC-G50048,HRC-1016,Marcus Hale,2/11/2024,$625,Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50049,HRC-1016,Marcus Hale,3/15/2021,"$1,250",Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50050,HRC-1017,Theresa Quintero,1/2/2023,"$10,000",Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50051,HRC-1018,Grace Whitaker,3/5/2025,$500,Cash,Library renewal,Comprehensive campaign,Event
+HRC-G50052,HRC-1018,Grace Whitaker,8/7/2021,"$1,250",Cash,Library renewal,Comprehensive campaign,Personal solicitation
+HRC-G50053,HRC-1018,Grace Whitaker,4/4/2022,"$2,500",Cash,Scholarships,Comprehensive campaign,Personal solicitation
+HRC-G50054,HRC-1019,Victor Thibodeaux,7/23/2026,"$12,500",Cash,Library renewal,Comprehensive campaign,Year-end appeal
+HRC-G50055,HRC-1019,Victor Thibodeaux,5/26/2025,"$6,250",Cash,Annual fund,Comprehensive campaign,Event
+HRC-G50056,HRC-1019,Victor Thibodeaux,8/27/2022,"$2,500",Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50057,HRC-1019,Victor Thibodeaux,9/20/2026,"$12,500",Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50058,HRC-1020,Margaret Abernathy,3/1/2021,"$50,000",Pledge,Annual fund,Comprehensive campaign,Event
+HRC-G50059,HRC-1020,Margaret Abernathy,9/12/2026,"$100,000",Cash,Annual fund,Comprehensive campaign,Event
+HRC-G50060,HRC-1020,Margaret Abernathy,10/12/2026,"$25,000",Pledge,Arts center,Comprehensive campaign,Event
+HRC-G50061,HRC-1020,Margaret Abernathy,8/28/2022,"$10,000",Cash,Scholarships,Comprehensive campaign,Personal solicitation
+HRC-G50062,HRC-1020,Margaret Abernathy,2/12/2021,"$100,000",Pledge,Arts center,Comprehensive campaign,Giving day
+HRC-G50063,HRC-1020,Margaret Abernathy,9/28/2023,"$10,000",Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50064,HRC-1021,Elliot Prescott,3/4/2022,"$5,000",Cash,Arts center,Comprehensive campaign,Giving day
+HRC-G50065,HRC-1022,Julian Nakamura,11/24/2025,"$2,500",Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50066,HRC-1023,Sofia Zielinski,6/15/2025,$100,Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50067,HRC-1023,Sofia Zielinski,7/18/2021,$100,Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50068,HRC-1023,Sofia Zielinski,3/6/2026,$500,Cash,Library renewal,Comprehensive campaign,Event
+HRC-G50069,HRC-1024,Frank Underwood,10/15/2026,$500,Cash,Scholarships,Comprehensive campaign,Giving day
+HRC-G50070,HRC-1025,Sofia Lindqvist,4/15/2025,"$2,500",Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50071,HRC-1025,Sofia Lindqvist,4/18/2024,"$2,500",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+HRC-G50072,HRC-1025,Sofia Lindqvist,9/25/2021,"$25,000",Pledge,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50073,HRC-1025,Sofia Lindqvist,9/5/2022,"$12,500",Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50074,HRC-1025,Sofia Lindqvist,8/22/2023,"$12,500",Cash,Library renewal,Comprehensive campaign,Year-end appeal
+HRC-G50075,HRC-1026,Walter Iverson,1/14/2025,$50,Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50076,HRC-1026,Walter Iverson,5/16/2026,$25,Cash,Library renewal,Comprehensive campaign,Personal solicitation
+HRC-G50077,HRC-1026,Walter Iverson,8/13/2026,$25,Cash,Arts center,Comprehensive campaign,Giving day
+HRC-G50078,HRC-1026,Walter Iverson,2/3/2024,$50,Cash,Library renewal,Comprehensive campaign,Personal solicitation
+HRC-G50079,HRC-1026,Walter Iverson,1/18/2022,$25,Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50080,HRC-1026,Walter Iverson,1/18/2026,$100,Cash,Annual fund,Comprehensive campaign,Event
+HRC-G50081,HRC-1027,Grace Ashford,5/16/2022,"$2,500",Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50082,HRC-1027,Grace Ashford,10/9/2026,"$1,000",Cash,Scholarships,Comprehensive campaign,Giving day
+HRC-G50083,HRC-1028,Andre Rasmussen,2/18/2025,"$10,000",Cash,Library renewal,Comprehensive campaign,Personal solicitation
+HRC-G50084,HRC-1028,Andre Rasmussen,5/4/2025,"$2,500",Cash,Scholarships,Comprehensive campaign,Personal solicitation
+HRC-G50085,HRC-1028,Andre Rasmussen,10/17/2021,"$5,000",Cash,Scholarships,Comprehensive campaign,Year-end appeal
+HRC-G50086,HRC-1028,Andre Rasmussen,10/15/2026,"$10,000",Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50087,HRC-1029,Leah Zielinski,11/7/2022,$100,Cash,Library renewal,Comprehensive campaign,Personal solicitation
+HRC-G50088,HRC-1030,Elliot Nakamura,4/10/2022,"$12,500",Cash,Annual fund,Comprehensive campaign,Event
+HRC-G50089,HRC-1030,Elliot Nakamura,8/13/2026,"$25,000",Cash,Library renewal,Comprehensive campaign,Event
+HRC-G50090,HRC-1030,Elliot Nakamura,7/25/2021,"$6,250",Cash,Arts center,Comprehensive campaign,Personal solicitation
+HRC-G50091,HRC-1030,Elliot Nakamura,8/20/2023,"$2,500",Cash,Scholarships,Comprehensive campaign,Personal solicitation
+HRC-G50092,HRC-1031,Grace Marchetti,4/6/2021,"$1,250",Cash,Library renewal,Comprehensive campaign,Event
+HRC-G50093,HRC-1031,Grace Marchetti,6/4/2024,"$1,250",Cash,Annual fund,Comprehensive campaign,Event
+HRC-G50094,HRC-1031,Grace Marchetti,11/4/2022,$625,Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50095,HRC-1031,Grace Marchetti,8/9/2023,$250,Cash,Scholarships,Comprehensive campaign,Event
+HRC-G50096,HRC-1032,Bianca Kowalski,5/8/2023,$250,Cash,Library renewal,Comprehensive campaign,Personal solicitation
+HRC-G50097,HRC-1032,Bianca Kowalski,9/12/2021,$125,Cash,Scholarships,Comprehensive campaign,Personal solicitation
+HRC-G50098,HRC-1032,Bianca Kowalski,5/19/2025,$250,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+HRC-G50099,HRC-1032,Bianca Kowalski,2/28/2021,$500,Cash,Scholarships,Comprehensive campaign,Giving day
+HRC-G50100,HRC-1032,Bianca Kowalski,8/17/2025,$50,Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50101,HRC-1033,Naomi Kowalski,7/27/2022,$250,Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50102,HRC-1034,Daniel Moreau,4/1/2026,"$50,000",Pledge,Annual fund,Comprehensive campaign,Year-end appeal
+HRC-G50103,HRC-1034,Daniel Moreau,1/11/2025,"$50,000",Cash,Arts center,Comprehensive campaign,Year-end appeal
+HRC-G50104,HRC-1035,Victor Lindqvist,8/16/2022,"$6,250",Cash,Annual fund,Comprehensive campaign,Event
+HRC-G50105,HRC-1035,Victor Lindqvist,5/4/2024,"$12,500",Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50106,HRC-1035,Victor Lindqvist,8/5/2025,"$25,000",Cash,Arts center,Comprehensive campaign,Giving day
+HRC-G50107,HRC-1035,Victor Lindqvist,5/19/2021,"$12,500",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+HRC-G50108,HRC-1036,Ada Whitaker,2/6/2026,$25,Cash,Scholarships,Comprehensive campaign,Personal solicitation
+HRC-G50109,HRC-1036,Ada Whitaker,11/2/2022,$100,Cash,Arts center,Comprehensive campaign,Giving day
+HRC-G50110,HRC-1036,Ada Whitaker,8/8/2024,$100,Cash,Scholarships,Comprehensive campaign,Personal solicitation
+HRC-G50111,HRC-1036,Ada Whitaker,8/9/2021,$100,Cash,Arts center,Comprehensive campaign,Event
+HRC-G50112,HRC-1037,Leah Delgado,8/1/2026,"$5,000",Cash,Annual fund,Comprehensive campaign,Event
+HRC-G50113,HRC-1037,Leah Delgado,9/7/2022,"$5,000",Cash,Scholarships,Comprehensive campaign,Giving day
+HRC-G50114,HRC-1037,Leah Delgado,2/20/2026,$500,Cash,Library renewal,Comprehensive campaign,Year-end appeal
+HRC-G50115,HRC-1037,Leah Delgado,7/24/2025,"$2,500",Cash,Arts center,Comprehensive campaign,Giving day
+HRC-G50116,HRC-1038,Keiko Nakamura,5/5/2024,$50,Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50117,HRC-1038,Keiko Nakamura,1/13/2026,$500,Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50118,HRC-1038,Keiko Nakamura,5/6/2024,$500,Cash,Scholarships,Comprehensive campaign,Event
+HRC-G50119,HRC-1038,Keiko Nakamura,5/3/2021,$500,Cash,Scholarships,Comprehensive campaign,Event
+HRC-G50120,HRC-1038,Keiko Nakamura,6/18/2021,$125,Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50121,HRC-1038,Keiko Nakamura,5/3/2022,$250,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+HRC-G50122,HRC-1039,Rosa Moreau,4/21/2021,"$10,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+HRC-G50123,HRC-1039,Rosa Moreau,4/10/2024,"$100,000",Cash,Scholarships,Comprehensive campaign,Giving day
+HRC-G50124,HRC-1039,Rosa Moreau,4/15/2021,"$100,000",Pledge,Annual fund,Comprehensive campaign,Year-end appeal
+HRC-G50125,HRC-1039,Rosa Moreau,7/5/2024,"$50,000",Pledge,Scholarships,Comprehensive campaign,Event
+HRC-G50126,HRC-1040,Elliot Lindqvist,5/8/2022,$100,Cash,Annual fund,Comprehensive campaign,Giving day
+HRC-G50127,HRC-1041,Curtis Yamada,2/13/2022,$25,Cash,Scholarships,Comprehensive campaign,Event
+HRC-G50128,HRC-2000,The Chen Family,5/2/2024,"$50,000",Pledge,Annual fund,Comprehensive campaign,Year-end appeal
+HRC-G50129,HRC-2000,The Chen Family,8/23/2023,"$50,000",Pledge,Arts center,Comprehensive campaign,Giving day
+HRC-G50130,HRC-2000,The Chen Family,4/2/2021,"$5,000",Cash,Scholarships,Comprehensive campaign,Year-end appeal
+HRC-G50131,HRC-2000,The Chen Family,8/4/2022,"$50,000",Pledge,Arts center,Comprehensive campaign,Giving day
+HRC-G50132,HRC-2000,The Chen Family,3/27/2026,"$5,000",Cash,Scholarships,Comprehensive campaign,Event

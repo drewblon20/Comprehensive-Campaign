@@ -4,6 +4,7 @@
 // scored practice meetings yet, so it is safe to run more than once.
 import { PrismaClient } from "@prisma/client";
 import { ensureAcademy, ACADEMY_SORT } from "../src/lib/academy";
+import { refreshMentions } from "../src/lib/reports";
 
 const SAMPLE = ["riverside-demo", "lakeshore-state", "hollins-ridge", "mesa-verde-ccf"];
 
@@ -32,6 +33,9 @@ export async function seedReadiness(db: PrismaClient) {
         },
       });
     }
+    await seedPublicPage(db, org.id, slug, org.heroPhoto);
+    await seedProfiles(db, org.memberships.map((m) => m.userId), n);
+    if (slug === "riverside-demo") await seedReports(db, org.id, org.memberships[0]?.userId ?? null);
     await seedHistory(db, org.id, n);
     if (await db.simSession.count({ where: { orgId: org.id, score: { not: null } } })) continue;
     const r = rng(n * 7919 + 3);
@@ -108,4 +112,116 @@ async function seedHistory(db: PrismaClient, orgId: string, n: number) {
       summary: `Sample research for a fictional prospect. ${top.name} founded a regional logistics company and sold it in 2025, a liquidity event that often opens a window for a major gift. Two properties and a six-figure gift to the art museum confirm capacity; the next step is a qualification visit to learn whether this campaign is among their priorities.`,
     },
   });
+}
+
+const HERO: Record<string, string> = { "lakeshore-state": "graduation", "hollins-ridge": "reading", "mesa-verde-ccf": "food-bank", "riverside-demo": "food-bank" };
+
+/** A photo, sample impact stories (all fictional) and two ways to engage, if the organization has none. */
+async function seedPublicPage(db: PrismaClient, orgId: string, slug: string, hero: string) {
+  if (!hero) {
+    const school = slug === "lakeshore-state" || slug === "hollins-ridge";
+    await db.organization.update({
+      where: { id: orgId },
+      data: {
+        heroPhoto: HERO[slug] ?? "graduation",
+        impactStories: school
+          ? [
+              { title: "First in her family to graduate", body: "I almost didn't enroll. The scholarship meant I could stop working nights and actually study. Now I'm starting nursing school in the fall.", name: "Maria T.", role: "Scholarship recipient (sample story)", photo: "graduation" },
+              { title: "A reading room that stays open late", body: "The new learning center keeps its doors open until midnight during exams. For students who commute or work, that changes everything.", name: "Dr. Alan Brooks", role: "Learning center director (sample story)", photo: "reading" },
+            ]
+          : [
+              { title: "No family turned away this winter", body: "When the plant closed, 400 more families came to the pantry each week. Donors kept the shelves full for every one of them.", name: "Denise R.", role: "Pantry volunteer (sample story)", photo: "food-bank" },
+              { title: "After-school help that works", body: "My son's reading went up two grade levels in a year. The tutors know him by name.", name: "James W.", role: "Parent (sample story)", photo: "reading" },
+            ],
+      },
+    });
+  }
+  await seedInterests(db, orgId, slug);
+  if (await db.opportunity.count({ where: { orgId } })) return;
+  const soon = (d: number) => new Date(Date.now() + d * 86_400_000);
+  const school = slug === "lakeshore-state" || slug === "hollins-ridge";
+  await db.opportunity.createMany({
+    data: school
+      ? [
+          { orgId, title: "Business students' trip to San Francisco", kind: "TRIP", date: soon(40), location: "San Francisco, CA", tags: "business, entrepreneurship, technology, startups, mentoring, alumni", description: "Twelve business students visit startups and investors. Alumni can host a company visit, speak on a panel or join the dinner.", contact: "Career services" },
+          { orgId, title: "Scholarship dinner", kind: "EVENT", date: soon(75), location: "On campus", tags: "scholarships, first-generation, education", description: "Donors meet the students their gifts support.", contact: "Donor relations" },
+        ]
+      : [
+          { orgId, title: "Job-training center tour", kind: "TOUR", date: soon(21), location: "Riverside, CA", tags: "jobs, workforce, logistics, business, mentoring", description: "See the warehouse-skills class in action and meet graduates who now work in local logistics.", contact: "Program director" },
+          { orgId, title: "Saturday pantry volunteer morning", kind: "VOLUNTEER", date: soon(12), location: "Riverside, CA", tags: "food, hunger, families, volunteer", description: "Sort and pack food boxes with staff and other donors. Families welcome.", contact: "Volunteer coordinator" },
+          { orgId, title: "Reading buddies at the after-school program", kind: "VOLUNTEER", date: soon(30), location: "Riverside, CA", tags: "literacy, reading, children, education", description: "Read with second and third graders one afternoon a month.", contact: "Youth programs" },
+        ],
+  });
+}
+
+const INTERESTS: Record<string, string> = {
+  "Beatrice Lowell": "scholarships, education, library, students",
+  "Ramirez Family Fund": "literacy, reading, children, education",
+  "Thomas Achebe": "health, clinic, community",
+  "Owen Fairchild": "logistics, business, jobs, mentoring",
+  "Marcus and Joy Bell": "food, hunger, families, volunteer",
+  "Greenleaf Partners": "volunteer, employees, environment",
+  "Helen Ostrowski": "library, reading, education",
+  "Sato Family": "health, volunteer, families",
+  "Carlos Takahashi": "business, technology, startups, entrepreneurship",
+  "June Gupta": "technology, mentoring, women in business",
+  "Grace Sorensen": "scholarships, first-generation, nursing",
+  "Malik Vasquez": "business, finance, alumni mentoring",
+  "Irene Mbeki": "scholarships, education, global health",
+};
+
+/** Interests for named sample prospects, so "Ways to engage" has something to match. */
+async function seedInterests(db: PrismaClient, orgId: string, slug: string) {
+  const campaign = await db.campaign.findUnique({ where: { orgId }, select: { id: true } });
+  if (!campaign) return;
+  for (const [name, interests] of Object.entries(INTERESTS)) {
+    await db.prospect.updateMany({ where: { campaignId: campaign.id, name, interests: "" }, data: { interests, ...(slug === "lakeshore-state" && /business|technology/.test(interests) ? { location: "San Francisco, CA" } : {}) } });
+  }
+}
+
+const SPECIALTIES = ["Major gifts, discovery visits", "Planned giving, blended gifts", "Corporate and foundation relations", "Annual giving, leadership annual fund", "Prospect research, wealth screening"];
+const PLACES = ["Chicago, IL", "Denver, CO", "Austin, TX", "Phoenix, AZ", "Columbus, OH"];
+
+/** Richer profiles for the sample staff, where they have none yet. */
+async function seedProfiles(db: PrismaClient, userIds: string[], n: number) {
+  for (const [i, id] of userIds.entries()) {
+    const u = await db.user.findUnique({ where: { id }, select: { location: true } });
+    if (!u || u.location) continue;
+    await db.user.update({
+      where: { id },
+      data: {
+        location: PLACES[(i + n) % PLACES.length],
+        specialties: SPECIALTIES[(i + n) % SPECIALTIES.length],
+        languages: i % 3 === 1 ? "English, Spanish" : "English",
+        mentorAvailable: i % 2 === 0,
+        highlights: i % 2 === 0 ? "Closed the largest gift in the last campaign.\nBuilt a discovery program that qualified 140 new prospects in a year." : "",
+      },
+    });
+  }
+}
+
+// Sample contact reports for the demo pipeline. Names in one report connect to the person they mention.
+const REPORTS: [string, number, string, string, string][] = [
+  ["Beatrice Lowell", 62, "VISIT", "Coffee at her home. Beatrice wants the scholarship to carry her late husband's name. She mentioned that Helen Ostrowski chaired the library board with her and 'would want in' on anything for students.", "Send the naming options for the Lowell Scholarship"],
+  ["Beatrice Lowell", 21, "CALL", "Follow-up call. She liked the naming options and asked whether a gift could be split between now and her estate.", "Bring the planned-giving officer to the next visit"],
+  ["Ramirez Family Fund", 45, "VISIT", "Met Luis and Ana Ramirez at the fund office. They fund early-literacy programs and asked about the after-school reading pilot. Ana sits on the Westbrook Credit Union community board.", "Share the reading pilot's first-year results"],
+  ["Ramirez Family Fund", 9, "EMAIL", "Ana confirmed the fund's board meets next month and will consider a two-year grant.", "Draft the two-year grant request"],
+  ["Thomas Achebe", 30, "VISIT", "Asked Thomas for $100,000 for the community health clinic. He wants to talk with the Sato family first, since they co-founded the clinic's volunteer program together.", "Call in two weeks for his answer"],
+  ["Owen Fairchild", 14, "EVENT", "Owen came to the donor reception and spent most of the evening with Priya Raman talking about the job-training program. He works in logistics and offered to host a site visit.", "Invite Owen to tour the job-training center"],
+  ["Greenleaf Partners", 38, "CALL", "Spoke with the Greenleaf community-giving lead. They match employee gifts 1:1 and want a volunteer day for their staff.", "Propose a spring volunteer day"],
+  ["Marcus and Joy Bell", 18, "VISIT", "Lunch with Marcus and Joy Bell. Joy volunteers at the food pantry every Saturday; they are ready to talk about a leadership gift to the pantry expansion.", "Prepare a $50,000 proposal for the pantry"],
+];
+
+async function seedReports(db: PrismaClient, orgId: string, authorId: string | null) {
+  const campaign = await db.campaign.findUnique({ where: { orgId }, select: { id: true } });
+  if (!campaign || (await db.contactReport.count({ where: { prospect: { campaignId: campaign.id } } }))) return;
+  const people = await db.prospect.findMany({ where: { campaignId: campaign.id }, select: { id: true, name: true } });
+  const ids: string[] = [];
+  for (const [i, [name, ago, kind, summary, nextStep]] of REPORTS.entries()) {
+    const p = people.find((x) => x.name === name);
+    if (!p) continue;
+    const r = await db.contactReport.create({ data: { prospectId: p.id, authorId, date: new Date(Date.now() - ago * 86_400_000), kind, summary, nextStep, externalId: `sample-${i + 1}` }, select: { id: true } });
+    ids.push(r.id);
+  }
+  if (ids.length) console.log(`Sample contact reports: ${ids.length}, connections: ${await refreshMentions(campaign.id, ids)}`);
 }

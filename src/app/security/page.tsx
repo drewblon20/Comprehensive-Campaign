@@ -45,8 +45,34 @@ export default function Security() {
         <li>When an organization leaves, we delete its records within 90 days of a request.</li>
       </ul>
 
+      <h2>Platform safeguards</h2>
+      <ul>
+        <li>Repeated failed sign-ins and password-reset requests are rate-limited.</li>
+        <li>Every form is validated on the server, and every database query is scoped to the signed-in organization.</li>
+        <li>Data exports are protected against spreadsheet formula injection.</li>
+        <li>Backups are encrypted and kept for 35 days; we test restoring from them.</li>
+        <li>Software dependencies are kept up to date and reviewed for known vulnerabilities.</li>
+        <li>Changes to the platform are reviewed and tested before release, with an automated test suite.</li>
+      </ul>
+
+      <h2>Incident response</h2>
+      <ul>
+        <li>We investigate suspected incidents immediately, contain them, and notify affected organizations within 72 hours of confirming a breach.</li>
+        <li>After an incident we share what happened and what we changed so it doesn&rsquo;t happen again.</li>
+      </ul>
+
+      <h2>What we ask of every user</h2>
+      <ul>
+        <li>Use a strong password you don&rsquo;t use anywhere else, and never share it or your session.</li>
+        <li>Sign out on shared computers, and lock your screen when you step away.</li>
+        <li>Download donor exports only when needed, keep them on organization-managed devices, and delete them when done.</li>
+        <li>Never paste donor information into AI tools outside the platform.</li>
+        <li>Report a lost device, a suspicious email asking for your password, or anything that looks wrong within 24 hours to your administrator and to us.</li>
+        <li>Follow the <a href="/acceptable-use">Acceptable Use Policy</a>, especially on sensitive information.</li>
+      </ul>
+
       <h2>Reviews</h2>
-      <p>We&rsquo;re glad to complete your institution&rsquo;s security questionnaire and to sign a data processing agreement. To report a security concern, contact us through the form on our home page and we will respond promptly.</p>
+      <p>We&rsquo;re glad to complete your institution&rsquo;s security questionnaire (HECVAT or your own), and our <a href="/dpa">Data Processing Agreement</a> is accepted by each organization&rsquo;s owner. To report a security concern, contact us through the form on our home page and we will respond promptly.</p>
     </LegalPage>
   );
 }

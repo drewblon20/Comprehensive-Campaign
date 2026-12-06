@@ -1,0 +1,58 @@
+{
+  "module": 23,
+  "title": "Data, research and AI",
+  "slides": [
+    {
+      "heading": "Data about real people",
+      "points": [
+        "Research, screening, CRM, models and AI",
+        "Every record describes a real person"
+      ],
+      "narration": "A wealth screening says Gerald could give a million dollars. Your team is excited. But as one director put it, it doesn't say he wants to give us a million. This module is about gathering, recording and using donor information responsibly. You will work through research ethics, screening results, database discipline, predictive models, AI tools and pipeline reviews. Every lesson focuses on decisions you will make with real data about real people."
+    },
+    {
+      "heading": "Ethics and screening results",
+      "points": [
+        "Write every entry as if the donor will read it",
+        "Leave out health, family conflict and rumors",
+        "A screening estimates capacity, not inclination"
+      ],
+      "narration": "Write every research entry as if the donor will read it, because some will ask to. Record public, relevant, accurate information about philanthropy and capacity. Leave out health, family conflict, rumors and personal judgments. A screening estimates capacity, not inclination, so pair every rating with giving history and engagement. Check the match confidence before trusting a number, and replace vendor ratings with verified ones as you learn more."
+    },
+    {
+      "heading": "Contact reports that help",
+      "points": [
+        "Log contacts within forty-eight hours",
+        "Purpose, what we learned, what they said, next step",
+        "Record quotes, not vague adjectives"
+      ],
+      "narration": "Log every real contact within forty-eight hours, and update the stage and next step, not just the story. Compare two notes. Had lunch with the Delgados, great conversation, they love the school, will follow up. That helps no one. Instead, record what you learned, what they said in their own words, and a dated next step with an owner. Write so a colleague could pick up tomorrow."
+    },
+    {
+      "heading": "Models and AI tools",
+      "points": [
+        "A high score means worth a conversation",
+        "Use only approved AI tools for donor data",
+        "Verify every fact before it's recorded"
+      ],
+      "narration": "Predictive models rank large groups well, but cannot tell you why someone scores high. A high score means worth a conversation, never ready to give. With AI tools, use only ones your organization has approved for donor data. Share the least identifiable information needed, and verify every fact, number and tax statement before it reaches a record or a donor. Use AI for structure and drafts, then make it sound like you."
+    },
+    {
+      "heading": "Dashboards and pipeline reviews",
+      "points": [
+        "Weighted pipeline is the best forecasting tool",
+        "Focus reviews on exceptions",
+        "End each discussion with action, owner, date"
+      ],
+      "narration": "A good dashboard answers a few questions: prospects by stage, pending asks, a weighted forecast and stale records. Weighted pipeline multiplies each expected gift by a consistent probability. In reviews, focus on exceptions, and end each discussion with an action, an owner and a date. Reward honest forecasts, or the data will stop telling the truth."
+    },
+    {
+      "heading": "Your next step",
+      "points": [
+        "Open lesson one: Prospect research ethics",
+        "Rewrite one vague contact report"
+      ],
+      "narration": "Open lesson one, Prospect research ethics and what not to record. Then find one vague contact report in your records and rewrite it. After a practice visit in the donor simulator, write the contact report the way this module teaches."
+    }
+  ]
+}

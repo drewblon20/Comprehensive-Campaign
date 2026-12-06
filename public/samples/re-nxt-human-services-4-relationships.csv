@@ -1,0 +1,15 @@
+Constituent ID,Constituent name,Related constituent ID,Related constituent name,Relationship,Reciprocal
+HLS-1027,Imani Halvorsen,HLS-1026,Marcus Underwood,Board colleague,Board colleague
+HLS-1001,Carmen Patel,HLS-1003,Elliot Brennan,Friend,Friend
+HLS-1013,Grace Delgado,HLS-1017,Bianca Halvorsen,Business partner,Business partner
+HLS-1039,Yolanda Sterling,HLS-1019,Ada Quintero,Sibling,Sibling
+HLS-1027,Imani Halvorsen,HLS-1013,Grace Delgado,Spouse,Spouse
+HLS-1036,Curtis Patel,HLS-1004,Elliot Kowalski,Spouse,Spouse
+HLS-1029,Walter Thibodeaux,HLS-1019,Ada Quintero,Classmate,Classmate
+HLS-1025,Desmond Moreau,HLS-1019,Ada Quintero,Business partner,Business partner
+HLS-1034,Keiko Castellanos,HLS-1004,Elliot Kowalski,Spouse,Spouse
+HLS-1032,Curtis Fairbanks,HLS-1041,Felix Underwood,Classmate,Classmate
+HLS-2000,The Chen Family,HLS-1021,Carmen Nakamura,Classmate,Classmate
+HLS-1015,Mei Patel,HLS-1016,Ada Delgado,Board colleague,Board colleague
+HLS-1015,Mei Patel,HLS-1039,Yolanda Sterling,Sibling,Sibling
+HLS-1039,Yolanda Sterling,HLS-1004,Elliot Kowalski,Board colleague,Board colleague

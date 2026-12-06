@@ -1,47 +1,171 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
-import Link from "next/link";
 import { isStaff, seesAllProspects } from "@/lib/permissions";
-import { deleteProspect } from "../../../actions";
-import { ConfirmButton } from "@/components/ConfirmButton";
-import { ProspectForm } from "../ProspectForm";
+import { formatDate, todayUTC } from "@/lib/dates";
+import { moneyFull, STAGE_LABEL } from "@/lib/format";
+import { scoreProspect } from "@/lib/crm";
+import { cleanGifts, cleanSources, rate } from "@/lib/research";
+import { fit, type Opp } from "@/lib/engage";
+import { aiEnabled } from "@/lib/ai";
+import { ActionForm } from "@/components/ActionForm";
+import { Field } from "@/components/Field";
+import { deleteReport, saveReport, suggestWays } from "@/app/report-actions";
 
-export const metadata = { title: "Edit prospect" };
+export const metadata = { title: "Prospect" };
 
-export default async function EditProspect({ params }: { params: Promise<{ id: string }> }) {
+type Ev = { at: Date; kind: string; title: string; detail?: string; who?: string; href?: string; id?: string; mine?: boolean };
+const KIND_LABEL: Record<string, string> = { VISIT: "Visit", CALL: "Call", EMAIL: "Email", EVENT: "Event", NOTE: "Note" };
+const FILTERS = [["", "All"], ["report", "Reports"], ["gift", "Gifts"], ["practice", "Practice"], ["research", "Research"], ["mention", "Mentions"], ["stage", "Stage"]] as const;
+const n = (d: unknown) => (d == null ? null : Number(d));
+const initials = (name: string) => name.replace(/^the\s+/i, "").split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("") || "?";
+
+export default async function ProspectPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string }> }) {
   const { id } = await params;
+  const t = (await searchParams).t ?? "";
   const s = await requireFeature("PIPELINE");
-  const staff = seesAllProspects(s);
+  const all = seesAllProspects(s);
   const p = await db.prospect.findFirst({
-    where: { id, campaign: { orgId: s.org.id }, ...(staff ? {} : { ownerId: s.user.id }) },
-    include: { campaign: { include: { priorities: { orderBy: { sort: "asc" } } } } },
+    where: { id, campaign: { orgId: s.org.id }, ...(all ? {} : { ownerId: s.user.id }) },
+    include: {
+      owner: { select: { name: true } },
+      research: true,
+      reports: { orderBy: { date: "desc" }, include: { author: { select: { name: true } } } },
+      stageEvents: { orderBy: { at: "desc" }, include: { prospect: false } },
+      mentionsIn: { include: { source: { select: { id: true, name: true } }, report: { select: { date: true, author: { select: { name: true } } } } } },
+      mentionsOut: { include: { target: { select: { id: true, name: true, stage: true } } } },
+      relationsFrom: { include: { to: { select: { id: true, name: true, stage: true } } } },
+      relationsTo: { include: { from: { select: { id: true, name: true, stage: true } } } },
+    },
   });
   if (!p) notFound();
-  const members = await db.membership.findMany({ where: { orgId: s.org.id }, include: { user: true } });
+  const staff = isStaff(s.role);
+  const [gifts, sims, opps, members] = await Promise.all([
+    staff ? db.gift.findMany({ where: { campaignId: p.campaignId, donorName: { equals: p.name, mode: "insensitive" } }, orderBy: { date: "desc" }, take: 30 }) : Promise.resolve([]),
+    db.simSession.findMany({ where: { orgId: s.org.id, persona: { path: ["prospectId"], equals: p.id } }, orderBy: { createdAt: "desc" }, take: 10, select: { id: true, score: true, createdAt: true, user: { select: { name: true } }, feedback: true } }),
+    db.opportunity.findMany({ where: { orgId: s.org.id, OR: [{ date: null }, { date: { gte: todayUTC() } }] }, take: 60 }),
+    db.user.findMany({ where: { id: { in: p.stageEvents.map((e) => e.userId).filter((x): x is string => !!x) } }, select: { id: true, name: true } }),
+  ]);
+  const who = new Map(members.map((m) => [m.id, m.name]));
+
+  // One newest-first list of everything that happened with this person.
+  const evs: Ev[] = [
+    ...p.reports.map((r) => ({ at: r.date, kind: "report", title: `${KIND_LABEL[r.kind] ?? "Note"}${r.nextStep ? "" : ""}`, detail: r.summary + (r.nextStep ? `\nNext step: ${r.nextStep}` : ""), who: r.author?.name ?? "Imported from CRM", id: r.id, mine: r.authorId === s.user.id })),
+    ...p.mentionsIn.map((m) => ({ at: m.report.date, kind: "mention", title: `Named in a report on ${m.source.name}`, detail: `“${m.snippet}”`, who: `${m.report.author?.name ?? "Imported report"} · linked automatically`, href: `/pipeline/${m.source.id}` })),
+    ...gifts.map((g) => ({ at: g.date, kind: "gift", title: `${g.kind === "PLEDGE" ? "Pledge" : "Gift"} ${moneyFull(Number(g.amount))}`, detail: g.notes || undefined, who: g.source })),
+    ...sims.map((x) => ({ at: x.createdAt, kind: "practice", title: `Practice meeting${x.score != null ? `, scored ${x.score}` : ""}`, detail: (x.feedback as { summary?: string } | null)?.summary, who: `${x.user.name} · donor simulator`, href: `/simulator/${x.id}` })),
+    ...p.stageEvents.map((e) => ({ at: e.at, kind: "stage", title: `Moved to ${STAGE_LABEL[e.to]}`, detail: `From ${STAGE_LABEL[e.from]}`, who: e.userId ? who.get(e.userId) : undefined })),
+    ...(p.research && staff ? [{ at: p.research.updatedAt, kind: "research", title: "Research updated", detail: [p.research.title, p.research.employer].filter(Boolean).join(", ") || undefined, href: `/pipeline/${p.id}/research` }] : []),
+  ].sort((a, b) => b.at.getTime() - a.at.getTime());
+  const shown = t ? evs.filter((e) => e.kind === t) : evs;
+
+  const sc = scoreProspect({ ...p, capacity: n(p.capacity), lifetimeGiving: Number(p.lifetimeGiving), largestGift: Number(p.largestGift) });
+  const r = p.research;
+  const rating = r ? rate({ career: r.career, realEstate: n(r.realEstate), properties: r.properties, stock: n(r.stock), business: n(r.business), foundation: n(r.foundation), publicGifts: cleanGifts(r.publicGifts), largestGift: Number(p.largestGift), screening: null, sources: cleanSources(r.sources) }) : null;
+
+  // People around them: known relationships, and anyone named in a report with them (both directions).
+  type Pal = { id: string; name: string; why: string; stage: string };
+  const pals = new Map<string, Pal>();
+  const add = (x: { id: string; name: string; stage: string }, why: string) => { if (!pals.has(x.id)) pals.set(x.id, { id: x.id, name: x.name, why, stage: x.stage }); };
+  p.relationsFrom.forEach((x) => add(x.to, x.label));
+  p.relationsTo.forEach((x) => add(x.from, x.label));
+  p.mentionsOut.forEach((m) => add(m.target, `Named in ${p.name.split(" ")[0]}'s reports`));
+  const sourceStages = new Map((await db.prospect.findMany({ where: { id: { in: p.mentionsIn.map((m) => m.sourceId) } }, select: { id: true, stage: true } })).map((x) => [x.id, x.stage]));
+  p.mentionsIn.forEach((m) => add({ ...m.source, stage: sourceStages.get(m.source.id) ?? "IDENTIFIED" }, `Mentioned ${p.name.split(" ")[0]} in a report`));
+  const people = [...pals.values()];
+  const closeTo = people.find((x) => x.stage === "CLOSED" || x.stage === "ASKED");
+
+  const person = { id: p.id, name: p.name, location: p.location, interests: [p.interests, r?.affiliations].filter(Boolean).join(", "), notes: p.notes, alumni: p.alumni, volunteer: p.volunteer, boardOrCommittee: p.boardOrCommittee, career: r?.career ?? "", employer: r?.employer ?? "" };
+  const ways = opps.map((o) => ({ o, m: fit(o as Opp, person) })).filter((x) => x.m.score >= 25).sort((a, b) => b.m.score - a.m.score).slice(0, 3);
+  const lastReport = p.reports[0];
+  const next = lastReport?.nextStep || sc.nextMove;
+
   return (
     <main className="band">
-      <div className="wrap narrow">
-        <div className="vh">
-          <h1>{p.name}</h1>
+      <div className="wrap">
+        <div className="phead">
+          <div className="pava" aria-hidden="true">{initials(p.name)}</div>
+          <div className="pwho">
+            <h1>{p.name}</h1>
+            <p className="muted">{[p.location, p.age ? `age ${p.age}` : "", rating ? `Rated ${rating.letter} (${rating.band})` : `${sc.capacitySource === "screening" ? "Screened" : "Est."} capacity ${moneyFull(sc.capacity)}`, `Affinity ${sc.affinity}`, p.owner ? `Owner: ${p.owner.name}` : "Unassigned"].filter(Boolean).join(" · ")}</p>
+          </div>
+          <span className="tag stagepill">{STAGE_LABEL[p.stage]}</span>
           <div className="tools">
-          <Link href={`/pipeline/${p.id}/rehearse`} className="btn sm">Prepare</Link>
-          {isStaff(s.role) && <Link href={`/pipeline/${p.id}/research`} className="btn ghost sm">Research</Link>}
-          {staff && (
-            <form action={deleteProspect}>
-              <input type="hidden" name="id" value={p.id} />
-              <ConfirmButton label="Delete prospect" confirmLabel="Click again to delete" />
-            </form>
-          )}
+            <Link href={`/pipeline/${p.id}/rehearse`} className="btn sm">Prepare</Link>
+            {staff && <Link href={`/pipeline/${p.id}/research`} className="btn ghost sm">Research</Link>}
+            <Link href={`/pipeline/${p.id}/edit`} className="btn ghost sm">Edit details</Link>
           </div>
         </div>
-        <div className="panel">
-          <ProspectForm
-            prospect={{ ...p, ask: Number(p.ask) }}
-            priorities={p.campaign.priorities}
-            members={members.map((m) => ({ id: m.userId, name: m.user.name }))}
-            staff={staff}
-          />
+
+        <div className="tl-grid">
+          <section className="panel" aria-labelledby="tl">
+            <div className="vh">
+              <h2 id="tl">Timeline</h2>
+              <nav className="chips" aria-label="Show">
+                {FILTERS.map(([k, label]) => <Link key={k} href={k ? `/pipeline/${p.id}?t=${k}` : `/pipeline/${p.id}`} aria-current={t === k ? "page" : undefined}>{label}</Link>)}
+              </nav>
+            </div>
+            <details className="addreport" open={!p.reports.length}>
+              <summary className="btn sm">+ Add a contact report</summary>
+              <ActionForm action={saveReport} submitLabel="Save report" className="form">
+                <input type="hidden" name="prospectId" value={p.id} />
+                <Field name="date" label="Date" type="date" defaultValue={todayUTC().toISOString().slice(0, 10)} />
+                <Field name="kind" label="What happened" type="select" options={[["VISIT", "Visit or meeting"], ["CALL", "Call"], ["EMAIL", "Email or letter"], ["EVENT", "Event"], ["NOTE", "Note"]]} />
+                <Field name="summary" label="What you learned" type="textarea" wide hint="Name anyone who came up. They'll be connected automatically if they're in your pipeline." />
+                <Field name="nextStep" label="Next step" wide />
+                {aiEnabled() && <label className="check wide"><input type="checkbox" name="tidy" /> Tidy my notes with AI (keeps every fact)</label>}
+              </ActionForm>
+            </details>
+            {shown.length ? (
+              <ol className="tl">
+                {shown.map((e, i) => (
+                  <li key={i} className={"tl-" + e.kind}>
+                    <time>{formatDate(e.at)}</time>
+                    <div>
+                      <p className="tl-h"><span className="tag">{FILTERS.find(([k]) => k === e.kind)?.[1].replace(/s$/, "") ?? e.kind}</span> <b>{e.href ? <Link href={e.href}>{e.title}</Link> : e.title}</b></p>
+                      {e.detail && <p className="tl-d">{e.detail}</p>}
+                      {(e.who || e.mine) && (
+                        <p className="small muted">{e.who}{e.id && e.mine && <form action={deleteReport} className="inline"><input type="hidden" name="id" value={e.id} /> · <button className="linkbtn small">Delete</button></form>}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : <p className="empty">{t ? "Nothing of this kind yet." : "Nothing here yet. Add your first contact report above."}</p>}
+          </section>
+
+          <aside className="tl-side">
+            <section className="nextcard">
+              <b className="eyebrow">Next step</b>
+              <p>{next}</p>
+              <Link href={`/pipeline/${p.id}/rehearse`}>Prepare →</Link>
+            </section>
+
+            <section className="panel" aria-labelledby="pa">
+              <div className="vh"><h2 id="pa">People around {p.name.replace(/^the\s+/i, "The ").split(" ")[0] === "The" ? "them" : p.name.split(" ")[0]}</h2><span className="small muted">from all reports</span></div>
+              {people.length ? (
+                <ul className="pals">
+                  {people.slice(0, 8).map((x) => (
+                    <li key={x.id}><span className="pava sm" aria-hidden="true">{initials(x.name)}</span><span><Link href={`/pipeline/${x.id}`}><b>{x.name}</b></Link><span className="small muted">{x.why} · {STAGE_LABEL[x.stage as keyof typeof STAGE_LABEL]}</span></span></li>
+                  ))}
+                </ul>
+              ) : <p className="small muted">No connections yet. When anyone names {p.name.split(" ")[0]} in a contact report, or you import relationships, they show up here.</p>}
+              {closeTo && <p className="idea">Idea: {closeTo.name} is {closeTo.stage === "CLOSED" ? "already a donor" : "close to a gift"}. Ask them to join a visit or host a dinner with {p.name.split(" ")[0]}.</p>}
+            </section>
+
+            <section className="panel" aria-labelledby="we">
+              <h2 id="we">Ways to engage</h2>
+              {ways.length ? (
+                <ul className="pals">
+                  {ways.map(({ o, m }) => <li key={o.id}><span><b>{o.title}</b><span className="small muted">{[o.date ? formatDate(o.date) : "", o.location, m.why.join("; ")].filter(Boolean).join(" · ")}</span></span></li>)}
+                </ul>
+              ) : <p className="small muted">Nothing on your list fits yet. <Link href="/engage">Add events, trips and roles</Link>.</p>}
+              <ActionForm action={suggestWays} submitLabel={aiEnabled() ? "Suggest more ways with AI" : "Find the best fits"} className="form one">
+                <input type="hidden" name="prospectId" value={p.id} />
+              </ActionForm>
+            </section>
+          </aside>
         </div>
       </div>
     </main>

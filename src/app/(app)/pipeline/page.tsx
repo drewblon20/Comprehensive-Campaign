@@ -33,7 +33,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
           <form className="tools" role="search">
             <input className="search" type="search" name="q" defaultValue={q} placeholder="Search prospects" aria-label="Search prospects" />
             <button type="submit" className="btn ghost sm">Search</button>
-            {s.org.features.includes("STRATEGIST") && <Link href="/strategy" className="btn ghost sm">AI strategist</Link>}
+            {s.org.features.includes("STRATEGIST") && <Link href="/strategy" className="btn ghost sm">Research and strategy</Link>}
             <Link href="/pipeline/new" className="btn">Add prospect</Link>
           </form>
         </div>
@@ -60,7 +60,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
                       <td data-l="Priority">{p.priorityId ? prio.get(p.priorityId) : ""}</td>
                       <td data-l="Owner">{p.owner?.name ?? <span className="muted">Unassigned</span>}</td>
                       <td data-l="Next move"><span className={move.urgent ? "nm urgent" : "nm"}>{move.text}</span><br /><span className={"small " + (stale ? "late" : "muted")}>{d === null ? "Never contacted" : `Last contact ${d} days ago`}</span></td>
-                      <td className="acts"><Link href={`/pipeline/${p.id}/rehearse`} className="btn sm">Prepare</Link> {isStaff(s.role) && <Link href={`/pipeline/${p.id}/research`} className="btn ghost sm">Research</Link>} <Link href={`/pipeline/${p.id}`} className="btn ghost sm">Edit</Link></td>
+                      <td className="acts"><Link href={`/pipeline/${p.id}/rehearse`} className="btn sm">Prepare</Link> {isStaff(s.role) && <Link href={`/pipeline/${p.id}/research`} className="btn ghost sm">Research</Link>} <Link href={`/pipeline/${p.id}`} className="btn ghost sm">Open</Link></td>
                     </tr>
                   );
                 })}

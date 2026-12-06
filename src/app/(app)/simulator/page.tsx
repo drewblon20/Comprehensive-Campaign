@@ -6,6 +6,7 @@ import { Field } from "@/components/Field";
 import { aiEnabled } from "@/lib/ai";
 import { PERSONALITIES, PRESETS, PURPOSES, type Persona } from "@/lib/simulator";
 import { buildDonor, startPreset } from "@/app/sim-actions";
+import { skillScores, type Fb } from "@/lib/coach";
 
 export const metadata = { title: "Donor simulator" };
 
@@ -13,6 +14,8 @@ export default async function Simulator() {
   const s = await requireFeature("SIMULATOR");
   const past = await db.simSession.findMany({ where: { userId: s.user.id }, orderBy: { createdAt: "desc" }, take: 15, select: { id: true, persona: true, score: true, createdAt: true, endedAt: true } });
   const ai = aiEnabled();
+  const scored = await db.simSession.findMany({ where: { userId: s.user.id, score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
+  const skills = skillScores(scored.map((x) => x.feedback as Fb | null));
   return (
     <main className="band">
       <div className="wrap">
@@ -22,6 +25,15 @@ export default async function Simulator() {
             <p className="muted">Build any donor (their age, where they live, what they&apos;ve given, every past interaction, what this conversation is for) and practise the meeting. Type or speak; the donor answers, and you get a scored debrief at the end. {ai ? "An AI plays the donor and coaches you." : "The built-in practice donor plays the part; an AI donor turns on when your administrator adds a key."}</p>
           </div>
         </div>
+
+        {skills.length > 0 && (
+          <section className="panel" aria-labelledby="sk" style={{ marginBottom: 24 }}>
+            <div className="vh"><h2 id="sk">Your skills across {scored.length} practice {scored.length === 1 ? "session" : "sessions"}</h2><Link href={`/simulator/drill?skill=${encodeURIComponent(skills[0].skill)}`} className="btn sm">Drill your weakest: {skills[0].skill}</Link></div>
+            <div className="skillbars">
+              {[...skills].reverse().map((k) => <div key={k.skill}><span>{k.skill}</span><span className="bar"><i className={k.score < 60 ? "low" : ""} style={{ width: `${k.score}%` }} /></span><b>{k.score}</b></div>)}
+            </div>
+          </section>
+        )}
 
         <section aria-labelledby="qs" style={{ marginBottom: 24 }}>
           <h2 id="qs" className="teamh">Start with a ready-made donor</h2>

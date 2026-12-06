@@ -15,6 +15,10 @@ export type ChartMember = ChartPerson & {
   topics: string;
   openToTalk: boolean;
   joined: string;
+  location: string;
+  specialties: string;
+  mentor: boolean;
+  lessons: number;
 };
 
 const ini = (n: string) => n.split(/\s+/).filter((w) => !/^(dr|mr|mrs|ms|mx|prof|rev)\.?$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -114,9 +118,12 @@ export function OrgChart({ members }: { members: ChartMember[] }) {
               )}
               <dt>Email</dt><dd><a href={`mailto:${p.email}`}>{p.email}</a></dd>
               {p.years !== null && <><dt>Experience</dt><dd>{p.years} {p.years === 1 ? "year" : "years"} in fundraising</dd></>}
+              {p.location && <><dt>Based in</dt><dd>{p.location}</dd></>}
+              <dt>CC Academy</dt><dd>{p.lessons} {p.lessons === 1 ? "lesson" : "lessons"} completed</dd>
               <dt>On the team since</dt><dd>{p.joined}</dd>
               {p.openToTalk && <><dt>Conversations</dt><dd>Open to requests from other organizations{p.topics ? `: ${p.topics}` : ""}</dd></>}
             </dl>
+            {(p.mentor || p.specialties) && <p className="pmeta small">{p.mentor && <span className="tag hot">Open to mentoring</span>}{p.specialties.split(",").map((t) => t.trim()).filter(Boolean).map((t) => <span key={t} className="tag">{t}</span>)}</p>}
             {p.bio && <p className="small">{p.bio}</p>}
             <p className="small"><Link href={`/people/${p.userId}`}>Full profile</Link></p>
           </>

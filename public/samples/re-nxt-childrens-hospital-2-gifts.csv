@@ -1,0 +1,145 @@
+Gift ID,Constituent ID,Constituent name,Gift date,Gift amount,Gift type,Fund,Campaign,Appeal
+MVH-G50001,MVH-1000,Thomas Yamada,8/11/2023,"$10,000",Cash,Research endowment,Comprehensive campaign,Year-end appeal
+MVH-G50002,MVH-1000,Thomas Yamada,2/28/2023,"$2,500",Cash,Pediatric cancer center,Comprehensive campaign,Giving day
+MVH-G50003,MVH-1000,Thomas Yamada,11/11/2025,"$10,000",Cash,Annual fund,Comprehensive campaign,Giving day
+MVH-G50004,MVH-1001,Grace Zielinski,4/23/2025,$250,Cash,Child life program,Comprehensive campaign,Giving day
+MVH-G50005,MVH-1001,Grace Zielinski,7/23/2025,$125,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVH-G50006,MVH-1001,Grace Zielinski,5/28/2024,$125,Cash,Child life program,Comprehensive campaign,Personal solicitation
+MVH-G50007,MVH-1002,Helen Ndiaye,6/10/2026,"$5,000",Cash,Child life program,Comprehensive campaign,Personal solicitation
+MVH-G50008,MVH-1002,Helen Ndiaye,5/8/2025,"$2,500",Cash,Pediatric cancer center,Comprehensive campaign,Year-end appeal
+MVH-G50009,MVH-1002,Helen Ndiaye,11/28/2026,"$5,000",Cash,Research endowment,Comprehensive campaign,Personal solicitation
+MVH-G50010,MVH-1002,Helen Ndiaye,8/14/2021,$500,Cash,Child life program,Comprehensive campaign,Giving day
+MVH-G50011,MVH-1002,Helen Ndiaye,1/27/2024,"$2,500",Cash,Child life program,Comprehensive campaign,Giving day
+MVH-G50012,MVH-1003,Ingrid Marchetti,8/16/2022,$125,Cash,Pediatric cancer center,Comprehensive campaign,Giving day
+MVH-G50013,MVH-1003,Ingrid Marchetti,10/18/2026,$50,Cash,Pediatric cancer center,Comprehensive campaign,Personal solicitation
+MVH-G50014,MVH-1003,Ingrid Marchetti,3/8/2025,$250,Cash,Pediatric cancer center,Comprehensive campaign,Personal solicitation
+MVH-G50015,MVH-1003,Ingrid Marchetti,11/19/2023,$500,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVH-G50016,MVH-1003,Ingrid Marchetti,6/16/2023,$250,Cash,Annual fund,Comprehensive campaign,Event
+MVH-G50017,MVH-1004,Naomi Whitaker,2/6/2021,$500,Cash,NICU expansion,Comprehensive campaign,Event
+MVH-G50018,MVH-1005,Hector Vasquez,5/24/2021,$500,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVH-G50019,MVH-1005,Hector Vasquez,6/4/2022,$250,Cash,NICU expansion,Comprehensive campaign,Event
+MVH-G50020,MVH-1006,Sofia Chen,9/4/2022,$500,Cash,Child life program,Comprehensive campaign,Giving day
+MVH-G50021,MVH-1006,Sofia Chen,7/22/2025,$250,Cash,NICU expansion,Comprehensive campaign,Personal solicitation
+MVH-G50022,MVH-1006,Sofia Chen,7/5/2026,$50,Cash,NICU expansion,Comprehensive campaign,Year-end appeal
+MVH-G50023,MVH-1006,Sofia Chen,6/10/2021,$50,Cash,NICU expansion,Comprehensive campaign,Year-end appeal
+MVH-G50024,MVH-1007,Margaret Lindqvist,5/7/2026,$125,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVH-G50025,MVH-1007,Margaret Lindqvist,1/18/2023,$25,Cash,Child life program,Comprehensive campaign,Personal solicitation
+MVH-G50026,MVH-1008,Curtis Iverson,2/20/2024,"$5,000",Cash,NICU expansion,Comprehensive campaign,Personal solicitation
+MVH-G50027,MVH-1008,Curtis Iverson,10/26/2022,"$1,000",Cash,Research endowment,Comprehensive campaign,Event
+MVH-G50028,MVH-1009,Felix Sterling,1/2/2023,"$25,000",Cash,Child life program,Comprehensive campaign,Personal solicitation
+MVH-G50029,MVH-1009,Felix Sterling,10/9/2021,"$10,000",Cash,NICU expansion,Comprehensive campaign,Year-end appeal
+MVH-G50030,MVH-1009,Felix Sterling,5/2/2021,"$100,000",Pledge,NICU expansion,Comprehensive campaign,Event
+MVH-G50031,MVH-1009,Felix Sterling,4/1/2024,"$25,000",Pledge,Pediatric cancer center,Comprehensive campaign,Personal solicitation
+MVH-G50032,MVH-1010,Robert Okafor,2/22/2025,"$50,000",Cash,Research endowment,Comprehensive campaign,Year-end appeal
+MVH-G50033,MVH-1010,Robert Okafor,3/8/2024,"$10,000",Cash,Child life program,Comprehensive campaign,Event
+MVH-G50034,MVH-1011,Naomi Quintero,9/1/2022,"$5,000",Cash,NICU expansion,Comprehensive campaign,Giving day
+MVH-G50035,MVH-1011,Naomi Quintero,5/14/2023,"$5,000",Cash,Child life program,Comprehensive campaign,Giving day
+MVH-G50036,MVH-1012,Victor Delgado,6/3/2023,$100,Cash,Research endowment,Comprehensive campaign,Event
+MVH-G50037,MVH-1012,Victor Delgado,7/18/2022,$100,Cash,Child life program,Comprehensive campaign,Giving day
+MVH-G50038,MVH-1012,Victor Delgado,4/11/2024,$100,Cash,Pediatric cancer center,Comprehensive campaign,Giving day
+MVH-G50039,MVH-1012,Victor Delgado,3/26/2023,$500,Cash,Child life program,Comprehensive campaign,Event
+MVH-G50040,MVH-1012,Victor Delgado,1/23/2024,"$1,000",Cash,Research endowment,Comprehensive campaign,Year-end appeal
+MVH-G50041,MVH-1013,Helen Quintero,10/26/2021,"$50,000",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVH-G50042,MVH-1013,Helen Quintero,4/19/2026,"$50,000",Cash,Research endowment,Comprehensive campaign,Personal solicitation
+MVH-G50043,MVH-1013,Helen Quintero,6/4/2025,"$25,000",Pledge,Annual fund,Comprehensive campaign,Event
+MVH-G50044,MVH-1013,Helen Quintero,7/8/2023,"$5,000",Cash,Child life program,Comprehensive campaign,Personal solicitation
+MVH-G50045,MVH-1013,Helen Quintero,5/14/2025,"$50,000",Pledge,Research endowment,Comprehensive campaign,Giving day
+MVH-G50046,MVH-1013,Helen Quintero,10/9/2026,"$25,000",Pledge,Annual fund,Comprehensive campaign,Giving day
+MVH-G50047,MVH-1014,Gordon Hale,2/14/2025,"$50,000",Pledge,Child life program,Comprehensive campaign,Event
+MVH-G50048,MVH-1014,Gordon Hale,4/20/2025,"$10,000",Cash,NICU expansion,Comprehensive campaign,Giving day
+MVH-G50049,MVH-1015,Marcus Fairbanks,10/6/2022,"$100,000",Pledge,Pediatric cancer center,Comprehensive campaign,Giving day
+MVH-G50050,MVH-1017,Rosa Castellanos,8/27/2026,$50,Cash,Research endowment,Comprehensive campaign,Giving day
+MVH-G50051,MVH-1017,Rosa Castellanos,6/28/2026,$50,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVH-G50052,MVH-1017,Rosa Castellanos,2/9/2025,$100,Cash,Annual fund,Comprehensive campaign,Giving day
+MVH-G50053,MVH-1017,Rosa Castellanos,9/21/2025,$25,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVH-G50054,MVH-1018,Marcus Rasmussen,2/22/2024,$25,Cash,Child life program,Comprehensive campaign,Personal solicitation
+MVH-G50055,MVH-1019,Grace Castellanos,5/5/2024,"$2,500",Cash,NICU expansion,Comprehensive campaign,Giving day
+MVH-G50056,MVH-1019,Grace Castellanos,3/24/2022,"$2,500",Cash,Pediatric cancer center,Comprehensive campaign,Giving day
+MVH-G50057,MVH-1019,Grace Castellanos,9/3/2026,"$1,250",Cash,Research endowment,Comprehensive campaign,Year-end appeal
+MVH-G50058,MVH-1020,Yolanda Rasmussen,5/5/2026,$125,Cash,Child life program,Comprehensive campaign,Year-end appeal
+MVH-G50059,MVH-1020,Yolanda Rasmussen,6/4/2021,$125,Cash,NICU expansion,Comprehensive campaign,Giving day
+MVH-G50060,MVH-1020,Yolanda Rasmussen,10/10/2023,$500,Cash,Annual fund,Comprehensive campaign,Giving day
+MVH-G50061,MVH-1020,Yolanda Rasmussen,6/28/2022,$50,Cash,Pediatric cancer center,Comprehensive campaign,Year-end appeal
+MVH-G50062,MVH-1020,Yolanda Rasmussen,7/17/2025,$250,Cash,Pediatric cancer center,Comprehensive campaign,Personal solicitation
+MVH-G50063,MVH-1020,Yolanda Rasmussen,10/8/2025,$500,Cash,Pediatric cancer center,Comprehensive campaign,Event
+MVH-G50064,MVH-1021,Desmond Nakamura,8/6/2021,$250,Cash,Child life program,Comprehensive campaign,Year-end appeal
+MVH-G50065,MVH-1021,Desmond Nakamura,10/18/2025,$250,Cash,NICU expansion,Comprehensive campaign,Giving day
+MVH-G50066,MVH-1021,Desmond Nakamura,2/23/2023,$100,Cash,Research endowment,Comprehensive campaign,Personal solicitation
+MVH-G50067,MVH-1021,Desmond Nakamura,9/26/2022,$500,Cash,Pediatric cancer center,Comprehensive campaign,Year-end appeal
+MVH-G50068,MVH-1021,Desmond Nakamura,7/17/2021,$100,Cash,Annual fund,Comprehensive campaign,Event
+MVH-G50069,MVH-1022,Walter Ndiaye,3/1/2021,$100,Cash,Research endowment,Comprehensive campaign,Giving day
+MVH-G50070,MVH-1022,Walter Ndiaye,4/25/2026,$500,Cash,Pediatric cancer center,Comprehensive campaign,Year-end appeal
+MVH-G50071,MVH-1022,Walter Ndiaye,4/4/2026,$250,Cash,Research endowment,Comprehensive campaign,Year-end appeal
+MVH-G50072,MVH-1022,Walter Ndiaye,7/21/2026,$100,Cash,Annual fund,Comprehensive campaign,Giving day
+MVH-G50073,MVH-1022,Walter Ndiaye,5/21/2021,$250,Cash,Annual fund,Comprehensive campaign,Giving day
+MVH-G50074,MVH-1023,Margaret Yamada,10/23/2024,$500,Cash,NICU expansion,Comprehensive campaign,Event
+MVH-G50075,MVH-1023,Margaret Yamada,5/27/2024,$50,Cash,Annual fund,Comprehensive campaign,Event
+MVH-G50076,MVH-1023,Margaret Yamada,4/3/2022,$500,Cash,NICU expansion,Comprehensive campaign,Event
+MVH-G50077,MVH-1023,Margaret Yamada,2/12/2023,$500,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVH-G50078,MVH-1023,Margaret Yamada,2/14/2026,$125,Cash,Child life program,Comprehensive campaign,Year-end appeal
+MVH-G50079,MVH-1023,Margaret Yamada,1/10/2026,$125,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVH-G50080,MVH-1024,Keiko Underwood,2/28/2021,$500,Cash,NICU expansion,Comprehensive campaign,Personal solicitation
+MVH-G50081,MVH-1025,Walter Thibodeaux,8/2/2025,"$5,000",Cash,NICU expansion,Comprehensive campaign,Giving day
+MVH-G50082,MVH-1025,Walter Thibodeaux,10/7/2021,"$12,500",Cash,Pediatric cancer center,Comprehensive campaign,Giving day
+MVH-G50083,MVH-1025,Walter Thibodeaux,8/26/2021,"$5,000",Cash,Research endowment,Comprehensive campaign,Personal solicitation
+MVH-G50084,MVH-1026,Mei Whitaker,8/4/2022,"$25,000",Cash,Annual fund,Comprehensive campaign,Event
+MVH-G50085,MVH-1026,Mei Whitaker,9/15/2024,"$6,250",Cash,Child life program,Comprehensive campaign,Event
+MVH-G50086,MVH-1026,Mei Whitaker,10/14/2022,"$12,500",Cash,NICU expansion,Comprehensive campaign,Personal solicitation
+MVH-G50087,MVH-1026,Mei Whitaker,9/16/2025,"$2,500",Cash,Child life program,Comprehensive campaign,Year-end appeal
+MVH-G50088,MVH-1026,Mei Whitaker,5/2/2024,"$6,250",Cash,NICU expansion,Comprehensive campaign,Personal solicitation
+MVH-G50089,MVH-1027,Rashid Wainwright,10/21/2022,"$5,000",Cash,Pediatric cancer center,Comprehensive campaign,Year-end appeal
+MVH-G50090,MVH-1027,Rashid Wainwright,7/16/2022,"$2,500",Cash,Pediatric cancer center,Comprehensive campaign,Personal solicitation
+MVH-G50091,MVH-1027,Rashid Wainwright,7/4/2025,"$2,500",Cash,NICU expansion,Comprehensive campaign,Personal solicitation
+MVH-G50092,MVH-1027,Rashid Wainwright,7/25/2025,"$2,500",Cash,NICU expansion,Comprehensive campaign,Personal solicitation
+MVH-G50093,MVH-1028,Grace Abernathy,2/12/2021,$250,Cash,Child life program,Comprehensive campaign,Personal solicitation
+MVH-G50094,MVH-1028,Grace Abernathy,11/21/2025,$125,Cash,Pediatric cancer center,Comprehensive campaign,Giving day
+MVH-G50095,MVH-1028,Grace Abernathy,6/23/2021,$125,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVH-G50096,MVH-1028,Grace Abernathy,9/27/2022,$50,Cash,Pediatric cancer center,Comprehensive campaign,Event
+MVH-G50097,MVH-1028,Grace Abernathy,5/15/2026,$500,Cash,Child life program,Comprehensive campaign,Personal solicitation
+MVH-G50098,MVH-1029,Yolanda Moreau,10/28/2026,$25,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVH-G50099,MVH-1030,Theresa Osei,6/18/2023,"$1,000",Cash,NICU expansion,Comprehensive campaign,Giving day
+MVH-G50100,MVH-1030,Theresa Osei,8/23/2025,$100,Cash,Annual fund,Comprehensive campaign,Event
+MVH-G50101,MVH-1030,Theresa Osei,11/6/2022,$500,Cash,NICU expansion,Comprehensive campaign,Giving day
+MVH-G50102,MVH-1030,Theresa Osei,3/18/2023,$500,Cash,Annual fund,Comprehensive campaign,Event
+MVH-G50103,MVH-1031,Omar Whitaker,5/25/2022,$125,Cash,NICU expansion,Comprehensive campaign,Event
+MVH-G50104,MVH-1031,Omar Whitaker,8/2/2025,$25,Cash,Pediatric cancer center,Comprehensive campaign,Personal solicitation
+MVH-G50105,MVH-1031,Omar Whitaker,8/1/2025,$125,Cash,Research endowment,Comprehensive campaign,Event
+MVH-G50106,MVH-1031,Omar Whitaker,11/3/2021,$250,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVH-G50107,MVH-1031,Omar Whitaker,3/1/2021,$25,Cash,Child life program,Comprehensive campaign,Personal solicitation
+MVH-G50108,MVH-1032,Grace Nakamura,2/17/2022,$100,Cash,Research endowment,Comprehensive campaign,Year-end appeal
+MVH-G50109,MVH-1032,Grace Nakamura,1/21/2024,$100,Cash,NICU expansion,Comprehensive campaign,Event
+MVH-G50110,MVH-1032,Grace Nakamura,5/18/2025,$100,Cash,Pediatric cancer center,Comprehensive campaign,Event
+MVH-G50111,MVH-1032,Grace Nakamura,11/17/2025,$100,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+MVH-G50112,MVH-1032,Grace Nakamura,11/21/2022,$100,Cash,Annual fund,Comprehensive campaign,Giving day
+MVH-G50113,MVH-1033,Lillian Prescott,9/3/2024,$50,Cash,NICU expansion,Comprehensive campaign,Personal solicitation
+MVH-G50114,MVH-1033,Lillian Prescott,8/2/2022,$25,Cash,Research endowment,Comprehensive campaign,Giving day
+MVH-G50115,MVH-1033,Lillian Prescott,4/1/2024,$50,Cash,Child life program,Comprehensive campaign,Year-end appeal
+MVH-G50116,MVH-1033,Lillian Prescott,5/21/2021,$25,Cash,NICU expansion,Comprehensive campaign,Year-end appeal
+MVH-G50117,MVH-1034,Lillian Vasquez,1/8/2023,"$1,250",Cash,Pediatric cancer center,Comprehensive campaign,Event
+MVH-G50118,MVH-1034,Lillian Vasquez,3/21/2023,"$1,250",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVH-G50119,MVH-1034,Lillian Vasquez,9/14/2021,"$2,500",Cash,Research endowment,Comprehensive campaign,Year-end appeal
+MVH-G50120,MVH-1034,Lillian Vasquez,10/4/2026,"$5,000",Cash,Research endowment,Comprehensive campaign,Event
+MVH-G50121,MVH-1034,Lillian Vasquez,7/28/2026,$500,Cash,Child life program,Comprehensive campaign,Giving day
+MVH-G50122,MVH-1035,Gordon Okafor,3/13/2025,"$5,000",Cash,Pediatric cancer center,Comprehensive campaign,Event
+MVH-G50123,MVH-1035,Gordon Okafor,2/10/2022,"$5,000",Cash,NICU expansion,Comprehensive campaign,Personal solicitation
+MVH-G50124,MVH-1035,Gordon Okafor,9/25/2022,"$25,000",Pledge,Child life program,Comprehensive campaign,Personal solicitation
+MVH-G50125,MVH-1035,Gordon Okafor,4/17/2021,"$50,000",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVH-G50126,MVH-1035,Gordon Okafor,1/17/2025,"$50,000",Cash,Annual fund,Comprehensive campaign,Giving day
+MVH-G50127,MVH-1036,Alicia Thibodeaux,5/1/2021,"$25,000",Pledge,Annual fund,Comprehensive campaign,Personal solicitation
+MVH-G50128,MVH-1036,Alicia Thibodeaux,8/28/2022,"$10,000",Cash,Pediatric cancer center,Comprehensive campaign,Year-end appeal
+MVH-G50129,MVH-1037,Keiko Castellanos,1/14/2025,$25,Cash,Pediatric cancer center,Comprehensive campaign,Personal solicitation
+MVH-G50130,MVH-1037,Keiko Castellanos,5/16/2025,$125,Cash,Pediatric cancer center,Comprehensive campaign,Year-end appeal
+MVH-G50131,MVH-1037,Keiko Castellanos,6/22/2022,$25,Cash,Child life program,Comprehensive campaign,Giving day
+MVH-G50132,MVH-1038,Bianca Thibodeaux,11/26/2023,$62,Cash,Pediatric cancer center,Comprehensive campaign,Personal solicitation
+MVH-G50133,MVH-1038,Bianca Thibodeaux,7/28/2026,$62,Cash,Pediatric cancer center,Comprehensive campaign,Event
+MVH-G50134,MVH-1038,Bianca Thibodeaux,6/22/2026,$125,Cash,Child life program,Comprehensive campaign,Year-end appeal
+MVH-G50135,MVH-1038,Bianca Thibodeaux,6/24/2026,$62,Cash,Child life program,Comprehensive campaign,Giving day
+MVH-G50136,MVH-1039,Ingrid Okafor,7/13/2025,$25,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+MVH-G50137,MVH-1040,Victor Wainwright,5/20/2021,$250,Cash,NICU expansion,Comprehensive campaign,Giving day
+MVH-G50138,MVH-1040,Victor Wainwright,11/25/2025,"$1,250",Cash,Child life program,Comprehensive campaign,Year-end appeal
+MVH-G50139,MVH-1040,Victor Wainwright,5/27/2022,"$1,250",Cash,Child life program,Comprehensive campaign,Year-end appeal
+MVH-G50140,MVH-1040,Victor Wainwright,4/11/2021,"$2,500",Cash,Pediatric cancer center,Comprehensive campaign,Event
+MVH-G50141,MVH-1040,Victor Wainwright,4/17/2023,"$1,250",Cash,Child life program,Comprehensive campaign,Giving day
+MVH-G50142,MVH-1041,Yolanda Lindqvist,3/19/2022,$125,Cash,Annual fund,Comprehensive campaign,Event
+MVH-G50143,MVH-2000,The Chen Family,11/18/2023,"$25,000",Pledge,Pediatric cancer center,Comprehensive campaign,Year-end appeal
+MVH-G50144,MVH-2000,The Chen Family,2/27/2023,"$25,000",Cash,Research endowment,Comprehensive campaign,Giving day

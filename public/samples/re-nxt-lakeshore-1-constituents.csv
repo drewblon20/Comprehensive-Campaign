@@ -1,0 +1,44 @@
+Constituent ID,Name,First name,Last name,Preferred city,Preferred state,Age,Constituent codes,Class of,Wealth rating,Total giving,Largest gift amount,First gift date,Last gift date,Consecutive years given,Events attended,Volunteer,Board member,Interests,Notes
+LSU-1000,Samuel Halvorsen,Samuel,Halvorsen,Atlanta,GA,85,Alumni,2012,"$50,000","$40,000","$10,000",5/3/2003,7/1/2026,23,1,No,No,"music, research",Owner of a construction firm.
+LSU-1001,Hector Whitaker,Hector,Whitaker,San Francisco,CA,43,Alumni,1991,"$100,000","$20,000","$5,000",12/22/2019,7/9/2022,7,3,Yes,No,"startups, entrepreneurs, business",Founder of a software company.
+LSU-1002,Andre Fairbanks,Andre,Fairbanks,Atlanta,GA,88,Alumni,1990,"$5,000,000","$20,000","$2,500",5/1/2001,2/17/2026,25,1,No,No,"music, business",Orthopedic surgeon.
+LSU-1003,Samuel Underwood,Samuel,Underwood,Ithaca,NY,62,Alumni,1968,"$50,000","$8,000","$1,000",1/23/2021,8/26/2026,5,6,No,No,"scholarships, entrepreneurs",Orthopedic surgeon.
+LSU-1004,Theresa Delgado,Theresa,Delgado,Phoenix,AZ,77,Friend,,"$5,000,000","$15,000","$2,500",6/19/2004,4/27/2024,22,5,No,No,"athletics, research",Owner of a construction firm.
+LSU-1005,Walter Iverson,Walter,Iverson,Seattle,WA,49,Friend,,,"$1,750",$250,5/11/2017,6/9/2019,9,6,Yes,No,"music, startups",Engineer at a tech company.
+LSU-1006,Gordon Zielinski,Gordon,Zielinski,Ithaca,NY,44,Alumni,2009,"$250,000","$3,500",$500,9/21/2025,4/11/2026,1,0,Yes,No,"alumni, athletics",Engineer at a tech company.
+LSU-1007,Robert Sterling,Robert,Sterling,San Francisco,CA,55,Alumni; Parent,1995,"$100,000","$15,000","$2,500",6/22/2010,11/8/2026,16,7,No,No,"startups, entrepreneurs, business",Founder of a software company.
+LSU-1008,Helen Wainwright,Helen,Wainwright,Charlotte,NC,59,Friend,,,"$200,000","$100,000",5/27/2020,5/18/2024,6,2,No,No,"music, engineering",Investment banker.
+LSU-1009,Mei Ashford,Mei,Ashford,Charlotte,NC,46,Alumni,1973,,"$50,000","$25,000",7/20/2021,7/16/2026,5,3,No,No,"first-generation students, scholarships",Orthopedic surgeon.
+LSU-1010,Andre Quintero,Andre,Quintero,Chicago,IL,68,Alumni,2009,,"$17,500","$2,500",1/23/2024,7/24/2026,2,6,Yes,No,"music, scholarships",Hospital administrator.
+LSU-1011,Hector Kowalski,Hector,Kowalski,Denver,CO,38,Friend,,"$250,000","$80,000","$10,000",6/12/2022,10/6/2026,4,9,No,No,"entrepreneurs, music",Venture capitalist.
+LSU-1012,Raymond Yamada,Raymond,Yamada,Boston,MA,34,Alumni; Parent,1966,,"$2,000","$1,000",8/5/2019,1/18/2026,7,4,No,No,"music, startups",Engineer at a tech company.
+LSU-1013,Curtis Nakamura,Curtis,Nakamura,Denver,CO,75,Alumni,2002,"$1,000,000",$200,$100,11/19/2006,7/4/2026,20,0,No,No,"entrepreneurs, startups",Restaurant group owner.
+LSU-1014,Carmen Abernathy,Carmen,Abernathy,Raleigh,NC,35,Alumni,2000,"$2,500,000",$800,$100,9/24/2003,1/19/2026,23,9,No,Yes,"business, engineering",Restaurant group owner.
+LSU-1015,Samuel Patel,Samuel,Patel,Phoenix,AZ,45,Friend,,,$400,$100,10/3/2004,1/19/2019,22,6,No,No,"research, music",Retired teacher.
+LSU-1016,Helen Moreau,Helen,Moreau,Columbus,OH,61,Alumni,1972,"$5,000,000","$17,500","$2,500",2/3/2024,7/24/2023,2,9,No,No,"first-generation students, business",Restaurant group owner.
+LSU-1017,Julian Lindqvist,Julian,Lindqvist,Chicago,IL,79,Parent; Friend,,"$100,000",$800,$100,3/24/2014,7/2/2026,12,5,No,No,"first-generation students, music",Restaurant group owner.
+LSU-1018,Priya Chen,Priya,Chen,Atlanta,GA,78,Alumni,1971,"$1,000,000",$300,$100,11/18/2008,5/24/2026,18,1,No,No,"first-generation students, engineering",Venture capitalist.
+LSU-1019,Curtis Ndiaye,Curtis,Ndiaye,Columbus,OH,81,Friend,,"$50,000","$150,000","$50,000",12/15/2008,11/27/2026,18,9,No,No,"business, athletics",Retired teacher.
+LSU-1020,Grace Quintero,Grace,Quintero,Atlanta,GA,48,Alumni; Parent,1965,"$500,000","$2,000",$250,7/25/2005,2/9/2026,21,5,Yes,No,"first-generation students, startups",Partner at a law firm.
+LSU-1021,Lillian Kowalski,Lillian,Kowalski,Chicago,IL,56,Alumni; Parent,1968,"$5,000,000","$1,250",$250,3/22/2022,5/8/2026,4,8,Yes,Yes,"scholarships, first-generation students",Hospital administrator.
+LSU-1022,Yolanda Ndiaye,Yolanda,Ndiaye,Boston,MA,36,Alumni,2009,,"$600,000","$100,000",2/27/2010,10/10/2026,16,9,No,No,"engineering, business",Nonprofit executive.
+LSU-1023,Margaret Brennan,Margaret,Brennan,Denver,CO,53,Alumni,2004,"$500,000","$35,000","$5,000",2/23/2023,10/11/2025,3,4,Yes,No,"startups, engineering",Restaurant group owner.
+LSU-1024,Helen Abernathy,Helen,Abernathy,Chicago,IL,46,Alumni; Parent,2003,"$50,000","$40,000","$5,000",11/17/2007,6/8/2026,19,6,No,No,"alumni, business",Founder of a software company.
+LSU-1025,Andre Abernathy,Andre,Abernathy,Boston,MA,67,Friend,,"$50,000","$2,000",$250,2/26/2012,9/21/2022,14,2,No,No,"scholarships, entrepreneurs",Hospital administrator.
+LSU-1026,Evelyn Wainwright,Evelyn,Wainwright,Charlotte,NC,37,Alumni; Parent; Trustee,1992,"$2,500,000",$0,$0,,,0,6,No,Yes,"engineering, first-generation students",Retired teacher.
+LSU-1027,Victor Moreau,Victor,Moreau,Boston,MA,55,Alumni,1998,"$250,000","$5,000","$1,000",11/17/2017,9/18/2020,9,0,No,No,"music, startups",Nonprofit executive.
+LSU-1028,Victor Chen,Victor,Chen,Raleigh,NC,84,Alumni,2007,"$1,000,000","$1,000",$250,2/19/2003,9/1/2026,23,9,No,No,"engineering, business",Hospital administrator.
+LSU-1029,Felix Delgado,Felix,Delgado,Seattle,WA,72,Alumni,1967,,"$50,000","$25,000",1/12/2016,4/15/2026,10,0,Yes,No,"startups, first-generation students",Engineer at a tech company.
+LSU-1030,Rosa Underwood,Rosa,Underwood,Ithaca,NY,59,Alumni,1973,"$2,500,000","$700,000","$100,000",3/26/2007,8/23/2026,19,5,No,No,"startups, research",Real estate developer.
+LSU-1031,Victor Abernathy,Victor,Abernathy,Atlanta,GA,67,Alumni,1970,"$1,000,000","$300,000","$100,000",2/9/2013,4/4/2026,13,3,No,No,"first-generation students, engineering",Orthopedic surgeon.
+LSU-1032,Thomas Prescott,Thomas,Prescott,Boston,MA,64,Alumni,2010,"$2,500,000","$5,000","$1,000",9/1/2016,4/2/2026,10,5,No,No,"scholarships, startups",Nonprofit executive.
+LSU-1033,Priya Kowalski,Priya,Kowalski,Boston,MA,36,Friend,,"$50,000","$15,000","$5,000",1/9/2017,10/12/2019,9,0,Yes,No,"music, alumni",Venture capitalist.
+LSU-1034,Bianca Thibodeaux,Bianca,Thibodeaux,Phoenix,AZ,51,Friend,,,"$12,500","$2,500",1/19/2006,2/22/2026,20,8,No,No,"first-generation students, research",Pediatrician.
+LSU-1035,Evelyn Iverson,Evelyn,Iverson,Raleigh,NC,67,Alumni,1974,"$250,000","$1,000",$500,9/3/2024,5/27/2020,2,1,No,No,"first-generation students, entrepreneurs",Real estate developer.
+LSU-1036,Raymond Kowalski,Raymond,Kowalski,San Francisco,CA,87,Alumni,2003,"$1,000,000","$15,000","$5,000",8/27/2013,10/26/2020,13,3,Yes,No,"startups, entrepreneurs, business",Founder of a software company.
+LSU-1037,Daniel Halvorsen,Daniel,Halvorsen,Austin,TX,85,Alumni; Parent,2005,,"$5,000","$2,500",6/27/2013,1/14/2020,13,3,No,No,"first-generation students, startups",Engineer at a tech company.
+LSU-1038,Felix Yamada,Felix,Yamada,Columbus,OH,34,Friend,,"$2,500,000","$4,000",$500,1/9/2020,1/6/2026,6,0,No,No,"startups, music",Retired teacher.
+LSU-1039,Ada Delgado,Ada,Delgado,Columbus,OH,67,Alumni,2010,"$100,000","$125,000","$25,000",8/13/2021,3/17/2019,5,6,No,No,"startups, alumni",Retired teacher.
+LSU-1040,Mei Brennan,Mei,Brennan,Charlotte,NC,66,Alumni,1966,"$50,000",$700,$100,7/16/2010,2/1/2020,16,6,No,No,"scholarships, alumni",Retired teacher.
+LSU-1041,Robert Okafor,Robert,Okafor,Denver,CO,73,Alumni,1987,"$1,000,000","$15,000","$2,500",1/8/2017,10/23/2026,9,8,No,No,"business, first-generation students",Real estate developer.
+LSU-2000,The Chen Family,,Chen,San Francisco,CA,,Friend,,"$2,500,000","$310,000","$50,000",5/22/2012,3/21/2022,14,6,No,Yes,"scholarships, startups",Family business owners.

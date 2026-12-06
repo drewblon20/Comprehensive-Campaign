@@ -13,7 +13,7 @@ export function AuthShell({ title, intro, children }: { title: string; intro: st
         <h1>{title}</h1>
         <p className="muted" style={{ margin: "8px 0 24px", maxWidth: "48ch" }}>{intro}</p>
         {children}
-        <p className="small muted" style={{ marginTop: 32 }}><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/security">Security</a></p>
+        <p className="small muted" style={{ marginTop: 32 }}><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/acceptable-use">Acceptable use</a> · <a href="/security">Security</a> · <a href="/dpa">DPA</a></p>
       </main>
     </div>
   );

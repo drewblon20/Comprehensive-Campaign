@@ -36,6 +36,13 @@ export async function saveProfile(_: FormState, fd: FormData): Promise<FormState
         .refine((v) => v === "" || (/^\d{1,2}$/.test(v) && +v <= 60), "Years of experience should be a number from 0 to 60."),
       credentials: z.string().trim().max(120),
       bio: z.string().trim().max(1200),
+      location: z.string().trim().max(80).default(""),
+      education: z.string().trim().max(200).default(""),
+      specialties: z.string().trim().max(200).default(""),
+      languages: z.string().trim().max(120).default(""),
+      highlights: z.string().trim().max(600).default(""),
+      linkedinUrl: z.string().trim().max(200).refine((v) => v === "" || /^https:\/\/([a-z]+\.)?linkedin\.com\/\S+$/i.test(v), "LinkedIn should be a link like https://www.linkedin.com/in/your-name").default(""),
+      mentorAvailable: z.string().optional(),
     }),
     fd,
   );
@@ -48,7 +55,7 @@ export async function saveProfile(_: FormState, fd: FormData): Promise<FormState
   await db.$transaction([
     db.user.update({
       where: { id: s.user.id },
-      data: { name: d.name, credentials: d.credentials, bio: d.bio, yearsExperience: d.yearsExperience === "" ? null : +d.yearsExperience, openToTalk: d.openToTalk === "on", talkTopics: d.talkTopics, talkMinTier: lo, talkMaxTier: hi },
+      data: { name: d.name, credentials: d.credentials, bio: d.bio, location: d.location, education: d.education, specialties: d.specialties, languages: d.languages, highlights: d.highlights, linkedinUrl: d.linkedinUrl, mentorAvailable: d.mentorAvailable === "on", yearsExperience: d.yearsExperience === "" ? null : +d.yearsExperience, openToTalk: d.openToTalk === "on", talkTopics: d.talkTopics, talkMinTier: lo, talkMaxTier: hi },
     }),
     db.membership.update({
       where: { userId_orgId: { userId: s.user.id, orgId: s.org.id } },

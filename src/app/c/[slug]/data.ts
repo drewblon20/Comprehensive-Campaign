@@ -1,6 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { db } from "@/lib/db";
+import { giftBands } from "@/lib/campaign";
+import { parseStories } from "@/lib/stories";
 
 /** Public data only: published content, public events, totals. No donor names. */
 export const loadPublic = cache(async (slug: string) => {
@@ -12,16 +14,21 @@ export const loadPublic = cache(async (slug: string) => {
   });
   if (!org || !org.campaign) return null;
   const c = org.campaign;
-  const [byPrio, total, posts, episodes, events] = await Promise.all([
+  const [byPrio, total, posts, episodes, events, gifts] = await Promise.all([
     db.gift.groupBy({ by: ["priorityId"], where: { campaignId: c.id }, _sum: { amount: true } }),
     db.gift.aggregate({ where: { campaignId: c.id }, _sum: { amount: true, giftCount: true } }),
     db.post.findMany({ where: { orgId: org.id, status: "PUBLISHED", kind: { not: "UPDATE" } }, orderBy: { publishedAt: "desc" }, take: 12 }),
     db.episode.findMany({ where: { orgId: org.id, status: "PUBLISHED", audioUrl: { not: "" } }, orderBy: { number: "desc" } }),
     db.liveEvent.findMany({ where: { orgId: org.id, access: "PUBLIC" }, orderBy: { startsAt: "asc" } }),
+    db.gift.findMany({ where: { campaignId: c.id }, select: { donorName: true, amount: true, kind: true, source: true, giftCount: true, priorityId: true } }),
   ]);
+  // Only how many gifts at each level are secured: never who gave them.
+  const pyramid = giftBands(Number(c.goal), gifts.map((g) => ({ ...g, amount: Number(g.amount) })), []).map((b) => ({ min: b.min, count: b.count, secured: Math.min(b.secured, b.count) }));
   const raisedFor = (id: string) => Number(byPrio.find((b) => b.priorityId === id)?._sum.amount ?? 0);
   return {
-    org: { id: org.id, name: org.name, tagline: org.tagline, slug, giveUrl: org.giveUrl, caseStatement: org.caseStatement, hidden: org.siteHidden },
+    org: { id: org.id, name: org.name, tagline: org.tagline, slug, giveUrl: org.giveUrl, caseStatement: org.caseStatement, hidden: org.siteHidden, heroPhoto: org.heroPhoto, heroCredit: org.heroCredit },
+    stories: parseStories(org.impactStories),
+    pyramid,
     campaign: { name: c.name, goal: Number(c.goal), startDate: c.startDate, endDate: c.endDate },
     committed: Number(total._sum.amount ?? 0),
     gifts: total._sum.giftCount ?? 0,

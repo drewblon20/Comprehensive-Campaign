@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 
-export const LEGAL_UPDATED = "December 10, 2026";
+export const LEGAL_UPDATED = "December 12, 2026";
 
 export function LegalPage({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
   return (
@@ -9,7 +9,7 @@ export function LegalPage({ title, intro, children }: { title: string; intro: st
       <header className="top">
         <div className="wrap hrow" style={{ alignItems: "center", padding: "16px 0" }}>
           <Link href="/" className="brandlink"><Logo light size={28} /></Link>
-          <nav className="small" style={{ display: "flex", gap: 16 }}><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="/security">Security</Link></nav>
+          <nav className="small" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="/acceptable-use">Acceptable use</Link><Link href="/security">Security</Link><Link href="/dpa">DPA</Link></nav>
         </div>
       </header>
       <main className="band">

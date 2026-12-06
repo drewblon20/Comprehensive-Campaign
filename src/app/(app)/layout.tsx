@@ -7,36 +7,62 @@ import { NavLinks } from "@/components/NavLinks";
 import { Logo } from "@/components/Logo";
 import { Heartbeat } from "@/components/Heartbeat";
 import { logout } from "../actions";
+import { redirect } from "next/navigation";
+import { missingPolicies } from "@/lib/policies";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const s = await requireSession();
+  // Everyone agrees to the current policies before using the platform (owners also accept the DPA).
+  if ((await missingPolicies(s.user.id, s.org.id, s.role === "OWNER")).all.length) redirect("/agree");
   const slug = await ensureOrgSlug(s.org.id);
   const staff = canEditCampaignData(s.role);
   const on = (f: (typeof s.org.features)[number]) => s.org.features.includes(f);
   type Tab = { href: string; label: string };
   const tabs = (...t: (Tab | false)[]) => t.filter(Boolean) as Tab[];
-  // Eight sections; each section's own tabs appear underneath when it's open.
+  // Sections, each with its own tabs underneath when it's open. Kept short on purpose.
+  const lead = canManageTeam(s.role) || canSeeTeamActivity(s);
   const sections = [
     { label: "Your week", tabs: tabs({ href: "/dashboard", label: "Your week" }) },
-    { label: "Feed", tabs: tabs({ href: "/feed", label: "News and posts" }, on("COMMUNITY") && { href: "/community", label: "Community discussions" }) },
-    { label: seesAllProspects(s) ? "Donors" : "My prospects", tabs: tabs(on("PIPELINE") && { href: "/pipeline", label: seesAllProspects(s) ? "Pipeline" : "My prospects" }, staff && { href: "/campaign", label: "Campaign progress" }, staff && on("GIFTS") && { href: "/gifts", label: "Gifts" }, on("STRATEGIST") && staff && { href: "/strategy", label: "AI strategist" }) },
     {
-      label: "Learn and Connect",
+      label: seesAllProspects(s) ? "Donors" : "My prospects",
       tabs: tabs(
-        on("ACADEMY") && { href: "/learn", label: "CC Academy" },
-        on("ACADEMY") && { href: "/learn/vehicles", label: "Giving vehicles" },
-        on("ACADEMY") && { href: "/learn/scenarios", label: "Scenarios" },
-        on("SIMULATOR") && { href: "/simulator", label: "Donor simulator" },
-        { href: "/learn/videos", label: "Video trainings" },
-        on("LIVE") && { href: "/live", label: "Live calendar" },
-        on("LIVE") && { href: "/meet", label: "Conversations" },
-        { href: "/directory", label: "Peer directory" },
+        on("PIPELINE") && { href: "/pipeline", label: seesAllProspects(s) ? "Pipeline" : "My prospects" },
+        on("STRATEGIST") && staff && { href: "/strategy", label: "Research and strategy" },
+        staff && { href: "/campaign", label: "Campaign progress" },
+        staff && on("GIFTS") && { href: "/gifts", label: "Gifts" },
+        staff && { href: "/engage", label: "Ways to engage" },
       ),
     },
+    {
+      label: "Learn",
+      tabs: tabs(
+        on("ACADEMY") && { href: "/learn", label: "CC Academy" },
+        on("ACADEMY") && { href: "/learn/scenarios", label: "Scenarios" },
+        on("SIMULATOR") && { href: "/simulator", label: "Donor simulator" },
+        on("ACADEMY") && { href: "/learn/vehicles", label: "Giving vehicles" },
+        { href: "/learn/videos", label: "Videos" },
+        { href: "/podcast", label: "Podcast" },
+        on("TRAINING") && { href: "/training", label: "Our courses" },
+      ),
+    },
+    {
+      label: "Network",
+      tabs: tabs({ href: "/feed", label: "News" }, on("COMMUNITY") && { href: "/community", label: "Discussions" }, { href: "/directory", label: "People" }),
+    },
+    { label: "Live and meetings", tabs: tabs(on("LIVE") && { href: "/live", label: "Live calendar" }, on("LIVE") && { href: "/meet", label: "Conversations" }) },
     { label: "Jobs", tabs: tabs(on("JOBS") && { href: "/jobs", label: "Jobs" }) },
-    { label: "Team", tabs: tabs({ href: "/team", label: "Your team" }, (canManageTeam(s.role) || canSeeTeamActivity(s)) && { href: "/team/readiness", label: "Readiness" }, (canManageTeam(s.role) || canSeeTeamActivity(s)) && { href: "/team/results", label: "Results" }, on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" }) },
-    { label: "Campaign site", tabs: tabs({ href: "/site", label: "Public page" }, on("NEWS") && { href: "/news", label: "Stories" }, { href: "/podcast", label: "Podcast" }) },
-    { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }) },
+    {
+      label: "Team",
+      tabs: tabs(
+        { href: "/team", label: "Your team" },
+        { href: "/team/leaderboard", label: "Leaderboard" },
+        lead && { href: "/team/readiness", label: "Readiness" },
+        lead && { href: "/team/results", label: "Results" },
+        on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" },
+      ),
+    },
+    { label: "Campaign site", tabs: tabs({ href: "/site", label: "Public page" }, on("NEWS") && { href: "/news", label: "Stories" }) },
+    { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }, { href: "/profile", label: "Your profile" }) },
   ].filter((x) => x.tabs.length);
   return (
     <>

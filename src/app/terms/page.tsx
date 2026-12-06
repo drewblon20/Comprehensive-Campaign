@@ -15,6 +15,7 @@ export default function Terms() {
       <p>CC Academy lessons, scenarios, guides, videos and the platform itself belong to CC. Your organization&rsquo;s members may use them for their own professional development and work while your organization has access. Please don&rsquo;t copy or resell them.</p>
 
       <h2>Acceptable use</h2>
+      <p>Everyone agrees to the <a href="/acceptable-use">Acceptable Use Policy</a> and the user duties on the <a href="/security">Security page</a>. Your organization&rsquo;s owner also accepts the <a href="/dpa">Data Processing Agreement</a> for donor data. In short:</p>
       <ul>
         <li>Use prospect research only for legitimate fundraising, with public information, and never to harass, discriminate or pressure anyone.</li>
         <li>Don&rsquo;t record sensitive personal information about donors, such as health, religion, ethnicity, sexual orientation or political views.</li>

@@ -1,0 +1,144 @@
+Gift ID,Constituent ID,Constituent name,Gift date,Gift amount,Gift type,Fund,Campaign,Appeal
+RCF-G50001,RCF-1000,Hector Ashford,3/15/2025,$125,Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50002,RCF-1000,Hector Ashford,7/13/2022,$62,Cash,Endowment,Comprehensive campaign,Event
+RCF-G50003,RCF-1000,Hector Ashford,4/18/2026,$125,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50004,RCF-1001,Robert Iverson,5/24/2023,$500,Cash,Endowment,Comprehensive campaign,Year-end appeal
+RCF-G50005,RCF-1001,Robert Iverson,9/3/2021,"$1,000",Cash,Scholarships,Comprehensive campaign,Event
+RCF-G50006,RCF-1001,Robert Iverson,9/4/2024,$100,Cash,Scholarships,Comprehensive campaign,Giving day
+RCF-G50007,RCF-1001,Robert Iverson,6/1/2026,"$1,000",Cash,Learning center,Comprehensive campaign,Giving day
+RCF-G50008,RCF-1001,Robert Iverson,2/12/2024,$100,Cash,Learning center,Comprehensive campaign,Year-end appeal
+RCF-G50009,RCF-1002,Alicia Prescott,10/5/2026,$50,Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50010,RCF-1003,Ada Underwood,2/7/2026,$62,Cash,Learning center,Comprehensive campaign,Year-end appeal
+RCF-G50011,RCF-1003,Ada Underwood,11/6/2024,$62,Cash,Learning center,Comprehensive campaign,Giving day
+RCF-G50012,RCF-1003,Ada Underwood,4/15/2026,$25,Cash,Learning center,Comprehensive campaign,Personal solicitation
+RCF-G50013,RCF-1004,Mei Wainwright,2/28/2024,$500,Cash,Endowment,Comprehensive campaign,Event
+RCF-G50014,RCF-1004,Mei Wainwright,4/13/2022,$100,Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50015,RCF-1004,Mei Wainwright,3/20/2023,$250,Cash,Learning center,Comprehensive campaign,Giving day
+RCF-G50016,RCF-1004,Mei Wainwright,11/5/2021,$500,Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50017,RCF-1004,Mei Wainwright,7/27/2024,$500,Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50018,RCF-1005,Felix Nakamura,8/2/2024,$500,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50019,RCF-1006,Grace Wainwright,5/22/2021,"$1,250",Cash,Learning center,Comprehensive campaign,Giving day
+RCF-G50020,RCF-1006,Grace Wainwright,1/5/2023,"$1,250",Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50021,RCF-1006,Grace Wainwright,11/8/2021,$625,Cash,Scholarships,Comprehensive campaign,Year-end appeal
+RCF-G50022,RCF-1006,Grace Wainwright,10/22/2026,$625,Cash,Learning center,Comprehensive campaign,Year-end appeal
+RCF-G50023,RCF-1007,Sofia Nakamura,8/18/2025,"$2,500",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50024,RCF-1007,Sofia Nakamura,3/19/2025,"$25,000",Cash,Learning center,Comprehensive campaign,Personal solicitation
+RCF-G50025,RCF-1007,Sofia Nakamura,6/16/2023,"$2,500",Cash,Learning center,Comprehensive campaign,Year-end appeal
+RCF-G50026,RCF-1007,Sofia Nakamura,7/11/2022,"$12,500",Cash,Learning center,Comprehensive campaign,Giving day
+RCF-G50027,RCF-1007,Sofia Nakamura,4/28/2023,"$6,250",Cash,Scholarships,Comprehensive campaign,Event
+RCF-G50028,RCF-1007,Sofia Nakamura,10/27/2021,"$12,500",Cash,Endowment,Comprehensive campaign,Event
+RCF-G50029,RCF-1008,Priya Patel,10/9/2024,$500,Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50030,RCF-1008,Priya Patel,2/18/2022,"$2,500",Cash,Learning center,Comprehensive campaign,Giving day
+RCF-G50031,RCF-1009,Omar Prescott,11/25/2023,"$5,000",Cash,Learning center,Comprehensive campaign,Personal solicitation
+RCF-G50032,RCF-1009,Omar Prescott,10/6/2026,"$2,500",Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50033,RCF-1009,Omar Prescott,2/4/2024,"$2,500",Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50034,RCF-1009,Omar Prescott,1/22/2025,"$5,000",Cash,Endowment,Comprehensive campaign,Year-end appeal
+RCF-G50035,RCF-1010,Mei Halvorsen,8/26/2023,"$25,000",Pledge,Scholarships,Comprehensive campaign,Giving day
+RCF-G50036,RCF-1010,Mei Halvorsen,2/19/2026,"$50,000",Pledge,Endowment,Comprehensive campaign,Giving day
+RCF-G50037,RCF-1010,Mei Halvorsen,6/14/2024,"$12,500",Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50038,RCF-1010,Mei Halvorsen,6/1/2024,"$50,000",Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50039,RCF-1011,Grace Halvorsen,4/19/2021,$500,Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50040,RCF-1011,Grace Halvorsen,7/19/2024,$50,Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50041,RCF-1011,Grace Halvorsen,5/12/2023,$50,Cash,Scholarships,Comprehensive campaign,Event
+RCF-G50042,RCF-1011,Grace Halvorsen,6/21/2024,$500,Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50043,RCF-1011,Grace Halvorsen,4/26/2025,$125,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50044,RCF-1012,Elliot Quintero,1/16/2023,"$1,250",Cash,Scholarships,Comprehensive campaign,Personal solicitation
+RCF-G50045,RCF-1012,Elliot Quintero,6/15/2024,$500,Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50046,RCF-1013,Thomas Prescott,3/12/2024,"$2,500",Cash,Endowment,Comprehensive campaign,Event
+RCF-G50047,RCF-1013,Thomas Prescott,3/17/2021,"$10,000",Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50048,RCF-1013,Thomas Prescott,3/4/2026,"$1,000",Cash,Learning center,Comprehensive campaign,Personal solicitation
+RCF-G50049,RCF-1013,Thomas Prescott,3/7/2024,"$2,500",Cash,Endowment,Comprehensive campaign,Year-end appeal
+RCF-G50050,RCF-1013,Thomas Prescott,8/15/2026,"$2,500",Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50051,RCF-1013,Thomas Prescott,10/26/2025,"$2,500",Cash,Endowment,Comprehensive campaign,Event
+RCF-G50052,RCF-1014,Leah Whitaker,7/21/2022,$25,Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50053,RCF-1014,Leah Whitaker,1/26/2023,$50,Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50054,RCF-1016,Hector Sterling,2/5/2024,$25,Cash,Scholarships,Comprehensive campaign,Year-end appeal
+RCF-G50055,RCF-1016,Hector Sterling,6/10/2025,$125,Cash,Scholarships,Comprehensive campaign,Giving day
+RCF-G50056,RCF-1016,Hector Sterling,9/1/2023,$125,Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50057,RCF-1017,Robert Prescott,7/27/2026,$125,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50058,RCF-1017,Robert Prescott,10/17/2022,$125,Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50059,RCF-1017,Robert Prescott,7/6/2023,$125,Cash,Learning center,Comprehensive campaign,Year-end appeal
+RCF-G50060,RCF-1017,Robert Prescott,5/24/2021,$50,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+RCF-G50061,RCF-1018,Omar Whitaker,2/17/2021,$625,Cash,Learning center,Comprehensive campaign,Personal solicitation
+RCF-G50062,RCF-1019,Ada Kowalski,11/22/2024,"$2,500",Cash,Scholarships,Comprehensive campaign,Year-end appeal
+RCF-G50063,RCF-1019,Ada Kowalski,8/2/2021,"$2,500",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+RCF-G50064,RCF-1019,Ada Kowalski,7/15/2021,"$2,500",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+RCF-G50065,RCF-1020,Daniel Ashford,9/18/2026,"$5,000",Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50066,RCF-1020,Daniel Ashford,11/2/2025,"$5,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50067,RCF-1020,Daniel Ashford,2/23/2024,"$1,000",Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50068,RCF-1020,Daniel Ashford,11/18/2022,"$5,000",Cash,Scholarships,Comprehensive campaign,Event
+RCF-G50069,RCF-1020,Daniel Ashford,6/12/2023,"$2,500",Cash,Learning center,Comprehensive campaign,Event
+RCF-G50070,RCF-1021,Alicia Vasquez,4/16/2026,$62,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50071,RCF-1021,Alicia Vasquez,5/8/2025,$125,Cash,Scholarships,Comprehensive campaign,Event
+RCF-G50072,RCF-1022,Helen Brennan,9/27/2023,"$5,000",Cash,Endowment,Comprehensive campaign,Event
+RCF-G50073,RCF-1022,Helen Brennan,3/17/2026,"$1,250",Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50074,RCF-1022,Helen Brennan,5/2/2026,"$2,500",Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50075,RCF-1022,Helen Brennan,7/3/2023,"$2,500",Cash,Learning center,Comprehensive campaign,Giving day
+RCF-G50076,RCF-1022,Helen Brennan,2/5/2021,"$2,500",Cash,Learning center,Comprehensive campaign,Event
+RCF-G50077,RCF-1023,Imani Zielinski,9/8/2023,$25,Cash,Endowment,Comprehensive campaign,Year-end appeal
+RCF-G50078,RCF-1023,Imani Zielinski,4/13/2023,$62,Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50079,RCF-1023,Imani Zielinski,2/26/2022,$250,Cash,Learning center,Comprehensive campaign,Year-end appeal
+RCF-G50080,RCF-1024,Mei Abernathy,6/2/2024,"$2,500",Cash,Learning center,Comprehensive campaign,Personal solicitation
+RCF-G50081,RCF-1024,Mei Abernathy,1/7/2021,"$1,250",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50082,RCF-1024,Mei Abernathy,9/4/2023,$500,Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50083,RCF-1025,Samuel Iverson,2/26/2022,$25,Cash,Scholarships,Comprehensive campaign,Personal solicitation
+RCF-G50084,RCF-1026,Grace Whitaker,2/16/2026,"$1,250",Cash,Scholarships,Comprehensive campaign,Event
+RCF-G50085,RCF-1026,Grace Whitaker,4/12/2024,"$2,500",Cash,Scholarships,Comprehensive campaign,Year-end appeal
+RCF-G50086,RCF-1026,Grace Whitaker,11/13/2021,$625,Cash,Endowment,Comprehensive campaign,Year-end appeal
+RCF-G50087,RCF-1026,Grace Whitaker,5/24/2025,"$2,500",Cash,Scholarships,Comprehensive campaign,Giving day
+RCF-G50088,RCF-1026,Grace Whitaker,9/22/2021,$625,Cash,Learning center,Comprehensive campaign,Personal solicitation
+RCF-G50089,RCF-1026,Grace Whitaker,1/3/2025,$250,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+RCF-G50090,RCF-1028,Margaret Wainwright,10/18/2025,"$2,500",Cash,Learning center,Comprehensive campaign,Personal solicitation
+RCF-G50091,RCF-1028,Margaret Wainwright,5/19/2023,"$5,000",Cash,Scholarships,Comprehensive campaign,Personal solicitation
+RCF-G50092,RCF-1028,Margaret Wainwright,11/1/2025,"$1,250",Cash,Scholarships,Comprehensive campaign,Year-end appeal
+RCF-G50093,RCF-1028,Margaret Wainwright,9/6/2026,$500,Cash,Scholarships,Comprehensive campaign,Giving day
+RCF-G50094,RCF-1028,Margaret Wainwright,8/28/2021,$500,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50095,RCF-1029,Andre Sterling,9/7/2022,"$10,000",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+RCF-G50096,RCF-1029,Andre Sterling,8/27/2024,"$10,000",Cash,Scholarships,Comprehensive campaign,Giving day
+RCF-G50097,RCF-1029,Andre Sterling,2/26/2023,"$50,000",Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50098,RCF-1030,Naomi Nakamura,11/6/2022,"$5,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50099,RCF-1030,Naomi Nakamura,5/11/2023,$500,Cash,Learning center,Comprehensive campaign,Event
+RCF-G50100,RCF-1030,Naomi Nakamura,3/13/2022,"$1,250",Cash,Learning center,Comprehensive campaign,Personal solicitation
+RCF-G50101,RCF-1030,Naomi Nakamura,5/21/2025,"$5,000",Cash,Endowment,Comprehensive campaign,Event
+RCF-G50102,RCF-1030,Naomi Nakamura,10/27/2025,"$5,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50103,RCF-1031,Rosa Underwood,1/19/2026,"$1,250",Cash,Learning center,Comprehensive campaign,Event
+RCF-G50104,RCF-1031,Rosa Underwood,10/23/2025,$250,Cash,Learning center,Comprehensive campaign,Event
+RCF-G50105,RCF-1032,Mei Ndiaye,7/2/2023,$250,Cash,Scholarships,Comprehensive campaign,Personal solicitation
+RCF-G50106,RCF-1032,Mei Ndiaye,4/8/2023,$25,Cash,Scholarships,Comprehensive campaign,Event
+RCF-G50107,RCF-1032,Mei Ndiaye,6/8/2021,$62,Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50108,RCF-1033,Omar Fairbanks,4/12/2022,$125,Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50109,RCF-1033,Omar Fairbanks,11/10/2021,$50,Cash,Scholarships,Comprehensive campaign,Event
+RCF-G50110,RCF-1033,Omar Fairbanks,2/3/2022,$50,Cash,Scholarships,Comprehensive campaign,Personal solicitation
+RCF-G50111,RCF-1033,Omar Fairbanks,6/5/2022,$250,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50112,RCF-1033,Omar Fairbanks,11/10/2022,$125,Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50113,RCF-1033,Omar Fairbanks,4/4/2022,$125,Cash,Learning center,Comprehensive campaign,Year-end appeal
+RCF-G50114,RCF-1034,Omar Okafor,9/16/2022,"$1,000",Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50115,RCF-1034,Omar Okafor,5/16/2025,$500,Cash,Learning center,Comprehensive campaign,Event
+RCF-G50116,RCF-1036,Ada Ndiaye,9/17/2021,"$10,000",Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50117,RCF-1036,Ada Ndiaye,5/12/2026,"$5,000",Cash,Annual fund,Comprehensive campaign,Giving day
+RCF-G50118,RCF-1036,Ada Ndiaye,10/14/2022,"$5,000",Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50119,RCF-1036,Ada Ndiaye,7/25/2021,"$2,500",Cash,Annual fund,Comprehensive campaign,Event
+RCF-G50120,RCF-1036,Ada Ndiaye,6/8/2021,"$1,000",Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50121,RCF-1037,Ingrid Whitaker,5/16/2024,"$1,250",Cash,Scholarships,Comprehensive campaign,Year-end appeal
+RCF-G50122,RCF-1037,Ingrid Whitaker,3/8/2021,"$2,500",Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50123,RCF-1037,Ingrid Whitaker,10/23/2025,"$2,500",Cash,Annual fund,Comprehensive campaign,Year-end appeal
+RCF-G50124,RCF-1037,Ingrid Whitaker,4/5/2022,$250,Cash,Learning center,Comprehensive campaign,Event
+RCF-G50125,RCF-1038,Helen Sterling,7/28/2026,$62,Cash,Scholarships,Comprehensive campaign,Year-end appeal
+RCF-G50126,RCF-1038,Helen Sterling,5/24/2022,$125,Cash,Endowment,Comprehensive campaign,Year-end appeal
+RCF-G50127,RCF-1038,Helen Sterling,4/6/2021,$125,Cash,Endowment,Comprehensive campaign,Giving day
+RCF-G50128,RCF-1039,Bianca Castellanos,11/18/2024,"$10,000",Cash,Scholarships,Comprehensive campaign,Giving day
+RCF-G50129,RCF-1039,Bianca Castellanos,6/5/2024,"$100,000",Pledge,Learning center,Comprehensive campaign,Year-end appeal
+RCF-G50130,RCF-1039,Bianca Castellanos,10/13/2023,"$50,000",Pledge,Learning center,Comprehensive campaign,Giving day
+RCF-G50131,RCF-1039,Bianca Castellanos,7/7/2024,"$25,000",Pledge,Learning center,Comprehensive campaign,Year-end appeal
+RCF-G50132,RCF-1039,Bianca Castellanos,9/8/2022,"$25,000",Pledge,Scholarships,Comprehensive campaign,Event
+RCF-G50133,RCF-1040,Peter Thibodeaux,9/14/2025,$500,Cash,Endowment,Comprehensive campaign,Year-end appeal
+RCF-G50134,RCF-1040,Peter Thibodeaux,11/18/2023,$250,Cash,Scholarships,Comprehensive campaign,Giving day
+RCF-G50135,RCF-1041,Victor Okafor,10/8/2021,$500,Cash,Learning center,Comprehensive campaign,Personal solicitation
+RCF-G50136,RCF-1041,Victor Okafor,8/11/2024,$500,Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50137,RCF-1041,Victor Okafor,1/20/2024,$125,Cash,Annual fund,Comprehensive campaign,Year-end appeal
+RCF-G50138,RCF-1041,Victor Okafor,11/7/2026,$125,Cash,Learning center,Comprehensive campaign,Giving day
+RCF-G50139,RCF-1041,Victor Okafor,6/11/2025,$250,Cash,Endowment,Comprehensive campaign,Personal solicitation
+RCF-G50140,RCF-1041,Victor Okafor,2/17/2022,$50,Cash,Annual fund,Comprehensive campaign,Personal solicitation
+RCF-G50141,RCF-2000,The Chen Family,8/6/2022,"$12,500",Cash,Scholarships,Comprehensive campaign,Event
+RCF-G50142,RCF-2000,The Chen Family,5/24/2024,"$5,000",Cash,Endowment,Comprehensive campaign,Event
+RCF-G50143,RCF-2000,The Chen Family,2/15/2026,"$5,000",Cash,Learning center,Comprehensive campaign,Personal solicitation

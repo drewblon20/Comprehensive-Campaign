@@ -22,6 +22,7 @@ export default async function CampaignProgress() {
   const small = sum(c.gifts.filter((g) => g.giftCount > 1 || g.amount < smallest).map((g) => g.amount));
   const maxSource = sources[0]?.amount ?? 1;
   const staff = canEditCampaignData(s.role);
+  const gaps = bands.filter((b) => b.secured < b.count).map((b) => ({ ...b, need: b.count - b.secured, short: Math.max(0, (b.count - b.secured) * 3 - b.prospects) }));
 
   return (
     <>
@@ -54,6 +55,20 @@ export default async function CampaignProgress() {
                 Your gift chart is ready. <Link href="/gifts/new">Record your first gift</Link> or <Link href="/pipeline/new">add a prospect</Link> to see it fill in.
               </p>
             </div>
+          )}
+          {gaps.length > 0 && c.goal > 0 && (
+            <section className="panel" aria-label="What the campaign still needs">
+              <h2 className="sech">What the campaign still needs</h2>
+              <ul className="gaps">
+                {gaps.slice(0, 4).map((g) => (
+                  <li key={g.min} className={g.short ? "short" : undefined}>
+                    <b>{g.need} more {g.need === 1 ? "gift" : "gifts"} of {money(g.min)}+</b>
+                    <span className="small muted">{g.prospects} {g.prospects === 1 ? "prospect" : "prospects"} rated at this level{g.short ? `. A healthy pool is 3 per gift, so find about ${g.short} more.` : ". The pool is healthy."}</span>
+                    {g.short > 0 && staff && <Link className="small" href="/strategy">Find prospects</Link>}
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
           <div className="grid2">
             <div className="panel">
