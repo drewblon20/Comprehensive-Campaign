@@ -3,7 +3,6 @@ import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
 import { pct } from "@/lib/campaign";
-import { LearnTabs } from "./LearnTabs";
 
 export const metadata = { title: "CC Academy" };
 
@@ -25,7 +24,6 @@ export default async function Learn() {
   return (
     <main className="band">
       <div className="wrap">
-        <LearnTabs on="academy" />
         <div className="vh">
           <div>
             <h1>CC Academy</h1>

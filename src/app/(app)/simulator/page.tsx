@@ -6,7 +6,6 @@ import { Field } from "@/components/Field";
 import { aiEnabled } from "@/lib/ai";
 import { PERSONALITIES, PRESETS, PURPOSES, type Persona } from "@/lib/simulator";
 import { buildDonor, startPreset } from "@/app/sim-actions";
-import { LearnTabs } from "../learn/LearnTabs";
 
 export const metadata = { title: "Donor simulator" };
 
@@ -17,7 +16,6 @@ export default async function Simulator() {
   return (
     <main className="band">
       <div className="wrap">
-        <LearnTabs on="simulator" />
         <div className="vh">
           <div>
             <h1>Donor meeting simulator</h1>

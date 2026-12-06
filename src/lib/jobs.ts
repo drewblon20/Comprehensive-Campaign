@@ -104,6 +104,119 @@ export const JOB_SOURCES: { name: string; url: string }[] = [
   { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=alumni+engagement" },
   { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=advancement+operations" },
   { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=athletics+development" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=gift+officer" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=development+coordinator" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=development+associate" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=development+manager" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=advancement+associate" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=giving" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=campaign" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=external+relations" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=engagement" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=nonprofit" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=partnerships" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=community+relations" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=development+communications" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=fund+development" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=resource+development" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=institutional+advancement" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=university+relations" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=fundraiser" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=development&page=2" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=development&page=3" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=fundraising&page=2" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=fundraising&page=3" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=advancement&page=2" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=advancement&page=3" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=philanthropy&page=2" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=philanthropy&page=3" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=major+gifts&page=2" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=major+gifts&page=3" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=director+of+development&page=2" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=director+of+development&page=3" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=gift+officer&page=2" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=gift+officer&page=3" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=grant&page=2" },
+  { name: "Chronicle of Philanthropy Jobs", url: "https://jobs.philanthropy.com/jobsrss/?keywords=grant&page=3" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=gift+officer" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=development+coordinator" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=development+associate" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=development+manager" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=advancement+associate" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=giving" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=campaign" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=external+relations" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=engagement" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=grant" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=nonprofit" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=partnerships" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=community+relations" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=development+communications" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=fund+development" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=resource+development" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=institutional+advancement" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=university+relations" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=philanthropy" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=fundraiser" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=development&page=2" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=development&page=3" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=fundraising&page=2" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=fundraising&page=3" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=advancement&page=2" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=advancement&page=3" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=philanthropy&page=2" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=philanthropy&page=3" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=major+gifts&page=2" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=major+gifts&page=3" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=director+of+development&page=2" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=director+of+development&page=3" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=gift+officer&page=2" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=gift+officer&page=3" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=grant&page=2" },
+  { name: "Chronicle Careers", url: "https://jobs.chronicle.com/jobsrss/?keywords=grant&page=3" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=gift+officer" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=development+coordinator" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=development+associate" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=development+manager" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=advancement+associate" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=giving" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=campaign" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=external+relations" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=engagement" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=grant" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=nonprofit" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=executive+director" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=partnerships" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=community+relations" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=development+communications" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=fund+development" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=resource+development" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=institutional+advancement" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=university+relations" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=philanthropy" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=fundraiser" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=development&page=2" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=development&page=3" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=fundraising&page=2" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=fundraising&page=3" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=advancement&page=2" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=advancement&page=3" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=philanthropy&page=2" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=philanthropy&page=3" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=major+gifts&page=2" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=major+gifts&page=3" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=director+of+development&page=2" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=director+of+development&page=3" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=gift+officer&page=2" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=gift+officer&page=3" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=grant&page=2" },
+  { name: "Inside Higher Ed Careers", url: "https://careers.insidehighered.com/jobsrss/?keywords=grant&page=3" },
+  { name: "Diverse Education Careers", url: "https://jobs.diverseeducation.com/jobsrss/?keywords=development" },
+  { name: "Diverse Education Careers", url: "https://jobs.diverseeducation.com/jobsrss/?keywords=advancement" },
+  { name: "Diverse Education Careers", url: "https://jobs.diverseeducation.com/jobsrss/?keywords=fundraising" },
+  { name: "THE Unijobs", url: "https://www.timeshighereducation.com/unijobs/jobsrss/?keywords=development" },
+  { name: "THE Unijobs", url: "https://www.timeshighereducation.com/unijobs/jobsrss/?keywords=advancement" },
+  { name: "THE Unijobs", url: "https://www.timeshighereducation.com/unijobs/jobsrss/?keywords=fundraising" },
 ];
 
 /** Advancement areas, matched against the job title. */
@@ -137,11 +250,11 @@ function locationFrom(text: string): string {
   return m ? m[1].trim() : "";
 }
 
-export async function refreshJobs(): Promise<{ added: number; sources: { source: string; found: number; error?: string }[] }> {
+export async function refreshJobs(): Promise<{ added: number; sources: { source: string; found: number; fresh: number; error?: string }[] }> {
   const now = Date.now();
   const results = await pool(
     JOB_SOURCES,
-    6,
+    12,
     async (src) => {
       try {
         const res = await fetch(src.url, {
@@ -161,6 +274,7 @@ export async function refreshJobs(): Promise<{ added: number; sources: { source:
   );
   const rows = [];
   const seen = new Set<string>();
+  const fresh = new Map<string, number>();
   for (const { src, entries } of results) {
     for (const e of entries.slice(0, 80)) {
       const at = e.publishedAt ? Math.min(e.publishedAt.getTime(), now) : now;
@@ -168,13 +282,14 @@ export async function refreshJobs(): Promise<{ added: number; sources: { source:
       if (!RELEVANT.test(e.title) && !RELEVANT.test(e.summary)) continue;
       if (seen.has(e.url)) continue;
       seen.add(e.url);
+      fresh.set(src.url, (fresh.get(src.url) ?? 0) + 1);
       const t = split(e.title);
       rows.push({ url: e.url, title: t.title.slice(0, 200), employer: t.employer.slice(0, 120), location: locationFrom(`${e.title} ${e.summary}`).slice(0, 80), area: jobArea(t.title), source: src.name, summary: e.summary.slice(0, 280), postedAt: new Date(at) });
     }
   }
   const { count } = rows.length ? await db.job.createMany({ data: rows, skipDuplicates: true }) : { count: 0 };
   await db.job.deleteMany({ where: { postedById: null, postedAt: { lt: new Date(now - 60 * 86_400_000) } } });
-  return { added: count, sources: results.map((r) => ({ source: `${new URL(r.src.url).hostname} ${new URL(r.src.url).searchParams.get("keywords")}`, found: r.entries.length, ...(r.error ? { error: r.error } : {}) })) };
+  return { added: count, sources: results.map((r) => ({ source: `${new URL(r.src.url).hostname} ${new URL(r.src.url).searchParams.get("keywords")}${new URL(r.src.url).searchParams.get("page") ? " p" + new URL(r.src.url).searchParams.get("page") : ""}`, found: r.entries.length, fresh: fresh.get(r.src.url) ?? 0, ...(r.error ? { error: r.error } : {}) })) };
 }
 
 /** Runs fn over items with at most n in flight, keeping order. */

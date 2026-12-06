@@ -25,7 +25,7 @@ export default async function Community() {
       <div className="wrap">
         <div className="vh">
           <div>
-            <h1>Community</h1>
+            <h1>Community discussions</h1>
             <p className="muted">Talk shop with fundraisers from every organization on The Comprehensive Campaign. A new question is posted every morning. Your name and organization are shown with what you post.</p>
           </div>
         </div>

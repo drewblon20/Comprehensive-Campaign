@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { slug, VEHICLE_CATEGORIES, VEHICLES } from "@/lib/guides";
-import { LearnTabs } from "../LearnTabs";
 
 export const metadata = { title: "Giving vehicles" };
 
@@ -13,7 +12,6 @@ export default async function Vehicles({ searchParams }: { searchParams: Promise
   return (
     <main className="band">
       <div className="wrap">
-        <LearnTabs on="vehicles" />
         <div className="vh">
           <div>
             <h1>Giving vehicles: when to use each one</h1>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LearnTabs } from "../learn/LearnTabs";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { pct } from "@/lib/campaign";
@@ -18,7 +17,6 @@ export default async function Training() {
   return (
     <main className="band">
       <div className="wrap">
-        <LearnTabs on="training" />
         <div className="vh">
           <div>
             <h1>Team courses</h1>

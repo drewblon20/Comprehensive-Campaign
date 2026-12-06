@@ -644,3 +644,6 @@ input[list]::-webkit-calendar-picker-indicator { opacity: 0.6; }
 .scen h2 { margin: 6px 0 8px; font-size: 20px; }
 .scen fieldset { border: 0; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
 .scen legend { font-weight: 600; margin-bottom: 8px; }
+.subtabs { border-top: 1px solid var(--line); gap: 2px; }
+.tabs .subtabs a { padding: 9px 12px; font-size: 14px; border-bottom-width: 2px; }
+.tabs .subtabs a[aria-current="page"] { color: var(--ink); border-color: var(--ink); font-weight: 600; }

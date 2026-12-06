@@ -13,21 +13,30 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const slug = await ensureOrgSlug(s.org.id);
   const staff = canEditCampaignData(s.role);
   const on = (f: (typeof s.org.features)[number]) => s.org.features.includes(f);
-  const links = [
-    { href: "/dashboard", label: "Overview" },
-    { href: "/feed", label: "Feed" },
-    ...(on("COMMUNITY") ? [{ href: "/community", label: "Community" }] : []),
-    ...(on("PIPELINE") ? [{ href: "/pipeline", label: seesAllProspects(s) ? "Pipeline" : "My prospects", also: ["/strategy"] }] : []),
-    ...(staff && on("GIFTS") ? [{ href: "/gifts", label: "Gifts" }] : []),
-    ...(on("LIVE") ? [{ href: "/live", label: "Live", also: ["/meet"] }] : []),
-    ...(on("ACADEMY") || on("TRAINING") || on("SIMULATOR") ? [{ href: on("ACADEMY") ? "/learn" : on("TRAINING") ? "/training" : "/simulator", label: "Learn", also: ["/learn", "/training", "/simulator"] }] : []),
-    { href: "/podcast", label: "Podcast" },
-    ...(on("NEWS") ? [{ href: "/news", label: "Publications" }] : []),
-    ...(on("JOBS") ? [{ href: "/jobs", label: "Jobs" }] : []),
-    { href: "/team", label: "Team" },
-    ...(on("LEADERSHIP") && canSeeLeadership(s) ? [{ href: "/leadership", label: "Leadership" }] : []),
-    ...(canManageTeam(s.role) ? [{ href: "/settings", label: "Settings" }] : []),
-  ];
+  type Tab = { href: string; label: string };
+  const tabs = (...t: (Tab | false)[]) => t.filter(Boolean) as Tab[];
+  // Eight sections; each section's own tabs appear underneath when it's open.
+  const sections = [
+    { label: "Overview", tabs: tabs({ href: "/dashboard", label: "Overview" }) },
+    { label: "Feed", tabs: tabs({ href: "/feed", label: "News and posts" }, on("COMMUNITY") && { href: "/community", label: "Community discussions" }) },
+    { label: seesAllProspects(s) ? "Donors" : "My prospects", tabs: tabs(on("PIPELINE") && { href: "/pipeline", label: seesAllProspects(s) ? "Pipeline" : "My prospects" }, staff && on("GIFTS") && { href: "/gifts", label: "Gifts" }, on("STRATEGIST") && staff && { href: "/strategy", label: "AI strategist" }) },
+    {
+      label: "Learn and Connect",
+      tabs: tabs(
+        on("ACADEMY") && { href: "/learn", label: "CC Academy" },
+        on("ACADEMY") && { href: "/learn/vehicles", label: "Giving vehicles" },
+        on("ACADEMY") && { href: "/learn/scenarios", label: "Scenarios" },
+        on("SIMULATOR") && { href: "/simulator", label: "Donor simulator" },
+        on("TRAINING") && { href: "/training", label: "Team courses" },
+        on("LIVE") && { href: "/live", label: "Live calendar" },
+        on("LIVE") && { href: "/meet", label: "Conversations" },
+      ),
+    },
+    { label: "Jobs", tabs: tabs(on("JOBS") && { href: "/jobs", label: "Jobs" }) },
+    { label: "Team", tabs: tabs({ href: "/team", label: "Org chart" }, on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" }, { href: "/directory", label: "Directory" }, { href: "/roles", label: "Roles guide" }) },
+    { label: "Campaign site", tabs: tabs(on("NEWS") && { href: "/news", label: "Stories" }, { href: "/podcast", label: "Podcast" }) },
+    { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }) },
+  ].filter((x) => x.tabs.length);
   return (
     <>
       <header className="top apphead">
@@ -46,7 +55,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </div>
         </div>
       </header>
-      <NavLinks links={links} />
+      <NavLinks sections={sections} />
       {!s.profileDone && !s.user.superAdmin && (
         <div className="banner" role="status">
           <div className="wrap">

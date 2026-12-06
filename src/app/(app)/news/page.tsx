@@ -5,7 +5,7 @@ import { excerpt, POST_KINDS, POST_KIND_LABEL } from "@/lib/format";
 import { canEditCampaignData } from "@/lib/permissions";
 import { LocalTime } from "@/components/LocalTime";
 
-export const metadata = { title: "Publications" };
+export const metadata = { title: "Campaign stories" };
 
 const TABS = POST_KINDS.filter((k) => k !== "UPDATE");
 
@@ -24,7 +24,7 @@ export default async function News({ searchParams }: { searchParams: Promise<{ k
       <div className="wrap">
         <div className="vh">
           <div>
-            <h1>Publications</h1>
+            <h1>Campaign stories</h1>
             <p className="muted">What your organization writes: campaign news, donor stories, reports, insights and strategy notes. Published pieces appear on your public campaign page and in your team&rsquo;s Feed. (News about the wider sector is on the Feed, under Sector news.)</p>
           </div>
           {staff && <Link href={`/news/new${active ? `?kind=${active}` : ""}`} className="btn">Write something</Link>}

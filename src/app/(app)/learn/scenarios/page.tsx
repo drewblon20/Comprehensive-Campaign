@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { SCENARIO_CATEGORIES, SCENARIOS, slug } from "@/lib/guides";
-import { LearnTabs } from "../LearnTabs";
 import { Practice } from "./Practice";
 
 export const metadata = { title: "Scenario practice" };
@@ -14,7 +13,6 @@ export default async function Scenarios({ searchParams }: { searchParams: Promis
   return (
     <main className="band">
       <div className="wrap narrow">
-        <LearnTabs on="scenarios" />
         <div className="vh">
           <div>
             <h1>Scenario practice</h1>
