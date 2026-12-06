@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canManageTeam } from "@/lib/permissions";
-import { JOB_AREAS, jobArea } from "@/lib/jobs";
+import { isFundraisingJob, JOB_AREAS, jobArea } from "@/lib/jobs";
 import { SENIORITY, SECTORS, seniorityOf, sectorOf, stateOf } from "@/lib/job-tags";
 import { postJob, deleteJob } from "../../jobs-actions";
 import { ActionForm } from "@/components/ActionForm";
@@ -25,7 +25,12 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<{ a
   const state = (sp.state ?? "").slice(0, 10);
   const q = (sp.q ?? "").trim().slice(0, 60).toLowerCase();
   const rows = await db.job.findMany({ where: { postedAt: { gte: new Date(Date.now() - 31 * DAY) } }, orderBy: { postedAt: "desc" }, take: 3000 });
-  const all = rows.map((j) => ({ ...j, area: jobArea(j.title), level: seniorityOf(j.title), sector: sectorOf(`${j.employer} ${j.title} ${j.summary ?? ""}`), state: stateOf(j.location ?? "") }));
+  // Older rows were split at " at " ("University of X" / "Y: Title"); put them back together.
+  const fixed = rows.map((j) => {
+    const m = /^([^:]{2,120}):\s+(.+)$/.exec(j.employer);
+    return m && !j.title.includes(":") ? { ...j, employer: `${j.title} at ${m[1]}`, title: m[2] } : j;
+  }).filter((j) => j.postedById || isFundraisingJob(j.title));
+  const all = fixed.map((j) => ({ ...j, area: jobArea(j.title), level: seniorityOf(j.title), sector: sectorOf(`${j.employer} ${j.title} ${j.summary ?? ""}`), state: stateOf(j.location ?? "") }));
   const match = (j: (typeof all)[number], skip?: string) =>
     (skip === "area" || !area || j.area === area) &&
     (skip === "level" || !level || j.level === level) &&
