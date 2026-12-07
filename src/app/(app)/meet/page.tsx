@@ -46,6 +46,7 @@ export default async function Meet({ searchParams }: { searchParams: Promise<Fil
   const states = [...new Set(tagged.map((p) => p.st).filter(Boolean))].sort();
   const sectors = SECTORS.filter((x) => tagged.some((p) => p.sector === x.key));
   const areas = TEAMS.filter((a) => tagged.some((p) => p.area === a));
+  const levels = TIER_OPTS.filter(([v]) => tagged.some((p) => String(p.lvl) === String(v)));
   const filtered = !!(term || st || sector || area || tier);
   return (
     <main className="band">
@@ -104,7 +105,7 @@ export default async function Meet({ searchParams }: { searchParams: Promise<Fil
             <select name="st" defaultValue={st} aria-label="Location"><option value="">Anywhere</option>{states.map((x) => <option key={x} value={x}>{x}</option>)}</select>
             <select name="sector" defaultValue={sector} aria-label="Type of nonprofit"><option value="">Any type of nonprofit</option>{sectors.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}</select>
             <select name="area" defaultValue={area} aria-label="Area of advancement"><option value="">Any area of advancement</option>{areas.map((x) => <option key={x} value={x}>{x}</option>)}</select>
-            <select name="tier" defaultValue={tier} aria-label="Level"><option value="">Any level</option>{TIER_OPTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+            <select name="tier" defaultValue={tier} aria-label="Level"><option value="">Any level</option>{levels.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
             <button className="btn sm">Filter</button>
             {filtered && <Link href="/meet" className="small">Clear</Link>}
           </form>

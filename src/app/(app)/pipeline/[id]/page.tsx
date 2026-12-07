@@ -126,7 +126,7 @@ export default async function ProspectPage({ params, searchParams }: { params: P
                       <p className="tl-h"><span className="tag">{FILTERS.find(([k]) => k === e.kind)?.[1].replace(/s$/, "") ?? e.kind}</span> <b>{e.href ? <Link href={e.href}>{e.title}</Link> : e.title}</b></p>
                       {e.detail && <p className="tl-d">{e.detail}</p>}
                       {(e.who || e.mine) && (
-                        <p className="small muted">{e.who}{e.id && e.mine && <form action={deleteReport} className="inline"><input type="hidden" name="id" value={e.id} /> · <button className="linkbtn small">Delete</button></form>}</p>
+                        <div className="small muted">{e.who}{e.id && e.mine && <form action={deleteReport} className="inline"><input type="hidden" name="id" value={e.id} /> · <button className="linkbtn small">Delete</button></form>}</div>
                       )}
                     </div>
                   </li>
