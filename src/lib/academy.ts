@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { db } from "./db";
 import m1 from "../../prisma/academy/module-01.json";
 import m2 from "../../prisma/academy/module-02.json";
@@ -37,6 +38,10 @@ type ModuleFile = { number: number; title: string; description: string; lessons:
 
 export const MODULES = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23, m24, m25, m26, m27, m28, m29, m30, m31] as unknown as ModuleFile[];
 export const ACADEMY_LESSONS = MODULES.reduce((n, m) => n + m.lessons.length, 0);
+/** Changes whenever any module file changes, so edited lessons and questions reach the database. */
+export const ACADEMY_HASH = createHash("sha256").update(JSON.stringify(MODULES)).digest("hex").slice(0, 16);
+const HASH_KEY = "academy-content-hash";
+let syncedHash: string | null = null;
 /** Academy courses are the platform organization's courses sorted from 1000. */
 export const ACADEMY_SORT = 1000;
 
@@ -49,8 +54,13 @@ export const ACADEMY_SORT = 1000;
 export async function ensureAcademy(): Promise<string | null> {
   const org = await db.organization.findFirst({ where: { isPlatform: true }, orderBy: { createdAt: "asc" }, select: { id: true } });
   if (!org) return null;
+  if (syncedHash === ACADEMY_HASH) return org.id;
   const have = await db.lesson.count({ where: { course: { orgId: org.id, sort: { gte: ACADEMY_SORT } } } });
-  if (have === ACADEMY_LESSONS) return org.id;
+  const stored = await db.setting.findUnique({ where: { key: HASH_KEY } });
+  if (have === ACADEMY_LESSONS && stored?.value === ACADEMY_HASH) {
+    syncedHash = ACADEMY_HASH;
+    return org.id;
+  }
   await db.$transaction(
     async (tx) => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(424242)`;
@@ -67,6 +77,7 @@ export async function ensureAcademy(): Promise<string | null> {
           else await tx.lesson.create({ data: { ...data, courseId: course.id } });
         }
       }
+      await tx.setting.upsert({ where: { key: HASH_KEY }, create: { key: HASH_KEY, value: ACADEMY_HASH }, update: { value: ACADEMY_HASH } });
     },
     { timeout: 60_000 },
   );
