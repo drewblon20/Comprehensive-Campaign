@@ -18,10 +18,10 @@
     {
      "q": "In case test interviews for a hospital campaign, seven of twelve prospects ask how the new cancer pavilion will be staffed and funded after it opens. What should the campaign director do?",
      "choices": [
-      "Add a clear section explaining operating support and staffing plans, and test the revision with a few prospects",
-      "Ignore the question, since the case is about the building",
-      "Remove the pavilion from the case",
-      "Answer the question only if a donor raises it in a solicitation"
+      "Add a section on operating support and staffing plans, then test it with a few prospects",
+      "Leave the case as is, since it is about the building and operations belong in the annual budget",
+      "Remove the pavilion from the case until its operating plan is fully settled",
+      "Answer the question personally whenever a donor raises it during a solicitation"
      ],
      "answer": 0,
      "why": "A pattern of identical questions signals a gap the case must address. Answering only when asked seems efficient, but it leaves every other reader with an unspoken doubt that weakens the case."
@@ -29,10 +29,10 @@
     {
      "q": "Simone is drafting the case for an independent school's $15 million campaign. The head of school wants to open with the school's 1890 founding and its mission statement. What should Simone suggest?",
      "choices": [
-      "Open with the founding, then the mission, then the priorities",
-      "Open with a list of all six campaign priorities and their costs",
-      "Open with a vivid, specific statement of the need or opportunity, and move the history to a brief sidebar",
-      "Open with a letter from the board chair thanking past donors"
+      "Open with the 1890 founding and the mission, then move on to the campaign's priorities",
+      "Open with a list of all six campaign priorities and their costs, so the scope is clear",
+      "Open with a vivid statement of the need or opportunity, and move history to a sidebar",
+      "Open with a letter from the board chair thanking past donors for building the school"
      ],
      "answer": 2,
      "why": "A case opens strongest with the compelling reason to give now, while history supports credibility. Opening with the founding is tempting because it honors tradition, but it delays the argument and loses readers before they reach it."
@@ -40,9 +40,9 @@
     {
      "q": "A university's engineering school and the central campaign office are using different totals for the same scholarship priority, $12 million and $15 million. What is the right fix?",
      "choices": [
-      "Let each unit use its own figure for its audience",
-      "Use the higher number, since donors respond to ambition",
-      "Remove the figure from all materials",
+      "Let each unit use its own figure, since each is written for a different audience",
+      "Use the $15 million figure everywhere, since donors respond to an ambitious goal",
+      "Remove the dollar figure from all materials until the two offices settle the question",
       "Agree on one figure in the master case and update every version to match it"
      ],
      "answer": 3,
@@ -65,10 +65,10 @@
     {
      "q": "Brian, a gift officer at a performing arts center, has just made a verbal $200,000 ask to a donor couple. His manager hands him the center's 18-page foundation grant narrative to adapt. What should Brian do?",
      "choices": [
-      "Send the grant narrative with a personalized cover letter",
-      "Write a new three-page proposal that opens with the ask and draws on the couple's own words",
-      "Send nothing and wait for the couple to call",
-      "Condense the grant narrative to ten pages"
+      "Send the grant narrative with a warm, personalized cover letter that recalls their visit together",
+      "Write a new three-page proposal that opens with the ask and uses the couple's own words",
+      "Send nothing yet and wait for the couple to call once they have talked it over",
+      "Condense the grant narrative to ten pages and add a paragraph about the couple"
      ],
      "answer": 1,
      "why": "A short, personal proposal reflecting the conversation is what an individual donor needs. Using the grant narrative with a cover letter seems efficient, but it buries the ask in institutional language written for a different reader."
@@ -76,10 +76,10 @@
     {
      "q": "A draft proposal to a hospital donor opens with two pages on the hospital's history and rankings, then introduces the $1 million ask on page three. What is the most important revision?",
      "choices": [
-      "Add more rankings to strengthen credibility",
-      "Add a table of contents",
-      "Move the specific ask, with purpose and term, into the first paragraph of page one",
-      "Shorten the history to one page and keep the ask on page two"
+      "Add more rankings and awards on page one to strengthen the hospital's credibility",
+      "Add a table of contents so the donor can jump straight to the ask on page three",
+      "Move the ask, with its purpose and term, into the first paragraph of page one",
+      "Shorten the history to one page and keep the ask near the top of page two"
      ],
      "answer": 2,
      "why": "Donors should never have to search for the ask, and stating it first frames everything that follows. Shortening the history helps, but it still delays the purpose of the document."
@@ -87,10 +87,10 @@
     {
      "q": "Valerie offers a donor three options in a proposal for a community college. Which arrangement is best?",
      "choices": [
-      "Put the option she most hopes for first, followed by alternatives that keep the donor engaged at other levels",
-      "Put the smallest option first so the donor feels comfortable",
-      "Offer five or six options so the donor has maximum choice",
-      "List options without amounts and let the donor decide"
+      "Lead with the option she most hopes for, then alternatives at other levels",
+      "Lead with the smallest option so the donor feels comfortable before seeing larger ones",
+      "Offer five or six options so the donor has maximum choice and feels no pressure",
+      "List the options without amounts and let the donor decide what each is worth"
      ],
      "answer": 0,
      "why": "Leading with the preferred option anchors the conversation while alternatives prevent a flat no. Starting with the smallest option feels gentle, but it anchors the donor low and often reduces the final gift."
@@ -112,10 +112,10 @@
     {
      "q": "Gavin's year-end email for a youth mentoring program had a 42 percent open rate but raised less than last year's version with a 31 percent open rate. What should he conclude?",
      "choices": [
-      "The new email is better because more people opened it",
-      "Open rates prove the subject line worked, so keep everything else",
-      "Email is no longer effective for this audience",
-      "Judge by gifts and revenue, so the older version performed better; look at the body and ask to find out why"
+      "The new email is better, since 42 percent of recipients opened it compared with 31 percent",
+      "The open rate proves the subject line worked, so keep everything else the same",
+      "Email is no longer effective for this audience, so shift the budget to direct mail",
+      "Judge by gifts and revenue, so the older one won; study the body and ask to see why"
      ],
      "answer": 3,
      "why": "The goal is gifts, so revenue and response are the measures that matter. Treating the higher open rate as success is tempting because it is easy to see, but opens do not pay for mentoring."
@@ -123,10 +123,10 @@
     {
      "q": "An appeal draft for a hospice asks readers to give, sign up as a volunteer and complete a survey about end-of-life care. What should the annual giving director recommend?",
      "choices": [
-      "Keep all three asks, since some readers will do each",
-      "Focus the appeal on a single, specific gift ask and move volunteering and the survey to separate communications",
-      "Make the survey the main ask to build engagement first",
-      "Put the gift ask only in the P.S."
+      "Keep all three asks, since some readers will respond to each and engagement grows",
+      "Focus on one gift ask and move volunteering and the survey to separate messages",
+      "Make the survey the main ask, to build engagement before asking for money",
+      "Put the gift ask only in the P.S., so the letter feels less like a hard solicitation"
      ],
      "answer": 1,
      "why": "A single clear ask maximizes response to the gift request. Keeping all three seems to cast a wider net, but competing requests dilute attention and reduce giving."
@@ -134,10 +134,10 @@
     {
      "q": "Lena wants to test a new appeal for a museum against the old one. Which plan is best?",
      "choices": [
-      "Split the list randomly, send both versions that differ only in signer, and compare response rate and average gift",
-      "Send the new version to top donors and the old version to everyone else",
+      "Split the list randomly, vary only the signer, and compare response and average gift",
+      "Send the new version to top donors and the old one to everyone else, then compare",
       "Change signer, ask amount, opening and envelope at once to maximize the lift",
-      "Send the new version this year and compare it with last year's results"
+      "Send the new version to the whole list this year and compare it with last year's results"
      ],
      "answer": 0,
      "why": "A random split with a single variable isolates the effect of the change. Changing everything at once may produce a bigger lift, but you will not know which change caused it and cannot repeat the success reliably."
@@ -159,10 +159,10 @@
     {
      "q": "A nonprofit food pantry wants to feature a client's story in a year-end appeal. Who should ask for the client's consent?",
      "choices": [
-      "Her caseworker, who knows her best",
-      "The executive director, to show the request is important",
-      "A staff member not involved in her services, who explains that declining will not affect her access to food",
-      "No one, since the story will not include her last name"
+      "Her caseworker, who knows her best and can explain the request in a trusted way",
+      "The executive director, to show the client how much the pantry values her story",
+      "A staff member outside her services, who says declining won't affect her food access",
+      "No one, since the story will leave out her last name and any identifying details"
      ],
      "answer": 2,
      "why": "Separating the consent request from service delivery helps make the choice truly voluntary. The caseworker seems like the natural choice because of trust, but that same relationship can make the client feel she cannot say no."
@@ -170,10 +170,10 @@
     {
      "q": "A children's hospital foundation writer, Paolo, has a moving story from a parent about her son's surgery. The parent emailed it to him directly. Before using it in an appeal, what is required?",
      "choices": [
-      "Proper HIPAA authorization and written consent from the parent, following the foundation's privacy policy",
-      "Nothing, since the parent volunteered the story",
-      "Removing the child's last name",
-      "Approval from the surgeon only"
+      "HIPAA authorization and written parental consent, per the privacy policy",
+      "Nothing more, since the parent volunteered the story and sent it in writing by email",
+      "Removing the child's last name and any details that could identify the family",
+      "Approval from the surgeon, who can confirm the medical details are accurate"
      ],
      "answer": 0,
      "why": "Using patient health information in fundraising generally requires authorization, and the parent's consent must be documented. Assuming her email is enough is tempting, but voluntarily sharing a story does not by itself authorize its use in a solicitation."
@@ -181,10 +181,10 @@
     {
      "q": "A draft appeal for a housing nonprofit opens with a photo of a man sleeping in a doorway and the line, 'Without you, Ray has nothing.' Ray agreed to share his story. How should the writer revise it?",
      "choices": [
-      "Keep it, since Ray consented",
-      "Replace Ray with a stock photo",
-      "Use a sadder image to increase response",
-      "Feature Ray as an active participant, in his own words, with his goals and progress, and with a photo he chooses"
+      "Keep it as written, since Ray consented and the image reflects his situation",
+      "Replace Ray with a stock photo to protect his privacy while keeping the message",
+      "Use an even sadder image, since stronger emotion tends to increase response",
+      "Show Ray in his own words as an active participant, with goals and a photo he picks"
      ],
      "answer": 3,
      "why": "Consent does not remove the obligation to portray Ray with dignity and agency. Keeping the draft because Ray agreed is tempting, but he may not have understood how he would be portrayed, and pity-based framing can harm him and the community."
@@ -206,10 +206,10 @@
     {
      "q": "Isabel prepares briefings for her hospital CEO. The CEO says she never has time to read them. Isabel's current format is a five-page memo with the ask on page four. What should Isabel change first?",
      "choices": [
-      "Send the memo a week earlier",
-      "Rewrite it as a one-page briefing with the purpose and ask at the top and only essential background",
-      "Add an executive summary to the existing five pages",
-      "Stop sending briefings and brief the CEO verbally only"
+      "Send the memo a week earlier so the CEO has more time to read all five pages",
+      "Rewrite it as one page with the purpose and ask at the top and only key background",
+      "Add a half-page executive summary to the front of the existing five-page memo",
+      "Stop sending written briefings and brief the CEO verbally in the hallway just before each meeting"
      ],
      "answer": 1,
      "why": "A one-page briefing led by the ask matches how busy leaders read. Adding an executive summary seems like a quick fix, but it keeps the length that causes the problem and still suggests the rest is required reading."
@@ -217,10 +217,10 @@
     {
      "q": "A college president asks Tariq to draft a handwritten note to a donor whose scholarship student just graduated. Which draft is best?",
      "choices": [
-      "'On behalf of the entire college, please accept our sincere gratitude for your continued generous support of our students.'",
-      "A full-page letter summarizing the scholarship program's outcomes",
-      "A typed letter with a printed signature",
-      "'Dear Helen, I watched Jamal cross the stage on Saturday and thought of you. He's heading to medical school, and your scholarship helped him get there. Thank you. Grace'"
+      "'On behalf of the entire college, please accept our sincere gratitude for your continued and generous support of our deserving students.'",
+      "A full-page letter summarizing the scholarship program's outcomes, graduation rates and the number of students it has served",
+      "A typed letter on the president's letterhead with a printed signature, so it looks polished, official and consistent",
+      "'Dear Helen, I watched Jamal cross the stage Saturday and thought of you. He's off to medical school, and your scholarship helped. Thank you. Grace'"
      ],
      "answer": 3,
      "why": "Short, specific and personal notes in the leader's voice are what donors remember. The formal institutional line seems safe, but it sounds like a form letter and wastes the value of a president's personal note."
@@ -228,10 +228,10 @@
     {
      "q": "Before a dean's meeting with a donor, the research office provides a detailed wealth profile including property values and estimated net worth. What belongs in the dean's briefing?",
      "choices": [
-      "A brief, relevant summary of capacity and the recommended ask, without detailed personal financial data",
-      "The full research profile, so the dean is fully informed",
-      "No information about capacity at all",
-      "The property values, so the dean can reference them in conversation"
+      "A short summary of capacity and the ask, without detailed financial data",
+      "The full research profile, so the dean is fully informed and is never caught off guard",
+      "No information about capacity at all, so the dean can focus on the relationship",
+      "The property values, so the dean can mention them naturally during the conversation"
      ],
      "answer": 0,
      "why": "Leaders need enough to understand the ask, not sensitive details that could surface awkwardly in conversation. Including the full profile seems thorough, but it risks the dean referencing private details and embarrassing the donor and the institution."
@@ -253,10 +253,10 @@
     {
      "q": "A university's 2-minute campaign video opens with 15 seconds of logo animation and has no captions. It performs poorly on social media. What revision would help most?",
      "choices": [
-      "Add music and keep the logo animation",
-      "Make it longer to tell the full story",
-      "Cut it to about 60 seconds, open with a student speaking in the first three seconds, and add captions",
-      "Post it more often without changes"
+      "Add an upbeat music track and keep the logo animation, which reinforces the brand",
+      "Make it longer, around four minutes, so it can tell the full campaign story",
+      "Cut it to about 60 seconds, open with a student speaking right away, and add captions",
+      "Post the same video more often, at different times of day, without other changes"
      ],
      "answer": 2,
      "why": "A fast hook, shorter length and captions match how people watch social video. Adding music is tempting to improve mood, but many viewers watch with sound off, and the slow opening still loses them."
@@ -264,10 +264,10 @@
     {
      "q": "Rafael is preparing a virtual solicitation for a donor who lives overseas. Which plan is best?",
      "choices": [
-      "Share a 25-slide deck for the full meeting",
-      "Test the setup in advance, bring the program leader, keep visuals brief, make the ask looking into the camera and email the proposal right after",
-      "Send the proposal by email instead of meeting",
-      "Make the ask by text message to save time"
+      "Share a detailed 25-slide deck on screen for the full meeting so no part of the case is missed",
+      "Test the setup, bring the program leader, keep slides short, ask on camera, then email the proposal",
+      "Skip the meeting and send the proposal by email, since time zones make calls hard to schedule",
+      "Make the ask by text message to save time, then follow up with a formal proposal by mail"
      ],
      "answer": 1,
      "why": "Preparation, a short visual, a direct ask and quick follow-up make virtual asks effective. A full slide deck feels thorough, but it turns a conversation into a presentation and hides faces at the moment that matters most."
@@ -276,9 +276,9 @@
      "q": "A donor tells Keiko, a gift officer at a zoo, that she loved a personalized video thank-you from a keeper. Keiko wants to post the video publicly to inspire others. What should she do?",
      "choices": [
       "Ask the donor and the keeper for permission before posting it publicly",
-      "Post it, since the donor liked it",
-      "Post it with the donor's name blurred",
-      "Post it only on the zoo's internal channels"
+      "Post it, since the donor clearly loved it and it will inspire others",
+      "Post it with the donor's name and face blurred to protect her privacy online",
+      "Post it only on the zoo's internal staff channels, where it stays private"
      ],
      "answer": 0,
      "why": "Public posting of a donor-specific message needs the donor's and the staff member's consent. Posting because the donor liked it is tempting, but enjoying a private thank-you does not mean she wants her gift shared publicly."

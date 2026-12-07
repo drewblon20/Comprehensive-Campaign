@@ -18,10 +18,10 @@
     {
      "q": "Marisol, development director at a youth soccer nonprofit, reports that the annual golf outing 'raised 95,000 dollars.' Direct costs were 38,000 dollars and staff logged 700 hours at a loaded rate of 40 dollars an hour. A board member asks what the outing actually netted. What should Marisol say?",
      "choices": [
-      "About 95,000 dollars, since that is what came in",
+      "About 95,000 dollars, since that is the total that came in",
       "About 57,000 dollars, after direct costs",
       "About 29,000 dollars, after direct costs and staff time",
-      "It cannot be calculated until next year's gifts come in"
+      "It cannot be calculated until next year's gifts from attendees come in"
      ],
      "answer": 2,
      "why": "True net subtracts both direct costs (38,000) and staff time (28,000) from gross, leaving 29,000 dollars. The 57,000 figure is tempting because it is the number most event budgets report, but it ignores staff time, which is a real cost."
@@ -29,10 +29,10 @@
     {
      "q": "Grant, a major gift officer at a children's hospital foundation, has been asked to sell eight tables for the fall gala, which will take most of his September and October. He has three proposals for 100,000 dollars or more that he planned to present during those months. What is the best course of action?",
      "choices": [
-      "Raise the conflict with his director, quantify the time and the proposals at risk, and suggest volunteers or event staff handle most table sales",
-      "Sell the tables first, since the gala is a fixed date",
-      "Quietly skip the table sales and focus on proposals",
-      "Ask his major gift prospects to buy tables instead of making their gifts"
+      "Raise the conflict with his director, show the proposals at risk, and suggest others sell tables",
+      "Sell the tables first, since the gala date is fixed and the proposals can move to November instead",
+      "Quietly skip most of the table sales and focus on the three proposals he already planned",
+      "Ask his major gift prospects to buy tables, which keeps them engaged until he presents proposals"
      ],
      "answer": 0,
      "why": "Making the opportunity cost visible lets leadership decide with full information and often shifts table sales to people whose time costs less. Simply selling the tables first seems cooperative, but it delays far larger gifts and may cost the organization more than the gala raises."
@@ -40,10 +40,10 @@
     {
      "q": "Dev, executive director of a regional land trust, is reviewing a member picnic that nets almost nothing. His board says it is 'great for cultivation.' Which step best tests that claim?",
      "choices": [
-      "Survey attendees about whether they enjoyed the picnic",
-      "Cancel it immediately because it does not make money",
-      "Double the ticket price",
-      "Track how many attendees were new, how many were qualified by staff afterward, and what attendees gave in the following year"
+      "Survey attendees about whether they enjoyed the picnic and would recommend it to their friends",
+      "Cancel the picnic right away, since an event that nets nothing cannot justify its costs",
+      "Double the ticket price so the picnic at least covers its own costs next year",
+      "Track how many attendees were new, were qualified afterward, and gave more next year"
      ],
      "answer": 3,
      "why": "Concrete follow-up numbers show whether the picnic actually moves relationships toward gifts. A satisfaction survey is tempting and easy, but enjoyment does not show cultivation value; people can love an event and never give more."
@@ -65,10 +65,10 @@
     {
      "q": "Yusuf is planning the first paddle raise for a community health clinic's dinner. He has a strong emcee and a moving patient speaker. What is the most important thing he should do before the night?",
      "choices": [
-      "Print the giving levels on every table card",
+      "Print the giving levels on every table card so guests can plan their gifts in advance",
       "Secure commitments from two or three donors to raise their paddles first at the top levels",
-      "Lower the top level to 1,000 dollars so more people can participate",
-      "Ask the emcee to keep the raise going until it reaches a target"
+      "Lower the top level to 1,000 dollars so more guests feel able to join in at the start",
+      "Ask the emcee to keep the raise going, however long it takes, until it reaches the full target"
      ],
      "answer": 1,
      "why": "Seeded lead gifts show the room that the top levels are real and set the pace. Lowering the top level seems inclusive, but it caps what generous guests will give and leaves money on the table."
@@ -76,10 +76,10 @@
     {
      "q": "Two weeks after a museum gala, Priya, the development officer, notices that 38 guests raised paddles but 14 have not paid. Nobody has contacted them. What should she do first?",
      "choices": [
-      "Wait until the year-end appeal and remind them then",
-      "Remove the unpaid amounts from the event report",
-      "Ask the board chair to call all 14 at once",
-      "Send each a personal thank-you with the amount they pledged and an easy way to pay, then follow up by phone if needed"
+      "Wait until the year-end appeal and remind them of their pledges in a personal note then",
+      "Remove the unpaid amounts from the event report so the totals reflect only the cash received so far",
+      "Ask the board chair to call all 14 at once, since a peer request is hard to ignore",
+      "Send each a thank-you with the pledged amount and an easy way to pay, then call"
      ],
      "answer": 3,
      "why": "A prompt thank-you that confirms the amount and makes payment easy collects most unpaid paddle pledges. Waiting for the year-end appeal is tempting because it saves effort, but collection rates fall quickly with time and the donor may forget the commitment."
@@ -87,10 +87,10 @@
     {
      "q": "At an independent school's benefit dinner, 60 of 280 guests made no gift. Head of advancement Colette is deciding how to follow up with them. What is the best approach?",
      "choices": [
-      "Send each a warm note with a photo from the evening and a specific invitation, such as a classroom visit, and assign known prospects to a gift officer",
-      "Add them to the next appeal mailing",
-      "Do nothing, since they already declined to give",
-      "Call each and ask why they did not give"
+      "Send a warm note with a photo and an invitation to visit, and assign known prospects to an officer",
+      "Add them to the next appeal mailing, with a line thanking them for attending the benefit dinner",
+      "Leave them alone for now, since they already declined to give when they had the chance",
+      "Call each one personally and ask why they did not give, so the event can improve"
      ],
      "answer": 0,
      "why": "Non-donor guests have shown interest by attending; a personal invitation deepens that interest before any ask. Adding them to an appeal mailing is tempting and efficient, but it treats a warm contact as a cold list and rarely starts a relationship."
@@ -112,10 +112,10 @@
     {
      "q": "Beatrix, a gift officer at a university medical school, is organizing a dinner at a trustee's home for 11 prospects interested in cancer research. What should she do before the dinner to make it a cultivation event rather than a social one?",
      "choices": [
-      "Prepare a detailed slide presentation on the research program",
-      "Write an objective for each guest and brief the trustee host and the featured researcher on those objectives",
-      "Prepare pledge cards to hand out after dessert",
-      "Invite 30 more guests to increase reach"
+      "Prepare a detailed slide presentation so every guest understands the research program",
+      "Write an objective for each guest and brief the host and researcher on them",
+      "Prepare pledge cards to hand out after dessert, so interested guests can act that night",
+      "Invite 30 more guests to increase reach, since the trustee's home can hold a larger group"
      ],
      "answer": 1,
      "why": "Guest-specific objectives and a briefed host and speaker turn conversation into cultivation. A slide presentation seems thorough, but it turns an intimate dinner into a lecture and cuts the conversation that reveals donor interest."
@@ -123,10 +123,10 @@
     {
      "q": "During a site visit to a new transitional housing program, prospect Walter Kim asks the program director twice how much it costs to house one family for a year. What should the gift officer, Alana, do next?",
      "choices": [
-      "Ask Walter for a gift on the spot while he is interested",
-      "Ignore it, since he may only be curious",
-      "Note it in her debrief as a strong signal and follow up within a week with the cost information and a request to meet",
-      "Send him the organization's audited financial statements"
+      "Ask Walter for a gift on the spot, right after the tour, while his interest is high",
+      "Let it pass, since he may only be curious and asking twice is not a clear signal",
+      "Log it as a strong signal and follow up within a week with the cost and a meeting request",
+      "Send him the organization's audited financial statements so he has the full picture"
      ],
      "answer": 2,
      "why": "A repeated question about cost is a buying signal; prompt follow-up with the answer and a meeting moves him toward an ask in the right setting. Asking on the spot is tempting while interest is high, but it pressures him in a group setting and can feel like an ambush."
@@ -134,10 +134,10 @@
     {
      "q": "A community foundation's donor relations team wants to strengthen relationships with scholarship fund donors. Which event plan is most likely to lead to renewed and increased giving?",
      "choices": [
-      "A small lunch where each donor sits with a student their fund supports, with a staff objective for each donor and follow-up afterward",
-      "A large reception with a slideshow of all scholarship recipients",
-      "A mailed annual report listing every fund",
-      "An online survey asking donors what kind of event they would like"
+      "A small lunch seating each donor with a student their fund supports, with goals and follow-up",
+      "A large reception with a slideshow of every scholarship recipient and remarks from the CEO",
+      "A mailed annual report listing every fund, its balance and the students it supported",
+      "An online survey asking donors what kind of event they would most like to attend"
      ],
      "answer": 0,
      "why": "Personal contact with the student shows impact directly, and planned objectives and follow-up turn stewardship into cultivation for the next gift. A large reception reaches more donors, which is tempting, but it rarely creates the personal connection that motivates renewed giving."
@@ -159,10 +159,10 @@
     {
      "q": "Keisha manages a cycling fundraiser for a cancer research nonprofit. She has budget to improve one thing next year. Data shows that 15 percent of riders raised 65 percent of the money. Which investment is likely to raise the most?",
      "choices": [
-      "Better jerseys and rest-stop food for all riders",
-      "Paid social media ads to recruit more first-time riders",
-      "A lower registration fee",
-      "A coaching program for returning riders and team captains, with goals, tools and personal staff contact"
+      "Better jerseys and rest-stop food for all riders, to improve the experience and retention",
+      "Paid social media ads to recruit more first-time riders and grow total participation",
+      "A lower registration fee, so more riders sign up and start fundraising pages",
+      "Coaching for returning riders and captains, with goals, tools and staff contact"
      ],
      "answer": 3,
      "why": "Investing in the riders most likely to raise significant money produces the biggest return. Recruiting more first-time riders is tempting because participant numbers look good, but many new riders raise little beyond registration."
@@ -170,10 +170,10 @@
     {
      "q": "After a giving day, the development team at a rural public library notices that 420 people gave through supporters' personal pages, and almost none of them have heard from the library since. What should the team do?",
      "choices": [
-      "Send each donor a thank-you from the library with a short story about what their gift supports, and invite them to stay connected",
-      "Add them all to the monthly appeal list without any introduction",
-      "Leave them alone, since they were giving to their friends",
-      "Ask the participants to thank them instead"
+      "Send each donor a library thank-you with a short impact story and an invitation to stay connected",
+      "Add all 420 to the monthly appeal list right away so the library can build on the giving day momentum",
+      "Leave them alone, since they were really giving to their friends rather than the library",
+      "Ask the page owners to thank them instead, since donors know and trust their own friends"
      ],
      "answer": 0,
      "why": "A direct thank-you from the library starts a relationship with donors who came through a friend. Adding them to the appeal list is tempting and efficient, but asking again before thanking them treats them as a list rather than donors and lowers retention."
@@ -181,10 +181,10 @@
     {
      "q": "Before a 48-hour online campaign for a youth arts program, development director Tobias has a board member willing to give 20,000 dollars. How should he use it?",
      "choices": [
-      "Announce the gift after the campaign ends to show strong board support",
-      "Use it as a match announced from the start, so every gift during the campaign is doubled up to 20,000 dollars",
-      "Count it quietly toward the goal without mentioning it",
-      "Save it for the year-end appeal"
+      "Announce the gift after the campaign ends to show strong board support for the program",
+      "Announce it at the start as a match, doubling every gift up to 20,000 dollars",
+      "Count it quietly toward the goal so the total looks strong without drawing attention",
+      "Save it for the year-end appeal, when donors are more responsive to a matching offer"
      ],
      "answer": 1,
      "why": "A match announced at the start gives donors urgency and a reason to give now. Announcing it afterward is tempting as a show of board support, but it wastes the gift's power to motivate others during the campaign."
@@ -206,10 +206,10 @@
     {
      "q": "Rosalind, a development officer at a hospital foundation, needs volunteers for a grateful patient outreach committee. Her director suggests sending a recruitment email to the full donor list. What should she do first?",
      "choices": [
-      "Send the email as suggested to reach as many people as possible",
-      "Recruit staff members instead",
-      "Write a role description with tasks, time and support, then personally ask a few engaged donors who have shared their stories",
-      "Post the opportunity on social media"
+      "Send the email as suggested, since reaching the full list gives the most volunteer options",
+      "Recruit staff members instead, since they already know the hospital and its patients",
+      "Draft a clear role description, then ask a few engaged donors who have shared their stories",
+      "Post the opportunity on social media, where grateful patients often share their stories"
      ],
      "answer": 2,
      "why": "A clear role plus personal recruitment of engaged donors produces committed, credible volunteers. A mass email is tempting because it reaches many people quickly, but it attracts volunteers who do not know what is expected and rarely produces committed askers."
@@ -217,10 +217,10 @@
     {
      "q": "A volunteer on a university's reunion committee tells classmates that anyone giving 50,000 dollars 'can get a room named after them.' The gift officer, Darnell, hears about it. What is the best response?",
      "choices": [
-      "Thank the volunteer for her enthusiasm, explain that naming is set by policy and approved by the university, and give her accurate language to use",
-      "Remove her from the committee immediately",
-      "Ignore it, since it might encourage bigger gifts",
-      "Tell classmates the volunteer was wrong in a group email"
+      "Thank the volunteer, explain that naming follows university policy, and give her accurate language",
+      "Remove her from the committee right away so her claims do not spread any further",
+      "Ignore it, since her enthusiasm might encourage classmates to consider bigger gifts",
+      "Send classmates a group email explaining that she was wrong, so that everyone has the accurate policy"
      ],
      "answer": 0,
      "why": "Correcting the volunteer privately and supportively protects the institution and keeps a motivated volunteer. Ignoring it is tempting because it might help fundraising, but promises the university cannot keep create donor disappointment and possible disputes."
@@ -228,10 +228,10 @@
     {
      "q": "An environmental nonprofit's phone-a-thon volunteers have dropped from 40 to 15 over two years. Exit comments say 'I never knew if my calls made a difference.' What change would help most?",
      "choices": [
-      "Provide better snacks and a nicer room",
-      "Recruit a new group of volunteers each year",
-      "Shorten the calling sessions",
-      "Report results back to volunteers after each session and in a regular update, and thank them specifically for what their calls produced"
+      "Provide better snacks, a nicer room and small gifts so volunteers enjoy the sessions",
+      "Recruit a new group of volunteers each year from local colleges and service clubs",
+      "Shorten the calling sessions to one hour so they fit more easily into volunteers' busy schedules",
+      "Share results after each session and thank volunteers for what their calls raised"
      ],
      "answer": 3,
      "why": "Volunteers stay when they see the results of their work. Recruiting a new group each year is tempting because it seems to solve the shortage, but it wastes training time and keeps repeating the problem that drove volunteers away."
@@ -253,10 +253,10 @@
     {
      "q": "A historical society sells dinner tickets for 175 dollars each. The caterer is donating the meal, so the society's cost is zero. A comparable dinner at a local restaurant would cost about 70 dollars. What should the society's disclosure say?",
      "choices": [
-      "The full 175 dollars is deductible because the meal was donated",
-      "No disclosure is needed because the ticket is under 250 dollars",
-      "The estimated value of the dinner is about 70 dollars, and the deductible amount is generally limited to the payment above that value",
-      "The value is whatever the caterer would have charged the society"
+      "The full 175 dollars is deductible, because the meal was donated and cost the society nothing",
+      "No disclosure is needed, because the ticket costs less than the 250 dollar threshold",
+      "The dinner is worth about 70 dollars, and generally only the amount above that is deductible",
+      "The value is whatever the caterer would have charged the society for the same dinner"
      ],
      "answer": 2,
      "why": "Disclosure is required for payments over 75 dollars that are partly gifts, and value is based on what a guest would pay for a comparable experience. Treating the ticket as fully deductible is tempting because the society's cost was zero, but the guest still received a dinner of real value."
@@ -264,10 +264,10 @@
     {
      "q": "Henrik donated a week at his lake cabin to a school auction. He asks Jolene, the development officer, for a letter stating the 'deductible value' of 3,000 dollars. What should Jolene do?",
      "choices": [
-      "Thank Henrik, send an acknowledgment describing the donated week without stating a deductible value, and suggest he confirm treatment with his tax advisor",
-      "Write the letter stating 3,000 dollars as requested",
-      "Refuse to acknowledge the donation at all",
-      "Ask the auction buyer to provide the letter instead"
+      "Thank Henrik, describe the week without a deductible value, and refer him to his tax advisor",
+      "Write the letter stating 3,000 dollars as requested, since that is the cabin's fair rental rate",
+      "Decline to acknowledge the donation at all, since the use of property is not a deductible gift",
+      "Ask the auction buyer to provide the letter instead, since the buyer paid the 3,000 dollars"
      ],
      "answer": 0,
      "why": "The donated use of property is generally not deductible, and the organization should describe the item without assigning a deduction. Writing the letter as requested is tempting to keep Henrik happy, but it could mislead him on his return and put the school in a difficult position."
@@ -275,10 +275,10 @@
     {
      "q": "A hospital auxiliary volunteer wants to raffle a donated car at the spring fair and sell tickets online. What should development staff do first?",
      "choices": [
-      "Print tickets noting that they are tax deductible",
-      "Start selling tickets online immediately to build momentum",
-      "Ask the car dealer to run the raffle instead",
-      "Check state raffle and gaming rules, including licensing and online sales, and confirm prize reporting obligations with the finance office"
+      "Print tickets noting that they are tax deductible, since proceeds support the hospital",
+      "Start selling tickets online right away to build momentum before the spring fair",
+      "Ask the car dealer to run the raffle instead, so the auxiliary avoids the paperwork",
+      "Check state raffle rules, including licensing and online sales, and confirm prize reporting"
      ],
      "answer": 3,
      "why": "Raffles are regulated by state law, online sales may be restricted, and a car prize may trigger tax reporting. Starting sales right away is tempting to build momentum, but a raffle run without checking state rules can expose the organization to penalties."

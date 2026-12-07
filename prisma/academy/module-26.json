@@ -18,10 +18,10 @@
     {
      "q": "Owen manages annual giving at a regional food bank. A board member offers $10,000 to 'match' year-end gifts, but tells Owen she would have given the $10,000 anyway. How should Owen describe it in the appeal?",
      "choices": [
-      "As a dollar-for-dollar match that doubles every gift",
-      "As a challenge gift: a board member has committed $10,000 and hopes others will join her",
-      "Leave it out, since matches only work if the ratio is high",
-      "As a two-to-one match, which tests better than one-to-one"
+      "As a dollar-for-dollar match that doubles every gift made before December 31",
+      "As a challenge gift: a board member has pledged $10,000 and hopes others will join her",
+      "Leave it out of the appeal, since a match only lifts response when the ratio is high",
+      "As a two-to-one match, since that framing tests better than a one-to-one offer"
      ],
      "answer": 1,
      "why": "Describing it as a challenge from a committed leader uses real social proof without implying that donors' gifts unlock extra money. Calling it a dollar-for-dollar match is tempting because matches lift response, but it would mislead donors about the effect of their gift."
@@ -29,10 +29,10 @@
     {
      "q": "Lucia's online giving form at a children's museum preselects $250 and a pre-checked 'make this monthly' box. Refund requests have tripled. What is the best fix?",
      "choices": [
-      "Keep the settings and add a refund policy link",
-      "Remove all suggested amounts so donors are not influenced",
-      "Leave the monthly box unchecked and visible, and set the highlighted amount to a level typical for that audience",
-      "Raise the default to $500 to offset refunds"
+      "Keep both settings, since they lift revenue, and add a clear refund policy link on the form",
+      "Remove all suggested amounts and defaults so donors are never influenced at all",
+      "Show the monthly box unchecked and default to a typical gift amount",
+      "Raise the default to $500 so the larger gifts offset the cost of the refunds"
      ],
      "answer": 2,
      "why": "An unchecked but prominent monthly option and a realistic default keep the helpful nudge while respecting donor choice. Removing all suggested amounts seems neutral, but it adds friction and usually lowers both response and gift size."
@@ -40,10 +40,10 @@
     {
      "q": "A university appeal Dev is drafting says '9,000 alumni gave last year.' He finds the real number was 4,300 alumni plus 4,700 parents and friends. What should he do?",
      "choices": [
-      "Change it to '9,000 alumni, parents and friends gave last year' or cite the alumni number alone",
-      "Keep the original line, since the total is accurate",
-      "Remove social proof entirely",
-      "Round the alumni figure up to 5,000"
+      "Change it to '9,000 alumni, parents and friends gave' or cite the alumni figure alone",
+      "Keep the original line, since the 9,000 total is accurate and readers won't check",
+      "Remove the social proof line entirely to avoid any possible question about the numbers",
+      "Round the alumni figure up to 5,000, a cleaner number that is close enough to the truth"
      ],
      "answer": 0,
      "why": "Social proof only works ethically when it is true, and either accurate version keeps its power. Keeping the original line is tempting because the total is right, but it misstates who gave and could embarrass the institution if questioned."
@@ -65,10 +65,10 @@
     {
      "q": "Renee, 51, is a vice president at a logistics firm and a steady $2,500 donor to a hospital foundation. She skips events but always opens the annual impact report. What approach best fits her?",
      "choices": [
-      "Invite her to the gala, since events build loyalty",
-      "Send her a text-to-give link",
-      "Wait until she retires to discuss a larger gift",
-      "Meet with her briefly to share specific outcomes and costs, and ask whether she would consider a larger, clearly defined commitment"
+      "Invite her to the gala and the donor recognition dinner, since events build loyalty",
+      "Send her a text-to-give link so she can renew quickly from her phone between work meetings",
+      "Wait until she retires and has more free time to discuss a larger commitment",
+      "Meet briefly to share outcomes and costs, then ask about a larger, defined commitment"
      ],
      "answer": 3,
      "why": "Her behavior suggests a Gen X preference for evidence and directness, and she is in peak earning years. Waiting for retirement seems respectful of her busy life, but it ignores current capacity and lets another organization build the relationship first."
@@ -76,10 +76,10 @@
     {
      "q": "Marcus, 74, has given $1,000 a year by check to a library foundation for 20 years. What is the most useful thing to add to his next renewal?",
      "choices": [
-      "A note about IRA qualified charitable distributions as an option, encouraging him to confirm details with his advisor",
-      "A request to switch to monthly giving by app",
-      "A suggestion to give through a donor-advised fund instead",
-      "Nothing, since long-time donors dislike change"
+      "A note on IRA qualified charitable distributions, suggesting he confirm details with his advisor",
+      "A request to switch to monthly giving through the library's new mobile app, to save on checks",
+      "A suggestion to give through a donor-advised fund instead, which can simplify his tax records",
+      "Nothing new, since long-time donors who give by check usually dislike any change to their routine"
      ],
      "answer": 0,
      "why": "At 74 he is eligible for QCDs, which may let him give more efficiently from his IRA. Suggesting a donor-advised fund may sound sophisticated, but it adds a step and an IRA distribution cannot go to a DAF as a QCD anyway."
@@ -87,10 +87,10 @@
     {
      "q": "A young alumni coordinator at a liberal arts college sees that graduates from the last five years give at very low rates. Which plan is most likely to build long-term giving?",
      "choices": [
-      "Stop soliciting young alumni until they are 35",
-      "Launch a peer-led young alumni challenge with volunteer roles, small suggested gifts and quick impact updates",
-      "Send them the same letter older alumni receive",
-      "Ask only for gifts of $1,000 or more to raise the average"
+      "Stop soliciting young alumni until they are 35 and more financially established",
+      "Start a peer-led challenge with volunteer roles, small suggested gifts and quick impact updates",
+      "Send them the same well-tested appeal letter that all older alumni receive each fall and spring",
+      "Ask only for gifts of $1,000 or more, to raise the average gift from recent classes"
      ],
      "answer": 1,
      "why": "Peer leadership, involvement and visible results match how many younger donors engage and build a habit of giving. Pausing solicitation seems kind to people with student debt, but habits formed early predict later giving, and silence lets the connection fade."
@@ -112,10 +112,10 @@
     {
      "q": "Sofia, a gift officer at an art museum, has a record for 'Mr. and Mrs. Gerald Hsu.' Gerald has been her only contact. Before a planned $150,000 ask, what should she do first?",
      "choices": [
-      "Ask Gerald to share the proposal with his wife after the meeting",
-      "Send Mrs. Hsu a separate, smaller proposal",
-      "Proceed with Gerald, since he has always been the contact",
-      "Invite both partners to meet, learn Mrs. Hsu's own name, interests and preferences, and update the record"
+      "Ask Gerald to share the proposal with his wife after the meeting and report back her view",
+      "Send Mrs. Hsu a separate, smaller proposal so she has a gift of her own to consider",
+      "Proceed with Gerald, since he has always been the contact and knows the museum best",
+      "Invite both to meet, learn Mrs. Hsu's name and interests, and fix the record"
      ],
      "answer": 3,
      "why": "Meeting both partners and correcting the record respects shared decision-making and may reveal new interests. Proceeding with Gerald is tempting because he is familiar, but it risks a decision being made without the person who may control it."
@@ -123,10 +123,10 @@
     {
      "q": "At a learning dinner for a children's hospital, a widow asks a dozen pointed questions about staffing ratios and how the foundation tracks outcomes. The gift officer's manager calls her 'high maintenance.' What is the best interpretation and next step?",
      "choices": [
-      "She is engaged; arrange a meeting with the program director and follow up with the data she asked about",
-      "She is not ready to give; move her to a lower priority",
-      "She is skeptical; send a glossy brochure",
-      "She is testing the officer; avoid giving specifics until she commits"
+      "She is engaged; set up a meeting with the program director and send the data she asked for",
+      "She is not ready to give yet; move her to a lower priority until her many questions slow down",
+      "She is skeptical; send a glossy brochure that answers common questions about the hospital",
+      "She is testing the officer; hold back specifics until she makes a firm commitment"
      ],
      "answer": 0,
      "why": "Detailed questions usually signal serious interest and a desire to give well. Downgrading her priority seems efficient, but it treats engagement as resistance and loses a donor who is doing her homework."
@@ -134,10 +134,10 @@
     {
      "q": "A couple meeting with Jerome from a conservation nonprofit disagree: one wants to fund land acquisition, the other wants environmental education for local schools. What should Jerome propose?",
      "choices": [
-      "Ask them to decide between themselves and call him back",
-      "Recommend land acquisition, since it is the larger priority",
-      "Explore a gift that funds both, for example land acquisition with an education program on the protected site",
-      "Suggest two separate small gifts from each partner"
+      "Ask them to decide between themselves privately and call him back once they have made a choice",
+      "Recommend land acquisition, since it is the larger priority and the bigger need",
+      "Explore one gift: land acquisition plus an education program on that site",
+      "Suggest two separate smaller gifts, one from each partner, for each priority"
      ],
      "answer": 2,
      "why": "A combined gift honors both partners' values and often grows the total. Recommending the organization's larger priority is tempting, but it effectively picks a side and leaves one partner disengaged."
@@ -159,10 +159,10 @@
     {
      "q": "Kendra, a gift officer at a university, meets a Black alumnus who owns three car dealerships. Before the visit, her manager suggests pitching the multicultural scholarship fund. What should Kendra do?",
      "choices": [
-      "Pitch the multicultural scholarship fund as suggested",
-      "Avoid mentioning scholarships to prevent stereotyping",
-      "Ask open questions about his experience as a student and what he cares about now, and present options that match his answers",
-      "Send him a brochure listing every fund"
+      "Pitch the multicultural scholarship fund as suggested, since it likely matches his background",
+      "Avoid mentioning scholarships entirely so the visit cannot come across as stereotyping",
+      "Ask about his student years and what he cares about now, then offer options that fit",
+      "Bring a brochure listing every fund so he can pick the area that interests him most"
      ],
      "answer": 2,
      "why": "Discovery lets his interests, which may include diversity scholarships or something else entirely, drive the conversation. Pitching the multicultural fund is tempting because it may fit, but assuming it does treats his identity as his only interest."
@@ -171,9 +171,9 @@
      "q": "A hospital foundation's wealth screening rates a Vietnamese American restaurant owner as low capacity, but a board member says she owns several commercial properties and is a leading donor at her temple. What should the gift officer do?",
      "choices": [
       "Rely on the peer knowledge, research further, and prioritize a discovery visit",
-      "Follow the screening score, since it is objective",
-      "Ask the board member to solicit her for a small annual gift",
-      "Send her an annual fund appeal and wait for a response"
+      "Follow the screening score, since it is objective and applied the same to everyone",
+      "Ask the board member to solicit her for a modest annual gift as a first step",
+      "Send her an annual fund appeal and wait to see how she responds before visiting"
      ],
      "answer": 0,
      "why": "Screening often misses wealth held in real estate and family businesses and giving to faith communities, so peer knowledge is valuable. Trusting the score feels objective, but it builds a known blind spot into who gets attention."
@@ -181,10 +181,10 @@
     {
      "q": "An arts center's leadership wants to 'reach the Latino community' with a single bilingual gala next spring. What should the development director recommend?",
      "choices": [
-      "Hold the gala and follow up with a mailing",
-      "Cancel any effort, since outreach rarely works",
-      "Translate the existing annual appeal and send it citywide",
-      "Begin with listening visits to community leaders and artists, and build a multiyear plan that includes governance roles and programming they help shape"
+      "Hold the bilingual gala as planned and follow up with a Spanish-language mailing to guests",
+      "Drop the effort, since one-time outreach to new communities rarely pays off for arts groups",
+      "Translate the existing annual appeal into Spanish and mail it citywide this spring",
+      "Start with listening visits, then build a multiyear plan with shared governance and programming"
      ],
      "answer": 3,
      "why": "A long-horizon, shared-power approach builds trust that a single event cannot. The gala is tempting because it is visible and quick, but a one-time event without follow-through is the outreach pattern that leaves communities feeling used."
@@ -206,10 +206,10 @@
     {
      "q": "Alana, a gift officer at a university, meets alumnus Derek and his husband at a reunion. Both are warm and engaged. Later she wants to feature them in a donor profile with a photo. What should she do?",
      "choices": [
-      "Use the photo, since they were open at a public event",
-      "Ask both of them how they would like to be named and whether they are comfortable being featured together",
-      "Feature Derek alone to avoid any issue",
-      "Avoid featuring them at all"
+      "Use the photo, since they were open and affectionate at a public reunion event",
+      "Ask them how they would like to be named and whether they want to be featured together",
+      "Feature Derek alone, since he is the alumnus, to avoid any possible awkwardness for the couple",
+      "Leave them out of donor profiles altogether so neither of them feels singled out"
      ],
      "answer": 1,
      "why": "Asking respects that comfort with public visibility is personal and lets them decide. Using the photo because they were open at reunion is tempting, but openness in one setting does not mean consent to a public profile."
@@ -217,10 +217,10 @@
     {
      "q": "A longtime donor to an AIDS service organization, Phil, 71, is unmarried, has no children and mentions that his will is twenty years old and leaves everything to a cousin he rarely sees. What is the best response?",
      "choices": [
-      "Suggest that he leave everything to the organization",
-      "Explain how intestacy and marital deductions work in his state",
-      "Offer to have the organization's attorney draft a new will for him",
-      "Encourage him to review his plan with his own estate attorney and offer sample bequest language if he wants to include the organization"
+      "Suggest that he update the will to leave everything to the organization instead",
+      "Walk him through how intestacy and marital deductions would work in his state",
+      "Offer to have the organization's attorney draft a new will for him at no cost",
+      "Urge a review with his own estate attorney; offer sample bequest language"
      ],
      "answer": 3,
      "why": "Encouraging independent advice protects Phil and the organization while keeping the door open to a gift. Having the organization's attorney draft his will seems helpful, but it creates a conflict of interest and could invite a challenge of undue influence."
@@ -228,10 +228,10 @@
     {
      "q": "A hospital donor asks to make a tribute gift honoring 'my friend Lisa, who took care of me through chemo.' The gift entry clerk wants to code Lisa as a family member. What is the best practice?",
      "choices": [
-      "Record Lisa as the donor describes her, a friend and honoree, and ask how the donor wants the tribute worded",
-      "Code Lisa as a relative so she receives family mailings",
-      "Leave Lisa off the record to protect privacy",
-      "Ask the donor to choose a relative to honor instead"
+      "Record Lisa as the donor describes her, a friend, and ask how to word the tribute",
+      "Code Lisa as a relative so she receives the family tribute acknowledgment mailings",
+      "Leave Lisa's name off the gift record entirely to protect her privacy and the donor's",
+      "Ask the donor to choose a relative to honor instead, to fit the tribute program"
      ],
      "answer": 0,
      "why": "Recording the relationship as the donor describes it respects chosen family and the donor's wishes. Coding her as a relative seems harmless, but it misrepresents the relationship and can trigger inappropriate mailings."
@@ -253,10 +253,10 @@
     {
      "q": "Aisha, a gift officer at a children's hospital, plans a solicitation meeting with a Muslim donor family. She realizes the date falls in the last week of Ramadan. What should she do?",
      "choices": [
-      "Keep the date, since the family has not objected",
-      "Ask the family whether a different time would suit them better, and offer dates after Eid",
-      "Add a line to the proposal suggesting the gift could count as zakat",
-      "Cancel the meeting without explanation"
+      "Keep the date, since the family accepted the invitation and has not objected",
+      "Ask the family whether another time would suit them better, offering dates after Eid",
+      "Add a line to the proposal noting that the gift could count toward their zakat",
+      "Quietly cancel the meeting and reschedule later without raising the holiday"
      ],
      "answer": 1,
      "why": "Asking shows respect for religious practice and lets the family choose. Suggesting the gift counts as zakat may seem culturally attuned, but whether a gift meets a religious obligation is for the donor and their religious adviser to decide."
@@ -264,10 +264,10 @@
     {
      "q": "A first-generation graduate who now runs a small accounting firm tells Hector, a gift officer at a state university, that he sends money to his parents and supports his younger siblings' tuition. He gives $250 a year. What is the best approach?",
      "choices": [
-      "Treat him as a low-capacity donor and reduce contact",
-      "Ask for a $10,000 gift to test his capacity",
-      "Suggest he redirect his family support to the university",
-      "Acknowledge his family commitments, involve him in mentoring first-generation students, and keep the relationship growing as his capacity changes"
+      "Treat him as a low-capacity donor and reduce contact to the annual appeal",
+      "Ask for a $10,000 gift to test his capacity, since he owns a growing firm",
+      "Suggest he redirect part of his family support to the university, since gifts there are deductible",
+      "Respect his family duties, invite him to mentor, and let the relationship grow over time"
      ],
      "answer": 3,
      "why": "Respecting his obligations while building engagement sets up a lasting relationship and future gifts. Reducing contact seems efficient, but it ignores his strong connection to the cause and his rising earning potential."
@@ -275,10 +275,10 @@
     {
      "q": "During a $500,000 proposal meeting, a Korean American donor says she will need to discuss the gift with her mother and brothers. What should the development director at a community foundation do?",
      "choices": [
-      "Offer to meet with the family or provide materials they can review together, and agree on a time to follow up",
-      "Ask her to decide on her own, since the gift is from her",
-      "Reduce the ask to $100,000 so family approval is not needed",
-      "Set a firm deadline to keep momentum"
+      "Offer to meet with the family or send materials to review together, and set a follow-up",
+      "Ask her to decide on her own, since the gift is hers and the meeting is with her",
+      "Lower the ask to $100,000 so she can decide without needing family approval",
+      "Set a firm decision deadline so the gift keeps momentum and does not stall"
      ],
      "answer": 0,
      "why": "Supporting a family decision process builds trust and often leads to a stronger commitment. A firm deadline is tempting to maintain momentum, but it pressures the donor to bypass a process that matters to her and can end the gift."

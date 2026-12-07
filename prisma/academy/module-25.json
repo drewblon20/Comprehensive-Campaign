@@ -18,10 +18,10 @@
     {
      "q": "Development director Owen Tracy at the Lakeshore Symphony has 3,000 subscribers and 400 donors. His board chair suggests a big new gala to find more donors. What is the most efficient first step?",
      "choices": [
-      "Plan the gala for next spring",
-      "Buy a list of local arts patrons",
-      "Raise subscription prices",
-      "Add a specific gift ask to subscription renewals and call long-time subscribers to thank them"
+      "Plan a spring gala to meet new arts patrons and turn them into donors",
+      "Buy a list of local arts patrons and mail them a donor acquisition appeal",
+      "Raise subscription prices and describe the increase as support for the orchestra",
+      "Add a gift ask to renewals and call long-time subscribers to thank them"
      ],
      "answer": 3,
      "why": "Subscribers are the closest prospects and can be converted at low cost. A gala is tempting because it raises visibility, but it is expensive and reaches people less connected than the subscribers the symphony already has."
@@ -29,10 +29,10 @@
     {
      "q": "A donor pays 500 dollars for a gala ticket to the Riverside Museum. The dinner and entertainment have a fair market value of 150 dollars. What should the acknowledgment say?",
      "choices": [
-      "The full 500 dollars is deductible",
-      "The deductible portion is generally 350 dollars, reflecting the 150 dollars in goods and services received",
-      "None of the payment is deductible",
-      "The deductible portion is 425 dollars, since the first 75 dollars is exempt"
+      "The full 500 dollars is deductible, since every ticket dollar supports the museum's mission",
+      "Generally 350 dollars is deductible, after the 150 dollars in benefits",
+      "None of it is deductible, because the donor received dinner and entertainment",
+      "425 dollars is deductible, since the first 75 dollars of benefits is exempt"
      ],
      "answer": 1,
      "why": "The deductible portion is generally the payment minus the value of benefits received, and quid pro quo disclosure is required. The 75 dollar option is tempting because 75 dollars is a known threshold, but that figure triggers the disclosure requirement; it is not an exemption."
@@ -40,10 +40,10 @@
     {
      "q": "The Westfield Art Center is planning a 12 million dollar new wing. Its current operating budget is 4 million. What should the campaign plan include?",
      "choices": [
-      "Funding for the added operating and maintenance costs of the new wing, such as an endowment or reserve",
-      "Only construction costs, to keep the goal achievable",
-      "A plan to cover operating costs by raising admission prices later",
-      "A larger gala to cover new costs"
+      "Funding for the new wing's added operating and maintenance costs, such as a reserve",
+      "Construction costs only, to keep the goal achievable for a 4 million dollar organization",
+      "Construction costs now, with higher admission prices later to cover operating costs",
+      "Construction costs, plus a larger annual gala to absorb the wing's new expenses"
      ],
      "answer": 0,
      "why": "New facilities increase ongoing costs, and the campaign is the best moment to fund them. Keeping the goal to construction only feels prudent, but it can leave the organization with a beautiful building and a budget deficit."
@@ -65,10 +65,10 @@
     {
      "q": "After a wildfire, the Summit County Food Bank's director, Andre Wells, wants to send an urgent appeal saying '100 percent of your gift will go to fire victims.' The food bank expects to raise more than fire relief will need. What should he do?",
      "choices": [
-      "Send it as written, since urgency raises more money",
-      "Use language that covers both fire relief and ongoing hunger relief, after checking with finance about restrictions",
-      "Send it as written and reallocate extra funds later",
-      "Avoid mentioning the fire at all"
+      "Send it as written, since a specific, urgent promise raises the most money",
+      "Use language covering fire relief and ongoing hunger relief, after checking with finance",
+      "Send it as written, then quietly reallocate any extra funds to hunger relief after the crisis",
+      "Leave the fire out of the appeal entirely so that no gift is tied to a restriction it cannot meet"
      ],
      "answer": 1,
      "why": "Broader language allows the food bank to use funds where needed without breaking a promise. Reallocating later is tempting, but gifts given in response to a specific promise may be legally restricted, and redirecting them breaks donor trust."
@@ -76,10 +76,10 @@
     {
      "q": "The Eastside Family Shelter received 900 first-time gifts after a news story six weeks ago. Development manager Kim Osei has sent thank-you letters. What is the best next step?",
      "choices": [
-      "Wait until the year-end appeal to contact them again",
-      "Add them to the regular newsletter only",
-      "Send an update showing what their gifts accomplished and invite them to become monthly donors",
-      "Ask for another one-time gift for the same crisis"
+      "Wait until the year-end appeal so the new donors do not feel pressured too soon",
+      "Add them to the regular newsletter and let them get to know the shelter's work",
+      "Send an update on what their gifts accomplished and invite them to give monthly",
+      "Ask for another one-time gift for the same crisis while the story is still fresh"
      ],
      "answer": 2,
      "why": "Reporting results and inviting monthly giving while the connection is fresh is the best way to convert crisis donors into sustained supporters. Waiting for year-end seems less pushy, but by then many first-time donors have forgotten why they gave."
@@ -87,10 +87,10 @@
     {
      "q": "Gift officer Jamal Henry is preparing a proposal for a local foundation on behalf of a youth mentoring program. Which statement will most strengthen it?",
      "choices": [
-      "'Eighty-two percent of youth who completed our program graduated high school on time, compared with 61 percent in our district.'",
-      "'We matched 340 youth with mentors last year.'",
-      "'Our need has never been greater.'",
-      "'We have served the community for 40 years.'"
+      "'Eighty-two percent of youth who completed our program graduated on time, versus 61 percent districtwide.'",
+      "'Last year we matched 340 youth with trained, screened mentors who met with them weekly for a full school year.'",
+      "'Our need has never been greater: the waiting list of youth seeking a mentor has doubled since 2020.'",
+      "'For 40 years we have served this community, earning the lasting trust of families, schools, and local leaders.'"
      ],
      "answer": 0,
      "why": "An outcome compared with a baseline shows that the program changes lives. The count of matches is tempting because it is concrete, but it describes activity rather than results."
@@ -112,10 +112,10 @@
     {
      "q": "Saint Mark's Church is launching a 900,000 dollar building campaign. The finance committee worries that members will reduce their regular pledges. What should the campaign chair, Helen Okafor, recommend?",
      "choices": [
-      "Pause the annual stewardship season during the campaign",
-      "Fold annual pledges into the capital campaign",
-      "Ask members to make capital gifts over and above their annual commitments and track both",
-      "Raise only from the top ten households"
+      "Pause the annual stewardship season so members are not asked twice in one year",
+      "Fold annual pledges into the capital campaign so members make one combined pledge",
+      "Ask for capital gifts over and above annual pledges, and track both totals",
+      "Raise the full goal from the top ten households so other members are not burdened"
      ],
      "answer": 2,
      "why": "Asking for capital gifts on top of annual giving protects the operating budget, and tracking both reveals any problems early. Pausing the stewardship season seems to reduce member fatigue, but it invites members to substitute capital gifts for operating support."
@@ -123,10 +123,10 @@
     {
      "q": "Temple Beth Shalom has never asked members for planned gifts. Its rabbi worries that members will find the topic morbid. What is the best first step?",
      "choices": [
-      "Wait until a member brings up a bequest",
-      "Launch a legacy society with a respectful bulletin note inviting members to share if they have included the temple in their plans",
-      "Hire a planned giving officer before saying anything",
-      "Mail every member a sample will"
+      "Wait for members to raise bequests on their own, out of respect for the rabbi's concern that the topic is morbid",
+      "Start a legacy society and invite members who included the temple to let it know",
+      "Hire a planned giving officer first so no one discusses estates without expert training",
+      "Mail every member a sample will that shows how to name the temple as a beneficiary"
      ],
      "answer": 1,
      "why": "A gentle, recurring invitation and a legacy society honor members and encourage disclosure without pressure. Waiting for members to raise the subject feels respectful, but most people never volunteer it, and the congregation loses gifts it would never know about."
@@ -134,10 +134,10 @@
     {
      "q": "Elder James Whitaker, 74, asks the church's financial secretary how he can give from his IRA. What is the most helpful response?",
      "choices": [
-      "'You can make a qualified charitable distribution directly from your IRA to the church; it can count toward your required distributions. Please confirm the details with your advisor.'",
-      "'You can't give from an IRA to a church.'",
-      "'Withdraw the money and write a check; it works the same way.'",
-      "'Have your IRA send it to your donor-advised fund first.'"
+      "'A qualified charitable distribution can go straight from your IRA to the church and count toward your RMD; confirm with your advisor.'",
+      "'Unfortunately, retirement accounts can't be used to give to a church, so you would need to give from other savings.'",
+      "'Just withdraw the money and write the church a check; the tax result works out the same as giving from the IRA.'",
+      "'Have your IRA send it to your donor-advised fund first, and then you can recommend a grant to the church from there.'"
      ],
      "answer": 0,
      "why": "QCDs are available from age 70½ and can count toward required minimum distributions, with details confirmed by his advisor. Withdrawing and writing a check sounds equivalent, but the withdrawal is generally taxable income, and QCDs cannot go to donor-advised funds."
@@ -159,10 +159,10 @@
     {
      "q": "A landowner offers the Northwoods Conservancy 80 acres of land near a highway. Staff have not visited it. The donor wants to close by year-end. What should the conservancy's development director do?",
      "choices": [
-      "Accept it, since land is always valuable",
-      "Explain that the conservancy reviews land gifts for conservation value, hazards, and carrying costs before accepting, and begin that review promptly",
-      "Decline it because it is near a highway",
-      "Accept it and decide later what to do with it"
+      "Accept it before year-end as the donor wants, since land near a highway always holds its value",
+      "Explain that all land gifts get a review of conservation value, hazards, and costs, and start it promptly",
+      "Decline it right away, since land next to a highway rarely has conservation value worth the trust's time or money",
+      "Accept it to meet the donor's deadline and decide later whether to keep, sell, or protect it"
      ],
      "answer": 1,
      "why": "Due diligence is essential before accepting any land, and starting promptly respects the donor's timeline. Accepting it and deciding later is tempting to please the donor, but it can saddle the organization with environmental liabilities and carrying costs."
@@ -170,10 +170,10 @@
     {
      "q": "Farmer Luis Ortega asks land trust staff member Kara Hughes how much his conservation easement will save him in taxes. What should Kara say?",
      "choices": [
-      "Estimate the savings using the land's assessed value",
-      "Tell him the deduction equals the land's full value",
-      "Tell him easements rarely provide any tax benefit",
-      "Explain that the deduction is generally based on a qualified appraisal of the value reduction, and that his own tax advisor must determine what it means for him"
+      "Give him a rough estimate based on the land's assessed value so he can plan ahead",
+      "Tell him the deduction generally equals the full market value of the land he is protecting",
+      "Tell him that easements rarely bring meaningful tax benefits, so he should decide for conservation reasons",
+      "Explain that it rests on a qualified appraisal, and that his tax advisor must apply it"
      ],
      "answer": 3,
      "why": "Kara can describe the general principle, but the specific effect depends on an appraisal and Luis's situation. Giving a rough estimate seems helpful, but it can mislead and expose the land trust if the figure is wrong."
@@ -181,10 +181,10 @@
     {
      "q": "The Blue Ridge Land Trust is about to accept a conservation easement on a 200-acre forest. The donor family has not been asked for anything beyond the easement. What should the land protection director discuss?",
      "choices": [
-      "A stewardship contribution to fund annual monitoring and future enforcement of the easement",
-      "Nothing more, to avoid seeming greedy",
-      "A request that the family sell the land to the trust instead",
-      "A gala sponsorship"
+      "A stewardship contribution to fund yearly monitoring and future enforcement of the easement",
+      "Nothing beyond the easement itself, so the family does not feel the trust is being greedy",
+      "An offer to buy the land outright, so the trust has full control instead of an easement",
+      "A sponsorship of the trust's annual gala, to deepen the family's ties with other supporters"
      ],
      "answer": 0,
      "why": "An easement creates a permanent obligation, and a stewardship contribution funds it. Asking for nothing more feels gracious, but it leaves the trust carrying a forever obligation without resources to meet it."
@@ -206,10 +206,10 @@
     {
      "q": "Chapter director Wendy Larkin learns that the national office plans to solicit Frank Morales, a longtime chapter donor, for a major gift. Wendy has not been consulted. What should she do first?",
      "choices": [
-      "Call Frank first to secure his gift for the chapter",
-      "Contact the national gift officer to coordinate, referring to the affiliation agreement's major gift protocol",
-      "Complain to the national CEO",
-      "Do nothing, since national has the right to ask"
+      "Call Frank right away to secure his next gift for the chapter before national asks",
+      "Contact the national gift officer to coordinate under the affiliation agreement's protocol",
+      "Raise a formal complaint with the national CEO about being left out of the plan",
+      "Do nothing, since national has every right to ask any donor in the federation"
      ],
      "answer": 1,
      "why": "Coordinating with national using the agreed protocol protects the donor relationship. Calling Frank first is tempting to protect the chapter's interests, but it starts a race that confuses and irritates the donor."
@@ -217,10 +217,10 @@
     {
      "q": "A donor to the Mountain Valley chapter of a national health charity tells development manager Corey Banks that she received three appeals in one week from the chapter and national. What is the best response?",
      "choices": [
-      "Explain that the chapter and national are different organizations",
-      "Remove her from all national mailings without telling national",
-      "Apologize, coordinate with national to consolidate her communications, and confirm what she prefers",
-      "Suggest she give only to national"
+      "Explain that the chapter and national office are separate organizations with separate appeals",
+      "Quietly remove her from all national mailings without telling the national office",
+      "Apologize, work with national to consolidate her mail, and confirm what she prefers",
+      "Suggest she give only to national from now on so she receives fewer appeals overall"
      ],
      "answer": 2,
      "why": "Coordinating with national and respecting her preferences solves the problem. Explaining the organizational structure is accurate, but it shifts the burden onto the donor, who simply sees one organization asking too often."
@@ -228,10 +228,10 @@
     {
      "q": "A local donor gives 50,000 dollars to a national youth sports organization's national office, believing it will fund her town's league. The national office's gift agreement does not mention local use. What should have happened?",
      "choices": [
-      "The gift agreement should have specified the receiving entity and purpose, and staff should not have implied local use unless it was arranged",
-      "Nothing, since national can use gifts anywhere",
-      "The chapter should demand the funds",
-      "The donor should have read the website more carefully"
+      "The agreement should have named the recipient and purpose, with no implied local use",
+      "Nothing different, since the national office can legally use any gift it receives wherever it chooses",
+      "The local chapter should now demand that national transfer the full gift to the league",
+      "The donor should have read the website, which explains where national gifts are spent"
      ],
      "answer": 0,
      "why": "Clear agreements and honest conversations about where funds go prevent misunderstandings. Saying national can use gifts anywhere may be legally true, but it ignores the donor's understanding and damages trust in the whole federation."
@@ -253,10 +253,10 @@
     {
      "q": "Jasmine Cole is the first development hire at a small community garden network with no donor database and 300 past donors in spreadsheets. Her board chair wants her to plan a gala in her first month. What should Jasmine propose?",
      "choices": [
-      "Plan the gala as requested to build momentum",
-      "Apply for 30 grants first",
-      "Launch a capital campaign",
-      "Spend the first 90 days consolidating donor data, thanking top donors personally, and setting up acknowledgments, then evaluate whether an event fits"
+      "Plan the gala as requested, since an early event builds momentum and visibility with the board",
+      "Apply for 30 foundation grants first, since grants are faster than building individual giving",
+      "Launch a capital campaign so the board sees a bold, visible goal in her first few months",
+      "Spend 90 days consolidating data, thanking top donors, and setting up acknowledgments, then weigh an event"
      ],
      "answer": 3,
      "why": "Building the foundation first ensures every later effort, including any event, can capture and retain donors. Planning the gala is tempting because the board chair requested it, but without a database and stewardship process, the event will raise modest net revenue and lose the new contacts it creates."
@@ -264,10 +264,10 @@
     {
      "q": "Executive director Marco Silva calls a lapsed donor who used to give 1,000 dollars a year. She says she stopped because she was never thanked. What should Marco do?",
      "choices": [
-      "Apologize sincerely, thank her now, and fix the acknowledgment process so every gift is thanked promptly",
-      "Explain that the organization was short-staffed",
-      "Ask her for a renewed gift on the call",
-      "Send her a newsletter"
+      "Apologize, thank her now, and fix the process so every gift is thanked promptly",
+      "Explain that the office was short-staffed that year and that it was not personal",
+      "Ask her for a renewed gift on the call while she is engaged and talking with him",
+      "Send her the latest newsletter so she can see the impact of her past gifts"
      ],
      "answer": 0,
      "why": "A sincere apology and a fixed process address the real problem and may restore the relationship. Asking for a gift immediately is tempting, but it repeats the original mistake by putting the organization's needs ahead of the thanks she was owed."
@@ -275,10 +275,10 @@
     {
      "q": "At a small housing nonprofit, three of nine board members say they are uncomfortable asking for money. What should the development director do?",
      "choices": [
-      "Ask them to resign from the board",
-      "Excuse them from all fundraising",
-      "Offer each a specific role that fits their comfort, such as making a personal gift, introducing contacts, hosting, or making thank-you calls",
-      "Require them to make five asks each anyway"
+      "Ask them to resign so the board can recruit members who are willing to solicit",
+      "Excuse them from all fundraising so they can focus on governance and policy work",
+      "Offer each a fitting role, such as giving, introducing contacts, hosting, or thank-you calls",
+      "Require five asks each anyway, with solicitation training, since every board member must solicit"
      ],
      "answer": 2,
      "why": "Every board member can contribute to fundraising in a way that fits them. Excusing them entirely seems kind, but it removes valuable connections and makes fundraising the work of a few."
