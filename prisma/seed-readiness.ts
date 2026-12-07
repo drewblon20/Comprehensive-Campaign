@@ -5,8 +5,9 @@
 import { PrismaClient } from "@prisma/client";
 import { ensureAcademy, ACADEMY_SORT } from "../src/lib/academy";
 import { refreshMentions } from "../src/lib/reports";
+import { seedTraining, TRAINING_SLUG } from "./seed-training";
 
-const SAMPLE = ["riverside-demo", "lakeshore-state", "hollins-ridge", "mesa-verde-ccf"];
+const SAMPLE = ["riverside-demo", "lakeshore-state", "hollins-ridge", "mesa-verde-ccf", TRAINING_SLUG];
 
 function rng(seed: number) {
   let s = seed >>> 0;
@@ -18,13 +19,15 @@ const PERSONA = { name: "Practice donor", age: 64, location: "Sample", history: 
 export async function seedReadiness(db: PrismaClient) {
   const academy = await ensureAcademy();
   if (!academy) return;
+  await seedTraining(db);
   const modules = await db.course.findMany({ where: { orgId: academy, sort: { gte: ACADEMY_SORT } }, orderBy: { sort: "asc" }, include: { lessons: { orderBy: { sort: "asc" }, select: { id: true } } } });
   const lessons = modules.flatMap((m) => m.lessons.map((l) => l.id));
   for (const [n, slug] of SAMPLE.entries()) {
     const org = await db.organization.findUnique({ where: { slug }, include: { memberships: { where: { role: { in: ["OWNER", "ADMIN", "STAFF"] } }, orderBy: { createdAt: "asc" } } } });
     if (!org) continue;
+    const training = slug === TRAINING_SLUG;
     // A case for support and a Give button on the public page, if the organization has none.
-    if (!org.caseStatement) {
+    if (!training && !org.caseStatement) {
       await db.organization.update({
         where: { id: org.id },
         data: {
@@ -33,10 +36,10 @@ export async function seedReadiness(db: PrismaClient) {
         },
       });
     }
-    await seedPublicPage(db, org.id, slug, org.heroPhoto);
+    if (!training) await seedPublicPage(db, org.id, slug, org.heroPhoto);
     await seedProfiles(db, org.memberships.map((m) => m.userId), n);
     if (slug === "riverside-demo") await seedReports(db, org.id, org.memberships[0]?.userId ?? null);
-    await seedHistory(db, org.id, n);
+    if (!training) await seedHistory(db, org.id, n);
     if (await db.simSession.count({ where: { orgId: org.id, score: { not: null } } })) continue;
     const r = rng(n * 7919 + 3);
     const now = Date.now();

@@ -106,7 +106,7 @@ export async function signup(_: FormState, fd: FormData): Promise<FormState> {
     return { user, org };
   });
   await createSession(user.id, org.id);
-  redirect(`/agree?next=${encodeURIComponent("/settings?welcome=1")}`);
+  redirect(`/agree?next=${encodeURIComponent("/dashboard")}`);
 }
 
 export async function login(_: FormState, fd: FormData): Promise<FormState> {

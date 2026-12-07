@@ -138,7 +138,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
             <p className="kicker">Your week · <LocalTime iso={now.toISOString()} withTime={false} /></p>
             <h1>{greet}, {first}.</h1>
             {greet === "Welcome" && <p className="lede"><Link href="/learn/guide" className="btn sm hot">▶ New here? Watch the platform guide</Link></p>}
-            <p className="lede">{moves.length ? `Here ${moves.length === 1 ? "is the one thing" : `are the ${moves.length} things`} most worth your time this week, from your learning, your donors and your team.` : "You're all caught up. Pick something to learn or practice below."}</p>
+            <p className="lede">{moves.length ? `Here ${moves.length === 1 ? "is the one thing" : `are the ${moves.length} things`} most worth your time this week, from your learning${on("PIPELINE") ? ", your donors" : ""} and your team.` : "You're all caught up. Pick something to learn or practice below."}</p>
             <div className="momentum" aria-label="This week">
               <div><b>{lessonsWeek}</b><span>lessons this week</span></div>
               <div><b>{practiceWeek}</b><span>practice meetings</span></div>

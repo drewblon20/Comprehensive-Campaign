@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ensureOrgSlug } from "@/lib/slug";
 import { canManageTeam } from "@/lib/permissions";
@@ -14,7 +14,7 @@ import { CopyLink } from "./CopyLink";
 export const metadata = { title: "Public page" };
 
 export default async function Site() {
-  const s = await requireSession();
+  const s = await requireFeature("NEWS");
   const slug = await ensureOrgSlug(s.org.id);
   const base = process.env.APP_URL ?? "https://comprehensive-campaign.vercel.app";
   const url = `${base}/c/${slug}`;

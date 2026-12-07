@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { loadCampaign } from "@/lib/data";
 import { byPriority, bySource, giftBands, insights, pct, sum, totals } from "@/lib/campaign";
 import { formatDate, todayUTC } from "@/lib/dates";
@@ -9,7 +9,7 @@ import { canEditCampaignData } from "@/lib/permissions";
 export const metadata = { title: "Campaign progress" };
 
 export default async function CampaignProgress() {
-  const s = await requireSession();
+  const s = await requireFeature("PIPELINE");
   const c = await loadCampaign(s.org.id);
   const today = todayUTC();
   const t = totals(c.goal, c.startDate, c.endDate, today, c.gifts);

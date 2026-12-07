@@ -28,9 +28,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       tabs: tabs(
         on("PIPELINE") && { href: "/pipeline", label: seesAllProspects(s) ? "Pipeline" : "My prospects" },
         on("STRATEGIST") && staff && { href: "/strategy", label: "Research and strategy" },
-        staff && { href: "/campaign", label: "Campaign progress" },
-        staff && on("GIFTS") && { href: "/gifts", label: "Gifts" },
-        staff && { href: "/engage", label: "Ways to engage" },
+        on("PIPELINE") && staff && { href: "/campaign", label: "Campaign progress" },
+        on("PIPELINE") && staff && on("GIFTS") && { href: "/gifts", label: "Gifts" },
+        on("PIPELINE") && staff && { href: "/engage", label: "Ways to engage" },
       ),
     },
     {
@@ -58,11 +58,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         { href: "/team", label: "Your team" },
         { href: "/team/leaderboard", label: "Leaderboard" },
         lead && { href: "/team/readiness", label: "Readiness" },
-        lead && { href: "/team/results", label: "Results" },
+        lead && on("PIPELINE") && { href: "/team/results", label: "Results" },
         on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" },
       ),
     },
-    { label: "Campaign site", tabs: tabs({ href: "/site", label: "Public page" }, on("NEWS") && { href: "/news", label: "Stories" }) },
+    { label: "Campaign site", tabs: tabs(on("NEWS") && { href: "/site", label: "Public page" }, on("NEWS") && { href: "/news", label: "Stories" }) },
     { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }, { href: "/profile", label: "Your profile" }) },
   ].filter((x) => x.tabs.length);
   return (

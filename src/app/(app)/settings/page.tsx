@@ -17,6 +17,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   const s = await requireSession(canManageTeam);
   const { welcome } = await searchParams;
   const c = await loadCampaign(s.org.id);
+  const donors = s.org.features.includes("PIPELINE");
   const slug = await ensureOrgSlug(s.org.id);
   const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true, emailDomain: true, rosterPublic: true } });
   const base = (process.env.APP_URL ?? "").replace(/\/$/, "");
@@ -26,9 +27,11 @@ export default async function Settings({ searchParams }: { searchParams: Promise
       <div className="wrap narrow">
         <div className="vh">
           <div>
-            <h1>{welcome ? "Set up your campaign" : "Campaign settings"}</h1>
+            <h1>{!donors ? "Settings" : welcome ? "Set up your campaign" : "Campaign settings"}</h1>
             <p className="muted">
-              {welcome
+              {!donors
+                ? "Your organization's name, and who can see your team."
+                : welcome
                 ? "Your account is ready. Set your goal, dates and priorities. The gift range chart is built from your goal."
                 : "Changing the goal rebuilds the gift range chart. Clear a priority's name to remove it."}
             </p>
@@ -37,27 +40,41 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         <div className="panel">
           <ActionForm action={saveCampaign} submitLabel="Save settings" footer={welcome ? <a href="/dashboard">Go to overview</a> : undefined}>
             <Field name="orgName" label="Organization name" defaultValue={s.org.name} wide required />
-            <Field name="name" label="Campaign name" defaultValue={c.name} wide required />
-            <Field name="goal" label="Overall goal ($)" type="number" defaultValue={c.goal} required />
-            <span />
-            <Field name="start" label="Start date" type="date" defaultValue={toDateInput(c.startDate)} required />
-            <Field name="end" label="End date" type="date" defaultValue={toDateInput(c.endDate)} required />
-            <fieldset>
-              <legend>Priorities</legend>
-              <p className="muted small" style={{ marginBottom: 10 }}>What the campaign funds, each with its own goal. Use the blank rows to add more.</p>
-              {rows.map((r, i) => (
-                <div className="prow" key={r.id || `new${i}`}>
-                  <input type="hidden" name="pid" value={r.id} />
-                  <input name="pname" defaultValue={r.name} placeholder="Priority name" aria-label={`Priority ${i + 1} name`} />
-                  <input name="pgoal" defaultValue={r.goal} placeholder="Goal ($)" inputMode="decimal" aria-label={`Priority ${i + 1} goal`} />
-                </div>
-              ))}
-            </fieldset>
+            {donors ? (
+              <>
+              <Field name="name" label="Campaign name" defaultValue={c.name} wide required />
+              <Field name="goal" label="Overall goal ($)" type="number" defaultValue={c.goal} required />
+              <span />
+              <Field name="start" label="Start date" type="date" defaultValue={toDateInput(c.startDate)} required />
+              <Field name="end" label="End date" type="date" defaultValue={toDateInput(c.endDate)} required />
+              <fieldset>
+                <legend>Priorities</legend>
+                <p className="muted small" style={{ marginBottom: 10 }}>What the campaign funds, each with its own goal. Use the blank rows to add more.</p>
+                {rows.map((r, i) => (
+                  <div className="prow" key={r.id || `new${i}`}>
+                    <input type="hidden" name="pid" value={r.id} />
+                    <input name="pname" defaultValue={r.name} placeholder="Priority name" aria-label={`Priority ${i + 1} name`} />
+                    <input name="pgoal" defaultValue={r.goal} placeholder="Goal ($)" inputMode="decimal" aria-label={`Priority ${i + 1} goal`} />
+                  </div>
+                ))}
+              </fieldset>
+              </>
+            ) : (
+              <>
+                {/* Training package: no campaign to set up, so the campaign fields stay as they are. */}
+                <input type="hidden" name="name" value={c.name} />
+                <input type="hidden" name="goal" value={c.goal} />
+                <input type="hidden" name="start" value={toDateInput(c.startDate)} />
+                <input type="hidden" name="end" value={toDateInput(c.endDate)} />
+              </>
+            )}
           </ActionForm>
         </div>
-        <div className="panel" style={{ marginTop: 20 }}>
-          <div className="ph"><h2>Public campaign page</h2><Link href="/site">Manage it under Campaign site →</Link></div>
-        </div>
+        {s.org.features.includes("NEWS") && (
+          <div className="panel" style={{ marginTop: 20 }}>
+            <div className="ph"><h2>Public campaign page</h2><Link href="/site">Manage it under Campaign site →</Link></div>
+          </div>
+        )}
         <div className="panel" style={{ marginTop: 20 }}>
           <div className="ph"><h2>Your data</h2><Link href="/settings/data">Download it and see who accessed research →</Link></div>
         </div>

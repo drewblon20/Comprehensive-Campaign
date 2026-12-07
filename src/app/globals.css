@@ -961,3 +961,8 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .paths span { display: flex; flex-wrap: wrap; gap: 6px; }
 .paths .chip { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 99px; padding: 3px 10px; font: inherit; font-size: 13px; cursor: pointer; }
 .paths .chip:hover { border-color: var(--gold); }
+
+/* Package switcher in CC Admin */
+.pkgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.pkg { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--line, #d9dee8); border-radius: 12px; background: #fff; align-items: flex-start; }
+.pkg.on { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }

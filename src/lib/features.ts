@@ -24,3 +24,24 @@ export function orgFeatures(org: { isPlatform: boolean; features: string[] }): F
   if (org.isPlatform) return [...FEATURE_KEYS];
   return org.features.filter((f): f is Feature => (FEATURE_KEYS as string[]).includes(f));
 }
+
+/**
+ * Packages super admins can apply in one click.
+ * Training is the base: learning, practice, network, live sessions and the team view.
+ * Full adds the donor side (pipeline, gifts, research, the public campaign page).
+ */
+export const PACKAGES = {
+  TRAINING: { label: "Training", hint: "Your week, Learn, Network, Live and meetings, Team and Settings. No donor data.", features: ["ACADEMY", "SIMULATOR", "TRAINING", "LIVE", "COMMUNITY", "LEADERSHIP"] },
+  FULL: { label: "Training + donors", hint: "Everything in Training plus the pipeline, gifts, research and strategy, and the public campaign page.", features: ["ACADEMY", "SIMULATOR", "TRAINING", "LIVE", "COMMUNITY", "LEADERSHIP", "PIPELINE", "GIFTS", "STRATEGIST", "NEWS", "JOBS"] },
+} as const satisfies Record<string, { label: string; hint: string; features: readonly Feature[] }>;
+export type PackageKey = keyof typeof PACKAGES;
+
+/** Which package an organization's features match, if any. */
+export function packageOf(features: readonly string[]): PackageKey | null {
+  const has = new Set(features);
+  for (const k of Object.keys(PACKAGES) as PackageKey[]) {
+    const want = PACKAGES[k].features as readonly string[];
+    if (want.every((f) => has.has(f)) && [...has].every((f) => want.includes(f) || f === "PODCAST" || f === "SIMULATOR_VIDEO")) return k;
+  }
+  return null;
+}

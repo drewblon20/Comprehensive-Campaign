@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { requireSession } from "@/lib/auth";
+import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canManageTeam, canSeeTeamActivity } from "@/lib/permissions";
 import { teamReadiness } from "@/lib/readiness-data";
@@ -14,7 +14,7 @@ const BANDS = ["Ready", "Building", "Getting started"];
 const one = (n: number) => (n >= 10 ? Math.round(n).toString() : n.toFixed(1).replace(/\.0$/, ""));
 
 export default async function Results({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
-  const s = await requireSession();
+  const s = await requireFeature("PIPELINE");
   if (!(canManageTeam(s.role) || canSeeTeamActivity(s))) redirect("/team");
   const sp = await searchParams;
   const days = WINDOWS.find(([d]) => String(d) === sp.days)?.[0] ?? 90;

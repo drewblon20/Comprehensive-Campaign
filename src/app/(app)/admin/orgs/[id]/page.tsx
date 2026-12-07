@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireSuperAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { FEATURES, orgFeatures } from "@/lib/features";
+import { FEATURES, PACKAGES, packageOf, orgFeatures, type PackageKey } from "@/lib/features";
 import { ROLE_LABEL } from "@/lib/format";
 import { isStaff } from "@/lib/permissions";
 import { TIER_OPTS, tierName } from "@/lib/hierarchy";
@@ -10,7 +10,7 @@ import { TEAMS } from "@/lib/permissions";
 import { Field } from "@/components/Field";
 import { duration } from "@/lib/usage";
 import { secondsByDay, secondsBySection, secondsByUser } from "@/lib/usage-data";
-import { adminAddPerson, adminRemovePerson, adminRevokeInvite, adminUpdatePerson, decidePodcast, deleteOrg, setCohortOrg, setFeatures, setSuspended } from "../../../../admin-actions";
+import { adminAddPerson, adminRemovePerson, adminRevokeInvite, adminUpdatePerson, decidePodcast, deleteOrg, setCohortOrg, setFeatures, setPackage, setSuspended } from "../../../../admin-actions";
 import { ActionForm } from "@/components/ActionForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { DayBars, SectionBars } from "@/components/UsageCharts";
@@ -79,6 +79,22 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
           {org.isPlatform ? (
             <p className="muted">The Comprehensive Campaign&rsquo;s own organization always has every feature.</p>
           ) : (
+            <>
+            <div className="pkgs" role="group" aria-label="Package">
+              {(Object.keys(PACKAGES) as PackageKey[]).map((k) => {
+                const cur = packageOf(org.features) === k;
+                return (
+                  <form key={k} action={setPackage} className={`pkg${cur ? " on" : ""}`}>
+                    <input type="hidden" name="id" value={org.id} />
+                    <input type="hidden" name="pkg" value={k} />
+                    <b>{PACKAGES[k].label}{cur ? " · current" : ""}</b>
+                    <span className="small muted">{PACKAGES[k].hint}</span>
+                    {!cur && <button className="btn sm">Switch to {PACKAGES[k].label}</button>}
+                  </form>
+                );
+              })}
+            </div>
+            <p className="small muted" style={{ margin: "10px 0 6px" }}>Or turn individual features on and off:</p>
             <ActionForm action={setFeatures} submitLabel="Save features" className="form one">
               <input type="hidden" name="id" value={org.id} />
               <label className="field" htmlFor="f_plan" style={{ maxWidth: 260 }}>
@@ -94,6 +110,7 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
                 ))}
               </div>
             </ActionForm>
+            </>
           )}
         </section>
 

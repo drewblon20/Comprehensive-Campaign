@@ -129,7 +129,7 @@ model Organization {
   /// events are shown to every subscriber.
   isPlatform         Boolean             @default(false)
   /// Features this organization can use; set by CC super admins.
-  features           String[]            @default(["PIPELINE", "GIFTS", "LIVE", "ACADEMY", "TRAINING", "NEWS", "COMMUNITY", "LEADERSHIP", "JOBS"])
+  features           String[]            @default(["ACADEMY", "SIMULATOR", "TRAINING", "LIVE", "COMMUNITY", "LEADERSHIP"])
   rosterPublic       Boolean             @default(false)
   /// Work email domain(s) for invites, comma-separated, e.g. "riverside.org"
   emailDomain        String              @default("")

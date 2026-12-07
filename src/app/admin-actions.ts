@@ -6,7 +6,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { newToken, requireSuperAdmin, sha256 } from "@/lib/auth";
 import { tierLevel } from "@/lib/hierarchy";
-import { FEATURE_KEYS } from "@/lib/features";
+import { FEATURE_KEYS, PACKAGES, type PackageKey } from "@/lib/features";
 import { setPausedFeatures } from "@/lib/settings";
 import { slugify } from "@/lib/slug";
 import type { FormState } from "./actions";
@@ -31,6 +31,18 @@ export async function setFeatures(_: FormState, fd: FormData): Promise<FormState
   });
   refresh();
   return { ok: "Saved. Changes apply on their next page view." };
+}
+
+/** Applies a package in one click. Extras such as an approved podcast or video donor are kept. */
+export async function setPackage(fd: FormData): Promise<void> {
+  await requireSuperAdmin();
+  const key = String(fd.get("pkg")) as PackageKey;
+  if (!(key in PACKAGES)) return;
+  const org = await db.organization.findUnique({ where: { id: id(fd) } });
+  if (!org) return;
+  const keep = org.features.filter((f) => f === "PODCAST" || f === "SIMULATOR_VIDEO");
+  await db.organization.update({ where: { id: org.id }, data: { features: Array.from(new Set([...PACKAGES[key].features, ...keep])) } });
+  refresh();
 }
 
 /** Pauses sections for every organization. Their data is kept. */
