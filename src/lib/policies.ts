@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "./db";
 
-/** Bump when a policy changes materially: everyone is asked to agree again. */
+/** Recorded with each acceptance. People agree once, the first time they ever sign in; later versions don't ask again. */
 export const POLICY_VERSION = "2026-12-12";
 
 export const USER_POLICIES = [
@@ -19,7 +19,7 @@ export type PolicyDoc = (typeof USER_POLICIES)[number]["doc"] | (typeof ORG_POLI
 
 /** Policies this person still has to agree to (owners also accept the DPA for their organization). */
 export async function missingPolicies(userId: string, orgId: string, isOwner: boolean) {
-  const rows = await db.policyAcceptance.findMany({ where: { version: POLICY_VERSION, OR: [{ userId }, { orgId, doc: "DPA" }] }, select: { doc: true, userId: true, orgId: true } });
+  const rows = await db.policyAcceptance.findMany({ where: { OR: [{ userId }, { orgId, doc: "DPA" }] }, select: { doc: true, userId: true, orgId: true } });
   const mine = new Set(rows.filter((r) => r.userId === userId && r.doc !== "DPA").map((r) => r.doc));
   const orgDpa = rows.some((r) => r.doc === "DPA" && r.orgId === orgId);
   const user = USER_POLICIES.filter((p) => !mine.has(p.doc));

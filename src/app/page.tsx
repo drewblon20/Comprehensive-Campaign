@@ -91,7 +91,7 @@ export default async function Home() {
         <section className="band" id="tour" aria-labelledby="tourh">
           <div className="wrap">
             <h2 id="tourh" className="sechead">See it in action</h2>
-            <p className="muted landsub">One minute through a gift officer&rsquo;s week: what to do next, a donor&rsquo;s whole story on one timeline, the connections hidden in other donors&rsquo; contact reports, practice before the ask, and the campaign page donors see.</p>
+            <p className="muted landsub">Want the full picture? <Link href="/guide">Watch the complete guide</Link>, chapter by chapter. Or take the one-minute version here: one minute through a gift officer&rsquo;s week: what to do next, a donor&rsquo;s whole story on one timeline, the connections hidden in other donors&rsquo; contact reports, practice before the ask, and the campaign page donors see.</p>
             <div className="tourframe">
               <video controls preload="none" poster="/video/tour-poster.jpg" playsInline>
                 <source src="/video/tour.mp4" type="video/mp4" />

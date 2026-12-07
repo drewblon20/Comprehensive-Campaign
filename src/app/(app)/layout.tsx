@@ -43,6 +43,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         { href: "/learn/videos", label: "Videos" },
         { href: "/podcast", label: "Podcast" },
         on("TRAINING") && { href: "/training", label: "Our courses" },
+        { href: "/learn/guide", label: "Platform guide" },
       ),
     },
     {

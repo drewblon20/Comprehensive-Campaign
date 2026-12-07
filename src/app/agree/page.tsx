@@ -15,7 +15,7 @@ export default async function Agree({ searchParams }: { searchParams: Promise<{ 
   const next = safeNext((await searchParams).next);
   if (!user.length && !org.length) redirect(next);
   return (
-    <AuthShell title="Before you continue" intro="Please open and read each policy, then tick to agree. We keep a record of what you agreed to and when. You'll be asked again only if a policy changes.">
+    <AuthShell title="Welcome" intro="One step before you start: open and read each policy, then tick to agree. You only do this once.">
       <ActionForm action={agreeToPolicies} submitLabel="I agree, continue" className="form one agree">
         <input type="hidden" name="next" value={next} />
         {user.length > 0 && <h2 className="sech">For you</h2>}

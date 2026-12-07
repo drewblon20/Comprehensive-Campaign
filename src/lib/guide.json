@@ -1,0 +1,228 @@
+{
+  "title": "The complete guide to The Comprehensive Campaign",
+  "chapters": [
+    {
+      "id": "welcome",
+      "title": "Welcome, and how the platform is organized",
+      "shots": [
+        { "path": "/dashboard", "say": [
+          "Welcome to The Comprehensive Campaign. In the next fifteen minutes we'll walk through every part of the platform, when to use each one, and how to get the most from it depending on your role.",
+          "Everything is organized around one idea: a fundraiser who is ready for the conversation raises more. So the platform puts three things side by side. Your donors. Your learning and practice. And your team's progress toward the campaign goal.",
+          "Across the top you'll see eight areas. Your week is home. Donors holds your pipeline, research and strategy. Learn is the Academy, the donor simulator and the reference guides. Network connects you with fundraisers at other organizations. Live and meetings is the calendar and one-to-one conversations. Team, Campaign site and Settings round it out.",
+          "You don't need to learn all of it on day one. Most people start with Your week, add their prospects, and come back to the rest as they need it."
+        ] }
+      ]
+    },
+    {
+      "id": "week",
+      "title": "Your week: where every session should start",
+      "shots": [
+        { "path": "/dashboard", "say": [
+          "Your week is the page you'll open most. It reads everything the platform knows about you, your donors and your assignments, and turns it into a short list of the moves most worth your time this week.",
+          "Each move tells you why it matters and gives you one button to act. A donor who is ready for an ask gets a Rehearse button. A lesson your manager assigned gets a Start button. A colleague who is overdue on training shows up for managers with a Review button."
+        ] },
+        { "path": "/dashboard", "scroll": 420, "say": [
+          "On the right, the campaign pulse shows how much has been committed against the goal and how much time has passed, so you always know whether the campaign is ahead or behind.",
+          "Below that, Ten minutes free gives you small, useful things to do between meetings: a scenario to answer, a short lesson, a practice meeting. The readiness score at the top combines your learning, your knowledge checks and your practice scores. It rises as you work, and your manager sees the same number.",
+          "Best use: open Your week on Monday morning, do the top three moves, and come back on Thursday to clear what's left."
+        ] }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "title": "Donors: the pipeline and each donor's timeline",
+      "shots": [
+        { "path": "/pipeline", "say": [
+          "The pipeline lists every prospect by stage: identified, cultivating, ready to ask, asked and closed. Each row has three buttons. Prepare opens the meeting plan and practice. Research opens the capacity research. Open takes you to the donor's page.",
+          "Moving a prospect from one stage to the next is credited to you, and those moves feed the team's results and leaderboard."
+        ] },
+        { "path": "donor:Hector Ashford", "say": [
+          "Here is one donor's page. At the top: who they are, where they live, their capacity, their affinity score and the stage. On the right, the next step, written from the last contact report, so anyone picking up this relationship knows exactly what's next.",
+          "The heart of the page is the timeline. Every visit, call and email. Every gift. Every research update. Every practice meeting you ran before seeing them. And every change of stage. All in one place, newest first.",
+          "The filters across the top let you narrow it. Reports only, gifts only, practice only, research, mentions or stage changes. It's the fastest way to brief yourself five minutes before a visit."
+        ] },
+        { "path": "donor:Hector Ashford", "scroll": 650, "say": [
+          "Scroll down and you'll see the history that came in from the CRM: visits with the solicitor's name, the next step they recorded, and each gift with its fund. Nothing had to be retyped."
+        ] }
+      ]
+    },
+    {
+      "id": "connections",
+      "title": "Contact reports and hidden connections",
+      "shots": [
+        { "path": "donor:Hector Ashford", "sel": ".pals", "say": [
+          "This is one of the most powerful parts of the platform. People around Hector is built from every contact report in your organization, not just Hector's own.",
+          "When a gift officer writes that Hector said the Chen family got him into scholarship giving, the Chens are linked to Hector. And when a colleague's report on Ada Underwood mentions talking with Hector at a reception, that report now shows up on Hector's timeline too, even though no one ever wrote it on his record.",
+          "The platform only links a name when it's sure. A full name always counts. A last name on its own counts only when exactly one person in your pipeline has it, so a common surname never creates a false connection."
+        ] },
+        { "path": "donor:Hector Ashford", "sel": "summary", "say": [
+          "To add a contact report, click Add a contact report. Choose what happened, write what you learned, and add the next step. Name anyone who came up. If they're in your pipeline, they'll be connected automatically.",
+          "Best use: write the report the same day, keep it to what you learned and what happens next, and always name the people around the donor. Spouses, advisors, friends and colleagues. Those names are how the next gift officer finds the next donor."
+        ] }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research and strategy: import, score and plan",
+      "shots": [
+        { "path": "/strategy", "say": [
+          "Research and strategy is where you decide who to ask. It starts with your data. Under Import, choose your CRM, pick a file and click Import. The platform reads the column headings and works out whether the file is your constituents, your gifts, your actions or contact reports, or your relationships.",
+          "If you use Raiser's Edge, export those four files and import them in that order. Sample files for six sample organizations are linked on this page, so you can try it before touching your own data."
+        ] },
+        { "path": "/strategy", "scroll": 360, "say": [
+          "Every prospect is then scored for capacity and affinity and sorted into segments: ready to ask, cultivate, loyal and annual. Research next lists the people with the highest capacity and no research yet. Those are the best places to spend a research hour.",
+          "The campaign strategy brief reads the whole pipeline and writes a plan: the top priorities, who should ask whom and for how much, the risks, and what to do in the next thirty days."
+        ] },
+        { "path": "donor-research:Beatrice Lowell", "fallback": "/strategy", "say": [
+          "On a prospect's research page you record public signals: real estate, business, stock holdings and public gifts to other organizations, each with its source. The platform turns those into a capacity rating with a confidence level, and suggests the next step.",
+          "Keep it ethical. Use only public, professional sources, never sensitive personal information, and record where every fact came from."
+        ] }
+      ]
+    },
+    {
+      "id": "engage",
+      "title": "Ways to engage: the right invitation for each donor",
+      "shots": [
+        { "path": "/engage", "say": [
+          "Not every next step is an ask. Ways to engage lists what's happening across your organization: tours, trips, events, volunteer days, class visits and committees. For each one, the platform suggests the donors who fit best and tells you why.",
+          "A donor interested in food security who lives in Riverside is a natural for the Saturday pantry morning. An alum who founded a tech company is the right host for a business-student trip to San Francisco."
+        ] },
+        { "path": "/engage", "scroll": 300, "say": [
+          "To add an opportunity, give it a name, a kind, a date and a place, and list who it suits in a few comma-separated words. The matches update straight away, and the best fits also appear on each donor's own page.",
+          "Best use: ask program staff, deans and event planners to send you what's coming up each month, add it here, and use the matches as your invitation list."
+        ] }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Prepare and practice before every important meeting",
+      "shots": [
+        { "path": "donor-rehearse:Thomas Achebe", "say": [
+          "Before an important meeting, click Prepare. You'll see what you know about the donor, the gift you're planning to ask for, and the ask written in one clear sentence.",
+          "Below that is What to say differently, built from your own practice meetings. Keep saying lists what's working. Stop saying quotes the lines that weakened your ask, like hedging on the amount. Try saying gives you a stronger line to use instead."
+        ] },
+        { "path": "/simulator", "say": [
+          "The donor simulator is a safe place to rehearse. You build a practice donor, or start from one of your real prospects, choose the purpose of the meeting, and talk it through. The donor reacts the way real people do: warm, busy, skeptical or ready.",
+          "When you finish, you get a scored debrief on seven skills: rapport, discovery questions, listening, connecting to impact, handling objections, achieving the purpose and a clear next step. Your skill bars show where you're strong and where to work."
+        ] },
+        { "path": "/simulator/drill", "say": [
+          "When one skill lags, use a two-minute drill. You get one moment from a real meeting, for example a donor saying they want to think about it and talk to their spouse. You write what you'd say, and you get a score, notes and a stronger line.",
+          "Best use: one full practice meeting before every ask, and a drill or two each week on your weakest skill."
+        ] }
+      ]
+    },
+    {
+      "id": "learn",
+      "title": "Learn: the Academy, intros, listening and guides",
+      "shots": [
+        { "path": "/learn", "say": [
+          "The CC Academy is a complete fundraising program: thirty-one modules and one hundred eighty-six lessons, from why people give to leading a campaign. Each lesson takes about eight minutes and ends with a three-question knowledge check built on real situations.",
+          "Every module starts with a short narrated introduction. Click Module intro video to see what the module covers before you begin."
+        ] },
+        { "path": "/learn/intro/3", "say": [
+          "The intro plays as a narrated slide video with captions. You can pause, go back, or read the full script underneath."
+        ] },
+        { "path": "lesson:first", "say": [
+          "Inside a lesson, the Listen button reads it aloud, so you can learn on a walk or in the car. You can change the speed. When you're done, take the knowledge check. Your best score counts toward your readiness."
+        ] },
+        { "path": "/learn/scenarios", "say": [
+          "Scenarios are short real-world situations with a best answer and an explanation. Giving vehicles explains each way to give, from gifts of stock and donor-advised funds to charitable gift annuities and trusts, in plain language you can use with donors.",
+          "Best use for new fundraisers: one lesson a day for the first ninety days. For experienced fundraisers: the modules your manager assigns, plus the vehicles guide before any complex gift conversation."
+        ] }
+      ]
+    },
+    {
+      "id": "network",
+      "title": "Network, live sessions and conversations",
+      "shots": [
+        { "path": "/feed", "say": [
+          "Network brings the sector to you. News gathers philanthropy news from trusted sources, filtered to what matters for advancement. Discussions is where fundraisers from different organizations trade ideas, with a daily question to get things started. People is a directory of professionals who have made their profiles visible."
+        ] },
+        { "path": "/live", "say": [
+          "Live and meetings has the calendar of live trainings and leadership briefings. Register with one click and you'll get the link and a reminder."
+        ] },
+        { "path": "/meet", "say": [
+          "Conversations lets you ask an experienced professional at another organization for a short video call, or offer your own expertise. Use the filters to find the right person by location, type of nonprofit, area of advancement and level. For example, a planned giving director at a hospital in your own state.",
+          "Some conversations are marked open to everyone, so anyone on the platform can join and listen. Best use: one conversation a month with someone two levels above you, outside your own organization."
+        ] }
+      ]
+    },
+    {
+      "id": "team",
+      "title": "Team: people, readiness, results and the leaderboard",
+      "shots": [
+        { "path": "/team", "say": [
+          "The Team page shows your organization as an org chart. Click anyone to see their role, who they report to, their direct reports, their specialties and their Academy progress. Admins invite new people here and set each person's level and access."
+        ] },
+        { "path": "/team/readiness", "say": [
+          "Readiness shows each person's learning, knowledge-check accuracy and practice over time, so a manager can see who is ready for a campaign push and who needs support. Assign a module to the whole team or one person, with a due date, and it appears on their week."
+        ] },
+        { "path": "/team/results", "say": [
+          "Results answers the question every leader asks: does training show up in the work? It compares prospects moved forward, asks made and gifts closed with each person's readiness."
+        ] },
+        { "path": "/team/leaderboard", "say": [
+          "The leaderboard gives friendly credit for the work that moves a campaign: moving prospects forward, making asks, closing gifts, writing contact reports, practicing and learning. Gift size never counts, so an annual giving officer competes on equal terms with a principal gifts officer.",
+          "Best use for managers: look at readiness and results once a month, celebrate the leaderboard in team meetings, and assign one module ahead of each campaign phase."
+        ] }
+      ]
+    },
+    {
+      "id": "campaign",
+      "title": "The campaign, gifts and your public page",
+      "shots": [
+        { "path": "/campaign", "say": [
+          "Campaign progress shows committed dollars against the goal and the time elapsed. What the campaign still needs turns the gift range chart into plain language: how many more gifts you need at each level, and whether your pool of prospects is deep enough. A healthy pool is about three prospects for every gift you need."
+        ] },
+        { "path": "/campaign", "scroll": 520, "say": [
+          "The gift range chart itself is built from your goal, and fills in as gifts arrive. Below it you'll see progress by priority and by source. Gifts are recorded under Gifts, or imported from your CRM."
+        ] },
+        { "path": "/site", "say": [
+          "Your public campaign page is what donors see. It shows a thermometer of progress, a gift pyramid with how many gifts are committed at each level, never who gave them, impact stories, ways to give and your Give button.",
+          "Page health tells you what's missing. Choose a photo for the top, add up to three short impact stories, and write your case for support. Then share the link in every email signature and thank-you letter."
+        ] },
+        { "path": "/c/riverside-demo", "scroll": 900, "say": [
+          "Here's how it looks to a donor. Real faces and real stories, the progress they're part of, and a clear way to give."
+        ] }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings, your profile and your data",
+      "shots": [
+        { "path": "/profile", "say": [
+          "Your profile is how colleagues and peers find you. Add your title, location, education, specialties, languages and career highlights, and say whether you're open to mentoring or conversations. In the email section, choose which notifications you want: the weekly digest, new assignments, mentions and meeting reminders.",
+          "Settings holds your campaign's goal, dates and priorities. Your data belongs to your organization. It's used only to run the platform for you, and the policies you agreed to on your first sign-in are always linked at the bottom of every page."
+        ] }
+      ]
+    },
+    {
+      "id": "personas",
+      "title": "Getting the most from it, by role",
+      "shots": [
+        { "path": "/dashboard", "say": [
+          "Let's finish with how different people get the most from the platform.",
+          "If you're a new gift officer, start with the Academy: one lesson a day. Import or add your portfolio, and practice every discovery visit in the simulator before you go. Write a contact report after every meeting. In ninety days you'll have the knowledge, the habits and a readiness score to prove it.",
+          "If you're an experienced major or principal gifts officer, live in the donor timeline and People around. Use Prepare and a full practice meeting before every significant ask, and use Ways to engage to keep your top donors close between asks."
+        ] },
+        { "path": "/team/readiness", "say": [
+          "If you lead a team, your pages are Readiness, Results and the leaderboard. Assign modules before each campaign phase, review practice scores before big asks, and use the strategy brief to align the team on the top priorities.",
+          "If you're in prospect research or advancement services, own the import and the research queue. Research the top of Research next each week, keep sources on every fact, and watch for new connections after each import."
+        ] },
+        { "path": "/learn", "say": [
+          "If you're a one-person shop, Your week is your manager. Do its top moves, use the Academy as your professional development, and use Conversations to find mentors at larger organizations.",
+          "And if you're a board member or volunteer, you join free. Learn the basics in the first two modules, practice an introduction in the simulator, and use the public campaign page when you talk with friends about the campaign."
+        ] }
+      ]
+    },
+    {
+      "id": "rhythm",
+      "title": "A weekly rhythm that works",
+      "shots": [
+        { "path": "/dashboard", "say": [
+          "Here's a simple weekly rhythm. Monday: open Your week and do the top three moves. Before every meeting: Prepare, and practice if it matters. After every meeting: a contact report, the same day, naming the people around the donor. Once a week: one lesson, one drill and one invitation from Ways to engage. Once a month: a conversation with a peer, and for managers, a look at readiness and results.",
+          "That's The Comprehensive Campaign. Everything you need to be ready for the big ask, and a team that can see it. Thank you for watching, and good luck with your campaign."
+        ] }
+      ]
+    }
+  ]
+}

@@ -123,7 +123,9 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const contactsWeek = mine.filter((p) => p.lastContact && p.lastContact >= new Date(today.getTime() - 7 * DAY)).length;
   const t = totals(c.goal, c.startDate, c.endDate, today, c.gifts);
   const first = s.user.name.replace(/^(Dr\.|Mr\.|Ms\.|Mrs\.)\s+/, "").split(" ")[0];
-  const greet = now.getUTCHours() < 16 ? "Good morning" : now.getUTCHours() < 22 ? "Good afternoon" : "Good evening";
+  // "Welcome" on the first day, "Welcome back" after. No time-of-day greeting: we don't know their clock.
+  const joined = (await db.user.findUnique({ where: { id: s.user.id }, select: { createdAt: true } }))?.createdAt ?? now;
+  const greet = now.getTime() - joined.getTime() < DAY ? "Welcome" : "Welcome back";
 
   return (
     <>
@@ -135,6 +137,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           <div>
             <p className="kicker">Your week · <LocalTime iso={now.toISOString()} withTime={false} /></p>
             <h1>{greet}, {first}.</h1>
+            {greet === "Welcome" && <p className="lede"><Link href="/learn/guide" className="btn sm hot">▶ New here? Watch the platform guide</Link></p>}
             <p className="lede">{moves.length ? `Here ${moves.length === 1 ? "is the one thing" : `are the ${moves.length} things`} most worth your time this week, from your learning, your donors and your team.` : "You're all caught up. Pick something to learn or practice below."}</p>
             <div className="momentum" aria-label="This week">
               <div><b>{lessonsWeek}</b><span>lessons this week</span></div>
