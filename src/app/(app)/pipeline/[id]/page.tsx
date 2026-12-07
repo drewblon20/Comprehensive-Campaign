@@ -10,6 +10,8 @@ import { cleanGifts, cleanSources, rate } from "@/lib/research";
 import { fit, type Opp } from "@/lib/engage";
 import { aiEnabled } from "@/lib/ai";
 import { ActionForm } from "@/components/ActionForm";
+import { EvaluationView } from "@/components/Evaluation";
+import { evaluate, toEvaluable } from "@/lib/evaluate";
 import { Field } from "@/components/Field";
 import { deleteReport, saveReport, suggestWays } from "@/app/report-actions";
 
@@ -140,6 +142,11 @@ export default async function ProspectPage({ params, searchParams }: { params: P
               <b className="eyebrow">Next step</b>
               <p>{next}</p>
               <Link href={`/pipeline/${p.id}/rehearse`}>Prepare →</Link>
+            </section>
+
+            <section className="panel" id="evaluation" aria-labelledby="evh">
+              <div className="vh"><h2 id="evh">Evaluation</h2><Link href="/evaluate" className="small">All donors →</Link></div>
+              <EvaluationView e={evaluate(toEvaluable(p))} compact />
             </section>
 
             <section className="panel" aria-labelledby="pa">
