@@ -1,5 +1,5 @@
 {
- "total": 1047,
+ "total": 1064,
  "chapters": [
   {
    "id": "welcome",
@@ -7,55 +7,55 @@
   },
   {
    "id": "week",
-   "start": 66.6
+   "start": 67.8
   },
   {
    "id": "pipeline",
-   "start": 144.4
+   "start": 145.6
   },
   {
    "id": "connections",
-   "start": 231.1
+   "start": 235.7
   },
   {
    "id": "research",
-   "start": 312.1
+   "start": 316.9
   },
   {
    "id": "engage",
-   "start": 403.9
+   "start": 411.0
   },
   {
    "id": "practice",
-   "start": 464.2
+   "start": 472.1
   },
   {
    "id": "learn",
-   "start": 556.5
+   "start": 566.1
   },
   {
    "id": "network",
-   "start": 636.8
+   "start": 647.6
   },
   {
    "id": "team",
-   "start": 702.4
+   "start": 714.1
   },
   {
    "id": "campaign",
-   "start": 780.1
+   "start": 793.9
   },
   {
    "id": "settings",
-   "start": 859.5
+   "start": 873.3
   },
   {
    "id": "personas",
-   "start": 897.8
+   "start": 914.2
   },
   {
    "id": "rhythm",
-   "start": 1000.5
+   "start": 1017.3
   }
  ],
  "cues": [
@@ -76,652 +76,652 @@
   },
   {
    "start": 28.46,
-   "end": 34.06,
+   "end": 34.59,
    "text": "Your donors. Your learning and practice. And your team's progress toward the campaign goal."
   },
   {
-   "start": 34.06,
-   "end": 41.15,
+   "start": 34.59,
+   "end": 41.68,
    "text": "Across the top you'll see eight areas. Your week is home. Donors holds your pipeline, research and strategy."
   },
   {
-   "start": 41.15,
-   "end": 48.46,
+   "start": 41.68,
+   "end": 49.12,
    "text": "Learn is the Academy, the donor simulator and the reference guides. Network connects you with fundraisers at other organizations."
   },
   {
-   "start": 48.46,
-   "end": 55.01,
+   "start": 49.12,
+   "end": 56.24,
    "text": "Live and meetings is the calendar and one-to-one conversations. Team, Campaign site and Settings round it out."
   },
   {
-   "start": 55.01,
-   "end": 59.25,
+   "start": 56.24,
+   "end": 60.48,
    "text": "You don't need to learn all of it on day one."
   },
   {
-   "start": 59.25,
-   "end": 66.56,
+   "start": 60.48,
+   "end": 67.79,
    "text": "Most people start with Your week, add their prospects, and come back to the rest as they need it."
   },
   {
-   "start": 69.77,
-   "end": 72.85,
+   "start": 71.0,
+   "end": 74.08,
    "text": "Your week is the page you'll open most."
   },
   {
-   "start": 72.85,
-   "end": 84.02,
+   "start": 74.08,
+   "end": 85.25,
    "text": "It reads everything the platform knows about you, your donors and your assignments, and turns it into a short list of the moves most worth your time this week."
   },
   {
-   "start": 84.02,
-   "end": 94.03,
+   "start": 85.25,
+   "end": 95.26,
    "text": "Each move tells you why it matters and gives you one button to act. A donor who is ready for an ask gets a Rehearse button."
   },
   {
-   "start": 94.03,
-   "end": 103.26,
+   "start": 95.26,
+   "end": 104.5,
    "text": "A lesson your manager assigned gets a Start button. A colleague who is overdue on training shows up for managers with a Review button."
   },
   {
-   "start": 103.27,
-   "end": 115.73,
+   "start": 104.5,
+   "end": 116.96,
    "text": "On the right, the campaign pulse shows how much has been committed against the goal and how much time has passed, so you always know whether the campaign is ahead or behind."
   },
   {
-   "start": 115.73,
-   "end": 125.11,
+   "start": 116.96,
+   "end": 126.34,
    "text": "Below that, Ten minutes free gives you small, useful things to do between meetings: a scenario to answer, a short lesson, a practice meeting."
   },
   {
-   "start": 125.11,
-   "end": 131.27,
+   "start": 126.34,
+   "end": 132.5,
    "text": "The readiness score at the top combines your learning, your knowledge checks and your practice scores."
   },
   {
-   "start": 131.27,
-   "end": 135.89,
+   "start": 132.5,
+   "end": 137.12,
    "text": "It rises as you work, and your manager sees the same number."
   },
   {
-   "start": 135.89,
-   "end": 144.36,
+   "start": 137.12,
+   "end": 145.59,
    "text": "Best use: open Your week on Monday morning, do the top three moves, and come back on Thursday to clear what's left."
   },
   {
-   "start": 148.24,
-   "end": 155.94,
+   "start": 149.47,
+   "end": 159.1,
    "text": "The pipeline lists every prospect by stage: identified, cultivating, ready to ask, asked and closed. Each row has three buttons."
   },
   {
-   "start": 155.94,
-   "end": 163.47,
+   "start": 159.1,
+   "end": 166.63,
    "text": "Prepare opens the meeting plan and practice. Research opens the capacity research. Open takes you to the donor's page."
   },
   {
-   "start": 163.47,
-   "end": 171.94,
+   "start": 166.63,
+   "end": 175.1,
    "text": "Moving a prospect from one stage to the next is credited to you, and those moves feed the team's results and leaderboard."
   },
   {
-   "start": 172.59,
-   "end": 181.06,
+   "start": 175.74,
+   "end": 184.21,
    "text": "Here is one donor's page. At the top: who they are, where they live, their capacity, their affinity score and the stage."
   },
   {
-   "start": 181.06,
-   "end": 189.74,
+   "start": 184.21,
+   "end": 192.9,
    "text": "On the right, the next step, written from the last contact report, so anyone picking up this relationship knows exactly what's next."
   },
   {
-   "start": 189.74,
-   "end": 199.96,
+   "start": 192.9,
+   "end": 203.16,
    "text": "The heart of the page is the timeline. Every visit, call and email. Every gift. Every research update. Every practice meeting you ran before seeing them."
   },
   {
-   "start": 199.96,
-   "end": 204.41,
+   "start": 203.16,
+   "end": 208.01,
    "text": "And every change of stage. All in one place, newest first."
   },
   {
-   "start": 204.41,
-   "end": 212.32,
+   "start": 208.01,
+   "end": 216.9,
    "text": "The filters across the top let you narrow it. Reports only, gifts only, practice only, research, mentions or stage changes."
   },
   {
-   "start": 212.32,
-   "end": 216.95,
+   "start": 216.9,
+   "end": 221.53,
    "text": "It's the fastest way to brief yourself five minutes before a visit."
   },
   {
-   "start": 216.95,
-   "end": 228.3,
+   "start": 221.53,
+   "end": 232.88,
    "text": "Scroll down and you'll see the history that came in from the CRM: visits with the solicitor's name, the next step they recorded, and each gift with its fund."
   },
   {
-   "start": 228.3,
-   "end": 231.11,
+   "start": 232.88,
+   "end": 235.69,
    "text": "Nothing had to be retyped."
   },
   {
-   "start": 234.32,
-   "end": 238.55,
+   "start": 238.89,
+   "end": 243.13,
    "text": "This is one of the most powerful parts of the platform."
   },
   {
-   "start": 238.55,
-   "end": 244.71,
+   "start": 243.13,
+   "end": 249.29,
    "text": "People around Hector is built from every contact report in your organization, not just Hector's own."
   },
   {
-   "start": 244.71,
-   "end": 253.18,
+   "start": 249.29,
+   "end": 257.76,
    "text": "When a gift officer writes that Hector said the Chen family got him into scholarship giving, the Chens are linked to Hector."
   },
   {
-   "start": 253.18,
-   "end": 266.27,
+   "start": 257.76,
+   "end": 270.85,
    "text": "And when a colleague's report on Ada Underwood mentions talking with Hector at a reception, that report now shows up on Hector's timeline too, even though no one ever wrote it on his record."
   },
   {
-   "start": 266.27,
-   "end": 271.66,
+   "start": 270.85,
+   "end": 276.24,
    "text": "The platform only links a name when it's sure. A full name always counts."
   },
   {
-   "start": 271.66,
-   "end": 281.67,
+   "start": 276.24,
+   "end": 286.25,
    "text": "A last name on its own counts only when exactly one person in your pipeline has it, so a common surname never creates a false connection."
   },
   {
-   "start": 281.67,
-   "end": 290.14,
+   "start": 286.25,
+   "end": 294.72,
    "text": "To add a contact report, click Add a contact report. Choose what happened, write what you learned, and add the next step."
   },
   {
-   "start": 290.14,
-   "end": 295.53,
+   "start": 294.72,
+   "end": 300.11,
    "text": "Name anyone who came up. If they're in your pipeline, they'll be connected automatically."
   },
   {
-   "start": 295.53,
-   "end": 305.54,
+   "start": 300.11,
+   "end": 310.12,
    "text": "Best use: write the report the same day, keep it to what you learned and what happens next, and always name the people around the donor."
   },
   {
-   "start": 305.54,
-   "end": 312.09,
+   "start": 310.12,
+   "end": 316.87,
    "text": "Spouses, advisors, friends and colleagues. Those names are how the next gift officer finds the next donor."
   },
   {
-   "start": 316,
-   "end": 326,
+   "start": 320.77,
+   "end": 330.78,
    "text": "Research and strategy is where you decide who to ask. It starts with your data. Under Import, choose your CRM, pick a file and click Import."
   },
   {
-   "start": 326,
-   "end": 335.83,
+   "start": 330.78,
+   "end": 340.61,
    "text": "The platform reads the column headings and works out whether the file is your constituents, your gifts, your actions or contact reports, or your relationships."
   },
   {
-   "start": 335.83,
-   "end": 341.82,
+   "start": 340.61,
+   "end": 346.6,
    "text": "If you use Raiser's Edge, export those four files and import them in that order."
   },
   {
-   "start": 341.82,
-   "end": 349.9,
+   "start": 346.6,
+   "end": 354.68,
    "text": "Sample files for six sample organizations are linked on this page, so you can try it before touching your own data."
   },
   {
-   "start": 349.9,
-   "end": 357.76,
+   "start": 354.68,
+   "end": 363.24,
    "text": "Every prospect is then scored for capacity and affinity and sorted into segments: ready to ask, cultivate, loyal and annual."
   },
   {
-   "start": 357.76,
-   "end": 366.83,
+   "start": 363.24,
+   "end": 372.31,
    "text": "Research next lists the people with the highest capacity and no research yet. Those are the best places to spend a research hour."
   },
   {
-   "start": 366.83,
-   "end": 379.92,
+   "start": 372.31,
+   "end": 385.39,
    "text": "The campaign strategy brief reads the whole pipeline and writes a plan: the top priorities, who should ask whom and for how much, the risks, and what to do in the next thirty days."
   },
   {
-   "start": 380.55,
-   "end": 389.79,
+   "start": 386.02,
+   "end": 395.83,
    "text": "On a prospect's research page you record public signals: real estate, business, stock holdings and public gifts to other organizations, each with its source."
   },
   {
-   "start": 389.79,
-   "end": 396.55,
+   "start": 395.83,
+   "end": 402.59,
    "text": "The platform turns those into a capacity rating with a confidence level, and suggests the next step."
   },
   {
-   "start": 396.55,
-   "end": 403.86,
+   "start": 402.59,
+   "end": 410.97,
    "text": "Keep it ethical. Use only public, professional sources, never sensitive personal information, and record where every fact came from."
   },
   {
-   "start": 407.68,
-   "end": 417.3,
+   "start": 414.78,
+   "end": 425.13,
    "text": "Not every next step is an ask. Ways to engage lists what's happening across your organization: tours, trips, events, volunteer days, class visits and committees."
   },
   {
-   "start": 417.3,
-   "end": 423.28,
+   "start": 425.13,
+   "end": 431.11,
    "text": "For each one, the platform suggests the donors who fit best and tells you why."
   },
   {
-   "start": 423.28,
-   "end": 430.41,
+   "start": 431.11,
+   "end": 438.24,
    "text": "A donor interested in food security who lives in Riverside is a natural for the Saturday pantry morning."
   },
   {
-   "start": 430.41,
-   "end": 437.34,
+   "start": 438.24,
+   "end": 445.17,
    "text": "An alum who founded a tech company is the right host for a business-student trip to San Francisco."
   },
   {
-   "start": 437.35,
-   "end": 447.07,
+   "start": 445.17,
+   "end": 454.9,
    "text": "To add an opportunity, give it a name, a kind, a date and a place, and list who it suits in a few comma-separated words."
   },
   {
-   "start": 447.07,
-   "end": 453.45,
+   "start": 454.9,
+   "end": 461.27,
    "text": "The matches update straight away, and the best fits also appear on each donor's own page."
   },
   {
-   "start": 453.45,
-   "end": 464.23,
+   "start": 461.27,
+   "end": 472.05,
    "text": "Best use: ask program staff, deans and event planners to send you what's coming up each month, add it here, and use the matches as your invitation list."
   },
   {
-   "start": 468.07,
-   "end": 470.88,
+   "start": 475.9,
+   "end": 478.92,
    "text": "Before an important meeting, click Prepare."
   },
   {
-   "start": 470.88,
-   "end": 479.95,
+   "start": 478.92,
+   "end": 487.99,
    "text": "You'll see what you know about the donor, the gift you're planning to ask for, and the ask written in one clear sentence."
   },
   {
-   "start": 479.95,
-   "end": 487.08,
+   "start": 487.99,
+   "end": 495.12,
    "text": "Below that is What to say differently, built from your own practice meetings. Keep saying lists what's working."
   },
   {
-   "start": 487.08,
-   "end": 496.32,
+   "start": 495.12,
+   "end": 504.36,
    "text": "Stop saying quotes the lines that weakened your ask, like hedging on the amount. Try saying gives you a stronger line to use instead."
   },
   {
-   "start": 496.93,
-   "end": 500.4,
+   "start": 504.97,
+   "end": 508.44,
    "text": "The donor simulator is a safe place to rehearse."
   },
   {
-   "start": 500.4,
-   "end": 509.48,
+   "start": 508.44,
+   "end": 517.52,
    "text": "You build a practice donor, or start from one of your real prospects, choose the purpose of the meeting, and talk it through."
   },
   {
-   "start": 509.48,
-   "end": 514.69,
+   "start": 517.52,
+   "end": 522.96,
    "text": "The donor reacts the way real people do: warm, busy, skeptical or ready."
   },
   {
-   "start": 514.69,
-   "end": 525.68,
+   "start": 522.96,
+   "end": 535.24,
    "text": "When you finish, you get a scored debrief on seven skills: rapport, discovery questions, listening, connecting to impact, handling objections, achieving the purpose and a clear next step."
   },
   {
-   "start": 525.68,
-   "end": 529.91,
+   "start": 535.24,
+   "end": 539.47,
    "text": "Your skill bars show where you're strong and where to work."
   },
   {
-   "start": 530.54,
-   "end": 533.62,
+   "start": 540.1,
+   "end": 543.18,
    "text": "When one skill lags, use a two-minute drill."
   },
   {
-   "start": 533.62,
-   "end": 543.06,
+   "start": 543.18,
+   "end": 552.62,
    "text": "You get one moment from a real meeting, for example a donor saying they want to think about it and talk to their spouse."
   },
   {
-   "start": 543.06,
-   "end": 548.84,
+   "start": 552.62,
+   "end": 558.4,
    "text": "You write what you'd say, and you get a score, notes and a stronger line."
   },
   {
-   "start": 548.84,
-   "end": 556.53,
+   "start": 558.4,
+   "end": 566.1,
    "text": "Best use: one full practice meeting before every ask, and a drill or two each week on your weakest skill."
   },
   {
-   "start": 560.39,
-   "end": 569.25,
+   "start": 569.96,
+   "end": 578.82,
    "text": "The CC Academy is a complete fundraising program: thirty-one modules and one hundred eighty-six lessons, from why people give to leading a campaign."
   },
   {
-   "start": 569.25,
-   "end": 576.01,
+   "start": 578.82,
+   "end": 585.58,
    "text": "Each lesson takes about eight minutes and ends with a three-question knowledge check built on real situations."
   },
   {
-   "start": 576.01,
-   "end": 584.1,
+   "start": 585.58,
+   "end": 593.66,
    "text": "Every module starts with a short narrated introduction. Click Module intro video to see what the module covers before you begin."
   },
   {
-   "start": 584.72,
-   "end": 592.81,
+   "start": 594.29,
+   "end": 602.37,
    "text": "The intro plays as a narrated slide video with captions. You can pause, go back, or read the full script underneath."
   },
   {
-   "start": 593.44,
-   "end": 603.07,
+   "start": 603.01,
+   "end": 612.63,
    "text": "Inside a lesson, the Listen button reads it aloud, so you can learn on a walk or in the car. You can change the speed."
   },
   {
-   "start": 603.07,
-   "end": 608.46,
+   "start": 612.63,
+   "end": 618.02,
    "text": "When you're done, take the knowledge check. Your best score counts toward your readiness."
   },
   {
-   "start": 609.07,
-   "end": 613.69,
+   "start": 618.64,
+   "end": 623.5,
    "text": "Scenarios are short real-world situations with a best answer and an explanation."
   },
   {
-   "start": 613.69,
-   "end": 624.69,
+   "start": 623.5,
+   "end": 634.5,
    "text": "Giving vehicles explains each way to give, from gifts of stock and donor-advised funds to charitable gift annuities and trusts, in plain language you can use with donors."
   },
   {
-   "start": 624.69,
-   "end": 630.29,
+   "start": 634.5,
+   "end": 640.1,
    "text": "Best use for new fundraisers: one lesson a day for the first ninety days."
   },
   {
-   "start": 630.29,
-   "end": 636.83,
+   "start": 640.1,
+   "end": 647.65,
    "text": "For experienced fundraisers: the modules your manager assigns, plus the vehicles guide before any complex gift conversation."
   },
   {
-   "start": 640.66,
-   "end": 647.97,
+   "start": 651.47,
+   "end": 659.43,
    "text": "Network brings the sector to you. News gathers philanthropy news from trusted sources, filtered to what matters for advancement."
   },
   {
-   "start": 647.97,
-   "end": 654.72,
+   "start": 659.43,
+   "end": 666.18,
    "text": "Discussions is where fundraisers from different organizations trade ideas, with a daily question to get things started."
   },
   {
-   "start": 654.72,
-   "end": 659.34,
+   "start": 666.18,
+   "end": 670.8,
    "text": "People is a directory of professionals who have made their profiles visible."
   },
   {
-   "start": 659.97,
-   "end": 669.21,
+   "start": 671.43,
+   "end": 680.67,
    "text": "Live and meetings has the calendar of live trainings and leadership briefings. Register with one click and you'll get the link and a reminder."
   },
   {
-   "start": 669.82,
-   "end": 677.52,
+   "start": 681.28,
+   "end": 688.98,
    "text": "Conversations lets you ask an experienced professional at another organization for a short video call, or offer your own expertise."
   },
   {
-   "start": 677.52,
-   "end": 684.67,
+   "start": 688.98,
+   "end": 696.13,
    "text": "Use the filters to find the right person by location, type of nonprofit, area of advancement and level."
   },
   {
-   "start": 684.67,
-   "end": 689.89,
+   "start": 696.13,
+   "end": 701.35,
    "text": "For example, a planned giving director at a hospital in your own state."
   },
   {
-   "start": 689.89,
-   "end": 696.25,
+   "start": 701.35,
+   "end": 707.71,
    "text": "Some conversations are marked open to everyone, so anyone on the platform can join and listen."
   },
   {
-   "start": 696.25,
-   "end": 702.41,
+   "start": 707.71,
+   "end": 714.11,
    "text": "Best use: one conversation a month with someone two levels above you, outside your own organization."
   },
   {
-   "start": 706.24,
-   "end": 710.1,
+   "start": 717.94,
+   "end": 721.79,
    "text": "The Team page shows your organization as an org chart."
   },
   {
-   "start": 710.1,
-   "end": 717.62,
+   "start": 721.79,
+   "end": 729.32,
    "text": "Click anyone to see their role, who they report to, their direct reports, their specialties and their Academy progress."
   },
   {
-   "start": 717.62,
-   "end": 722.24,
+   "start": 729.32,
+   "end": 733.94,
    "text": "Admins invite new people here and set each person's level and access."
   },
   {
-   "start": 722.86,
-   "end": 733.27,
+   "start": 734.56,
+   "end": 744.96,
    "text": "Readiness shows each person's learning, knowledge-check accuracy and practice over time, so a manager can see who is ready for a campaign push and who needs support."
   },
   {
-   "start": 733.27,
-   "end": 740.97,
+   "start": 744.96,
+   "end": 752.66,
    "text": "Assign a module to the whole team or one person, with a due date, and it appears on their week."
   },
   {
-   "start": 741.57,
-   "end": 746.96,
+   "start": 753.26,
+   "end": 758.66,
    "text": "Results answers the question every leader asks: does training show up in the work?"
   },
   {
-   "start": 746.96,
-   "end": 752.35,
+   "start": 758.66,
+   "end": 764.65,
    "text": "It compares prospects moved forward, asks made and gifts closed with each person's readiness."
   },
   {
-   "start": 752.95,
-   "end": 762.57,
+   "start": 765.25,
+   "end": 776.34,
    "text": "The leaderboard gives friendly credit for the work that moves a campaign: moving prospects forward, making asks, closing gifts, writing contact reports, practicing and learning."
   },
   {
-   "start": 762.57,
-   "end": 769.72,
+   "start": 776.34,
+   "end": 783.48,
    "text": "Gift size never counts, so an annual giving officer competes on equal terms with a principal gifts officer."
   },
   {
-   "start": 769.72,
-   "end": 780.11,
+   "start": 783.48,
+   "end": 793.88,
    "text": "Best use for managers: look at readiness and results once a month, celebrate the leaderboard in team meetings, and assign one module ahead of each campaign phase."
   },
   {
-   "start": 783.97,
-   "end": 788.59,
+   "start": 797.74,
+   "end": 802.35,
    "text": "Campaign progress shows committed dollars against the goal and the time elapsed."
   },
   {
-   "start": 788.59,
-   "end": 800.73,
+   "start": 802.35,
+   "end": 814.5,
    "text": "What the campaign still needs turns the gift range chart into plain language: how many more gifts you need at each level, and whether your pool of prospects is deep enough."
   },
   {
-   "start": 800.73,
-   "end": 805.35,
+   "start": 814.5,
+   "end": 819.12,
    "text": "A healthy pool is about three prospects for every gift you need."
   },
   {
-   "start": 805.36,
-   "end": 815.71,
+   "start": 819.12,
+   "end": 829.47,
    "text": "The gift range chart itself is built from your goal, and fills in as gifts arrive. Below it you'll see progress by priority and by source."
   },
   {
-   "start": 815.71,
-   "end": 819.56,
+   "start": 829.47,
+   "end": 833.38,
    "text": "Gifts are recorded under Gifts, or imported from your CRM."
   },
   {
-   "start": 820.22,
-   "end": 823.31,
+   "start": 834.04,
+   "end": 837.13,
    "text": "Your public campaign page is what donors see."
   },
   {
-   "start": 823.31,
-   "end": 835.47,
+   "start": 837.13,
+   "end": 849.29,
    "text": "It shows a thermometer of progress, a gift pyramid with how many gifts are committed at each level, never who gave them, impact stories, ways to give and your Give button."
   },
   {
-   "start": 835.47,
-   "end": 845.3,
+   "start": 849.29,
+   "end": 859.12,
    "text": "Page health tells you what's missing. Choose a photo for the top, add up to three short impact stories, and write your case for support."
   },
   {
-   "start": 845.3,
-   "end": 849.53,
+   "start": 859.12,
+   "end": 863.35,
    "text": "Then share the link in every email signature and thank-you letter."
   },
   {
-   "start": 850.1,
-   "end": 859.48,
+   "start": 863.92,
+   "end": 873.3,
    "text": "Here's how it looks to a donor. Real faces and real stories, the progress they're part of, and a clear way to give."
   },
   {
-   "start": 863.28,
-   "end": 866.75,
+   "start": 877.1,
+   "end": 880.57,
    "text": "Your profile is how colleagues and peers find you."
   },
   {
-   "start": 866.75,
-   "end": 874.28,
+   "start": 880.57,
+   "end": 889.09,
    "text": "Add your title, location, education, specialties, languages and career highlights, and say whether you're open to mentoring or conversations."
   },
   {
-   "start": 874.28,
-   "end": 881.43,
+   "start": 889.09,
+   "end": 897.17,
    "text": "In the email section, choose which notifications you want: the weekly digest, new assignments, mentions and meeting reminders."
   },
   {
-   "start": 881.43,
-   "end": 887.03,
+   "start": 897.17,
+   "end": 903.45,
    "text": "Settings holds your campaign's goal, dates and priorities. Your data belongs to your organization."
   },
   {
-   "start": 887.03,
-   "end": 897.81,
+   "start": 903.45,
+   "end": 914.23,
    "text": "It's used only to run the platform for you, and the policies you agreed to on your first sign-in are always linked at the bottom of every page."
   },
   {
-   "start": 901.65,
-   "end": 906.27,
+   "start": 918.07,
+   "end": 922.69,
    "text": "Let's finish with how different people get the most from the platform."
   },
   {
-   "start": 906.27,
-   "end": 911.88,
+   "start": 922.69,
+   "end": 928.3,
    "text": "If you're a new gift officer, start with the Academy: one lesson a day."
   },
   {
-   "start": 911.88,
-   "end": 920.94,
+   "start": 928.3,
+   "end": 937.36,
    "text": "Import or add your portfolio, and practice every discovery visit in the simulator before you go. Write a contact report after every meeting."
   },
   {
-   "start": 920.94,
-   "end": 927.31,
+   "start": 937.36,
+   "end": 943.73,
    "text": "In ninety days you'll have the knowledge, the habits and a readiness score to prove it."
   },
   {
-   "start": 927.31,
-   "end": 933.99,
+   "start": 943.73,
+   "end": 950.41,
    "text": "If you're an experienced major or principal gifts officer, live in the donor timeline and People around."
   },
   {
-   "start": 933.99,
-   "end": 943.24,
+   "start": 950.41,
+   "end": 959.66,
    "text": "Use Prepare and a full practice meeting before every significant ask, and use Ways to engage to keep your top donors close between asks."
   },
   {
-   "start": 943.86,
-   "end": 948.87,
+   "start": 960.28,
+   "end": 965.29,
    "text": "If you lead a team, your pages are Readiness, Results and the leaderboard."
   },
   {
-   "start": 948.87,
-   "end": 958.71,
+   "start": 965.29,
+   "end": 975.13,
    "text": "Assign modules before each campaign phase, review practice scores before big asks, and use the strategy brief to align the team on the top priorities."
   },
   {
-   "start": 958.71,
-   "end": 964.69,
+   "start": 975.13,
+   "end": 981.11,
    "text": "If you're in prospect research or advancement services, own the import and the research queue."
   },
   {
-   "start": 964.69,
-   "end": 972.78,
+   "start": 981.11,
+   "end": 989.2,
    "text": "Research the top of Research next each week, keep sources on every fact, and watch for new connections after each import."
   },
   {
-   "start": 973.48,
-   "end": 977.33,
+   "start": 989.9,
+   "end": 993.75,
    "text": "If you're a one-person shop, Your week is your manager."
   },
   {
-   "start": 977.33,
-   "end": 985.24,
+   "start": 993.75,
+   "end": 1002.09,
    "text": "Do its top moves, use the Academy as your professional development, and use Conversations to find mentors at larger organizations."
   },
   {
-   "start": 985.24,
-   "end": 989.69,
+   "start": 1002.09,
+   "end": 1006.54,
    "text": "And if you're a board member or volunteer, you join free."
   },
   {
-   "start": 989.69,
-   "end": 1000.47,
+   "start": 1006.54,
+   "end": 1017.32,
    "text": "Learn the basics in the first two modules, practice an introduction in the simulator, and use the public campaign page when you talk with friends about the campaign."
   },
   {
-   "start": 1004.33,
-   "end": 1013.57,
+   "start": 1021.18,
+   "end": 1030.41,
    "text": "Here's a simple weekly rhythm. Monday: open Your week and do the top three moves. Before every meeting: Prepare, and practice if it matters."
   },
   {
-   "start": 1013.57,
-   "end": 1019.56,
+   "start": 1030.41,
+   "end": 1036.4,
    "text": "After every meeting: a contact report, the same day, naming the people around the donor."
   },
   {
-   "start": 1019.56,
-   "end": 1025.16,
+   "start": 1036.4,
+   "end": 1042.0,
    "text": "Once a week: one lesson, one drill and one invitation from Ways to engage."
   },
   {
-   "start": 1025.16,
-   "end": 1031.91,
+   "start": 1042.0,
+   "end": 1048.75,
    "text": "Once a month: a conversation with a peer, and for managers, a look at readiness and results."
   },
   {
-   "start": 1031.91,
-   "end": 1040.14,
+   "start": 1048.75,
+   "end": 1056.99,
    "text": "That's The Comprehensive Campaign. Everything you need to be ready for the big ask, and a team that can see it."
   },
   {
-   "start": 1040.14,
-   "end": 1043.99,
+   "start": 1056.99,
+   "end": 1060.84,
    "text": "Thank you for watching, and good luck with your campaign."
   }
  ]
