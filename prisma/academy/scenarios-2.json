@@ -5,10 +5,10 @@
   "situation": "Ridgeway University's consultant has drafted a $60 million campaign gift table with a single lead gift of $12 million, followed by two gifts of $6 million. Your prospect research director, Anita Duval, reports that the database holds only one prospect rated above $10 million, and that donor, a retired surgeon named Walter Bressler, is rated $5 to $10 million and has never given more than $250,000. The president wants to approve the table at Thursday's cabinet meeting so the quiet phase can begin.",
   "question": "What should you recommend to the president before Thursday?",
   "choices": [
-   "Hold approval until the table is tested against the rated prospect pool, and either identify and qualify additional lead prospects or reshape the top of the table and the goal to fit the pool you actually have.",
-   "Approve the table as drafted, because ambitious lead gifts signal confidence and donors tend to rise to the level of the institution's vision.",
-   "Approve the table but quietly plan to count Walter Bressler's eventual bequest at face value if the outright lead gift does not materialize.",
-   "Raise the goal to $75 million so that the lead gift becomes a smaller share of the total and looks less risky to the board."
+   "Hold approval until the table is tested against the rated prospect pool, then qualify more lead prospects or reshape the table and goal to fit.",
+   "Approve the table as drafted, because an ambitious lead gift signals confidence, and donors like Walter Bressler often rise to meet an institution's boldly stated vision.",
+   "Approve the table now, and if the outright lead gift does not materialize, plan to count Walter Bressler's eventual bequest at face value to fill the top line.",
+   "Raise the goal to $75 million so the $12 million lead gift becomes a smaller share of the total and the top of the table looks less risky to the board."
   ],
   "answer": 0,
   "why": "A gift table is a test of whether real, rated prospects can produce the goal, and the top of the table carries the most weight, so a lead gift with no plausible donor behind it puts the entire campaign at risk. The tempting answer, approving an aspirational table, confuses vision with evidence; donors rarely leap from $250,000 to $12 million, and a campaign that misses its announced goal damages credibility for years."
@@ -19,10 +19,10 @@
   "situation": "Harbor Point Children's Museum is 22 months into the quiet phase of a $18 million campaign and has $6.8 million committed, about 38 percent of goal. The board chair, Gloria Achebe, has booked a ballroom for a public kickoff in six weeks because she believes a big event will create momentum and bring in the remaining money. Two lead prospects, together rated at $4 million, are in active cultivation but have not yet been asked. The executive director asks for your advice.",
   "question": "What should you advise the executive director to do?",
   "choices": [
-   "Keep the launch date, since a public event will create urgency and new donors will close the remaining gap faster than private solicitation.",
-   "Keep the launch date but announce a lower goal of $10 million so the museum appears closer to success, then raise it later.",
-   "Cancel the ballroom and stop all campaign activity until a new feasibility study is completed.",
-   "Recommend moving the public launch until commitments reach roughly half to two thirds of goal, and focus the next months on completing the two lead solicitations."
+   "Keep the launch date, since a public event creates urgency, and a broad base of new donors will likely close the remaining gap faster than private solicitation.",
+   "Keep the launch date but announce a lower public goal of $10 million so the museum appears closer to success, then raise the goal again once gifts come in.",
+   "Cancel the ballroom event and pause all campaign activity, including the lead solicitations, until a new feasibility study confirms the goal is still realistic.",
+   "Move the public launch until commitments reach roughly half to two thirds of goal, and spend the next months completing the two lead solicitations."
   ],
   "answer": 3,
   "why": "Campaigns typically go public once a substantial share of the goal, often half to two thirds, is committed, because public momentum comes from proof of support, not from the event itself. The tempting choice of launching anyway assumes the broad public will fill a 62 percent gap, but most campaign dollars come from a small number of leadership gifts, so the two unasked lead prospects matter far more than a kickoff party."
@@ -33,10 +33,10 @@
   "situation": "During the quiet phase of Lakeshore Community College Foundation's $9 million campaign, alumna Denise Park, age 52, sends a signed letter stating she has named the foundation in her will for an estimated $750,000. The campaign's written counting policy, approved by the board before the campaign began, allows revocable bequest intentions only from donors age 65 or older with signed documentation, and reports them in a separate deferred column. Your vice president suggests adding the $750,000 to the headline total in next week's board report because the letter is signed.",
   "question": "How should you handle Denise Park's commitment in the campaign report?",
   "choices": [
-   "Add the $750,000 to the headline total, because a signed letter is sufficient documentation and the board will appreciate the progress.",
-   "Count the $750,000 in the deferred column even though she is under the age threshold, since the board can approve exceptions later.",
-   "Follow the written counting policy: thank and steward Denise fully, record the intention in her file, and do not include it in campaign totals because she does not meet the policy's age threshold.",
-   "Ask Denise to convert the bequest into a five-year pledge so it can be counted, and tell her the bequest will not be recognized otherwise."
+   "Add the $750,000 to the headline total, because a signed letter of intent is sufficient documentation and the board will appreciate seeing the progress.",
+   "Count the $750,000 in the deferred column even though Denise is under the policy's age threshold, since the board can approve an exception later.",
+   "Follow the counting policy: thank and steward Denise fully and record the intention in her file, but leave it out of campaign totals given her age.",
+   "Ask Denise to convert the bequest into a five-year pledge so it can be counted, and explain that the bequest will not be recognized by the campaign in any form otherwise."
   ],
   "answer": 2,
   "why": "Campaign counting principles rest on a policy written before the campaign and applied consistently; revocable intentions are reported separately and only under the conditions the policy sets. Adding the gift to the headline total is tempting because it is real and documented, but it violates the institution's own rules and inflates the outright total. Denise still deserves full stewardship and legacy society recognition even though the campaign does not count her gift."
@@ -47,10 +47,10 @@
   "situation": "Thomas Reyes, a longtime donor to St. Brendan Preparatory School, has agreed to support the $14 million athletics and arts campaign with $1 million, but he wants to pay $100,000 a year for ten years. The campaign's counting policy, set at launch, counts pledges payable within five years and refers anything longer to the campaign counting committee. The campaign ends in three years, and your head of school is eager to report the full $1 million at the spring board meeting.",
   "question": "What is the best way to proceed?",
   "choices": [
-   "Report the full $1 million immediately, since Thomas is reliable and the policy is only a guideline.",
-   "Accept the ten-year commitment gratefully, report the amount the policy allows, and refer the remaining balance to the counting committee for a documented decision rather than counting it yourself.",
-   "Decline the pledge unless Thomas agrees to compress it to five years, because longer pledges are not real gifts.",
-   "Record the gift as $500,000 and do not mention the second five years to the board at all."
+   "Report the full $1 million now, since Thomas has a long record of paying on time and the five-year limit in the policy is meant as a guideline, not a strict rule.",
+   "Accept the ten-year pledge gratefully, report what the policy allows, and send the rest to the counting committee for a documented decision.",
+   "Decline the pledge unless Thomas agrees to compress it to five years, because a commitment that stretches past the policy window is not a reliable gift.",
+   "Record the gift as $500,000 in the campaign report and leave the second five years out of board materials entirely to keep the policy question simple."
   ],
   "answer": 1,
   "why": "A written counting policy protects the integrity of the reported total, and this one already names the process for exceptions, so the right move is to accept the gift on the donor's terms and let the committee decide on the long tail with a record of why. Reporting the full amount immediately is tempting because the donor is dependable, but it sets a precedent of ignoring the policy whenever a number looks good. Refusing or hiding part of the gift harms the donor relationship and the accuracy of reporting."
@@ -61,10 +61,10 @@
   "situation": "Eastfield Hospice's capital campaign is building a $4 million residential care house. The board-approved naming policy says a building name requires a gift of at least 50 percent of project cost. Longtime volunteer Harold Lindqvist offers $1 million, about 25 percent, and asks that the house carry his late wife's name. He is clearly moved, and your executive director worries he will walk away if told no. No other prospect is rated for the full naming level.",
   "question": "How should you respond to Harold?",
   "choices": [
-   "Approve the building name for $1 million, since no other donor can reach the threshold and the policy can be revisited later.",
-   "Thank him warmly, explain the naming policy honestly, and offer a meaningful naming at his level, such as the family gathering room or garden, while asking whether he would consider a larger outright or planned gift toward the building name.",
-   "Tell Harold the policy cannot change and move on without offering any alternative recognition.",
-   "Promise him the building name if he pays the $1 million quickly, and plan to explain the exception to the board after the gift closes."
+   "Approve the building name for $1 million, since no other donor is likely to reach the threshold and the board can revisit the naming policy after the gift closes.",
+   "Thank him, explain the policy honestly, offer a meaningful naming at his level such as the gathering room or garden, and ask about a larger outright or planned gift.",
+   "Thank Harold, explain that the policy cannot change, and close the naming discussion there so he is not left negotiating, without offering other recognition.",
+   "Promise Harold the building name if he pays the full $1 million quickly, and plan to explain the exception to the board personally once the gift has closed."
   ],
   "answer": 1,
   "why": "Naming policies keep recognition fair and preserve the top naming opportunity for the gift that actually makes the project possible; honoring the policy while offering a substantial alternative respects both Harold and the institution. Granting the name is tempting because the gift is generous and emotional, but it gives away the most valuable recognition at a quarter of its price and undermines every future naming conversation."
@@ -75,10 +75,10 @@
   "situation": "Cedar Valley Land Trust hired a consultant to test a proposed $25 million campaign to protect three river corridors. Of 32 confidential interviews, 21 donors said they support the cause but called $25 million unrealistic, and only four indicated willingness to consider gifts above $500,000. The consultant's draft report recommends a $15 million goal and a longer quiet phase. The board president, Marcus Feld, says the interviews were too cautious and wants to keep $25 million.",
   "question": "What should you recommend to the board?",
   "choices": [
-   "Take the feasibility findings seriously: adopt a goal close to the consultant's recommendation, extend the quiet phase, and plan a strategy to cultivate more leadership prospects before any increase is considered.",
-   "Keep $25 million, because interviewees tend to understate what they will give and a bigger goal inspires bigger gifts.",
-   "Discard the feasibility report and run a second study with a different consultant who may reach a more optimistic conclusion.",
-   "Keep $25 million publicly but tell staff privately that $15 million is the real target."
+   "Take the findings seriously: adopt a goal near the consultant's figure, extend the quiet phase, and cultivate more leadership prospects before any increase.",
+   "Keep the $25 million goal, because feasibility interviewees tend to understate what they will give, and a bigger goal usually inspires bigger leadership gifts.",
+   "Set the report aside and commission a second study with a different consultant, who may interview other donors and reach a more optimistic conclusion.",
+   "Keep the $25 million goal in public materials, but tell staff privately that $15 million is the real target so the team is measured against a realistic number."
   ],
   "answer": 0,
   "why": "A feasibility study exists precisely to replace hope with donor evidence, and here most leadership donors are signaling the goal outstrips their capacity and readiness. The tempting answer assumes interviewees are simply modest, but ignoring clear data and setting a goal that four donors above $500,000 cannot support invites a stalled campaign. A smaller goal can be raised later as a stretch goal if new leadership prospects emerge."
@@ -89,10 +89,10 @@
   "situation": "Northgate University's $200 million campaign is scheduled to close in four months with $194 million counted. The engineering dean has just been awarded a $7 million federal research grant, and the vice president for advancement, Lorraine Okoye, asks whether it can be added to the campaign total so the university can announce that it surpassed the goal at commencement. The campaign follows widely used industry reporting standards for gifts from private sources.",
   "question": "What should you tell Lorraine?",
   "choices": [
-   "Add the grant to the total, because it was secured during the campaign period and supports a campaign priority.",
-   "Count half the grant as a compromise, since the dean worked with donors to help secure the federal funding.",
-   "Count the grant now and remove it quietly after the campaign is announced if anyone raises a concern.",
-   "Explain that government grants are not private gifts and should not be counted in the campaign total, and propose a final push on open proposals and a clear public report that lists the grant separately as a research success."
+   "Add the grant to the campaign total, because it was secured during the campaign period, supports a named campaign priority, and reflects the dean's hard work.",
+   "Count half of the grant as a compromise, since the dean worked closely with donors and alumni advocates to help secure the federal funding for the institute.",
+   "Count the grant now to cross the finish line on time, and remove it quietly from the total after the announcement if a donor or peer raises a concern.",
+   "Explain that government grants are not private gifts, push on open proposals instead, and report the grant separately as a research success."
   ],
   "answer": 3,
   "why": "Campaign reporting principles count gifts from private individuals and organizations, and public funding such as federal research grants is reported elsewhere; that distinction is what lets campaigns be compared and trusted. Counting the grant is tempting because it arrived during the campaign and supports the same work, but it inflates the private support figure and exposes the university to credibility problems with donors, peers and auditors."
@@ -103,10 +103,10 @@
   "situation": "A technology company offers Westbrook Technical College a license for engineering design software with a published list price of $2.4 million for 300 seats. The college would not have purchased it at that price; similar academic licenses are typically provided free or at deep discounts. The campus campaign chair, Raj Malhotra, wants to count the full list price and announce it as the largest gift in the college's history. Your counting policy says gifts in kind are counted at documented fair value.",
   "question": "How should the gift be counted?",
   "choices": [
-   "Count the full $2.4 million list price, because that is the published value and the company will want to see it recognized.",
-   "Do not record the gift at all, since software is never a real gift.",
-   "Count it at a documented fair value consistent with the policy, using what comparable institutions actually pay or what the company can substantiate, rather than the list price.",
-   "Count it at list price but leave it out of the press release to avoid questions."
+   "Count the full $2.4 million list price, because that is the published value of the software and the company will expect to see its gift recognized at that level.",
+   "Leave the gift out of the campaign records, since donated software licenses are hard to value and counting them invites questions from auditors and peers.",
+   "Count it at a documented fair value under the policy, based on what comparable institutions actually pay or what the company can substantiate, not list price.",
+   "Count the gift at list price in the internal campaign total, but leave the dollar figure out of the press release to avoid questions about how it was valued."
   ],
   "answer": 2,
   "why": "Gifts in kind are real support, but campaign totals should reflect what the gift is worth, and list price for software that is routinely discounted to schools overstates it dramatically. Counting list price is tempting because it creates a headline, yet it distorts the campaign total and invites scrutiny. Thank the company generously and recognize the partnership; recognition and counted value are separate decisions."
@@ -117,10 +117,10 @@
   "situation": "Your draft case for support for Bethany Health Ministries' $6 million campaign opens with the organization's 75-year history, lists its awards, and describes a new building with square footage and architect names. The campaign funds an expanded food pantry and a medical respite unit for people leaving the hospital without a home. Your campaign chair, Pastor Elaine Moss, read it and said, \"It's accurate, but I didn't feel anything.\" The draft is due to the printer for leadership donor meetings in three weeks.",
   "question": "What is the best next step for the case?",
   "choices": [
-   "Keep the content but add more photographs of the building and a stronger graphic design so it feels more emotional.",
-   "Add a longer section on the organization's history and awards to establish credibility before the ask.",
-   "Rebuild the case around the people served and the problem the campaign solves, show what a gift will make possible with specific numbers, and test the revised draft with two or three leadership donors before printing.",
-   "Send the draft to the printer as is, because leadership donors already know the organization and will read the case as a formality."
+   "Keep the current content but add more photographs of the new building and a stronger graphic design, so the case feels more emotional to leadership donors and board members.",
+   "Add a longer opening section on the organization's history, awards and leadership so it establishes credibility with donors before it reaches the ask.",
+   "Rebuild the case around the people served and the problem solved, show what a gift makes possible in numbers, and test the draft with a few leadership donors.",
+   "Send the draft to the printer as is, since leadership donors already know the organization well and will treat the printed case as a formality anyway."
   ],
   "answer": 2,
   "why": "A strong case puts the donor's purpose, the community need and the measurable change at the center, with the building as a means rather than the story. Better design is tempting because it is fast, but polish does not fix a case that answers the wrong question. Testing the draft with a few leadership donors costs little and reveals whether it moves the people who will fund the campaign."
@@ -131,10 +131,10 @@
   "situation": "Fairmont Symphony's gift table for a $30 million endowment campaign calls for six gifts of $1 million or more. The development director, Owen Castellanos, tells the board chair that the orchestra has nine prospects rated at that level and suggests the top of the table is covered. You know that only four of the nine have been visited in the past two years, and two have given mainly to other arts organizations.",
   "question": "What should you say to the board chair?",
   "choices": [
-   "Agree that nine rated prospects comfortably cover six gifts and move on to the lower levels of the table.",
-   "Explain that a healthy pipeline usually needs about three or four qualified prospects for every gift at the top levels, so the orchestra needs roughly 18 to 24, and propose a plan to qualify the nine and identify more.",
-   "Suggest reducing the number of $1 million gifts on the table to three so that the ratio looks stronger.",
-   "Recommend asking all nine prospects for $1 million in the next month to see who says yes."
+   "Agree that nine rated prospects comfortably cover six gifts at $1 million, and move the committee's attention on to building out the lower and middle levels of the table.",
+   "Explain that a healthy pipeline needs three or four qualified prospects per top gift, about 18 to 24 here, and propose qualifying the nine and finding more.",
+   "Suggest reducing the number of $1 million gifts on the table from six to three, so the ratio of rated prospects to needed gifts looks stronger to the board.",
+   "Recommend asking all nine rated prospects for $1 million within the next month, so the team learns quickly who says yes and can plan the rest of the table."
   ],
   "answer": 1,
   "why": "Not every rated prospect will give, and not at the hoped-for level, so campaign planners use a ratio of several qualified prospects per needed gift, and qualification matters as much as rating. Accepting nine as enough is tempting because nine is more than six, but unvisited ratings are guesses and a 1.5 to 1 ratio leaves no room for the normal number of declines, delays and smaller gifts."
@@ -145,10 +145,10 @@
   "situation": "Midland Rescue Mission has just received a $3 million commitment, half its campaign goal, from a couple who insist on anonymity. The communications director, Felicia Grant, plans a public launch next month built around announcing the lead gift and its donors, and she argues that naming them will inspire others. The couple's gift agreement already states that they wish to remain anonymous in all public materials.",
   "question": "What should you recommend to Felicia?",
   "choices": [
-   "Announce the gift as an anonymous lead commitment, use language the couple has approved in writing, and highlight its impact rather than the donors' identity.",
-   "Ask the couple to reconsider and allow their names to be used because it would help the campaign.",
-   "Name the donors in the launch materials since they are already widely known in the community as generous people.",
-   "Leave the gift out of the launch announcement entirely so no one wonders who the donors are."
+   "Announce an anonymous lead commitment in language the couple approved in writing, stressing the gift's impact rather than the donors.",
+   "Ask the couple to reconsider and allow their names to be used, explaining how much a named lead gift would help the campaign build early momentum.",
+   "Name the donors in the launch materials, since they are already widely known in the community as generous people and the gift will become public anyway.",
+   "Leave the gift out of the launch announcement entirely, so that no one speculates about who the donors are and the couple's privacy is fully protected."
   ],
   "answer": 0,
   "why": "Anonymity requested in a signed gift agreement is a binding term, and an anonymous lead gift can still inspire others when the scale and impact are shared with the donors' approval. Pressing the couple to reconsider is tempting because naming helps momentum, but it treats a clear wish as a negotiating position and risks the relationship. Omitting the gift entirely wastes legitimate momentum the donors would likely be glad to provide."
@@ -159,10 +159,10 @@
   "situation": "Pinecrest Academy's board approved a $20 million campaign and agreed that every trustee would make a personally meaningful commitment before the public launch in March. It is now January, and 15 of 18 trustees have pledged. The three remaining trustees have each said they are \"still thinking,\" and one recently told the head of school that she gives her time and expertise instead. The head of school asks you how to handle it.",
   "question": "What should you recommend?",
   "choices": [
-   "Report 83 percent board participation at the launch, since most donors will not notice the difference.",
-   "Send the three trustees a pledge form with a deadline and a reminder that the board voted on the expectation.",
-   "Have the head of school's assistant call each trustee to ask for a specific amount.",
-   "Ask the board chair, with your preparation and support, to have a personal conversation with each of the three trustees about a commitment that is meaningful for them, ahead of the launch."
+   "Report 83 percent board participation at the launch, since that is a respectable figure and most donors will not think to ask about the three missing trustees.",
+   "Send the three trustees a pledge form with a firm deadline and a reminder that the full board voted on the giving expectation at its last meeting.",
+   "Have the head of school's assistant call each of the three trustees before the launch to ask for a specific gift amount based on their ratings.",
+   "Ask the board chair, with your preparation, to talk personally with each of the three about a meaningful commitment before launch."
   ],
   "answer": 3,
   "why": "Full board participation is a strong signal to leadership donors, and peer conversations led by the chair are the most effective and respectful way to secure it. Reporting less than full participation is tempting because 83 percent sounds respectable, but other donors and foundations often ask about board giving, and the gap suggests the people closest to the school are not fully committed. Forms and staff calls rarely move a hesitant trustee."
@@ -173,10 +173,10 @@
   "situation": "Rosemary Tan has offered Clearwater Riverkeepers a $500,000 challenge: she will match new and increased gifts dollar for dollar over the next 12 months. The executive director, delighted, wants to email the entire list tomorrow announcing that \"every gift will be doubled.\" No terms have been written down yet. You do not know whether renewing donors count, whether pledges count, or what happens if the match is not fully met.",
   "question": "What should you do before any announcement goes out?",
   "choices": [
-   "Send the email tomorrow and work out the details with Rosemary later, since momentum matters more than paperwork.",
-   "Announce that every gift will be tripled to create more excitement, assuming Rosemary will be flexible.",
-   "Keep the challenge private and use it only as a backstop if the year-end appeal falls short.",
-   "Draft a short written agreement with Rosemary that defines qualifying gifts, the deadline, how pledges are treated and what happens to any unmatched amount, then announce using language consistent with those terms."
+   "Send the email tomorrow and settle the details with Rosemary later, since momentum matters more than paperwork and she has already agreed in principle.",
+   "Announce that every gift will be tripled to generate more excitement, assuming Rosemary will be flexible once she sees how many donors respond.",
+   "Keep the challenge private and use Rosemary's money only as a backstop if the year-end appeal falls short of its goal in the final week of December, as a quiet safety net.",
+   "Draft a short agreement with Rosemary covering qualifying gifts, the deadline, pledges and unmatched funds, then announce in matching language."
   ],
   "answer": 3,
   "why": "Matching and challenge claims are promises to donors, so the terms must be clear and agreed before anyone is told their gift will be doubled; unclear rules create disputes about what counts and can mislead donors. Sending immediately is tempting because the offer is exciting, but if renewing gifts or pledges turn out not to qualify, the organization will have made an inaccurate claim. A one-page agreement usually takes days, not weeks."
@@ -187,10 +187,10 @@
   "situation": "Kingsbridge College's $120 million campaign has 18 months remaining and just reached $102 million after an unexpected $15 million estate distribution. The president wants to declare victory at homecoming and close the campaign early. Your analysis shows that two campaign priorities, need-based scholarships and a nursing simulation lab, remain less than 40 percent funded, while the estate gift was unrestricted.",
   "question": "What should you recommend to the president?",
   "choices": [
-   "Declare victory at homecoming and close early, because finishing ahead of schedule is the best possible message.",
-   "Raise the goal to $200 million immediately to capitalize on the momentum.",
-   "Keep the campaign running to its planned end, report the progress honestly, and consider a stretch goal tied specifically to the underfunded scholarship and nursing priorities.",
-   "Reallocate the unrestricted estate gift on paper to the scholarship and nursing priorities so every priority appears funded."
+   "Declare victory at homecoming and close the campaign early, because finishing well ahead of schedule is the strongest possible message to donors, alumni and the wider community.",
+   "Raise the goal to $200 million right away to capitalize on the momentum, and announce the new figure at homecoming alongside the estate gift.",
+   "Keep the campaign running to its end, report progress honestly, and consider a stretch goal for the underfunded scholarship and nursing needs.",
+   "Reallocate the unrestricted estate gift on paper to the scholarship and nursing priorities, so every campaign priority appears funded at homecoming."
   ],
   "answer": 2,
   "why": "Campaigns exist to fund priorities, not only to reach a number, so an early surge is a chance to finish the unfunded work and possibly set a stretch goal tied to real needs. Closing early is tempting because it is a good headline, but it tells donors the job is done while scholarships and the lab still lack funding, and it ends the urgency that drives the final 18 months."
@@ -201,10 +201,10 @@
   "situation": "Three years ago, Vernon Ashby pledged $400,000 to Grandview Community Hospital Foundation's campaign, payable over five years, and $160,000 has been paid. Vernon died last spring, and his estate's attorney has written that the estate will not pay the balance. The campaign is still active, and the reported total includes the full $400,000. Your finance colleague, Sunita Rao, asks how to reflect this in the next campaign report.",
   "question": "What is the right course of action?",
   "choices": [
-   "Leave the full $400,000 in the total, because it was a valid pledge when it was made and campaign totals are never adjusted.",
-   "Follow the write-off policy: confirm the estate's position in writing, reduce the counted amount to what was paid or is collectible, and note the adjustment in the campaign report.",
-   "Pursue legal action against the estate to collect the balance before making any change to the report.",
-   "Remove the entire $400,000, including the paid amount, to be conservative."
+   "Leave the full $400,000 in the total, because it was a valid pledge when it was made and changing a reported campaign total confuses donors and the board.",
+   "Follow the write-off policy: confirm the estate's position in writing, reduce the counted amount to what was paid or is collectible, and note the change.",
+   "Pursue legal action against the estate to collect the pledge balance, and hold off on making any change to the campaign report until the matter is resolved.",
+   "Remove the entire $400,000 from the total, including the amount already paid, so the campaign report is as conservative as possible going forward."
   ],
   "answer": 1,
   "why": "Campaign totals should reflect commitments that are realistically collectible, so a pledge the estate will not honor is written down under the institution's policy and the change is disclosed transparently. Keeping the full amount is tempting because the pledge was valid when counted, but leaving a known uncollectible balance in the total overstates the result. Suing a donor's estate over a charitable pledge is rarely worth the relationship and reputational cost and is a leadership decision, not a reporting step."
@@ -215,10 +215,10 @@
   "situation": "At Mercy Valley Medical Center, a charge nurse you know well stops you in the cafeteria. She says the patient in room 412 is a well-known business owner, Leonard Whitfield, who is being treated for a serious condition, and he seems very grateful for the care. She suggests you stop by this afternoon with a foundation welcome packet. The hospital has a grateful patient program with a privacy officer, physician referral process and written guidelines.",
   "question": "What should you do?",
   "choices": [
-   "Thank the nurse, do not visit or look into his condition, and follow the hospital's grateful patient process, such as encouraging the care team to let him know the foundation welcomes conversations if he raises interest.",
-   "Stop by with the welcome packet this afternoon, since a quick friendly visit is not a solicitation.",
-   "Look up his record to learn his diagnosis so you can tailor a future conversation to the right department.",
-   "Add him to the major gift portfolio immediately and ask the nurse to keep you updated on his treatment."
+   "Thank the nurse, do not visit or look into his condition, and follow the grateful patient process, letting the care team mention the foundation if he raises interest.",
+   "Stop by his room with the welcome packet today, since a quick, friendly introduction is not a solicitation and he may appreciate knowing about the foundation.",
+   "Look up his record to learn his diagnosis and treating service, so a future conversation can be directed to the department he is most likely to want to support.",
+   "Add him to a major gift portfolio right away and ask the nurse to keep you posted on his treatment and discharge date, so the first visit can be timed well."
   ],
   "answer": 0,
   "why": "HIPAA permits hospitals to use limited demographic and service information for fundraising, with an opt-out offered in solicitations, but it does not permit using diagnosis details without authorization, and unsolicited bedside visits based on a staff tip violate patient trust and most hospital policies. The drop-by is tempting because it feels friendly, but it uses clinical information to initiate contact with a vulnerable patient. Grateful patient programs work through the care team and the patient's own expressed interest."
@@ -229,10 +229,10 @@
   "situation": "Dr. Samuel Okafor, a respected cardiologist at Lakeview Heart Institute, tells you that his longtime patient, Miriam Feld, has said she wants to \"do something big\" for the heart failure program. He plans to ask her for $1 million at her next clinic appointment in two weeks. Miriam is 78 and has strong capacity; the foundation has her consent to be contacted because she inquired about giving through the website last year.",
   "question": "What should you recommend to Dr. Okafor?",
   "choices": [
-   "Thank him for the referral and propose a meeting outside the clinical visit, where he shares his vision for the program and you or a foundation leader make the specific ask.",
-   "Encourage him to make the ask at the appointment, since Miriam trusts him more than anyone at the foundation.",
-   "Ask him to mention a range of $500,000 to $1 million during the exam so she can think about it before meeting you.",
-   "Tell him physicians should never be involved in fundraising and take over the relationship yourself."
+   "Thank him for the referral and propose a meeting outside the clinical visit, where he shares his vision for the program and a foundation leader makes the ask.",
+   "Encourage him to make the ask at her next appointment, since Miriam trusts him more than anyone at the foundation and the request will mean more coming from him.",
+   "Ask him to mention a range of $500,000 to $1 million during the exam, so she can think it over privately before her first meeting with the foundation team.",
+   "Tell him physicians should stay out of fundraising entirely, thank him for the tip, and take over the relationship with Miriam yourself from this point forward."
   ],
   "answer": 0,
   "why": "Physicians are powerful partners in identifying and inspiring grateful patients, but a solicitation during a clinical encounter can make a patient feel her care depends on her answer. The tempting choice uses the trust in the relationship as leverage in exactly the wrong setting. A separate meeting lets the physician speak about the program's promise while a development professional handles the ask, keeping care and philanthropy distinct."
@@ -243,10 +243,10 @@
   "situation": "Last year, Patricia Lowell received care at St. Anne's Regional Hospital and used the opt-out on a foundation mailing to stop fundraising communications. Today she emails the foundation directly: \"My neighbor told me you're raising money for the new birthing center. How do I give $5,000?\" Your database flags her as opted out. A new coordinator, Jamal, asks whether he should ignore the email because of the opt-out flag.",
   "question": "What should Jamal do?",
   "choices": [
-   "Ignore the email, because the opt-out means the hospital cannot communicate with her about giving in any way.",
-   "Process the gift and automatically remove the opt-out flag, since she has clearly changed her mind.",
-   "Reply that she must first submit a written request to cancel her opt-out before the hospital can accept the gift.",
-   "Reply helpfully to her request and process the gift, thank her properly, and ask whether she would like to receive updates, recording her choice and keeping the opt-out in place unless she says otherwise."
+   "Leave the email unanswered, because her opt-out means the hospital cannot communicate with her about giving in any form, even when she is the one who reaches out.",
+   "Process the gift and remove the opt-out flag in the database automatically, since by writing in she has clearly changed her mind about hearing from the foundation.",
+   "Reply that she must first submit a signed written request to cancel her opt-out, and explain that the hospital cannot accept her gift until that form is on file.",
+   "Reply helpfully and process the gift, thank her properly, and ask whether she would like updates, recording her choice and keeping the opt-out unless she says otherwise."
   ],
   "answer": 3,
   "why": "An opt-out stops the hospital from sending her fundraising solicitations, but responding to a donor's own request to give is not a solicitation, and refusing would be unhelpful and strange to her. Removing the flag automatically is the tempting mistake because her interest seems obvious, but her earlier choice should be changed only if she clearly asks. Asking her preference and recording it respects both her generosity and her privacy decision."
@@ -257,10 +257,10 @@
   "situation": "Brookside Health Foundation's new data analyst, Kelvin Moore, has pulled a file of 4,200 recently discharged patients to send for wealth screening. Before sending it to the vendor, you notice the file includes ICD diagnosis codes and procedure descriptions alongside names, addresses, dates of service and department. Kelvin says the codes will help gift officers target patients from specific service lines.",
   "question": "What should you do?",
   "choices": [
-   "Send the file as is, since the screening vendor is under contract and will keep the data confidential.",
-   "Send the file but ask the vendor to delete the diagnosis codes after the screening is complete.",
-   "Stop the transfer, remove the diagnosis and procedure fields, confirm with the privacy officer which fields are permitted and that a business associate agreement is in place, and then proceed.",
-   "Cancel wealth screening of patients altogether, because HIPAA prohibits using any patient information for fundraising."
+   "Send the file as it is, since the screening vendor is under contract, has a strong security record and has agreed in writing to keep all patient data confidential.",
+   "Send the file but ask the vendor to delete the diagnosis and procedure codes from its systems after the screening is complete and to confirm the deletion in writing.",
+   "Stop the transfer, remove the diagnosis and procedure fields, and confirm with the privacy officer which fields are allowed and that a business associate agreement exists.",
+   "Cancel wealth screening of patients altogether, because HIPAA prohibits using any patient information for fundraising and the risk to the hospital is too high."
   ],
   "answer": 2,
   "why": "HIPAA allows limited demographic data, dates of service, department of service, treating physician and outcome information to be used for fundraising, but diagnosis and procedure details require the patient's authorization. Sending the file and trusting the vendor is tempting because a contract exists, but the disclosure itself would already be improper. Cancelling the program overcorrects; the rules permit screening with the right fields and agreements."
@@ -271,10 +271,10 @@
   "situation": "The family of Gerald Ostrowski, who died in the intensive care unit at Clearbrook Memorial Hospital three weeks ago, has sent a handwritten card to the ICU nurses thanking them for their compassion. The nurse manager forwards it to you, noting that Gerald's daughter, Karen, wrote that the family \"wants to do something to honor the nurses.\" The foundation's year-end appeal mails next week.",
   "question": "What is the best response?",
   "choices": [
-   "Add the family to the year-end appeal mailing so they receive the standard ask next week.",
-   "Reach out personally and gently to Karen, offer condolences, and explain that the family can honor the ICU nurses through a tribute or memorial gift whenever they are ready, letting them set the pace.",
-   "Call Karen and suggest a $25,000 named fund for the ICU, since the family clearly has the means.",
-   "Wait at least a year before making any contact, because any outreach to a grieving family is inappropriate."
+   "Add the family to the year-end appeal mailing so they receive the standard ask next week, which gives them an easy way to give without a phone call at a hard time.",
+   "Reach out personally to Karen with condolences, and explain the family can honor the ICU nurses through a tribute gift whenever they are ready.",
+   "Call Karen to suggest a $25,000 named fund for the ICU nurses, since the family clearly has the means and a named fund would be a lasting tribute to her father.",
+   "Wait at least a year before any contact, because outreach to a grieving family about giving so soon after a death is inappropriate, even when they wrote first."
   ],
   "answer": 1,
   "why": "The family has signaled a wish to honor the nurses, so a personal, compassionate response that describes simple tribute options and leaves timing to them meets that wish respectfully. Putting them in the year-end appeal is tempting because it is easy, but a generic mailing so soon after a death feels impersonal and ignores what they asked. Waiting a year ignores the family's own initiative."
@@ -285,10 +285,10 @@
   "situation": "A grateful patient, Howard Kim, wants to give $250,000 to support Dr. Lena Vasquez's pancreatic research at Eastbay University Medical Center. Dr. Vasquez asks that the money go straight into her discretionary account with no written terms, so she can \"use it flexibly.\" She also mentions she might move to another institution in two years. Howard is happy with whatever she prefers.",
   "question": "How should the gift be structured?",
   "choices": [
-   "Deposit the gift into Dr. Vasquez's discretionary account as she requests, since the donor agrees.",
-   "Create a gift agreement for a fund owned by the institution that supports pancreatic research under Dr. Vasquez's direction, with spending under institutional policy and a provision for how the fund is used if she leaves.",
-   "Have Howard write the check to Dr. Vasquez personally so she can take it with her if she moves.",
-   "Decline the gift until Dr. Vasquez commits to staying at the institution for five years."
+   "Deposit the gift into Dr. Vasquez's discretionary account as she requests, since the donor agrees and she is best placed to decide how the research money is spent.",
+   "Create a gift agreement for an institution-owned fund for pancreatic research under Dr. Vasquez's direction, with terms if she leaves.",
+   "Have Howard write the check to Dr. Vasquez personally, so the research money stays with her and her team if she moves to another institution in the future.",
+   "Decline the gift until Dr. Vasquez commits in writing to staying at the institution for five years, so the donor's investment in her research is protected."
   ],
   "answer": 1,
   "why": "Charitable gifts are made to the institution, and a written agreement protects the donor's intent, the physician's ability to use the funds and the institution's obligations if the physician departs. A loose discretionary deposit is tempting because everyone seems to agree, but it creates confusion about purpose and ownership, and disputes often arise when a faculty member moves. A check to an individual would not be a charitable gift at all."
@@ -299,10 +299,10 @@
   "situation": "After a long recovery from a hip replacement at Harmony Orthopedic Hospital, 81-year-old Dorothy Ames calls the foundation saying she wants to give $5,000 directly to her night nurse, Luis, who \"saved my spirits.\" She asks how to get the money to him. Hospital policy prohibits staff from accepting personal gifts of cash or significant value from patients. She adds that she does not want the money to \"disappear into some general fund.\"",
   "question": "What should you tell Dorothy?",
   "choices": [
-   "Thank her, explain kindly that staff cannot accept personal gifts, and offer to honor Luis through a gift to the nursing education or staff recognition fund, with a note to Luis and his manager about her tribute.",
-   "Give her Luis's home address so she can send the gift privately, since the hospital does not need to be involved.",
-   "Accept the $5,000 for the foundation's general fund without mentioning Luis, since the money will still help the hospital.",
-   "Tell her the hospital does not allow gifts related to individual staff members at all."
+   "Thank her, explain kindly that staff cannot accept personal gifts, and offer to honor Luis through a gift to a nursing fund, with a note to Luis and his manager.",
+   "Give her Luis's home address so she can send the gift privately, since it is between the two of them and the hospital does not need to be involved at all.",
+   "Accept the $5,000 for the foundation's general fund without mentioning Luis, since the money will still help the hospital and avoids staff gift questions.",
+   "Tell her gently that hospital policy does not allow gifts connected to individual staff members in any form, and thank her for her kind words about his care."
   ],
   "answer": 0,
   "why": "Policies against personal gifts protect staff and patients from conflicts, but Dorothy's gratitude can be honored meaningfully through a tribute gift that recognizes Luis by name to his team. Sharing his address is the tempting shortcut because it seems to grant her wish, but it violates policy and puts Luis in an awkward position. Ignoring her desire to honor him would disappoint her and miss a chance to celebrate excellent care."
@@ -313,10 +313,10 @@
   "situation": "Your spring appeal for Crestview Children's Hospital will feature Mateo, an eight-year-old treated in the emergency department after a bicycle accident. His mother, Rosa, told a nurse she would \"love to share our story\" and sent several photos by text. The appeal goes to print in ten days, and the designer has already placed Mateo's photo and a paragraph describing his injuries and surgery on the cover.",
   "question": "What must happen before the appeal goes to print?",
   "choices": [
-   "Proceed, because Rosa's verbal enthusiasm to a nurse is sufficient consent for fundraising materials.",
-   "Proceed but leave out Mateo's last name, which makes the story fully de-identified.",
-   "Remove all mention of the emergency department and present Mateo's story without his mother's knowledge.",
-   "Obtain a signed authorization from Rosa, through the hospital's privacy and communications process, covering the specific story, health details and photos to be used, and have her review the final text."
+   "Proceed with the story, because Rosa's verbal enthusiasm to the nurse is clear and is sufficient consent for using Mateo's story in fundraising materials.",
+   "Proceed but leave out Mateo's last name and the name of his school, which makes the story fully de-identified and removes the need for a separate authorization.",
+   "Remove all mention of the emergency department and present Mateo's story in general terms, without asking his mother, so no health details are disclosed.",
+   "Obtain a signed authorization from Rosa through the privacy office covering the story, health details and photos to be used, and have her review the final text."
   ],
   "answer": 3,
   "why": "Using a patient's health details and photos in fundraising requires a written authorization, and with a minor the parent signs; a review of the final text also protects the family's trust. Relying on Rosa's verbal enthusiasm is tempting because she clearly wants to help, but verbal comments to a nurse are not authorization and leave no record of what she agreed to. Dropping a last name does not de-identify a story with a photo and detailed medical narrative."
@@ -327,10 +327,10 @@
   "situation": "A medical device company has agreed to sponsor Valley General Hospital Foundation's gala at the $25,000 level. Their marketing manager, Brenda Shaw, now asks for a list of attending surgeons with email addresses so the company can invite them to a private reception at their sponsored table. The foundation's sponsorship agreement is silent on this, and the gala is in five weeks.",
   "question": "How should you respond to Brenda?",
   "choices": [
-   "Send the list, since physician emails are publicly available and the sponsor has paid a significant amount.",
-   "Share the list but ask Brenda not to use it for marketing.",
-   "Decline to share the physician list, explain the foundation's data and conflict-of-interest policies, and offer the recognition and event benefits already included in the sponsorship.",
-   "Cancel the sponsorship immediately because device companies should never support hospital events."
+   "Send the list, since physician emails are publicly available on the hospital website and the sponsor has paid a significant amount for the gala this year.",
+   "Share the list but ask Brenda to agree in writing not to use it for marketing, so the sponsor gets what it asked for while the physicians are protected.",
+   "Decline to share the list, explain the data and conflict-of-interest policies, and offer the benefits already in the sponsorship.",
+   "Cancel the sponsorship right away and return the payment, because device companies should never be allowed to support hospital events or the foundation."
   ],
   "answer": 2,
   "why": "Foundations should not trade access to physicians or their contact data for sponsorship dollars, both because of data policy and because it can create conflicts between vendors and clinical decision-makers. Sending the list is tempting because the sponsor is valuable and the emails may be findable, but the foundation would be brokering access it has no right to sell. The sponsorship can remain on standard recognition terms."
@@ -341,10 +341,10 @@
   "situation": "Raymond Choi, 74, sent a $250 check to Riverbend Hospital Foundation's annual appeal with a note praising his cardiologist, Dr. Priya Natarajan, and the cardiac rehabilitation staff. Wealth screening suggests he could make a gift in the six figures. He has not opted out of fundraising communications, and his record shows cardiology as his department of service. Your director suggests asking him for $100,000 for the new cardiac center at a lunch next month.",
   "question": "What should you do first?",
   "choices": [
-   "Invite him to lunch next month and ask for $100,000, since screening confirms capacity and he is clearly grateful.",
-   "Send him the standard receipt and wait to see whether he gives again next year.",
-   "Thank him promptly and personally, invite Dr. Natarajan to add a note, and request a discovery visit or tour of cardiac rehab to learn what matters to him before any major ask.",
-   "Ask Dr. Natarajan to share details of his treatment so you can tailor the lunch conversation."
+   "Invite him to lunch next month and ask for $100,000, since screening confirms his capacity and his note shows he is clearly grateful and ready to do more.",
+   "Send him the standard receipt and acknowledgment letter, then wait to see whether he gives again next year before investing staff time in a visit.",
+   "Thank him promptly and personally, invite Dr. Natarajan to add a note, and request a discovery visit or rehab tour to learn what matters to him before any ask.",
+   "Ask Dr. Natarajan to share details of his treatment and recovery so you can tailor the lunch conversation and the size of the ask to his experience."
   ],
   "answer": 2,
   "why": "A heartfelt note is a signal of interest, not readiness, and the best next step is prompt gratitude, physician involvement in thanking him, and a visit to learn his motivations. Jumping to a $100,000 ask is tempting because capacity and gratitude seem aligned, but asking before understanding his interests often produces a smaller gift or a polite no. Requesting treatment details from the physician would cross HIPAA lines."
@@ -355,10 +355,10 @@
   "situation": "Dr. Adaeze Okonkwo, chief of oncology at Summit Cancer Center, tells you she does not want to participate in the grateful patient program. \"My patients trust me. I won't turn appointments into sales calls,\" she says. Several of her patients have asked staff how they can support her research, and her department is the top priority of a $40 million campaign.",
   "question": "What is the best way to respond to Dr. Okonkwo?",
   "choices": [
-   "Tell her that program participation is expected of all department chiefs in the campaign.",
-   "Agree that she should never ask for money in clinic, and explain that her role is to listen for gratitude and, when a patient raises it, offer to connect them with the foundation, with simple language you provide.",
-   "Ask her for her patient list so the foundation can contact patients directly without her involvement.",
-   "Accept her refusal and leave oncology out of grateful patient work for the rest of the campaign."
+   "Tell her that participation in the grateful patient program is expected of all department chiefs during the campaign, and offer to train her staff as well.",
+   "Agree she should never ask for money in clinic, and explain that her role is to listen for gratitude and offer to connect patients with the foundation.",
+   "Ask her for a list of her patients so the foundation can contact them directly without her involvement, which keeps her entirely out of the conversation.",
+   "Accept her refusal and leave oncology out of grateful patient work for the rest of the campaign, focusing your time on physicians who are more willing."
   ],
   "answer": 1,
   "why": "Physician reluctance usually comes from a fear of asking, and the most effective programs reassure physicians that their role is to recognize and refer, not to solicit. Mandating participation is tempting because her department is a priority, but it hardens resistance and does nothing to address her real concern. Offering a simple line, such as \"Would you like me to have someone from the foundation reach out?\", makes the role comfortable."
@@ -369,10 +369,10 @@
   "situation": "During a support group at Westlake Women's Cancer Center, a foundation volunteer meets Helena Brooks, who is midway through chemotherapy. Helena says she is so impressed with the nurse navigators that she wants to \"help fund more of them,\" and asks the volunteer for a name to call. The volunteer passes the message to you. Helena has not opted out of communications.",
   "question": "How should you follow up?",
   "choices": [
-   "Call Helena briefly to thank her, let her know you are glad to talk whenever she feels ready, offer a simple way to give now if she wishes, and let her set the timing for any deeper conversation.",
-   "Schedule a meeting this week to present a $50,000 proposal for a nurse navigator fund while her enthusiasm is high.",
-   "Wait until her treatment ends before returning her message, since patients in treatment should not be contacted.",
-   "Ask the volunteer to collect more information about Helena's diagnosis and prognosis before you call."
+   "Call Helena briefly to thank her, say you are glad to talk whenever she feels ready, offer a simple way to give now if she wishes, and let her set the timing.",
+   "Schedule a meeting this week to present a $50,000 proposal for a nurse navigator fund, while her enthusiasm is high and the experience is fresh in her mind.",
+   "Wait until her treatment ends before returning her message, since patients in active treatment should not be contacted about giving by the foundation.",
+   "Ask the volunteer to gather more information about Helena's diagnosis and prognosis before you call, so you can judge the right timing and size of an ask."
   ],
   "answer": 0,
   "why": "When a patient initiates interest, responding promptly and graciously honors her, while letting her control the pace respects the demands of treatment. The tempting choice treats her enthusiasm as a window to close before it shuts, which can feel exploitative to someone in active care. Ignoring her request is also a mistake, and gathering clinical details is outside what fundraising may use."
@@ -383,10 +383,10 @@
   "situation": "Benjamin Hale, a grateful patient and retired executive, plans to give $400,000 toward the new radiation oncology wing at Northshore Medical Center. He mentions that he owns shares of a technology company bought nine years ago for $60,000, now worth about $400,000, and asks whether he should sell the shares and send a check. His financial advisor is on vacation for two weeks.",
   "question": "What should you tell Benjamin?",
   "choices": [
-   "Tell him to sell the shares first and give the cash, because stock gifts are complicated for hospitals to process.",
-   "Advise him that stock gifts are deductible only at what he paid for the shares, so cash is better.",
-   "Assure him the gift will be fully deductible this year regardless of his income or other gifts.",
-   "Explain that giving appreciated shares held more than a year directly to the hospital is generally deductible at fair market value and avoids capital gains tax, provide transfer instructions, and suggest he confirm the details with his advisor."
+   "Tell him to sell the shares first and give the cash, because stock gifts are complicated for hospitals to process and cash will reach the cancer center faster.",
+   "Advise him that stock gifts are deductible only at what he originally paid for the shares, so a cash gift of the same value gives him a larger deduction.",
+   "Assure him the full value of the gift will be deductible this year regardless of his income or other gifts, so there is no need to involve his advisor.",
+   "Explain that long-held appreciated shares given directly are generally deductible at market value and avoid capital gains, and suggest he confirm with his advisor."
   ],
   "answer": 3,
   "why": "Long-term appreciated securities given directly to a charity are generally deductible at fair market value and the donor avoids tax on the gain, so selling first would likely cost him tax on $340,000 of appreciation. Recommending a sale is tempting because cash feels simpler, but it disadvantages the donor. Deduction limits and his overall tax picture vary, so the right practice is to explain the general rule and have him confirm with his advisor."
@@ -397,10 +397,10 @@
   "situation": "Franklin Ortiz has made a $150,000 gift to Bayview Hospital's urology program and wants the recognition plaque in the clinic lobby to read: \"In gratitude for my recovery from prostate cancer and the care of Dr. Ellen Marsh.\" A new stewardship coordinator tells him HIPAA does not allow any mention of a diagnosis, so the wording must change. Franklin is frustrated and calls you.",
   "question": "What is the right approach?",
   "choices": [
-   "Agree with the coordinator that diagnosis information can never appear in donor recognition.",
-   "Approve the wording verbally on the call and order the plaque, since it is his own story.",
-   "Remove Dr. Marsh's name and the diagnosis without discussing it further, to be safe.",
-   "Explain that he may choose to share his own health information, and work with the privacy office to obtain his written authorization for the exact plaque wording before it is produced."
+   "Agree with the coordinator that diagnosis information can never appear in donor recognition, and suggest a plaque that names Dr. Marsh without the diagnosis.",
+   "Approve the wording verbally on the call and order the plaque, since it is his own story and he is the one who asked for the diagnosis to be included.",
+   "Remove Dr. Marsh's name and the diagnosis from the plaque without further discussion, to be safe, and use a general tribute line to the department.",
+   "Explain that he may share his own health information, and work with the privacy office to get his written authorization for the exact wording."
   ],
   "answer": 3,
   "why": "HIPAA limits what the hospital may use or disclose without authorization, but a patient can authorize disclosure of his own information, so the solution is a written authorization for the exact wording. The coordinator's blanket refusal is the tempting error because it sounds cautious, but it is inaccurate and disrespects the donor's wish to tell his story. A verbal approval leaves no record and does not meet the hospital's documentation obligations."
@@ -411,10 +411,10 @@
   "situation": "Fairhaven Health Foundation's grateful patient report shows that 31 of 38 physician referrals in the past year came from just two of the 40 physicians who completed program orientation. Those two referrals led to $1.8 million in gifts. The foundation's new vice president, Courtney Blake, wants to set a quota requiring every physician to refer at least three patients a year.",
   "question": "What should you recommend to Courtney instead?",
   "choices": [
-   "Adopt the quota and report physicians who miss it to their department chairs.",
-   "Drop the physician referral program and rely solely on wealth screening of patients.",
-   "Focus on cultivating more physician champions: meet the most promising physicians one on one, share the two champions' stories and results, and offer coaching and recognition rather than quotas.",
-   "Ask the two champion physicians to refer more patients from other doctors' practices."
+   "Adopt the referral quota, and report physicians who miss it to their department chairs so that participation becomes part of their annual reviews.",
+   "Drop the physician referral program and rely solely on wealth screening of patients, which can identify more prospects with far less physician time.",
+   "Cultivate more physician champions: meet promising physicians one on one, share the two champions' results, and offer coaching and recognition, not quotas.",
+   "Ask the two champion physicians to identify and refer more patients from other doctors' practices, since they already understand the program well."
   ],
   "answer": 2,
   "why": "Physician engagement grows through relationships, peer examples and making the role easy, and the two champions show what success looks like. Quotas are tempting because they promise volume, but they turn a voluntary partnership into a compliance exercise and can push physicians to refer patients awkwardly or not at all. Asking champions to refer other doctors' patients would bypass those physicians and the patients' care relationships."
@@ -425,10 +425,10 @@
   "situation": "At Oakmont Family Services, the board adopted a policy two years ago that every member makes an annual personal gift that is meaningful to them. Board member Curtis Webb, a retired accountant who chairs the finance committee and volunteers about ten hours a month, has not given this year. When the executive director mentioned it, Curtis replied, \"I give my time. That's worth more than a check.\" The annual board giving report goes to a major foundation next month.",
   "question": "What is the best way to address this?",
   "choices": [
-   "Accept that his volunteer hours count as his gift and report 100 percent board giving to the foundation.",
-   "Ask the board chair to talk with Curtis privately, thank him for his service, and explain why full board giving matters to funders, inviting a gift of whatever amount is meaningful to him.",
-   "Have the executive director send Curtis a formal letter citing the policy and requesting payment by the end of the month.",
-   "Leave Curtis out of the board giving report so the participation rate is not affected."
+   "Accept that his volunteer hours count as his gift, since his time has real value to the organization, and report 100 percent board giving to the foundation.",
+   "Ask the board chair to talk with Curtis privately, thank him for his service, and explain why full board giving matters, inviting a gift meaningful to him.",
+   "Have the executive director send Curtis a formal letter citing the board giving policy and requesting his payment by the end of the month, so the expectation and the record are both clear.",
+   "Leave Curtis out of the board giving report sent to the foundation, so the participation rate is not affected while the chair works on him over the coming year."
   ],
   "answer": 1,
   "why": "Board giving is about participation and commitment, not amount, and a respectful peer conversation from the chair that honors his service is the most effective approach. Counting volunteer hours as a gift is tempting because his time is truly valuable, but reporting 100 percent giving when one member has not given would be inaccurate to the foundation. Formal letters and quiet omissions avoid the real conversation."
@@ -439,10 +439,10 @@
   "situation": "Trustee Diane Hollister of Westwood College tells you at a reception that she plans to ask her neighbor, Frank Delgado, for $250,000 for the new library next week. Frank is assigned to a major gift officer, Tomas Rivera, who has spent a year cultivating him toward a $1 million planned gift for scholarships, with a proposal meeting scheduled in six weeks. Diane does not know about Tomas's work.",
   "question": "What should you do?",
   "choices": [
-   "Thank Diane for her initiative, share the existing strategy with her confidentially, and arrange for her and Tomas to plan a coordinated approach in which her relationship strengthens the larger proposal.",
-   "Let Diane proceed, since any gift from Frank is good and a trustee's ask carries weight.",
-   "Tell Diane that Frank is off limits to trustees because he belongs to Tomas's portfolio.",
-   "Ask Tomas to move his proposal up to this week so he can ask before Diane does."
+   "Thank Diane for her initiative, share the strategy confidentially, and have her and Tomas plan a coordinated approach that strengthens the proposal.",
+   "Let Diane proceed with her lunch ask, since any gift from Frank is good news for the college and a request from a fellow trustee carries real weight with him.",
+   "Tell Diane respectfully that Frank is off limits to trustees because he is assigned to Tomas's portfolio, and ask her to cancel the lunch to protect the strategy.",
+   "Ask Tomas to move his $1 million scholarship proposal up to this week, so he can make the ask before Diane's lunch and the larger request is heard first."
   ],
   "answer": 0,
   "why": "Prospect management exists so that one donor receives one coordinated strategy, and a trustee's relationship is an asset that should be folded into that strategy, not set against it. Letting Diane proceed is tempting because her ask would likely succeed, but a $250,000 library gift could cap Frank's giving and derail a $1 million scholarship commitment. Shutting her out wastes a valuable connection and offends a willing volunteer."
@@ -453,10 +453,10 @@
   "situation": "Campaign volunteer Russell Grant, a respected alumnus of Hillcrest School, was briefed and given a written plan to ask classmate Joan Mercer for $100,000 toward the new science center. Over dinner, Russell lost his nerve and asked for \"whatever you feel comfortable with, maybe $25,000,\" and Joan agreed to $25,000 on the spot. Russell called you the next morning, embarrassed.",
   "question": "What should you do now?",
   "choices": [
-   "Thank Joan promptly and warmly for her $25,000 commitment, steward it well, debrief kindly with Russell about what happened, and plan a future conversation about a larger gift at an appropriate time.",
-   "Call Joan this week and explain that the actual request was $100,000, asking her to reconsider.",
-   "Decline to record the $25,000 until you can make the full $100,000 ask yourself.",
-   "Remove Russell from the volunteer solicitation team and take over all of his assignments."
+   "Thank Joan promptly for her $25,000 commitment, steward it well, debrief kindly with Russell, and plan a future conversation about a larger gift later.",
+   "Call Joan this week to explain that the intended request was $100,000, and ask her to reconsider while the conversation with Russell is still fresh in her mind.",
+   "Hold off on recording the $25,000 until you can meet with Joan yourself and make the full $100,000 ask, so the smaller figure does not anchor her future giving.",
+   "Remove Russell from the volunteer solicitation team and take over all of his remaining assignments, so no other prospect receives an ask that is set too low."
   ],
   "answer": 0,
   "why": "Once a donor says yes, the immediate job is gratitude and good stewardship; a well-stewarded donor is the most likely to give more later. Going back right away to say the real ask was higher is tempting because the gap is large, but it would embarrass both Joan and Russell and make her feel her gift was not enough. A supportive debrief, and more practice before future asks, helps Russell grow."
@@ -467,10 +467,10 @@
   "situation": "Albion Arts Center's board is selecting a contractor for its $12 million theater renovation, a centerpiece of the current campaign. Trustee Kenneth Morales owns a construction firm that has submitted the lowest bid. Kenneth also pledged $500,000 to the campaign and sits on the building committee, which will make the recommendation to the full board next Tuesday. The organization has a written conflict of interest policy.",
   "question": "What should happen before the building committee meets?",
   "choices": [
-   "Kenneth can participate as usual because his firm submitted the lowest bid, which benefits the organization.",
-   "The board should automatically reject Kenneth's bid to avoid any appearance of conflict.",
-   "Kenneth should increase his pledge to show his good faith and then participate in the vote.",
-   "Kenneth should disclose the conflict in writing under the policy, recuse himself from the committee's deliberation and vote, and the committee should document how it evaluated the bids independently."
+   "Kenneth can take part in the discussion and vote as usual, because his firm submitted the lowest bid and the organization benefits from getting the best price on the project.",
+   "The board should reject Kenneth's bid outright, without reviewing it, so there is no appearance of a conflict when the building committee makes its decision.",
+   "Kenneth should increase his campaign pledge to demonstrate his good faith to the board, and then participate in the committee's deliberation and vote as usual.",
+   "Kenneth should disclose the conflict in writing and recuse himself from deliberation and the vote, and the committee should document an independent review."
   ],
   "answer": 3,
   "why": "Conflict of interest policies do not necessarily bar a trustee's firm from doing business with the organization, but they require disclosure, recusal and an independent, documented decision. Letting Kenneth participate because his bid is lowest is tempting, but the policy exists precisely because a conflicted member's involvement taints even a good decision. Automatic rejection could cost the organization the best bid without cause."
@@ -481,10 +481,10 @@
   "situation": "The nominating committee at Greenfield Conservancy is filling four board seats. The current board is mostly long-serving members with deep environmental expertise, but only two members have given more than $5,000 or opened doors to new donors. The committee chair, Harriet Lowe, proposes recruiting a wealthy local developer who has never given to the conservancy and has not been asked what serving would involve, because \"he'll bring money.\"",
   "question": "What should you recommend to the nominating committee?",
   "choices": [
-   "Recruit the developer immediately and explain the giving expectations after he is elected.",
-   "Fill the seats with more environmental scientists, since mission expertise matters more than fundraising.",
-   "Build a matrix of the skills, networks and giving capacity the board needs, identify candidates who are already engaged with the mission, and discuss expectations, including giving and fundraising, during recruitment.",
-   "Leave the seats open until wealthy donors volunteer to join the board."
+   "Recruit the developer right away while he is interested, and explain the board's giving and fundraising expectations to him after he has been elected.",
+   "Fill the open seats with more environmental scientists, since deep mission expertise matters more to the board's work than fundraising or personal giving.",
+   "Build a matrix of the skills, networks and giving capacity the board needs, find candidates engaged with the mission, and discuss giving with them early.",
+   "Leave the seats open until wealthy donors express interest in joining, so the board does not fill them with members who are unable to give or raise money at a high level."
   ],
   "answer": 2,
   "why": "Effective boards are built deliberately, with candidates who care about the mission and understand from the start what membership involves, including personal giving and help with fundraising. Recruiting the developer for his wealth alone is tempting, but without engagement or clear expectations he is likely to be a disappointed and disengaged member. A skills and network matrix turns recruitment into a strategy."
@@ -495,10 +495,10 @@
   "situation": "New board member Vanessa Pryor, a successful realtor who joined the board of Hope Harbor Shelter, tells you she is eager to help the $3 million capital campaign. \"Give me a list of fifty names and I'll call them all next week,\" she says. Vanessa has never solicited a gift, and many of the shelter's top prospects are in active cultivation with the executive director.",
   "question": "How should you channel Vanessa's enthusiasm?",
   "choices": [
-   "Give her the full list of fifty names, since any outreach from a board member will help.",
-   "Review the prospect list with her to identify three to five people she knows well, brief her on each, practice the conversation together, and accompany her on the first visits.",
-   "Thank her and ask her to wait until the public phase, when board members are needed for the mailing.",
-   "Ask her to make a large personal gift instead, since inexperienced board members should not solicit."
+   "Give her the full list of fifty names so she can start calling this week, since any personal outreach from a board member will help the campaign move faster.",
+   "Pick three to five people she knows well from the list, brief her on each, practice together, and join her on the first visits.",
+   "Thank her and ask her to wait until the public phase, when board members will be needed to sign letters and make calls for the broader campaign mailing.",
+   "Ask her to make a large personal gift instead of making calls, since board members without solicitation experience should leave asking to the staff."
   ],
   "answer": 1,
   "why": "Volunteer solicitors are most effective with a small number of people they know personally, a clear briefing and practice, which also protects carefully cultivated relationships. Handing her fifty names is tempting because she is eager and the campaign needs help, but untrained cold calls to prospects in active cultivation can cause real harm. Sidelining her wastes the energy of a motivated board member."
@@ -509,10 +509,10 @@
   "situation": "The development committee of St. Luke's Lutheran Social Ministries meets monthly for 90 minutes. The agenda consists of staff reading revenue reports, event updates and a list of upcoming deadlines. Attendance has dropped from 11 members to 5, and the chair, Pastor Reuben Haas, says members feel like spectators. The ministry needs to raise $1.2 million for a new senior housing program in the next 18 months.",
   "question": "What change would most improve the committee?",
   "choices": [
-   "Add more detail to the staff reports so members feel better informed.",
-   "Send reports in advance and restructure meetings around action: a short review of results, then prospect discussions in which members identify connections and accept specific assignments, with follow-up at the next meeting.",
-   "Reduce meetings to quarterly to respect members' time without changing the agenda.",
-   "Disband the committee and have staff handle fundraising alone."
+   "Add more detail and analysis to the staff reports, with charts on every open prospect, so that committee members feel better informed and more confident at meetings.",
+   "Send reports in advance and use meetings for action: a short review of results, then prospect discussions where members take specific assignments with follow-up.",
+   "Reduce meetings to quarterly to respect members' busy schedules, keeping the same agenda and reports, so committee members are less likely to drop out or skip meetings.",
+   "Disband the committee and have the staff handle the $1.2 million goal on their own, since members are not contributing and meetings take up staff time."
   ],
   "answer": 1,
   "why": "Volunteers stay engaged when meetings use their time for decisions and actions, and prospect review with clear assignments turns a reporting session into a fundraising engine. Adding detail is tempting because it seems responsive, but it deepens the spectator problem. Meeting less often without changing the format keeps the same passive dynamic, and disbanding the committee loses the relationships the $1.2 million goal needs."
@@ -523,10 +523,10 @@
   "situation": "Martin Ellison has served on the board of Riverside Literacy Council for three years, gives $2,500 a year, attends every meeting, and freezes at the idea of asking anyone for money. At his annual board self-assessment he wrote: \"I'm not a fundraiser. I'd rather not be pushed.\" The council wants every board member to take part in fundraising this year.",
   "question": "What role should you suggest for Martin?",
   "choices": [
-   "Invite him to make thank-you calls to recent donors and to host a small gathering or tour where staff make the case, roles that build relationships without requiring him to ask.",
-   "Insist that he make at least three solicitations this year, since every board member must ask.",
-   "Excuse him from all fundraising activity, since he has made his preference clear.",
-   "Ask him to step down so the seat can go to someone comfortable with asking."
+   "Invite him to make thank-you calls to donors and to host a gathering or tour where staff make the case, roles that build relationships without asking.",
+   "Insist that he make at least three solicitations this year with staff support, since the board policy expects every member to ask and exceptions weaken it.",
+   "Excuse him from all fundraising activity, since he has made his preference clear and pressing a reluctant member may push him to leave the board.",
+   "Ask him to step down at the end of his term so the seat can go to someone who is comfortable with asking and can help the board meet its goal."
   ],
   "answer": 0,
   "why": "Fundraising includes many roles beyond the ask, and thank-you calls and hosting are valuable, comfortable entry points; thank-you calls from board members also tend to improve donor retention. Insisting on solicitations is tempting because the policy expects participation, but forcing a reluctant member to ask usually produces poor asks and resentment. Excusing him entirely wastes a loyal, engaged board member."
@@ -537,10 +537,10 @@
   "situation": "A class agent for Brandon Hall College's 25th reunion, Lisa Fong, was given a list of classmates' reunion gifts to help with her outreach. She posted a screenshot of the list, including names and dollar amounts, to the class's private social media group with the note \"Let's get everyone on here!\" Several classmates have messaged the alumni office angrily, and one says she was never told her gift would be shared.",
   "question": "What should you do first?",
   "choices": [
-   "Leave the post up, since it is a private group and the publicity will encourage participation.",
-   "Ask Lisa to edit the post to remove only the largest gifts.",
-   "Remove Lisa as class agent without explanation and avoid contacting the classmates to prevent further attention.",
-   "Contact Lisa immediately to have the post removed, apologize to the affected classmates, and then review what donor data volunteers receive and how they are trained to use it."
+   "Leave the post up for now, since it is a private group of classmates and seeing what peers gave tends to encourage participation in the class reunion gift.",
+   "Ask Lisa to edit the post to remove the largest gifts, which are the most sensitive, while leaving the smaller amounts that encourage other classmates to join in.",
+   "Remove Lisa as class agent without explanation and avoid contacting the classmates whose gifts were posted, so the incident draws no further attention.",
+   "Contact Lisa right away to remove the post, apologize to the affected classmates, then review what donor data volunteers receive and how they are trained."
   ],
   "answer": 3,
   "why": "Gift amounts are confidential unless a donor has agreed to share them, so the first priority is to stop the disclosure and apologize, then fix the process that gave a volunteer more data than she needed. Leaving the post up is tempting because peer visibility can motivate giving, but it breaks donors' trust and may violate the institution's privacy commitments. Volunteers usually need names and participation status, not amounts."
@@ -551,10 +551,10 @@
   "situation": "The stewardship committee at Grace Community Church wants to boost its annual pledge campaign, which has stalled at 62 percent of the $480,000 budget. Committee chair Harold Simmons proposes printing every family's pledge amount in the Sunday bulletin, arguing that it worked at his previous congregation decades ago. Several members of the committee are uneasy but have not spoken up.",
   "question": "What should you advise the committee?",
   "choices": [
-   "Support the plan, since transparency will motivate members to increase their pledges.",
-   "Publish the amounts but only for families who pledged more than $1,000.",
-   "Recommend against publishing individual amounts without consent, and instead share overall progress, participation rates and stories of impact, inviting members to share their own giving testimonies if they wish.",
-   "Print the names of families who have not yet pledged so they feel encouraged to respond."
+   "Support the plan, since transparency about who pledged what will motivate members to increase their pledges and help the congregation reach its goal sooner.",
+   "Publish the amounts only for families who pledged more than $1,000, so generous members are recognized while those with modest means are not compared.",
+   "Advise against publishing amounts without consent, and share overall progress, participation and impact stories instead, inviting voluntary testimonies.",
+   "Print the names, but not the amounts, of families who have not yet pledged, so they feel gently encouraged by the congregation to respond before the deadline."
   ],
   "answer": 2,
   "why": "Publishing amounts without permission exposes members' private decisions and can embarrass those who give sacrificially but modestly, which undermines community and trust. The plan is tempting because public comparison can raise numbers in the short term, but the cost to relationships is high, especially in a faith community. Progress updates, participation goals and voluntary testimonies motivate without coercion."
@@ -565,10 +565,10 @@
   "situation": "Trustee Gregory Lin signed a $100,000 pledge agreement with Summit Ridge Academy last year, payable over four years. He now writes that he would like to pay the remaining installments from his donor-advised fund at a national sponsor. The business office asks whether they can simply apply the DAF grants to his pledge and send him the usual pledge payment receipts.",
   "question": "What is the best way to handle this?",
   "choices": [
-   "Apply the DAF grants to the pledge and issue the normal pledge payment receipts to Gregory.",
-   "Refuse to accept any DAF grants from Gregory because he signed a pledge.",
-   "Explain that DAF grants cannot be used to fulfill a personal legally binding pledge, work with Gregory and his advisor on an approach such as treating future support as a nonbinding intention, and acknowledge DAF grants to the sponsor without referencing the pledge.",
-   "Accept the DAF grants and send Gregory a tax receipt for each grant as well."
+   "Apply the DAF grants to Gregory's pledge balance and issue the normal pledge payment receipts to him, since the money comes from a fund he advises.",
+   "Refuse to accept any DAF grants from Gregory because he signed a pledge, and ask him to pay the remaining balance by personal check, credit card or a transfer of stock instead.",
+   "Explain that DAF grants cannot fulfill a binding personal pledge, work with Gregory and his advisor on another structure, and acknowledge grants to the sponsor.",
+   "Accept the DAF grants toward the pledge and send Gregory a tax receipt for each grant as well, so he has the documentation he needs for his records and his advisor."
   ],
   "answer": 2,
   "why": "Because the DAF sponsor, not the donor, legally controls the grant, and the donor already received his deduction when he funded the DAF, grants should not satisfy a donor's personal binding obligation or be receipted to him. Simply applying the grants is tempting because it is convenient, but it creates problems for the donor and the sponsor. A clear conversation with Gregory and his advisor can preserve the support while handling the structure correctly."
@@ -579,10 +579,10 @@
   "situation": "Three weeks after joining the board of Lakeside Youth Orchestra, trustee Alicia Moreno learns at orientation that trustees are expected to give or raise $10,000 a year. She tells the executive director that no one mentioned this when she was recruited, that she can afford perhaps $1,500, and that she feels misled. She is a talented attorney who has already improved the orchestra's contracts.",
   "question": "What should the executive director do?",
   "choices": [
-   "Tell her the expectation is firm and ask her to resign if she cannot meet it.",
-   "Apologize for the gap in recruitment, have an honest conversation about how she can meet the expectation through a mix of her own gift and help raising funds, and fix the recruitment process so expectations are explained before election.",
-   "Waive the expectation for her privately while keeping it for everyone else.",
-   "Ask the board chair to remind her that the expectation is in the bylaws she should have read."
+   "Tell her the expectation is firm and applies to every trustee, and ask her to resign gracefully if she does not believe she can meet it this year.",
+   "Apologize for the recruitment gap, talk honestly about meeting the expectation with her own gift and fundraising help, and fix the recruitment process.",
+   "Waive the expectation for her privately this year while keeping it in place for everyone else, so a skilled new trustee is not lost over a misunderstanding that was not her fault.",
+   "Ask the board chair to remind her that the giving expectation is written in the bylaws, which every trustee receives and should have read before election."
   ],
   "answer": 1,
   "why": "The orchestra caused the problem by not discussing expectations during recruitment, so the right response owns that mistake, finds a workable path for a valuable trustee, and fixes the process. Asking her to resign is tempting because it enforces the policy, but it loses a skilled volunteer over an organizational failure. A private waiver creates unequal treatment that others will eventually notice."
@@ -593,10 +593,10 @@
   "situation": "At Northwind Food Bank, board member Philip Grayson, a retired sales executive, has started emailing the two major gift officers directly, assigning them donors to visit and asking for weekly activity reports. One officer, Danielle Wu, tells the development director she is now receiving conflicting priorities from Philip and from her supervisor. Philip means well and has opened several strong donor relationships.",
   "question": "What should the development director do?",
   "choices": [
-   "Raise the issue with the executive director so that she and the board chair can talk with Philip about governance roles, while channeling his ideas and connections through the development director and a regular prospect review.",
-   "Tell Danielle to follow Philip's instructions, since he is a board member and has good relationships.",
-   "Ask Danielle to ignore Philip's emails without saying anything to him.",
-   "Confront Philip directly at the next board meeting in front of the full board."
+   "Raise it with the executive director so she and the chair can discuss roles with Philip, and channel his ideas through you and prospect review.",
+   "Tell Danielle to follow Philip's instructions for now, since he is a board member with strong donor relationships and pushing back could cost the organization real support.",
+   "Ask Danielle to quietly ignore Philip's emails without saying anything to him, so the issue fades without an uncomfortable conversation with a board member.",
+   "Confront Philip directly at the next board meeting in front of the full board, so every trustee hears clearly that board members do not direct staff."
   ],
   "answer": 0,
   "why": "Boards govern and support; staff are managed by staff leadership, so when a board member starts directing staff, the executive director and board chair should address roles respectfully while keeping the member's energy and contacts in play. Telling Danielle to comply is tempting to avoid friction, but it gives her two bosses and undermines her supervisor. Ignoring him or confronting him publicly will damage a useful relationship."
@@ -607,10 +607,10 @@
   "situation": "Brightwater University is recruiting a chair for its $150 million campaign cabinet. Candidate one, Elliott Barnes, is the wealthiest alumnus on record but has given modestly and rarely attends events. Candidate two, Dr. Naomi Sato, a respected physician and trustee, has just made a $5 million leadership commitment, is well connected among alumni, and has said she would be willing to ask others. The president is drawn to Elliott's wealth.",
   "question": "Whom should you recommend, and why?",
   "choices": [
-   "Recommend Elliott, because appointing him chair is the best way to secure a lead gift from him.",
-   "Recommend appointing both as co-chairs so the university does not have to choose.",
-   "Recommend that the president serve as campaign chair to avoid offending either candidate.",
-   "Recommend Naomi, because a campaign chair should have made a leadership gift, be respected by peers and be willing to ask, while continuing to cultivate Elliott separately."
+   "Recommend Elliott, because appointing him campaign chair is the surest way to secure a lead gift from him and to draw him closer to the university.",
+   "Recommend appointing Elliott and Naomi as co-chairs, so the university does not have to choose and benefits from both his wealth and her experience.",
+   "Recommend that the president serve as campaign chair, which avoids offending either candidate and keeps both available for other volunteer roles.",
+   "Recommend Naomi, since a chair should have made a leadership gift, be respected by peers and be willing to ask, while you keep cultivating Elliott."
   ],
   "answer": 3,
   "why": "Campaign chairs lead by example and by asking, so a chair who has made a leadership gift and is willing to solicit peers brings credibility no title can create. Choosing Elliott is tempting because a chair title might draw a big gift, but appointing an unengaged person to the most visible volunteer role hoping he will grow into it usually leaves the cabinet without a real leader. Elliott is better cultivated as a prospect."
@@ -621,10 +621,10 @@
   "situation": "The volunteer gala committee for Cascade Watershed Alliance has committed $68,000 in expenses for an event budgeted at $45,000, including a band and upgraded catering, without staff approval. The gala's revenue goal is $150,000, and ticket sales are tracking slightly behind last year. The committee chair, Monica Ruiz, a major donor, says the upgrades will \"pay for themselves.\" Two of the new vendor contracts carry cancellation fees, and the event is ten weeks away.",
   "question": "What should the development director do?",
   "choices": [
-   "Let the committee continue, since Monica is a major donor and may cover the overage.",
-   "Cancel all committee contracts unilaterally and plan the event with staff only.",
-   "Raise ticket prices immediately to cover the additional $23,000.",
-   "Meet promptly with Monica to review the budget together, clarify approval authority for spending, identify cuts or underwriting for the overage, and put a written expense approval process in place for the rest of the planning."
+   "Let the committee continue as planned, since Monica is a major donor and is likely to cover the full overage herself once she sees the final event budget and receipts.",
+   "Cancel the committee's contracts unilaterally and plan the remainder of the event with staff only, so spending is fully under the organization's control from here on.",
+   "Raise ticket prices right away to cover the additional $23,000, so the overage is paid by attendees and the committee's plans can stay as they are.",
+   "Meet with Monica to review the budget together, clarify spending authority, find cuts or underwriting for the overage, and set up a written approval process."
   ],
   "answer": 3,
   "why": "Volunteers bring energy and connections, but spending authority belongs to the organization, and a direct, respectful budget conversation that seeks cuts or underwriting protects the event's net revenue. Hoping Monica covers the gap is tempting because she is a major donor, but assuming it without asking leaves the organization exposed. Cancelling contracts unilaterally would alienate the committee and could incur penalties."
@@ -635,10 +635,10 @@
   "situation": "Fernwood Community College needs $2 million for a new advanced manufacturing lab. The Harlan Family Foundation, which gave the college $150,000 for student emergency aid two years ago, has published guidelines stating that it does not fund capital projects or equipment. Your dean, Robert Kaplan, wants to submit a $500,000 lab proposal anyway, arguing that \"they like us and guidelines are flexible.\"",
   "question": "What should you recommend?",
   "choices": [
-   "Submit the $500,000 lab proposal, since the existing relationship should outweigh the guidelines.",
-   "Submit the lab proposal but describe the equipment as program support to fit the guidelines.",
-   "Call the program officer to update her on the college's work and ask what the foundation's current priorities are, then propose something that fits, such as workforce scholarships or program support for lab students.",
-   "Stop contacting the foundation because it does not fund the college's top priority."
+   "Submit the $500,000 lab proposal anyway, since the foundation's long relationship with the college should outweigh its published guidelines on capital requests.",
+   "Submit the lab proposal but describe the equipment purchase as program support for lab students, so the request fits within the foundation's guidelines.",
+   "Call the program officer to update her and ask about the foundation's current priorities, then propose something that fits, such as workforce scholarships.",
+   "Stop contacting the foundation for now, because it does not fund the college's top priority and staff time is better spent on funders that support capital."
   ],
   "answer": 2,
   "why": "Foundations publish guidelines to focus their limited funds, and respecting them while seeking an aligned opportunity preserves the relationship and improves the chance of a grant. Submitting anyway is tempting because the foundation has been generous, but an out-of-guidelines proposal signals that the college has not listened and can harm future requests. Relabeling equipment is misleading, and walking away gives up a proven funder."
@@ -649,10 +649,10 @@
   "situation": "You have scheduled a 30-minute introductory call with Grace Adeyemi, a program officer at the Meridian Health Foundation, which funds community health programs in your region. Your organization, Eastside Neighborhood Clinic, hopes to expand its diabetes prevention program. Your executive director, Paul Henderson, wants to use the call to walk Grace through a 20-slide presentation and close by asking for $300,000.",
   "question": "How should you approach the call?",
   "choices": [
-   "Use the full presentation and close with the $300,000 request, since program officers appreciate directness.",
-   "Prepare a brief overview of the program and its results, but spend most of the call asking Grace about the foundation's strategy, what she is seeing in the field and whether the program might fit, before discussing any amount.",
-   "Ask Grace to send the foundation's application form and end the call quickly to respect her time.",
-   "Avoid discussing the program and spend the call on personal small talk to build rapport."
+   "Use the full presentation and close with the $300,000 request, since program officers appreciate directness and a clear ask makes the most of a short call.",
+   "Prepare a brief overview of the program and results, but spend most of the call asking Grace about the foundation's strategy and fit before discussing any amount.",
+   "Ask Grace to send the foundation's application form and end the call quickly to respect her time, then let the written proposal make the case in full detail.",
+   "Keep discussion of the program light and spend most of the call on personal conversation to build rapport, saving the substance for a later meeting with Grace."
   ],
   "answer": 1,
   "why": "An introductory call with a program officer is primarily a listening conversation; learning the foundation's priorities and fit shapes a stronger proposal and builds trust. Presenting and asking is tempting because it feels efficient, but asking for a specific amount before understanding fit often leads to a polite decline. Rushing off the call misses insights that rarely appear in written guidelines."
@@ -663,10 +663,10 @@
   "situation": "The Westfield Community Foundation has declined Arbor Hill Theater's $75,000 request for a youth arts program. The letter is brief and gives no reason. Your artistic director, Celeste Navarro, is upset and wants to resubmit the same proposal in the next cycle with a stronger cover letter. You have a cordial relationship with the program officer, Daniel Ruiz. The next grant cycle opens in four months, and the foundation funded two other youth arts programs this round.",
   "question": "What is the best next step?",
   "choices": [
-   "Thank the foundation for its consideration and ask Daniel for a brief conversation to understand how the proposal was viewed and what might make a future request more competitive.",
-   "Resubmit the same proposal next cycle with a stronger cover letter, as Celeste suggests.",
-   "Write to the foundation's board chair to appeal the decision.",
-   "Remove the foundation from the prospect list, since a decline means it is not interested."
+   "Thank the foundation for its consideration, and ask Daniel for a short conversation about how the proposal was viewed and what would make a future one stronger.",
+   "Resubmit the same proposal next cycle with a stronger cover letter, as Celeste suggests, since the program itself is strong and the timing may simply have been off this year.",
+   "Write to the foundation's board chair to appeal the decision, explaining the program's results and asking the board to reconsider the proposal at its next meeting.",
+   "Remove the foundation from the active prospect list, since a decline usually means it is not interested, and focus effort on funders with more promising fit."
   ],
   "answer": 0,
   "why": "A decline is often about timing, competition or fit rather than quality, and a gracious request for feedback provides information while strengthening the relationship. Resubmitting unchanged is tempting because the program is good, but without understanding why it was declined, the same result is likely. Appealing to the board chair bypasses the program officer and damages trust."
@@ -677,10 +677,10 @@
   "situation": "A regional bank offers to sponsor Pine Valley Zoo's family festival for $40,000. In return, the bank's marketing team asks for its logo on banners, plus signs stating \"the best mortgage rates in the county\" and a booth offering account sign-up discounts. Your finance director, Ingrid Olsen, is concerned about how the payment will be treated for tax purposes. The festival is two months away.",
   "question": "How should you respond to the bank?",
   "choices": [
-   "Welcome the sponsorship with acknowledgment benefits such as name and logo recognition, explain that comparative or promotional claims and sales offers would turn it into advertising, and confirm the final terms with your finance director and tax advisor.",
-   "Accept all the bank's requests, since sponsorship income is always treated the same way regardless of the benefits.",
-   "Decline the sponsorship because corporations cannot receive any recognition for supporting a nonprofit.",
-   "Accept the requests but record the payment as an unrestricted donation so no tax questions arise."
+   "Welcome the sponsorship with name and logo recognition, explain that comparative claims or sales offers would make it advertising, and confirm the terms.",
+   "Accept all of the bank's requests, since sponsorship income from a local business is treated the same way for tax purposes regardless of the benefits it receives in return.",
+   "Decline the sponsorship, because a corporation that receives logo placement or other recognition for its support turns the payment into taxable advertising income.",
+   "Accept the bank's requests but record the payment as an unrestricted donation in the books, so the arrangement does not raise tax questions at year-end."
   ],
   "answer": 0,
   "why": "Sponsorship payments are generally treated favorably when the sponsor receives acknowledgment such as its name and logo, but qualitative or comparative claims and inducements to buy can make the arrangement advertising, with possible tax consequences for the organization. Accepting every request is tempting because the money is attractive, but it ignores that distinction. Recording it as a pure donation would misstate the arrangement."
@@ -691,10 +691,10 @@
   "situation": "The Lindgren Foundation has invited Mapleton Habitat Partners to submit a $200,000 proposal for a home repair program for older homeowners. The foundation caps indirect costs at 10 percent. Your organization's true indirect rate is about 18 percent, and your program director, Owen Fitzgerald, suggests reclassifying some administrative salaries as direct program costs to stay under the cap. The proposal is due in three weeks, and the program officer has encouraged you to apply.",
   "question": "What should you do?",
   "choices": [
-   "Reclassify administrative salaries as program costs so the budget fits under the cap.",
-   "Decline to apply because the foundation's cap is unfair to nonprofits.",
-   "Submit the budget with an 18 percent indirect rate and hope the foundation makes an exception.",
-   "Comply with the cap honestly, include legitimately direct costs such as program supervision and site expenses as direct, and consider explaining your true costs to the program officer or seeking other funding for the gap."
+   "Reclassify the administrative salaries in the budget as program costs, so the budget fits under the 10 percent cap and the full cost of the program is still covered.",
+   "Decline to apply, because the foundation's cap is unfair to nonprofits and accepting it would leave the organization subsidizing the project from other funds.",
+   "Submit the budget with an 18 percent indirect rate, explain the true cost in the narrative, and hope the foundation makes an exception for a strong program.",
+   "Comply with the cap honestly, list legitimately direct costs such as program supervision as direct, and explain your true costs to the program officer."
   ],
   "answer": 3,
   "why": "Grant budgets must be accurate, and many costs that organizations treat as overhead, such as program supervision or project-specific rent, are legitimately direct when they serve the project. Reclassifying administrative salaries that do not serve the project is tempting because it solves the budget, but it misrepresents costs and creates audit risk. A candid conversation about full costs can also build the funder's understanding."
@@ -705,10 +705,10 @@
   "situation": "Your organization, Northside Youth Mentoring, received a $120,000 grant from the Corwin Foundation to match 200 young people with mentors this year. With six weeks left before the report is due, you have made 140 matches, largely because a volunteer recruitment partner closed mid-year. Your executive director suggests counting youth on the waiting list as \"engaged\" to bring the number closer to 200.",
   "question": "What should you do?",
   "choices": [
-   "Count waiting-list youth as engaged so the report shows numbers close to 200.",
-   "Ask for a report extension without explaining why, hoping to close the gap.",
-   "Contact the program officer before the report is due, explain the shortfall and its cause honestly, share what you learned and a revised plan, and report the actual 140 matches.",
-   "Submit the report with the 140 matches but no explanation, and let the foundation ask if it is concerned."
+   "Count the youth on the waiting list as engaged participants, since they have been screened and contacted, so the report shows numbers close to the 200 target.",
+   "Ask the foundation for a report extension without explaining why, and use the extra months to recruit mentors and try to close the gap before reporting.",
+   "Contact the program officer before the report is due, explain the shortfall honestly, share a revised plan, and report the actual 140 matches.",
+   "Submit the report on time with the 140 matches but no explanation of the shortfall, and let the foundation follow up if it has concerns about the results."
   ],
   "answer": 2,
   "why": "Funders expect programs to face setbacks, and early, honest communication with a clear explanation and plan builds credibility and often preserves future funding. Recasting waiting-list youth as engaged is tempting because it makes the numbers look better, but it misrepresents results to a funder and could jeopardize the relationship and the organization's reputation. Silence leaves the program officer to discover the gap alone."
@@ -719,10 +719,10 @@
   "situation": "Blue Heron Coastal Alliance, a marine conservation group, has been approached by a regional petroleum company offering $250,000 to sponsor a beach restoration program, with its logo on all program materials. Two board members are excited about the funding; two others warn that accepting could alienate members and partners. The organization has a gift acceptance policy that refers questionable gifts to a committee.",
   "question": "What should the executive director do?",
   "choices": [
-   "Accept the gift immediately, since the program will help the coast regardless of the source.",
-   "Refer the offer to the gift acceptance committee, which should weigh mission alignment, reputational risk and the proposed recognition terms, and document its decision before any response to the company.",
-   "Decline immediately without board discussion to avoid any controversy.",
-   "Accept the gift but leave the company's logo off materials without telling them."
+   "Accept the gift immediately, since the restoration program will help the coast regardless of the source and a delay could lead the company to give elsewhere.",
+   "Refer the offer to the gift acceptance committee to weigh mission fit, reputational risk and the recognition terms, and document its decision before responding.",
+   "Decline the offer right away, without taking it to the board or committee, so the organization avoids any controversy with members and partners.",
+   "Accept the gift but quietly leave the company's logo off program materials without telling them, so the organization benefits without the public association."
   ],
   "answer": 1,
   "why": "Gift acceptance policies exist for exactly this kind of decision, so the committee should evaluate alignment, risk and terms and record its reasoning. Accepting immediately is tempting because the program is valuable, but corporate gifts can carry reputational consequences that affect members, partners and credibility. Unilateral rejection and quietly changing the agreed recognition are both poor practice."
@@ -733,10 +733,10 @@
   "situation": "The Whitmore Family Foundation has given Cedar Hill Hospice $25,000 a year for six years. It has no staff and no published guidelines. Its president, Eleanor Whitmore, 71, is also an individual donor who attends hospice events and recently told a board member she was \"thinking about something more meaningful.\" Your grants manager plans to send the standard annual renewal proposal next month.",
   "question": "What is the best approach?",
   "choices": [
-   "Send the standard renewal proposal on schedule, since the foundation has always responded to it.",
-   "Treat the relationship like a major gift: have the executive director or a gift officer visit Eleanor to learn what she has in mind, and shape any proposal around that conversation.",
-   "Send a renewal proposal for $100,000 to test her interest in a larger gift.",
-   "Wait for Eleanor to bring up the idea again before making contact."
+   "Send the standard renewal proposal on schedule, since the foundation has responded well to it for years and Eleanor can raise her larger idea in her reply.",
+   "Treat it like a major gift: have the executive director visit Eleanor to learn what she has in mind, and shape any proposal around that conversation.",
+   "Send a renewal proposal for $100,000 instead of $25,000, which tests her interest in a larger gift and gives her a concrete figure to react to.",
+   "Wait for Eleanor to bring up the idea again herself before making contact, so the organization does not seem to be pressing a longtime funder."
   ],
   "answer": 1,
   "why": "Small family foundations are often extensions of individual donors, and Eleanor's comment is a clear signal that a personal conversation, not a routine proposal, is the right next step. Sending the standard renewal is tempting because it has worked, but it would ignore her hint and could cap the relationship at $25,000. Quadrupling the ask without a conversation risks missing what she actually wants to do."
@@ -747,10 +747,10 @@
   "situation": "Midway through a two-year, $180,000 grant from the Stanton Foundation for after-school tutoring, Lincoln Park Learning Center learns that a city program will now cover tutor salaries. Your program director, Keisha Barnes, wants to use $60,000 of the remaining grant funds to start a summer reading program instead, which she believes fits the foundation's mission. The grant agreement restricts funds to the tutoring program.",
   "question": "What should you do?",
   "choices": [
-   "Contact the program officer, explain the change, and request written approval to reallocate the funds to the summer program before spending them.",
-   "Reallocate the $60,000 now, since summer reading is consistent with the foundation's mission.",
-   "Return the $60,000 to the foundation without discussion.",
-   "Keep spending on tutoring even though the city now covers salaries, to stay within the agreement."
+   "Contact the program officer, explain the change, and request written approval to reallocate the funds to the summer program before spending any of them.",
+   "Reallocate the $60,000 to the summer program now, since summer reading fits the foundation's mission, and describe the change in the final grant report.",
+   "Return the unspent $60,000 to the foundation with a thank-you letter, since the original purpose no longer applies and changing it is not allowed.",
+   "Keep spending the grant on tutoring even though the city now covers the salaries, so the organization stays strictly within the grant agreement."
   ],
   "answer": 0,
   "why": "Restricted grant funds must be used as agreed unless the funder approves a change in writing, and most funders welcome a proactive request when circumstances change. Reallocating without approval is tempting because the new program seems aligned, but it breaches the agreement and erodes trust. Returning the funds without discussion forfeits support the foundation might gladly redirect, and double-funding salaries wastes the grant."
@@ -761,10 +761,10 @@
   "situation": "Your analysis at Glenwood University shows that about 1,800 alumni donors work for companies with employee matching gift programs, yet only 9 percent of eligible gifts were matched last year. The annual giving director, Ryan Choi, estimates that $310,000 in potential matches went unclaimed. The university's online form does not mention matching gifts, and acknowledgments do not remind donors. Several large employers in the region match gifts two to one, and some impose submission deadlines within the calendar year.",
   "question": "What is the most effective first step?",
   "choices": [
-   "Send a single email to all donors about matching gifts at the end of the fiscal year.",
-   "Ask companies directly to match their employees' gifts without donors submitting requests.",
-   "Wait for donors to submit matches on their own, since it is their responsibility.",
-   "Add employer matching prompts to the online giving form and acknowledgments, and follow up personally with donors whose employers offer matches, making the process easy for them."
+   "Send a single email to all donors about matching gifts at the end of the fiscal year, reminding them to check with their employers before deadlines pass.",
+   "Ask the major local employers to match their employees' gifts directly from your records, so donors do not need to submit their own match requests.",
+   "Wait for donors to submit matches on their own, since claiming a match is their responsibility and repeated reminders could feel like a second ask.",
+   "Add employer matching prompts to the giving form and acknowledgments, and follow up personally with donors whose employers offer matches."
   ],
   "answer": 3,
   "why": "Matching gifts usually require the donor to submit a request, so prompting at the moment of giving and following up afterward is the most reliable way to capture unclaimed funds. A single year-end email is tempting because it is easy, but it reaches donors long after they gave, when many deadlines may have passed. Most programs process matches only through employee requests."
@@ -775,10 +775,10 @@
   "situation": "An industrial robotics firm offers Cobalt Valley Community College $800,000 in equipment and training for a new automation program. The draft agreement gives the company the right to approve course content and select which students enter the program, and requires that graduates interview with the company first. The dean, Patricia Webb, wants to sign quickly because the equipment would transform the program.",
   "question": "What should you recommend?",
   "choices": [
-   "Sign the agreement as drafted, since the equipment is too valuable to risk.",
-   "Decline the partnership because companies should never have input on curriculum.",
-   "Welcome the partnership but negotiate terms that keep curriculum and admission decisions with the college, perhaps through an advisory role for the company and hiring opportunities that do not restrict students.",
-   "Sign the agreement but plan to ignore the curriculum and admissions provisions later."
+   "Sign the agreement as drafted, since the equipment is too valuable to risk and the company's input on curriculum is common in industry partnerships.",
+   "Decline the partnership, because companies should never have input on curriculum or admissions, even in an advisory capacity for a workforce program.",
+   "Welcome the partnership but negotiate terms that keep curriculum and admissions with the college, perhaps with an advisory role for the company.",
+   "Sign the agreement as drafted, but plan to set aside the curriculum and admissions provisions later once the equipment has been installed."
   ],
   "answer": 2,
   "why": "Industry partnerships are valuable for workforce programs, and an advisory role for the company is common, but academic control over curriculum and admissions must stay with the college. Signing as drafted is tempting because the equipment is transformative, but it surrenders academic governance and student choice. Signing while intending to ignore terms is dishonest and invites disputes."
@@ -789,10 +789,10 @@
   "situation": "Redstone Engineering wants to give Lakeland University $50,000 a year for scholarships and asks that the company's HR director choose the recipients each year from a list of applicants, including the children of two senior employees. The company's representative, Victor Hale, assumes the gift will be fully deductible and wants the scholarship named for the company. Your scholarship office already runs a committee that selects recipients for 140 endowed funds each spring.",
   "question": "How should you respond?",
   "choices": [
-   "Accept the arrangement as proposed, since corporations often have input into the scholarships they fund.",
-   "Allow the company to select recipients but exclude the senior employees' children.",
-   "Welcome the scholarship and naming, invite the company to help shape the selection criteria, and explain that the university's scholarship committee must select recipients for the gift to be a charitable contribution.",
-   "Decline the gift because companies cannot fund named scholarships."
+   "Accept the arrangement as proposed, since corporations often have input into the scholarships they fund and the company is a generous partner.",
+   "Allow the company to select the recipients, but exclude the children of senior employees, so the selection does not look like a benefit to insiders.",
+   "Welcome the scholarship and naming, invite the company to shape the criteria, and explain the university's committee must select recipients.",
+   "Decline the gift, because companies cannot fund named scholarships at a university, and suggest they support a general fund for students instead."
   ],
   "answer": 2,
   "why": "Donors may establish criteria, but when a donor selects specific individuals to benefit, the payment is no longer a gift to the institution and generally is not deductible, and selecting employees' children raises additional concerns. Accepting as proposed is tempting because the company is generous and the arrangement seems common, but it compromises both the institution's control and the donor's tax treatment. Criteria input and naming give the company meaningful involvement."
@@ -803,10 +803,10 @@
   "situation": "Your draft proposal to the Dorrance Foundation for Bridgeway Reentry Services, which helps people returning from incarceration find work, describes activities in detail: 12 job readiness workshops, weekly case management and an employer breakfast. The foundation's guidelines emphasize measurable outcomes. Your colleague, Simone Price, reviewing the draft, notes that it never says what will change for participants. The proposal requests $85,000 and is due in ten days, and last year's program served 64 participants.",
   "question": "How should you revise the proposal?",
   "choices": [
-   "Add more activities to show the program is comprehensive.",
-   "Add specific, measurable outcomes, such as the share of participants employed at 90 days and retained at six months, with baseline data and how you will track them, linking each activity to an outcome.",
-   "Add compelling participant stories in place of outcome data, since numbers can be hard to collect.",
-   "Promise ambitious outcomes, such as 100 percent employment, to stand out from other applicants."
+   "Add more activities and services to the proposal, such as workshops and mentoring, to show the funder the program is comprehensive and well designed for participants.",
+   "Add measurable outcomes, such as the share of participants employed at 90 days and at six months, with baselines and tracking, linked to each activity.",
+   "Replace the activity list with compelling participant stories instead of outcome data, since reliable employment numbers can be hard to collect for a small program.",
+   "Promise ambitious outcomes, such as 100 percent employment within 90 days, so the proposal stands out from other applicants in a competitive round."
   ],
   "answer": 1,
   "why": "Outcome-focused funders want to know what will be different for participants and how the organization will measure it, so the proposal should connect activities to measurable, realistic results. Adding activities is tempting because it shows effort, but it does not answer the funder's core question. Stories complement data but do not replace it, and unrealistic promises set up failure at reporting time."
@@ -817,10 +817,10 @@
   "situation": "The Abernathy Trust has funded Riverside Art Center's teen studio program at $90,000 a year for seven years. At a recent site visit, the program officer, Marion Cho, mentioned that the trust's board is reviewing long-term grants and may shift priorities. The teen studio's budget is $150,000, and no other funder supports it at more than $15,000. The trust's board meets in four months, and your current grant ends in nine.",
   "question": "What should you do now?",
   "choices": [
-   "Ask Marion candidly about the trust's timeline and whether a transition plan or final grant is possible, and begin building a diversified funding plan for the program immediately.",
-   "Continue as usual and wait for formal word from the trust before making any changes.",
-   "Ask the trust to increase its grant to $150,000 to fully fund the program before it changes priorities.",
-   "Close the teen studio now to avoid a funding crisis later."
+   "Ask Marion candidly about the trust's timeline and whether a transition plan or final grant is possible, and start diversifying the program's funding now.",
+   "Continue as usual and wait for formal word from the trust before making changes, since a priorities review often ends with long partners renewed.",
+   "Ask the trust to increase its grant to $150,000 to fully fund the program before it changes priorities, so the studio is covered for at least another year.",
+   "Close the teen studio now to avoid a sudden funding crisis later, and redirect its staff to programs that have more secure and diverse funding."
   ],
   "answer": 0,
   "why": "When a long-term funder signals a change, the best response is candid conversation about timing and a possible transition, paired with immediate diversification so the program does not depend on one source. Waiting for formal notice is tempting because nothing is certain yet, but it wastes the lead time needed to replace $90,000. Asking for a large increase during a priorities review is poorly timed."
@@ -831,10 +831,10 @@
   "situation": "During a call, the program officer at the Kessler Family Foundation tells you that Pinewood Community Health Center could probably receive $250,000 instead of the $150,000 it planned to request, if it expands the dental outreach project from two counties to four. Your clinical director, Dr. Alan Brooks, says the center currently cannot recruit enough dental hygienists to serve four counties within the grant year.",
   "question": "How should you respond to the program officer?",
   "choices": [
-   "Apply for $250,000 and four counties, then figure out staffing after the grant is awarded.",
-   "Apply for $250,000 for two counties without mentioning the larger scope.",
-   "Decline to apply at all, since the foundation's expectations exceed your capacity.",
-   "Thank her for the encouragement, explain the staffing constraint honestly, and propose a phased plan, perhaps funding two counties now with planning for expansion, or a larger multi-year grant tied to a realistic hiring timeline."
+   "Apply for $250,000 and all four counties as she suggests, then work out the staffing and hiring plan after the grant has been awarded.",
+   "Apply for $250,000 for the two counties you can serve, without mentioning the larger scope, so the request matches what you can deliver.",
+   "Decline to apply at all this cycle, since the foundation's expectations exceed your capacity and a smaller request might disappoint her.",
+   "Thank her, explain the staffing constraint honestly, and propose a phased plan, perhaps two counties now or a multi-year grant tied to hiring."
   ],
   "answer": 3,
   "why": "Promising what you cannot deliver risks failure at reporting time and damages credibility with a funder that is clearly eager to help; a phased or multi-year proposal turns her interest into a realistic plan. Accepting the larger scope is tempting because more money is on the table, but understaffed expansion often produces poor outcomes. Withdrawing entirely wastes a strong relationship."
@@ -845,10 +845,10 @@
   "situation": "Your year-end email series at Woodland Children's Home reported open rates of 48 percent this year, compared with 22 percent two years ago, yet online revenue from the series was flat. A board member, Tracy Holm, wants to know why such a big jump in opens did not produce more money. Your email platform notes that some email apps now preload messages, which registers opens whether or not people read them.",
   "question": "How should you evaluate the email program?",
   "choices": [
-   "Report the higher open rates as evidence the series is more engaging than ever.",
-   "Increase the number of emails, since high open rates show the audience wants more.",
-   "Stop using email for fundraising because the data cannot be trusted.",
-   "Explain that open rates have become unreliable because of automatic preloading, and judge the series mainly on click-throughs, conversion rates, gifts and revenue per email sent."
+   "Report the higher open rates to the board as evidence that the redesigned series is more engaging than ever, and use them to justify expanding the program.",
+   "Increase the number of emails in the series, since the high open rates show that the audience is reading closely and wants to hear from you more often.",
+   "Stop relying on email for fundraising, because if open rates are unreliable the rest of the data cannot be trusted and the channel is too hard to evaluate.",
+   "Explain that open rates are unreliable because of automatic preloading, and judge the series mainly on clicks, conversions, gifts and revenue per email."
   ],
   "answer": 3,
   "why": "Privacy features in some email apps inflate open rates, so opens are now a weak signal and clicks, conversions and revenue are better measures of performance. Celebrating the higher open rate is tempting because the number looks good, but it would mislead the board and hide that the series is not producing more giving. Email remains valuable; it needs better metrics, not abandonment."
@@ -859,10 +859,10 @@
   "situation": "Clearview Animal Rescue has 1,100 monthly donors averaging $22 a month. Your report shows that 14 percent of monthly donors lapsed in the past year, and more than half of those lapses were due to declined or expired credit cards, not donors choosing to stop. Nobody contacts donors when a payment fails; the record simply goes inactive after three failed attempts. Your director, Amanda Byrne, wants to launch a costly new acquisition campaign.",
   "question": "What should you prioritize first?",
   "choices": [
-   "Launch the new acquisition campaign to replace the lapsed donors.",
-   "Send all lapsed monthly donors a standard renewal letter at the end of the year.",
-   "Set up automatic card updating through your payment processor and a prompt, friendly failed-payment follow-up by email, text and phone, so involuntary lapses are recovered.",
-   "Ask current monthly donors to increase their gifts to offset the lost revenue."
+   "Launch the planned acquisition campaign right away to replace the lapsed monthly donors, so the program's total number of donors does not keep falling.",
+   "Send all of the lapsed monthly donors a standard renewal letter at the end of the year, inviting them to restart their monthly gift with a new card.",
+   "Set up automatic card updating through the payment processor, plus prompt, friendly failed-payment follow-up by email, text and phone.",
+   "Ask current monthly donors to increase their gifts by a few dollars a month, which offsets the lost revenue without the cost of finding new donors."
   ],
   "answer": 2,
   "why": "Involuntary lapses from failed payments are the most fixable loss in a monthly giving program, and card updater services plus quick, friendly outreach typically recover many of these donors at little cost. A new acquisition campaign is tempting because it feels proactive, but acquiring a new donor costs far more than keeping an existing one, and the leak would keep draining the program. A year-end letter comes too late for most."
@@ -873,10 +873,10 @@
   "situation": "It is two days before Giving Tuesday at Seaview Arts Academy. The marketing coordinator, Jordan Ellis, has designed emails and social posts saying \"Every gift doubled up to $50,000!\" When you ask who is providing the match, Jordan says a board member, Rachel Stein, mentioned last month that she \"might help with a match,\" but nothing has been confirmed. Last year's Giving Tuesday campaign raised $38,000 from about 400 donors.",
   "question": "What should you do?",
   "choices": [
-   "Launch with the matching language, since Rachel will probably follow through.",
-   "Hold the matching language until Rachel or another donor confirms the commitment and its terms in writing, and launch with accurate messaging, adding the match only once it is real.",
-   "Launch with the matching language and cover any shortfall from the general budget if needed.",
-   "Launch with the matching language and remove it quietly from the website if the match falls through."
+   "Launch with the matching language as planned, since Rachel has said she intends to give and urgency is what drives results on Giving Tuesday.",
+   "Hold the matching language until Rachel or another donor confirms the match and its terms in writing, and add it to the campaign only once it is real.",
+   "Launch with the matching language, and cover any shortfall in the match from the general budget if Rachel's commitment does not come through.",
+   "Launch with the matching language, and remove it quietly from the website and emails if the match falls through before the campaign ends."
   ],
   "answer": 1,
   "why": "Telling donors their gifts will be doubled is a factual claim, so a match must be confirmed with clear terms before it is advertised. Launching anyway is tempting because Rachel probably means it and urgency drives Giving Tuesday results, but if the match never materializes, donors were misled. Quietly covering or deleting the claim later does not fix the fact that donors acted on it."
@@ -887,10 +887,10 @@
   "situation": "Tickets to Hollybrook Community Foundation's spring gala cost $250 per person. The foundation's records show that the dinner, entertainment and parking provided to each guest have a fair market value of about $90. The event chair, Gwen Patterson, wants the ticket page to say \"Your full $250 is tax-deductible\" because she believes it will sell more tickets. About 300 guests are expected, and tickets go on sale next week.",
   "question": "What should the ticket page and receipt say?",
   "choices": [
-   "State that the payment is partly a contribution, give a good-faith estimate of the $90 value of goods and services provided, and note that the deductible portion is generally the amount above that value.",
-   "Say that the full $250 is tax-deductible, as Gwen suggests.",
-   "Say nothing about deductibility and leave donors to work it out with their accountants.",
-   "Say that tickets are not deductible at all, to be safe."
+   "State that the payment is partly a contribution, give a good-faith estimate of the $90 value received, and note that generally only the excess is deductible.",
+   "Say that the full $250 ticket price is tax-deductible, as Gwen suggests, since the event supports the mission and guests are giving to a charity.",
+   "Say nothing about deductibility on the page or receipt, and leave donors to work it out with their accountants, since each donor's tax situation is different.",
+   "Say clearly that gala tickets are not deductible at all, to be safe, because guests receive a dinner and entertainment in return for their payment."
   ],
   "answer": 0,
   "why": "When a donor pays more than $75 and receives goods or services in return, the organization must provide a written disclosure that estimates the value received and explains that only the excess is deductible. Saying the full amount is deductible is tempting because it is a selling point, but it is inaccurate and fails the disclosure requirement. Saying nothing also falls short, and calling the tickets nondeductible understates the real gift."
@@ -901,10 +901,10 @@
   "situation": "During a routine review at Highland Presbyterian Church, the finance secretary, Martha Klein, discovers that the online giving system's receipts for gifts of $250 and more do not state whether any goods or services were provided in exchange. The template has been in use for 11 months, and roughly 340 donors received receipts for gifts at or above that level. Tax season begins in a few weeks.",
   "question": "What should the church do?",
   "choices": [
-   "Correct the template immediately to include the required statement, and send updated acknowledgments to the affected donors before tax season with a brief, friendly explanation.",
-   "Correct the template going forward and leave the earlier receipts as they are.",
-   "Wait to see whether any donors ask about their receipts before taking action.",
-   "Tell donors their bank statements are sufficient documentation for gifts of any size."
+   "Correct the template immediately to include the required statement, and send updated acknowledgments to affected donors before tax season with a brief note.",
+   "Correct the template going forward, and leave the earlier receipts as they are, since donors have likely already filed them away and reissuing could confuse them.",
+   "Wait to see whether any donors ask about their receipts before taking action, then send corrected letters only to those who request one for filing.",
+   "Tell the affected donors that their bank or card statements are sufficient documentation for their gifts, regardless of the size of a single gift."
   ],
   "answer": 0,
   "why": "Donors need a written acknowledgment that states the amount and whether goods or services were provided in order to claim a deduction for a single gift of $250 or more, so the affected donors should receive corrected acknowledgments in time for filing. Fixing only future receipts is tempting because it is less work, but it leaves 340 donors without proper documentation. Bank records alone do not meet the requirement at that level."
@@ -915,10 +915,10 @@
   "situation": "The digital team at Marigold Food Pantry wants to improve its spring email appeal. For the test version, the team has changed the subject line, the photo, the ask amount, the button color and the sender name. The control goes to 2,500 donors and the test version to 2,500 donors. The team lead, Andre Sutton, plans to roll out whichever version wins to the full list of 40,000.",
   "question": "What is wrong with this test, and what should the team do?",
   "choices": [
-   "Nothing is wrong; changing many elements at once gives the clearest result.",
-   "The test groups are too large; testing with 200 donors each would be faster.",
-   "The team should skip testing and send the version that most staff prefer.",
-   "Because five elements changed at once, the team will not know what caused any difference; test one major variable at a time, such as the ask amount, and confirm the difference is meaningful before drawing conclusions."
+   "Nothing is wrong with the design; changing many elements at once gives the clearest result, since it shows which complete package donors respond to best overall.",
+   "The test groups are too large to be efficient; splitting the file into groups of about 200 donors each would produce a reliable answer much faster.",
+   "The team should skip formal testing this time and send the version most staff prefer, since experienced staff usually know what their donors respond to.",
+   "With five elements changed, the team cannot tell what caused a difference; test one major variable, like the ask amount, and check the result is meaningful."
   ],
   "answer": 3,
   "why": "A useful test changes one major variable so the result explains why one version performed better, and the team should check that the gap is large enough to be meaningful. Changing everything is tempting because it seems more likely to produce a winner, but it teaches nothing that can be applied to the next appeal. Smaller samples make random variation more likely to drive the result."
@@ -929,10 +929,10 @@
   "situation": "Ashford Community College Foundation acquired 1,350 first-time donors last year through a scholarship campaign, but only 21 percent gave again. Currently, first-time donors receive an automated receipt and then nothing until the following year's appeal. Your annual giving manager, Lindsey Moore, has a modest budget and wants to know where to invest it for the greatest effect on retention. Most of these donors gave between $25 and $100 online.",
   "question": "What should Lindsey do?",
   "choices": [
-   "Spend the budget on acquiring more first-time donors to make up for those who lapse.",
-   "Add first-time donors to the regular monthly newsletter and wait for their renewal gift next year.",
-   "Build a first-year welcome series: a prompt personal thank-you, an update within a few weeks showing what the gift did, an invitation to connect, and a specific second ask a few months later.",
-   "Ask every first-time donor to double their gift in the next appeal."
+   "Spend the budget on acquiring more first-time donors to make up for those who lapse, since a larger first-year pool will produce more renewals over the next few years.",
+   "Add first-time donors to the regular monthly newsletter so they stay informed, and wait for their renewal gift in next year's annual appeal.",
+   "Build a welcome series: a prompt personal thank-you, an update within weeks showing what the gift did, an invitation to connect, and a second ask later.",
+   "Ask every first-time donor to double their gift in the next appeal, since the people who gave once have already shown they care about the cause."
   ],
   "answer": 2,
   "why": "First-time donor retention is typically low, and the period right after the first gift is when a thoughtful welcome, quick evidence of impact and a timely second ask make the biggest difference. Spending on more acquisition is tempting because it shows growth, but pouring new donors into a leaky process wastes money. Asking first-timers to double their gift before they feel connected usually backfires."
@@ -943,10 +943,10 @@
   "situation": "Your spring appeal letter for Wellington Symphony has a standard ask string of $50, $100 and $250. The donor database shows that the list includes 43 people currently in active cultivation by gift officers, including Marjorie Dunn, who is expected to receive a $250,000 proposal for an endowed chair in two months. The mailing house needs the final list tomorrow.",
   "question": "What should you do with the 43 portfolio donors?",
   "choices": [
-   "Mail them the standard appeal, since every donor should have the chance to give.",
-   "Pull them from the standard mailing and coordinate with their gift officers, who can decide whether each should receive a personalized message, a custom ask or nothing at this time.",
-   "Mail them the standard appeal with the ask string raised to $500, $1,000 and $2,500.",
-   "Remove them permanently from all annual giving communications."
+   "Mail them the standard appeal along with everyone else, since every donor should have the chance to give and an annual gift keeps them engaged.",
+   "Pull them from the standard mailing and have their gift officers decide whether each gets a personalized message, a custom ask or nothing for now.",
+   "Mail them the standard appeal, but with the ask string raised to $500, $1,000 and $2,500, so the request reflects their capacity as major prospects.",
+   "Remove them permanently from all annual giving communications, so that nothing from the annual fund ever interferes with a major gift strategy."
   ],
   "answer": 1,
   "why": "Donors in active major gift cultivation should receive coordinated, intentional contact, and a generic $50 ask can anchor their thinking low or feel impersonal just before a major proposal. Mailing them the standard appeal is tempting because it seems harmless, but it can undercut months of cultivation. Annual giving still matters to many major donors, so the decision belongs with the gift officer, not a permanent rule."
@@ -957,10 +957,10 @@
   "situation": "Fairview Shelter Network is drafting its November appeal. The development associate, Ben Cortez, wants to add a bold line: \"Thanks to the new law, every gift you make is now fully tax-deductible, even if you don't itemize!\" He read that recent federal changes allow non-itemizers to deduct some cash gifts starting in 2026. The appeal goes to 6,500 households, most of whom give less than $250, and it prints on Friday.",
   "question": "How should the appeal handle the tax message?",
   "choices": [
-   "Use Ben's line, since the new law makes all gifts deductible for everyone.",
-   "Mention in general terms that recent federal changes may allow some donors who do not itemize to deduct a limited amount of cash gifts, and encourage donors to check with their tax advisors.",
-   "Include specific dollar limits and tell donors exactly how much they will save.",
-   "Leave out any tax message, since mentioning taxes is never appropriate in an appeal."
+   "Use Ben's line as written, since the new law makes all charitable gifts deductible for everyone and the simple message will motivate more donors.",
+   "Mention in general terms that recent changes may let some non-itemizers deduct a limited amount of cash gifts, and suggest donors check with advisors.",
+   "Include the specific dollar limits in the appeal and tell donors exactly how much they will save, so the tax benefit is concrete and easy to act on.",
+   "Leave out any tax message, since mentioning taxes is never appropriate in an annual appeal and can make the gift seem less about the mission."
   ],
   "answer": 1,
   "why": "Recent federal changes do create a limited deduction for some cash gifts by non-itemizers, along with new limits for itemizers, so an accurate, general mention with advice to consult an advisor is helpful and honest. Ben's line is tempting because it is simple and motivating, but it overstates the law and could mislead donors. Specific figures change and depend on each donor's situation, so they are best confirmed with an advisor."
@@ -971,10 +971,10 @@
   "situation": "Nathaniel Brooks, a $10,000-a-year donor to Kingsley Library Foundation, calls the major gifts officer, Carla Jimenez, to complain that he received three copies of the same appeal, one addressed to \"Nate Brooks,\" one to \"N. Brooks,\" and one to his late wife. Your data manager confirms that the database has an estimated 4,000 possible duplicate records and no regular cleanup process.",
   "question": "What should you do?",
   "choices": [
-   "Apologize to Nathaniel personally and correct his records right away, then establish a regular duplicate review and merge process and update deceased records before the next mailing.",
-   "Send Nathaniel an apology letter and wait for other complaints before addressing duplicates.",
-   "Ask the mailing house to remove duplicates by matching exact names only.",
-   "Stop mailing to major donors altogether to avoid future errors."
+   "Apologize to Nathaniel personally and correct his records immediately, then set up a regular duplicate merge process and update deceased records.",
+   "Send Nathaniel a formal apology letter from the director, and wait to see whether other donors complain before taking on a full duplicate cleanup.",
+   "Ask the mailing house to remove duplicates before each mailing by matching exact names only, which removes repeats without risking merging the wrong records.",
+   "Stop mailing printed appeals to major donors altogether, and rely on personal contact from gift officers so errors like this cannot happen again."
   ],
   "answer": 0,
   "why": "A personal apology and immediate correction address the harm to an important donor, while a regular duplicate and deceased-record process prevents the problem across thousands of records. Waiting for more complaints is tempting because cleanup takes effort, but duplicates waste money and mailing to a deceased spouse is painful. Exact-name matching would miss the variations that caused this problem."
@@ -985,10 +985,10 @@
   "situation": "Saint Michael's Catholic Charities is planning a fall mailing to 2,300 donors age 70 and older, many of whom give $100 to $1,000 a year. The development director, Teresa Quinn, wants to include information about giving from IRAs. A volunteer drafting the copy writes that donors can make IRA gifts starting at age 65 and can direct them to their donor-advised funds for flexibility.",
   "question": "What should the mailing say?",
   "choices": [
-   "Use the volunteer's draft, since it encourages more donors to consider IRA gifts.",
-   "Tell donors that any IRA withdrawal they give away later is automatically tax-free.",
-   "Leave out IRA information because it is too complicated for annual donors.",
-   "Explain that donors age 70½ or older can make qualified charitable distributions directly from an IRA to the charity, that these can count toward required minimum distributions once those begin, that they cannot go to donor-advised funds, and that donors should talk with their advisors."
+   "Use the volunteer's draft as written, since it encourages more donors to consider IRA gifts and the details can be clarified by their own advisors.",
+   "Tell donors that any IRA withdrawal they take and give away later is tax-free, so they can withdraw first and decide where to give at year-end.",
+   "Leave out IRA information entirely, because qualified distributions are too complicated for annual donors and belong only in specialized planned giving materials.",
+   "Explain that donors 70½ or older can give directly from an IRA, that it can count toward required distributions, that DAFs are excluded, and to see an advisor."
   ],
   "answer": 3,
   "why": "Qualified charitable distributions are available from age 70½, go directly from the IRA administrator to the charity, can count toward required minimum distributions once those begin, and cannot be made to donor-advised funds. The volunteer's draft is tempting because it widens the audience, but both the age and the DAF statement are wrong and could cause donors tax problems. Older annual donors are often the people who benefit most from this option."
@@ -999,10 +999,10 @@
   "situation": "A well-meaning supporter, Kyle Benson, has started a crowdfunding page titled \"Help Haven House Shelter Feed Families,\" using your logo and photos from your website. It has raised $8,400 in five days, and local news has shared it. No one at Haven House knew about it, and the funds are going to Kyle's personal account. Several donors have asked whether the page is legitimate.",
   "question": "What should you do first?",
   "choices": [
-   "Report the page to the platform as fraud and ask that it be taken down immediately.",
-   "Ignore the page, since it is not your responsibility.",
-   "Contact Kyle promptly and kindly to thank him, confirm how and when the funds will be transferred to Haven House, ask that the page clearly state the relationship, and offer your official peer-to-peer tools for future efforts.",
-   "Post publicly that the page is a scam to warn donors."
+   "Report the page to the platform as fraud and ask that it be taken down right away, since it uses the Haven House name and logo without permission.",
+   "Leave the page alone for now, since Kyle is acting on his own and the organization is not responsible for fundraisers it did not create or approve.",
+   "Contact Kyle kindly to thank him, confirm how the funds will reach Haven House, ask that the page state the relationship, and offer official tools.",
+   "Post on social media that the page is not authorized and may be a scam, so donors are warned before any more of them give through the unofficial page."
   ],
   "answer": 2,
   "why": "Most unofficial fundraisers are well intentioned, so a friendly, direct conversation to secure the funds, clarify the page and offer official tools is the most constructive response. Reporting it as fraud is tempting because your brand is being used without permission, but it would alienate a supporter and the donors who trusted him. Ignoring it leaves donors uncertain and the funds unaccounted for."
@@ -1013,10 +1013,10 @@
   "situation": "Over five years, total annual giving at Fairbanks University has grown from $4.2 million to $5.1 million, but the number of donors has dropped from 9,800 to 7,100. The vice president, Leon Hartley, is pleased with the dollar growth and wants to shift the annual fund budget toward a few leadership-level donors. Most of the dollar growth came from 120 donors giving $5,000 or more.",
   "question": "What should you recommend?",
   "choices": [
-   "Support shifting the budget toward leadership donors, since they produce most of the dollars.",
-   "Cut leadership giving efforts and focus only on participation.",
-   "Point out that the shrinking donor base threatens future major and planned gifts, and propose a balanced plan that keeps leadership giving strong while investing in retention and acquisition, with participation goals by segment.",
-   "Report only total dollars to the board, since participation is a vanity metric."
+   "Support shifting the budget toward leadership donors, since they produce most of the dollars and the trend shows where the program's growth is coming from.",
+   "Cut back leadership giving efforts and focus the team on participation only, since a broad donor base is the true measure of the program's health.",
+   "Point out that a shrinking donor base threatens future major gifts, and propose a balanced plan that keeps leadership strong while investing in retention.",
+   "Report only total dollars to the board going forward, since participation is a vanity metric and the board cares most about how much was raised."
   ],
   "answer": 2,
   "why": "Today's smaller donors are the pipeline for tomorrow's leadership, major and planned gifts, so a declining donor base is a long-term risk even when dollars rise. Concentrating on leadership donors is tempting because the numbers favor it now, but it accelerates the loss of future prospects. A balanced plan with segment goals protects both current revenue and the pipeline."
@@ -1027,10 +1027,10 @@
   "situation": "Analysis at Oakridge Montessori School shows 310 families have given $100 every year for three or more years. The annual fund chair, Priya Desai, wants to send them the same appeal as everyone else, with a standard ask string of $50, $100 and $250. Your data shows donors in this group rarely upgrade on their own. Many of these families have two or more children enrolled, and most give by check in the fall.",
   "question": "What approach is most likely to increase their giving?",
   "choices": [
-   "Send the standard appeal and hope some choose the $250 option.",
-   "Thank them for their loyalty specifically and ask for a modest, specific upgrade based on their last gift, such as $150, tied to a concrete outcome, with an easy option to renew at their current level.",
-   "Ask each family to give $1,000 to join a new leadership circle.",
-   "Stop asking these families for gifts so they do not feel pressured."
+   "Send them the standard appeal with its usual ask string, and hope that some of these loyal families choose the $250 option on their own this year.",
+   "Thank them for their loyalty and ask for a modest upgrade from their last gift, such as $150, tied to an outcome, with an easy option to renew as before.",
+   "Invite each family to give $1,000 to join a new leadership circle, since their years of loyalty show they are ready for a larger commitment.",
+   "Stop asking these families for gifts for a year so they do not feel pressured, and rely on their loyalty to bring them back with a larger gift."
   ],
   "answer": 1,
   "why": "Loyal donors respond to recognition of their consistency and to a specific, reasonable step up tied to impact, while an easy renewal option prevents them from lapsing. The standard ask string is tempting because it is simple, but it puts their usual $100 in the middle and gives no reason to increase. Jumping to $1,000 is a tenfold leap that most will decline."
@@ -1041,10 +1041,10 @@
   "situation": "Student leaders at Westover College want to run a peer-to-peer campaign during Founders Week to raise money for the student emergency fund. They plan to use their own personal payment apps to collect gifts and then hand the cash to the advancement office. The student body president, Zoe Patel, says this is the fastest way to reach classmates and young alumni.",
   "question": "How should the annual giving office respond?",
   "choices": [
-   "Welcome the idea and provide an official peer-to-peer platform with personal pages for each student, along with a toolkit of messages, so gifts go directly to the college and donors receive proper receipts.",
-   "Let the students collect gifts through their personal apps as planned, since speed matters most.",
-   "Decline the idea because students should not be involved in fundraising.",
-   "Ask students to share donor names so the office can send them standard appeal letters instead."
+   "Welcome the idea and provide an official peer-to-peer platform with personal pages and a message toolkit, so gifts reach the college and are receipted.",
+   "Let the students collect gifts through their personal payment apps as planned, since speed matters most and they can transfer the total to the college afterward.",
+   "Decline the idea politely, because current students should not be soliciting gifts on the college's behalf and the office cannot supervise them.",
+   "Ask the students to share their donors' names and addresses, so the office can send those people standard appeal letters with proper reply cards."
   ],
   "answer": 0,
   "why": "Peer-to-peer fundraising works well with young donors, and an official platform keeps the energy of personal outreach while ensuring that gifts reach the college, are recorded accurately and are acknowledged. Using personal payment apps is tempting because it is quick, but it creates risks of lost funds, no gift records and no acknowledgments for donors. Turning the students away wastes a motivated group of future alumni donors."
@@ -1055,10 +1055,10 @@
   "situation": "Major gift officer Gregory Banks at Silverlake University made 62 visits last year against a goal of 120, but he closed $4.6 million, well above his $3 million goal. Another officer, Nina Castillo, made 140 visits and closed $1.1 million. Your associate vice president, Sharon Wade, wants to put Gregory on a performance improvement plan because the visit metric is \"non-negotiable.\"",
   "question": "What should you recommend to Sharon?",
   "choices": [
-   "Support the improvement plan, since visit targets must be enforced consistently.",
-   "Reward Gregory and ignore the visit metric entirely for all officers.",
-   "Give Gregory's best donors to Nina so their visit counts balance out.",
-   "Look at the whole picture, including portfolio quality, proposal activity and pipeline for next year, before judging either officer, and consider whether visit goals should be adjusted to reflect portfolio depth."
+   "Support the improvement plan for Gregory, since visit targets only work if they are enforced consistently for every officer, regardless of dollars raised.",
+   "Reward Gregory for his results and drop the visit metric entirely for all officers, since dollars raised are the only number that really matters.",
+   "Move some of Gregory's best donors to Nina's portfolio, so their visit counts and results even out and both officers can meet their targets.",
+   "Look at the whole picture, including portfolio quality, proposals and next year's pipeline, before judging either officer, and consider adjusting visit goals."
   ],
   "answer": 3,
   "why": "Metrics such as visits are leading indicators meant to predict results, so a manager should examine the whole portfolio and pipeline rather than applying one number mechanically. Placing Gregory on a plan is tempting because consistency feels fair, but it punishes strong results and may push him to make empty visits. Gregory's pipeline could also be thin for next year, which is why the full review matters."
@@ -1069,10 +1069,10 @@
   "situation": "Rachel Ng has just joined Pinehurst Hospital Foundation as a major gift officer and inherited a portfolio of 150 names. Nearly 100 have never been visited, and many were added years ago based on screening scores alone. Her manager, Victor Ellis, expects her to submit proposals within her first quarter. Rachel asks you, a senior colleague, for advice. The previous officer left eight months ago, and no one has been in touch with the portfolio since.",
   "question": "What should you advise Rachel to focus on first?",
   "choices": [
-   "Mail all 150 prospects a proposal so she can show early activity.",
-   "Ignore the unvisited prospects and concentrate on the 50 people already known.",
-   "Ask Victor to give her an entirely new portfolio of prospects.",
-   "Run a focused qualification effort: contact each unvisited prospect to determine interest and capacity, then refine the portfolio, removing those who are not qualified and replacing them with stronger prospects."
+   "Mail all 150 prospects a proposal in her first month, so she shows early activity to Victor and quickly learns which donors are willing to respond to an ask.",
+   "Set aside the unvisited prospects for now and concentrate on the 50 people already known, since those relationships are the fastest path to gifts.",
+   "Ask Victor to give her an entirely new portfolio of prospects, since names that no one has visited in years are unlikely to produce major gifts.",
+   "Run a qualification effort: contact each unvisited prospect to gauge interest and capacity, then refine the portfolio, replacing those who do not qualify."
   ],
   "answer": 3,
   "why": "A portfolio full of unqualified names hides the real opportunities, so a disciplined qualification effort is the foundation for meaningful proposals. Mailing proposals is tempting because it shows activity quickly, but unqualified asks waste opportunities and can alienate donors. Focusing only on the known 50 leaves potentially strong prospects unexamined."
@@ -1083,10 +1083,10 @@
   "situation": "During a portfolio review at Riverton School District Foundation, you notice that gift officer Marcus Hale has logged 38 visits this quarter, but many of the contact reports describe voicemails, a single email or brief conversations at events. The foundation's guidelines define a visit as a substantive, purposeful meeting in person or by video. Marcus is otherwise well liked by donors.",
   "question": "How should you address this as his manager?",
   "choices": [
-   "Publicly correct his numbers at the next team meeting to show everyone the standard.",
-   "Leave the records as they are, since he is well liked by donors.",
-   "Meet privately with Marcus, review the definition of a visit together, ask what led to the logging pattern, correct the records and set clear expectations going forward.",
-   "Immediately place Marcus on a formal improvement plan for falsifying records."
+   "Correct his numbers publicly at the next team meeting, so everyone sees the standard for what counts as a visit and the issue does not spread further across the team.",
+   "Leave the records as they are, since he is well liked by donors and his relationships are strong, and simply clarify the definition for future months.",
+   "Meet privately with Marcus, review the definition of a visit, ask what led to the pattern, correct the records and set clear expectations going forward.",
+   "Place Marcus immediately on a formal performance improvement plan for falsifying activity records, so the consequence is clear to him and to the team."
   ],
   "answer": 2,
   "why": "Inaccurate activity data undermines planning, so the manager should clarify definitions and correct the records, but a private conversation that also seeks the cause, such as pressure from metrics, is the right first step. Leaving the records alone is tempting because Marcus is effective with donors, but it rewards gaming and distorts team reports. A public correction humiliates him, and jumping to a formal plan skips coaching."
@@ -1097,10 +1097,10 @@
   "situation": "Your best major gift officer at Highgate College, Simone Afolabi, tells you she has received an offer from another university with a salary about 15 percent above hers and a director title. She has 12 active proposals totaling $6 million and strong donor relationships. You have some flexibility in salary but cannot offer a director title this year. She has asked for a decision within a week.",
   "question": "What should you do?",
   "choices": [
-   "Immediately match the salary and title without discussing her goals.",
-   "Have an open conversation about what she values in her career, explore what you can offer, such as salary, responsibilities and a path toward leadership, and regardless of her decision, ensure her proposals and relationships are documented and shared.",
-   "Tell her she is obligated to stay until her proposals close.",
-   "Accept her resignation and reassign her portfolio without further discussion."
+   "Immediately match the other organization's salary and title without discussing her goals, since losing her would put several major proposals at risk.",
+   "Talk openly about what she values in her career and what you can offer, such as pay or a leadership path, and make sure her relationships are documented.",
+   "Remind her that she has an obligation to the donors and the team to stay until her pending proposals close, and ask her to delay her decision until then.",
+   "Accept her resignation graciously and reassign her portfolio to other officers without further discussion, since she has clearly decided to leave."
   ],
   "answer": 1,
   "why": "Retention conversations work best when they focus on what the person wants from her career, and documented relationships protect donors whatever she decides. Matching immediately is tempting because losing her is costly, but you cannot offer the title, and money alone often does not keep someone who wants growth. Pressuring her to stay or letting her go without a conversation both damage trust and donor continuity."
@@ -1111,10 +1111,10 @@
   "situation": "The annual giving director, Kevin Park, and a major gift officer, Laura Benton, at Elmwood Medical Center Foundation are in conflict. Kevin's team called Dr. William Chen, a $2,000 annual donor in Laura's portfolio, and secured a $5,000 gift during a phonathon. Laura was preparing a $100,000 proposal for him and believes the call undermined her strategy. Both bring the dispute to you.",
   "question": "What should you do?",
   "choices": [
-   "Listen to both, then establish or reinforce clear prospect management rules so portfolio donors are coordinated with their gift officers before any solicitation, and agree on next steps for Dr. Chen.",
-   "Side with Laura and bar the annual giving team from contacting any donor above $1,000.",
-   "Side with Kevin, since the $5,000 gift is real money and the proposal was not yet made.",
-   "Tell them to work it out themselves, since they are both experienced professionals."
+   "Listen to both, then set clear prospect management rules so portfolio donors are coordinated with their gift officers before any ask, and agree on next steps.",
+   "Side with Laura and bar the annual giving team from contacting any donor who has given above $1,000 in any year, so major gift cultivation is never interrupted.",
+   "Side with Kevin, since the $5,000 gift is real money in hand and Laura's proposal was not yet made, so the annual giving team did nothing wrong.",
+   "Tell Laura and Kevin to work it out between themselves, since they are both experienced professionals and should be able to settle it without you."
   ],
   "answer": 0,
   "why": "The conflict exists because the team lacks clear rules on who manages which donors, so the leader's job is to fix the process, not just settle this one case. Siding with Kevin is tempting because the $5,000 is real, but uncoordinated asks can lower a donor's sights before a far larger proposal. A blanket ban overcorrects and may weaken annual giving."
@@ -1125,10 +1125,10 @@
   "situation": "You are hiring a senior major gift officer at Thornbury Independent School. The leading candidate, Derek Wolfe, has closed impressive gifts at two previous schools. Two of his three references, however, describe him as difficult to work with, unwilling to share credit, and dismissive of support staff. Your team values collaboration, and the campaign depends on smooth partnership with the head of school and volunteers.",
   "question": "What should you do?",
   "choices": [
-   "Probe the concerns directly with Derek and with additional references, and weigh collaboration as heavily as past results; if the concerns are confirmed, keep searching.",
-   "Hire Derek, since his numbers prove he can raise money and the team can adjust.",
-   "Reject Derek immediately without further inquiry because of the references.",
-   "Hire Derek but keep him isolated from the rest of the team."
+   "Probe the concerns directly with Derek and with more references, weighing collaboration as heavily as past results; if they are confirmed, keep searching.",
+   "Hire Derek, since his numbers prove he can raise money during a campaign, and the team can adjust to his working style once he is producing gifts for the campaign.",
+   "Reject Derek now, without further inquiry,, because two references raising concerns about collaboration is enough reason to move on.",
+   "Hire Derek but structure his role so he works mostly on his own with donors, keeping him apart from the rest of the team to limit any friction."
   ],
   "answer": 0,
   "why": "Fundraising success depends on partnerships with colleagues, leaders and volunteers, so credible concerns about collaboration deserve serious inquiry and weight in the decision. Hiring on numbers alone is tempting during a campaign, but a difficult team member can drive away good staff and strain volunteer relationships. Rejecting without inquiry may lose a strong candidate on incomplete information."
@@ -1139,10 +1139,10 @@
   "situation": "Major gift officer Hannah Sutter at Brookfield Arts Council has missed her quarterly goals for three straight quarters. She has made her visits but has submitted only two proposals against a goal of nine. In previous check-ins, you mentioned concerns informally, but nothing has been written down. Hannah seems discouraged and says she is not sure what she is doing wrong.",
   "question": "What should you do next?",
   "choices": [
-   "Terminate her employment, since three quarters of missed goals is enough evidence.",
-   "Continue mentioning concerns informally and hope her performance improves.",
-   "Lower her goals for the next year so she can meet them.",
-   "Meet with Hannah to set a written plan with specific, measurable goals for proposals, the support and coaching you will provide, regular check-ins and a clear timeline."
+   "Terminate her employment now, since three quarters of missed goals is enough evidence that she cannot do the job and the campaign needs results.",
+   "Keep raising your concerns informally in check-ins, and give her another quarter to improve on her own before taking any more formal step.",
+   "Lower her goals for the next year to a level she can meet, so she regains confidence and the team's overall numbers are more predictable.",
+   "Meet with Hannah to set a written plan with measurable goals for proposals, the coaching you will provide, regular check-ins and a clear timeline."
   ],
   "answer": 3,
   "why": "When performance issues persist, a written plan with specific goals, support and timelines gives the employee a fair chance and clarity on what success looks like. Termination is tempting because the shortfall has lasted three quarters, but her concerns were never documented and she clearly needs coaching on moving from visits to proposals. Continued informal comments have already failed, and simply lowering goals hides the problem."
@@ -1153,10 +1153,10 @@
   "situation": "Boston Bay Conservancy's new chief financial officer, Arthur Langley, notes that the development team spent $1.1 million last year to raise $5.3 million, and he wants to cut two of the five major gift officer positions to improve the cost to raise a dollar. One of the two officers was hired 14 months ago and is just beginning to close gifts from a pipeline of $3.5 million in proposals.",
   "question": "What should the chief development officer present to Arthur?",
   "choices": [
-   "Agreement with the cuts, since a lower cost to raise a dollar is the main goal.",
-   "A demand to add three more officers immediately without any supporting data.",
-   "Data showing the return on investment of each position over time, including the pipeline of pending proposals and the typical lag before new officers produce results, along with the long-term revenue cost of cutting.",
-   "A proposal to cut the annual fund staff instead, without analysis."
+   "Agreement with the proposed cuts, since lowering the cost to raise a dollar is the main goal and the board will see the improved ratio right away.",
+   "A firm request to add three more officers immediately, based on the team's experience and conviction, without taking time to assemble supporting data.",
+   "Data on the return of each position over time, including the pending proposal pipeline and the usual lag before new officers produce gifts.",
+   "A proposal to cut the annual fund staff instead of gift officers, without further analysis, since major gifts bring in more of the total dollars."
   ],
   "answer": 2,
   "why": "Major gift programs take time to produce results, so a decision based on one year's cost ratio can sacrifice future revenue; showing return over time and the pending pipeline gives the CFO the information needed to decide well. Agreeing to cuts is tempting because the ratio would improve immediately, but it would forfeit much of the $3.5 million pipeline. Unsupported demands or shifting the cuts without analysis undermine credibility."
@@ -1167,10 +1167,10 @@
   "situation": "Your team of six gift officers at Westbridge University now works mostly remotely. A review shows that contact reports are being filed an average of 19 days after visits, and two officers have not filed any in six weeks. Prospect research and the campaign leadership rely on these notes to plan strategy. The team says reports feel like busywork. Last month, a dean visited a donor without knowing about a sensitive family matter recorded only in an officer's personal notes.",
   "question": "What should you do?",
   "choices": [
-   "Accept the delays, since remote work makes timely reporting unrealistic.",
-   "Explain why timely reports matter for donors and colleagues, set a clear standard such as filing within a few business days, simplify the template to the essentials, and review compliance in regular one-on-ones.",
-   "Withhold expense reimbursements until all reports are filed.",
-   "Assign an assistant to write contact reports based on officers' calendars."
+   "Accept the delays, since remote work makes timely reporting unrealistic and the officers' time is better spent with donors than on paperwork.",
+   "Explain why timely reports matter, set a clear standard such as filing within a few business days, simplify the template, and review it in one-on-ones.",
+   "Withhold expense reimbursements until all overdue contact reports are filed, which gives officers a clear and immediate reason to catch up.",
+   "Assign an assistant to write the contact reports from the officers' calendars, so the records are complete without taking officers away from donors."
   ],
   "answer": 1,
   "why": "Contact reports carry knowledge that protects donor relationships and informs strategy, so a clear standard, a simpler template and regular follow-up address both the expectation and the feeling that reports are busywork. Accepting delays is tempting to avoid friction, but late reports lose detail and leave colleagues planning without information. Financial penalties breed resentment, and assistants cannot capture what was said."
@@ -1181,10 +1181,10 @@
   "situation": "Gift officer Craig Donnelly at Ellsworth Academy mentions at a team meeting that a longtime donor, Linda Vance, has offered him free use of her beach house for a week in August. Linda is in Craig's portfolio and is considering a $500,000 gift. The school's gift and conflict of interest policy prohibits staff from accepting personal gifts or benefits of more than nominal value from donors.",
   "question": "What should you advise Craig?",
   "choices": [
-   "Let him accept, since Linda offered freely and the house would otherwise sit empty.",
-   "Tell him he should graciously decline under the policy, thank Linda for her generosity, and document the offer, consulting HR or compliance if there is any question.",
-   "Let him accept as long as he pays Linda a nominal amount.",
-   "Have him accept but not tell anyone, to avoid embarrassing Linda."
+   "Let him accept, since Linda offered freely, the house would otherwise sit empty, and declining might offend a donor who is close to a major gift.",
+   "Tell him to graciously decline under the policy, thank Linda for her generosity, and document the offer, consulting HR or compliance with questions.",
+   "Let him accept as long as he pays Linda a nominal rental amount, so the stay becomes a transaction and not a personal gift from a donor.",
+   "Have him accept but keep it between him and Linda, which avoids embarrassing her by turning down a kind personal offer made in good faith."
   ],
   "answer": 1,
   "why": "Accepting a significant personal benefit from a donor in his portfolio creates a real conflict of interest, especially with a major proposal pending, and the policy prohibits it. Accepting is tempting because the offer is generous and the house is unused, but it could compromise his judgment or appear to. Paying a token amount does not change the value, and secrecy makes the problem worse."
@@ -1195,10 +1195,10 @@
   "situation": "Your advancement team at Holloway College has just completed a seven-year, $250 million campaign. Two officers have resigned in the past month, and several others report feeling exhausted. The president wants to announce next year's goal at $40 million, matching the campaign's peak year, which was boosted by three one-time estate gifts. The campaign's average annual total, excluding the estate gifts, was about $31 million, and the board meets in three weeks to approve goals.",
   "question": "What should you recommend?",
   "choices": [
-   "Set a realistic post-campaign goal based on recurring revenue and the current pipeline, celebrate the team's achievement, and plan stewardship, rest and professional development to retain staff.",
-   "Accept the $40 million goal to maintain momentum and avoid losing donor interest.",
-   "Pause all fundraising for six months so staff can recover.",
-   "Replace the departing officers and keep the same goal without changing expectations."
+   "Set a realistic goal based on recurring revenue and the current pipeline, celebrate the team's achievement, and plan stewardship, rest and development.",
+   "Accept the $40 million goal to maintain momentum, since a lower number could signal to donors and the board that the campaign energy has faded.",
+   "Pause all fundraising for six months so staff can recover from the campaign, and resume with a fresh plan once the team is rested and rebuilt.",
+   "Replace the departing officers quickly and keep the same goal and expectations, so the new team inherits the campaign's high standard of performance and urgency."
   ],
   "answer": 0,
   "why": "Post-campaign periods should reset goals to sustainable levels and focus on stewardship and team renewal, especially when peak-year numbers included one-time gifts. Accepting the $40 million goal is tempting because it preserves momentum, but it is built on unrepeatable estate gifts and would push an exhausted team toward more turnover. A complete pause wastes donor relationships that need stewardship."
@@ -1209,10 +1209,10 @@
   "situation": "Your weekly portfolio review meeting at St. Catherine's Hospital Foundation runs 90 minutes and covers each of the eight gift officers' full portfolios. Discussions often drift into stories about donors, and few decisions or next steps are recorded. Gift officers say the meeting feels unproductive, and proposal activity has fallen. Last quarter, the team submitted 11 proposals compared with 24 in the same quarter a year earlier, and two officers have started skipping the meeting.",
   "question": "How should you restructure the meeting?",
   "choices": [
-   "Lengthen the meeting so each portfolio receives more attention.",
-   "Cancel the meeting and ask officers to email updates instead.",
-   "Have officers read their full contact reports aloud so everyone stays informed.",
-   "Focus each meeting on a small number of top prospects per officer, review specific next steps and dates, record commitments, and follow up at the next meeting."
+   "Lengthen the meeting to a half day so each portfolio receives more attention, giving every officer time to walk through all of their prospects.",
+   "Cancel the meeting and ask officers to email weekly portfolio updates instead, so information is shared without taking up the team's time together.",
+   "Have officers read their full contact reports aloud during the meeting, so everyone stays informed about every prospect in the shop.",
+   "Focus each meeting on a few top prospects per officer, review next steps and dates, record commitments, and follow up at the next meeting."
   ],
   "answer": 3,
   "why": "Portfolio reviews are useful when they produce decisions and accountability for specific prospects, so focusing on top prospects with recorded next steps turns the meeting into a planning tool. Lengthening the meeting is tempting because more time seems to mean more thoroughness, but it deepens the drift. Email updates lose the collaboration that helps officers solve problems together."
@@ -1223,10 +1223,10 @@
   "situation": "You have just hired Jamal Whitaker, a former teacher with no fundraising experience, as an associate major gift officer at Cresthaven Community College Foundation. He has been assigned 100 prospects, most of them unqualified. Your vice president suggests giving him the same $1.5 million dollar goal as experienced officers to \"set the bar high.\" Jamal is enthusiastic and a natural listener, and he has asked you what success will look like at his six-month review.",
   "question": "What goals should you set for Jamal's first year?",
   "choices": [
-   "Give him the same $1.5 million goal as experienced officers.",
-   "Set no goals for his first year so he can learn without pressure.",
-   "Emphasize activity and learning goals, such as qualification visits, discovery meetings and a smaller number of proposals, with a modest dollar target and regular coaching.",
-   "Set a dollar goal only, so he focuses on what matters most."
+   "Give him the same $1.5 million goal as the experienced officers, so he understands from the start that the team expects high performance.",
+   "Set no formal goals for his first year, so he can learn the institution and build relationships without the pressure of being measured.",
+   "Emphasize activity and learning goals, such as qualification and discovery visits and a few proposals, with a modest dollar target and coaching.",
+   "Set a dollar goal only, without activity targets, so he focuses on closing gifts and is not distracted by counting visits and calls."
   ],
   "answer": 2,
   "why": "New gift officers need time to qualify and build relationships, so first-year goals should emphasize the activities that lead to future gifts, with dollars rising as the portfolio matures. Matching experienced officers' goals is tempting because it sets high expectations, but it ignores the time it takes for cultivation to produce results and can discourage him early. No goals at all leaves him without direction."
@@ -1237,10 +1237,10 @@
   "situation": "Margaret Olsen, a $25,000-a-year donor to Stonebridge Theater, calls the executive director to say that gift officer Tyler Graves has called her four times in two weeks and pressed her to commit to a $250,000 pledge during a dinner. She says she felt \"cornered\" and is considering giving elsewhere. Tyler's manager is you. Tyler is in his first year, is under pressure to meet a proposal goal, and has not yet heard about the complaint.",
   "question": "What should you do?",
   "choices": [
-   "Defend Tyler to Margaret, explaining that he was only doing his job.",
-   "Immediately terminate Tyler to show Margaret the theater takes her complaint seriously.",
-   "Call Margaret promptly to listen and apologize, discuss with Tyler what happened and coach him on pacing and reading donor signals, and consider whether another staff member should manage the relationship.",
-   "Ignore the complaint, since major donors often feel uncomfortable during asks."
+   "Defend Tyler to Margaret, explaining that he was only doing his job and that the theater needs her support to reach its goals this season.",
+   "Immediately terminate Tyler, so Margaret sees that the theater takes her complaint seriously and other donors are protected from pushy asks.",
+   "Call Margaret promptly to listen and apologize, coach Tyler on pacing and reading donor signals, and consider whether someone else should manage her.",
+   "Let the complaint pass without action, since major donors often feel uncomfortable during an ask and Margaret is likely to settle down in time."
   ],
   "answer": 2,
   "why": "Donor complaints deserve a quick, personal response, and the manager's role is to restore the relationship while coaching the officer and possibly reassigning the donor. Defending Tyler is tempting out of loyalty, but it signals that her experience does not matter and risks losing a $25,000-a-year donor. Immediate termination is disproportionate without understanding what happened."
@@ -1251,10 +1251,10 @@
   "situation": "Lauren Mitchell is the top-performing major gift officer at Ridgewood Community Foundation and has applied for the newly created role of director of major gifts, which would supervise four officers. She has never managed people. Your chief development officer wants to promote her because \"she knows how to raise money better than anyone.\" Two of the four officers she would supervise have more years of experience than she does, and the board expects revenue to grow 10 percent next year.",
   "question": "What should you recommend?",
   "choices": [
-   "Promote her immediately, since fundraising skill naturally translates into management skill.",
-   "Consider Lauren seriously, but assess her interest and potential in management, and if promoted, provide training, coaching and a clear plan for her transition from fundraiser to leader.",
-   "Reject her because people who excel at fundraising rarely make good managers.",
-   "Promote her but keep her full fundraising portfolio so revenue does not drop."
+   "Promote her immediately, since her fundraising skill and donor relationships will naturally translate into strong management of the team.",
+   "Consider Lauren seriously, assess her interest and potential in management, and if promoted, give her training, coaching and a transition plan.",
+   "Pass over her for the role, because people who excel at fundraising rarely make good managers and she is more valuable with donors.",
+   "Promote her but keep her full fundraising portfolio, so the foundation's revenue does not drop while she grows into the new manager role over time."
   ],
   "answer": 1,
   "why": "Leading a team requires different skills than raising money, so a promotion decision should consider management potential and include real support for the transition. Promoting her immediately is tempting because she is the best fundraiser, but without preparation she may struggle and the foundation could lose both a strong officer and a functioning team. Keeping her full portfolio would leave little time to manage."
