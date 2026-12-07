@@ -18,10 +18,10 @@
     {
      "q": "Darnell, a gift officer at a community college, learns that Ruth Abernathy, 79, has given $250 a year for 18 years and has no children. Darnell's director wants him to focus on six-figure outright prospects. What should Darnell do with Ruth?",
      "choices": [
-      "Drop Ruth from his portfolio because her annual giving is small",
+      "Drop Ruth from his portfolio, since $250 a year doesn't fit a six-figure focus",
       "Raise a possible bequest with Ruth, since long loyalty and no children are strong bequest signals",
-      "Ask Ruth for a $100,000 outright gift to test her capacity",
-      "Send Ruth the planned giving brochure and wait for her to call"
+      "Ask Ruth for a $100,000 outright gift to test her capacity, given her 18 years of loyalty",
+      "Mail Ruth the planned giving brochure and let her call when she is ready to discuss it"
      ],
      "answer": 1,
      "why": "Long, consistent giving and no direct heirs are classic bequest signals, and small annual donors often leave large estate gifts. Dropping her is the tempting choice if you look only at gift size, but it ignores the best predictor of bequest giving."
@@ -29,10 +29,10 @@
     {
      "q": "Elena Vasquez tells her gift officer she wants to leave $200,000 in her will to fund 'scholarships for left-handed oboe students from Wyoming.' What is the best response?",
      "choices": [
-      "Thank her and accept the language exactly as she wrote it",
-      "Draft revised will language for her and send it to her",
-      "Explore what she cares about, suggest a broader purpose with language letting the board redirect the gift if the purpose becomes impractical, and have the gift planner review it before her attorney finalizes",
-      "Tell her the restriction is impossible and decline the gift"
+      "Thank her and accept the language exactly as she wrote it, since honoring donor intent comes first",
+      "Draft broader will language for her yourself and send it so her attorney can simply insert it",
+      "Suggest a broader purpose with redirect language, reviewed by the gift planner before her attorney finalizes",
+      "Tell her the restriction is impossible to honor and decline the gift rather than risk a dispute"
      ],
      "answer": 2,
      "why": "Broadening the purpose and adding redirect language protects both her intent and the institution's ability to use the gift. Accepting as written is tempting because it pleases her now, but it may make the gift unusable decades later; and the gift officer should never draft will language."
@@ -40,10 +40,10 @@
     {
      "q": "Marcus Lee says, 'I've already put the hospital in my will.' What should his gift officer say next?",
      "choices": [
-      "'Thank you. Would you be willing to share some details, so we can thank you properly and make sure we honor your wishes?'",
-      "'Great, then we can count you as a $1 million donor in the campaign.'",
-      "'Could you send us a copy of your entire will?'",
-      "'Thank you. We'll make a note and won't bother you about it again.'"
+      "'Thank you. Would you share a few details so we can thank you and honor your wishes?'",
+      "'Wonderful. Then we can count you as a $1 million donor in the campaign starting today.'",
+      "'Thank you. Could you send us a copy of your entire will so our records are complete?'",
+      "'Thank you so much. We'll make a note and won't bother you about it again, I promise.'"
      ],
      "answer": 0,
      "why": "A warm thank-you plus a gentle request for details opens documentation and stewardship. Demanding the whole will is tempting for documentation purposes but feels intrusive; a brief letter of intent or the relevant clause is usually enough."
@@ -65,10 +65,10 @@
     {
      "q": "Glen Hartley, 70, wants to leave $200,000 to his alma mater and the rest of his estate to his daughter. His estate includes a $200,000 traditional IRA and a $200,000 taxable brokerage account. Which suggestion is most likely to give both the university and his daughter the most after-tax value?",
      "choices": [
-      "Leave the brokerage account to the university and the IRA to his daughter",
-      "Split both accounts 50/50 between the university and his daughter",
-      "Name the university as beneficiary of the IRA and leave the brokerage account to his daughter, and confirm with his advisor",
-      "Cash out the IRA now and give the proceeds to the university"
+      "Brokerage account to the university, IRA to his daughter, since stock gifts are more common",
+      "Split both accounts 50/50 between the university and his daughter so each gets a fair mix",
+      "IRA to the university, brokerage account to his daughter, confirmed with his advisor",
+      "Cash out the IRA now and give the proceeds to the university while he is alive to see it"
      ],
      "answer": 2,
      "why": "The charity receives IRA dollars tax-free while the daughter would owe income tax on them, and the brokerage account typically gets a stepped-up basis for heirs. A 50/50 split feels fair but leaves the daughter with taxable IRA money she did not need to inherit; cashing out now triggers income tax for Glen."
@@ -76,10 +76,10 @@
     {
      "q": "Teresa Wong, married, wants to name the arts center as 100 percent beneficiary of her 401(k). What should her gift officer flag?",
      "choices": [
-      "Federal rules for employer plans generally require her spouse's written consent to name a beneficiary other than the spouse",
-      "401(k) accounts cannot name charities as beneficiaries",
-      "She must change her will first",
-      "The arts center must sign the beneficiary form"
+      "Employer plans generally require her spouse's written consent for a non-spouse beneficiary",
+      "A 401(k) cannot name a charity as its beneficiary, so she should use an IRA rollover instead",
+      "She must change her will first, since the will controls how her retirement assets pass",
+      "The arts center must sign the beneficiary form to confirm it accepts the designation"
      ],
      "answer": 0,
      "why": "Employer plans like 401(k)s generally require spousal consent for a non-spouse beneficiary, so both spouses must be part of the conversation. Requiring a will change is tempting but wrong: beneficiary designations operate outside the will."
@@ -87,10 +87,10 @@
     {
      "q": "James Okoro names a food bank as beneficiary of a $150,000 life insurance policy. What is the most useful next step for the gift officer?",
      "choices": [
-      "Record the $150,000 as a cash gift received this year",
-      "Ask James to transfer ownership of the policy to the food bank immediately",
-      "Do nothing until the food bank is notified by the insurer",
-      "Thank him, ask for a short signed letter of intent describing how he would like the proceeds used, and record it as a revocable deferred commitment under policy"
+      "Record the $150,000 as a cash gift received this year, since the designation is in place",
+      "Ask James to transfer ownership of the policy to the food bank right away to lock in the gift",
+      "Do nothing for now and wait until the insurer notifies the food bank at the time of his death",
+      "Thank him, get a short letter of intent on use, and record a revocable deferred commitment"
      ],
      "answer": 3,
      "why": "A letter of intent gives the designation a purpose and supports proper recognition and counting. Recording it as cash received is tempting but wrong: the gift is revocable and has not been received."
@@ -112,10 +112,10 @@
     {
      "q": "Walter Simms, 73, wants to use a QCD to pay for a $1,000 table at your annual gala, which includes dinner for eight. What should you tell him?",
      "choices": [
-      "That's fine, since the gala is a fundraiser",
-      "A QCD can't be used to pay for benefits like a gala dinner, so the table should be paid another way; a QCD can be used for a separate gift with no benefits",
-      "He should send the QCD to his donor-advised fund first",
-      "He can use the QCD if he skips the dinner after paying"
+      "That's fine, since the gala is a fundraiser and most of the $1,000 supports the mission",
+      "A QCD can't pay for benefits like a gala dinner, so the table must be paid another way",
+      "He should route the QCD through his donor-advised fund first, then recommend the table",
+      "He can use the QCD as long as he and his guests skip the dinner after paying for the table"
      ],
      "answer": 1,
      "why": "A QCD must be fully eligible for a charitable deduction, so it cannot buy benefits such as dinners. Calling it fine because the gala is a fundraiser is tempting, but the benefit still taints the distribution; and QCDs cannot go to DAFs at all."
@@ -123,10 +123,10 @@
     {
      "q": "Linda Carver, 68 and recently retired, says a friend told her to give from her IRA tax-free. What is the accurate response?",
      "choices": [
-      "She can make a QCD now since she has retired",
-      "She can make a QCD only to a donor-advised fund",
-      "QCDs become available at 70 and a half; until then, she might consider other options with her advisor, such as appreciated securities",
-      "She should withdraw the money and give it, which works the same way"
+      "She can make a QCD now, since the tax-free option opens as soon as she has retired",
+      "She can make a QCD now, but only to a donor-advised fund until she reaches age 72",
+      "QCDs begin at 70 and a half; until then, she could ask her advisor about appreciated stock",
+      "She should withdraw the money and give it, which works the same way for her taxes"
      ],
      "answer": 2,
      "why": "The QCD age threshold is 70 and a half regardless of retirement. Withdrawing and giving is the tempting workaround, but that is a taxable distribution plus an ordinary deduction, which is not the same and may not help a non-itemizer."
@@ -134,10 +134,10 @@
     {
      "q": "Your gift processing team receives a $12,000 check from an IRA custodian with only 'FBO R. Delgado' in the memo. What is the best practice?",
      "choices": [
-      "Have an intake process that matches custodian checks to the donor, sends an acknowledgment to the IRA owner noting no goods or services were provided, and alerts the gift officer",
-      "Deposit it as an anonymous gift",
-      "Return it to the custodian for more information",
-      "Send the acknowledgment to the custodian"
+      "Match it to the donor, acknowledge the IRA owner noting no goods or services, and alert the officer",
+      "Deposit it as an anonymous gift, since the custodian did not include the donor's full name or address",
+      "Return it to the custodian with a request for more information so the gift is recorded correctly",
+      "Send the acknowledgment to the IRA custodian, since the custodian legally issued the check to you"
      ],
      "answer": 0,
      "why": "A QCD intake process ensures the donor is identified, properly thanked and receives the acknowledgment needed for tax reporting. Returning the check is tempting when information is missing, but it delays the gift and may push it into the wrong tax year."
@@ -159,10 +159,10 @@
     {
      "q": "Frank Delaney wants to give $30,000 to a land trust. He holds shares bought for $45,000 now worth $30,000, and shares bought for $8,000 now worth $30,000, both held for years. Which should his gift officer suggest he discuss with his advisor?",
      "choices": [
-      "Give the shares that lost value, since they're worth the same today",
-      "Give the appreciated shares; separately, he could sell the losing shares to realize the loss",
-      "Sell both and give cash",
-      "Give half of each"
+      "Give the shares that lost value, since they're worth the same $30,000 today anyway",
+      "Give the appreciated shares, and sell the losing shares separately to realize the loss",
+      "Sell both lots and give $30,000 in cash, which keeps the paperwork simple for everyone involved",
+      "Give half of each lot, so the gains and losses balance out on his tax return"
      ],
      "answer": 1,
      "why": "Giving appreciated shares avoids capital gains on $22,000 of growth, while selling the loser lets Frank claim the loss. Giving the loser is tempting because the value is the same, but the donor would forfeit the tax loss."
@@ -170,10 +170,10 @@
     {
      "q": "On December 20, Aisha Monroe calls to say she just asked her fund company to transfer mutual fund shares she holds directly with them, and she wants the gift to count this year. What is the best answer?",
      "choices": [
-      "Assure her it will count since she initiated it in December",
-      "Tell her the gift date is the day she called",
-      "Explain that the gift generally counts when the shares arrive in your account, that direct-held mutual funds can take weeks, and suggest she ask her advisor whether another asset could arrive in time",
-      "Advise her to sell the fund and give cash instead without consulting anyone"
+      "Assure her the gift will count this year, since she initiated the transfer in December",
+      "Tell her the gift date is the day she called her fund company, since that showed clear intent",
+      "Explain it counts on arrival, which may take weeks, and suggest asking her advisor about faster options",
+      "Advise her to sell the fund and give cash instead, without needing to consult her advisor"
      ],
      "answer": 2,
      "why": "The gift date is generally when the shares reach the charity's account, and fund-company transfers can be slow. Assuring her it will count is the tempting reassurance, but it may be false and could cost her a deduction she was counting on."
@@ -181,10 +181,10 @@
     {
      "q": "Your finance office receives 400 shares from an unknown source. Two days later, alumnus Tom Reyes emails that he sent them. What should the acknowledgment to Tom contain?",
      "choices": [
-      "The number of shares and the company name, the date received, and a statement that no goods or services were provided, without stating a deduction amount",
-      "The price at which the shares were later sold, labeled as his tax deduction",
-      "Nothing until he provides his cost basis",
-      "The value on the day he emailed"
+      "Shares and company, date received, and a no-goods-or-services statement, but no deduction amount",
+      "The price at which the shares were later sold, labeled clearly as the amount of his tax deduction",
+      "Nothing until he provides his cost basis, since the acknowledgment must report the deductible value",
+      "The share value on the day he emailed, since that is when he identified himself as the donor"
      ],
      "answer": 0,
      "why": "The acknowledgment describes the noncash property and confirms no benefits; the donor and advisor determine the deduction. Listing the sale price as the deduction is tempting but confuses the institution's sale with the donor's valuation, which is based on the gift date."
@@ -206,10 +206,10 @@
     {
      "q": "Rachel and David Stern want to commit $100,000 over four years to a museum and pay it from their donor-advised fund. The museum's standard form is a legally binding pledge. What should the gift officer do?",
      "choices": [
-      "Have them sign the binding pledge; the DAF can pay it",
-      "Tell them DAF money can't be used for multi-year gifts",
-      "Ask the sponsor to sign the binding pledge on their behalf",
-      "Work with the gift planner on a non-binding statement of intent noting they plan to recommend grants from their fund"
+      "Have them sign the standard binding pledge; the DAF can simply pay each installment",
+      "Tell them DAF money can't be used for multi-year gifts and suggest annual gifts instead",
+      "Ask the DAF sponsor to sign the binding pledge on the couple's behalf, since it is the legal donor",
+      "Use a non-binding statement of intent noting they plan to recommend grants from their DAF"
      ],
      "answer": 3,
      "why": "A DAF grant cannot fulfill a donor's personal legally binding pledge, so a non-binding statement of intent is the common solution. Having them sign the binding pledge is tempting because it is the standard process, but it sets up a prohibited benefit."
@@ -217,10 +217,10 @@
     {
      "q": "A $5,000 grant arrives from a community foundation, recommended by Gloria Fenn, who has asked that it pay for her two gala tickets ($600 total value) plus a gift. What should you do?",
      "choices": [
-      "Apply $600 to the tickets and the rest as a gift",
-      "Apply the full grant as a gift and invoice Gloria separately for the tickets, explaining that a fund grant cannot cover event benefits",
-      "Return the grant",
-      "Issue Gloria a receipt for $4,400"
+      "Apply $600 of the grant to the tickets and record the remaining $4,400 as a gift",
+      "Apply the full grant as a gift and invoice Gloria separately for the tickets",
+      "Return the grant and ask Gloria to send a personal check that covers everything",
+      "Record the full grant, then issue Gloria a personal receipt for $4,400 as her gift"
      ],
      "answer": 1,
      "why": "DAF grants cannot buy benefits, so the tickets must be paid personally. Splitting the grant is tempting because it seems efficient, but it gives the donor a prohibited benefit from the DAF."
@@ -228,10 +228,10 @@
     {
      "q": "After a $25,000 DAF grant recommended by Victor Huang, what should Victor receive from your institution?",
      "choices": [
-      "A warm thank-you letter that makes clear it is not a tax receipt, along with recognition credit under your counting policy",
-      "A tax receipt for $25,000",
-      "Nothing, because the sponsor is the legal donor",
-      "A receipt split between Victor and the sponsor"
+      "A warm thank-you, clearly not a tax receipt, plus recognition credit under your policy",
+      "A formal tax receipt for $25,000, since he is the person who recommended the grant",
+      "Nothing, since the DAF sponsor is the legal donor and has already been formally thanked",
+      "A receipt split between Victor and the sponsor, reflecting each party's role in the grant"
      ],
      "answer": 0,
      "why": "Victor already received his tax receipt from the sponsor when he funded the DAF, but he deserves thanks and recognition credit. Ignoring him because the sponsor is the legal donor is the tempting technical answer, and it is a stewardship failure."
@@ -253,10 +253,10 @@
     {
      "q": "Harvey Bloom offers your hospital foundation a small commercial building that once housed a dry cleaner. He wants to close the gift before December 31, three weeks away. What is the best response?",
      "choices": [
-      "Accept it now and do the environmental review afterward",
-      "Decline because commercial property is never accepted",
-      "Ask him to sell it and give the cash, without exploring other options",
-      "Thank him, explain the review process including a Phase I environmental assessment given the prior dry-cleaning use, and be clear it may not close this year"
+      "Accept it now to meet his deadline and complete the environmental review after the transfer",
+      "Decline, since commercial property is never accepted under a typical gift policy",
+      "Ask him to sell it and donate the cash, without exploring any other options with him",
+      "Thank him, explain the Phase I environmental review, and note it may not close this year"
      ],
      "answer": 3,
      "why": "A prior dry-cleaning use is a known environmental red flag, and the review cannot be rushed to meet a tax deadline. Accepting now is tempting to meet his deadline, but it could expose the institution to cleanup liability far exceeding the gift."
@@ -264,10 +264,10 @@
     {
      "q": "Diane Foster has signed a purchase agreement to sell her rental house and now wants to give the house to a university instead. What should the gift officer flag?",
      "choices": [
-      "Nothing; the university can simply close the sale",
-      "With a sale already contracted, the gain may still be taxed to Diane, so she should talk with her advisor and the gift planner before proceeding",
-      "The university must cancel her sale contract",
-      "She should increase the sale price first"
+      "Nothing; the university can simply step in and close the sale on her behalf next month",
+      "With a sale under contract, the gain may still be taxed to her; get advice first",
+      "The university must first cancel her sale contract and then market the house to new buyers",
+      "She should raise the sale price first so the gift and her deduction are both larger"
      ],
      "answer": 1,
      "why": "A pre-arranged sale can cause the gain to be attributed to the donor, eliminating the main tax benefit, so counsel and her advisor must weigh in. Closing the sale smoothly is the tempting answer, but it may give Diane a tax result she did not expect."
@@ -276,9 +276,9 @@
      "q": "Antonio Ruiz's appraiser values his donated farmland at $640,000. Antonio asks your gift planner to sign Form 8283. What does the institution's signature mean?",
      "choices": [
       "It acknowledges receipt of the property and does not confirm the appraised value",
-      "It confirms the institution agrees with the $640,000 value",
-      "It guarantees Antonio's deduction",
-      "It means the institution must keep the land at least ten years"
+      "It confirms the institution agrees with the $640,000 value the appraiser assigned",
+      "It guarantees Antonio's deduction, since the institution is vouching for the gift",
+      "It means the institution must keep the land for at least ten years after the gift"
      ],
      "answer": 0,
      "why": "The donee signature acknowledges receipt; valuation is the donor's and appraiser's responsibility. Treating the signature as agreement with the value is a common misunderstanding and could lead staff to inappropriately weigh in on valuation."

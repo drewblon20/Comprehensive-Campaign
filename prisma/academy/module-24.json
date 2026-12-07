@@ -18,10 +18,10 @@
     {
      "q": "Gift officer Nathan Price learns that donor Ingrid Solberg died last week with 60,000 dollars remaining on a 100,000 dollar pledge. A pledge reminder is scheduled to mail on Friday. What should he do first?",
      "choices": [
-      "Suppress her record from all mailings, including the reminder, and send a condolence note",
-      "Let the reminder go so the estate knows the balance",
-      "Call the family to ask about the pledge",
-      "Ask finance to write off the balance immediately"
+      "Suppress her record from all mailings, including the reminder, and send condolences",
+      "Let the reminder go out as planned so the estate is aware of the remaining balance",
+      "Call the family this week to ask how they would like to handle the remaining pledge",
+      "Ask finance to write off the 60,000 dollar balance right away, out of respect for the family"
      ],
      "answer": 0,
      "why": "Suppressing the record prevents a painful automated reminder, and condolence comes first. Writing off the balance right away feels considerate, but it is premature, since the pledge agreement or a bequest may resolve the balance."
@@ -29,10 +29,10 @@
     {
      "q": "The executor for donor Felix Amari tells the Riverside Food Bank that the estate cannot pay the 40,000 dollar remaining pledge balance because of debts. The pledge agreement says it is binding on the estate. The food bank has not spent money in reliance on the pledge. What is the best response?",
      "choices": [
-      "Have counsel send a demand letter citing the binding clause",
-      "Ask the executor to pay half as a compromise",
-      "Accept the executor's answer graciously, thank the family for Felix's support, and have finance write off the balance under policy",
-      "Remove Felix's name from the donor wall"
+      "Have counsel send the executor a formal demand letter citing the specific clause that binds the estate",
+      "Ask the executor to pay half of the balance as a compromise that respects both sides",
+      "Accept graciously, thank the family for Felix's support, and write off the balance",
+      "Remove Felix's name from the donor wall, since the full pledge will not be fulfilled"
      ],
      "answer": 2,
      "why": "With no reliance and an estate in debt, accepting graciously protects the organization's reputation and honors the donor. A demand letter is tempting because the clause exists, but the reputational and relational cost of pressing a struggling estate far outweighs a 40,000 dollar balance."
@@ -40,10 +40,10 @@
     {
      "q": "Marian Okoye's husband pledged 30,000 dollars to a private school and died after paying 10,000. Marian did not sign the pledge. She calls asking whether she 'owes the rest.' What should the gift officer say?",
      "choices": [
-      "'Yes, the pledge is a family commitment.'",
-      "'We'll need to check with our lawyers and get back to you.'",
-      "'That's something to discuss with your estate attorney.'",
-      "'No, you don't owe anything. His gift is already making a difference, and if you ever want to talk about continuing it, that's entirely your choice.'"
+      "'Yes, the remaining 20,000 dollars is considered a family commitment, and it now passes to you.'",
+      "'We'll need to check with our lawyers about his pledge and then get back to you on it.'",
+      "'That's really something to discuss with your estate attorney before we can say more.'",
+      "'No, you don't owe anything. His gift is already making a real difference, and we're grateful.'"
      ],
      "answer": 3,
      "why": "Marian was not party to the pledge, and reassuring her plainly is kind and accurate. Deferring to lawyers sounds cautious, but it leaves a grieving widow worried about a debt she does not have, and it damages the relationship."
@@ -65,10 +65,10 @@
     {
      "q": "At a gala, a board member tells gift officer Jordan Pike that longtime donors Ray and Elena Voss are divorcing. The couple's record still shows a joint household. What should Jordan do?",
      "choices": [
-      "Split the record into two individual records immediately",
-      "Wait until one of the donors shares the news or it is clearly public, and then ask how they'd like to be addressed",
-      "Call Elena to confirm",
-      "Add a note to the record that the couple is divorcing"
+      "Split the joint record into two individual records right away so mailings are accurate",
+      "Wait until a donor shares it or it's public, then ask how they'd like to be addressed",
+      "Call Elena personally to confirm the news before making any changes to their joint record",
+      "Add a note to the record that the couple is divorcing, so other colleagues are aware"
      ],
      "answer": 1,
      "why": "Acting on secondhand information risks embarrassment and intrusion; the donor's own communication should drive changes. Calling Elena to confirm seems proactive, but it tells her people are discussing her marriage and puts her on the spot."
@@ -76,10 +76,10 @@
     {
      "q": "Martin Cole calls the Greenfield Arts Council asking whether his ex-wife has made any gifts since their separation. What should the development director say?",
      "choices": [
-      "Share only the total amount, without dates",
-      "Confirm she has given but not the amount",
-      "Say she has not given, if that is true",
-      "Explain that the council keeps each donor's giving confidential, and offer to talk about his own involvement"
+      "Share only her total giving since the separation, without any dates or designations",
+      "Confirm that she has made gifts since the separation, but don't disclose the amounts",
+      "Tell him she has not given since the separation, if that is accurate, but nothing more",
+      "Say each donor's giving is confidential, and offer to talk about his own involvement"
      ],
      "answer": 3,
      "why": "Each donor's giving is confidential, and even a yes-or-no answer discloses information. Sharing that she has not given seems harmless if true, but any answer reveals her private choices and could be used in a dispute."
@@ -87,10 +87,10 @@
     {
      "q": "After a divorce, Lydia Park asks Westmore College to rename a scholarship from 'The Lydia and Arthur Park Scholarship' to 'The Lydia Park Scholarship.' Both contributed to the original joint pledge. What should the college do?",
      "choices": [
-      "Follow its naming policy, which typically requires consent from both original donors before changing a joint name",
-      "Rename it immediately, since Lydia asked",
-      "Refuse and end the conversation",
-      "Rename it only if Lydia makes an additional gift"
+      "Follow its naming policy, which typically requires both original donors' consent to change a joint name",
+      "Rename it immediately as Lydia asked, since she is the one who remains an active supporter",
+      "Refuse the request and end the conversation, since gift names can never be changed",
+      "Agree to rename it only if Lydia makes an additional gift large enough to justify the change"
      ],
      "answer": 0,
      "why": "A joint gift's name belongs to both donors, and a written policy keeps the decision fair. Renaming it immediately pleases one donor, but it removes recognition from another without consent and invites a dispute."
@@ -112,10 +112,10 @@
     {
      "q": "During a visit, 91-year-old donor Harold Finch tells gift officer Bianca Reyes he wants to give 250,000 dollars today. He has given 500 dollars a year and twice asks Bianca her name. What should Bianca do?",
      "choices": [
-      "Accept the gift, since he is clearly passionate",
-      "Thank him warmly, decline to accept it that day, suggest he discuss it with his attorney or a trusted advisor, and inform her supervisor",
-      "Accept it but hold the funds for 30 days",
-      "Call his children to ask whether he is competent"
+      "Accept the gift gratefully, since he is clearly passionate and has supported the cause for years",
+      "Thank him warmly, decline the gift that day, suggest he talk with a trusted advisor, and tell her supervisor",
+      "Accept the gift but hold the funds for 30 days in case he or his family changes their mind",
+      "Call his children afterward to ask whether he is competent to make a gift of this size"
      ],
      "answer": 1,
      "why": "The signals suggest he may not fully understand the gift, so slowing down and encouraging independent advice protects him and the organization. Calling his children seems responsible but discloses his private intentions and makes a judgment about his capacity that Bianca is not qualified to make."
@@ -123,10 +123,10 @@
     {
      "q": "A man presents himself as donor Agnes Moore's agent under a power of attorney and wants to give 50,000 dollars from her accounts to the Lakeside Library Foundation. What should the foundation do?",
      "choices": [
-      "Accept it, since an agent can act for her",
-      "Decline all gifts from agents",
-      "Have counsel review the power of attorney to confirm it authorizes gifts of this kind and amount",
-      "Ask Agnes to sign a thank-you note to confirm"
+      "Accept the gift, since an agent under a valid power of attorney can act for Agnes",
+      "Decline all gifts made through agents as a matter of policy, to avoid any risk of misuse",
+      "Have counsel confirm the power of attorney authorizes gifts of this kind and amount",
+      "Ask Agnes to sign a thank-you note to the foundation confirming that she approves the gift"
      ],
      "answer": 2,
      "why": "An agent can make gifts only if the document permits it, often within limits, so counsel must review the authority. Simply accepting because an agent can act for her is tempting, but a power of attorney does not automatically include the power to make gifts."
@@ -134,10 +134,10 @@
     {
      "q": "Gift officer Marcus Fielding visits an elderly donor who has given loyally for years. A new 'friend' answers questions for her, says she wants to stop giving to charity, and asks Marcus to leave. Marcus is worried she is being exploited. What should he do?",
      "choices": [
-      "Leave, record his observations factually, and raise his concern with his supervisor and counsel about whether to contact adult protective services",
-      "Return the next day without notice to check on her",
-      "Write in the record that the friend is stealing from her",
-      "Do nothing, since she has the right to stop giving"
+      "Leave, record his observations factually, and raise his concern with his supervisor and counsel",
+      "Return the next day without notice to check on her when the friend may not be there",
+      "Note in the donor record that the new friend appears to be stealing from her accounts",
+      "Do nothing further, since she has every right to stop giving to any charity she chooses at any time"
      ],
      "answer": 0,
      "why": "Factual documentation and an organizational decision about reporting protect a possibly vulnerable adult without overstepping. Doing nothing is tempting because donors may stop giving for any reason, but the issue here is her safety, not the lost gift."
@@ -159,10 +159,10 @@
     {
      "q": "Retired engineer Paul Nakamura tells gift officer Ivy Chen he wants his 75,000 dollar scholarship gift to be anonymous. What should Ivy ask next?",
      "choices": [
-      "'Would you like us to keep your gift out of our database entirely?'",
-      "'Can we still list you as a donor in a range?'",
-      "'Who, if anyone, would you be comfortable knowing, for example the scholarship recipients, and how long should this last?'",
-      "'Would you prefer to give through a donor-advised fund instead?'"
+      "'Would you like us to keep your gift out of our database and all other records entirely?'",
+      "'Can we still list you in the honor roll as a donor within a giving range?'",
+      "'Who, if anyone, may know, such as the recipients, and for how long?'",
+      "'Would you prefer to give through a donor-advised fund to keep it private?'"
      ],
      "answer": 2,
      "why": "Clarifying the degree and duration of anonymity lets Ivy honor his wishes precisely. Offering to keep the gift out of the database sounds respectful, but the organization must record the donor for receipting, due diligence, and audits."
@@ -170,10 +170,10 @@
     {
      "q": "The Fairhaven Youth Center's honor roll is about to print. An anonymous donor's preference is recorded only in a note in her contact reports. What is the biggest risk?",
      "choices": [
-      "The donor might change her mind",
-      "The list pull may not exclude her name, because notes are not used to filter reports",
-      "Auditors will not see the gift",
-      "The donor will not receive a tax receipt"
+      "The donor might change her mind about anonymity after the list has already printed",
+      "The list pull may miss her preference, since notes aren't used to filter reports",
+      "Auditors will not be able to see or verify the gift in the year-end financial review",
+      "The donor will not receive a tax receipt, since her gift is recorded as anonymous"
      ],
      "answer": 1,
      "why": "Report queries filter on coded fields, not narrative notes, so the name can easily slip into print. Worrying about receipts is tempting, but anonymity does not affect receipting; the donor still receives an acknowledgment."
@@ -181,10 +181,10 @@
     {
      "q": "At a staff lunch, a program director at Brightwater Hospice asks gift officer Rachel Dunn who gave the large anonymous gift for the new garden. Rachel knows the donor. What should she say?",
      "choices": [
-      "Tell him, since he is staff",
-      "Give a hint, such as 'someone on the board'",
-      "Tell him privately after lunch",
-      "'The donor asked to stay anonymous, so I can't share that, but I'm happy to pass along any thanks.'"
+      "Tell him who it was, since he is on staff and the garden is part of his own program area",
+      "Give a gentle hint, such as 'someone on the board,' without actually naming the donor directly",
+      "Tell him privately after lunch, so the donor's name isn't overheard by anyone at the table",
+      "'The donor asked to stay anonymous, so I can't say, but I'll gladly pass along thanks.'"
      ],
      "answer": 3,
      "why": "Internal colleagues outside the agreed circle are not entitled to know, and a polite, clear answer protects the donor. Telling him because he is staff is the tempting mistake; anonymity agreements often restrict internal knowledge too."
@@ -206,10 +206,10 @@
     {
      "q": "A news outlet reports allegations, not charges, of workplace harassment against Ronald Vance, whose name is on the Vance Gallery at the Coastal Museum of Art. Staff are calling for the name to come down tomorrow. What should the museum do?",
      "choices": [
-      "Gather facts with counsel and refer the matter to the naming committee to apply its policy",
-      "Remove the name immediately to show leadership",
-      "Issue a statement defending Vance",
-      "Return his gift"
+      "Gather facts with counsel and refer it to the naming committee to apply its policy",
+      "Remove the name immediately to show staff that leadership takes the concerns seriously",
+      "Issue a public statement defending Vance and his long record until the allegations are proven",
+      "Return his gift right away so the museum is no longer associated with him in any way"
      ],
      "answer": 0,
      "why": "Allegations deserve investigation through the established process before any decision. Immediate removal feels decisive, but acting on unproven allegations without process risks unfairness, legal exposure, and inconsistency in later cases."
@@ -217,10 +217,10 @@
     {
      "q": "Westlake Hospital's board voted to remove a donor's name after the donor's conviction. The gift agreement includes a reputation clause and the funds endowed a nursing fellowship. Several board members assume the hospital must return the money. What is most accurate?",
      "choices": [
-      "The hospital must return the full gift",
-      "The hospital must return any unspent funds",
-      "Removing a name does not automatically require returning the gift; the agreement and counsel's advice govern",
-      "The hospital should transfer the funds to another charity"
+      "The hospital must return the full gift, since the donor no longer receives the recognition",
+      "The hospital must return any unspent funds, though it may keep what it has already used",
+      "Removing a name doesn't automatically require returning the gift; the agreement and counsel govern",
+      "The hospital should transfer the funds to another charity to avoid any further public association with him"
      ],
      "answer": 2,
      "why": "Name removal and gift return are separate questions, governed by the agreement and law. Returning unspent funds sounds like a fair compromise, but endowed funds carry legal restrictions, and nothing requires a return just because a name changes."
@@ -228,10 +228,10 @@
     {
      "q": "Gift officer Sofia Marquez is negotiating a 1 million dollar naming gift with a donor who balks at the reputation clause in the draft agreement. What should Sofia say?",
      "choices": [
-      "Offer to remove the clause to close the gift",
-      "Tell the donor the clause is only for people with something to hide",
-      "Ask the donor to write his own version of the clause",
-      "Explain that the clause is standard in all of the organization's naming agreements and protects the mission and every named donor's legacy"
+      "Offer to remove the clause to close the gift, since a donor of his standing poses little risk",
+      "Tell him the clause only concerns donors who have something to hide, so he need not worry",
+      "Ask the donor to draft his own version of the clause with language he is comfortable with",
+      "Explain that the clause is standard in all its naming agreements and protects every named donor's legacy"
      ],
      "answer": 3,
      "why": "Presenting the clause as a standard, protective term usually resolves concern without implying suspicion. Removing the clause to close the gift is tempting, but it leaves the organization without authority to act if problems arise."
@@ -253,10 +253,10 @@
     {
      "q": "Lucia Ferrante, an Italian citizen with no US income, asks gift officer Derek Wong whether her 100,000 dollar gift to his US hospital foundation will be tax-deductible. What should Derek say?",
      "choices": [
-      "'Yes, all gifts to US charities are deductible.'",
-      "'I can't advise on Italian tax treatment, but I'm glad to provide information your advisor may need, and I'll check whether we have an affiliated charity in Italy.'",
-      "'No, foreign donors can never get a tax benefit.'",
-      "'It will be deductible on your US return.'"
+      "'Yes, gifts to US charities are deductible for donors no matter which country they live in.'",
+      "'I can't advise on Italian taxes, but I can help your advisor and see if we have an Italian affiliate.'",
+      "'No, unfortunately foreign donors can never receive any tax benefit at all from giving to a US charity.'",
+      "'It will be deductible on a US return, so be sure to keep our receipt with your records.'"
      ],
      "answer": 1,
      "why": "Derek should not give tax advice, but can support her advisor and explore affiliated structures. Saying foreign donors can never benefit is tempting because it sounds cautious, but it is inaccurate; some countries and treaties allow benefits under certain conditions."
@@ -264,10 +264,10 @@
     {
      "q": "A prospective donor living abroad proposes a 2 million dollar gift to Eastbrook College, with payment to come from a company in a third country that he says 'handles his affairs.' What should the gift officer do?",
      "choices": [
-      "Accept it, since the gift is generous",
-      "Ask the donor to send the funds in several smaller wires",
-      "Refer it to the gift acceptance team for identity, source of funds, and sanctions review before accepting",
-      "Decline all gifts from abroad"
+      "Accept it gratefully, since a 2 million dollar gift is generous and the donor is sincere",
+      "Ask the donor to send the funds in several smaller wires to simplify the bank's processing",
+      "Refer it to the gift acceptance team for identity, source-of-funds and sanctions review",
+      "Decline the gift, since the college should avoid accepting any gifts that originate from abroad"
      ],
      "answer": 2,
      "why": "A third-party payer in another country is a warning sign requiring due diligence and screening. Breaking the gift into smaller wires might seem to avoid problems, but it would look like an attempt to evade reporting and does not address the underlying concern."
@@ -275,10 +275,10 @@
     {
      "q": "US donor Graham Whitfield wants to give 50,000 dollars to support his university's field station in Kenya and asks whether he should send it directly to the Kenyan partner organization for a tax deduction. What is the best guidance?",
      "choices": [
-      "Give to the US university, which funds the field station under its own control, so the gift is generally deductible",
-      "Send it directly to the Kenyan partner, which is equally deductible",
-      "Give it through his personal Kenyan bank account",
-      "Split it between the university and the Kenyan partner"
+      "Give to the US university, which controls the station's funds, so the gift is generally deductible",
+      "Send it directly to the Kenyan partner, since the gift is equally deductible either way",
+      "Give it through his personal Kenyan bank account to reduce transfer fees and delays",
+      "Split it between the university and the Kenyan partner to balance deduction and impact"
      ],
      "answer": 0,
      "why": "Gifts to the US organization are generally deductible and keep program oversight with the university. Splitting the gift seems like a reasonable middle ground, but the portion sent directly to a foreign charity would generally not be deductible."

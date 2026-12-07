@@ -18,10 +18,10 @@
     {
      "q": "Carol Nguyen, 58, plans to retire at 66. She wants to fund a scholarship and add retirement income later. Which option should her gift officer suggest exploring with the gift planner?",
      "choices": [
-      "An immediate gift annuity",
-      "A deferred gift annuity with payments starting at about 66",
-      "A bequest only",
-      "A donor-advised fund"
+      "An immediate gift annuity, since payments would start right away",
+      "A deferred gift annuity with payments starting around age 66",
+      "A bequest only, since she can add retirement income separately",
+      "A donor-advised fund she can fund now and grant from later"
      ],
      "answer": 1,
      "why": "A deferred gift annuity pays at a chosen future date, with a higher rate and larger deduction than an immediate annuity. An immediate annuity is tempting because it is simplest, but at 58 her payout would be low and she does not need income yet."
@@ -29,10 +29,10 @@
     {
      "q": "Martin Fry, 77, asks a gift officer, 'What rate would I get on a $25,000 gift annuity?' The gift officer remembers a rate from a donor last year. What should she do?",
      "choices": [
-      "Quote last year's rate and adjust later if needed",
-      "Tell him gift annuities have no fixed rate",
-      "Say she'll have the gift planner prepare a current illustration for him and his advisor, since rates change and state rules vary",
-      "Suggest he compare it to a bank CD and decide"
+      "Quote last year's rate as a rough estimate and adjust it later if anything has changed",
+      "Tell him gift annuities have no fixed rate, since payments rise and fall with the markets",
+      "Offer a current illustration from the gift planner, since rates and rules change",
+      "Suggest he compare it with a bank CD rate and decide which one pays him more income"
      ],
      "answer": 2,
      "why": "Rates and state requirements change, so only a current illustration from the gift planner is reliable. Quoting from memory is the tempting shortcut, but it may be wrong and could mislead the donor about a contract."
@@ -40,10 +40,10 @@
     {
      "q": "Evelyn Park, 82, wants to put $150,000, nearly all her savings, into a gift annuity because the payment is higher than her bank interest. What is the most responsible response?",
      "choices": [
-      "Encourage her to keep enough accessible savings for emergencies and long-term care, talk with her advisor or family, and consider a smaller annuity",
-      "Proceed, since the higher payment helps her",
-      "Decline any gift annuity because of her age",
-      "Tell her the annuity can be cancelled if she needs the money"
+      "Urge her to keep emergency and care savings, involve her advisor or family, and give less",
+      "Proceed as she asks, since the higher payment will help her more than her bank account could",
+      "Decline any gift annuity because of her age, to protect her from feeling pressured",
+      "Tell her the annuity can be cancelled later if she ever needs the money for care"
      ],
      "answer": 0,
      "why": "A gift annuity is irrevocable, so the donor must not give money she may need. Proceeding is tempting because the payment is attractive, but it could leave her without a safety net and harm both her and the institution's reputation."
@@ -66,8 +66,8 @@
      "q": "Lena Ortiz, 52, wants lifetime income from $800,000 of appreciated stock and worries about inflation over the next 35 years. Which structure fits best to explore?",
      "choices": [
       "A charitable remainder annuity trust",
-      "An immediate gift annuity",
-      "A charitable lead trust",
+      "An immediate gift annuity for life",
+      "A charitable lead annuity trust",
       "A charitable remainder unitrust"
      ],
      "answer": 3,
@@ -76,10 +76,10 @@
     {
      "q": "Hank Dupree wants a CRT to sell farmland that produces little income and may take two years to sell. Which variation should his advisors consider?",
      "choices": [
-      "A net income with makeup or flip unitrust that pays actual income until the land sells, then converts to a standard unitrust",
-      "A charitable remainder annuity trust",
-      "A gift annuity funded with the land",
-      "A donor-advised fund"
+      "A net income with makeup or flip unitrust paying actual income until the land sells",
+      "A charitable remainder annuity trust, which pays him a fixed amount from the very first year",
+      "A gift annuity funded with the land, so he gets fixed payments backed by the charity",
+      "A donor-advised fund that can hold the land until a buyer is eventually found"
      ],
      "answer": 0,
      "why": "Flip unitrusts are designed for illiquid assets that produce little cash until sold. A CRAT is tempting but requires fixed payments from day one, which a trust holding unsold land may not be able to make."
@@ -87,10 +87,10 @@
     {
      "q": "A donor's financial advisor proposes a $60,000 charitable remainder trust paying 5 percent to his 72-year-old client, mainly to 'reduce taxes.' The donor has modest interest in your organization. What should the gift officer do?",
      "choices": [
-      "Encourage the trust, since any planned gift helps",
-      "Offer to have the institution serve as trustee to save costs",
-      "Bring in the gift planner, who may suggest a gift annuity as a simpler fit for that size, and focus the conversation on the donor's charitable goals",
-      "Decline to talk about any planned gift"
+      "Encourage the trust, since any planned gift helps and the advisor is already on board",
+      "Offer to have the institution serve as trustee to save the donor administration costs",
+      "Bring in the gift planner, who may suggest a gift annuity, and focus on charitable goals",
+      "Decline to discuss any planned gift, since his interest in the organization is only modest"
      ],
      "answer": 2,
      "why": "At this size, a gift annuity often fits better, and the conversation should start from charitable intent, not tax reduction. Encouraging the trust is tempting because it adds a planned gift, but drafting and administration costs may outweigh the benefit."
@@ -112,10 +112,10 @@
     {
      "q": "Which donor situation points most clearly toward a charitable lead trust?",
      "choices": [
-      "A 79-year-old widow who needs more income from her savings",
-      "A couple with a large estate, a family business they plan to pass to their children, and a long record of six-figure annual giving",
-      "A young professional who wants to start giving $5,000 a year",
-      "A donor who wants to sell appreciated stock and receive lifetime income"
+      "A 79-year-old widow who needs more income from her savings and wants to help charity",
+      "A couple with a large estate, a family business passing to their children, and big annual gifts",
+      "A young professional who wants to start giving $5,000 a year and grow it over time",
+      "A donor who wants to sell highly appreciated stock tax-efficiently and receive lifetime income"
      ],
      "answer": 1,
      "why": "Lead trusts suit families with large estates, ongoing charitable commitments and a wish to transfer assets to heirs. The stock-for-income donor is tempting because it involves a trust, but that describes a charitable remainder trust."
@@ -123,10 +123,10 @@
     {
      "q": "During a visit, Priscilla Grant, a longtime donor, says, 'Our lawyer mentioned a CLAT for our grandchildren.' What is the gift officer's best response?",
      "choices": [
-      "Offer to draft the trust document for her lawyer",
-      "Explain that lead trusts are only for donors who need income",
-      "Tell her the institution prefers outright gifts",
-      "Express interest, explain briefly how lead trusts can support charity while benefiting heirs, and offer to have the gift planner work with her lawyer"
+      "Offer to draft the trust document for her lawyer, to save the family time and expense",
+      "Explain that lead trusts are only for donors who need income, so a CRT may fit better",
+      "Tell her the institution prefers outright gifts, since lead trusts are complex to manage",
+      "Show interest and offer to have the gift planner work with her lawyer on the details"
      ],
      "answer": 3,
      "why": "The donor's attorney drafts the trust; the gift officer's role is to connect the gift planner and keep the charitable purpose in view. Offering to draft is tempting as helpful service, but it oversteps and creates conflict-of-interest risk."
@@ -134,10 +134,10 @@
     {
      "q": "The Nakamura family's 12-year lead trust pays $80,000 a year to a hospital foundation. Five years in, what should the gift officer be doing?",
      "choices": [
-      "Sending annual reports on how the payments are used and keeping the family, including the next generation, engaged",
-      "Nothing, since the trust pays automatically",
-      "Asking the trustee to increase payments",
-      "Recording the full remaining payments as received"
+      "Sending impact reports and engaging the family, including the next generation",
+      "Nothing, since the trust pays automatically and the family is already committed",
+      "Asking the trustee to increase payments now that the family has seen the impact",
+      "Recording the full remaining payments as received, since the lead trust is irrevocable"
      ],
      "answer": 0,
      "why": "Long-term lead trusts require sustained stewardship, and engaging heirs builds future support. Doing nothing is tempting because payments are automatic, but neglect damages the relationship with a family likely to give again."
@@ -159,10 +159,10 @@
     {
      "q": "Beverly Tran, 84, wants to give her home to a hospital foundation with a retained life estate. She mentions she may move to assisted living in a year or two. What should the gift officer flag?",
      "choices": [
-      "Nothing; the life estate handles any future move",
-      "That she can revoke the deed if she moves",
-      "That a future sale would require the foundation's cooperation and splitting the proceeds, so she should weigh this carefully with her attorney and the gift planner",
-      "That she will no longer pay property taxes"
+      "Nothing; the retained life estate automatically handles any future move to assisted living",
+      "That she can revoke the deed if she moves, so the gift won't limit her future options",
+      "That a sale would need the foundation's consent and a split of the proceeds, so seek advice",
+      "That she will no longer owe property taxes on the home once the deed is transferred"
      ],
      "answer": 2,
      "why": "A life estate is irrevocable and complicates a future sale if the donor needs the funds. Saying the arrangement handles any move is the tempting reassurance, but it ignores the practical and financial complications."
@@ -170,10 +170,10 @@
     {
      "q": "Leon Fischer offers a children's hospital a painting valued at $80,000 that he has owned for 20 years. The hospital plans to sell it at its gala auction. What is the likely effect on his deduction?",
      "choices": [
-      "Because the use is unrelated to the hospital's purpose, his deduction is generally limited to his cost basis",
-      "He can deduct the full $80,000 because the hospital is a charity",
-      "He can deduct whatever the painting sells for at auction",
-      "No deduction is allowed for art"
+      "Because the use is unrelated to its mission, his deduction is generally limited to basis",
+      "He can deduct the full $80,000 appraised value because the hospital is a qualified charity",
+      "He can deduct whatever the painting sells for at the auction, once the hospital reports it",
+      "No deduction is allowed for art given to a charity outside of a museum or arts group"
      ],
      "answer": 0,
      "why": "Under the related-use rule, unrelated use generally limits the deduction to cost basis. Assuming full value because the recipient is a charity is the common mistake, and leaving the donor uninformed can harm the relationship."
@@ -181,10 +181,10 @@
     {
      "q": "Sylvia Reed wants to give a university library her collection of 2,000 first-edition novels and asks that it be displayed permanently in its own room. What should the gift officer do first?",
      "choices": [
-      "Agree, since the collection is valuable",
-      "Decline any part of the collection",
-      "Ask the donor for her appraisal value",
-      "Bring in the library director to assess the collection, storage and use, and avoid promising permanent display until the library confirms what it can deliver"
+      "Agree to permanent display, since a valuable collection is worth the dedicated room",
+      "Decline the collection politely, since most libraries simply lack room for 2,000 more books",
+      "Ask the donor for her appraisal value so the gift can be properly recorded first",
+      "Bring in the library director, and hold off on promising permanent display"
      ],
      "answer": 3,
      "why": "The program lead must confirm use and capacity, and promising permanent display can create a restriction the library cannot honor. Agreeing is tempting to secure a prestigious gift, but it may saddle the institution with an impossible commitment."
@@ -206,10 +206,10 @@
     {
      "q": "Dean Walsh, a founder, says his company just signed a binding purchase agreement closing next month, and he wants to give $2 million of shares to your university first. What should the gift officer do?",
      "choices": [
-      "Accept the shares quickly before closing",
-      "Thank him and bring in the gift planner and his attorney immediately, explaining that with a binding agreement signed, the tax benefit may be lost and he should get advice before proceeding",
-      "Tell him he cannot give shares in a private company",
-      "Ask him to delay the sale"
+      "Accept the shares quickly before closing, so the gift is complete while the shares are his",
+      "Thank him and involve the gift planner and his attorney now, since the tax benefit may be lost",
+      "Tell him that shares in a private company generally can't be accepted as charitable gifts",
+      "Ask him to delay the sale by a few months so there is time to complete the gift first"
      ],
      "answer": 1,
      "why": "With a binding agreement signed, the donor may be taxed as if he sold the shares, so advisors must evaluate before any gift. Accepting quickly is tempting to secure the gift, but it could leave the donor with an unexpected tax bill and a damaged relationship."
@@ -217,10 +217,10 @@
     {
      "q": "Amira Haddad wants to give membership units in her LLC, which holds leveraged commercial property, directly to a small nonprofit. What is the primary concern?",
      "choices": [
-      "LLC units cannot be donated",
-      "The nonprofit must buy the units",
-      "LLC interests can pass through debt, liability and unrelated business income, so counsel and the gift acceptance committee must review before acceptance",
-      "There are no concerns since the property is valuable"
+      "LLC units cannot be donated, so she would need to sell the property and give the cash",
+      "The nonprofit must buy the units at fair value, since LLC interests can't be gifted",
+      "LLC units can carry debt, liability and unrelated business income, so counsel must review",
+      "There are no concerns, since the property is valuable and the gift would be substantial"
      ],
      "answer": 2,
      "why": "Pass-through entities with debt can create unrelated business income and liability for the charity. Assuming no concerns because the asset is valuable is the tempting mistake; value does not offset legal and tax risk."
@@ -228,10 +228,10 @@
     {
      "q": "A donor's attorney proposes that your institution accept $500,000 of private stock and sign an agreement to sell it back to the company for that amount 30 days later. What should you do?",
      "choices": [
-      "Decline to sign any prearranged obligation to sell, and refer the matter to the gift planner and counsel",
-      "Sign, since the institution receives the full value",
-      "Sign, but extend the period to 90 days",
-      "Ask the donor to pay the institution's legal fees and then sign"
+      "Decline any prearranged sale obligation and refer it to the gift planner and counsel",
+      "Sign the agreement, since the institution will still receive the full $500,000 value in cash",
+      "Sign, but negotiate a longer 90-day window so the sale does not look prearranged",
+      "Ask the donor to cover the institution's legal fees, then sign the agreement as written"
      ],
      "answer": 0,
      "why": "A prearranged obligation to sell can undermine the donor's tax position and the institution's independence. Signing because the institution gets full value is tempting, but the structure itself creates the problem."
@@ -253,10 +253,10 @@
     {
      "q": "Tyler Brooks wants to give $25,000 of Ethereum he bought three years ago and asks whether he needs anything special for his taxes. What is the accurate response?",
      "choices": [
-      "No, crypto is treated like publicly traded stock, so no appraisal is needed",
-      "Crypto gifts are not deductible",
-      "He should send it to a staff member's wallet for faster processing",
-      "His advisor should know that crypto gifts claimed above $5,000 generally require a qualified appraisal"
+      "No, crypto is treated like publicly traded stock, so no appraisal is needed for his deduction",
+      "Crypto gifts are not deductible, since the IRS treats digital assets as a form of currency",
+      "He should send it to a staff member's personal wallet so the transfer is processed faster",
+      "His advisor should know claims above $5,000 generally require a qualified appraisal"
      ],
      "answer": 3,
      "why": "Cryptocurrency is generally not treated as a publicly traded security for appraisal purposes, so a qualified appraisal is generally needed above $5,000. Treating it like stock is the tempting assumption, and it could cost the donor his deduction."
@@ -264,10 +264,10 @@
     {
      "q": "Your development committee chair suggests holding donated crypto as an investment because prices are rising. What does sound gift policy say?",
      "choices": [
-      "Hold it for at least a year to see if it appreciates",
-      "Convert crypto to dollars immediately through an approved processor, consistent with the liquidation policy",
-      "Hold half and sell half",
-      "Let the donor decide when to sell"
+      "Hold it for at least a year to see if it appreciates before deciding whether to sell",
+      "Convert it to dollars immediately via an approved processor, per the liquidation policy",
+      "Hold half and sell half, which balances the upside against the risk of a price drop",
+      "Let the donor decide when to sell, since he knows the crypto market far better than the staff"
      ],
      "answer": 1,
      "why": "Immediate conversion protects the institution from volatility and keeps gift processing clean. Holding is tempting during a rising market, but it turns a gift into a speculative investment outside the investment policy."
@@ -275,10 +275,10 @@
     {
      "q": "A donor offers a $200,000 interest in a private equity fund that may require additional capital calls over the next five years. What should the gift officer do?",
      "choices": [
-      "Bring in the gift planner and counsel to review capital call and transfer provisions, possibly routing the gift through a DAF sponsor experienced with such assets",
-      "Accept it, because private equity funds usually perform well",
-      "Refuse it without review",
-      "Ask the donor to estimate its value and accept on that basis"
+      "Have the gift planner and counsel review capital call terms, maybe routing it via a DAF",
+      "Accept it, because private equity funds usually perform well over a five-year holding period",
+      "Refuse it without review, since private equity interests are too complex to hold",
+      "Ask the donor to estimate its value and accept it on that basis to keep things simple"
      ],
      "answer": 0,
      "why": "Capital calls could require the institution to put in cash, so counsel must review. Accepting because of expected returns is tempting, but it ignores obligations that could exceed the gift's value."

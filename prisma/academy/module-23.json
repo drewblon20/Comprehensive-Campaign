@@ -18,10 +18,10 @@
     {
      "q": "Researcher Tomas Reyes finds a local news article reporting that a prospect's adult daughter was charged with a DUI last year. The prospect is being considered for a 500,000 dollar naming opportunity. What should Tomas do?",
      "choices": [
-      "Record the article in the profile so the gift officer is not surprised",
-      "Leave it out of the profile, since it does not relate to the prospect's philanthropy or the gift",
-      "Record it in a private notes field visible only to research staff",
-      "Mention it verbally to the gift officer but keep it out of the database"
+      "Record the article in the profile so the gift officer is not surprised if it comes up",
+      "Leave it out of the profile; it has no bearing on the prospect's philanthropy",
+      "Record it in a private notes field that only research staff are able to view or search",
+      "Mention it verbally to the gift officer but keep it out of the database entirely"
      ],
      "answer": 1,
      "why": "A family member's legal trouble is not relevant to the prospect's philanthropy and is the kind of information that harms trust if the donor ever reads the file. A private notes field is tempting, but it is still a record in your system and still discoverable; restricted visibility does not make irrelevant personal information appropriate."
@@ -29,10 +29,10 @@
     {
      "q": "After a visit, gift officer Priya Natarajan writes: 'Mr. Holm mentioned he has early Parkinson's and is slowing down at work.' She works at a university, not a hospital. What is the best revision?",
      "choices": [
-      "Keep it, because HIPAA does not apply to universities",
-      "Change it to 'Mr. Holm has health issues'",
-      "Remove the health detail and note only what affects the relationship, such as 'Prefers morning meetings; plans to reduce work hours'",
-      "Move it to the research profile instead of the contact report"
+      "Keep it as written, because HIPAA does not apply to a university's donor records at all",
+      "Soften it to 'Mr. Holm has some health issues' so the note is less specific and sensitive",
+      "Drop the health detail and keep what helps, like 'Prefers morning meetings; cutting back at work'",
+      "Move it to the research profile, where access is more limited than in the contact reports"
      ],
      "answer": 2,
      "why": "Health details do not belong in donor records regardless of whether HIPAA applies, but practical preferences that help the next person do. Keeping it because HIPAA does not apply is the tempting answer, yet the ethical standard is broader than one statute, and a donor reading this would rightly feel exposed."
@@ -40,10 +40,10 @@
     {
      "q": "A volunteer at the Harbor Arts Center tells development director Leah Brandt that a major donor is 'about to come into a big inheritance from his mother, who is dying.' What should Leah record?",
      "choices": [
-      "Nothing from this conversation; wait for information the donor shares or that becomes public",
-      "A note that the donor's capacity may increase soon due to an inheritance",
-      "A reminder to schedule a solicitation in six months",
-      "A note listing the volunteer as the source and the mother's condition"
+      "Nothing from this conversation; wait for what the donor shares or what becomes public",
+      "A note that the donor's capacity may increase soon due to an expected family inheritance",
+      "A reminder to schedule a solicitation in six months, once the estate is likely settled",
+      "A note listing the volunteer as the source, along with the mother's health condition"
      ],
      "answer": 0,
      "why": "This is secondhand information about a family member's health and an anticipated inheritance, shared without the donor's knowledge. Recording a vague capacity note seems harmless, but it still rests on gossip about a dying parent and would be mortifying if seen by the donor."
@@ -65,10 +65,10 @@
     {
      "q": "Gift officer Ben Adeyemi receives a screening list showing Ruth Castellano with estimated capacity of 2 to 5 million dollars, based largely on her home value. She has given 100 dollars a year for 15 years to his school. What is the best next step?",
      "choices": [
-      "Request a visit and ask for 1 million dollars toward the new science building",
-      "Ignore the rating because real estate does not indicate giving capacity",
-      "Ask her for 25,000 dollars by mail to test the rating",
-      "Request a discovery visit to learn her interests, while noting that her home may overstate liquid wealth and that her loyalty makes her a strong planned gift prospect"
+      "Request a visit and ask for 1 million dollars toward the new science building, per the rating",
+      "Disregard the rating entirely, since home value says little about anyone's capacity to give",
+      "Ask her for 25,000 dollars by mail first to test whether the screening rating reflects real capacity",
+      "Request a discovery visit, noting her home may overstate liquid wealth and her loyalty suits a planned gift"
      ],
      "answer": 3,
      "why": "Ruth's long loyalty plus significant assets make her worth a personal visit, and discovery will clarify whether her capacity is liquid or held in property, which points toward a planned gift. Asking for 1 million is the tempting misuse of the screening figure as an ask amount, skipping discovery entirely."
@@ -76,10 +76,10 @@
     {
      "q": "A screening of 15,000 records at the Fairmont Food Bank returns 300 names rated at 100,000 dollars or more. The organization has one major gift officer. What should the director of development do?",
      "choices": [
-      "Assign all 300 to the major gift officer",
-      "Filter for match confidence and recent giving history, and assign a manageable pool of the strongest names for qualification",
-      "Send all 300 a letter asking for a 10,000 dollar gift",
-      "Hire two more gift officers before acting on the screening"
+      "Assign all 300 names to the major gift officer so no strong prospect is overlooked",
+      "Filter for match confidence and giving history, and assign the strongest names for qualification",
+      "Send all 300 a personal letter asking for a 10,000 dollar gift to test their interest",
+      "Hire two more gift officers before acting on the screening, so that the whole list is fully covered"
      ],
      "answer": 1,
      "why": "Filtering by match confidence and affinity creates a pool one officer can actually work. Assigning all 300 feels thorough, but no one can manage that portfolio, so the best prospects get the same thin attention as the weakest."
@@ -87,10 +87,10 @@
     {
      "q": "Researcher Hana Sato sees that a prospect, Victor Dunn, matched to a screening record by name only, with a different city than the one in her database. The record shows 8 million dollars in stock holdings. What should she do?",
      "choices": [
-      "Treat the match as unconfirmed and verify identity before adding the rating",
-      "Add the rating, since the name matches",
-      "Update Victor's address to the city in the screening record",
-      "Delete Victor from the prospect pool"
+      "Treat the match as unconfirmed and verify identity first",
+      "Add the rating to Victor's record, since his full name is an exact match",
+      "Update Victor's address to the newer city shown in the screening record",
+      "Remove Victor from the prospect pool, since his data now looks too unreliable to use"
      ],
      "answer": 0,
      "why": "A name-only match with a conflicting city may well be a different person, so the rating cannot be trusted until identity is confirmed. Updating the address from the screening record is the worst tempting move because it could overwrite good data with another person's information."
@@ -112,10 +112,10 @@
     {
      "q": "Gift officer Dana Whitlock writes a detailed, thoughtful narrative after a visit with a prospect who asked about a 100,000 dollar scholarship, but she leaves the prospect's stage as 'Identified' and sets no next step date. What is the main problem?",
      "choices": [
-      "The narrative is too long",
-      "She should have waited to log until the prospect committed",
-      "Pipeline reports and her manager will not see the progress, because stage and next step drive reporting",
-      "Scholarship interest should be recorded only in the proposal module"
+      "The narrative is too long, so key details will be hard for her manager to find later",
+      "She should have waited to log the visit until the prospect actually committed to a gift",
+      "Her manager and pipeline reports won't see progress, since stage and next step drive them",
+      "Scholarship interest should be recorded only in the proposal module, not in a contact report"
      ],
      "answer": 2,
      "why": "Structured fields are what pipeline reviews and dashboards read, so an outdated stage hides real progress. Waiting to log until commitment is tempting for those who dislike paperwork, but it loses details and leaves no record if the officer leaves."
@@ -123,10 +123,10 @@
     {
      "q": "After a visit with Leon and Margaret Abernathy at Clearwater Hospital Foundation, gift officer Sam Ortiz drafts: 'Margaret runs the show. Leon seemed bored.' How should he revise it?",
      "choices": [
-      "'Margaret asked most of the questions about the cardiac unit; Leon spoke mainly about his golf schedule and their grandchildren's visit in July.'",
-      "'Margaret is the decision-maker.'",
-      "'The Abernathys were engaged.'",
-      "Leave it as written, since it is accurate and useful"
+      "'Margaret asked most of the questions about the cardiac unit; Leon spoke mainly about golf.'",
+      "'Margaret is the decision-maker; Leon seemed less interested in the cardiac unit.'",
+      "'The Abernathys were both engaged and asked good questions about the unit throughout the visit.'",
+      "Leave it as written, since it is accurate, brief, and useful to whoever reads it next"
      ],
      "answer": 0,
      "why": "Specific observations tell a successor what happened without judgment and would not embarrass anyone if read by the donors. 'Margaret is the decision-maker' sounds cleaner but is an inference stated as fact, and it may well be wrong."
@@ -134,10 +134,10 @@
     {
      "q": "Gift officer Imani Brooks has called a prospect three times over two months with no response. She has not logged any of the calls. What should she do?",
      "choices": [
-      "Nothing, since no conversation happened",
-      "Log only the final call",
-      "Delete the prospect from her portfolio",
-      "Log each attempt with the date and method, and set a next step such as a handwritten note or a different contact route"
+      "Log nothing for now, since no conversation took place and there is nothing to report",
+      "Log only the final call, so the record shows her most recent attempt to reach him",
+      "Remove the prospect from her portfolio, since three calls without reply signal no interest",
+      "Log each attempt with date and method, and plan a next step like a handwritten note"
      ],
      "answer": 3,
      "why": "Unsuccessful attempts are useful information about responsiveness and help the next person avoid repeating the same approach. Not logging because nothing happened is the tempting choice, but it leaves the record looking abandoned and hides a pattern."
@@ -159,10 +159,10 @@
     {
      "q": "Planned giving officer Raymond Choi gets a list of 300 donors scored highest for bequest likelihood. Many have given only 50 to 200 dollars a year. His manager suggests skipping anyone under 1,000 dollars a year. What should Raymond say?",
      "choices": [
-      "Agree, because small donors rarely make large bequests",
-      "Agree, but send the small donors an annual fund upgrade ask instead",
-      "Explain that long-term loyalty predicts bequests better than annual gift size, so the smaller donors should stay in the outreach",
-      "Ask analytics to rebuild the model using only donors above 1,000 dollars"
+      "Agree, because donors who give small annual amounts rarely make large bequests later",
+      "Agree, but send the smaller donors an annual fund upgrade ask instead of bequest outreach",
+      "Explain that long-term loyalty predicts bequests better than gift size, so smaller donors stay in",
+      "Ask analytics to rebuild the model using only donors who give above 1,000 dollars a year"
      ],
      "answer": 2,
      "why": "Bequests often come from modest, loyal annual donors, and the model is identifying exactly those people. Rebuilding the model to exclude small donors seems like a refinement, but it would discard the population most likely to include the organization in an estate plan."
@@ -170,10 +170,10 @@
     {
      "q": "A new major gift model at the Valley Symphony gives very high scores to people who attended the annual gala. Development director Simone Achebe notices that many long-time subscribers who never attend the gala score low. What is the best response?",
      "choices": [
-      "Ask the analytics team to review whether the gala variable is overweighted and test the model against recent major gifts",
-      "Trust the model, because gala attendance reflects commitment",
-      "Invite all subscribers to the gala so their scores rise",
-      "Discard the model entirely"
+      "Ask analytics to check if the gala variable is overweighted and test against recent major gifts",
+      "Trust the model, since experts built it and gala attendance reflects genuine commitment",
+      "Invite all of the long-time subscribers to this year's gala so that their model scores rise next year",
+      "Discard the model entirely and go back to relying on each gift officer's own judgment"
      ],
      "answer": 0,
      "why": "Simone has spotted a possible bias, and the right fix is to review variable weighting and validate against actual results. Trusting the model is tempting because it was built by experts, but a model that rewards gala tickets may be measuring disposable spending rather than commitment."
@@ -181,10 +181,10 @@
     {
      "q": "Gift officer Lena Morris writes in a contact report: 'Affinity score 91. Mr. Patel is clearly ready for a major gift ask.' What is wrong with this?",
      "choices": [
-      "Nothing, if the score is accurate",
-      "She should have written the score as a percentage",
-      "Affinity scores should be recorded only by the analytics team",
-      "It treats a model score as a fact about readiness, when the score only indicates he is worth a conversation"
+      "Nothing is wrong, as long as the score itself was calculated accurately by the model",
+      "She should have written the score as a percentage so others can interpret it correctly",
+      "Affinity scores should be recorded only by the analytics team, not by gift officers",
+      "It treats a model score as a fact about readiness, when it only shows he is worth a conversation"
      ],
      "answer": 3,
      "why": "Scores indicate resemblance to past donors, not readiness, and readiness is established through conversation. Saying nothing is wrong if the score is accurate misunderstands what a score is; even a well-built model cannot tell you that one specific person is ready."
@@ -206,10 +206,10 @@
     {
      "q": "Gift officer Curtis Langley wants to use a free consumer AI chatbot to polish a contact report that includes a donor's name, net worth estimate, and comments about her late husband. His organization has no AI policy. What should he do?",
      "choices": [
-      "Paste it in, since the chatbot is widely used",
-      "Remove only the net worth figure and then paste it in",
-      "Not paste the report into the tool, and ask leadership for guidance on approved tools",
-      "Paste it in but delete the chat history afterward"
+      "Paste it in, since the chatbot is widely used and the edits are only for grammar",
+      "Remove only the net worth figure, then paste the rest of the report into the tool",
+      "Keep the report out of the tool and ask leadership which tools are approved",
+      "Paste it in but delete the chat history afterward so no copy of the report remains"
      ],
      "answer": 2,
      "why": "Without an approved tool and policy, donor-identifiable information should not go into a consumer AI service. Deleting the chat history feels like a safeguard, but it does not guarantee the vendor has not retained or used the data."
@@ -217,10 +217,10 @@
     {
      "q": "Research analyst Mei Lin asks her organization's approved AI tool to summarize a prospect's philanthropy. The output says the prospect gave 1 million dollars to a children's museum in 2021. What should Mei do?",
      "choices": [
-      "Verify the gift through a primary source such as the museum's annual report before recording it",
-      "Record it with a note that it came from AI",
-      "Record it, since the tool is approved",
-      "Ignore AI output entirely in the future"
+      "Verify the gift in a primary source, like the museum's annual report, before using it",
+      "Record it in the profile along with a clear note that the information came from the AI tool",
+      "Record it in the profile as is, since the organization has formally approved the AI tool",
+      "Stop using AI output entirely, since this shows the tool cannot be trusted at all"
      ],
      "answer": 0,
      "why": "AI tools can invent specific, plausible facts, so anything entering a profile must be confirmed from a primary source. Recording it because the tool is approved is tempting, but approval covers data handling, not accuracy."
@@ -228,10 +228,10 @@
     {
      "q": "A donor emails gift officer Robin Saldana asking whether her planned IRA gift will reduce her taxes this year. Robin's AI tool drafts a detailed answer. What should Robin do?",
      "choices": [
-      "Send the AI answer after a quick read",
-      "Send the AI answer with a disclaimer at the bottom",
-      "Ask the AI tool to double-check its answer, then send it",
-      "Share general information about the gift option and encourage the donor to confirm the tax effect with her own advisor"
+      "Send the AI-drafted answer after a quick read to confirm it is clear and sounds right",
+      "Send the AI answer with a disclaimer at the bottom saying it is not formal tax advice",
+      "Ask the AI tool to double-check its own answer for accuracy, then send it to the donor",
+      "Share general information and suggest she confirm the tax effect with her advisor"
      ],
      "answer": 3,
      "why": "Tax effects depend on the donor's situation and should be confirmed with her advisor; staff can share general information but should not provide tax advice, AI-drafted or otherwise. A disclaimer seems protective, but it does not fix the risk of sending specific, possibly wrong tax guidance."
@@ -253,10 +253,10 @@
     {
      "q": "At Bayside University, the weighted forecast shows the team 1.2 million dollars short of goal with four months left. One officer, Keisha Grant, has three asks totaling 900,000 dollars pending for over 150 days. What is the best action for the vice president in the pipeline review?",
      "choices": [
-      "Lower the probability on Keisha's asks to zero",
-      "Ask Keisha what she has heard from each donor and agree on specific follow-up steps, including whether senior leadership should help",
-      "Tell Keisha publicly that her asks are overdue",
-      "Reassign Keisha's prospects to another officer"
+      "Lower the probability on all three of Keisha's asks to zero so the forecast is realistic",
+      "Ask Keisha what she has heard from each donor and agree on follow-up steps, including senior help",
+      "Tell Keisha in front of the full team that her asks are overdue so that everyone stays accountable",
+      "Reassign Keisha's prospects to another officer who can bring a fresh approach to them"
      ],
      "answer": 1,
      "why": "Stuck asks need a diagnosis and a plan, and senior involvement may unlock them. Zeroing out the probability might seem like honest forecasting, but it does nothing to move the gifts, and without a conversation you do not know whether they are actually dead."
@@ -264,10 +264,10 @@
     {
      "q": "Gift officer Paolo Ricci routinely rates his pending asks at 75 percent likely, but over the past year only about a quarter of them closed. What should his manager do?",
      "choices": [
-      "Ignore it, since optimism is good for morale",
-      "Remove Paolo's asks from the forecast",
-      "Compare his forecasts to actual results with him and agree on a consistent probability scale tied to stage",
-      "Require Paolo to make more asks"
+      "Leave it alone, since optimism is good for morale and the forecast evens out over time",
+      "Remove Paolo's asks from the forecast until he shows a better record of closing them",
+      "Compare his forecasts to actual results with him and agree on a consistent scale tied to stage",
+      "Require Paolo to make more asks so his higher volume makes up for the lower close rate"
      ],
      "answer": 2,
      "why": "Comparing forecasts to actual closes and applying a consistent scale restores the forecast's accuracy without blaming Paolo. Removing his asks from the forecast is tempting as a quick fix, but it understates the pipeline and avoids the underlying calibration problem."
@@ -275,10 +275,10 @@
     {
      "q": "The development director at the Eastside Youth Alliance wants to add 25 new metrics to the monthly dashboard so nothing is missed. What is the main risk?",
      "choices": [
-      "A crowded dashboard gets ignored, so the few metrics that drive behavior lose attention",
-      "It will be too expensive to build",
-      "Officers will make fewer visits",
-      "Board members will see too much data"
+      "A crowded dashboard gets ignored, and the few metrics that matter get lost",
+      "The dashboard will be too expensive to build and maintain with the current staff",
+      "Officers will spend more time on data entry and make fewer donor visits each month as a result",
+      "Board members will see too much internal data and start questioning every detail"
      ],
      "answer": 0,
      "why": "Too many metrics dilute focus, and teams stop reading dashboards they cannot absorb quickly. Cost seems like a practical concern, but even a free dashboard fails if no one uses it to make decisions."

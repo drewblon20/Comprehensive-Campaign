@@ -18,10 +18,10 @@
     {
      "q": "Joanna asks a longtime donor to a public library foundation for $75,000. The donor says, 'That's a lot right now.' What is Joanna's best immediate response?",
      "choices": [
-      "'How about $40,000 instead?'",
-      "'Thank you for being candid. Is it the timing that's hard, or the total amount?'",
-      "'I understand. I'll check back next year.'",
-      "'Most donors at your level give that much.'"
+      "I understand. Would $40,000 feel more comfortable for you this year instead?",
+      "Thank you for being candid. Is it the timing that's hard, or the amount?",
+      "I understand completely. Let me check back with you next year when it's easier.",
+      "Most donors at your level give that much, so it's well within the usual range."
      ],
      "answer": 1,
      "why": "A clarifying question reveals whether timing or amount is the issue, which shapes the response. Offering $40,000 on the spot seems accommodating, but it signals the original ask was not serious and may leave money on the table."
@@ -29,10 +29,10 @@
     {
      "q": "A university donor tells Ravi he would like to make a $500,000 gift but will not have liquidity until his company is sold, likely in 18 months. What is the best structure to propose?",
      "choices": [
-      "Wait 18 months and then ask again",
-      "Ask for $50,000 now and nothing more",
-      "A pledge now with a modest first payment and the balance due within a set period after the sale or by a fixed outside date",
-      "Suggest he borrow against his company to pay now"
+      "Thank him, wait until the sale closes in about 18 months, and then make the full ask",
+      "Ask for $50,000 now from current assets and let him bring up the larger amount on his own later",
+      "A pledge now with a modest first payment and the balance due after the sale or by a fixed date",
+      "Suggest he borrow against his company stake so the full gift can be paid this year"
      ],
      "answer": 2,
      "why": "A pledge with a deferred, defined payment schedule captures the commitment while respecting timing. Simply waiting seems respectful, but it loses momentum and risks the funds being committed elsewhere."
@@ -40,10 +40,10 @@
     {
      "q": "After a $100,000 ask, a donor to a conservation group says, 'I can do $25,000, and that's really my limit.' The gift officer clarified and the donor confirmed it is about capacity. What should the gift officer do?",
      "choices": [
-      "Thank the donor warmly, accept the $25,000 and express hope to talk about future possibilities",
-      "Explain that a $25,000 gift will not qualify for naming and ask again",
-      "Ask the donor to reconsider by Friday",
-      "Suggest the donor borrow from a retirement account"
+      "Thank the donor warmly, accept the $25,000, and say you hope to talk again later",
+      "Explain that $25,000 falls short of the naming level and ask whether $50,000 might be possible",
+      "Ask the donor to take a few more days to reconsider the full amount and reply by Friday",
+      "Suggest the donor borrow from a retirement account so she can reach the full $100,000"
      ],
      "answer": 0,
      "why": "When capacity is the real limit, graceful acceptance builds the relationship for future gifts. Pressing again about naming is tempting, but it disrespects the donor's honest answer and can sour a lasting relationship."
@@ -65,10 +65,10 @@
     {
      "q": "During a $300,000 ask for a hospital's cancer center, Mr. Alvarez is enthusiastic, but Mrs. Alvarez says, 'I think we should be focusing on our grandchildren's education.' What should the gift officer do?",
      "choices": [
-      "Explain to Mrs. Alvarez why the cancer center is more urgent",
-      "Ask Mr. Alvarez to sign a pledge and work it out at home",
-      "Acknowledge the difference, ask each spouse what they'd want their giving to accomplish, and offer to return with options",
-      "Drop the ask and move on"
+      "Explain respectfully to Mrs. Alvarez why the cancer center's needs are more urgent at this point",
+      "Ask Mr. Alvarez to sign the pledge today, since he is ready, and let them work it out at home",
+      "Acknowledge the difference, ask each what they want their giving to accomplish, and offer options",
+      "Drop the ask entirely and change the subject, since the couple clearly isn't aligned on this gift"
      ],
      "answer": 2,
      "why": "Neutral acknowledgment and individual discovery questions can surface a structure that works for both. Pressing Mr. Alvarez to sign is tempting given his enthusiasm, but a pledge one spouse opposes is likely to unravel and damage the relationship."
@@ -76,10 +76,10 @@
     {
      "q": "An elderly widow tells a gift officer at an arts organization she wants to leave a large bequest but asks him not to mention it to her children, who 'won't understand.' What should he do?",
      "choices": [
-      "Encourage her to discuss her plans with her own advisor and family, and avoid any role in keeping it secret",
-      "Agree to keep it confidential and help her draft the language",
-      "Tell her children yourself to avoid future conflict",
-      "Decline to discuss the bequest at all"
+      "Encourage her to talk with her own advisor and family, and avoid any role in keeping it secret",
+      "Honor her request for confidentiality and offer to help her draft the bequest language",
+      "Let her children know about the bequest yourself so there is no family conflict after she has died",
+      "Decline to discuss the bequest at all until she is willing to involve her family"
      ],
      "answer": 0,
      "why": "Encouraging transparency with family and independent advisors protects the donor and the institution. Agreeing to secrecy may feel respectful of her wishes, but secret bequests are more likely to be contested and can expose the institution to claims of undue influence."
@@ -87,10 +87,10 @@
     {
      "q": "Brandon has cultivated a university alumnus for years. His wife, who did not attend, has never been at a meeting. Brandon is preparing a $500,000 ask. What is the best step?",
      "choices": [
-      "Proceed with the alumnus alone, since he is the connection",
-      "Ask the alumnus to bring a signed pledge from both of them",
-      "Send the wife a separate proposal",
-      "Invite both spouses to the meeting, explaining that gifts of this size are often a shared decision"
+      "Proceed with the alumnus alone, since he is the one with the connection to the university",
+      "Make the ask to the alumnus and request that he return a pledge form signed by both of them",
+      "Send his wife a separate written proposal so she can review the gift on her own schedule",
+      "Invite both spouses, explaining that gifts of this size are often a shared decision"
      ],
      "answer": 3,
      "why": "Including both spouses respects their shared decision-making and avoids a later surprise. Proceeding with the alumnus alone is tempting because he is the familiar contact, but it risks a pledge his wife does not support."
@@ -112,10 +112,10 @@
     {
      "q": "A longtime donor to Brookfield Academy calls Elise, furious that his granddaughter was not admitted, and says he will stop giving. What is Elise's best response?",
      "choices": [
-      "Explain the admissions criteria in detail to show the decision was fair",
-      "Promise to ask the head of school to reconsider the decision",
-      "Tell him his giving should have made a difference and you'll look into it",
-      "Listen fully, acknowledge his disappointment, explain she cannot discuss admissions decisions, and offer to share his feelings with leadership"
+      "Walk him through the admissions criteria in detail so he can see the decision was fair and consistent",
+      "Calm him by promising to ask the head of school to personally reconsider his granddaughter's file",
+      "Agree that his years of giving should have counted for something and promise to look into it",
+      "Listen, acknowledge his disappointment, explain she can't discuss admissions, and relay concerns"
      ],
      "answer": 3,
      "why": "Listening and acknowledging while respecting admissions boundaries preserves trust. Promising a reconsideration is tempting to calm him, but it implies donors can influence admissions and sets up a broken promise."
@@ -123,10 +123,10 @@
     {
      "q": "Midway through a planned $50,000 solicitation, a donor to an environmental group spends 30 minutes criticizing a recent advocacy position. What should the gift officer do?",
      "choices": [
-      "Listen, thank her for her honesty, commit to sharing her views with the executive director, and postpone the ask",
-      "Make the ask anyway, since the meeting was scheduled for it",
-      "Agree with her criticism to build rapport",
-      "Defend the advocacy position point by point"
+      "Listen, thank her for her candor, relay her views to the director, and postpone the ask",
+      "Make the ask anyway once she finishes, since the meeting was scheduled for that purpose",
+      "Agree with her criticism of the position to build rapport before moving on to the ask",
+      "Defend the advocacy position point by point so she understands the organization's reasoning"
      ],
      "answer": 0,
      "why": "Postponing the ask and following through on a specific next step shows respect and preserves the relationship. Agreeing with her criticism feels like rapport-building, but it undermines the organization and the officer's own credibility."
@@ -134,10 +134,10 @@
     {
      "q": "A hospital donor angry about a billing error asks Jamal, a gift officer, to 'just make the bill go away since I've given so much.' What should Jamal do?",
      "choices": [
-      "Ask the billing department to waive the bill",
-      "Explain that donations and billing are completely unrelated and end the call",
-      "Connect the donor promptly to the right billing contact for a normal review, follow up to confirm it was handled, and avoid offering special treatment",
-      "Suggest the donor deduct the bill from his next gift"
+      "Ask the billing department to waive the bill as a courtesy, given his years of generous support",
+      "Explain that donations and billing are completely separate matters and politely end the call there",
+      "Route him promptly to billing for a normal review, follow up, and offer no special favors",
+      "Suggest he deduct the disputed amount from his next gift so the issue is settled quietly"
      ],
      "answer": 2,
      "why": "Getting a fair, timely review through normal channels respects both the donor and compliance standards. Waiving the bill is tempting to save the relationship, but it ties donor status to special financial treatment, which creates ethical and compliance problems."
@@ -159,10 +159,10 @@
     {
      "q": "A donor offering $2 million to endow a chair in economics at a liberal arts college asks to approve the person hired into the chair. What should the gift officer say?",
      "choices": [
-      "Agree, since the gift is significant",
-      "Offer the donor the chance to meet finalists and share views, explaining that the search committee makes the final decision",
-      "Decline the gift immediately",
-      "Say yes verbally and ask the provost to resolve it later"
+      "Agree to give him approval of the hire, since a $2 million endowment justifies that role",
+      "Invite him to meet finalists and share his views, while the search committee makes the decision",
+      "Decline the gift immediately, since any donor involvement in hiring is unacceptable",
+      "Say yes verbally to keep the gift moving and ask the provost to sort out the details later"
      ],
      "answer": 1,
      "why": "Meaningful input without decision-making authority preserves academic integrity and the gift. Agreeing because the gift is large is tempting, but it compromises academic freedom and would likely be rejected later, damaging trust."
@@ -170,10 +170,10 @@
     {
      "q": "A hospital donor wants to fund a new clinic and include a clause letting him remove his name if the hospital adopts policies he disagrees with. What is the best response?",
      "choices": [
-      "Accept the clause since the donor can always stop giving anyway",
-      "Promise to avoid policies he dislikes",
-      "Remove all naming from the gift",
-      "Explain the hospital's naming policy, which applies to all donors, and route the proposed clause to the gift agreement office"
+      "Accept the clause, since the donor could always stop giving anyway if he disagreed with policy",
+      "Assure him the hospital will take care to avoid adopting the kinds of policies he personally objects to",
+      "Remove all naming from the gift so that the question of taking the name down never arises",
+      "Explain the naming policy that applies to every donor and send the clause to gift agreement review"
      ],
      "answer": 3,
      "why": "Consistent naming policy and formal review protect the institution and the meaning of recognition. Accepting the clause seems harmless, but it creates leverage over hospital policy and an inconsistent precedent for other donors."
@@ -181,10 +181,10 @@
     {
      "q": "A donor to a community college wants to endow a scholarship restricted to students of a particular religion. What should the gift officer do?",
      "choices": [
-      "Thank the donor and consult the gift agreement office or counsel about the criteria before agreeing to any terms",
-      "Accept the restriction as written",
-      "Tell the donor religion cannot be considered in any scholarship anywhere",
-      "Rewrite the criteria yourself to remove religion"
+      "Thank the donor and ask the gift agreement office or counsel to review the criteria",
+      "Accept the restriction as written, since donors may set criteria for their own scholarships",
+      "Tell the donor that religion can never be used as a criterion in any scholarship anywhere",
+      "Quietly rewrite the criteria yourself to remove religion before drafting the agreement"
      ],
      "answer": 0,
      "why": "Scholarship criteria can raise legal and policy issues that differ by institution, so review is required before commitment. Telling the donor outright that it is impossible sounds decisive, but it may be inaccurate for some institutions and closes off a lawful alternative structure."
@@ -206,10 +206,10 @@
     {
      "q": "A parent at Harborview Day School offers a $200,000 gift while the school is considering whether to expel her son for a serious disciplinary violation. What should the advancement director do?",
      "choices": [
-      "Accept the gift since it is unrelated to discipline",
-      "Ask the head of school to resolve the discipline case quickly so the gift can proceed",
-      "Thank her, explain that gift discussions must wait until the matter is resolved, document it, and inform the head of school",
-      "Accept the gift but keep it confidential"
+      "Accept the gift now, since it has nothing to do with the disciplinary process underway",
+      "Ask the head of school to resolve the discipline case quickly so the gift can move forward",
+      "Thank her, explain gift talks must wait until the matter is resolved, and inform the head of school",
+      "Accept the gift but keep it confidential until the disciplinary decision has been made"
      ],
      "answer": 2,
      "why": "Pausing avoids any appearance of a quid pro quo during a pending decision. Accepting because the gift is technically unrelated is tempting, but the timing alone creates a serious perception of influence."
@@ -217,10 +217,10 @@
     {
      "q": "A new donor offers a large cash gift to a museum through an unfamiliar overseas company and asks for an immediate public announcement. What is the best first step?",
      "choices": [
-      "Thank the donor, explain the standard review process, and escalate to compliance with a request for source-of-funds documentation",
-      "Accept the gift and announce it to build momentum",
-      "Ignore the offer",
-      "Accept the gift but delay the announcement"
+      "Thank the donor, explain the standard review, and escalate to compliance for source-of-funds documents",
+      "Accept the gift and announce it right away as he asks, since early momentum helps the campaign",
+      "Let the offer go without a response, since unfamiliar overseas companies are too risky to engage",
+      "Accept the gift but hold the public announcement until the funds have cleared the bank"
      ],
      "answer": 0,
      "why": "Unclear source of funds and pressure for publicity call for due diligence before acceptance. Accepting but delaying the announcement may seem like a cautious compromise, but it still takes in funds whose origin is unknown."
@@ -228,10 +228,10 @@
     {
      "q": "A donor offers a rural parcel of land to an environmental nonprofit. The gift officer learns the property was once used for fuel storage. What should the gift officer do?",
      "choices": [
-      "Accept the land since it fits the mission",
-      "Ask the donor to sell it and donate the proceeds without further review",
-      "Decline the gift outright without consulting anyone",
-      "Avoid any commitment and involve gift planning and finance to arrange an environmental review under the gift acceptance policy"
+      "Accept the land promptly, since conserving a rural parcel fits squarely within the mission",
+      "Ask the donor to sell the land and donate the proceeds, with no further review needed",
+      "Decline the gift outright, since any history of fuel storage makes the land too risky",
+      "Make no commitment yet and involve gift planning and finance to arrange an environmental review"
      ],
      "answer": 3,
      "why": "Real estate with potential contamination requires review because the organization could inherit cleanup liability. Accepting because it fits the mission is tempting, but environmental liability can far exceed the property's value."
@@ -253,10 +253,10 @@
     {
      "q": "Two weeks after a major donor's husband dies, a gift officer at a university notices the annual fund's year-end appeal is scheduled to mail to her next week. What should he do?",
      "choices": [
-      "Let the appeal go out since it is automated",
-      "Suppress her record from appeals and events with ticket prices for several months and send a personal note",
-      "Add a handwritten condolence line to the appeal",
-      "Call her to ask whether she still wants appeals"
+      "Let the appeal go out as scheduled, since it is automated and not personally addressed",
+      "Suppress her from appeals and ticketed events for a few months and send a personal note",
+      "Add a handwritten condolence line to her copy of the appeal before it goes in the mail",
+      "Call her this week to ask whether she would still like to receive appeals from the university"
      ],
      "answer": 1,
      "why": "Suppressing solicitations and sending a personal note respects her grief. Adding a condolence line to the appeal seems thoughtful, but it still delivers an ask at a deeply painful time."
@@ -264,9 +264,9 @@
     {
      "q": "Four months after her husband's death, a donor to a community foundation says she'd like to do something in his memory. What is the best first response?",
      "choices": [
-      "Present a $100,000 naming proposal at the next meeting",
-      "Suggest she wait a year before deciding",
-      "Recommend a gift amount based on her prior giving",
+      "Present a $100,000 naming proposal at the next meeting while her interest is still strong",
+      "Suggest she wait a full year before deciding, since major decisions after a loss are risky",
+      "Recommend a memorial gift amount based on her prior giving so she has a clear starting point",
       "Ask what she would most like people to remember about him, then return with a few options"
      ],
      "answer": 3,
@@ -275,10 +275,10 @@
     {
      "q": "A longtime hospital donor who is now a patient tells a gift officer about his diagnosis during a friendly call. Later, the officer is drafting a solicitation for the cancer center. What should she do?",
      "choices": [
-      "Avoid referencing his diagnosis in the solicitation and follow the foundation's privacy policy, which may require authorization before using such information",
-      "Reference his diagnosis to make the appeal more personal",
-      "Mention his diagnosis only in the cover letter",
-      "Share the information with the oncology team to coordinate"
+      "Leave the diagnosis out and follow the privacy policy, which may require authorization",
+      "Reference his diagnosis in the appeal, since he shared it freely and it makes the ask personal",
+      "Keep it out of the proposal itself and mention his diagnosis only in the personal cover letter instead",
+      "Share what he told her with the oncology team so clinical and foundation staff can coordinate"
      ],
      "answer": 0,
      "why": "HIPAA and privacy policy restrict use of diagnosis information for fundraising, so the officer should not rely on it without proper authorization. Referencing it seems more personal because he shared it voluntarily, but that does not by itself authorize its use in fundraising."

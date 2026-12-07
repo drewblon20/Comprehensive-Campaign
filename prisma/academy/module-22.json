@@ -18,10 +18,10 @@
     {
      "q": "Celeste, a director at a medical center foundation, finds one officer carrying 280 prospects, 70 percent of whom she has not contacted in two years. What should Celeste do?",
      "choices": [
-      "Ask the officer to contact everyone in the next month",
-      "Leave the portfolio intact to avoid disrupting relationships",
-      "Set a 90-day window to qualify or release low-activity prospects and bring the portfolio into a target range",
-      "Move the entire portfolio to another officer"
+      "Ask the officer to contact every prospect in the next month and report back on each one",
+      "Leave the portfolio intact for now to avoid disrupting any relationships she has built",
+      "Set a 90-day window to qualify or release inactive prospects and reach a target portfolio size",
+      "Move the entire portfolio to a newer officer who has more time and capacity to work it"
      ],
      "answer": 2,
      "why": "A structured qualify-or-release process right-sizes the portfolio while keeping real relationships. Leaving it intact is tempting to avoid disruption, but it leaves hundreds of prospects effectively unmanaged."
@@ -29,10 +29,10 @@
     {
      "q": "At a community college foundation, an officer counts holiday cards and event invitations as moves. What is the best coaching guidance?",
      "choices": [
-      "Count only purposeful interactions that advance a prospect toward a gift, such as substantive visits and proposals",
-      "Count all contacts to show activity",
-      "Stop tracking moves altogether",
-      "Count only gifts received"
+      "Count only purposeful steps toward a gift, such as substantive visits and proposals",
+      "Count all contacts, including cards and invitations, since they show steady donor activity",
+      "Stop tracking moves altogether, since the definition invites too much subjective judgment",
+      "Count only gifts received, since dollars raised are the one outcome that truly matters"
      ],
      "answer": 0,
      "why": "Moves should reflect meaningful progress toward a gift. Counting everything boosts activity numbers, which is why it is tempting, but it hides whether prospects are actually advancing."
@@ -40,10 +40,10 @@
     {
      "q": "Two units at a university both want to solicit the same alumna this fall: athletics for $250,000 and the engineering school for $500,000. She is assigned to an engineering officer. What should happen?",
      "choices": [
-      "Both units ask, and she chooses",
-      "Athletics asks first since its amount is smaller",
-      "Neither asks until next year",
-      "Athletics clears with the primary manager, and the team agrees on a coordinated strategy that may include a combined proposal"
+      "Both units make their asks this fall, and she chooses which priority she cares about more",
+      "Athletics asks first, since its smaller amount is less likely to compete with engineering",
+      "Neither unit asks until next year, so she does not feel pressured by competing requests",
+      "Athletics clears with the primary manager, and the team agrees on a coordinated plan"
      ],
      "answer": 3,
      "why": "Clearance and coordination protect the donor experience and the institution's best outcome. Letting both ask may seem to give her choice, but it confuses the donor and can lower total giving."
@@ -65,10 +65,10 @@
     {
      "q": "After a university sets a goal of 40 asks per officer, average ask size drops from $90,000 to $30,000. What is the most likely cause and fix?",
      "choices": [
-      "Donors have less capacity; lower dollar goals",
-      "Officers are making easier, smaller asks to hit the count; weight asks by size or count only asks above a threshold",
-      "Officers need more training on closing; add a workshop",
-      "The goal is too low; raise it to 60 asks"
+      "Donors have less capacity this year; lower the dollar goals to match the economic reality",
+      "Officers make small, easy asks to hit the count; weight asks by size or set a minimum",
+      "Officers lack confidence in closing larger gifts; add a training workshop on asking",
+      "The goal is too low to stretch the team; raise it to 60 asks per officer next year"
      ],
      "answer": 1,
      "why": "An unweighted ask count rewards easy, small asks, so weighting by size realigns behavior. Raising the count is tempting to drive more activity, but it would intensify the same incentive to make small asks."
@@ -76,10 +76,10 @@
     {
      "q": "Two officers at a children's hospital foundation argue over credit for a $1 million gift they both worked on. The VP wants to prevent this in the future. What is the best step?",
      "choices": [
-      "Assign credit to whoever logged the most contacts",
-      "Let the donor decide who gets credit",
-      "Create a written shared-credit rule that allows multiple officers to receive credit for substantive roles",
-      "Remove dollar credit from evaluations entirely"
+      "Assign credit to whichever officer logged the most contacts with the donor along the way",
+      "Let the donor decide which officer receives credit, since she knows who helped most",
+      "Write a shared-credit rule that lets multiple officers receive credit for substantive roles",
+      "Remove dollar credit from evaluations entirely so that credit is no longer a factor"
      ],
      "answer": 2,
      "why": "Clear shared-credit rules encourage teamwork and reduce disputes. Assigning credit by contact count seems objective, but it encourages logging activity for credit rather than collaborating on the donor's behalf."
@@ -88,9 +88,9 @@
      "q": "Dana, a major gift officer at an arts center, closed a $3 million gift last year and has a much lower dollar total this year despite strong activity. How should her manager evaluate her?",
      "choices": [
       "Look at a multiyear dollar window alongside activity, asks and pipeline progress",
-      "Rate her below expectations based on this year's dollars",
-      "Ignore dollars entirely for her this year",
-      "Rate her based only on visits"
+      "Rate her below expectations, since this year's dollar total is what the role requires",
+      "Set dollars aside entirely for her this year and rate her only on effort and attitude",
+      "Rate her based only on visits, since that is the activity she directly controls"
      ],
      "answer": 0,
      "why": "Multiyear windows and balanced measures reflect the lumpy nature of major gifts. Rating on this year's dollars alone seems objective, but it penalizes her for the timing of a major success."
@@ -112,10 +112,10 @@
     {
      "q": "In a monthly review, an officer at a land conservancy says a key prospect is 'still in cultivation' for the fifth straight quarter. What should the manager ask?",
      "choices": [
-      "'Can you send me your contact reports?'",
-      "'Have you called her this month?'",
-      "'Should we move her to another officer?'",
-      "'What do you know about what she wants her giving to accomplish, and what would you need to make an ask?'"
+      "'Can you send me your contact reports so I can see what has happened with her?'",
+      "'Have you called or emailed her this month, and when is your next visit on the calendar?'",
+      "'Should we move her to another officer who might be able to get a fresh start with her?'",
+      "'What does she want her giving to accomplish, and what would you need to make an ask?'"
      ],
      "answer": 3,
      "why": "A coaching question surfaces the gap that is keeping the prospect stuck. Asking whether the officer called this month is tempting as a quick check, but it only inspects activity and does not help the officer find a path to an ask."
@@ -123,10 +123,10 @@
     {
      "q": "Gabriel, a director at a faith-based relief organization, has eight officers and is short on time. He is considering canceling monthly reviews for the next two months. What is the best approach?",
      "choices": [
-      "Keep the reviews, shortening them if necessary and focusing on top prospects and stuck ones",
-      "Cancel and ask officers to email updates",
-      "Replace reviews with a team meeting where each officer reports for five minutes",
-      "Cancel until a quieter time of year"
+      "Keep the reviews, shortening them if necessary and focusing on top and stuck prospects",
+      "Cancel them for now and ask each officer to email a written update on top prospects",
+      "Replace them with a single team meeting where each of the officers reports for five minutes",
+      "Cancel them until a quieter time of year when he can give each review his full attention"
      ],
      "answer": 0,
      "why": "Consistency is what makes reviews valuable, and a focused shorter review preserves it. Emailed updates seem efficient, but they remove the coaching dialogue that actually moves prospects."
@@ -134,10 +134,10 @@
     {
      "q": "An officer at a university has strong visit numbers but has made four asks against a goal of 30, and this is the third straight quarter. What should her manager do?",
      "choices": [
-      "Wait until the annual review",
-      "Lower her ask goal",
+      "Wait until the annual review to raise it, so she has the full year to catch up on asks",
+      "Lower her ask goal to a level that better fits her current visit-heavy style",
       "Put a written plan in place with specific expectations, support and a timeline",
-      "Reassign her top prospects"
+      "Reassign her top prospects to officers who are more comfortable making asks"
      ],
      "answer": 2,
      "why": "Persistent underperformance calls for clear written expectations and support. Lowering the goal seems supportive, but it avoids the real issue and leaves prospects unsolicited."
@@ -159,10 +159,10 @@
     {
      "q": "Hiring for a major gift officer role at a regional university, Marcus has two finalists: a polished candidate with eight years of experience who struggled in the role-play to ask questions, and a former teacher who asked thoughtful questions and listened well. What should Marcus weigh most heavily?",
      "choices": [
-      "Years of fundraising experience",
-      "Polish in the interview",
-      "The candidates' demonstrated listening and discovery skills in the role-play, alongside references",
-      "Which candidate has larger past gifts on their resume"
+      "Years of fundraising experience, since eight years in the field shows proven staying power",
+      "Polish in the interview, since donors respond to officers who present with confidence",
+      "The listening and discovery skills each showed in the role-play, along with references",
+      "Which candidate has closed larger gifts in past roles, as listed on their resume"
      ],
      "answer": 2,
      "why": "Discovery and listening skills shown in a realistic exercise are strong predictors of success. Years of experience are tempting to prioritize, but they do not guarantee the relationship skills the role-play revealed were missing."
@@ -171,9 +171,9 @@
      "q": "A human services agency has lost three of five gift officers in 18 months. Exit conversations mention no path to advancement. What is the best response?",
      "choices": [
       "Create a career ladder with clear criteria for promotion and regular career conversations",
-      "Offer retention bonuses to the remaining two",
-      "Hire more junior officers to reduce costs",
-      "Increase metrics to identify who is committed"
+      "Offer retention bonuses to the remaining two officers so they stay through the full campaign",
+      "Hire more junior officers, who cost less to replace if they leave after a short time",
+      "Raise metrics for the remaining officers to identify who is truly committed to staying"
      ],
      "answer": 0,
      "why": "A career ladder addresses the stated cause of turnover. Retention bonuses are tempting as a quick fix, but they do not solve the lack of growth that is driving people away."
@@ -181,10 +181,10 @@
     {
      "q": "A respected major gift officer at an independent school announces she is leaving in four weeks. What should her manager prioritize regarding her portfolio?",
      "choices": [
-      "Send top prospects a form letter announcing her departure",
-      "Wait until her replacement is hired to contact donors",
-      "Ask her to keep her departure quiet so donors don't worry",
-      "Plan warm handoffs for top prospects, including joint calls or visits where possible, and assign interim relationship managers"
+      "Send all top prospects a form letter announcing her departure and thanking them for their support",
+      "Wait until her replacement is hired, so donors are introduced only once to their long-term contact",
+      "Ask her to keep her departure quiet for now so her donors don't worry about the change",
+      "Plan warm handoffs for top prospects, with joint visits where possible, and name interim managers"
      ],
      "answer": 3,
      "why": "Warm handoffs and interim assignments protect relationships during the transition. Waiting for the replacement seems efficient, but it can leave top prospects without contact for months."
@@ -207,9 +207,9 @@
      "q": "A university advancement office spent $6 million last year and received $30 million in new commitments. The provost asks for cost to raise a dollar. What is the most accurate answer and caveat?",
      "choices": [
       "About 20 cents per dollar, noting it reflects commitments and should be viewed over several years",
-      "About 5 cents per dollar, a strong result",
-      "About 20 cents, which proves the office is efficient",
-      "It cannot be calculated without cash figures"
+      "About 5 cents per dollar, a strong result that compares well with most peer universities",
+      "About 20 cents per dollar, which proves on its own that the office is running efficiently",
+      "It cannot be calculated at all until cash received is substituted for new commitments"
      ],
      "answer": 0,
      "why": "$6 million divided by $30 million is about 20 cents, and noting the basis and multiyear context gives an honest picture. Simply declaring it proves efficiency is tempting, but a single-year figure without context can mislead in either direction."
@@ -217,10 +217,10 @@
     {
      "q": "A board member at a youth services nonprofit proposes cutting all donor acquisition mailings because they cost more than they raise in year one. What should the executive director say?",
      "choices": [
-      "Agree, since the cost per dollar is too high",
-      "Explain that acquisition builds the future donor base and present renewal and lifetime value data to evaluate it",
-      "Increase the acquisition budget without analysis",
-      "Move acquisition costs into the events budget"
+      "Agree to cut them, since spending more than a dollar to raise a dollar is hard to defend",
+      "Explain that acquisition builds the future donor base, and review renewal and lifetime value data",
+      "Increase the acquisition budget instead, since a larger donor file always pays for itself later",
+      "Move the acquisition costs into the events budget so the mailing results look less expensive"
      ],
      "answer": 1,
      "why": "Acquisition is judged by long-term value, not first-year return. Agreeing to cut it is tempting because the first-year math looks poor, but it can shrink the pipeline of future annual, major and planned donors."
@@ -228,10 +228,10 @@
     {
      "q": "An arts organization reports that its gala costs 25 cents per dollar raised, but the calculation excludes staff time. Staff spent 1,500 hours on it. What should the development director do?",
      "choices": [
-      "Report the 25 cents as is",
-      "Remove the gala from the budget",
+      "Report the 25 cents as is, since staff salaries are budgeted elsewhere anyway",
+      "Remove the gala from next year's budget, since it clearly costs more than reported",
       "Recalculate including a reasonable value for staff time before presenting it",
-      "Report staff time separately as a volunteer contribution"
+      "Report the staff hours separately as an in-kind volunteer contribution to the event"
      ],
      "answer": 2,
      "why": "Including staff time gives the true cost of the event. Reporting it as is seems simpler, but it understates the cost and leads to poor decisions about where to invest staff effort."
@@ -253,10 +253,10 @@
     {
      "q": "A new hospital CEO tells the chief development officer he wants to raise $75 million for a new tower in three years. The CDO's pipeline analysis suggests $45 million is realistic. What is the best response?",
      "choices": [
-      "Agree to $75 million to build rapport with the new CEO",
-      "Tell him $75 million is impossible",
-      "Ask the board chair to talk him out of it",
-      "Present the gift table and pipeline data with scenarios, including what investment or prospects would be needed to reach a higher figure"
+      "Agree to the $75 million goal to build rapport and trust with the new CEO from the start",
+      "Tell him plainly that $75 million is impossible given the current pipeline, and leave it at that",
+      "Ask the board chair to talk him out of the figure before it is announced to the board",
+      "Present the gift table and pipeline with scenarios, including what a higher goal would require"
      ],
      "answer": 3,
      "why": "Data-driven scenarios respect the CEO's ambition while grounding the plan in reality. Agreeing to $75 million builds short-term rapport, which is why it is tempting, but it sets up a public shortfall later."
@@ -264,10 +264,10 @@
     {
      "q": "Before a president's visit with a $2 million prospect, the gift officer has a 12-page research profile. What should the president receive?",
      "choices": [
-      "The full 12-page profile",
+      "The full 12-page profile, so the president has every detail on hand before the visit",
       "A one-page briefing with who, history, purpose, the ask, watch-outs and the desired next step",
-      "A verbal summary in the car on the way",
-      "Nothing, so the conversation feels natural"
+      "A verbal summary from the gift officer in the car on the way, so nothing is in writing",
+      "Nothing in advance, so the conversation feels natural and not rehearsed or scripted"
      ],
      "answer": 1,
      "why": "A concise briefing is most likely to be read and used. Sending the full profile seems thorough, but busy leaders rarely read long documents, so key points get missed."
@@ -275,10 +275,10 @@
     {
      "q": "A lead prospect for a school's campaign has decided not to make a planned $3 million gift. The board meets next week. What should the head of advancement do?",
      "choices": [
-      "Tell the head of school privately right away, with the facts and a recommended response, before the board meeting",
-      "Wait until the board meeting to share the news with everyone",
-      "Keep the news quiet in hopes the donor reconsiders",
-      "Tell the board chair first and let her inform the head of school"
+      "Tell the head of school privately right away, with the facts and a recommended response",
+      "Wait until the board meeting next week and share the news with everyone at the same time",
+      "Keep the news quiet for now in hopes the donor reconsiders before the board meets",
+      "Tell the board chair first, then let her decide how and when to inform the head of school"
      ],
      "answer": 0,
      "why": "Early, private disclosure with a recommendation lets the head of school prepare and lead. Holding the news in hopes the donor reconsiders is tempting, but surprises erode trust far more than bad news delivered promptly."

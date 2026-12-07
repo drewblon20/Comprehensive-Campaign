@@ -17,10 +17,10 @@
         {
           "q": "A donor has given $1,000 a year for seven years. What is the best upgrade approach?",
           "choices": [
-            "A personal call asking her to consider $2,500 this year with a specific explanation of what that level funds.",
-            "A form letter asking her to double her gift.",
-            "Asking for $25,000 since she has been loyal.",
-            "Waiting until she upgrades on her own."
+            "A personal call asking her to consider $2,500 this year, explaining what that level funds.",
+            "A mailed letter thanking her for seven years and asking her to double her gift to $2,000.",
+            "A visit asking for $25,000, since seven loyal years show she is ready for a much bigger step.",
+            "Keep thanking her warmly and let her decide on her own when she is ready to give more."
           ],
           "answer": 0,
           "why": "A personal ask for a one-level upgrade with a concrete reason is the most effective leadership annual giving approach."
@@ -28,10 +28,10 @@
         {
           "q": "Your giving society plans to offer $1,000 donors a premium gift basket worth $200. What concern should you raise?",
           "choices": [
-            "Donors will expect baskets every year.",
-            "Baskets are too inexpensive for leadership donors.",
-            "Baskets must be delivered in person.",
-            "Costly tangible benefits reduce the deductible portion of gifts and shift focus from connection to perks."
+            "Donors will come to expect a basket every year, so the cost will be hard to scale back later.",
+            "A $200 basket may feel too modest for leadership donors and should be upgraded to something nicer.",
+            "Baskets must be hand-delivered by staff, which will pull gift officers away from their visits.",
+            "Costly perks reduce the deductible portion of each gift and shift focus from connection to perks."
           ],
           "answer": 3,
           "why": "Significant benefits reduce deductibility and are generally less effective than connection-based benefits."
@@ -39,10 +39,10 @@
         {
           "q": "Which leadership annual donor is the strongest candidate for referral to a major gift officer?",
           "choices": [
-            "A donor who gave $1,000 once, three years ago.",
-            "A donor who just made a first gift of $1,000.",
-            "A donor who has given $2,500 or more for nine years, recently upgraded, and joined an advisory council.",
-            "A donor who only gives during giving day."
+            "A donor who gave $1,000 once, three years ago, and has a high wealth screening score.",
+            "A donor who just made a generous first gift of $1,000 after attending a campus event.",
+            "A donor giving $2,500 or more for nine years who recently upgraded and joined a council.",
+            "A donor who gives $1,000 every giving day and always shares the campaign on social media."
           ],
           "answer": 2,
           "why": "Long history, recent upgrades and volunteer involvement are strong indicators of major gift potential."
@@ -63,10 +63,10 @@
         {
           "q": "After last year's giving day, the team discovers many loyal donors simply shifted their December gift to giving day. What should change?",
           "choices": [
-            "Cancel giving day.",
-            "Ask loyal donors to give twice.",
-            "Focus giving day messaging and challenges on new, lapsed and young alumni donors, and track incremental results.",
-            "Move giving day to December."
+            "Cancel giving day, since it is only moving existing gifts around and adds staff workload.",
+            "Ask loyal donors to give on giving day and again in December, so both appeals are covered.",
+            "Aim giving day at new, lapsed and young alumni donors, and track incremental results.",
+            "Move giving day to December so it lines up with when loyal donors already plan to give."
           ],
           "answer": 2,
           "why": "Targeting new and lapsed donors and measuring incremental impact reduces cannibalization of gifts that would have come anyway."
@@ -74,10 +74,10 @@
         {
           "q": "Your monthly donor count dropped 8 percent over six months with no complaints or cancellations. What is the most likely cause to investigate?",
           "choices": [
-            "Donors are unhappy with the institution.",
-            "Expired or declined payment cards that were not updated.",
-            "The monthly amount is too low.",
-            "Monthly donors were solicited too rarely."
+            "Quiet dissatisfaction with the institution that donors haven't voiced.",
+            "Expired or declined payment cards that were never updated on file.",
+            "A monthly amount too small for donors to feel it makes a difference.",
+            "Asking monthly donors too rarely, so they forget why they signed up."
           ],
           "answer": 1,
           "why": "Silent attrition in monthly programs is commonly caused by expired cards, which require proactive updating."
@@ -85,10 +85,10 @@
         {
           "q": "A donor has given $500 every December for nine years. What monthly giving approach makes sense?",
           "choices": [
-            "Invite her to convert to a monthly gift, such as $45 a month, explaining the steady support it provides.",
-            "Ask her to give $500 monthly.",
-            "Leave her alone, since monthly giving is only for new donors.",
-            "Cancel her annual solicitation and wait for her to sign up."
+            "Invite her to convert to a monthly gift of about $45, explaining the steady support it provides.",
+            "Ask her to give $500 a month, since nine loyal years show she can handle a bigger commitment.",
+            "Leave her alone, since monthly giving works best for newer donors who are still forming habits.",
+            "Stop her December appeal and wait for her to find the monthly option on the website herself."
           ],
           "answer": 0,
           "why": "Loyal annual donors are strong conversion candidates, and a modest monthly amount can increase total giving and retention."
@@ -109,10 +109,10 @@
         {
           "q": "A donor has been called by the same leadership annual giving officer for six years and is now being assigned to a major gift officer. What is the best way to handle the transition?",
           "choices": [
-            "Have the major gift officer reach out with no reference to the past relationship.",
-            "Have the annual giving officer personally introduce the major gift officer.",
-            "Send a form letter announcing the change.",
-            "Keep the donor in annual giving only."
+            "Have the major gift officer reach out on their own, with no reference to the past relationship.",
+            "Have the annual giving officer personally introduce the major gift officer to the donor.",
+            "Send a warm letter from the advancement office announcing the new officer and their background.",
+            "Keep the donor in annual giving, since six years of calls show that relationship is working well."
           ],
           "answer": 1,
           "why": "A personal introduction preserves the trust the donor built with the annual giving officer."
@@ -120,10 +120,10 @@
         {
           "q": "Which combination of signals best suggests a donor is ready for a discovery visit?",
           "choices": [
-            "Eight consecutive years of giving, a recent upgrade to $2,500, and wealth screening suggesting much higher capacity.",
-            "A single $25 gift and a high wealth score.",
-            "Attendance at one event five years ago.",
-            "A large gift from a corporate matching program only."
+            "Eight straight years of giving, a recent upgrade to $2,500, and screening showing higher capacity.",
+            "A single $25 gift last spring paired with a very high wealth screening score from a vendor.",
+            "Attendance at a reunion event five years ago and a spouse who also graduated from the school.",
+            "A $10,000 gift last year that came entirely through her employer's corporate matching program."
           ],
           "answer": 0,
           "why": "Sustained giving, upgrades and capacity indicators together are strong signals of major gift readiness."
@@ -131,9 +131,9 @@
         {
           "q": "Your CRM scoring model flags top donors, but student callers often notice engaged donors the model misses. What should you do?",
           "choices": [
-            "Rely only on the model, since it is objective.",
-            "Replace the model with caller notes.",
-            "Ignore caller observations.",
+            "Rely only on the model, since its scores are objective and free of caller bias.",
+            "Replace the model with caller notes, since callers talk with donors directly every week.",
+            "Thank callers but keep the focus on model scores, which cover the whole database evenly.",
             "Add an easy referral process so callers and staff can flag donors alongside the model."
           ],
           "answer": 3,
@@ -155,10 +155,10 @@
         {
           "q": "An alumnus has attended four career panels and mentors two students, but has never given. The data is only in the alumni office's spreadsheet. What should change?",
           "choices": [
-            "Nothing; engagement and giving should stay separate.",
-            "Ask him for a gift at the next career panel.",
-            "Record engagement data in the shared CRM so gift officers can see it.",
-            "Remove him from mentoring until he gives."
+            "Nothing; keep engagement and giving separate so alumni don't feel targeted.",
+            "Ask him for a gift at the next career panel, since he is clearly engaged and ready.",
+            "Record his engagement data in the shared CRM so gift officers can easily see it.",
+            "Pause his mentoring role until he makes a first gift, to keep volunteers committed."
           ],
           "answer": 2,
           "why": "Shared engagement data helps gift officers identify connected alumni who may be ready for a giving conversation."
@@ -166,10 +166,10 @@
         {
           "q": "Alumni surveys show many graduates feel every event is a fundraising pitch. What is the best response?",
           "choices": [
-            "Stop holding events.",
-            "Keep many touchpoints free of asks and focus on programs that offer real value, such as career networking.",
-            "Add asks at every event to be consistent.",
-            "Focus only on donors."
+            "Pause most events for a year so alumni can reset their view of the institution.",
+            "Keep many touchpoints ask-free and focus on programs with real value, like career networking.",
+            "Add a brief ask to every event so the pitch is consistent and never feels like a surprise.",
+            "Focus events on current donors, since they already accept that events include an ask."
           ],
           "answer": 1,
           "why": "Providing genuine value without constant solicitation rebuilds trust and strengthens long-term engagement."
@@ -177,10 +177,10 @@
         {
           "q": "Young alumni participation has fallen from 12 to 7 percent. Which strategy is most aligned with good practice?",
           "choices": [
-            "Emphasize participation and small first gifts connected to experiences they remember.",
-            "Ask young alumni for $1,000 leadership gifts.",
-            "Stop soliciting young alumni until their tenth reunion.",
-            "Send the same appeals used for older alumni."
+            "Emphasize participation and small first gifts tied to experiences they remember.",
+            "Ask young alumni for $1,000 leadership gifts so they feel taken seriously as donors.",
+            "Pause asks to young alumni until their tenth reunion, when incomes have grown.",
+            "Send the same appeals used for older alumni so the message stays consistent for everyone."
           ],
           "answer": 0,
           "why": "Focusing on participation, small gifts and personal connection builds lasting habits among recent graduates."
@@ -201,9 +201,9 @@
         {
           "q": "You plan to request $400,000 from a family foundation whose grants in the past three years ranged from $10,000 to $60,000. What should you do first?",
           "choices": [
-            "Submit the $400,000 request; the worst they can say is no.",
-            "Split the request into seven separate proposals.",
-            "Ask a board member to call the foundation's trustees.",
+            "Submit the $400,000 request anyway; the worst they can say is no, and it shows ambition.",
+            "Split the request into seven proposals of about $60,000 to match their range.",
+            "Ask a board member to call the trustees first so the larger request gets a fair hearing.",
             "Reconsider the request size and, if possible, talk with a program officer about fit."
           ],
           "answer": 3,
@@ -212,10 +212,10 @@
         {
           "q": "Which outcome statement is strongest for a tutoring program proposal?",
           "choices": [
-            "Students will feel more supported.",
-            "The program will make a significant difference.",
-            "Participating students' math course pass rates will increase from 64 to 75 percent within two academic years.",
-            "We will work hard to help students succeed."
+            "Students will feel more supported and more confident in their math classes each year.",
+            "The program will make a significant and lasting difference for hundreds of local students.",
+            "Participants' math pass rates will rise from 64 to 75 percent within two academic years.",
+            "We will work hard every semester to help each student succeed and reach their potential."
           ],
           "answer": 2,
           "why": "Specific, measurable outcomes with a timeline let funders evaluate the program's results."
@@ -223,10 +223,10 @@
         {
           "q": "A foundation declines your proposal. What is the best next step?",
           "choices": [
-            "Thank the foundation and politely ask whether feedback is available for future applications.",
-            "Resubmit the same proposal next week.",
-            "Remove the foundation from your prospect list.",
-            "Ask a trustee to overturn the decision."
+            "Thank the foundation and politely ask if feedback is available for future applications.",
+            "Resubmit the same proposal next cycle, since persistence often wins over foundation staff.",
+            "Remove the foundation from your prospect list and focus on funders who are more aligned.",
+            "Ask a trustee you know to revisit the decision, since the proposal was a strong fit."
           ],
           "answer": 0,
           "why": "Gracious follow-up and feedback strengthen the relationship and improve future proposals."
@@ -247,10 +247,10 @@
         {
           "q": "A regional manufacturer hires 30 of your engineering graduates each year, sponsors an athletics event, and funds a faculty research contract. No one in advancement tracks all three. What is the best step?",
           "choices": [
-            "Leave each unit to manage its own relationship.",
-            "Ask the company for a large unrestricted gift immediately.",
-            "Assign a relationship manager to coordinate touchpoints and explore a strategic talent pipeline partnership.",
-            "End the athletics sponsorship to simplify things."
+            "Leave each unit to manage its own relationship, since each knows its contacts best.",
+            "Ask the company for a large unrestricted gift right away, given how much it already invests.",
+            "Assign one relationship manager to coordinate touchpoints and explore a talent partnership.",
+            "End the athletics sponsorship to simplify things and redirect the company toward academics."
           ],
           "answer": 2,
           "why": "Coordinating touchpoints reveals the company's full relationship and opens strategic opportunities aligned with its interests."
@@ -258,10 +258,10 @@
         {
           "q": "A foundation renewed a $150,000 grant last year, but the interim report was submitted two months late. What risk does this create?",
           "choices": [
-            "None, since the program met its goals.",
+            "Little risk, since the program met its goals and results matter more than paperwork.",
             "It damages trust by signaling unreliability, which can hurt future funding.",
-            "The foundation is legally required to cancel the grant.",
-            "It reduces the institution's tax-exempt status."
+            "The foundation is now legally required to cancel the grant and request repayment.",
+            "It can put the institution's tax-exempt status at risk with the IRS if repeated."
           ],
           "answer": 1,
           "why": "Institutional funders place high value on reliability, and missed reports can harm the relationship more than modest program shortfalls."
@@ -269,10 +269,10 @@
         {
           "q": "A bank wants to fund a financial literacy program and asks how it can measure benefits to its community goals. How should you view this request?",
           "choices": [
-            "As a normal part of a good corporate partnership, and work with the bank to define shared success measures.",
-            "As inappropriate, since gifts should have no business benefit.",
-            "As a reason to classify the gift as a sponsorship automatically.",
-            "As a sign the bank is not a serious donor."
+            "As a normal part of a good corporate partnership; work with the bank to define shared measures.",
+            "As inappropriate, since a charitable gift should carry no business benefit for the bank.",
+            "As a sign the gift should be classified as a sponsorship automatically, with benefits listed.",
+            "As a warning sign that the bank cares more about publicity than about the program itself."
           ],
           "answer": 0,
           "why": "Corporate partners often seek aligned business outcomes, and defining shared measures strengthens the partnership."

@@ -17,10 +17,10 @@
         {
           "q": "A planning study finds strong support for scholarships but little donor interest in a proposed $80 million arena. What should leadership do?",
           "choices": [
-            "Launch the campaign as planned and hope interest grows.",
-            "Remove scholarships to focus on the arena.",
-            "Cancel the campaign.",
-            "Reconsider the arena's role, scope or case before finalizing campaign priorities."
+            "Launch the campaign as planned and let early momentum build interest in the arena.",
+            "Drop scholarships from the case to focus donor attention on the arena project.",
+            "Cancel the campaign until donors are ready to support the full set of priorities.",
+            "Revisit the arena's role, scope or case before setting campaign priorities."
           ],
           "answer": 3,
           "why": "Study findings should shape priorities; launching with a priority donors do not support creates risk."
@@ -28,10 +28,10 @@
         {
           "q": "Why are planning study interviews often conducted by an outside consultant?",
           "choices": [
-            "Because staff are not allowed to meet with top donors.",
-            "Because participants may speak more candidly to a neutral party.",
-            "Because consultants can solicit gifts during interviews.",
-            "Because it is legally required."
+            "Because staff are generally not permitted to meet one-on-one with top donors.",
+            "Because participants tend to speak more candidly to a neutral outside party.",
+            "Because consultants can solicit gifts during interviews without staff present.",
+            "Because it is legally required for campaigns above a certain dollar size."
           ],
           "answer": 1,
           "why": "A neutral interviewer encourages honest feedback about leadership, priorities and gift potential."
@@ -39,10 +39,10 @@
         {
           "q": "The study reports few identified prospects capable of $1 million or more. What is the most appropriate response?",
           "choices": [
-            "Lower the goal to $1 million.",
-            "Proceed directly to public launch to attract new donors.",
-            "Build a period of focused prospect identification and cultivation into the plan before or early in the quiet phase.",
-            "Ignore the finding since wealth screening is unreliable."
+            "Lower the goal to a level that current prospects can clearly support on their own.",
+            "Proceed to public launch quickly, since visibility will attract new major donors.",
+            "Plan focused prospect identification and cultivation before or early in the quiet phase.",
+            "Set the finding aside, since wealth screening data on prospects is often unreliable."
           ],
           "answer": 2,
           "why": "Weak top-end prospect depth is a major risk, so the plan should address it before the campaign depends on those gifts."
@@ -63,10 +63,10 @@
         {
           "q": "Halfway through a $200 million campaign, $110 million is committed, but $45 million came from one gift and the $5 million to $10 million rows are mostly empty. What does this indicate?",
           "choices": [
-            "The overall total looks strong, but gaps in the upper rows signal risk that needs attention.",
-            "The campaign is ahead of pace and needs no changes.",
-            "The goal should be raised immediately.",
-            "Smaller gifts should be the focus for the rest of the campaign."
+            "The total looks strong, but gaps in the upper rows signal risk that needs attention.",
+            "The campaign is ahead of pace on total dollars, so the current plan needs no changes.",
+            "The goal should be raised right away to build on the momentum from the large gift.",
+            "Focus the rest of the campaign on smaller gifts to spread risk across more donors."
           ],
           "answer": 0,
           "why": "Dollar pace can mask structural gaps; empty upper rows suggest the remaining goal depends on prospects not yet secured."
@@ -74,10 +74,10 @@
         {
           "q": "The gift table calls for four gifts of $3 million. How many qualified prospects at that level should the team ideally identify?",
           "choices": [
-            "Exactly four.",
-            "Two, since some will give more.",
-            "About forty.",
-            "Roughly twelve to twenty, based on a common three-to-five-per-gift assumption."
+            "Exactly four, one per gift, so officers can focus deeply on each prospect.",
+            "Two, since some prospects will give more than $3 million and cover the gap.",
+            "About forty, or ten per gift, to be safe given how unpredictable donors are.",
+            "Roughly twelve to twenty, based on a common three-to-five-per-gift ratio."
           ],
           "answer": 3,
           "why": "Because not every prospect gives at the hoped-for level, campaigns plan for several prospects per needed gift."
@@ -85,10 +85,10 @@
         {
           "q": "In year four of an eight-year campaign, 40 percent of the goal is committed. How would you describe pace?",
           "choices": [
-            "Well ahead of pace.",
-            "Somewhat behind pace, since 50 percent of time has elapsed.",
-            "On pace, since campaigns accelerate at the end.",
-            "Pace cannot be measured until the public phase."
+            "Well ahead of pace, since many campaigns are at 25 percent by now.",
+            "Somewhat behind pace, since 50 percent of the time has elapsed.",
+            "On pace, since campaigns usually accelerate in their final years.",
+            "Pace cannot be measured reliably until the public phase begins."
           ],
           "answer": 1,
           "why": "Comparing 40 percent of goal to 50 percent of time elapsed shows the campaign is behind a simple pace measure."
@@ -109,10 +109,10 @@
         {
           "q": "A university has $90 million committed toward a planned $250 million goal. The president wants to launch publicly next month. What is the main concern?",
           "choices": [
-            "At 36 percent, the campaign may lack the committed base that makes a public goal credible.",
-            "Public launches should only happen at 90 percent.",
-            "The president should not be involved in the launch.",
-            "The goal should be announced before any gifts are secured."
+            "At 36 percent, it may lack the committed base that makes a public goal credible.",
+            "Public launches should wait until at least 90 percent of the goal is committed.",
+            "The president should let volunteers lead the launch to keep it donor-focused.",
+            "The goal should be announced sooner, ideally before any major gifts are secured."
           ],
           "answer": 0,
           "why": "Many campaigns aim for roughly 40 to 60 percent before launch, so launching at 36 percent raises the risk of falling short."
@@ -120,10 +120,10 @@
         {
           "q": "Why do board members typically make their campaign commitments during the quiet phase?",
           "choices": [
-            "Because board gifts do not count after launch.",
-            "Because board members cannot attend the launch event.",
-            "To demonstrate leadership commitment and signal confidence to other donors.",
-            "To keep the campaign confidential."
+            "Because board gifts made after the public launch do not count toward the goal.",
+            "Because board members are usually too busy to attend the public launch event.",
+            "To show leadership commitment and signal confidence to other donors.",
+            "To help keep the campaign confidential until the public announcement."
           ],
           "answer": 2,
           "why": "Early board giving shows that leaders believe in the campaign, encouraging others to follow."
@@ -131,10 +131,10 @@
         {
           "q": "A gift officer is asked by a donor's neighbor about rumors of a $300 million campaign during the quiet phase. What should she do?",
           "choices": [
-            "Confirm the exact goal and timeline.",
-            "Deny any campaign planning.",
-            "Ask the neighbor for a gift immediately.",
-            "Speak generally about the institution's priorities without confirming a public goal."
+            "Confirm the goal and timeline, since honesty with the community builds trust.",
+            "Deny any campaign planning so the quiet phase stays fully confidential.",
+            "Take the opening to ask the neighbor for a gift, since interest is already there.",
+            "Speak about the institution's priorities without confirming a public goal."
           ],
           "answer": 3,
           "why": "Staff should avoid public references to a campaign goal before launch while remaining honest and positive."
@@ -155,10 +155,10 @@
         {
           "q": "A 48-year-old donor documents a $1 million bequest intention. The campaign policy counts bequest intentions only from donors 65 or older. What should happen?",
           "choices": [
-            "Count it anyway because it is a large gift.",
-            "Follow the policy and do not count it toward the campaign total, while still thanking and stewarding the donor.",
-            "Ask the donor to change her birth date in the records.",
-            "Count half of it as a compromise."
+            "Count it anyway, since a $1 million intention is too significant to leave out.",
+            "Follow the policy and don't count it, while still thanking and stewarding the donor.",
+            "Count it, but note her age as an exception approved by the campaign chair.",
+            "Count half of it as a compromise between the policy and the gift's real value."
           ],
           "answer": 1,
           "why": "Applying the counting policy consistently protects credibility, while the gift should still be warmly acknowledged and stewarded."
@@ -166,9 +166,9 @@
         {
           "q": "A donor's $500,000 pledge was counted when signed in 2024. The final $100,000 payment arrives in 2027. How should the payment be treated for campaign reporting?",
           "choices": [
-            "Count it as a new $100,000 gift.",
-            "Count it twice to reflect both the pledge and the cash.",
-            "Remove the original pledge and count only payments.",
+            "Count it as a new $100,000 gift, since the cash arrived in a later year.",
+            "Count it again, so totals reflect both the pledge and the cash received.",
+            "Remove the original pledge and count only the payments as they actually arrive.",
             "Record it as a pledge payment that does not add to the campaign total again."
           ],
           "answer": 3,
@@ -178,9 +178,9 @@
           "q": "The board is excited about a $750 million campaign total. What reporting practice best helps them understand its real impact?",
           "choices": [
             "Report the total broken out into outright gifts, pledges and deferred commitments.",
-            "Report only the headline total for simplicity.",
-            "Report only cash received to date.",
-            "Report totals by gift officer."
+            "Report only the headline total, since a single number is easiest for everyone to grasp.",
+            "Report only cash received to date, since pledges and bequests may never arrive.",
+            "Report totals by gift officer, so the board can see who is driving results."
           ],
           "answer": 0,
           "why": "Showing totals by type clarifies how much support is available now versus in the future."
@@ -201,10 +201,10 @@
         {
           "q": "You are recruiting a campaign chair. Which candidate is strongest?",
           "choices": [
-            "A well-known local celebrity with no giving history.",
-            "A new board member who has not yet given.",
+            "A well-known local celebrity with no giving history but strong media visibility.",
+            "A new board member who is eager to lead but has not yet made a gift.",
             "A retired executive with a broad network who has never been involved with the institution.",
-            "A longtime donor who has made a $3 million commitment, knows many top prospects, and can devote time."
+            "A longtime donor with a $3 million commitment who knows top prospects and has time."
           ],
           "answer": 3,
           "why": "Effective chairs combine a leadership gift, relationships with top prospects and willingness to invest time."
@@ -212,10 +212,10 @@
         {
           "q": "A volunteer is nervous about joining a solicitation visit. How should roles be divided?",
           "choices": [
-            "The volunteer should make the entire presentation alone.",
-            "The staff member should attend alone.",
-            "The volunteer shares why they gave, and the staff member makes the specific ask, with a briefing beforehand.",
-            "The volunteer should send an email instead."
+            "The volunteer makes the entire presentation and ask, since peers are most persuasive.",
+            "The staff member attends alone, sparing the volunteer and keeping the ask professional.",
+            "After a briefing, the volunteer shares why they gave and the staff member asks.",
+            "The volunteer sends the prospect a personal email instead, which feels less stressful."
           ],
           "answer": 2,
           "why": "Clear roles and preparation let volunteers contribute their authentic story while staff handle the specific ask."
@@ -223,10 +223,10 @@
         {
           "q": "Three board members have not made campaign commitments a year into the quiet phase. What is the most appropriate step?",
           "choices": [
-            "Wait until the public launch.",
-            "Have the board chair or campaign chair have personal conversations with each about their commitment.",
-            "Remove them from the board.",
-            "Count their past annual gifts toward the campaign instead."
+            "Wait until the public launch, when excitement may prompt them to commit on their own.",
+            "Have the board or campaign chair talk personally with each about their commitment.",
+            "Move to remove them from the board at the next meeting for failing to participate.",
+            "Count their past annual gifts toward the campaign so the board reaches 100 percent."
           ],
           "answer": 1,
           "why": "Peer-to-peer conversations led by board or campaign leadership are the most effective way to secure full board participation."
@@ -247,10 +247,10 @@
         {
           "q": "A gift officer consistently makes 18 visits a month but has made only two solicitations in a year. What should the director do?",
           "choices": [
-            "Use the monthly portfolio review to identify prospects ready for an ask and set solicitation goals.",
-            "Praise the visit numbers and make no changes.",
-            "Reduce the officer's visit expectations.",
-            "Reassign all prospects to another officer immediately."
+            "Use portfolio reviews to find prospects ready for an ask and set solicitation goals.",
+            "Praise the visit numbers and keep going, since asks follow naturally from visits.",
+            "Reduce the officer's visit expectations so there is more time to prepare asks.",
+            "Reassign all of the officer's prospects to a colleague with a much stronger ask record."
           ],
           "answer": 0,
           "why": "High activity without asks signals a need for coaching on moving prospects to solicitation, using balanced metrics."
@@ -258,10 +258,10 @@
         {
           "q": "The campaign is at 62 percent overall, but the facilities priority is at 25 percent. How should this appear in the board report?",
           "choices": [
-            "Leave it out to keep the report positive.",
-            "Report only the overall total.",
-            "Present it clearly, explain the causes, and propose actions, including how board members can help.",
-            "Move facilities gifts into another priority."
+            "Leave it out for now to keep the report positive while staff work on the gap.",
+            "Report only the overall total, since 62 percent shows the campaign is on track.",
+            "Show it clearly, explain causes, and propose actions, including board help.",
+            "Reclassify some unrestricted gifts as facilities gifts so priorities look balanced."
           ],
           "answer": 2,
           "why": "Honest reporting of gaps with a plan maintains credibility and gives leaders a way to help."
@@ -269,10 +269,10 @@
         {
           "q": "Which board request is most likely to produce results?",
           "choices": [
-            "'Please help however you can.'",
-            "'Let us know if you think of anyone.'",
-            "'Please attend more events.'",
-            "'We need introductions to these three named prospects in Chicago; can you help reach them this quarter?'"
+            "'Please help however you can; every connection and idea makes a real difference.'",
+            "'Let us know if you think of anyone who might care about the campaign's goals.'",
+            "'Please attend more events this year so donors see the board fully engaged.'",
+            "'Can you help us reach these three named prospects in Chicago this quarter?'"
           ],
           "answer": 3,
           "why": "Specific requests with names and timelines make it easy for board members to take meaningful action."
