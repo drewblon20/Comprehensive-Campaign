@@ -19,8 +19,8 @@
           "choices": [
             "Thank her and schedule a follow-up call in two weeks without further discussion.",
             "Ask a gentle question to understand what she would like to think through.",
-            "Immediately offer to reduce the request to $75,000.",
-            "Explain the matching gift deadline so she feels urgency."
+            "Offer to reduce the request to $75,000 so the decision feels easier for her.",
+            "Explain the matching gift deadline so she feels some urgency to decide soon."
           ],
           "answer": 1,
           "why": "'I need to think about it' can mean many things. A clarifying question reveals whether the concern is the project, the amount, the timing or another person."
@@ -28,9 +28,9 @@
         {
           "q": "Over one quarter, five donors in your portfolio question whether the proposed athletics facility budget is realistic. What should you do with this information?",
           "choices": [
-            "Nothing, since objections are part of every ask.",
-            "Stop presenting the facility to donors.",
-            "Rewrite the budget yourself before your next visit.",
+            "Nothing, since objections like these are a normal part of almost every major ask.",
+            "Stop presenting the facility to donors until the budget concerns fade.",
+            "Rewrite the budget yourself before your next visit with these donors.",
             "Share the pattern with your director so the case and budget can be reviewed."
           ],
           "answer": 3,
@@ -39,9 +39,9 @@
         {
           "q": "Which response to 'That is a big number' best follows the acknowledge-and-ask approach?",
           "choices": [
-            "'It is, and I appreciate you saying so. Is it the total or the timing that feels big?'",
-            "'Most donors at your level give that much, so it is in line with your peers.'",
-            "'We could do half if that is easier.'",
+            "'It is, and thank you for saying so. Is it the total or the timing?'",
+            "'Most donors at your level give that much, so it is very much in line with your peers.'",
+            "'We could do half of that if it is easier, and revisit the rest next year.'",
             "'The number came from our research team, so it should be comfortable for you.'"
           ],
           "answer": 0,
@@ -63,10 +63,10 @@
         {
           "q": "Ruth Okafor, a donor of $5,000 a year, is asked for $200,000. She says, 'I would need to talk with my husband, Daniel. He handles our giving decisions.' What should the gift officer do?",
           "choices": [
-            "Ask Ruth to sign a pledge today and confirm with Daniel later.",
-            "Lower the request so Ruth can decide on her own.",
-            "Offer to meet with Ruth and Daniel together and ask what information would help him.",
-            "Send Daniel the proposal directly without telling Ruth."
+            "Ask Ruth to sign a pledge today and confirm the details with Daniel later.",
+            "Lower the request so Ruth can comfortably make the decision on her own.",
+            "Offer to meet with Ruth and Daniel together and ask what would help him.",
+            "Send Daniel the proposal directly, without telling Ruth, so he can review it."
           ],
           "answer": 2,
           "why": "Including the spouse respects how the couple makes decisions and produces a stronger, more durable commitment."
@@ -75,9 +75,9 @@
           "q": "A donor says, 'We love the project, but we are still paying a $300,000 pledge to the hospital through 2027.' What is the most constructive response?",
           "choices": [
             "Ask whether a pledge beginning in 2028, after the hospital pledge ends, would work.",
-            "Suggest the hospital pledge is less important than your project.",
+            "Suggest gently that the hospital pledge is less important than your project's goals.",
             "Withdraw the ask and remove the donor from your portfolio.",
-            "Offer naming rights to make the gift more attractive than the hospital's."
+            "Offer naming rights so your project looks more attractive than the hospital's pledge does."
           ],
           "answer": 0,
           "why": "Aligning the start of your pledge with the end of an existing commitment respects the donor's priorities and keeps the gift alive."
@@ -85,10 +85,10 @@
         {
           "q": "A donor who has given $1,000 every year for 22 years says, 'I already give every year. Isn't that enough?' What is the best response?",
           "choices": [
-            "Explain that annual gifts do not count toward the campaign.",
-            "Agree and drop the capital ask entirely.",
-            "Tell the donor peers at their capacity give far more.",
-            "Thank them specifically for 22 years of support, then explain how an endowed gift creates lasting impact differently."
+            "Explain that annual gifts do not count toward the campaign, so a larger gift is needed.",
+            "Agree that it is enough, thank them and drop the capital ask entirely.",
+            "Tell the donor that peers at their capacity typically give far more than $1,000 each year.",
+            "Thank them for 22 years of support, then show how an endowed gift creates lasting impact."
           ],
           "answer": 3,
           "why": "Specific gratitude honors the donor's loyalty, and framing the new ask as a different kind of impact avoids implying their giving was insufficient."
@@ -109,10 +109,10 @@
         {
           "q": "Tom Hartley owns a construction firm with income that peaks in years when large contracts close. He wants to commit $300,000 but worries about the next two years. What structure makes most sense?",
           "choices": [
-            "A custom schedule with smaller payments early and larger payments in years three to five.",
-            "A single payment now to keep things simple.",
-            "Ask him to wait five years and give then.",
-            "A ten-year pledge so payments are as small as possible."
+            "A custom schedule with smaller payments early and larger ones in years three to five.",
+            "A single payment now so the commitment is simple and fully counted in this year's totals.",
+            "Ask him to wait five years and make the full gift once his income settles.",
+            "A ten-year pledge so each annual payment is as small as possible for his business."
           ],
           "answer": 0,
           "why": "A custom schedule within a typical five-year term matches the donor's expected liquidity while keeping the pledge countable and realistic."
@@ -120,10 +120,10 @@
         {
           "q": "A donor misses the second payment on a $100,000 pledge. Finance plans to send a standard past-due notice. What should the gift officer do?",
           "choices": [
-            "Let finance send the notice since collections are their job.",
-            "Write off the remaining balance to avoid embarrassment.",
-            "Call the donor personally first to check in and discuss whether the schedule needs to change.",
-            "Wait until the end of the pledge term to raise the issue."
+            "Let finance send the standard notice, since collections are their responsibility.",
+            "Write off the remaining balance quietly to avoid embarrassing the donor.",
+            "Call the donor first to check in and see whether the schedule needs to change.",
+            "Wait until the end of the pledge term to raise the missed payment with her."
           ],
           "answer": 2,
           "why": "A personal call protects the relationship and often reveals a life change that a restructured schedule can accommodate."
@@ -131,10 +131,10 @@
         {
           "q": "A donor plans to pay her pledge through grants from her donor-advised fund. How should this be reflected?",
           "choices": [
-            "Record the fund sponsor as having made a binding pledge.",
-            "Frame the commitment as the donor's intention, recognizing that the fund sponsor makes the final grants.",
-            "Refuse the arrangement because donor-advised funds cannot be used.",
-            "Ask the donor to pay personally and seek reimbursement from the fund."
+            "Record the fund sponsor as having made a binding pledge on the donor's behalf.",
+            "Treat it as the donor's intention; the fund sponsor makes the final grants.",
+            "Decline the arrangement, since donor-advised funds can never be used to pay off pledges.",
+            "Ask the donor to pay personally and then seek reimbursement from her fund."
           ],
           "answer": 1,
           "why": "Donor-advised fund sponsors control grants, so agreements should describe the donor's intention rather than a binding obligation of the fund."
@@ -155,10 +155,10 @@
         {
           "q": "A donor offers $400,000 and asks to name the new student center lobby. You are not sure the lobby is approved for naming at that level. What should you do?",
           "choices": [
-            "Agree to the name to secure the gift and sort out approval later.",
-            "Tell the donor naming is never negotiable.",
-            "Offer a different space you think is probably available.",
-            "Tell the donor you are excited about the idea and will confirm availability and approval with leadership."
+            "Agree to the name to secure the gift and sort out the approval afterward.",
+            "Tell the donor that naming is never negotiable once the gift is offered.",
+            "Offer a different space nearby that you think is probably still available.",
+            "Express enthusiasm and confirm availability and approval with leadership first."
           ],
           "answer": 3,
           "why": "You should never promise a name without authority. Confirming with leadership keeps trust intact and avoids a promise you might have to withdraw."
@@ -166,7 +166,7 @@
         {
           "q": "Donors want an endowed scholarship restricted to students from a single small town. Financial aid says there may be years with no eligible students. What is the best approach?",
           "choices": [
-            "Decline the gift.",
+            "Decline the gift, since the restriction cannot be met every year.",
             "Propose a first preference for that town with broader fallback criteria.",
             "Accept the restriction and spend the funds elsewhere if no one qualifies.",
             "Ask the donors to double the gift to make up for unused years."
@@ -177,10 +177,10 @@
         {
           "q": "Why should a gift agreement for an endowed fund include language allowing modification if the purpose becomes impractical?",
           "choices": [
-            "It protects the donor's intent by allowing the closest possible use when circumstances change.",
-            "It lets the institution redirect the money to any priority.",
-            "It is required to get a tax deduction.",
-            "It allows the donor to withdraw the gift later."
+            "It protects donor intent by allowing the closest possible use if circumstances change.",
+            "It lets the institution redirect the money to whatever priority is most urgent at the time.",
+            "It is required for the donor to claim a full charitable tax deduction on an endowed gift.",
+            "It allows the donor to withdraw or redirect the gift later if their own priorities change."
           ],
           "answer": 0,
           "why": "Modification language keeps a fund useful over decades while requiring the institution to stay as close as possible to the original purpose."
@@ -201,10 +201,10 @@
         {
           "q": "During a visit, a donor asks, 'If we did this, when would the first scholarship be awarded, and could it carry my mother's name?' What does this signal and what should you do?",
           "choices": [
-            "It means the donor needs more cultivation; schedule another tour.",
-            "It is a buying signal; summarize the gift and offer to prepare a gift agreement.",
-            "It means the donor wants to negotiate the amount down.",
-            "It is a request for a formal proposal; send one in three months."
+            "It means the donor needs more cultivation, so schedule another campus tour.",
+            "It is a buying signal; summarize the gift and offer an agreement.",
+            "It means the donor wants to negotiate the amount down before committing.",
+            "It is a request for a formal proposal, so send one in about three months."
           ],
           "answer": 1,
           "why": "Questions about naming and timing indicate readiness, so the officer should shift to confirming the commitment."
@@ -212,10 +212,10 @@
         {
           "q": "A donor's attorney asks to add a clause the gift officer does not understand. What should the officer do?",
           "choices": [
-            "Route the requested change to the institution's gift agreement reviewers or counsel.",
-            "Accept it to avoid delaying the gift.",
-            "Reject it because only institutional templates are allowed.",
-            "Rewrite the clause in simpler words yourself."
+            "Send the requested clause to the institution's reviewers or legal counsel.",
+            "Accept the clause to avoid delaying the gift, since the attorney drafted it.",
+            "Reject it, because only institutional template language is ever allowed.",
+            "Rewrite the clause in simpler words yourself so the donor can understand it."
           ],
           "answer": 0,
           "why": "Gift officers should not negotiate legal language on their own; the institution's reviewers or counsel should evaluate the change."
@@ -223,10 +223,10 @@
         {
           "q": "A $2 million commitment is agreed verbally in a meeting. The dean wants to announce it at a reception next week. The agreement is not yet signed. What should happen?",
           "choices": [
-            "Announce it, since verbal commitments are binding.",
-            "Announce it without the donor's name.",
-            "Ask the donor to sign at the reception.",
-            "Hold the announcement until the agreement is signed and the donor approves the announcement."
+            "Announce it, since a verbal commitment in a meeting is binding.",
+            "Announce it next week but leave out the donor's name for now.",
+            "Ask the donor to sign the agreement at the reception, right before the dean's announcement.",
+            "Hold the announcement until the agreement is signed and the donor approves it."
           ],
           "answer": 3,
           "why": "Announcing before signature and donor approval risks embarrassment and can damage trust if terms change."
@@ -258,10 +258,10 @@
         {
           "q": "A donor firmly says she does not want to discuss major gifts again, though she will keep giving $500 a year. What should you do?",
           "choices": [
-            "Wait six months and ask again.",
-            "Stop all communication with her.",
-            "Ask a volunteer to make the next ask instead.",
-            "Thank her, record her wishes in the CRM, and continue stewarding her annual gifts."
+            "Wait six months, then ask again once she has had time to reconsider.",
+            "Stop all communication with her, including thank-yous for annual gifts.",
+            "Ask a volunteer she knows well to make the next major gift ask instead.",
+            "Thank her, record her wishes in the CRM and keep stewarding her annual gifts."
           ],
           "answer": 3,
           "why": "Respecting and documenting her wishes protects the relationship and prevents colleagues from making unwanted asks."
@@ -269,10 +269,10 @@
         {
           "q": "After two declines in a month, a gift officer meets with her director. Which question is most useful in the debrief?",
           "choices": [
-            "Was each ask amount grounded in real information about the donor's capacity and interest?",
-            "Should she stop making asks for the rest of the year?",
-            "Were the donors simply not generous people?",
-            "Could the asks be counted as wins anyway?"
+            "Was each ask grounded in real information about the donor's capacity and interest?",
+            "Should she stop making asks for the rest of the year to rebuild her confidence and pipeline?",
+            "Were these donors simply less generous than their ratings suggested?",
+            "Could the asks still be counted as wins, since the donors were engaged and responsive?"
           ],
           "answer": 0,
           "why": "Examining whether asks were properly grounded is a constructive way to improve future solicitations."

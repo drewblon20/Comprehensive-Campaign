@@ -17,10 +17,10 @@
         {
           "q": "A donor who has toured the new lab twice asks, \"What would it take to name one of those research rooms?\" What is the best interpretation?",
           "choices": [
-            "She is making small talk and is not interested in giving",
-            "She should be asked for an annual gift instead",
-            "She is showing a readiness signal; follow up with information and a scale conversation",
-            "She is trying to negotiate a lower price"
+            "She is making polite conversation and is not yet seriously thinking about a gift",
+            "She is better suited to an annual gift until she shows more interest",
+            "She is signaling readiness; follow up with details and a scale conversation",
+            "She is testing the price so she can negotiate a smaller naming gift"
           ],
           "answer": 2,
           "why": "Questions about naming and cost are strong signals that a donor is thinking seriously about a gift."
@@ -28,10 +28,10 @@
         {
           "q": "A prospect who was close to a solicitation tells you his wife was recently diagnosed with a serious illness. What should you do?",
           "choices": [
-            "Proceed with the ask as planned, since he still has capacity",
-            "Express care, pause the solicitation and let him set the pace for future conversations",
-            "Ask for a smaller gift instead",
-            "Ask if he would like to make a memorial gift"
+            "Proceed with the ask as planned, since his giving capacity has not changed at all",
+            "Express care, pause the solicitation and let him set the future pace",
+            "Ask for a smaller gift now so the timing feels less burdensome to him",
+            "Suggest a memorial or honor gift connected to his wife's illness"
           ],
           "answer": 1,
           "why": "A serious family health crisis is a strong caution signal. Compassion and patience protect the relationship."
@@ -39,10 +39,10 @@
         {
           "q": "Which question best tests readiness before a formal solicitation?",
           "choices": [
-            "\"Can I send you a pledge form?\"",
-            "\"Would you like to give something this year?\"",
-            "\"How much money do you have available to give?\"",
-            "\"We are looking for a few partners at the $250,000 to $500,000 level. Is that a range you might consider if the project is right for you?\""
+            "\"Can I send you a pledge form so you can decide what level feels right this year?\"",
+            "\"Would you like to make a gift this year to help us reach our campaign goal for the lab?\"",
+            "\"How much do you have available to give right now, so we can build the right proposal for you?\"",
+            "\"We are seeking a few partners at the $250,000 to $500,000 level. Is that a range you might consider?\""
           ],
           "answer": 3,
           "why": "A scale question introduces the amount respectfully and invites an honest reaction, preparing for a well-sized formal ask."
@@ -63,10 +63,10 @@
         {
           "q": "You plan to give a donor a proposal for a $500,000 named fund. You have not yet discussed any amount with her. What should you do?",
           "choices": [
-            "Send the proposal by mail so she has time to think",
-            "Hold a conversation about the project and scale first, then prepare the proposal",
-            "Present the proposal at the next meeting without discussion",
-            "Lower the amount to $100,000 to be safe"
+            "Mail the proposal so she has time to think about it privately first",
+            "Discuss the project and gift scale with her first, then prepare the proposal",
+            "Present the proposal at the next meeting and let the document speak for itself",
+            "Lower the proposal to $100,000 so the first number she sees feels safe and easy to accept"
           ],
           "answer": 1,
           "why": "A proposal should confirm a conversation already held. Discussing interests and scale first prevents an unwelcome surprise."
@@ -85,10 +85,10 @@
         {
           "q": "Which opening sentence for a proposal is strongest?",
           "choices": [
-            "\"When we first met, you told us that no student should have to leave school over $3,000. This proposal is about making sure that does not happen.\"",
-            "\"The University is pleased to present this proposal for your consideration.\"",
-            "\"As one of the nation's leading institutions, we are proud of our record of excellence.\"",
-            "\"Our campaign seeks to raise $500 million for strategic priorities.\""
+            "\"You told us no student should have to leave school over $3,000. This proposal makes sure none does.\"",
+            "\"The University is pleased to present this proposal for your consideration and thanks you for your support.\"",
+            "\"As one of the nation's leading institutions, we are proud of our long record of excellence in student success.\"",
+            "\"Our campaign seeks to raise $500 million for strategic priorities, and scholarships are central to that goal.\""
           ],
           "answer": 0,
           "why": "Personal openings that use the donor's own words connect the proposal to their values and show that you listened."
@@ -109,10 +109,10 @@
         {
           "q": "A donor rated at $1 million to $4.9 million has given $50,000 to your institution and $750,000 to another university. In a scale conversation, she said $1 million \"might be possible.\" Your colleague suggests asking for $250,000 to be safe. What is the best approach?",
           "choices": [
-            "Ask for $250,000 to guarantee a yes",
-            "Ask for $5 million to show ambition",
-            "Ask for an amount around $1 million, consistent with her capacity, history and the scale conversation",
-            "Ask her to name her own amount"
+            "Ask for $250,000 to guarantee a yes and build toward a larger gift later",
+            "Ask for $5 million to show ambition, since her rating range goes well above $1 million",
+            "Ask for about $1 million, consistent with her capacity, history and scale conversation",
+            "Ask her to name her own amount so the gift reflects what she is comfortable with"
           ],
           "answer": 2,
           "why": "Her capacity, giving history and response to the scale conversation all support an ask near $1 million. A low ask could anchor her well below her potential."
@@ -120,10 +120,10 @@
         {
           "q": "A donor is a close friend of a trustee who recently made a $500,000 gift to the same project. Who might be an especially effective partner in the ask?",
           "choices": [
-            "The trustee, as a peer who has already given at a similar level",
-            "A junior development officer",
-            "A faculty member from an unrelated department",
-            "The donor's financial advisor"
+            "The trustee, a peer who has already given at a similar level",
+            "A junior development officer who has handled the donor's annual gifts",
+            "A faculty member from a department the donor has not yet supported",
+            "The donor's financial advisor, who knows her full financial picture"
           ],
           "answer": 0,
           "why": "A peer who has already made a similar gift brings credibility and can speak from personal experience."
@@ -131,10 +131,10 @@
         {
           "q": "You and the dean are meeting a donor to ask for $300,000. What should you agree on in advance?",
           "choices": [
-            "Nothing; it is better to keep the meeting spontaneous",
+            "Nothing specific; keeping the meeting spontaneous feels more natural to donors",
             "Who will say the actual words of the ask and what each person will do",
-            "That both of you will state the ask amount for emphasis",
-            "That the dean will decide whether to ask once the meeting starts"
+            "That both of you will state the ask amount so it carries extra emphasis",
+            "That the dean will decide whether to ask once he reads the room"
           ],
           "answer": 1,
           "why": "Clear roles prevent confusion, mixed messages and the common failure of no one actually making the ask."
@@ -166,10 +166,10 @@
         {
           "q": "Which setting is best for a $750,000 ask?",
           "choices": [
-            "A crowded restaurant at lunch",
-            "A table at the annual gala",
-            "A hallway conversation after a lecture",
-            "The donor's home or a private room where they are comfortable"
+            "A quiet corner table at a busy restaurant over lunch",
+            "A reserved table at the annual gala, surrounded by fellow donors",
+            "A brief conversation after a lecture the donor already planned to attend",
+            "The donor's home or a private room where they feel comfortable"
           ],
           "answer": 3,
           "why": "A quiet, private setting allows a serious conversation and makes the donor comfortable."
@@ -177,10 +177,10 @@
         {
           "q": "After an ask meeting, the donors say they need three weeks to consult their advisor. What should you do next?",
           "choices": [
-            "Wait for them to call you",
-            "Send a pledge form the next day",
-            "Send a thank-you summarizing the discussion, record the ask in the CRM and schedule a follow-up call for the agreed date",
-            "Ask the president to call them that week"
+            "Wait for them to call you, since pressing could feel pushy during their review",
+            "Send a pledge form the next day so it is ready when they finish consulting",
+            "Send a thank-you recapping the discussion, log the ask and schedule the agreed follow-up",
+            "Ask the president to call them that week to underline how much the institution values the gift"
           ],
           "answer": 2,
           "why": "Prompt thanks, accurate records and a scheduled follow-up keep the decision moving on the donors' timeline."
@@ -201,10 +201,10 @@
         {
           "q": "Which ask is strongest?",
           "choices": [
-            "\"We would be grateful for any support you could offer the scholarship program.\"",
-            "\"Would you consider something between $50,000 and $500,000?\"",
-            "\"I know this is a lot, but would you maybe think about helping with the lab?\"",
-            "\"Rebecca, would you consider a gift of $400,000 to establish the Lin Scholarship for first-generation students?\""
+            "\"Rebecca, we would be grateful for any support you could offer the scholarship program this year.\"",
+            "\"Rebecca, would you consider something between $50,000 and $500,000 for the scholarship program?\"",
+            "\"Rebecca, I know this is a lot, but would you maybe think about helping with the new lab?\"",
+            "\"Rebecca, would you consider $400,000 to establish the Lin Scholarship for first-generation students?\""
           ],
           "answer": 3,
           "why": "A strong ask uses the donor's name and states a specific amount, a specific purpose and a clear question, without hedging."
@@ -223,10 +223,10 @@
         {
           "q": "A donor responds to a $500,000 ask by saying, \"That is more than we can do right now.\" What is the best reply?",
           "choices": [
-            "Thank her and end the meeting",
-            "Explain why $500,000 is necessary",
-            "Ask what level would feel right, or whether a longer payment schedule would help",
-            "Lower the ask to $50,000 immediately"
+            "Thank her for her honesty and end the meeting on a warm note",
+            "Explain again why $500,000 is necessary to complete the project",
+            "Ask what level would feel right, or whether a longer pledge period would help",
+            "Lower the ask to $50,000 right away so she can still say yes before the meeting ends"
           ],
           "answer": 2,
           "why": "A \"not that amount\" response invites a conversation about level or timing. Exploring options keeps the gift and the relationship intact."
@@ -247,9 +247,9 @@
         {
           "q": "A donor has given $1,000 a year for six years and recently attended two campus events. What is an appropriate annual ask?",
           "choices": [
-            "Renew at $1,000 with no mention of an increase",
+            "Renew at $1,000 with no mention of an increase, to protect her loyalty",
             "An invitation to join the $2,500 leadership society",
-            "A $100,000 major gift",
+            "A $100,000 major gift, given her rising engagement on campus",
             "A request to include the institution in her will instead of giving annually"
           ],
           "answer": 1,
@@ -258,10 +258,10 @@
         {
           "q": "A foundation's published grants typically range from $50,000 to $150,000. Your dean wants to request $1 million. What should you advise?",
           "choices": [
-            "Submit the $1 million request to show ambition",
-            "Submit several $1 million requests to different program officers",
-            "Request $1 million but accept any amount",
-            "Align the request with the foundation's typical range and guidelines, working with corporate and foundation relations"
+            "Submit the $1 million request to show ambition and let the foundation negotiate",
+            "Submit several $1 million requests to different program officers to improve the overall odds",
+            "Request $1 million but signal in the letter that any amount would be welcome",
+            "Align the request with the foundation's typical range, working with foundation relations"
           ],
           "answer": 3,
           "why": "Foundation asks should reflect published guidelines and typical grant sizes. Out-of-range requests are rarely successful."

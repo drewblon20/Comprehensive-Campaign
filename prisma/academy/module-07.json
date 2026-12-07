@@ -17,10 +17,10 @@
         {
           "q": "A donor in your portfolio makes a $15,000 gift to the library on a Tuesday. What is the best thank-you plan?",
           "choices": [
-            "Wait until the quarterly stewardship report to mention it.",
-            "Send a thank-you note with a reply card for an additional gift.",
-            "Ensure the acknowledgment letter goes out promptly and call or write the donor personally within a few days.",
-            "Rely on the automatic email receipt."
+            "Wait and mention the gift in the next quarterly stewardship report to her.",
+            "Send a thank-you note with a reply card inviting an additional gift.",
+            "Ensure a prompt acknowledgment letter, plus a personal call or note within days.",
+            "Rely on the automatic email receipt, which reaches the donor the same day."
           ],
           "answer": 2,
           "why": "A prompt formal acknowledgment plus a personal touch from the gift officer is appropriate for a gift of this size."
@@ -28,10 +28,10 @@
         {
           "q": "Which thank-you note is most effective?",
           "choices": [
-            "One that names the specific scholarship, notes the donor's years of giving, and describes a student it will help.",
-            "One that thanks the donor for supporting the institution's mission.",
-            "One that thanks the donor and mentions the upcoming campaign goal.",
-            "One that includes a full page on institutional rankings."
+            "One that names the scholarship, the donor's years of giving and a student it helps.",
+            "One that warmly thanks the donor for supporting the institution's mission, values and students.",
+            "One that thanks the donor and mentions the upcoming campaign goal and how close it is.",
+            "One that includes a full page on the institution's rankings and its recent national awards."
           ],
           "answer": 0,
           "why": "Specific details about purpose, history and impact show the donor they are known and that their gift matters."
@@ -39,7 +39,7 @@
         {
           "q": "Your annual fund team wants to include a gift envelope in every thank-you letter to boost response. What should you advise?",
           "choices": [
-            "Include it only for donors under $100.",
+            "Include it only for donors under $100, where a second gift is most likely.",
             "Include it, since donors are most generous right after giving.",
             "Include it but make it smaller.",
             "Keep thank-yous free of asks so they read as genuine gratitude."
@@ -63,10 +63,10 @@
         {
           "q": "A donor funded a $200,000 tutoring program. The program served 30 percent fewer students than projected because of a staffing gap. How should the impact report handle this?",
           "choices": [
-            "Leave out the enrollment numbers and focus on stories.",
-            "State the shortfall, explain the staffing gap, and describe the plan to address it.",
-            "Delay the report until enrollment recovers.",
-            "Report the projected number since it reflects the program's potential."
+            "Leave out the enrollment numbers and focus the report on stories from students who were served.",
+            "State the shortfall, explain the staffing gap and describe the plan to fix it.",
+            "Delay the report until enrollment recovers so the news is more encouraging.",
+            "Report the projected number, since it reflects the program's real potential once staffed."
           ],
           "answer": 1,
           "why": "Honest reporting of setbacks with a clear plan builds trust; hiding or delaying problems erodes it."
@@ -74,9 +74,9 @@
         {
           "q": "Which impact report element most directly reflects the 'voices' component?",
           "choices": [
-            "A chart of fund market value over five years.",
-            "The total number of scholarships awarded.",
-            "A summary written by the development office.",
+            "A chart of the fund's market value over the past five years.",
+            "The total number of scholarships awarded from the fund this year.",
+            "A summary of the year's results written by the development office.",
             "A short letter from a scholarship recipient in her own words."
           ],
           "answer": 3,
@@ -85,10 +85,10 @@
         {
           "q": "A donor who endowed a music scholarship receives only the institution's general annual report each year. What is the main problem?",
           "choices": [
-            "The annual report is too long.",
-            "General reports are never useful.",
-            "It does not tell her what her specific fund accomplished.",
-            "It should be sent electronically instead."
+            "The annual report is too long for a donor to read in full.",
+            "General annual reports are never useful to endowed fund donors.",
+            "It does not show her what her own fund accomplished.",
+            "It should be sent electronically so she receives it sooner."
           ],
           "answer": 2,
           "why": "Donors who fund a specific purpose need reporting connected to that purpose, not only institution-wide information."
@@ -109,10 +109,10 @@
         {
           "q": "A donor calls, upset that her $300,000 endowed fund is now valued at $285,000. What should the gift officer do?",
           "choices": [
-            "Explain in plain terms how market changes affect endowment value and how the spending policy works, and offer to set up a call with finance if she wants more detail.",
-            "Tell her the report must be wrong and you will correct it.",
-            "Suggest she add $15,000 to restore the original value.",
-            "Tell her endowment values are confidential."
+            "Explain how markets and spending policy affect the fund, and offer a call with finance.",
+            "Tell her the report must be wrong and that you will have finance correct it and send a new one.",
+            "Suggest she add $15,000 to restore the fund to its original gift value.",
+            "Tell her endowment values are confidential and cannot be shared outside the finance office."
           ],
           "answer": 0,
           "why": "A clear explanation of market performance and spending policy addresses the concern and builds trust."
@@ -120,10 +120,10 @@
         {
           "q": "You discover a scholarship fund has $45,000 in unspent distributions because it is restricted to students majoring in a program that closed. What is the right approach?",
           "choices": [
-            "Leave the funds unspent until the program reopens.",
-            "Work with your institution's process to modify the purpose as close as possible to donor intent, involving the donor or family where appropriate.",
-            "Quietly move the funds to general scholarships.",
-            "Return the money to the donor's estate."
+            "Leave the funds unspent until the program reopens or the department creates a closely similar program.",
+            "Use the institution's process to modify the purpose as close to donor intent as possible.",
+            "Quietly move the funds to general scholarships, since students will still benefit either way.",
+            "Return the unspent money to the donor's estate along with an explanation."
           ],
           "answer": 1,
           "why": "Following a formal modification process that respects donor intent resolves the problem while honoring the gift."
@@ -131,10 +131,10 @@
         {
           "q": "The original donor of an endowed fund died ten years ago. What is a strong stewardship practice?",
           "choices": [
-            "Stop sending reports since the donor is gone.",
-            "Send reports to the estate attorney only.",
-            "Remove the donor's name from the fund.",
-            "Stay connected with interested family members and share the fund's impact with them."
+            "Stop sending reports, since there is no longer a donor to steward.",
+            "Send annual reports only to the estate attorney who handled the original gift agreement.",
+            "Remove the donor's name from the fund so it can be repurposed.",
+            "Stay connected with interested family members and share the fund's impact."
           ],
           "answer": 3,
           "why": "Stewarding heirs keeps the donor's legacy visible and can begin new family relationships with the institution."
@@ -155,10 +155,10 @@
         {
           "q": "A donor has asked to remain anonymous. Your honor roll is being compiled from the CRM. What is the most important step?",
           "choices": [
-            "Publish the name in small print.",
-            "Ask the donor again whether they still want anonymity.",
-            "Leave the donor off without checking.",
-            "Verify that the anonymity flag is recorded correctly and audit the list before publication."
+            "Publish the name in small print, since the gift is already widely known.",
+            "Ask the donor again whether they still want anonymity this year.",
+            "Leave the donor off the list without checking the CRM record.",
+            "Verify the anonymity flag in the CRM and audit the list before publication."
           ],
           "answer": 3,
           "why": "Accurate CRM data and a pre-publication audit prevent the serious breach of publishing an anonymous donor."
@@ -166,10 +166,10 @@
         {
           "q": "A naming plaque for a $500,000 lab is ready to be ordered. What should happen first?",
           "choices": [
-            "Order it using the name in the CRM.",
-            "Ask the dean to approve the design.",
+            "Order it using the donor name exactly as it appears in the CRM.",
+            "Ask the dean to approve the design and wording before ordering.",
             "Confirm the exact wording, spelling and placement with the donor in writing.",
-            "Wait until after the dedication."
+            "Wait until after the dedication so the plaque wording can match the final, finished space."
           ],
           "answer": 2,
           "why": "Written confirmation from the donor prevents costly and embarrassing errors on permanent signage."
@@ -178,9 +178,9 @@
           "q": "Two donors each gave $100,000 to name a seminar room. One room got a large plaque and an event; the other got a small label. What principle was violated?",
           "choices": [
             "Consistency in recognition for comparable gifts.",
-            "Anonymity.",
-            "Donor intent.",
-            "Speed of acknowledgment."
+            "Honoring each donor's privacy preferences.",
+            "Donor intent as stated in each gift agreement.",
+            "Speed of acknowledgment after each gift."
           ],
           "answer": 0,
           "why": "Comparable gifts should receive comparable recognition unless there is a clear and explainable reason."
@@ -201,10 +201,10 @@
         {
           "q": "Six weeks after a donor makes a $200,000 pledge, a colleague suggests asking for a second gift while the donor is enthusiastic. What is the best guidance?",
           "choices": [
-            "Agree, since enthusiasm fades quickly.",
-            "Focus on stewardship and results first, and let engagement guide the timing of a future ask.",
-            "Never ask the same donor twice.",
-            "Ask for a smaller gift now to test interest."
+            "Agree, since a donor's enthusiasm usually fades within a few months of making a pledge.",
+            "Focus on stewardship and results first, and let engagement guide the next ask.",
+            "Never ask the same donor twice within a single campaign.",
+            "Ask for a smaller second gift now to test the donor's interest while it is still high."
           ],
           "answer": 1,
           "why": "Second gifts are earned through demonstrated impact and relationship; asking too soon can feel transactional."
@@ -212,10 +212,10 @@
         {
           "q": "A donor who funded a mentoring program lights up when meeting student participants but shows little interest in the budget report. How should this shape your stewardship?",
           "choices": [
-            "Create more opportunities for direct contact with students and note this interest for future conversations.",
-            "Send more detailed budget reports to build understanding.",
-            "Stop inviting him to events.",
-            "Move him to a mass stewardship track."
+            "Create more chances for him to meet students, and note this interest.",
+            "Send more detailed budget reports so he better understands the program.",
+            "Stop inviting him to events, since he seems uninterested in the details.",
+            "Move him to a mass stewardship track to save staff time for donors who want more detail."
           ],
           "answer": 0,
           "why": "Donor reactions during stewardship reveal what matters to them and point toward the next meaningful opportunity."
@@ -223,10 +223,10 @@
         {
           "q": "A gift officer who managed a major donor is leaving the organization. What should happen?",
           "choices": [
-            "Send the donor a form letter listing the new contact.",
-            "Leave the donor unassigned until a replacement is hired.",
-            "Have the departing officer or director personally introduce the donor to a new contact.",
-            "Pause all stewardship for six months."
+            "Send the donor a form letter that lists the new contact's information.",
+            "Leave the donor unassigned until a replacement officer is hired and fully trained on the portfolio.",
+            "Have the departing officer or director introduce the donor to a new contact.",
+            "Pause all stewardship for six months while the transition settles."
           ],
           "answer": 2,
           "why": "A personal handoff preserves trust and continuity in the relationship."
@@ -247,10 +247,10 @@
         {
           "q": "Your annual fund has 4,000 first-time donors this year. Which investment is likely to have the greatest impact on next year's results?",
           "choices": [
-            "A larger appeal mailing to non-donors.",
-            "A more expensive annual report for major donors.",
-            "Adding a second ask to every thank-you letter.",
-            "A first-time donor stewardship series with a prompt thank-you, welcome message and impact update."
+            "A larger appeal mailing to non-donors to grow next year's donor base.",
+            "A more polished annual report for major donors to strengthen retention.",
+            "Adding a second ask to every thank-you letter to raise renewal gifts.",
+            "A first-time donor series with a prompt thank-you, welcome and impact update."
           ],
           "answer": 3,
           "why": "First-time donors have low retention, so targeted stewardship for them is one of the highest-return investments in annual giving."
@@ -258,10 +258,10 @@
         {
           "q": "A donor's records show she has received six solicitations and no other communication in the past year. What is the problem?",
           "choices": [
-            "She received too few solicitations.",
-            "She is being treated transactionally, without any stewardship touch between asks.",
-            "Her gift was too small to warrant stewardship.",
-            "Her contact information is outdated."
+            "She has received too few solicitations to renew her support reliably.",
+            "She is treated transactionally, with no stewardship between asks.",
+            "Her gift was too small to warrant individual stewardship touches.",
+            "Her contact information is outdated, so other mailings are not reaching her."
           ],
           "answer": 1,
           "why": "Donors should receive at least one non-ask stewardship touch between gifts so they do not feel like an ATM."
@@ -269,10 +269,10 @@
         {
           "q": "Your team tests thank-you calls to half of new donors and none to the other half. The called group renews at 37 percent and the uncalled group at 30 percent. What should you conclude?",
           "choices": [
-            "The calls are effective enough to consider scaling, given the lift across a large group.",
-            "The difference is too small to matter.",
-            "Calls should be replaced with mailed letters.",
-            "The test should be discarded because it excluded half of donors."
+            "The calls work well enough to scale, given the lift across a large group.",
+            "The seven-point difference is too small to justify the staff time.",
+            "Calls should be replaced with mailed letters, which cost less per donor.",
+            "The test should be discarded because it excluded half of the new donors from receiving calls."
           ],
           "answer": 0,
           "why": "A seven-point retention lift across thousands of donors produces significant long-term revenue and supports expanding the program."

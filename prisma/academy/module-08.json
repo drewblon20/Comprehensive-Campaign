@@ -17,10 +17,10 @@
         {
           "q": "Which donor is likely to be the strongest bequest prospect?",
           "choices": [
-            "A first-time donor who gave $5,000 last month.",
-            "A 40-year-old executive who gives $2,500 every few years.",
-            "A corporate foundation officer.",
-            "A 74-year-old retired librarian with no children who has given $150 annually for 28 years."
+            "A first-time donor who gave $5,000 last month after a campus visit.",
+            "A 40-year-old executive who gives $2,500 every few years to the fund.",
+            "A corporate foundation officer who manages several large grant budgets.",
+            "A 74-year-old retired librarian with no children who has given $150 for 28 years."
           ],
           "answer": 3,
           "why": "Long-term loyalty, age and family situation are strong indicators of bequest potential, often more than current gift size."
@@ -28,10 +28,10 @@
         {
           "q": "A donor tells you she has included your organization in her will. What should you do next?",
           "choices": [
-            "Ask her to send a copy of her will immediately.",
-            "Thank her warmly and ask whether she would share the approximate amount and intended purpose, then document the intention.",
-            "Tell her about current tax laws so she can increase the gift.",
-            "Record it as a closed gift and move on."
+            "Ask her to send a copy of her will right away so the gift can be recorded accurately.",
+            "Thank her warmly, ask about amount and purpose if she will share, and document it.",
+            "Explain current tax laws so she can see how to increase the gift.",
+            "Record it as a closed gift in the CRM and move on to planning her next cultivation step."
           ],
           "answer": 1,
           "why": "Gracious thanks and gentle documentation of the intention support stewardship and planning without pressure."
@@ -40,9 +40,9 @@
           "q": "Why might a residual or percentage bequest produce a larger gift than a specific dollar amount?",
           "choices": [
             "Because it grows or shrinks with the value of the estate over time.",
-            "Because it is tax exempt while specific bequests are not.",
-            "Because it must be paid before other beneficiaries.",
-            "Because it is legally irrevocable."
+            "Because it is tax exempt, while specific dollar bequests are taxed to the estate.",
+            "Because it must be paid out before any other beneficiaries receive their share.",
+            "Because it is legally irrevocable once the will is signed and witnessed."
           ],
           "answer": 0,
           "why": "A percentage or residual bequest is tied to the estate's value, which often increases over a donor's life."
@@ -63,10 +63,10 @@
         {
           "q": "A donor wants to leave a gift to your organization but says updating her will feels overwhelming. What is a helpful suggestion?",
           "choices": [
-            "Mention that she can name the organization as a beneficiary on a retirement account or life insurance policy, and encourage her to check with her advisor.",
-            "Tell her a planned gift is only possible through a will.",
-            "Offer to draft a new will for her.",
-            "Suggest she wait until she is older."
+            "Suggest a beneficiary designation on a retirement account or policy, confirmed with her advisor.",
+            "Explain that a planned gift is only possible through a will, so updating it is the place to start.",
+            "Offer to have staff draft a new will for her to make the process easier.",
+            "Suggest she wait until she is older and has more time to sit down and carefully update her will."
           ],
           "answer": 0,
           "why": "Beneficiary designations are simple, revocable and do not require changing a will."
@@ -74,10 +74,10 @@
         {
           "q": "Why do gift officers encourage donors to tell the institution about beneficiary designations?",
           "choices": [
-            "Because designations are invalid unless the charity approves them.",
-            "Because the charity must sign the designation form.",
-            "So the donor can be thanked, recognized and asked about the intended purpose during life.",
-            "So the institution can withdraw funds early."
+            "Because designations are invalid unless the charity formally reviews and approves them.",
+            "Because the charity must countersign the designation form for it to be legally valid.",
+            "So the donor can be thanked, recognized and asked about the intended purpose.",
+            "So the institution can withdraw funds early if a project needs them."
           ],
           "answer": 2,
           "why": "Designations are private, so documentation lets the institution steward the donor and honor their intended purpose."
@@ -85,10 +85,10 @@
         {
           "q": "A donor names your university as beneficiary of an IRA but tells no one what the gift should support. What is likely to happen?",
           "choices": [
-            "The gift will be returned to the estate.",
-            "The gift must be used for scholarships.",
-            "The gift will be split among all colleges equally.",
-            "The gift will likely be treated as unrestricted unless a purpose is documented."
+            "The gift will be returned to the estate for the family to redirect.",
+            "The gift must be used for scholarships, the default for IRA gifts.",
+            "The gift will be split equally among all of the university's colleges and schools.",
+            "It will likely be treated as unrestricted unless a purpose is documented."
           ],
           "answer": 3,
           "why": "Without a documented purpose, beneficiary designation gifts are generally treated as unrestricted."
@@ -109,10 +109,10 @@
         {
           "q": "An 81-year-old donor says, 'I would like to give $50,000, but I rely on the interest from my savings.' What should the gift officer do?",
           "choices": [
-            "Suggest she give $5,000 instead.",
-            "Explain that gift annuities pay a guaranteed 10 percent.",
-            "Mention that some gifts can provide lifetime income and offer to introduce the gift planning director.",
-            "Recommend she set up a charitable remainder trust immediately."
+            "Suggest she give $5,000 instead so her savings stay fully intact.",
+            "Explain that charitable gift annuities pay a guaranteed 10 percent to donors her age.",
+            "Mention that some gifts provide lifetime income and offer to bring in gift planning.",
+            "Recommend she set up a charitable remainder trust right away to secure her income stream."
           ],
           "answer": 2,
           "why": "This is a classic cue for a life income gift; the officer should open the door and bring in gift planning expertise rather than quote terms."
@@ -120,10 +120,10 @@
         {
           "q": "What is the main difference between a charitable remainder annuity trust and a charitable remainder unitrust?",
           "choices": [
-            "Only the unitrust benefits charity.",
-            "The annuity trust can only hold real estate.",
-            "The unitrust is revocable.",
-            "The annuity trust pays a fixed dollar amount; the unitrust pays a fixed percentage of the trust's annually revalued assets."
+            "Only the unitrust leaves a remainder to charity; the annuity trust does not.",
+            "The annuity trust can hold only real estate, while the unitrust holds securities.",
+            "The unitrust is revocable, while the annuity trust is permanent once funded.",
+            "The annuity trust pays a fixed amount; the unitrust pays a fixed percentage of yearly value."
           ],
           "answer": 3,
           "why": "Annuity trusts pay a fixed amount, while unitrust payments vary with the trust's value each year."
@@ -131,10 +131,10 @@
         {
           "q": "A donor owns stock bought for $40,000 now worth $600,000 and wants income and a future gift to your hospital. Which vehicle is most worth exploring with gift planning staff?",
           "choices": [
-            "A beneficiary designation on a checking account.",
-            "A charitable remainder trust funded with the appreciated stock.",
-            "A single outright gift of cash.",
-            "A pledge paid over ten years."
+            "A beneficiary designation on a checking or savings account she holds.",
+            "A charitable remainder trust funded with the stock.",
+            "A single outright gift of cash from her other savings.",
+            "A pledge paid over ten years from her investment income."
           ],
           "answer": 1,
           "why": "Remainder trusts are often funded with highly appreciated assets and can provide income while deferring or avoiding immediate capital gains on sale."
@@ -155,10 +155,10 @@
         {
           "q": "A donor wants to give $50,000 and mentions she has stock that has tripled in value over ten years. What should the gift officer suggest?",
           "choices": [
-            "That she sell the stock first and give cash, which is simpler.",
-            "That she consider transferring the stock directly and confirm the tax effect with her advisor.",
-            "That she give the stock only if it has lost value.",
-            "That she hold the stock until next year."
+            "That she sell the stock first and give the cash, which is simpler.",
+            "That she transfer the stock directly and confirm the tax effect with her advisor.",
+            "That she give the stock only if it has lost value since she bought it ten years ago.",
+            "That she hold the stock until next year in case it rises further."
           ],
           "answer": 1,
           "why": "Directly giving long-held appreciated stock may let the donor avoid capital gains tax and deduct full market value, subject to current rules."
@@ -166,10 +166,10 @@
         {
           "q": "Gift processing receives 500 shares of a stock with no donor name attached. What practice would have prevented this?",
           "choices": [
-            "Asking donors or brokers to notify the institution when initiating a transfer, including name and number of shares.",
-            "Requiring all gifts to be made by check.",
-            "Holding stock gifts until donors call.",
-            "Only accepting stock from mutual funds."
+            "Asking donors or brokers to give advance notice of transfers, with name and share count.",
+            "Requiring all gifts to be made by check so every gift arrives with the donor's name printed on it.",
+            "Holding all stock gifts unsold until donors call in to identify themselves and the gift.",
+            "Accepting stock only from mutual fund companies that report donor names."
           ],
           "answer": 0,
           "why": "Brokerage transfers often arrive without donor information, so advance notice from the donor or broker is essential."
@@ -177,10 +177,10 @@
         {
           "q": "A donor offers a 40-acre parcel of land worth an estimated $1.2 million. What should the gift officer do?",
           "choices": [
-            "Accept immediately and announce the gift.",
-            "Decline, since only cash and stock are acceptable.",
-            "Express appreciation and route the proposed gift to the gift acceptance committee for review before making any commitment.",
-            "Tell the donor to sell it and give cash."
+            "Accept it right away and announce the gift publicly to build momentum for the campaign.",
+            "Decline, since only cash and publicly traded stock are acceptable.",
+            "Thank the donor and route the gift to the acceptance committee before committing.",
+            "Tell the donor to sell the land first and give the cash proceeds."
           ],
           "answer": 2,
           "why": "Real estate can carry environmental, carrying-cost and liquidity risks, so it requires formal review before acceptance."
@@ -201,10 +201,10 @@
         {
           "q": "A donor asks you exactly how much he can give through a QCD this year. What is the best response?",
           "choices": [
-            "Give him the limit you remember from training last year.",
-            "Tell him there is no limit.",
-            "Tell him QCDs are no longer allowed.",
-            "Explain that there is an annual limit that has been adjusted over time, and suggest he confirm the current figure with his advisor or current IRS guidance."
+            "Give him the limit you remember from training last year, since it rarely changes.",
+            "Tell him there is no annual limit as long as the gift goes directly to charity.",
+            "Tell him QCDs are no longer allowed, so he should give from other assets instead.",
+            "Say there is an annual limit that changes, and have him confirm it with his advisor."
           ],
           "answer": 3,
           "why": "QCD limits and rules change, so officers should not quote figures from memory and should direct donors to current guidance."
@@ -212,10 +212,10 @@
         {
           "q": "A donor wants to use a QCD to pay for two $500 gala tickets. What should you tell her?",
           "choices": [
-            "That is fine as long as she sends the custodian's check before the event.",
-            "Only half the amount can be a QCD.",
-            "QCDs generally cannot be used when the donor receives goods or services, so she should check with her advisor and consider using a QCD for a gift without benefits.",
-            "QCDs can only be used for scholarships."
+            "That is fine, as long as the custodian's check reaches you before the night of the event.",
+            "Only half the ticket amount can come from a QCD, and the rest from her.",
+            "QCDs generally cannot pay for goods or services; suggest she check with her advisor.",
+            "QCDs can only be used to fund scholarships, so the tickets must be paid for another way."
           ],
           "answer": 2,
           "why": "QCDs generally must be gifts with no goods or services received in return, such as event tickets."
@@ -223,10 +223,10 @@
         {
           "q": "Gift processing receives a $12,000 check from an IRA custodian with no donor name. What policy would most help?",
           "choices": [
-            "Encouraging donors to notify the institution when they request a QCD and to have the custodian include their name and purpose.",
-            "Returning unidentified checks to the custodian.",
-            "Recording all unidentified checks as anonymous gifts.",
-            "Refusing QCDs from custodians that do not include memos."
+            "Asking donors to tell you when they request a QCD and have custodians include their name.",
+            "Returning unidentified checks to the custodian until the donor has been confirmed in writing.",
+            "Recording all unidentified checks as anonymous gifts so nothing is delayed.",
+            "Refusing QCDs from custodians that do not include donor names and memos with their checks."
           ],
           "answer": 0,
           "why": "Proactive donor notification and custodian memos are the most reliable way to identify and acknowledge QCDs."
@@ -247,10 +247,10 @@
         {
           "q": "A principal prospect has been cultivated by the medical school, the business school and athletics, each planning separate asks this year. What should happen?",
           "choices": [
-            "Coordinate through the principal gifts team to develop a single strategy and avoid competing asks.",
-            "Let each unit ask; the donor can choose.",
-            "Have athletics ask first since its project is ready.",
-            "Remove the donor from all portfolios."
+            "Coordinate through the principal gifts team on one strategy to avoid competing asks.",
+            "Let each unit ask as planned, since the donor can choose the project she prefers.",
+            "Have athletics ask first, since its project is the furthest along this year.",
+            "Remove the donor from all portfolios until the units agree on a plan."
           ],
           "answer": 0,
           "why": "Principal prospects need a coordinated institutional strategy so they do not receive competing or confusing solicitations."
@@ -258,10 +258,10 @@
         {
           "q": "A family who has been engaged for five years announces it is selling its company. What does this most likely represent?",
           "choices": [
-            "A sign the family is no longer interested in philanthropy.",
-            "A potential liquidity event that may create the right moment for a principal gift conversation.",
-            "A reason to pause contact for two years.",
-            "An immediate reason to ask for the largest possible gift without preparation."
+            "A sign the family is no longer as interested in philanthropy after the sale.",
+            "A potential liquidity event that may open a principal gift conversation.",
+            "A reason to pause all contact for two years while the sale closes.",
+            "An immediate reason to ask for the largest possible gift before others do."
           ],
           "answer": 1,
           "why": "Liquidity events often enable principal gifts, so the team should prepare a thoughtful, timely conversation."
@@ -269,10 +269,10 @@
         {
           "q": "What best describes effective cultivation for a principal gift prospect?",
           "choices": [
-            "A standard proposal with a menu of naming opportunities, sent early.",
-            "Frequent invitations to large donor receptions.",
-            "Monthly appeal letters.",
-            "Deep engagement, such as advisory roles and conversations with the president, and co-designing the gift opportunity."
+            "A standard proposal with a menu of naming opportunities, sent early in the relationship.",
+            "Frequent invitations to large donor receptions with the president and other senior leaders.",
+            "Monthly appeal letters that keep the institution's priorities in front of the donor.",
+            "Deep engagement, like advisory roles, time with the president and co-designing the gift."
           ],
           "answer": 3,
           "why": "Principal donors typically want meaningful involvement and a role in shaping a transformational opportunity."
