@@ -18,10 +18,10 @@
     {
      "q": "Darnell, executive director of a youth arts nonprofit, inherits a $5,000 give/get policy. One board member, a recently retired tech executive, has met the give/get every year with a $5,000 check. What is the best next step?",
      "choices": [
-      "Raise the give/get to $25,000 for everyone so the retiree is pushed higher",
-      "Leave it alone, since the member is meeting the policy",
-      "Have the board chair visit the member with a specific capacity-based ask, framing the give/get as a floor",
-      "Send the member a wealth screening report so they understand their rating"
+      "Raise the give/get to $25,000 for everyone so the retiree and other capable members give more",
+      "Leave it alone, since the member meets the policy every year and asking more could offend",
+      "Have the chair visit the member with a capacity-based ask, framing the give/get as a floor",
+      "Send the member a wealth screening report so they understand what the institution expects"
      ],
      "answer": 2,
      "why": "A give/get is a floor, and a personal visit with a specific ask is how you move a capable member beyond it. Raising the figure for everyone is tempting but would push out members of modest means without addressing the real issue, which is an individualized ask."
@@ -29,10 +29,10 @@
     {
      "q": "At the Hollins Valley Land Trust, a board member's family company sponsors the annual gala at $15,000, but she has made no personal gift this year. The director wants to report 100 percent board giving. What should he do?",
      "choices": [
-      "Count the sponsorship as her gift, since it came from her family",
-      "Thank the sponsorship and ask the board chair to request a personal gift of any size before reporting participation",
-      "Remove her from the participation calculation",
-      "Report 94 percent and say nothing to her"
+      "Count the sponsorship as her gift, since it came from her family company and supports the gala",
+      "Thank her for the sponsorship and have the chair ask for a personal gift of any size first",
+      "Leave her out of the participation calculation, since her company already supports the gala",
+      "Report 94 percent board giving and say nothing to her, so the sponsorship is not put at risk"
      ],
      "answer": 1,
      "why": "Corporate sponsorship is valuable but not a personal commitment, and the chair should handle the follow-up. Counting the sponsorship is the tempting shortcut, but it makes the 100 percent claim inaccurate and would not survive a funder's questions."
@@ -40,10 +40,10 @@
     {
      "q": "Priya is planning a $3 million campaign for an independent school with a 22-member board. The head of school suggests passing out campaign pledge cards at the next board meeting. What is the strongest alternative?",
      "choices": [
-      "Mail pledge cards with a letter from the head",
-      "Ask the board to vote on a collective goal and leave individual amounts to members",
-      "Pass out pledge cards but with suggested amounts filled in",
-      "Rate each member, set a collective goal, and arrange personal visits with specific amounts, led by board peers"
+      "Mail pledge cards with a personal letter from the head so members can decide in private",
+      "Ask the board to vote on a collective goal and leave individual amounts to each member",
+      "Pass out pledge cards at the meeting, but with suggested amounts filled in for each member",
+      "Rate each member, set a collective goal, and arrange peer-led visits with specific amounts"
      ],
      "answer": 3,
      "why": "Campaign-level board gifts come from rated, personal, specific asks, ideally peer-led. A collective vote without individual asks sounds collaborative but typically produces gifts well below capacity because no one is asked for a specific amount."
@@ -65,10 +65,10 @@
     {
      "q": "Gloria, a hospital foundation board member, introduces a friend to the CEO with the promise of 'no ask, just a tour.' After the tour, the friend seems excited. The major gift officer wants to ask for $100,000 right then. What is best?",
      "choices": [
-      "Honor the promise, thank the friend, and schedule a second meeting where a conversation about giving is expected",
-      "Make the ask, since the friend is enthusiastic",
-      "Hand the friend a pledge card to consider at home",
-      "Ask Gloria to make the ask on the walk to the parking lot"
+      "Honor the promise, thank the friend, and schedule a second meeting where giving is discussed",
+      "Make the ask today, since the friend is enthusiastic and that feeling may fade by next month",
+      "Hand the friend a pledge card to consider at home, so the request feels low-pressure",
+      "Ask Gloria to make the ask on the walk to the parking lot, since the request comes from a friend"
      ],
      "answer": 0,
      "why": "Keeping the board member's promise protects her credibility and the relationship. Asking on the spot is tempting given the enthusiasm, but it breaks Gloria's word and makes her far less likely to open doors again."
@@ -76,9 +76,9 @@
     {
      "q": "After a board training at an environmental nonprofit, eight members each commit to introducing two people within 60 days. What step most determines whether those introductions happen?",
      "choices": [
-      "Sending the training slides to all members",
-      "Adding a fundraising update to the next board agenda in three months",
-      "Asking the board chair to remind everyone at the next meeting",
+      "Sending the training slides to all members so they can review the approach on their own",
+      "Adding a fundraising update to the next board agenda, three months from now",
+      "Asking the board chair to remind everyone of their commitments at the next meeting",
       "Staff contacting each member within a week to collect names and book the meetings"
      ],
      "answer": 3,
@@ -87,10 +87,10 @@
     {
      "q": "Ken, a board member at a faith-based food bank, says he will never ask anyone for money but enjoys talking about the mission. What is the best way to involve him?",
      "choices": [
-      "Tell him asking is a board duty and schedule him for a solicitation",
-      "Excuse him from fundraising entirely",
-      "Have him thank donors by phone and host small tours, and invite him to tell his story on visits staff lead",
-      "Assign him to sell event tickets"
+      "Tell him asking is a board duty and schedule him for a solicitation with staff support",
+      "Excuse him from fundraising entirely, since a reluctant asker may do more harm than good",
+      "Have him thank donors, host small tours and tell his story on visits where staff asks",
+      "Assign him to sell event tickets, since that is selling an evening rather than asking"
      ],
      "answer": 2,
      "why": "Ken can add real value on the lower rungs and by sharing his story while staff makes the ask. Excusing him entirely is the tempting easy path, but it wastes his enthusiasm and sets a precedent that board members can opt out of fundraising."
@@ -112,10 +112,10 @@
     {
      "q": "Malik, a gift officer at a university, is planning a $250,000 ask with a board member who has given $2,500 a year. The prospect is a close friend of the board member. How should roles be assigned?",
      "choices": [
-      "The board member opens and shares why they care; Malik or a peer donor at a higher level makes the ask",
-      "The board member makes the ask since they're close friends",
-      "Malik goes alone to avoid complicating the friendship",
-      "Bring the board member, the dean and the president to show seriousness"
+      "The board member opens and shares why they care; Malik or a higher-level peer makes the ask",
+      "The board member makes the ask, since a close friend's request is the hardest to turn down",
+      "Malik goes alone, so the ask does not put pressure on the friendship between the two",
+      "Bring the board member, the dean and the president together to show how serious the ask is"
      ],
      "answer": 0,
      "why": "The board member's friendship opens the door, but a $250,000 ask is more credible from someone who can speak to that level. Having the friend ask is tempting because of the relationship, but a peer giving far less often softens the amount or struggles to make the ask."
@@ -123,10 +123,10 @@
     {
      "q": "During a visit, a volunteer hears the prospect say, 'I could probably do $40,000,' after a $100,000 ask. They had agreed on the prep call to thank and come back with options. What should the gift officer do?",
      "choices": [
-      "Accept $40,000 immediately to secure the gift",
-      "Thank the donor warmly, note the interest, and offer to return with a few options, including a multiyear schedule",
-      "Repeat the $100,000 figure firmly",
-      "Ask the volunteer to make up the difference"
+      "Accept the $40,000 right away to secure the gift before the donor has second thoughts",
+      "Thank the donor warmly and offer to return with options, including a multiyear schedule",
+      "Restate the $100,000 figure firmly, since the first counteroffer is rarely the donor's limit",
+      "Ask the volunteer to make up the $60,000 difference so the full goal can still be reached"
      ],
      "answer": 1,
      "why": "Following the agreed plan keeps the door open for a larger gift structured differently. Accepting $40,000 on the spot feels like a win, but it closes the conversation at less than half the potential."
@@ -134,9 +134,9 @@
     {
      "q": "After a successful peer visit at a hospital foundation, the volunteer asks what they should do next. What is the most appropriate answer?",
      "choices": [
-      "Draft the gift agreement with the donor",
-      "Call the donor to negotiate naming terms",
-      "Wait until the donor responds to the proposal",
+      "Draft the gift agreement with the donor while the conversation is still fresh in their mind",
+      "Call the donor to negotiate naming terms, since the volunteer has the closest relationship",
+      "Wait for the donor to respond to the proposal before making any further contact",
       "Send a personal handwritten note while staff writes the contact report and the proposal"
      ],
      "answer": 3,
@@ -159,10 +159,10 @@
     {
      "q": "A children's hospital foundation is choosing a campaign chair. Candidate A is a well-known former mayor who has given $10,000 total. Candidate B gave $1.5 million and is willing to make calls but is less publicly known. What is the best approach?",
      "choices": [
-      "Choose the mayor for visibility",
-      "Choose Candidate B as chair and invite the mayor to serve as honorary chair",
-      "Make them co-chairs with equal responsibilities",
-      "Delay choosing until the public phase"
+      "Choose the mayor as chair for visibility, and ask Candidate B to lead the major gift calls",
+      "Choose Candidate B as campaign chair and invite the mayor to serve as honorary chair",
+      "Make them co-chairs with equal responsibilities so each one's strengths are fully used",
+      "Delay choosing a chair until the public phase, when visibility will matter most"
      ],
      "answer": 1,
      "why": "The chair must be able to ask for leadership gifts credibly, which requires a significant personal gift and willingness to ask; the mayor can add visibility in an honorary role. Equal co-chairs sounds diplomatic, but it gives the asking role to someone whose giving undercuts it."
@@ -170,10 +170,10 @@
     {
      "q": "Fiona, advancement director at an arts center, notices that cabinet meetings have become 90-minute staff presentations, and members rarely act between meetings. What change will most improve results?",
      "choices": [
-      "Restructure meetings around each member reporting on assigned prospects, with a recap of commitments afterward",
-      "Add a guest speaker to each meeting to keep members inspired",
-      "Reduce meetings to twice a year",
-      "Add more members to the cabinet"
+      "Build meetings around members reporting on assigned prospects, then recap commitments",
+      "Add a guest speaker to each meeting to keep members inspired and energized about the campaign",
+      "Reduce meetings to twice a year so members have more time to make calls on their own",
+      "Add more members to the cabinet so the workload is spread across a larger group"
      ],
      "answer": 0,
      "why": "Prospect reporting builds accountability and turns meetings into action. A guest speaker may lift energy, but it adds to the presentation problem rather than creating any reason to make calls between meetings."
@@ -181,10 +181,10 @@
     {
      "q": "Carlos is recruiting cabinet members for a university campaign. One prospective member says he will decide on his own gift 'later in the campaign.' What should Carlos do?",
      "choices": [
-      "Recruit him now and revisit the gift later",
-      "Recruit him but keep him off solicitation teams",
-      "Tell him he cannot be involved in the campaign at all",
-      "Secure his commitment first, or invite him into a role that does not involve asking others until he has given"
+      "Recruit him now and revisit the gift later, since his name will help attract other members",
+      "Recruit him as a full member but keep him off solicitation teams for the whole campaign",
+      "Tell him he cannot be involved in the campaign at all until his gift is fully paid",
+      "Secure his gift commitment first, or offer a role that does not involve asking others"
      ],
      "answer": 3,
      "why": "Cabinet members ask others to give, which is far more credible after they have committed. Recruiting him now is tempting to fill the roster, but it weakens every ask he joins and sets a precedent for the whole cabinet."
@@ -206,10 +206,10 @@
     {
      "q": "Nadia, development director at a community health center, learns that a board member has told two major donors the new CEO is 'in over her head.' What should Nadia do first?",
      "choices": [
-      "Call the board member and ask her to stop",
-      "Email the full board about the problem",
-      "Brief the CEO and the board chair with specific facts so the chair can address it directly",
-      "Call both donors to defend the CEO"
+      "Call the board member herself and ask her to stop discussing the CEO with donors",
+      "Email the full board about the problem so every member knows what is being said",
+      "Brief the CEO and the board chair with specific facts so the chair can address it",
+      "Call both donors right away to defend the CEO and correct the impression they were given"
      ],
      "answer": 2,
      "why": "This is a governance issue that the chair must handle, and staff's role is to supply the facts. Calling the board member directly feels efficient, but it puts staff in the position of managing their own bosses and often escalates the conflict."
@@ -218,9 +218,9 @@
      "q": "A university foundation board member has missed four straight meetings and not renewed his annual gift. The development officer wants to send him a reminder of board expectations. What is the better approach?",
      "choices": [
       "Have the board chair reach out personally to check in and ask what is going on",
-      "Send the reminder with a copy of the bylaws",
-      "Remove him from the board at the next meeting",
-      "Wait until his term ends next year"
+      "Send the reminder with a copy of the bylaws so expectations are clear and on record",
+      "Recommend removing him from the board at the next meeting under the attendance policy",
+      "Wait until his term ends next year and quietly decline to renominate him"
      ],
      "answer": 0,
      "why": "A personal check-in from the chair can uncover the real cause and preserve the relationship. A formal reminder seems efficient, but it can feel cold and damaging if the member is going through something difficult."
@@ -228,10 +228,10 @@
     {
      "q": "An arts nonprofit board member says she supports the mission but is terrified of fundraising and feels guilty every time the topic comes up. She attends meetings and gives $1,000 a year. What is the best response?",
      "choices": [
-      "Ask her to step down since fundraising is required",
-      "Exempt her from all fundraising expectations",
-      "Pair her with a confident board member for her first solicitation next week",
-      "Invite her to start with thanking donors and hosting tours, and revisit her comfort level in her annual self-assessment"
+      "Ask her to step down, since fundraising is a core duty every board member has to share",
+      "Exempt her from all fundraising expectations so her guilt does not affect her service",
+      "Pair her with a confident board member for her first solicitation next week to build her confidence",
+      "Start her on thank-you calls and tours, and revisit her comfort in her annual self-assessment"
      ],
      "answer": 3,
      "why": "Starting on lower rungs builds comfort and keeps a committed member engaged. Rushing her into a solicitation seems like it would build confidence, but forcing a frightened volunteer into an ask often leads to a poor donor experience and a disengaged member."
@@ -253,10 +253,10 @@
     {
      "q": "Owen is the executive director of a small watershed nonprofit with no development staff. He wants to grow individual giving but spends his days on programs and grants. What is the most effective first step?",
      "choices": [
-      "Hire a fundraising consultant to write a plan",
-      "Add a second gala to the calendar",
-      "Block four fixed hours a week for donor work and choose a top 50 to manage personally",
-      "Buy a new donor database"
+      "Hire a fundraising consultant to write a development plan before changing anything else",
+      "Add a second gala to the calendar to bring in new donors without daily staff effort",
+      "Block four hours a week for donor work and choose a top 50 donors to manage personally",
+      "Buy a new donor database so prospects can be tracked before outreach begins"
      ],
      "answer": 2,
      "why": "Protected time and a focused portfolio create consistent donor contact, which drives growth. A second gala is tempting because events feel productive, but it consumes staff time and typically raises less per hour than visits."
@@ -264,10 +264,10 @@
     {
      "q": "At a board meeting, executive director Lena asks the board to 'help more with fundraising this year.' Little happens. What would have been more effective?",
      "choices": [
-      "Asking each member to make three specific thank-you calls by Friday, with names and talking points emailed the next day",
-      "Asking the board to set its own fundraising goals",
-      "Sending a fundraising article to the board",
-      "Sharing a chart of the fundraising gap"
+      "Asking each member to make three thank-you calls by Friday, with names and talking points",
+      "Asking the board to set its own fundraising goals so members feel ownership of the plan",
+      "Sending a fundraising article to the board to explain why board involvement matters",
+      "Sharing a chart of the fundraising gap so members see exactly how much needs to be raised"
      ],
      "answer": 0,
      "why": "Specific tasks with names and deadlines lead to action. Asking the board to set its own goals sounds empowering but usually produces vague commitments that are not followed up."
@@ -275,10 +275,10 @@
     {
      "q": "An ED at a small faith-based nonprofit asks a board member to join her at a visit with a $1,000-a-year donor she plans to ask for $5,000. The board member is nervous. What should the ED say?",
      "choices": [
-      "'You'll need to make the ask since you know her best'",
-      "'Just come and listen; you don't need to say anything'",
-      "'Maybe I'll go alone this time'",
-      "'All I need from you is two minutes on why you serve; I'll handle the ask'"
+      "'You'll need to make the ask, since you know her best and she will find it hard to say no'",
+      "'Just come along and listen; you don't need to say anything during the visit at all'",
+      "'Maybe I'll go alone this time, and you can join me on a visit later in the year'",
+      "'All I need is two minutes from you on why you serve on the board; I'll handle the ask'"
      ],
      "answer": 3,
      "why": "A clear, limited role builds confidence and uses the board member's most credible asset, their personal story. Telling him to just listen seems reassuring, but it wastes the peer voice that makes his presence valuable."

@@ -18,10 +18,10 @@
     {
      "q": "Priya Raman at Westbrook Children's Hospital finds a foundation with $200 million in assets. Its website lists \"health\" as a priority. Its 990-PF shows nearly all grants went to medical research at two universities, averaging $400,000. Priya needs $50,000 for a pediatric patient family support program. What should she do?",
      "choices": [
-      "Submit a $50,000 proposal because health is a stated priority and the foundation is large",
-      "Ask for $400,000 to match the foundation's average grant size and expand the program",
-      "Score it as a poor fit for this project and focus on funders whose grants match family support programs",
-      "Send the proposal to every trustee listed on the 990-PF to raise visibility"
+      "Submit a $50,000 proposal, since health is a stated priority and a large foundation can easily fund it",
+      "Ask for $400,000 to match the foundation's average grant and expand the program to that scale",
+      "Score it as a poor fit for this project and focus on funders that support family programs",
+      "Send the proposal to every trustee on the 990-PF so the board sees it, not just the staff"
      ],
      "answer": 2,
      "why": "The grants list shows the foundation funds university medical research, not hospital family support, so it is a low-fit prospect for this project. Submitting because \"health\" appears on the website is tempting, but guidelines are broad and the 990-PF shows what the foundation actually does. Inflating the ask or bypassing staff would not fix the mismatch."
@@ -29,10 +29,10 @@
     {
      "q": "Marcus Bell is preparing a request to the Tidewater Fund for a youth environmental program. The 990-PF shows 22 grants last year ranging from $10,000 to $60,000, with a median of $25,000. His program director wants to ask for $150,000. What is the best recommendation?",
      "choices": [
-      "Ask for $150,000 since the worst they can do is say no",
-      "Ask for about $40,000 to $50,000, within their range, and plan to build toward renewal",
-      "Ask for $10,000 to guarantee approval",
-      "Skip Tidewater because none of its grants are large enough"
+      "Ask for $150,000, since the worst they can do is say no and a bold ask signals ambition",
+      "Ask for about $40,000 to $50,000, within their range, and build toward renewal",
+      "Ask for $10,000, the low end of their range, so approval is nearly guaranteed this year",
+      "Skip Tidewater, because none of its grants come close to the size this program needs"
      ],
      "answer": 1,
      "why": "An ask in the upper part of the demonstrated range is credible and leaves room to grow through renewal. Asking for $150,000 seems harmless, but an ask far outside the funder's pattern signals poor research and often leads to a decline. The lowest grant on the list undersells the project, and dismissing the funder ignores a good fit."
@@ -40,10 +40,10 @@
     {
      "q": "Elena Vasquez, a foundation relations officer at an independent school, finds a perfect-fit family foundation whose guidelines say \"we do not accept unsolicited proposals.\" A school parent mentions she knows one of the trustees. What is the best next step?",
      "choices": [
-      "Submit a proposal anyway since the fit is strong",
-      "Remove the foundation from consideration permanently",
-      "Email the trustee directly with a full proposal attached",
-      "Ask the parent whether she would be willing to mention the school to the trustee and learn if an introduction or conversation is possible"
+      "Submit a proposal anyway, since a fit this strong may persuade staff to make an exception",
+      "Remove the foundation from the list, since a closed foundation will not consider new requests",
+      "Email the trustee directly with the full proposal attached so it reaches a decision-maker",
+      "Ask the parent whether she would mention the school to the trustee and explore an introduction"
      ],
      "answer": 3,
      "why": "A closed foundation usually means it; a respectful relationship path through someone who knows a trustee is the appropriate way to open a door. Submitting anyway is tempting because of the strong fit, but it ignores the funder's stated process and usually wastes the chance. Cold emailing a trustee with a proposal skips the relationship, and dropping the prospect entirely ignores a legitimate path."
@@ -65,10 +65,10 @@
     {
      "q": "Kendra Lowe has a twenty minute call with a program officer at a regional health foundation. She has a ten-slide overview of her hospital's history and a new diabetes education program. How should she structure the call?",
      "choices": [
-      "Walk through all ten slides so the officer has full context before any questions",
-      "Briefly describe the problem and project, then spend most of the time asking about the foundation's goals and fit",
-      "Ask for the largest grant the foundation has ever made",
-      "Skip the project description and only ask about deadlines"
+      "Walk through all ten slides so the officer has full context before any questions are asked",
+      "Describe the problem and project briefly, then spend most of the time on the funder's goals",
+      "Ask what the largest grant the foundation has made was, so the request can be sized to match",
+      "Skip the project description and ask only about deadlines and the application format"
      ],
      "answer": 1,
      "why": "A short framing followed by questions lets Kendra learn the funder's priorities, grant range and concerns, which shapes a stronger LOI. Walking through the full deck feels thorough, but it turns the call into a pitch and leaves no time to learn. Asking only about deadlines or the largest grant misses the substance."
@@ -76,10 +76,10 @@
     {
      "q": "Tomas Herrera drafts a letter of inquiry for his university's first-generation student mentoring program. The amount requested appears in the final paragraph, after two pages on the university's history and rankings. What is the most important revision?",
      "choices": [
-      "Add more rankings to strengthen credibility",
-      "Lengthen the letter to five pages to include the full evaluation plan",
-      "Move the request, amount, time period and connection to the funder's priority into the opening paragraph",
-      "Remove the amount entirely so the funder can decide"
+      "Add more rankings and awards early on so the funder sees the university's credibility first",
+      "Expand the letter to five pages so the full evaluation plan and budget can be included",
+      "Move the request, amount, timeline and link to the funder's priority into the opening paragraph",
+      "Remove the amount so the funder can decide on a grant size after reading about the program"
      ],
      "answer": 2,
      "why": "Program officers decide how closely to read based on the opening, so the ask and the link to their priority belong in the first paragraph. Adding credibility material feels persuasive, but it delays the point and history is not what the funder is evaluating. A longer letter defeats the LOI's purpose, and leaving out the amount makes the request vague."
@@ -87,10 +87,10 @@
     {
      "q": "After a call, a program officer tells Asha Patel that her community food bank's request does not fit the foundation's new strategy. Asha's board chair knows a foundation trustee and offers to call him to push the proposal through. What should Asha do?",
      "choices": [
-      "Thank the officer, ask what might make the food bank a stronger candidate later, and decline the chair's offer to go around staff",
-      "Accept the chair's offer since trustees make the final decisions",
-      "Submit the full proposal anyway to get it on record",
-      "Remove the foundation from the database and never contact it again"
+      "Thank the officer, ask how the food bank could fit better later, and decline the chair's offer",
+      "Accept the chair's offer, since trustees make the final decisions and the officer may be overruled",
+      "Submit the full proposal anyway so the request is on record when the board meets next",
+      "Remove the foundation from the database, since its new strategy will exclude the food bank for good"
      ],
      "answer": 0,
      "why": "Respecting the program officer's judgment and asking for future guidance protects a long-term relationship with the staff who manage every request. The chair's offer is tempting because trustees do vote, but going around staff after a clear no damages trust and rarely succeeds. Submitting anyway ignores the feedback, and cutting off the funder discards useful advice."
@@ -112,10 +112,10 @@
     {
      "q": "Nadia Brooks drafts a proposal for her community college's tutoring center. Her objective reads: \"Serve 400 students with tutoring in the first year.\" A reviewer would most likely see what weakness?",
      "choices": [
-      "It is an output, not an outcome, and has no measure of change such as course pass rates against a baseline",
-      "The number 400 is too large for a tutoring center",
-      "Objectives should never include numbers",
-      "It should be written in the past tense"
+      "It is an output, not an outcome; it lacks a measured change such as pass rates from a baseline",
+      "The number 400 is too large for one tutoring center to serve well in its first year of operation",
+      "It includes a specific number, which reviewers see as a promise the college may not be able to keep",
+      "It is written in the future tense, while reviewers expect objectives stated as completed results"
      ],
      "answer": 0,
      "why": "Serving 400 students counts activity; funders want to know what changes, such as pass rates rising from a stated baseline by a date. Some might think the number is the problem, but the scale is fine; the issue is the missing outcome. Removing numbers or changing tense would make the objective weaker."
@@ -123,10 +123,10 @@
     {
      "q": "Owen Castillo's budget requests $30,000 for \"program staff\" with no other detail. His narrative never mentions staffing. What should he add?",
      "choices": [
-      "A note that staffing costs are confidential",
-      "A higher figure to cover unexpected costs",
-      "A line removing staff from the request entirely",
-      "The role, share of time, salary basis and benefits, and how the grant portion relates to the total cost"
+      "A note that staff salaries are confidential and available to the program officer on request",
+      "A higher figure with a contingency built in to cover unexpected hiring or turnover costs",
+      "A revised request that drops staff costs and asks only for supplies and direct program expenses",
+      "The role, share of time, salary and benefits, and how the grant portion relates to total cost"
      ],
      "answer": 3,
      "why": "A budget narrative should let a reviewer see exactly how each figure was built and why it is reasonable. Padding the figure might feel prudent, but unexplained round numbers erode trust and are often questioned or cut. Claiming confidentiality or removing staff avoids the problem rather than solving it."
@@ -134,10 +134,10 @@
     {
      "q": "Lucia Fernandes is writing the need statement for an arts nonprofit's after-school program. Her draft begins: \"Our organization has faced a budget shortfall for three years and needs support to keep our teaching artists.\" What is the best revision?",
      "choices": [
-      "Add the exact size of the shortfall to make it more urgent",
-      "Reframe the need around the young people served, using local data on access to arts education and the gap the program fills",
-      "Move the shortfall to the closing paragraph",
-      "Cite the organization's founding date to establish credibility"
+      "Add the exact size of the shortfall and the number of teaching artists at risk to show urgency",
+      "Reframe the need around the young people served, with local data on their access to arts education",
+      "Keep the shortfall but move it to the closing paragraph, after the program's activities and results",
+      "Open with the organization's founding date and track record to establish credibility first"
      ],
      "answer": 1,
      "why": "Funders invest in solving a community problem, so the need should describe the young people and the access gap, supported by local evidence. Quantifying the shortfall seems persuasive, but it keeps the focus on the institution's needs rather than the people served. Moving the line or adding history does not fix the framing."
@@ -159,21 +159,21 @@
     {
      "q": "Ben Takahashi, a grants officer at a university, finds a family foundation whose trustees are a married couple and their son. The couple are also in a major gift officer's portfolio for a $1 million estate gift conversation. Ben has a strong fit for a $40,000 lab equipment grant. What should he do first?",
      "choices": [
-      "Submit the $40,000 proposal immediately since grants are his responsibility",
-      "Wait until the estate gift closes before ever approaching the foundation",
-      "Talk with the major gift officer to agree on strategy and who leads before any request goes to the family",
-      "Send the proposal to the son, since he is not in the gift officer's portfolio"
+      "Submit the $40,000 proposal right away, since foundation grants are his responsibility",
+      "Wait until the estate gift closes before approaching the foundation, so asks never overlap",
+      "Talk with the major gift officer to agree on strategy and who leads before any request goes out",
+      "Send the proposal to the son, since he is not in the gift officer's portfolio for the estate gift"
      ],
      "answer": 2,
-     "why": "The foundation and the individuals are the same relationship, so a coordinated strategy and a single lead prevent competing asks. Submitting immediately is tempting because it is a good fit, but it could disrupt a much larger conversation. Waiting indefinitely or approaching the son separately avoids coordination rather than achieving it."
+     "why": "The foundation and the individuals are the same relationship, so a coordinated strategy and a single lead prevent competing asks. Submitting right away is tempting because it is a good fit, but it could disrupt a much larger conversation. Waiting indefinitely or approaching the son separately avoids coordination rather than achieving it."
     },
     {
      "q": "Imani Grant at a human services agency is preparing to approach a family foundation with no staff, no website and no published guidelines. A board member knows the founder. What approach is most likely to succeed?",
      "choices": [
-      "Have the board member open a conversation, learn what the family cares about and how it prefers to receive requests",
-      "Mail a full 20-page proposal to the address on the 990-PF",
-      "Apply through the foundation's online portal",
-      "Send the same LOI used for staffed foundations"
+      "Have the board member open a conversation and learn what the family cares about and how it decides",
+      "Mail a complete 20-page proposal to the address on the 990-PF so the family has every detail",
+      "Apply through the foundation's online portal, which most family foundations now use for requests",
+      "Send the same LOI used for staffed foundations, since a strong letter works for any funder"
      ],
      "answer": 0,
      "why": "Unstaffed family foundations decide through relationships, so a personal introduction and listening first are the best path. A full proposal mailed cold feels professional, but it ignores how the family actually decides and may go unread. There is no portal, and a generic LOI misses the personal connection."
@@ -181,10 +181,10 @@
     {
      "q": "The Okonkwo Family Foundation wants to pay for a table at Riverside Hospital's gala and count it toward the founder's personal pledge. What should the gift officer, Hannah Lee, recommend?",
      "choices": [
-      "Accept it, since the money comes from the same family",
-      "Accept the table purchase but not the pledge payment",
-      "Accept the pledge payment but tell the family not to mention it",
-      "Explain that the foundation should not pay for gala benefits or the personal pledge, and suggest the family pay those personally while the foundation makes a separate grant"
+      "Accept the payment as proposed, since the foundation and the founder's pledge come from the same family",
+      "Accept the foundation's table purchase, but ask the founder to pay the pledge from personal funds",
+      "Accept the pledge payment from the foundation, but ask the family to keep the arrangement private",
+      "Have the family pay the table and pledge personally, with any foundation support as a separate grant"
      ],
      "answer": 3,
      "why": "Private foundation grants paying for personal benefits or satisfying a family member's personal pledge raise self-dealing concerns under private foundation rules, so personal costs should be paid personally. Accepting because it is the same family is tempting, but the foundation and the individuals are legally distinct. Partial acceptance or silence still leaves the problem unresolved."
@@ -206,10 +206,10 @@
     {
      "q": "Rafael Ortiz, events manager at a regional arts center, agrees to a $20,000 gala sponsorship from a car dealership. The dealership asks that the program say \"Visit Summit Motors this weekend for zero percent financing.\" What should Rafael do?",
      "choices": [
-      "Agree, since sponsors can say whatever they like in exchange for payment",
-      "Offer acknowledgment with the dealership's name, logo and a neutral description, and check any advertising language with the finance office",
-      "Refuse the sponsorship entirely",
-      "Agree but record the payment as a gift from the owner"
+      "Agree to the wording, since sponsors can choose their own message in exchange for their payment",
+      "Offer name, logo and a neutral description, and check any advertising language with finance",
+      "Decline the sponsorship entirely, since any business message makes the whole payment taxable",
+      "Agree to the wording but record the payment as a personal gift from the dealership's owner"
      ],
      "answer": 1,
      "why": "Name, logo and neutral descriptions keep a sponsorship within acknowledgment; calls to action and pricing can make it advertising income, which may be taxable. Agreeing because the sponsor paid is tempting, but it creates a tax issue for the nonprofit. Refusing outright loses a reasonable partnership, and recording it as a personal gift misrepresents it."
@@ -217,10 +217,10 @@
     {
      "q": "Mei Lin at a university finds that 85 alumni who work for a company with a one-to-one matching gift program gave last year, but only 20 submitted match requests. What is the best action?",
      "choices": [
-      "Contact the company's CEO to ask for a lump-sum gift instead",
-      "Assume the other donors chose not to request matches",
-      "Submit match requests on behalf of the donors without asking them",
-      "Email the other 65 donors with a short note explaining the match and a direct link to the company's portal"
+      "Contact the company's CEO to ask for a single lump-sum gift in place of the individual matches",
+      "Assume the other 65 donors chose not to request matches and leave the decision to them",
+      "Submit match requests for the 65 donors directly, using the gift records already on file",
+      "Email the 65 donors a short note on the match with a direct link to the company's portal"
      ],
      "answer": 3,
      "why": "Most donors simply forget or do not know about matching programs, so a direct, easy prompt typically recovers a large share. Assuming donors chose not to request matches is tempting, but data across many institutions show most unclaimed matches are oversights. Submitting without consent is improper, and a CEO ask does not address the matches."
@@ -228,10 +228,10 @@
     {
      "q": "Dr. Ana Pereira, a hospital's corporate relations lead, learns that the cardiology department, the gala committee and the nursing school have each separately approached the same medical device company this year. What should she do?",
      "choices": [
-      "Create one account plan for the company with a single relationship lead coordinating all requests",
-      "Let each department continue, since more asks mean more chances",
-      "Tell all departments to stop contacting the company permanently",
-      "Ask the company to decide which department it prefers"
+      "Create one account plan for the company with a single lead coordinating all requests",
+      "Let each department continue on its own, since more asks mean more chances of a yes",
+      "Tell all departments to stop contacting the company permanently to protect the relationship",
+      "Ask the company to tell the hospital which department it prefers to work with this year"
      ],
      "answer": 0,
      "why": "A single coordinated plan lets the company see one coherent partnership and helps the hospital sequence asks to different budgets. Letting everyone continue seems to maximize chances, but uncoordinated asks confuse and frustrate corporate partners. Shutting down contact or pushing the choice onto the company abandons strategy."
@@ -253,10 +253,10 @@
     {
      "q": "Jasmine Kaur's youth employment program is funded by a foundation grant that promised 100 job placements. By month eight, placements are at 45 and the program is unlikely to reach 100. The final report is due in four months. What should she do?",
      "choices": [
-      "Wait for the final report and explain the shortfall then",
-      "Change the measure in the final report to number of workshops held, which exceeded its target",
-      "Contact the program officer now, explain the shortfall and its cause, and describe the adjustments being made",
-      "Ask the foundation for additional funds to hire more staff without mentioning the shortfall"
+      "Wait for the final report and explain the shortfall then, since placements may still pick up",
+      "Report workshops held in the final report instead, since that measure exceeded its target",
+      "Contact the program officer now to explain the shortfall, its cause and the adjustments planned",
+      "Ask the foundation for more funds to hire staff, without raising the shortfall in the request"
      ],
      "answer": 2,
      "why": "Early, candid communication preserves trust and gives the funder a chance to help or adjust expectations. Waiting for the final report is tempting because the outcome may improve, but a surprise at the end damages credibility far more than a timely heads-up. Swapping measures or hiding the issue in a new request is misleading."
@@ -264,10 +264,10 @@
     {
      "q": "Daniel Moreau, a grants manager at a museum, realizes the education program will underspend its supplies line by $4,000 but overspend staffing by $3,500. The grant agreement requires approval for budget changes over 10%. What should he do?",
      "choices": [
-      "Request written approval from the funder to reallocate the funds before making the change",
-      "Move the money and explain in the final report",
-      "Return the $4,000 and cover the staffing overrun from general funds without telling the funder",
-      "Spend the supplies money on unrelated items so the line balances"
+      "Ask the funder for written approval to reallocate the funds before making the change",
+      "Move the money now and explain the change in the final report, since the shift is small",
+      "Return the $4,000 and quietly cover the staffing overrun from general operating funds",
+      "Spend the leftover supplies money on unrelated items so each line balances at the end"
      ],
      "answer": 0,
      "why": "Most grant agreements require prior written approval for significant budget modifications, and asking first protects the relationship and compliance. Moving the money and explaining later is tempting because it seems minor, but it breaches the agreement's terms. Spending on unrelated items misuses restricted funds, and silently absorbing the overrun misses a simple approved fix."
@@ -275,13 +275,13 @@
     {
      "q": "Theo Bannerman's final grant report shows his clinic exceeded its patient target. He wants to request a renewal at double the original amount. What is the best first step?",
      "choices": [
-      "Submit the doubled request immediately while the results are fresh",
-      "Wait a full year before mentioning renewal",
-      "Request the same amount to avoid seeming greedy",
-      "Ask the program officer whether a renewal would be welcome and what the board would want to see in it"
+      "Submit the doubled request right away, while the strong results are still fresh to the funder",
+      "Wait a full year before mentioning renewal so the foundation does not feel pressured",
+      "Request the same amount again so the clinic does not seem greedy after one good year",
+      "Ask the program officer whether a renewal is welcome and what the board would want to see"
      ],
      "answer": 3,
-     "why": "A conversation reveals renewal rules, limits on consecutive funding and board priorities before Theo invests in a proposal. Submitting immediately is tempting because results are strong, but he may run into a funding cap or priority shift he could have learned about. Waiting a year or reflexively asking for the same amount ignores what the funder actually wants."
+     "why": "A conversation reveals renewal rules, limits on consecutive funding and board priorities before Theo invests in a proposal. Submitting right away is tempting because results are strong, but he may run into a funding cap or priority shift he could have learned about. Waiting a year or reflexively asking for the same amount ignores what the funder actually wants."
     }
    ]
   }

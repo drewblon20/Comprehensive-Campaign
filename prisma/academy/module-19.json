@@ -18,10 +18,10 @@
     {
      "q": "Hiro Matsuda, a gift processor at a university, receives a gift of 300 shares of publicly traded stock from an alumna. His draft receipt reads: \"Thank you for your gift of $45,600.\" What should he change?",
      "choices": [
-      "Nothing, because the value is accurate as of the date received",
-      "Remove the receipt entirely since stock gifts do not need acknowledgment",
-      "Increase the value to reflect the stock's highest price that week",
-      "Describe the property, such as 300 shares of the named stock and the date received, and include the goods and services statement, without stating a value"
+      "Nothing, because $45,600 was the stock's accurate market value on the date the shares arrived",
+      "Skip the receipt, since stock gifts are already documented by the brokerage's transfer statement",
+      "Revise the value to the stock's average price that week, which better reflects its fair value",
+      "Describe the 300 shares and date received, add the goods and services statement, and omit a value"
      ],
      "answer": 3,
      "why": "For noncash gifts the acknowledgment describes the property; valuation is the donor's responsibility, even though the institution records a value internally for crediting. Stating the value feels helpful because it is accurate, but it is not the charity's role on the receipt. Omitting the acknowledgment or changing the value are both wrong."
@@ -29,10 +29,10 @@
     {
      "q": "Felicity Osei is drafting the gala invitation for a museum. Tickets cost $300 and include a dinner with an estimated fair market value of $110. What must the communications include?",
      "choices": [
-      "A statement that the full $300 is tax deductible",
-      "A statement that the deductible amount is limited to the excess over the $110 estimated value of goods and services, so about $190",
-      "No disclosure, since a dinner is not considered a benefit",
-      "A disclosure only for donors who give more than $1,000"
+      "A statement that the full $300 is tax deductible, since the ticket supports the museum's mission",
+      "A statement that only the amount above the $110 value, about $190, is deductible",
+      "No disclosure, since a dinner at a charity event is not considered a benefit to the guest",
+      "A disclosure only for guests whose total payment is more than $1,000, as with larger gifts"
      ],
      "answer": 1,
      "why": "Payments over $75 that are partly gifts require a quid pro quo disclosure with a good-faith estimate of benefits. Stating the full amount is deductible is tempting because it sounds generous, but it misstates the donor's deduction. A dinner is a benefit, and the threshold is $75, not $1,000."
@@ -40,10 +40,10 @@
     {
      "q": "A $10,000 grant arrives at an environmental nonprofit from a donor-advised fund sponsor, recommended by Grace and Henry Liu. Development associate Pedro Silva wants to send the Lius a tax receipt and two gala tickets as thanks. What should he do?",
      "choices": [
-      "Send the tax acknowledgment to the DAF sponsor, send the Lius a personal thank you that is not a tax receipt, and not provide gala tickets in return",
-      "Send the tax receipt to the Lius, since they recommended the grant",
-      "Send the Lius the receipt and the tickets",
-      "Send no acknowledgment, since DAF grants are anonymous"
+      "Receipt the DAF sponsor, thank the Lius personally without a tax receipt, and skip the tickets",
+      "Send the tax receipt to the Lius, since they recommended the grant and decided where it went",
+      "Send the Lius the receipt and two gala tickets, since recognizing donors at that level is standard",
+      "Send no acknowledgment to anyone, since DAF grants are treated as anonymous by the sponsor"
      ],
      "answer": 0,
      "why": "The DAF sponsor is the legal donor, so the sponsor receives the acknowledgment, and DAF grants cannot be used to buy benefits such as tickets. Receipting the Lius is tempting because they are the people who chose to give, but they already received their deduction when they contributed to the fund. A warm personal thank you still matters."
@@ -65,10 +65,10 @@
     {
      "q": "Nathaniel Ross, a stewardship officer at a college, sends all 300 endowed fund donors the same general annual report with institution-wide figures. Several donors call asking about their own funds. What is the best improvement?",
      "choices": [
-      "Send a personalized report for each fund showing its financial activity, the distribution and who it supported",
-      "Make the general report longer with more institution-wide figures",
-      "Send personalized reports only to donors who complain",
-      "Stop sending reports to avoid confusion"
+      "Send each donor a report on their own fund's activity, distribution and who it supported",
+      "Expand the general report with more institution-wide figures so it answers more questions",
+      "Send fund-level reports only to donors who call, since most seem content with the general report",
+      "Stop sending annual reports for a year to avoid further confusion while the process is fixed"
      ],
      "answer": 0,
      "why": "Endowment donors want to know what their specific fund did, so a fund-level report with financials and recipients is the standard. Expanding the general report is tempting because it is efficient, but it still does not answer each donor's question about their own fund. Reporting only to those who complain, or not at all, damages trust."
@@ -76,10 +76,10 @@
     {
      "q": "Valerie Chen's hospital endowment fund, created with $500,000 two years ago, is now valued at $470,000 after a market decline. Her team debates whether to mention this in the donor's annual report. What should they do?",
      "choices": [
-      "Leave the market value out and focus on the stories",
-      "Report the value only if the donor asks",
-      "Report the value plainly, explain the spending policy and how the institution handles funds below their original value, and show the impact the fund supported",
-      "Delay the report until markets recover"
+      "Leave the market value out and focus the report on the patient stories the fund made possible",
+      "Report the value only if the donor asks, since short-term market swings are expected",
+      "Report the value plainly, explain the spending policy for underwater funds, and show the impact",
+      "Delay the report until markets recover so the donor sees the fund back above $500,000"
      ],
      "answer": 2,
      "why": "Plain, timely disclosure with context about the spending policy maintains trust and keeps the donor informed. Omitting the value is tempting because it avoids an uncomfortable conversation, but donors who discover it later feel misled. Waiting for questions or delaying the report creates the same risk."
@@ -87,10 +87,10 @@
     {
      "q": "Jordan Ellis, at an independent school, wants to include a scholarship recipient's name, photo, grades and family financial details in an endowment report to the fund's donor. What should Jordan do first?",
      "choices": [
-      "Include everything, since the donor funded the scholarship",
-      "Remove the photo but keep the grades and financial details",
-      "Use a made-up student story instead",
-      "Confirm what information may be shared under the school's privacy policies and get permission from the student's family, sharing only what is allowed"
+      "Include everything, since the donor funded the scholarship and has a right to know the recipient",
+      "Remove the photo for privacy, but keep the grades and financial details that show the need",
+      "Use a composite student story instead, so no single recipient's details are disclosed",
+      "Confirm what the school's privacy policies allow and get the family's permission before sharing"
      ],
      "answer": 3,
      "why": "Student information is subject to privacy rules and family consent, so stewardship staff must confirm what can be shared. Including everything is tempting because the donor feels connected to the recipient, but funding a scholarship does not grant access to private records. Partial removal may still expose private data, and invented stories are dishonest."
@@ -112,10 +112,10 @@
     {
      "q": "Rachel Feld, a gift officer at a university, is close to a $2 million gift. The donor wants to name a new lecture hall whose policy minimum is $3 million. The donor insists, and the dean is eager. What should Rachel do?",
      "choices": [
-      "Agree to the naming to close the gift quickly",
-      "Explain the policy, explore an appropriately priced naming opportunity or a path to reach the minimum, and route any exception through the approval process",
-      "Offer the naming without telling the approval committee",
-      "Decline the gift entirely"
+      "Agree to the naming to close the gift, since the dean supports it and $2 million is significant",
+      "Explain the policy, offer alternatives, and route any exception through approval",
+      "Offer the naming informally and let the approval committee learn of it after the gift closes",
+      "Decline the gift, since accepting less than the minimum would undermine the naming policy"
      ],
      "answer": 1,
      "why": "Naming policies protect consistency and fairness, so Rachel should offer alternatives or seek a formal exception through the proper process. Agreeing quickly is tempting given the dean's enthusiasm, but discounting below policy creates precedents other donors will cite. Hiding the deal or declining the gift are poor choices."
@@ -123,10 +123,10 @@
     {
      "q": "A human services agency is drafting a naming gift agreement for its new family resource center. Which provision is most important to add that is often overlooked?",
      "choices": [
-      "A requirement that the donor attend the opening",
-      "A promise that the name will remain in perpetuity under all circumstances",
-      "A list of the donor's other charitable commitments",
-      "Conditions under which the name may be removed or moved, such as an unfulfilled pledge, replacement of the building or reputational harm"
+      "A requirement that the donor attend the opening and take part in the dedication ceremony",
+      "A promise that the name will remain in perpetuity under all circumstances, to reassure the donor",
+      "A list of the donor's other charitable commitments, to confirm the pledge can be fulfilled",
+      "Terms for removing the name, such as an unpaid pledge, a new building or reputational harm"
      ],
      "answer": 3,
      "why": "Removal and replacement conditions prevent painful disputes years later, and policy-aligned language protects both parties. A perpetual promise is tempting because donors like permanence, but unconditional language can trap the institution when buildings change or circumstances arise. Attendance requirements and lists of other commitments are not essential terms."
@@ -134,10 +134,10 @@
     {
      "q": "Mateo Ruiz prints an honor roll for his performing arts center. Three donors who asked to be anonymous appear by name, and a widow is listed with her late husband in a way she had asked to change. What process change would best prevent this?",
      "choices": [
-      "Record and check every donor's listing preference in the database and proofread the honor roll against it before printing",
-      "Stop printing an honor roll",
-      "List all donors anonymously",
-      "Ask donors to correct errors after printing"
+      "Record each donor's listing preference and proofread the honor roll against it before printing",
+      "Stop printing an honor roll, since recognition errors do more harm than the listing does good",
+      "List all donors anonymously, so no one's name or preference can ever appear incorrectly in print",
+      "Ask donors to report any errors after printing and publish a corrected version online quickly"
      ],
      "answer": 0,
      "why": "Recording listing preferences and checking against them before printing prevents the most damaging recognition errors. Eliminating the honor roll is tempting because it removes the risk, but it also removes recognition many donors value. Listing everyone anonymously or fixing errors afterward ignores donor wishes."
@@ -159,10 +159,10 @@
     {
      "q": "Kwame Asante is planning a scholarship donor luncheon. The current draft program has the president, the provost, the dean and the board chair each speaking for fifteen minutes, with no student speakers. What is the best revision?",
      "choices": [
-      "Add a fifth institutional speaker to cover campaign progress",
-      "Shorten institutional remarks substantially and feature one or two scholarship students speaking about their experience",
-      "Remove all speeches and serve lunch only",
-      "Show a long video about the university's history"
+      "Add a fifth institutional speaker to cover campaign progress, since donors want the big picture",
+      "Cut leadership remarks sharply and feature one or two scholarship students speaking",
+      "Remove all speeches and serve lunch only, so donors can enjoy conversation at their tables",
+      "Show a video about the university's history in place of some of the leadership remarks"
      ],
      "answer": 1,
      "why": "Short leadership remarks and beneficiary voices make the impact real and memorable for scholarship donors. More institutional speakers might seem to add prestige, but long programs dilute the message and keep donors from connecting with students. Removing all speaking or showing history videos misses the event's purpose."
@@ -170,10 +170,10 @@
     {
      "q": "After a hospital foundation's annual donor reception, staff realize they talked mostly with each other and no conversations were recorded. What should change for next year?",
      "choices": [
-      "Invite fewer donors",
-      "Hold the event at a more expensive venue",
-      "Assign each staff member specific guests with briefing sheets, and log meaningful conversations in the CRM within a week",
-      "Ask donors to complete a longer survey"
+      "Invite fewer donors so staff can spend more time with each one during the reception",
+      "Hold the event at a more upscale venue that draws higher-level donors and longer conversations",
+      "Assign staff guests with briefings, and log conversations in the CRM within a week",
+      "Send guests a longer follow-up survey to capture the conversations staff did not record"
      ],
      "answer": 2,
      "why": "Assignments, briefings and logged follow-up turn an event into relationship building. Reducing the guest list seems to make the event more manageable, but it does not solve the behavior problem. A pricier venue or longer survey does nothing to change what staff do in the room."
@@ -181,13 +181,13 @@
     {
      "q": "Lorna Fitzgerald's arts organization has held the same donor gala for 12 years. Costs have risen, attendance is falling and no one has measured outcomes. What should she do first?",
      "choices": [
-      "Define the event's purpose and compare attendee retention and upgrades with similar non-attendees to see whether it works",
-      "Cancel the gala immediately",
-      "Increase the budget to attract more attendees",
-      "Keep the gala unchanged because it is a tradition"
+      "Define the gala's purpose and compare attendees' retention and upgrades with similar non-attendees",
+      "Cancel the gala this year, since rising costs and falling attendance show it no longer works",
+      "Increase the budget for entertainment and marketing to attract more attendees next year",
+      "Keep the gala unchanged, since a 12-year tradition is part of donors' identity with the organization"
      ],
      "answer": 0,
-     "why": "Clarifying purpose and measuring results gives Lorna evidence to improve, replace or keep the event. Canceling immediately is tempting given costs, but without data she might drop something valuable. Spending more or keeping tradition unchanged avoids the question altogether."
+     "why": "Clarifying purpose and measuring results gives Lorna evidence to improve, replace or keep the event. Canceling now is tempting given costs, but without data she might drop something valuable. Spending more or keeping tradition unchanged avoids the question altogether."
     }
    ]
   },
@@ -206,10 +206,10 @@
     {
      "q": "A longtime donor emails Nora Sweeney at a university to say she has received four copies of the same appeal at different addresses. She is irritated and says she may stop giving. What should Nora do first?",
      "choices": [
-      "Explain that duplicate mailings are common in large databases",
-      "Forward the email to the records office and take no further action",
-      "Offer a gift premium to make up for it",
-      "Respond within a business day with a plain apology, merge and correct the records, confirm what she did and ask the donor about her communication preferences"
+      "Explain that duplicate mailings are common in large databases and ask for her patience",
+      "Forward the email to the records office to fix, since data cleanup is their responsibility",
+      "Offer a thank-you gift premium to make up for the inconvenience and keep her goodwill",
+      "Apologize within a day, merge her records, confirm the fix and ask her preferences"
      ],
      "answer": 3,
      "why": "A prompt apology, a concrete fix and a confirmation turn an irritated donor into one who feels heard. Explaining that duplicates are common is tempting because it is true, but it reads as an excuse and does not address her frustration. Simply forwarding the email or offering a premium leaves the core issue unacknowledged."
@@ -217,10 +217,10 @@
     {
      "q": "A grateful patient donor calls Riverside Medical Center Foundation upset that she received a fundraising letter shortly after her treatment and asks how the foundation knew she was a patient. What is the best response by the stewardship officer, Daniel Price?",
      "choices": [
-      "Explain honestly what limited information hospitals may use for fundraising under HIPAA, apologize for her concern, and offer and immediately honor the opt-out",
-      "Tell her the foundation has full access to her medical record",
-      "Deny that the foundation knew she was a patient",
-      "Tell her to contact the hospital's legal department"
+      "Explain honestly what limited data HIPAA allows for fundraising, apologize and honor her opt-out",
+      "Tell her the foundation can see patient records, but assure her they are kept confidential",
+      "Say the letter went to a general community list, since that is less upsetting than the truth",
+      "Refer her to the hospital's legal department, since privacy questions are a compliance matter"
      ],
      "answer": 0,
      "why": "HIPAA permits limited demographic and service information for fundraising with an opt-out in every solicitation, so honest explanation and honoring the opt-out are correct. Denying knowledge might seem to calm her, but it is untrue and erodes trust if discovered. Claiming access to her full record is wrong, and redirecting her to legal passes the problem along."
@@ -228,10 +228,10 @@
     {
      "q": "Over a year, Bethany Long's complaint log at a human services agency shows 22 complaints about receipts arriving more than three weeks after gifts. What is the best next step?",
      "choices": [
-      "Apologize individually to each donor who complains in the future",
-      "Remove the receipt date from receipts",
-      "Investigate the cause of the delay and change the gift processing workflow, then monitor timeliness",
-      "Stop logging complaints since they are repetitive"
+      "Apologize individually to each donor who complains in the future, with a personal handwritten note",
+      "Remove the receipt date from receipts so the time gap is less noticeable to donors",
+      "Find the cause of the delay, fix the processing workflow, then monitor timeliness",
+      "Stop logging receipt complaints, since they repeat and the log adds no new information"
      ],
      "answer": 2,
      "why": "A recurring complaint signals a process failure, and fixing the cause prevents future complaints for many donors. Apologizing case by case is tempting because it is polite and easy, but it leaves the underlying delay in place. Hiding dates or ignoring the log avoids the problem rather than solving it."
@@ -253,10 +253,10 @@
     {
      "q": "Amelia Grant pledged $100,000 over five years to a community health center. After two payments, she misses the third. The finance office suggests writing off the remaining balance. What should the gift officer, Leon Murphy, do first?",
      "choices": [
-      "Write off the balance as finance suggested",
-      "Send a formal collections letter",
-      "Call Amelia to check in, learn what is happening and discuss options such as extending the schedule, documenting any change in writing",
-      "Remove her name from the donor wall immediately"
+      "Write off the balance as finance suggested, since a missed payment usually signals a lapse",
+      "Send a formal collections letter that restates the pledge terms and the payment now due",
+      "Call Amelia to check in and discuss options such as a longer schedule, documenting any change",
+      "Remove her name from the donor wall now, since that recognition depends on the pledge being paid in full"
      ],
      "answer": 2,
      "why": "A personal conversation often reveals a reason and a path forward, and documented flexibility keeps the commitment alive. Writing off quickly is tempting because it closes the issue, but it gives up a pledge that might be fulfilled with a small adjustment. A collections letter or immediate removal of recognition would damage the relationship."
@@ -264,10 +264,10 @@
     {
      "q": "A hospital received a $250,000 restricted gift in 2012 to support a pediatric dental clinic that has since closed. The donor died in 2019. The gift agreement includes a clause allowing the hospital to redirect funds to the closest related purpose if the original becomes impossible. What should the hospital do?",
      "choices": [
-      "Use the variance clause to redirect the fund to the closest related purpose, document the decision and inform the donor's family as a courtesy",
-      "Move the funds to the hospital's general operating budget",
-      "Return the money to the donor's estate",
-      "Leave the funds unspent indefinitely"
+      "Use the variance clause for the closest related purpose, document it and inform the family",
+      "Move the funds to the general operating budget, since the restricted purpose no longer exists",
+      "Return the money to the donor's estate, since the gift's original purpose can no longer be met",
+      "Hold the funds unspent until a pediatric dental clinic can be reopened at the hospital"
      ],
      "answer": 0,
      "why": "A variance clause gives the hospital authority to redirect to the closest related purpose, and documentation plus courtesy notice to the family supports transparency. Moving funds to general operations is tempting because it is simple, but it ignores the donor's restriction and the clause's \"closest related purpose\" requirement. Returning funds or leaving them unused does not honor the gift."
@@ -275,13 +275,13 @@
     {
      "q": "A donor to a faith-based school asks for a refund of a $15,000 gift made nine months ago because he disagrees with a recent decision by the school's board. The gift officer, Celia Novak, is sympathetic and wants to refund it herself. What is the best course?",
      "choices": [
-      "Refund it immediately to preserve the relationship",
-      "Refuse and end contact with the donor",
-      "Promise to reverse the board's decision",
-      "Listen to his concerns, explain that she will take the request to leadership, and involve finance and counsel, since returning a completed gift may have tax and legal consequences"
+      "Refund it right away, since keeping an unhappy donor's gift will damage the relationship more",
+      "Decline the refund and end contact, since the donor is trying to pressure the board",
+      "Promise that the board will reverse its decision if he agrees to keep the gift in place",
+      "Listen, take the request to leadership and involve finance and counsel, given tax and legal issues"
      ],
      "answer": 3,
-     "why": "Returning a completed gift is a leadership decision with tax and legal implications, so Celia should listen, escalate and involve finance and counsel. Refunding immediately is tempting because it may calm the donor, but it bypasses policy and could create problems for the donor's prior deduction. Refusing contact or promising to reverse a board decision is inappropriate."
+     "why": "Returning a completed gift is a leadership decision with tax and legal implications, so Celia should listen, escalate and involve finance and counsel. Refunding right away is tempting because it may calm the donor, but it bypasses policy and could create problems for the donor's prior deduction. Refusing contact or promising to reverse a board decision is inappropriate."
     }
    ]
   }

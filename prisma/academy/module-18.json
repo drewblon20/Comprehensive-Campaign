@@ -18,10 +18,10 @@
     {
      "q": "Jamal Whitaker manages annual giving at a children's museum. It is February, and the fiscal year ends June 30. He has 1,100 donors who gave last year but not yet this year. His director suggests waiting until the June \"year-end push\" to contact them. What should Jamal recommend?",
      "choices": [
-      "Wait until June as suggested, since donors respond to urgency",
-      "Begin a multi-touch LYBUNT sequence now, referencing each donor's prior gift, and continue through June",
-      "Move these donors to the SYBUNT list and contact them next year",
-      "Send them the same general appeal as non-donors"
+      "Wait until June as suggested, since donors respond best to year-end urgency and deadlines",
+      "Start a multi-touch LYBUNT sequence now that references each donor's last gift, through June",
+      "Move these donors to the SYBUNT list and focus this year's budget on acquiring new donors",
+      "Send them the same general appeal as non-donors, since they have not yet given this year"
      ],
      "answer": 1,
      "why": "LYBUNTs are warm and respond best to early, repeated, personalized touches; waiting compresses the effort into one crowded month. June urgency does help, but relying only on the final weeks typically loses donors who would have renewed with earlier contact. Demoting them or using a generic appeal ignores their history."
@@ -29,10 +29,10 @@
     {
      "q": "Sofia Marchetti is preparing a spring appeal for a community hospital. Her list includes 14 donors who are in active major gift cultivation and 60 who opted out of fundraising communications. What should she do with these records?",
      "choices": [
-      "Include all of them so no one is missed",
-      "Include the opted-out donors but exclude the major gift prospects",
-      "Exclude both groups from the mailing, coordinating with major gift officers on their prospects",
-      "Include the major gift prospects with a higher ask amount"
+      "Include all of them so no one is missed, since a spring appeal is a low-pressure ask",
+      "Include the opted-out donors, since a hospital appeal is not marketing, but exclude the prospects",
+      "Exclude both groups, and coordinate with major gift officers on their prospects",
+      "Include the major gift prospects with a higher ask amount that reflects their capacity"
      ],
      "answer": 2,
      "why": "Opt-outs must be honored under HIPAA fundraising rules, and donors in major gift cultivation should be coordinated with their officers to avoid conflicting asks. Including everyone seems to maximize revenue, but it violates opt-outs and can disrupt a much larger gift conversation. Partial suppression or raising the ask still creates those problems."
@@ -65,10 +65,10 @@
     {
      "q": "Rosa Delgado's year-end appeal for a university library opens with two paragraphs on the library's founding, then describes renovations, and asks for a gift in the final paragraph of page two. What is the most impactful revision?",
      "choices": [
-      "Add a third page with more renovation details",
-      "Rebuild the letter around one student's story, speak to the donor as \"you,\" ask early and repeat the ask, including in a P.S.",
-      "Replace the letter with a glossy brochure",
-      "Remove the ask so the letter feels less pushy"
+      "Add a third page with more renovation details so donors see exactly where their money goes",
+      "Rebuild it around one student's story, address the donor as \"you,\" and ask early and in a P.S.",
+      "Replace the letter with a glossy brochure that shows the renovations in photos and floor plans",
+      "Remove the direct ask so the letter feels less pushy and lets the library's story speak for itself"
      ],
      "answer": 1,
      "why": "Story, donor-centered language and a clear, repeated ask are the elements most associated with stronger response. A brochure feels more polished, but it typically lacks the personal voice and direct ask that drive gifts. Adding more institutional detail or removing the ask makes the letter weaker."
@@ -76,10 +76,10 @@
     {
      "q": "Andre Kim wants to test whether a handwritten-style envelope improves response. He also plans to change the letter, the ask string and the reply envelope in the same test version. What should he do?",
      "choices": [
-      "Change everything at once to maximize the lift",
-      "Run the test on a sample of 100 donors",
-      "Test only the envelope, keeping all other elements identical, on a large random split",
-      "Skip testing and use the handwritten envelope for everyone"
+      "Change everything at once to maximize the lift, then keep the version that raises more",
+      "Run the test on a sample of 100 donors so most of the list still gets the proven package",
+      "Test only the envelope, with all other elements identical, on a large random split",
+      "Skip testing and use the handwritten envelope for everyone, since it is widely known to work"
      ],
      "answer": 2,
      "why": "Changing one variable on a random, sufficiently large split is the only way to know what caused any difference. Changing everything might produce a lift, but he would not know which change caused it or whether some changes hurt. A tiny sample produces noise, and skipping the test means guessing."
@@ -87,10 +87,10 @@
     {
      "q": "Gwen Osborne, at a hospital foundation, wants to feature a patient story in a direct mail appeal. A nurse shared a moving story about a patient's cancer treatment. What must happen before the story is used?",
      "choices": [
-      "Nothing, because the nurse is an employee",
-      "Remove the patient's name but keep the diagnosis and treatment details",
-      "Use it if the patient is a past donor",
-      "Obtain the patient's written authorization to use their story and health information in fundraising"
+      "Nothing more, because the nurse is an employee and shared the story through hospital channels",
+      "Remove the patient's name, but keep the diagnosis and treatment details that make it moving",
+      "Confirm the patient is a past donor, since donors have already agreed to hear from the foundation",
+      "Get the patient's written authorization to use the story and health details in fundraising"
      ],
      "answer": 3,
      "why": "HIPAA allows hospitals to use limited demographic and service information for fundraising, but diagnosis and treatment details require the patient's written authorization. Removing the name is tempting, but diagnosis details can still identify the patient and still require authorization. Employee status or donor history do not create permission."
@@ -112,10 +112,10 @@
     {
      "q": "Chloe Bennett tests two subject lines for a hospital foundation email. Version A gets a 35% open rate and raises $900; version B gets a 27% open rate and raises $1,400. Each went to 3,000 people. Which should she send to the rest of the list?",
      "choices": [
-      "Version A, because it had the higher open rate",
-      "Neither, because the results conflict",
-      "Version B, because it raised more revenue per email sent",
-      "Both, alternating by recipient"
+      "Version A, because its higher open rate shows more people engaged",
+      "Neither, because the open rate and revenue results conflict",
+      "Version B, because it raised more revenue for each email sent",
+      "Both, alternating by recipient so neither version is lost"
      ],
      "answer": 2,
      "why": "Revenue per email sent is the measure that matters for a fundraising email, and B produced substantially more. Open rate is tempting because it is the first number reported, but opens are an unreliable proxy and do not equal gifts. Calling the result inconclusive or alternating ignores a clear revenue difference."
@@ -123,10 +123,10 @@
     {
      "q": "Ethan Morales sees that 4,000 people visited his university's online giving page last month, but only 9% completed a gift. The form requires creating an account and has 18 fields. What should he do first?",
      "choices": [
-      "Simplify the page: remove the account requirement and unnecessary fields, and test on mobile",
-      "Send more emails to drive more traffic to the page",
-      "Add a video to the top of the page",
-      "Move the page to a third-party site with a different brand"
+      "Simplify the page: drop the account requirement and extra fields, and test it on mobile",
+      "Send more emails to drive traffic, since 9% of a larger audience means more gifts",
+      "Add a short video at the top of the page to tell the story and build urgency to give",
+      "Move the form to a third-party giving platform that donors may already recognize"
      ],
      "answer": 0,
      "why": "The low completion rate points to friction on the page itself, so removing barriers will convert more of the visitors already arriving. Driving more traffic seems like growth, but it sends more people to a page that loses most of them. A video adds load time and a different brand can reduce trust."
@@ -134,9 +134,9 @@
     {
      "q": "During a year-end email series at a community foundation, Paula Nguyen notices that donors who gave on December 20 are still scheduled to receive three more \"please give\" emails. What should she do?",
      "choices": [
-      "Keep them on the list in case they want to give again",
-      "Unsubscribe them from all emails permanently",
-      "Send them a fourth appeal asking for a second gift",
+      "Keep them on the list, since some year-end donors want to give a second gift before December 31",
+      "Unsubscribe them from all emails so they are not bothered again after giving",
+      "Send them a fourth appeal that thanks them and asks for a second year-end gift",
       "Suppress recent donors from the remaining appeals and send them a thank you instead"
      ],
      "answer": 3,
@@ -159,10 +159,10 @@
     {
      "q": "Tamara Wells is planning a giving day for a community college. A board member has pledged $50,000 that will be given whether or not the participation goal is reached. A colleague drafts messaging saying \"If we don't hit 1,000 donors, we lose $50,000.\" What should Tamara do?",
      "choices": [
-      "Approve the message because urgency drives giving",
-      "Revise the message to describe the gift accurately, such as \"Every gift is matched by our board\" or \"doubles your impact\"",
-      "Remove all mention of the board gift",
-      "Ask the board member to withdraw the pledge so the message becomes true"
+      "Approve the message, since loss framing drives giving and the board gift is real",
+      "Revise it to describe the gift accurately, such as \"Every gift is matched by our board\"",
+      "Remove all mention of the board gift, since describing it creates a risk of misleading donors",
+      "Ask the board member to make the pledge contingent on 1,000 donors so the message is true"
      ],
      "answer": 1,
      "why": "Describing a challenge truthfully protects the institution's credibility while still conveying a compelling match. The urgent message is tempting because loss framing drives response, but it misrepresents the gift and risks donor trust if discovered. Removing the match wastes a strong motivator, and manipulating the pledge to fit the message gets things backwards."
@@ -170,10 +170,10 @@
     {
      "q": "After its first giving day, Lakeview Hospital Foundation reports a record $320,000. The CFO notes that December year-end revenue dropped by $250,000 compared to the prior year. What is the best interpretation?",
      "choices": [
-      "The giving day was a success because it set a record",
-      "December's drop is unrelated and should be ignored",
-      "The giving day failed and should be canceled",
-      "Much of the giving day total may have shifted from year-end gifts, so total annual revenue and new donors are the right measures"
+      "The giving day was a success, because it set a record and brought in $320,000 in one day",
+      "December's drop reflects the economy and is unrelated to the giving day's results",
+      "The giving day failed because December fell, and it should be canceled before next year",
+      "Gifts may have moved from December, so judge it by total annual revenue and new donors"
      ],
      "answer": 3,
      "why": "Comparing overall annual revenue reveals whether the day grew giving or simply moved it. Celebrating the record total is tempting, but a giving day that pulls gifts from December has not raised as much new money as it appears. Ignoring the drop or canceling the day without analysis are both premature."
@@ -181,10 +181,10 @@
     {
      "q": "Diego Alvarez's giving day brought in 210 first-time donors to his arts organization. What should be the priority in the following month?",
      "choices": [
-      "A timely thank you and a planned second-gift sequence for those new donors",
-      "Adding them to the general mailing list with no special treatment",
-      "Asking them immediately to join a $1,000 leadership society",
-      "Waiting until next year's giving day to contact them again"
+      "A prompt thank you and a planned second-gift sequence for those new donors",
+      "Adding them to the general mailing list so they get the same appeals as everyone",
+      "Asking them right away to join a $1,000 leadership society while they are excited",
+      "Waiting until next year's giving day to contact them, when they are likely to give"
      ],
      "answer": 0,
      "why": "First-time donors retain at low rates unless they are thanked promptly and given reasons to give again, so a deliberate second-gift sequence is where long-term value comes from. Treating them like everyone else seems efficient, but it ignores their high risk of lapsing. Jumping to a leadership ask or waiting a full year both miss the window."
@@ -206,10 +206,10 @@
     {
      "q": "Oliver Grant's monthly giving program at a food bank loses about 25 monthly donors a quarter. He discovers that most lapses follow a declined credit card, and staff check for failures only once a quarter. What is the best fix?",
      "choices": [
-      "Send all monthly donors an annual appeal asking them to restart",
-      "Remove the monthly giving option and ask for annual gifts instead",
-      "Ask monthly donors to switch to checks",
-      "Use the processor's card updater service and an automated failed-payment sequence with prompt follow-up"
+      "Send all monthly donors an annual appeal asking those who lapsed to restart their gifts",
+      "Replace the monthly option with an annual gift, since monthly donors lapse too often",
+      "Ask monthly donors to switch to mailed checks, which never expire or get declined",
+      "Use a card updater service and an automated failed-payment sequence with quick follow-up"
      ],
      "answer": 3,
      "why": "Most lapses come from payment failures, which automated updaters and a quick recovery sequence can largely prevent. An annual restart appeal is tempting because it is familiar, but by then many donors have drifted away, and it does not stop future failures. Abandoning monthly giving or moving to checks gives up the program's main advantage."
@@ -228,10 +228,10 @@
     {
      "q": "A university's campaign report books each new monthly donor's gift as a 12-month pledge, though donors can cancel anytime and sign no commitment. Julian Price, the annual giving director, is asked whether this is appropriate. What should he say?",
      "choices": [
-      "It is fine because most monthly donors stay for a year",
-      "Count only gifts actually received, or follow the institution's gift counting policy, since an open-ended monthly gift without a written commitment is not a pledge",
-      "Book them as five-year pledges since retention is high",
-      "Exclude monthly gifts from all reports"
+      "It is fine, because most monthly donors stay at least a year and the total is close",
+      "Count gifts as received unless a written commitment meets the pledge policy",
+      "Book them as five-year pledges instead, since monthly donor retention is high",
+      "Exclude monthly gifts from campaign reports, since they cannot be counted as pledges"
      ],
      "answer": 1,
      "why": "Counting standards treat open-ended, cancellable monthly gifts as gifts when received unless there is a documented commitment meeting the pledge policy. Booking 12 months is tempting because retention is strong, but it inflates totals with money not promised. Longer bookings make it worse, and excluding the gifts understates real revenue."
@@ -253,10 +253,10 @@
     {
      "q": "Hector Ruiz, an annual giving officer at a hospital foundation, notices a donor who has given $500 a year for eight years just gave $10,000. Wealth screening shows significant capacity. What should Hector do?",
      "choices": [
-      "Add the donor to the next annual appeal with a $15,000 ask",
-      "Refer the donor to a major gift officer with full history and notes, and offer a warm introduction",
-      "Wait a year to see if the gift repeats",
-      "Remove the donor from all communications so they are not over-asked"
+      "Add the donor to the next annual appeal with a $15,000 ask to build on the new level",
+      "Refer the donor to a major gift officer with full history and offer a warm introduction",
+      "Wait a year to see if the gift repeats before treating the donor as a major gift prospect",
+      "Pause all communications for now so a donor who just gave generously is not over-asked"
      ],
      "answer": 1,
      "why": "A significant jump in giving plus capacity indicators is a classic signal for major gift attention, and a documented, warm referral sets up the gift officer to succeed. A higher annual ask is tempting because the donor just gave more, but a mass appeal misses the relationship this donor may now want. Waiting or going silent risks losing momentum."
@@ -264,10 +264,10 @@
     {
      "q": "At Fairmont University, annual giving refers 120 donors a year to major gifts, but follow-up is uneven and some referred donors have stopped giving entirely. What policy change would help most?",
      "choices": [
-      "Stop referring donors to major gifts",
-      "Refer only donors who have already given $100,000",
-      "Agree on referral criteria, require gift officer contact within 90 days, and return uncontacted donors to the annual giving program",
-      "Assign all referred donors to the vice president"
+      "Stop referring donors to major gifts, and keep them in annual giving where follow-up is reliable",
+      "Refer only donors who have already given $100,000 so gift officers focus on top prospects",
+      "Set referral criteria, require contact within 90 days, and send uncontacted donors back",
+      "Assign all referred donors to the vice president so senior leadership owns follow-up"
      ],
      "answer": 2,
      "why": "Clear criteria, a contact deadline and a return path keep donors from falling through the gap between teams. Raising the threshold to $100,000 seems to make referrals more meaningful, but it ignores the pipeline of donors who need cultivation to reach that level. Ending referrals or routing everyone to the vice president does not solve the follow-up problem."
@@ -275,10 +275,10 @@
     {
      "q": "Yuki Tanaka, a major gift officer at a performing arts center, is cultivating a donor for a $250,000 gift. The donor has given $2,500 a year to the annual fund for six years. The annual fund director asks whether to keep the donor in the annual appeal. What is the best answer?",
      "choices": [
-      "Coordinate a single, timed annual ask, such as a personal renewal from Yuki, so the donor keeps the annual habit without competing asks",
-      "Remove the donor from the annual fund until the major gift closes",
-      "Keep the donor on every annual appeal without coordination",
-      "Fold the annual gift into the $250,000 ask and stop annual solicitation forever"
+      "Coordinate one timed annual ask, such as a personal renewal from Yuki, so asks do not compete",
+      "Remove the donor from the annual fund until the major gift closes so nothing distracts from it",
+      "Keep the donor on every annual appeal as usual, since annual and major gifts are separate budgets",
+      "Fold the annual gift into the $250,000 ask and stop annual solicitation for this donor for good"
      ],
      "answer": 0,
      "why": "A coordinated annual renewal preserves the giving habit and avoids competing asks during cultivation. Removing the donor seems to protect the major gift, but it risks interrupting years of consistent annual support. Uncoordinated mass appeals create confusion, and permanently ending annual asks gives up ongoing support."
