@@ -17,10 +17,10 @@
         {
           "q": "A prospect answers your call and asks, \"Are you calling to ask me for money?\" What is the best response?",
           "choices": [
-            "\"No, not at all. We never ask for money.\"",
-            "\"Yes. We are hoping you will consider a major gift this year.\"",
-            "\"I would rather explain when we meet in person.\"",
-            "\"Not today. I would like to thank you and hear about your experience. If we ever discuss support, it will be because it fits your interests.\""
+            "\"No, not at all. We never ask alumni for money on these calls; we simply like to stay in touch with you.\"",
+            "\"Yes. We are hoping you will consider a major gift this year, and I would love to tell you more about it.\"",
+            "\"I would rather explain all of that when we meet in person. Could we find a time next week?\"",
+            "\"Not today. I'd like to thank you and hear your story; any future ask would fit your interests.\""
           ],
           "answer": 3,
           "why": "An honest, low-pressure answer builds trust. Denying any future ask or dodging the question undermines the relationship from the start."
@@ -28,10 +28,10 @@
         {
           "q": "You are planning a trip to Phoenix in five weeks and want eight visits. You have 22 prospects in the area. What is the best plan?",
           "choices": [
-            "Start outreach now to all 22, prioritizing your strongest prospects, using email, phone and warm introductions",
-            "Email the top eight prospects two days before you travel",
-            "Contact only prospects who have attended events",
-            "Send one email to all 22 and visit whoever replies"
+            "Contact all 22 now, top prospects first, by email, phone and warm introductions",
+            "Email the top eight prospects two days before you travel, when calendars are clearest",
+            "Contact only the prospects who have attended events, since they are most likely to say yes",
+            "Send one email to all 22 a few weeks out and visit whichever prospects reply"
           ],
           "answer": 0,
           "why": "Early outreach to a larger pool through several channels is needed to secure enough visits, given typical response rates."
@@ -39,10 +39,10 @@
         {
           "q": "Which outreach email is most likely to secure a visit?",
           "choices": [
-            "A two-page letter describing the campaign's goals and priorities",
-            "A short email that thanks the prospect for eight years of support and proposes coffee on two specific dates near their office",
-            "An email inviting the prospect to \"let me know whenever you might be available sometime\"",
-            "An email with a proposal attached for review before meeting"
+            "A two-page letter describing the campaign's goals and priorities so the prospect sees the full picture",
+            "A short email thanking the prospect for eight years of support and offering coffee on two specific dates",
+            "An email inviting the prospect to \"let me know whenever you might be available sometime\" in the fall",
+            "An email with a draft proposal attached so the prospect can review the options before meeting"
           ],
           "answer": 1,
           "why": "Short, specific, personal outreach with concrete options makes it easy for a prospect to say yes."
@@ -63,10 +63,10 @@
         {
           "q": "Halfway through a discovery visit, the donor has spent 25 minutes talking about his grandchildren and their schools. What should you do?",
           "choices": [
-            "Interrupt politely and steer the conversation to the campaign",
-            "End the meeting early, since it is off topic",
-            "Listen and note what it reveals about his values, then gently connect to his own education when the moment fits",
-            "Share stories about your own family to build rapport for the rest of the visit"
+            "Interrupt politely and steer the conversation back to the campaign while time remains",
+            "End the meeting early and reschedule, since the conversation has drifted off topic",
+            "Listen, note what it reveals about his values, and link to his own education later",
+            "Share stories about your own children and grandchildren to build rapport for the rest of the visit"
           ],
           "answer": 2,
           "why": "What donors choose to talk about reveals what they value. Listening and connecting naturally is better than forcing the agenda."
@@ -74,10 +74,10 @@
         {
           "q": "Which closing is strongest for a discovery visit?",
           "choices": [
-            "\"Thanks so much. Let's stay in touch.\"",
-            "\"Would you be interested in coming to campus in October to meet the library director and see the new learning commons? I can send two dates next week.\"",
-            "\"I will send you a pledge form in the mail.\"",
-            "\"Please let me know if you ever want to give.\""
+            "\"Thanks so much for your time today. Let's stay in touch, and call me whenever something comes up.\"",
+            "\"Would you visit in October to meet the library director and tour the learning commons? I'll send two dates.\"",
+            "\"I will send you a pledge form in the mail this week so you can think about a gift at your own pace.\"",
+            "\"Please let me know if you ever want to give. I am always happy to talk through the options with you.\""
           ],
           "answer": 1,
           "why": "A specific, relevant next step with a clear follow-up keeps the relationship moving and shows you listened."
@@ -121,9 +121,9 @@
           "q": "Which question is most likely to reveal a donor's philanthropic motivations?",
           "choices": [
             "\"What is the most satisfying gift you have ever made, and why?\"",
-            "\"Do you give to other universities?\"",
-            "\"How much did you give last year?\"",
-            "\"Wouldn't you like to help our students?\""
+            "\"Do you give to other universities, and which ones do you support?\"",
+            "\"How much did you give last year, and how much do you plan to give this year?\"",
+            "\"Wouldn't you like to help our students succeed the way you did here?\""
           ],
           "answer": 0,
           "why": "This open question invites a story about what makes giving meaningful. The others are closed, intrusive or leading."
@@ -155,10 +155,10 @@
         {
           "q": "Which of the following is the best example of a move?",
           "choices": [
-            "Sending a donor the institution's quarterly e-newsletter",
+            "Sending a donor the institution's quarterly e-newsletter with a story on cancer research",
             "Inviting a donor who asked about cancer research to tour the lab with the lead researcher",
-            "Seating a donor at a 600-person gala",
-            "Adding a donor to the holiday card mailing list"
+            "Seating a donor at a 600-person gala with a table of other medical school supporters",
+            "Adding a donor to the holiday card mailing list with a handwritten note from you"
           ],
           "answer": 1,
           "why": "A move is purposeful and specific to the donor. The tour responds directly to the donor's interest; the others are general contacts."
@@ -166,10 +166,10 @@
         {
           "q": "During your monthly portfolio review, you notice 22 prospects in cultivation have no planned next step in the CRM. What should you do?",
           "choices": [
-            "Wait for those donors to contact you when they are ready",
-            "Move them all to stewardship",
-            "Release all 22 prospects",
-            "Review each one, define a purposeful next move with a date or decide whether the prospect should stay assigned"
+            "Wait for those donors to contact you when they are ready, since pressure can backfire",
+            "Move all 22 to stewardship so they stay engaged without needing a detailed plan",
+            "Release all 22 prospects right away so the portfolio reflects only active work",
+            "Review each one and set a dated next move, or decide whether it should stay assigned"
           ],
           "answer": 3,
           "why": "Moves management depends on every active prospect having a planned next step, or a decision about whether they belong in the portfolio."
@@ -177,10 +177,10 @@
         {
           "q": "Over 18 months you have had eight lunches with a donor. They are enjoyable, but you have learned little new and the donor's involvement has not changed. What is the best assessment?",
           "choices": [
-            "Eight lunches show strong progress toward a gift",
-            "The donor is ready for a proposal",
-            "These contacts are not advancing the relationship; you need a strategy with purposeful moves",
-            "The donor should be disqualified immediately"
+            "Eight lunches show strong progress toward a gift, since the donor keeps saying yes",
+            "The donor is ready for a proposal, since eight meetings signal real commitment",
+            "The contacts are not moving the relationship forward and need a purposeful strategy",
+            "The donor should be disqualified immediately, since nothing has come of all those lunches"
           ],
           "answer": 2,
           "why": "Activity is not progress. Without deeper learning or involvement, the relationship is stalled and needs a new plan."
@@ -201,10 +201,10 @@
         {
           "q": "Your cultivation plan calls for an ask in month 10. In month 5, the donor says, \"I am ready to talk about how we can help with the lab.\" What should you do?",
           "choices": [
-            "Stick to the plan and wait until month 10",
-            "Tell the donor you need more time to prepare",
-            "Move forward, confirming the donor's interests and preparing to discuss a gift soon",
-            "Ask the donor to make an annual gift in the meantime"
+            "Stick to the plan and wait until month 10, since the timeline reflects careful planning",
+            "Tell the donor you need more time to prepare a proposal that does the lab justice",
+            "Move forward, confirm the donor's interests and prepare to discuss a gift soon",
+            "Ask the donor to make an annual gift in the meantime to keep the momentum going"
           ],
           "answer": 2,
           "why": "Plans should follow the donor's readiness. When a donor signals readiness, adjust the timeline rather than make them wait."
@@ -212,10 +212,10 @@
         {
           "q": "Which element is most important to include in the rationale section of a cultivation plan?",
           "choices": [
-            "The institution's campaign goal",
+            "The institution's campaign goal and how this objective helps reach it",
             "What the donor has said and done that suggests this objective fits them",
-            "A list of every past contact with the donor",
-            "The officer's annual dollar goal"
+            "A complete list of every past contact with the donor, in date order",
+            "The officer's annual dollar goal and how this gift would count toward it"
           ],
           "answer": 1,
           "why": "The rationale explains why the objective fits the donor, drawn from what you have learned, ideally in the donor's own words."
@@ -223,10 +223,10 @@
         {
           "q": "A donor is a retired civil engineer interested in your university's infrastructure research. Which move best builds a sense of ownership?",
           "choices": [
-            "Inviting him to review student capstone projects and offer professional feedback",
-            "Sending him the annual report",
-            "Adding him to the general events list",
-            "Mailing him a request for an annual gift"
+            "Inviting him to review student capstone projects and offer his professional feedback",
+            "Sending him the annual report with a personal note on the infrastructure research",
+            "Adding him to the general events list so he hears about lectures on campus",
+            "Mailing him a request for an annual gift to the infrastructure research fund"
           ],
           "answer": 0,
           "why": "Involving donors in ways that use their expertise deepens engagement and ownership, which often leads to more significant gifts."
@@ -247,9 +247,9 @@
         {
           "q": "A prospect rated at $100,000 to $249,999 is early in cultivation and interested in undergraduate research. Who is the best partner for the next visit?",
           "choices": [
-            "The university president",
-            "The chair of the board of trustees",
-            "The chief financial officer",
+            "The university president, to signal how highly the prospect is valued",
+            "The chair of the board of trustees, as a peer at a similar giving level",
+            "The chief financial officer, to explain how research gifts are managed",
             "A faculty member and two undergraduate researchers from the lab"
           ],
           "answer": 3,
@@ -258,10 +258,10 @@
         {
           "q": "Before a dinner between a donor and the dean, what is the most important preparation?",
           "choices": [
-            "Ask the dean to bring a pledge card",
-            "Tell the dean to discuss the campaign goal in detail",
-            "Send the dean a written briefing covering the donor's interests, the meeting's purpose and each person's role",
-            "Let the dean decide the purpose during dinner"
+            "Ask the dean to bring a pledge card in case the donor is ready to commit over dinner",
+            "Tell the dean to discuss the campaign goal in detail so the donor sees the full scale of it",
+            "Send the dean a written brief on the donor's interests, the purpose and everyone's role",
+            "Let the dean decide the purpose during dinner, since deans tend to read donors well in person"
           ],
           "answer": 2,
           "why": "Clear written preparation with roles and goals helps leaders use the meeting well."
@@ -269,10 +269,10 @@
         {
           "q": "After a faculty member helps cultivate a donor who later makes a $500,000 gift, what should you do?",
           "choices": [
-            "Nothing; faculty participation is part of their job",
-            "Thank the faculty member, share the outcome and tell the dean about their contribution",
-            "Ask the faculty member to solicit other donors",
-            "Credit the gift to the faculty member's department budget"
+            "Nothing in particular, since helping with donors is already part of a faculty member's job",
+            "Thank the faculty member, share the outcome and tell the dean how they helped",
+            "Ask the faculty member to solicit other donors now that they have shown they can help",
+            "Credit the gift to the faculty member's department budget as a reward for the help"
           ],
           "answer": 1,
           "why": "Recognizing faculty contributions builds goodwill and makes them more willing to help again."

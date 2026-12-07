@@ -17,10 +17,10 @@
         {
           "q": "Which donor is the strongest candidate for a first qualification visit?",
           "choices": [
-            "A screened prospect rated at $5 million with no giving or engagement history",
-            "A donor who gave $25 once in 2009",
-            "An alumnus who has given $1,500 a year for 12 years, serves as a reunion volunteer and was recently promoted to chief financial officer",
-            "A local business owner who attended one public lecture"
+            "A screened prospect rated at $5 million capacity who has no giving or engagement history yet",
+            "A donor who gave $25 once in 2009 and recently updated her address and job title online",
+            "An alumnus giving $1,500 a year for 12 years who volunteers at reunions and was just named CFO",
+            "A local business owner who attended one public lecture and signed up for the newsletter"
           ],
           "answer": 2,
           "why": "This donor combines consistent giving, engagement and a signal of increased capacity. The screened prospect has capacity but no evidence of interest yet."
@@ -28,10 +28,10 @@
         {
           "q": "At a peer review session, a board member says a prospect \"must be worth $50 million\" because of his vacation home. What should you do with this information?",
           "choices": [
-            "Record the $50 million figure as his capacity rating",
+            "Record the $50 million figure as his capacity rating, since board members know their peers",
             "Treat it as a lead and ask prospect research to verify capacity with public data",
-            "Disregard it, since board members are not researchers",
-            "Immediately assign the prospect to principal gifts"
+            "Disregard it, since board members are not researchers and often overestimate wealth",
+            "Assign the prospect to principal gifts right away so a senior officer can follow up"
           ],
           "answer": 1,
           "why": "Peer insights are valuable leads but need verification. Research can confirm or correct the estimate before it shapes strategy."
@@ -39,10 +39,10 @@
         {
           "q": "You work at a hospital foundation and a physician tells you a patient was very grateful for her care. What should you do first?",
           "choices": [
-            "Confirm that your outreach follows the institution's grateful patient policy and federal privacy rules",
-            "Call the patient at home that evening",
+            "Confirm your outreach follows the grateful patient policy and federal privacy rules",
+            "Call the patient at home that evening to thank her while her gratitude is still fresh",
             "Ask the physician to share the patient's diagnosis so you can tailor your approach",
-            "Send the patient a solicitation letter for the physician's department"
+            "Send the patient a solicitation letter for the physician's department this week"
           ],
           "answer": 0,
           "why": "Grateful patient fundraising is governed by privacy rules and institutional policy. Following them is the first step before any outreach."
@@ -63,10 +63,10 @@
         {
           "q": "A retired teacher has given $150 a year for 28 years and never misses a reunion. Her capacity rating is under $50,000. What is the best strategy?",
           "choices": [
-            "Remove her from consideration for any major or planned gift work",
-            "Ask her for a $50,000 outright gift within six months",
-            "Ask her to join the board",
-            "Keep thanking her well and explore whether she would consider a planned gift, working with gift planning"
+            "Remove her from consideration for any major or planned gift work, given her low rating",
+            "Ask her for a $50,000 outright gift within six months, since her loyalty is so well proven",
+            "Ask her to join the board, since her long record of loyalty would inspire others",
+            "Keep thanking her well and explore a possible planned gift with the gift planning office"
           ],
           "answer": 3,
           "why": "Deep, long-term loyalty with modest capacity is a classic profile for bequests and other planned gifts."
@@ -74,10 +74,10 @@
         {
           "q": "A prospect with $5 million estimated capacity has never given, has ignored four emails and declined two event invitations. What is the most sensible approach?",
           "choices": [
-            "Assign him to principal gifts and keep trying indefinitely",
-            "Send a formal proposal to get his attention",
-            "Try a personal introduction through a classmate or faculty member, set a time limit and move on if there is no response",
-            "Remove all his contact information from the database"
+            "Assign him to principal gifts and keep trying indefinitely, since his capacity is so high",
+            "Send a formal proposal to get his attention, since emails and invitations have not worked",
+            "Try a personal introduction through a classmate or faculty member, with a time limit",
+            "Remove all his contact information from the database so he receives no further outreach"
           ],
           "answer": 2,
           "why": "A different, personal approach is worth trying, but time-boxing the effort keeps your portfolio focused on prospects with real potential."
@@ -85,10 +85,10 @@
         {
           "q": "Which of these is the strongest indicator of inclination?",
           "choices": [
-            "A home valued at $3 million",
+            "A $3 million home in the same neighborhood as the university president",
             "Twelve consecutive years of giving and service on an advisory council",
-            "A senior title at a public company",
-            "Ownership of a vacation property near campus"
+            "A senior vice president title at a large public company in the region",
+            "Ownership of a vacation property near campus that he visits each summer"
           ],
           "answer": 1,
           "why": "Consistent giving and volunteer service are behavioral signs of affinity. The other options are capacity indicators."
@@ -109,10 +109,10 @@
         {
           "q": "A screening shows a prospect named David Lee holds $8 million in stock in a public company. Your David Lee is a 2002 graduate living in Atlanta. What should you do first?",
           "choices": [
-            "Rate him at $1 million or more immediately",
+            "Rate him at $1 million or more right away, since the stock holding alone supports it",
             "Confirm that the filing matches your prospect by checking location, age and career",
-            "Ask him about the stock at your first visit",
-            "Assign him to principal gifts"
+            "Ask him about the stock holding at your first visit to confirm the details directly",
+            "Assign him to principal gifts so a senior officer can begin cultivation quickly"
           ],
           "answer": 1,
           "why": "Common names produce frequent mismatches. Confirm identity before letting the data shape your strategy."
@@ -120,10 +120,10 @@
         {
           "q": "During a visit, you want to show a prospect you understand her situation. Which approach is appropriate?",
           "choices": [
-            "Mention that you know her company stock is worth about $3 million",
-            "Ask about the mortgage on her lake house",
-            "Refer to her recent gift to the art museum, which was listed publicly in its annual report, and ask what drew her to it",
-            "Comment on her husband's salary as listed in a proxy statement"
+            "Mention that you know her company stock is worth about $3 million to show you did your homework",
+            "Ask about the mortgage on her lake house as a natural way into a talk about her finances",
+            "Mention her recent gift to the art museum, listed in its annual report, and ask what drew her",
+            "Comment on her husband's salary as listed in a proxy statement to show you are prepared"
           ],
           "answer": 2,
           "why": "Asking about a publicly recognized gift invites conversation about her values. Revealing research findings about her finances damages trust."
@@ -132,9 +132,9 @@
           "q": "Which data point is the strongest indicator that a prospect could make a $500,000 gift?",
           "choices": [
             "A record of a $400,000 gift to another university",
-            "A $2.5 million primary residence",
-            "Membership at a private golf club",
-            "An estimated salary of $350,000"
+            "A $2.5 million primary residence in a gated community",
+            "Membership at a private golf club with a $150,000 fee",
+            "An estimated salary of $350,000 plus annual bonuses"
           ],
           "answer": 0,
           "why": "Past philanthropy at a similar level shows both the capacity and the willingness to give. Other indicators show wealth or spending only."
@@ -155,10 +155,10 @@
         {
           "q": "Which research request is most likely to produce useful information quickly?",
           "choices": [
-            "\"Please send me everything you have on Sarah Kim.\"",
-            "\"Can you research my whole portfolio this week?\"",
-            "\"Is Sarah Kim rich?\"",
-            "\"I meet Sarah Kim with the dean on March 12 to discuss a possible $250,000 scholarship. Can you confirm her capacity and any gifts at that level elsewhere by March 5?\""
+            "\"Please send me everything you have on Sarah Kim, including her family, assets, board seats and all past giving.\"",
+            "\"Can you research my whole portfolio this week? I would like capacity and outside giving for every one of my prospects.\"",
+            "\"Is Sarah Kim rich? I am meeting her sometime this spring and would like a rough idea of what to ask her for.\"",
+            "\"I meet Sarah Kim on March 12 about a possible $250,000 scholarship. Can you confirm her capacity and similar gifts by March 5?\""
           ],
           "answer": 3,
           "why": "Specific requests with context and a deadline let researchers focus on what matters and deliver on time."
@@ -166,10 +166,10 @@
         {
           "q": "Research rates a prospect at $100,000 to $499,999. During a visit, the prospect mentions he is closing the sale of his manufacturing company next quarter. What should you do?",
           "choices": [
-            "Record the information in your contact report and flag it for research to review the rating",
-            "Change the rating yourself to $10 million or more",
-            "Keep the information private until the sale closes",
-            "Ask him the sale price at your next visit"
+            "Record it in your contact report and flag it for research to review the rating",
+            "Change the rating yourself to $10 million or more, since you heard it firsthand",
+            "Keep the information private until the sale closes, since deal news is confidential",
+            "Ask him the expected sale price at your next visit so you know what to propose"
           ],
           "answer": 0,
           "why": "New information from conversations should flow to research so the rating can be updated accurately."
@@ -177,10 +177,10 @@
         {
           "q": "A wealth screening returns 1,200 alumni with estimated capacity of $1 million or more. What is the best next step?",
           "choices": [
-            "Assign all 1,200 to frontline officers immediately",
-            "Have research review and prioritize the top matches, combining capacity with giving and engagement data",
-            "Send all 1,200 a proposal for $1 million",
-            "Ignore the screening, since screenings are unreliable"
+            "Assign all 1,200 to frontline officers right away so no high-capacity name is missed",
+            "Have research review and prioritize the top matches using giving and engagement data",
+            "Send all 1,200 a mailed appeal for a $1 million gift and follow up with whoever responds",
+            "Set the screening aside, since screening estimates are often outdated or simply wrong"
           ],
           "answer": 1,
           "why": "Screening results need verification and prioritization. Combining capacity with affinity data produces a manageable, credible list."
@@ -201,10 +201,10 @@
         {
           "q": "Your portfolio has 140 prospects. Ninety-five are in cultivation, 6 are approaching solicitation and 4 are in qualification. What is the main risk?",
           "choices": [
-            "Too many prospects are in stewardship",
-            "The portfolio is too small",
+            "Too many prospects are in stewardship, which leaves too few for active work",
+            "The portfolio is too small to support a typical annual proposal goal of 25",
             "Few gifts are likely to close soon, and the pipeline of new prospects is thin",
-            "There is no risk, since cultivation is the most important stage"
+            "There is no real risk, since cultivation is the most important stage of the cycle"
           ],
           "answer": 2,
           "why": "With few prospects near solicitation and few in qualification, both near-term results and future pipeline are at risk."
@@ -212,10 +212,10 @@
         {
           "q": "A colleague in the business school wants to invite one of your assigned prospects to a lecture. What is the best response?",
           "choices": [
-            "Refuse, since the prospect is assigned to you",
+            "Refuse, since the prospect is assigned to you and outside invitations can cause confusion",
             "Agree, coordinate on timing and messaging, and ask for a debrief afterward",
-            "Let the colleague take the prospect permanently",
-            "Tell the prospect not to attend business school events"
+            "Let the colleague take the prospect permanently, since the interest is in business",
+            "Tell the prospect to skip business school events until your strategy is in place"
           ],
           "answer": 1,
           "why": "Assignment calls for coordination, not exclusion. Shared engagement can deepen a prospect's ties to the institution."
@@ -223,10 +223,10 @@
         {
           "q": "Fifteen prospects in your portfolio have been in cultivation for more than three years with no clear interest in a gift. What should you recommend at your portfolio review?",
           "choices": [
-            "Keep them all, since they may give someday",
-            "Move them all to solicitation to force a decision",
-            "Delete their records",
-            "Review each one and propose releasing or reclassifying those without realistic prospects"
+            "Keep them all assigned, since long cultivation often pays off with a late gift",
+            "Move them all to solicitation to force a decision within the next quarter",
+            "Delete their records entirely so the portfolio reflects only active prospects",
+            "Review each one and propose releasing or reclassifying those without real potential"
           ],
           "answer": 3,
           "why": "Long-stalled prospects deserve an honest review. Releasing or reclassifying them keeps the portfolio focused and accurate."
@@ -247,9 +247,9 @@
         {
           "q": "After a pleasant qualification visit, a prospect says he is paying tuition for three children and cannot consider a significant gift for a few years. What is the best outcome to record?",
           "choices": [
-            "Disqualified, not interested",
-            "Qualified and ready for a proposal",
-            "Remove from all communications",
+            "Disqualified as not interested, since he cannot give for several years",
+            "Qualified and ready for a proposal, sized to fit around his tuition costs",
+            "Remove from all communications until his children have finished school",
             "Deferred, with his reasoning noted and a revisit date in about two years"
           ],
           "answer": 3,
@@ -258,10 +258,10 @@
         {
           "q": "You have tried to reach a prospect seven times over four months by phone, email, letter and through a classmate, with no response. What should you do?",
           "choices": [
-            "Disqualify her for non-response, document your attempts and return her to the annual giving pool",
-            "Show up at her home unannounced",
-            "Keep her in your portfolio indefinitely",
-            "Send her a proposal by mail"
+            "Disqualify her for non-response, document your attempts and return her to annual giving",
+            "Visit her home unannounced, since an in-person approach is much harder to ignore",
+            "Keep her in your portfolio indefinitely, since her circumstances could change at any point",
+            "Send her a written proposal by mail, since a concrete ask may finally prompt a reply"
           ],
           "answer": 0,
           "why": "After a reasonable number of attempts through varied channels, documenting non-response and releasing the prospect is appropriate."
@@ -269,10 +269,10 @@
         {
           "q": "Which disqualification note is most useful?",
           "choices": [
-            "\"Not a prospect.\"",
-            "\"No interest.\"",
-            "\"Enjoys alumni events but directs major philanthropy to her family foundation, which funds animal welfare. Prefers to remain an annual donor at about $1,000. Consider for planned giving outreach.\"",
-            "\"Visited once, did not seem rich.\""
+            "\"Not a prospect. We had a pleasant visit at her home, but she showed no interest in a major gift. Close file.\"",
+            "\"No interest. Enjoyed the conversation about campus and alumni events, but declined to discuss a gift.\"",
+            "\"Major giving goes to her family foundation (animal welfare). Will stay a $1,000 annual donor. Refer to planned giving.\"",
+            "\"Visited once, did not seem rich. Modest house and an older car. Recommend removing her from the portfolio.\""
           ],
           "answer": 2,
           "why": "Specific notes explain the reason, preserve the relationship and guide colleagues in annual giving and gift planning."

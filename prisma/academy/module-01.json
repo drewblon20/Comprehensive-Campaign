@@ -17,10 +17,10 @@
         {
           "q": "You meet Raj, a 1994 alumnus with strong capacity. He asks detailed questions about four-year graduation rates and cost per student. What is the best next step?",
           "choices": [
-            "Prepare outcome data for the program he asked about and share it at your next contact",
-            "Tell him a moving story about a scholarship recipient to balance out the numbers",
-            "Invite him to the reunion gala, since social events build affinity fastest",
-            "Ask him for an unrestricted gift so he can let the institution decide what works"
+            "Prepare outcome data for the program he asked about and share it next time",
+            "Tell him a moving story about a scholarship recipient to balance out all the numbers",
+            "Invite him to the reunion gala first, since social events tend to build affinity fastest",
+            "Ask him for an unrestricted gift so he can let the institution decide what works best"
           ],
           "answer": 0,
           "why": "Raj is signaling that he is motivated by measurable impact. Responding with the evidence he asked for builds credibility; switching to an emotional appeal ignores what he told you."
@@ -28,10 +28,10 @@
         {
           "q": "A long-time $500-a-year donor stopped giving two years ago. Her record shows receipts were mailed, but no other contact. What is the most likely cause?",
           "choices": [
-            "Her capacity dropped sharply",
+            "Her capacity dropped sharply, so she could no longer afford to give",
             "She shifted her giving to a competing organization with better branding",
             "She felt unappreciated and never learned what her gifts accomplished",
-            "She was offended by being asked too often"
+            "She was offended by being asked for another gift too often"
           ],
           "answer": 2,
           "why": "Lack of meaningful thanks and impact reporting is one of the most common reasons donors lapse. A receipt alone is not stewardship."
@@ -39,10 +39,10 @@
         {
           "q": "During a first visit, a donor says, \"Professor Lang is the reason I became a doctor.\" What should you do with that comment?",
           "choices": [
-            "Nothing yet; it is small talk and not relevant to a gift conversation",
-            "Immediately propose an endowed fund named for Professor Lang",
-            "Ask Professor Lang to call the donor that afternoon",
-            "Note it in the donor's words in the CRM and explore it further in later conversations"
+            "Let it pass for now; it is small talk and not relevant to a gift conversation",
+            "Propose an endowed fund named for Professor Lang while the feeling is still strong",
+            "Ask Professor Lang to call the donor that afternoon to deepen the personal connection",
+            "Record it in the donor's own words and explore it further in later conversations"
           ],
           "answer": 3,
           "why": "This is a motivation clue. Recording it accurately and exploring it over time lets you build a proposal around what the donor actually values, without rushing."
@@ -65,7 +65,7 @@
           "choices": [
             "The unit is on track because it has more prospects than gifts needed",
             "The unit needs about 13 more qualified prospects at the $1 million level",
-            "The chart is wrong and should be lowered to match the prospect pool",
+            "The chart is wrong and should be lowered to match the current prospect pool",
             "The unit should move its $500,000 prospects up to $1 million ratings"
           ],
           "answer": 1,
@@ -74,8 +74,8 @@
         {
           "q": "A board member says annual giving is a waste of staff time because it produces only 7 percent of campaign dollars. What is the strongest response?",
           "choices": [
-            "Agree and propose moving annual giving staff to major gifts",
-            "Point out that annual giving costs less than any other program",
+            "Agree and propose moving annual giving staff to major gifts, where the dollars are larger",
+            "Point out that annual giving costs less per dollar raised than any other fundraising program",
             "Explain that most major donors begin as annual donors, so the base feeds the top of the pyramid",
             "Suggest that annual giving be counted separately so it does not dilute campaign totals"
           ],
@@ -109,9 +109,9 @@
         {
           "q": "You learn that an endowed scholarship from the Garza family went unawarded for two years due to an administrative error. The error has now been fixed. What should you do?",
           "choices": [
-            "Say nothing, since the problem is resolved and the fund balance has grown",
-            "Mention it only if the family asks about recent recipients",
-            "Ask the dean to send a general thank-you letter without details",
+            "Say nothing, since the problem is resolved and the fund balance has grown in the meantime",
+            "Mention it only if the family asks about recent recipients at their next stewardship visit",
+            "Ask the dean to send a warm general thank-you letter to the family without the details",
             "Contact the family, explain what happened, and share how the backlog will be awarded"
           ],
           "answer": 3,
@@ -120,10 +120,10 @@
         {
           "q": "After a promising visit, you promised a donor a copy of the engineering school's strategic plan. It is now two weeks later and you have not sent it. What is the best action?",
           "choices": [
-            "Send it today with a brief apology, and set a reminder system so it does not happen again",
-            "Wait until the next scheduled visit and bring it in person",
-            "Skip it, since the donor has probably forgotten",
-            "Send a different, more impressive document instead"
+            "Send it today with a brief apology and set up reminders so it does not happen again",
+            "Wait until the next scheduled visit and bring it in person so you can walk him through it",
+            "Skip it, since the donor has probably forgotten and a late send would only draw attention",
+            "Send a different, more impressive document instead, such as the new campaign case statement"
           ],
           "answer": 0,
           "why": "Following through late is better than not at all, and acknowledging the delay shows reliability. Small promises are how personal trust is built."
@@ -131,10 +131,10 @@
         {
           "q": "You are leaving your role next month. Which step does the most to protect trust with your top donors?",
           "choices": [
-            "Send each donor a farewell email with your personal contact information",
+            "Send each donor a farewell email with your personal contact information so you stay connected",
             "Update CRM notes and arrange warm introductions to their new officer before you leave",
-            "Ask each donor to make their next gift before you leave so it is not lost",
-            "Avoid telling donors so they do not worry about the transition"
+            "Ask each donor to make their next gift before you leave so the momentum is not lost",
+            "Avoid telling donors until after you leave so they do not worry about the upcoming transition"
           ],
           "answer": 1,
           "why": "Good documentation and personal handoffs reduce the reset that turnover causes. Rushing gifts or hiding the change damages trust."
@@ -155,10 +155,10 @@
         {
           "q": "A 72-year-old donor who has given $2,500 a year for 15 years says she wants to do something significant but worries about outliving her savings. What should you explore?",
           "choices": [
-            "A five-year major gift pledge from her savings",
-            "Doubling her annual gift for the next two years",
-            "A planned gift, such as a charitable gift annuity or bequest, with the gift planning office",
-            "A naming opportunity at the $1 million level"
+            "A five-year major gift pledge paid from her savings, so she can see the impact now",
+            "Doubling her annual gift for the next two years so she can test a larger commitment",
+            "A planned gift, such as a gift annuity or bequest, with the gift planning office",
+            "A naming opportunity at the $1 million level, since she has shown 15 years of loyalty"
           ],
           "answer": 2,
           "why": "Her concern about outliving her assets points to planned giving options that provide income or take effect later. A gift planner is the right partner."
@@ -166,10 +166,10 @@
         {
           "q": "A donor plans to sell his company next year. Which gift type is he most likely to be able to consider then?",
           "choices": [
-            "An annual fund gift drawn from his salary",
+            "An annual fund gift drawn from his salary during the transition year",
             "A major gift funded from the sale proceeds or appreciated assets",
-            "A recurring monthly gift through payroll deduction",
-            "A matching gift from his former employer"
+            "A recurring monthly gift through payroll deduction at his firm",
+            "A matching gift from his former employer after the sale closes"
           ],
           "answer": 1,
           "why": "Liquidity events such as business sales make larger asset-based gifts possible. Timing conversations around them is a core major gift skill."
@@ -177,10 +177,10 @@
         {
           "q": "A donor asks whether her $500,000 bequest will count toward the current campaign at full value. What is the right response?",
           "choices": [
-            "Yes, all bequests count at full value",
-            "No, bequests never count toward campaigns",
-            "It depends on whether she tells her family",
-            "Explain that you will confirm how your institution's counting policy treats her specific gift, then follow up"
+            "Tell her yes, since bequests of that size count at full face value in most campaigns",
+            "Tell her no, since bequests are intentions that cannot count toward a campaign total",
+            "Tell her it depends mainly on whether she has shared the bequest with her family",
+            "Tell her you will confirm how the counting policy treats her gift and then follow up"
           ],
           "answer": 3,
           "why": "Counting rules for planned gifts vary by institution and by donor age and gift form. Never guess; confirm the policy before answering."
@@ -202,9 +202,9 @@
           "q": "A screening flags a prospect at $5 million or more in capacity. She has never given and has no recorded contact with the institution. What stage is she in, and what is the next step?",
           "choices": [
             "Identification; seek a qualification visit to test interest and fit",
-            "Cultivation; invite her to the president's holiday party",
-            "Solicitation; send a proposal for a $1 million gift",
-            "Stewardship; thank her for her interest"
+            "Cultivation; invite her to the president's holiday party to start building ties",
+            "Solicitation; send a proposal for a $1 million gift to gauge her reaction",
+            "Stewardship; thank her for her interest and add her to impact mailings"
           ],
           "answer": 0,
           "why": "A screening result is only a hypothesis. Until someone meets her and confirms interest, she remains an identified prospect needing qualification."
@@ -212,10 +212,10 @@
         {
           "q": "You have met a donor five times over two years. Each meeting is pleasant, but none has included a discussion of his giving interests or a next step. What is the main problem?",
           "choices": [
-            "He has been cultivated too quickly",
-            "He should have been solicited at the first meeting",
-            "He needs a wealth screening before anything else",
-            "Your contacts lack purpose; each cultivation step should advance learning and set a next step"
+            "He has been cultivated too quickly and needs more time before any gift discussion",
+            "He should have been solicited at the first meeting, while his interest was fresh",
+            "He needs a wealth screening before anything else so you know what to ask for",
+            "The contacts lack purpose; each one should deepen learning and set a next step"
           ],
           "answer": 3,
           "why": "Cultivation without purpose becomes socializing. Each contact should deepen understanding of the donor and move toward a decision."
@@ -223,10 +223,10 @@
         {
           "q": "Six months after Tom pledges $250,000, what stage of the cycle is he in?",
           "choices": [
-            "Identification",
-            "Qualification",
+            "Identification, since a new gift cycle starts from the beginning",
+            "Qualification, to confirm he still has capacity to pay the pledge",
             "Stewardship, which also begins cultivation for his next gift",
-            "The cycle is complete and no further work is needed"
+            "The cycle is complete, so no further work is needed until he pays"
           ],
           "answer": 2,
           "why": "After a gift, stewardship keeps the donor informed and engaged. Done well, it naturally leads to cultivation for a future gift."
@@ -247,9 +247,9 @@
         {
           "q": "A donor who made a $50,000 gift asks that her name not appear in the honor roll. The communications office says listing major donors encourages others. What should you do?",
           "choices": [
-            "List her name anyway, since recognition benefits the institution",
-            "List her as \"Anonymous\" without telling her, then explain later",
-            "Ask her to reconsider at least once before honoring her request",
+            "List her name anyway, since visible recognition of major donors benefits the institution",
+            "List her as \"Anonymous\" without telling her, then explain the compromise later",
+            "Ask her to reconsider once, explaining how her name could inspire other donors",
             "Honor her request, record it in the CRM and confirm with the communications office"
           ],
           "answer": 3,
@@ -259,9 +259,9 @@
           "q": "Your office mails impact reports each spring. Which report is most likely to strengthen a scholarship donor's relationship?",
           "choices": [
             "A report naming this year's recipient, her major and a short note from her",
-            "A glossy summary of total scholarship dollars awarded university-wide",
-            "A copy of the fund's investment policy statement",
-            "A reminder of the campaign goal and a pledge card"
+            "A glossy summary of total scholarship dollars awarded across the university",
+            "A copy of the fund's investment policy statement and recent returns",
+            "A reminder of the campaign goal with a pledge card for her next gift"
           ],
           "answer": 0,
           "why": "Specific, personal impact information shows the donor what their gift did. General statistics and new asks do not serve that purpose."
@@ -269,10 +269,10 @@
         {
           "q": "A donor's endowed fund will be redirected from a program that closed to a closely related program. When should the donor hear about it?",
           "choices": [
-            "After the change takes effect, in the annual report",
-            "Before the change, with a conversation about the options and the donor's preferences",
-            "Only if the gift agreement requires notification",
-            "Never, if the new program is similar enough"
+            "After the change takes effect, in the annual report the donor already receives",
+            "Before the change, in a conversation about the options and the donor's wishes",
+            "Only if the gift agreement requires notification; otherwise, at the next visit",
+            "Not at all, if the new program is similar enough to honor the original intent"
           ],
           "answer": 1,
           "why": "Changes to how a gift is used should be discussed with the donor in advance. Surprises damage trust and can create legal and ethical problems."

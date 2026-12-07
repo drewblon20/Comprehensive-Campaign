@@ -17,10 +17,10 @@
         {
           "q": "You are a new development officer in the law school. Your dean wants you to focus on a building project, while central advancement has set you a goal of 150 visits focused on scholarships. What is the best first step?",
           "choices": [
-            "Follow the dean, since she is closest to the work",
-            "Follow central advancement, since it sets performance standards",
+            "Follow the dean, since she is closest to the work and knows the school's needs",
+            "Follow central advancement, since it sets the performance standards you are measured on",
             "Raise the conflict with your unit leader so the priorities can be reconciled",
-            "Split your time evenly without telling either side"
+            "Split your time evenly between both goals without raising it with either side"
           ],
           "answer": 2,
           "why": "In a matrix structure, the unit leader is responsible for aligning school and central priorities. Escalating openly is better than choosing a side quietly."
@@ -29,9 +29,9 @@
           "q": "Which role is most likely to carry a portfolio of about 60 prospects rated at $1 million or more?",
           "choices": [
             "A senior director or principal gifts officer",
-            "An assistant director of annual giving",
-            "A discovery officer",
-            "A gift processing coordinator"
+            "An assistant director of annual giving programs",
+            "A discovery officer qualifying new prospects",
+            "A gift processing and records coordinator"
           ],
           "answer": 0,
           "why": "Senior frontline officers typically manage smaller portfolios of high-capacity prospects. Discovery and entry roles carry larger portfolios at lower gift levels."
@@ -63,9 +63,9 @@
         {
           "q": "During a cultivation visit, a donor mentions he owns farmland that has appreciated significantly and wonders if it could support a scholarship. What should you do next?",
           "choices": [
-            "Tell him land gifts are too complicated and suggest cash instead",
-            "Prepare a proposal for a scholarship funded by the land",
-            "Ask him to get an appraisal before you meet again",
+            "Tell him land gifts are too complicated and suggest a gift of cash or stock instead",
+            "Prepare a proposal for a scholarship funded by the land to bring to your next visit",
+            "Ask him to get a formal appraisal of the land before you meet again",
             "Involve the gift planning office to explore options with him and his advisors"
           ],
           "answer": 3,
@@ -74,10 +74,10 @@
         {
           "q": "A biology alumna runs her family's private foundation, which funds STEM education. Which office should you coordinate with before discussing a foundation grant?",
           "choices": [
-            "Alumni relations",
+            "Alumni relations, since she is a graduate",
             "Corporate and foundation relations",
-            "Annual giving",
-            "Gift processing"
+            "Annual giving, which tracks her gift history",
+            "Gift processing, which records grant receipts"
           ],
           "answer": 1,
           "why": "Foundation grants follow formal processes, and corporate and foundation relations typically manages those relationships and avoids duplicate approaches."
@@ -85,10 +85,10 @@
         {
           "q": "You want to visit a prospect, but the CRM shows he is assigned to the principal gifts office. What should you do?",
           "choices": [
-            "Visit anyway, since your school has a strong connection",
-            "Ask a faculty member to contact him on your behalf",
+            "Visit him anyway, since your school has a stronger and older connection to him",
+            "Ask a faculty member to contact him on your behalf so you avoid a clearance issue",
             "Contact the assigned officer to discuss strategy through the clearance process",
-            "Send him a proposal by mail to avoid a conflict over visits"
+            "Send him a proposal by mail instead, which avoids a conflict over visits"
           ],
           "answer": 2,
           "why": "Prospect management and clearance rules exist so that donors receive coordinated approaches. Work through the assigned officer."
@@ -109,10 +109,10 @@
         {
           "q": "After a lab tour, a donor tells you the professor said the donor could name the new lab for a $500,000 gift. Naming policy requires $1.5 million for that space. What should you do?",
           "choices": [
-            "Honor the professor's promise to protect the relationship",
-            "Tell the donor the professor was mistaken and end the conversation",
-            "Ask the professor to call the donor and retract the offer",
-            "Thank the donor, explain that naming follows a set policy, and offer options that fit both the donor's interest and the policy, while briefing the professor separately"
+            "Honor the professor's promise at $500,000, since breaking it could damage the relationship",
+            "Tell the donor plainly that the professor was mistaken, cite the $1.5 million policy and close the topic",
+            "Ask the professor to call the donor and retract the offer, since the promise was his to make",
+            "Thank the donor, explain the naming policy, offer options that fit it and brief the professor separately"
           ],
           "answer": 3,
           "why": "Informal promises must be corrected tactfully, with alternatives. The faculty member also needs gentle guidance to avoid repeating the issue."
@@ -120,10 +120,10 @@
         {
           "q": "A donor wants to endow a professorship in economics on the condition that the holder publish research supporting a particular policy view. What is the right response?",
           "choices": [
-            "Explain that the gift can support the field but cannot direct research conclusions, and explore alternatives",
-            "Accept the gift but leave the condition out of the written agreement",
-            "Accept the condition, since the gift is large",
-            "Decline immediately without discussing alternatives"
+            "Explain that the gift can support the field but not direct research conclusions, then explore options",
+            "Accept the gift but leave the condition out of the written agreement and handle it informally",
+            "Accept the condition, since the gift is large and the holder can still choose which questions to study",
+            "Decline the gift right away, since any donor condition on research is a threat to academic freedom"
           ],
           "answer": 0,
           "why": "Academic freedom means donors cannot control research conclusions or hiring decisions. A good officer explains this and seeks a gift that works for both sides."
@@ -131,10 +131,10 @@
         {
           "q": "Your new dean is reluctant to meet donors and says fundraising is \"not why I took this job.\" What approach is most likely to help?",
           "choices": [
-            "Report the dean to the provost",
+            "Report the dean's reluctance to the provost so expectations for the role can be clarified",
             "Schedule a monthly well-prepared meeting with a strong prospect to build early success",
-            "Handle all donor meetings yourself without the dean",
-            "Send the dean articles on the importance of fundraising"
+            "Handle all donor meetings yourself so the dean can focus on academic leadership",
+            "Send the dean articles and data on the importance of fundraising to deans' success"
           ],
           "answer": 1,
           "why": "A small, well-prepared commitment with a likely positive outcome builds confidence. Success tends to shift attitudes more than argument does."
@@ -155,10 +155,10 @@
         {
           "q": "An 88-year-old donor tells you she wants to leave her entire estate to the university. Her new caregiver attends every meeting and answers questions for her. What should you do?",
           "choices": [
-            "Proceed quickly with the bequest paperwork before her health declines",
-            "Ask the caregiver to help her sign the documents",
-            "Slow down, encourage involvement of her independent advisors or family, involve gift planning and document carefully",
-            "Decline to discuss any planned gift with her"
+            "Proceed quickly with the bequest paperwork so her wishes are secured before her health declines",
+            "Ask the caregiver to help her review and sign the documents, since she relies on that support",
+            "Slow down, involve gift planning and her own advisors or family, and document everything",
+            "Decline to discuss any planned gift with her, since the risk of a later challenge is too high"
           ],
           "answer": 2,
           "why": "Signs of possible vulnerability or undue influence require caution, independent advice and careful documentation, not haste or outright refusal."
@@ -166,10 +166,10 @@
         {
           "q": "After a visit, a donor mentions in passing that his son is in rehab. How should you handle this in your contact report?",
           "choices": [
-            "Record it in detail so colleagues avoid awkward topics",
-            "Leave it out or note only that the family is going through a difficult period, if relevant",
-            "Share it with the dean so she can send a personal note",
-            "Mention it in the prospect's research profile for future screenings"
+            "Record it in detail so colleagues know to avoid awkward topics at future visits with him",
+            "Leave it out, or note only that the family is going through a difficult time if relevant",
+            "Share it with the dean so she can send a personal note of support to the family",
+            "Mention it in the prospect's research profile so future screenings and reviews account for it"
           ],
           "answer": 1,
           "why": "Sensitive personal details should be omitted or described minimally. Notes should be factual, respectful and limited to what matters for the relationship."
@@ -177,8 +177,8 @@
         {
           "q": "A grateful donor offers you a $1,500 watch after his gift closes. What should you do?",
           "choices": [
-            "Accept it, since the gift has already closed",
-            "Accept it and report it on your taxes",
+            "Accept it graciously, since the gift has already closed and there is no conflict",
+            "Accept it and report it on your taxes so the arrangement is fully transparent",
             "Ask him to give the value to the scholarship fund instead, without involving anyone else",
             "Politely decline, explain the policy, and inform your supervisor"
           ],
@@ -201,10 +201,10 @@
         {
           "q": "It is May, and you are four proposals short of your annual goal of 25. Two prospects are friendly but have not discussed giving interests. What should you do?",
           "choices": [
-            "Make small asks to both so they count toward your goal",
-            "Discuss the shortfall with your manager and focus on advancing prospects who are actually ready",
-            "Convert two annual fund renewals into proposals",
-            "Ask a colleague to share credit on their proposals"
+            "Make small asks to both so they count toward your goal and open the gift conversation",
+            "Discuss the shortfall with your manager and focus on prospects who are ready",
+            "Convert two annual fund renewals into proposals so the shortfall is mostly covered",
+            "Ask a colleague to share credit on their proposals, since teamwork is encouraged"
           ],
           "answer": 1,
           "why": "Premature asks can cap a donor's giving for years. Talking honestly with your manager and focusing on ready prospects protects both the donor and your credibility."
@@ -212,10 +212,10 @@
         {
           "q": "An officer made 160 visits last year but only 8 proposals. What does this pattern most likely suggest?",
           "choices": [
-            "The officer is spending time with donors but not moving relationships toward decisions",
-            "The officer's portfolio is too small",
-            "The officer is asking too aggressively",
-            "The proposal goal is unrealistic"
+            "The officer is seeing donors but not moving relationships toward decisions",
+            "The officer's portfolio is too small to produce more than a handful of proposals",
+            "The officer is asking too aggressively, so donors are declining to go further",
+            "The proposal goal is unrealistic for an officer with that many visits"
           ],
           "answer": 0,
           "why": "High visits with few proposals often means cultivation without purpose. The officer may need help building strategies that lead to asks."
@@ -223,10 +223,10 @@
         {
           "q": "Thirty prospects in your portfolio have had no contact in 18 months, and you have no plans to reach them. What is the best step?",
           "choices": [
-            "Keep them assigned in case you have time later",
-            "Mark them as contacted after sending a newsletter",
-            "Ask research to remove their ratings",
-            "Review them with your manager and release those you will not work so they can be reassigned"
+            "Keep them assigned in case you have time later, since releasing them loses your history",
+            "Mark them as contacted after sending each one a newsletter, which keeps them warm",
+            "Ask research to remove their ratings so they no longer count against your portfolio",
+            "Review them with your manager and release those you will not work for reassignment"
           ],
           "answer": 3,
           "why": "Holding inactive names blocks other officers and leaves prospects unattended. Releasing them improves portfolio health for everyone."
@@ -247,10 +247,10 @@
         {
           "q": "You have a visit goal of 140 and are traveling to Denver next month. You have 12 portfolio prospects there. What is the best approach?",
           "choices": [
-            "Call prospects the week before you travel to see who is free",
-            "Begin outreach four to six weeks ahead, starting with the highest-priority prospects, and aim for three or four visits a day",
-            "Schedule only one visit per day to allow time for sightseeing with donors",
-            "Send a mass email to all 12 and visit whoever replies first"
+            "Call each prospect the week before you travel, since that is when calendars are most settled",
+            "Start outreach four to six weeks out with your top prospects and aim for three or four visits a day",
+            "Schedule only one visit per day so you have time for longer meals and sightseeing with donors",
+            "Send one email to all 12 announcing the trip, then book visits with whoever replies first"
           ],
           "answer": 1,
           "why": "Early outreach prioritized by importance gives the best chance of seeing the right people and making the trip efficient."
@@ -258,10 +258,10 @@
         {
           "q": "You are invited to a weekly 90-minute internal communications meeting where advancement is a minor agenda item. What should you do?",
           "choices": [
-            "Attend every week to be a team player",
-            "Stop attending without explanation",
-            "Ask whether you need to attend, and offer to send a short update or attend only when advancement items are discussed",
-            "Attend but work on email during the meeting"
+            "Attend every week, since showing up consistently is how you build internal partnerships",
+            "Stop attending without saying anything, since your time with donors matters more than meetings",
+            "Ask whether you need to attend, and offer a short update or to join only for advancement items",
+            "Attend each week but work on email and call notes during the parts that do not involve you"
           ],
           "answer": 2,
           "why": "Protecting donor time means questioning recurring meetings openly and finding a lighter way to contribute when full attendance is not needed."
@@ -270,9 +270,9 @@
           "q": "You have one open afternoon this week. Which use of it is most likely to affect your results this year?",
           "choices": [
             "Preparing a proposal for a prospect who has asked to see options for a $250,000 gift",
-            "Reorganizing your email folders",
-            "Researching 20 new names from a recent screening",
-            "Updating your LinkedIn profile"
+            "Reorganizing your email folders and CRM tasks so the rest of the year runs smoothly",
+            "Researching 20 new names from a recent screening to strengthen next year's pipeline",
+            "Updating your LinkedIn profile so prospects who look you up see a polished, professional image"
           ],
           "answer": 0,
           "why": "Prospects closest to a decision should get first claim on your time. A donor waiting for a proposal is the highest-value work available."
