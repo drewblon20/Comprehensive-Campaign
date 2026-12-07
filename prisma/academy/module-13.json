@@ -18,10 +18,10 @@
     {
      "q": "Angela Price, 45, a law firm partner, says she can't give $150,000 at once but earns well each year. What gift shape should her gift officer propose?",
      "choices": [
-      "A smaller outright gift of $30,000",
-      "A bequest only",
+      "A smaller outright gift of $30,000 that she can complete this year",
+      "A bequest commitment only, so her current income stays untouched",
       "A multi-year pledge, such as $30,000 a year for five years",
-      "A charitable remainder trust"
+      "A charitable remainder trust funded from her current savings"
      ],
      "answer": 2,
      "why": "Her capacity is income-driven and stronger over time, which a pledge fits. A smaller outright gift is tempting because it closes quickly, but it leaves most of her capacity untapped."
@@ -29,10 +29,10 @@
     {
      "q": "During a campaign, Howard Lim signs a $200,000 bequest intention, and the campaign counts it. Two years later he dies and the $200,000 arrives during the same campaign. How should it be reported?",
      "choices": [
-      "Count the $200,000 again as a new outright gift",
-      "Exclude it from campaign totals entirely",
-      "Count it as a pledge payment",
-      "Treat the realized bequest as fulfilling the commitment already counted, without adding it again to the campaign total"
+      "Count the $200,000 again as a new outright gift, since real cash has now arrived from his estate",
+      "Exclude it from the campaign total, since the cash arrived after the intention was first counted",
+      "Count it as a new pledge payment and report it with this year's campaign cash receipts",
+      "Record it as fulfilling the intention already counted, without adding it to the total again"
      ],
      "answer": 3,
      "why": "Counting both the intention and the realized bequest would double-count the same dollars. Counting it again is tempting because cash arrived, but it inflates campaign totals."
@@ -40,10 +40,10 @@
     {
      "q": "Rosa Delgado, 72, wants to endow a $1 million scholarship but has only $200,000 she is comfortable giving now. Which structure best fits?",
      "choices": [
-      "A blended gift: a $200,000 current gift or pledge to start awards now, plus a documented deferred gift such as a bequest or beneficiary designation to complete the endowment",
-      "Wait until she can afford $1 million outright",
-      "Ask for a $1 million pledge over 20 years",
-      "Reduce the goal to $200,000"
+      "A blended gift: $200,000 now to start awards, plus a documented bequest or beneficiary designation to complete the fund",
+      "Encourage her to wait until she can give $1 million outright, so the endowment is fully funded and named at once",
+      "Ask for a $1 million pledge paid over 20 years, so she reaches the full goal from her annual income alone",
+      "Reduce the goal to $200,000 and create a smaller named scholarship fund that she can complete right away"
      ],
      "answer": 0,
      "why": "A blended gift lets her see impact now and complete the full vision through her estate. A 20-year pledge is tempting because it reaches $1 million, but it likely exceeds counting windows and her comfortable cash flow."
@@ -65,10 +65,10 @@
     {
      "q": "Marisol Chen, a seasonal business owner, agrees to a $90,000 pledge to a land conservancy. Most of her income arrives in late summer. What is the best schedule to propose?",
      "choices": [
-      "Monthly payments of $1,500 for five years",
+      "Monthly payments of $1,500 for five years, so each installment stays small and manageable",
       "Annual payments timed for late summer or early fall, with reminders a month before",
-      "A single payment due January 1",
-      "No schedule; she can pay as she is able"
+      "A single payment due January 1 each year, which matches the standard pledge billing cycle",
+      "No fixed schedule, so she can pay whenever her business has a strong month or season"
      ],
      "answer": 1,
      "why": "Matching payments to her cash flow improves fulfillment. Leaving it open is tempting because it seems flexible and kind, but vague pledges are the ones most likely to go unpaid and cannot be reliably counted."
@@ -76,10 +76,10 @@
     {
      "q": "Two years into a $200,000 five-year pledge, Neil Barton misses a $40,000 payment. What should his gift officer do first?",
      "choices": [
-      "Send a second written notice and then a third",
-      "Write off the remaining pledge",
-      "Call him personally, ask how he is doing, and offer to adjust the schedule if needed",
-      "Report it to the board as delinquent"
+      "Send a second written notice and then a third, keeping a clear record of the balance",
+      "Write off the remaining pledge so he does not feel pressured during a hard time",
+      "Call him, ask how he is doing, and offer to adjust the schedule if needed",
+      "Report it to the board as delinquent so finance can adjust its projections"
      ],
      "answer": 2,
      "why": "A personal call preserves the relationship and often reveals a fixable reason. Sending more notices is the tempting routine step, but it feels like debt collection and can push a struggling donor away."
@@ -87,10 +87,10 @@
     {
      "q": "A hospital is building a new emergency department with construction starting next year. Dr. Farah Aziz offers $500,000 over five years. What adjustment might the gift officer suggest?",
      "choices": [
-      "Ask whether she would consider larger payments in the first two years to align with construction",
-      "Ask her to extend to ten years to lower annual payments",
-      "Ask her to pay only at the end of five years",
-      "Decline the pledge because construction needs cash now"
+      "Ask her to consider larger payments in the first two years, timed to construction",
+      "Ask her to extend to ten years so lower annual payments are easier for her to keep",
+      "Ask her to pay the full amount at the end of five years, once the building is done",
+      "Decline the pledge politely because construction needs cash now, not spread over five years"
      ],
      "answer": 0,
      "why": "Front-loading aligns the gift with the project's cash needs. Extending to ten years is tempting because it makes payments easier, but it may fall outside the campaign window and does not help construction."
@@ -112,10 +112,10 @@
     {
      "q": "Gerald Fox wants to give $20,000 to create a permanent named endowment for the music department. The institution's minimum for named endowments is $50,000. What is the best approach?",
      "choices": [
-      "Accept it as a named endowment anyway",
-      "Decline the gift",
-      "Tell him only endowments are recognized",
-      "Explain the minimum and offer options: a current-use gift now, or a pledge or estate commitment that reaches the minimum over time"
+      "Accept it as a named endowment anyway, since the fund can grow steadily over the years as he and his family add to it",
+      "Decline the gift respectfully, since the policy sets a firm minimum that applies to every named endowed fund",
+      "Tell him only endowments receive named recognition, so a smaller gift would go into the general fund unnamed",
+      "Explain the minimum and offer paths: a current-use gift now, or a pledge or estate gift that reaches it over time"
      ],
      "answer": 3,
      "why": "Offering a path to the minimum respects policy and the donor's intent. Accepting it anyway is tempting to please him, but it creates an undersized fund that produces little and sets a precedent against your policy."
@@ -123,10 +123,10 @@
     {
      "q": "A human services agency needs $300,000 to pilot a new youth mentoring program over three years. Donor Clara Bell asks whether to endow it. What should the gift officer recommend?",
      "choices": [
-      "Endow it so it lasts forever",
-      "An expendable gift spent over the three-year pilot, with a conversation about endowment later if the program succeeds",
-      "A bequest",
-      "Split it between general operating support and the board fund"
+      "Endow the full amount so the program has permanent support long after the three-year pilot ends",
+      "An expendable gift spent over the three-year pilot, with endowment discussed if the program works",
+      "A bequest commitment from the donor, so her support continues the program well beyond the pilot years",
+      "Split it between general operating support and the board fund to give the agency flexibility as needs shift"
      ],
      "answer": 1,
      "why": "An expendable gift matches a time-limited pilot. Endowing is tempting because it sounds permanent, but $300,000 endowed would produce only about $12,000 to $15,000 a year, too little to run the pilot."
@@ -134,10 +134,10 @@
     {
      "q": "Dr. Ravi Shah, 58, wants to fund nursing scholarships and says, 'I want to meet the students I help.' Which structure best matches his wishes?",
      "choices": [
-      "Current-use scholarships now, possibly paired with an endowment that grows over time",
-      "A deferred gift through his will only",
-      "An endowment that will pay out in a few years",
-      "Unrestricted support for the general fund"
+      "Current-use scholarships now, possibly paired with an endowment that grows later",
+      "A deferred gift through his will only, which allows him a much larger total commitment",
+      "An endowment that will begin paying out scholarships to students in a few years",
+      "Unrestricted support for the general fund, which the school can direct to nursing"
      ],
      "answer": 0,
      "why": "Current-use funding lets him meet students now, and an endowment can add permanence. A will-only gift is tempting as a large commitment, but it would not let him see the impact he explicitly wants."
@@ -159,10 +159,10 @@
     {
      "q": "The Patel family offers $1.5 million and asks to name a new $8 million library, which the naming table prices at $4 million. What should the gift officer do?",
      "choices": [
-      "Accept and name the library, since $1.5 million is a large gift",
-      "Ask leadership for a one-time discount",
-      "Thank them and present opportunities priced at their level, such as the reading room or an endowed collections fund, while keeping the library name available",
-      "Decline the gift"
+      "Accept and name the library, since $1.5 million is a large gift and the family may well add to it later",
+      "Ask leadership to approve a one-time discount on the library name, given the family's long loyalty",
+      "Thank them and offer opportunities priced at their level, such as the reading room or an endowed collections fund",
+      "Decline the gift, since accepting less than the listed price for any space would undermine the naming table"
      ],
      "answer": 2,
      "why": "Offering appropriately priced opportunities honors the family and the naming policy. Seeking a discount is tempting to close a big gift, but it undermines the table and is unfair to donors who paid full price."
@@ -170,10 +170,10 @@
     {
      "q": "A regional bank offers $2 million to name a hospital's new cardiac center. Recent news reports raise questions about the bank's lending practices. What should happen?",
      "choices": [
-      "Accept quickly before another donor emerges",
-      "Refer the proposed naming to the review process in the naming policy, which may include leadership and board review of reputational risk",
-      "Accept the money but not the name",
-      "Decline immediately without review"
+      "Accept quickly before another institution courts the bank, since a $2 million corporate gift is rare",
+      "Send the proposed name through the naming policy's review process, including board review of reputational risk",
+      "Accept the money but not the name, and recognize the bank on the donor wall alongside its other community partners",
+      "Decline immediately without review, since any public controversy could harm the hospital's reputation"
      ],
      "answer": 1,
      "why": "Corporate names with reputational questions require review under policy. Accepting quickly is tempting given the size, but a prominent name tied to controversy can harm the institution for years."
@@ -181,10 +181,10 @@
     {
      "q": "A donor's gift agreement for a named residence hall lacks any language on renovation, replacement or removal. Why is this a problem?",
      "choices": [
-      "Without it, the institution may be bound in situations it can't foresee, such as replacing the building or the donor's conduct harming the institution",
-      "It's not a problem; names are permanent",
-      "It means the donor can sell the name",
-      "It prevents the donor from adding to the gift"
+      "Without it, the institution may be bound if the hall is replaced or the donor causes harm",
+      "It's not a problem, since names on buildings are generally understood by both parties to be permanent",
+      "It means the donor could later sell or transfer the naming rights to another person or company",
+      "It prevents the donor from adding to the gift in later years without negotiating a new agreement"
      ],
      "answer": 0,
      "why": "Clear terms on duration, renovation and removal protect both parties. Assuming names are simply permanent is tempting, but buildings get replaced and situations change, and silence creates disputes."
@@ -206,10 +206,10 @@
     {
      "q": "Douglas Wren wants his $300,000 scholarship endowment to let him personally choose each year's recipient. What should the gift agreement provide?",
      "choices": [
-      "Give Douglas sole selection authority",
-      "Let Douglas and his children alternate choosing",
-      "Decline the gift",
-      "Keep selection with the institution's scholarship committee, and offer Douglas reports on recipients and opportunities to meet them"
+      "Give Douglas sole selection authority, since he knows the community and the students' families well",
+      "Let Douglas and his children alternate choosing recipients so the family stays involved over time",
+      "Decline the gift, since any donor involvement with recipients makes a scholarship fund too risky to accept",
+      "Keep selection with the scholarship committee, and offer Douglas reports on recipients and chances to meet them"
      ],
      "answer": 3,
      "why": "Donor selection of recipients can jeopardize the gift's charitable character and deductibility, so the institution selects. Giving him authority is tempting to secure the gift, but reports and meetings meet his wish for connection without the risk."
@@ -217,10 +217,10 @@
     {
      "q": "A gift officer drafts an endowment agreement restricting a fund to 'students majoring in typewriter repair.' What is the best revision?",
      "choices": [
-      "Keep it, since the donor asked",
-      "Talk with the donor about the underlying goal, broaden the purpose, and add variance language",
-      "Remove the restriction without telling the donor",
-      "Make the fund current-use instead"
+      "Keep the restriction as written, since honoring the donor's exact wishes comes first",
+      "Ask the donor about the underlying goal, broaden the purpose, and add variance language",
+      "Remove the restriction quietly in the final draft so the fund stays useful for decades",
+      "Make the fund current-use instead, so the narrow purpose can be met and then closed out"
      ],
      "answer": 1,
      "why": "Broadening the purpose and adding variance language preserves intent and long-term usefulness. Removing the restriction quietly is tempting as a fix, but it violates donor trust and the agreement process."
@@ -228,10 +228,10 @@
     {
      "q": "Ruth Kaminski signs an agreement endowing a summer science camp. Twenty years later, the camp has closed. Her agreement includes standard variance language, and she is still living. What should the institution do?",
      "choices": [
-      "Consult Ruth and redirect the fund, through the board, to the purpose closest to her original intent, such as other youth science programs",
-      "Move the fund to unrestricted operating support",
-      "Keep the money invested and spend nothing",
-      "Return the endowment to Ruth"
+      "Consult Ruth and have the board redirect the fund to the closest purpose, such as youth science programs",
+      "Move the fund to unrestricted operating support, where the board can use it wherever the need is greatest",
+      "Keep the money invested and spend nothing until the institution can restart a similar summer camp",
+      "Return the endowment to Ruth, since the purpose she funded no longer exists at the institution"
      ],
      "answer": 0,
      "why": "Variance language allows the board to redirect to the closest purpose, after consulting a living donor. Moving it to operating support is tempting because it is easy, but it ignores her intent and the agreement's terms."
@@ -253,10 +253,10 @@
     {
      "q": "Board chair Ellen Park offers a $100,000 challenge for a homeless shelter's capital campaign, but wants it to be all-or-nothing: if the shelter raises less than $100,000 in new gifts by June 30, she gives nothing. The shelter has already budgeted her gift. What should the gift officer propose?",
      "choices": [
-      "Accept all-or-nothing terms to maximize urgency",
-      "Ask her to consider releasing funds proportionally to what is raised, or giving the full amount regardless, so budgeted funds are not at risk",
-      "Decline the challenge",
-      "Accept and publicize it as an unconditional gift"
+      "Accept the all-or-nothing terms as offered, since the risk of losing everything creates the most urgency",
+      "Ask her to release funds in proportion to what is raised, or give the full amount regardless, to protect the budget",
+      "Decline the challenge, since conditional gifts are too risky for a budgeted shelter campaign to rely on",
+      "Accept and publicize it as an unconditional gift, since donors respond best to a simple, confident message"
      ],
      "answer": 1,
      "why": "Proportional or guaranteed terms protect budgeted funds while preserving urgency. Accepting all-or-nothing is tempting because it maximizes pressure, but a shortfall would leave a hole in the budget."
@@ -264,10 +264,10 @@
     {
      "q": "A university advertises that 'all gifts will be matched' on Giving Day, but the donor's match is capped at $25,000. Gifts reach $60,000 by noon. What should the university do?",
      "choices": [
-      "Keep the message unchanged to avoid discouraging donors",
-      "Quietly count the extra gifts as matched",
-      "Update the message promptly to say the match has been met, thank donors, and invite continued giving",
-      "Stop accepting gifts"
+      "Keep the message unchanged until the day ends to avoid discouraging donors who are about to give",
+      "Quietly count the extra gifts as matched, since the matching donor would likely agree to it",
+      "Update the message to say the match has been met, thank donors, and invite continued giving",
+      "Stop accepting gifts online right away, since the advertised match has now been fully used"
      ],
      "answer": 2,
      "why": "Accurate, timely communication keeps faith with donors. Leaving the message unchanged is tempting to maintain momentum, but it misleads donors about how their gifts are being used."
@@ -275,10 +275,10 @@
     {
      "q": "Which donor is the strongest candidate for a leadership gift at the start of a $20 million hospital campaign?",
      "choices": [
-      "A board member with high capacity and deep engagement in the project, approached during the quiet phase",
-      "A first-time donor identified by a wealth screening",
-      "A corporate sponsor of last year's gala",
-      "Any donor who expresses interest after the public launch"
+      "A board member with high capacity and deep engagement in the project, asked in the quiet phase",
+      "A first-time donor identified by a wealth screening as having the highest capacity in the region",
+      "A corporate sponsor of last year's gala whose company has a large annual community giving budget",
+      "Any donor who expresses strong interest after the public launch, when awareness is highest"
      ],
      "answer": 0,
      "why": "Lead gifts typically come early from insiders with high capacity and commitment, setting the pace for others. The wealth-screened first-timer is tempting because of capacity, but without affinity or engagement, a lead ask is premature."

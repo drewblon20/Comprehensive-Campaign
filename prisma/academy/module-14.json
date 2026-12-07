@@ -18,10 +18,10 @@
     {
      "q": "The board of Harbor Arts Center wants a $20 million campaign. The feasibility study's 45 interviewees signaled combined ranges of $6 million to $8 million, and no one indicated capacity above $1 million. The board chair says, \"People always lowball in interviews.\" What should the director of development recommend?",
      "choices": [
-      "Launch at $20 million anyway, since campaigns build momentum and new donors emerge",
-      "Recommend a lower goal or a longer quiet phase to develop lead gift prospects before setting the number",
-      "Commission a second study with a different consultant to get a better number",
-      "Announce $20 million but tell staff privately the real target is $10 million"
+      "Launch at $20 million anyway, since campaigns build momentum and new donors often emerge along the way",
+      "Recommend a lower goal or a longer quiet phase to build lead prospects before setting the number",
+      "Commission a second study with a different consultant to get a more reliable read on the goal",
+      "Announce $20 million publicly but tell staff privately that the working target is $10 million"
      ],
      "answer": 1,
      "why": "The interviewed group signaled well under half the goal and no one can anchor the top of the gift table, so the honest recommendation is a lower goal or more time to build lead prospects. Launching at $20 million on hope is tempting because momentum is real, but momentum cannot create a lead gift that the study shows does not exist."
@@ -29,10 +29,10 @@
     {
      "q": "During a feasibility interview, retired surgeon Dr. Amara Wells says she loves the cancer center plan but is worried the hospital CEO will leave before it is finished. How should the interviewer handle this?",
      "choices": [
-      "Reassure her that the CEO is committed and move on to the next question",
-      "Leave it out of the report because it is one person's opinion",
-      "Record it faithfully, probe what is behind it, and include leadership confidence as a theme if others raise it",
-      "Ask her for a gift on the spot to test whether the concern is serious"
+      "Reassure her that the CEO is fully committed to seeing the project through, then move to the next question",
+      "Leave it out of the final report, since one person's opinion about the CEO is not a reliable campaign finding",
+      "Record it faithfully, ask what is behind it, and report leadership confidence as a theme if others share it",
+      "Ask her for a gift on the spot to test whether the concern would actually change her level of giving"
      ],
      "answer": 2,
      "why": "Concerns about leadership are exactly the soft findings a study exists to surface, so the interviewer should explore and report them. Reassuring and moving on feels polite, but it suppresses information the board needs and teaches donors that their candor was not wanted."
@@ -40,10 +40,10 @@
     {
      "q": "Marcus Lee, a new campaign director at a private university, is asked to prepare for a feasibility study. The university has no list of costed priorities, only a strategic plan with broad themes. What should he do first?",
      "choices": [
-      "Work with the president and provost to translate the plan into a few costed, fundable priorities for a draft case",
-      "Begin interviews using the strategic plan themes so donors can shape the priorities",
-      "Hire a consultant to write a polished case statement with photos",
-      "Skip the study and start the quiet phase with the top prospects"
+      "Work with the president and provost to turn the plan into a few costed, fundable priorities for a draft case",
+      "Begin interviews built on the strategic plan's themes so that donors can help shape the priorities themselves",
+      "Hire a consultant to write a polished, illustrated case statement before any donor interviews begin",
+      "Skip the study and start the quiet phase with the top prospects, who can react to the plan directly"
      ],
      "answer": 0,
      "why": "A study tests a specific draft case; without costed priorities, donors have nothing concrete to react to and their giving ranges mean little. Letting donors shape priorities sounds donor-centered, but vague themes produce vague answers and make the study far less useful."
@@ -65,10 +65,10 @@
     {
      "q": "Priya Raman is drafting a gift table for a $10 million campaign at an independent school. Her first draft has a lead gift of $500,000 and relies on 120 gifts between $25,000 and $50,000. What is the most important problem with this table?",
      "choices": [
-      "It needs more gifts under $25,000 to show broad participation",
-      "The lead gift is too small, so the table depends on an unrealistically large number of mid-level gifts",
-      "It should start with the smallest gifts and build up to the goal",
-      "It is fine as long as the cumulative total reaches $10 million"
+      "It needs more gifts under $25,000 to show broad participation across the school community",
+      "The lead gift is too small, forcing the table to rely on too many mid-level gifts",
+      "It should list the smallest gifts first and build up, since most donors give at those levels",
+      "It is fine as long as the cumulative total reaches $10 million by the end of the table"
      ],
      "answer": 1,
      "why": "A lead gift of 5 percent of the goal flattens the table and pushes the burden onto far more mid-level gifts than most schools can secure. Reaching the goal on paper is the tempting answer, but any table can be made to sum; the test is whether its shape matches how real donors give."
@@ -76,10 +76,10 @@
     {
      "q": "Campaign director Tom Achebe's gift table calls for two gifts of $2 million. His database shows three prospects rated at $2 million or more, but gift officers say only one has shown any interest in the campaign priorities. What should Tom conclude?",
      "choices": [
-      "The row is covered because three prospects exceed the two gifts needed",
-      "Capacity ratings alone are enough for planning purposes at this stage",
+      "The row is covered, since three rated prospects already exceed the two gifts needed",
+      "Capacity ratings alone are a sound basis for planning at this early stage of the campaign",
       "The row is at risk, and he needs to identify and qualify more prospects at that level",
-      "He should lower all gift sizes so the table matches current interest"
+      "He should lower the gift sizes in that row so the table matches the interest shown so far"
      ],
      "answer": 2,
      "why": "Ratings measure capacity, not inclination, and planning ratios assume three or four qualified prospects per gift, so one interested prospect for two gifts is a serious gap. Counting three names against two gifts is tempting arithmetic, but it ignores both the planning ratio and what gift officers actually know."
@@ -87,10 +87,10 @@
     {
      "q": "A foundation board member asks campaign VP Elena Brooks for a copy of the gift table to share at a community lunch to show how close they are to the goal. What should Elena do?",
      "choices": [
-      "Explain that the table is a planning model rather than a forecast, and offer a progress summary of actual gifts and pledges instead",
-      "Send the full table with prospect names so the board member can speak knowledgeably",
-      "Send the table but remove the prospects-needed column",
-      "Decline and say campaign information is confidential until the public launch"
+      "Explain that the table is a planning model, not a forecast, and offer a summary of real commitments",
+      "Send the full table, including prospect names, so the board member can speak knowledgeably to the lunch guests",
+      "Send the table but remove the prospects-needed column, so no confidential planning details are shared",
+      "Decline and explain that all campaign information must stay confidential until the public launch event"
      ],
      "answer": 0,
      "why": "The gift table models what is needed, not what has been raised, so presenting it as progress would mislead; a summary of actual commitments answers the real question. Sending a trimmed table seems harmless, but audiences will still read it as a forecast and may draw wrong conclusions about who has given."
@@ -112,10 +112,10 @@
     {
      "q": "Six months into the quiet phase of a $15 million university campaign, gift officer Dana Whitfield has a warm prospect ready to commit $100,000 and a lead prospect not yet ready for a $3 million ask. Her supervisor wants early wins. What is the best approach?",
      "choices": [
-      "Close the $100,000 gift immediately to build momentum and tell the lead donor about it",
-      "Hold the $100,000 prospect indefinitely until the lead gift is secured",
+      "Close the $100,000 gift right away for momentum, and share the news with the lead prospect as a signal",
+      "Put the $100,000 prospect on hold indefinitely until the $3 million lead gift is secured and publicly announced",
       "Delay asking other mid-level prospects until the lead gift is closed, no matter how long it takes",
-      "Keep cultivating the $100,000 prospect while focusing effort on moving the lead prospect to an ask, so the top gift is not anchored by smaller ones"
+      "Keep the $100,000 prospect warm while readying the lead ask, so smaller gifts don't anchor the top gift"
      ],
      "answer": 3,
      "why": "Sequencing from the top down protects the size of lead gifts, so the effort should go to readying the lead ask while keeping the mid-level donor warm. Closing the easy gift for momentum is tempting, but sharing a $100,000 figure with a $3 million prospect can anchor that donor far lower."
@@ -123,10 +123,10 @@
     {
      "q": "The Westbrook Symphony board has 18 members. Twelve have pledged to the quiet phase. The executive director wants to begin soliciting the three lead prospects next month. What should she do first?",
      "choices": [
-      "Proceed, since two-thirds board participation is strong",
-      "Work with the board chair to secure commitments from the remaining six members so she can tell lead prospects the board is fully behind it",
-      "Ask the lead prospects to help persuade the remaining board members",
-      "Count the remaining board members' expected gifts and proceed"
+      "Proceed with the lead asks as planned, since two-thirds board participation is strong by most standards",
+      "Help the board chair secure the remaining six pledges so she can tell lead prospects every member has given",
+      "Ask the lead prospects to help persuade the remaining board members, since they share the vision",
+      "Count the remaining six board members' expected gifts as commitments and proceed with the lead asks next month"
      ],
      "answer": 1,
      "why": "Lead donors often ask whether the board has given, and being able to say every board member has committed is a powerful signal. Proceeding with two-thirds seems reasonable, but it leaves a visible gap that sophisticated donors will notice."
@@ -134,10 +134,10 @@
     {
      "q": "At month 18 of a planned two-year quiet phase, a hospital foundation has $7 million in signed pledges against a $20 million goal, plus verbal assurances totaling another $4 million. The CEO wants to launch at the spring gala. What is the best advice?",
      "choices": [
-      "Launch at the gala, since $11 million including verbal assurances is over half",
-      "Launch but lower the goal to $14 million to make the percentage look better",
-      "Use the next several months to convert the verbal assurances to signed pledges and reassess the goal before setting a launch date",
-      "Extend the quiet phase indefinitely until $20 million is raised"
+      "Launch at the gala as planned, since $11 million including verbal assurances is already over half the goal",
+      "Launch at the gala but lower the goal to $14 million so the percentage committed looks stronger at launch",
+      "Spend the coming months converting verbal assurances to signed pledges, then reassess the goal and date",
+      "Extend the quiet phase indefinitely until the full $20 million is raised, then announce the campaign"
      ],
      "answer": 2,
      "why": "Only signed commitments should count toward a launch threshold, and $7 million is 35 percent, so the right move is to convert verbal interest and then reassess. Counting verbal assurances is tempting because they are probably real, but some will shrink or vanish, and that would leave a public goal on a weak base."
@@ -159,10 +159,10 @@
     {
      "q": "The president of Crestview University wants to name a well-known former governor as campaign chair. The former governor has never given to the university and has said he is happy to lend his name but cannot do solicitations. What should the vice president for advancement advise?",
      "choices": [
-      "Name him chair, since his name will attract attention and donors",
-      "Name him co-chair with a working co-chair who will give and ask",
-      "Ask him to give a lead gift first and then decide",
-      "Consider an honorary role for him, and recruit as chair someone who will make a pace-setting gift and solicit others"
+      "Name him chair, since his name alone will attract attention, press coverage and new donors to the campaign",
+      "Name him co-chair alongside a working co-chair who will give and solicit, so the campaign gets both strengths",
+      "Ask him to make a lead gift first, and then decide on his campaign role based on how generously he responds",
+      "Consider an honorary role for him, and recruit as chair someone who will make a pace-setting gift and ask others"
      ],
      "answer": 3,
      "why": "The chair must give at a leadership level and ask others, so the working role should go to someone who will do both, with an honorary title possible for the governor. A co-chair arrangement is tempting, but it splits authority and still leaves a non-giving name at the top that donors will notice."
@@ -171,9 +171,9 @@
      "q": "Cabinet member Felicia Grant says she knows a prospect, Arthur Kim, well and wants to visit him herself next week to ask for $500,000. She has never made a solicitation. What should the gift officer do?",
      "choices": [
       "Thank her, prepare a briefing, and offer to join the visit or plan the ask with her in advance",
-      "Let her go alone, since she knows Arthur best",
-      "Tell her solicitations are handled only by staff",
-      "Suggest she simply invite Arthur to an event instead"
+      "Let her go alone, since she knows Arthur best and a staff member could make the visit feel formal",
+      "Tell her that solicitations at that level are handled only by staff, to protect the relationship",
+      "Suggest she simply invite Arthur to an event first, so the ask can wait for a better moment"
      ],
      "answer": 0,
      "why": "Pairing a first-time volunteer with staff support and a clear plan respects her relationship while protecting the ask. Letting her go alone honors her enthusiasm, but an unprepared first solicitation at that level can produce a lower gift or an awkward moment that is hard to repair."
@@ -181,10 +181,10 @@
     {
      "q": "A health system's campaign cabinet meets monthly. Meetings open with a 40-minute clinical presentation, followed by a financial update, and usually end without assignments. Attendance is falling. What change would most improve results?",
      "choices": [
-      "Move meetings to quarterly so members are less burdened",
-      "Add a meal and guest speaker to make meetings more appealing",
-      "Restructure meetings to center on prospect review and solicitation updates, ending with recorded assignments",
-      "Replace members who do not attend with new recruits"
+      "Move meetings to quarterly so busy members are less burdened and more likely to attend each one",
+      "Add a meal and a guest speaker to make meetings more appealing and social for busy volunteer leaders",
+      "Rebuild meetings around prospect review and solicitation updates, ending with clear assignments",
+      "Replace members who do not attend with new recruits who have more time to give the campaign"
      ],
      "answer": 2,
      "why": "Cabinet members stay engaged when meetings use their relationships and produce clear action, so the agenda itself needs to change. Meeting less often sounds respectful of time, but fewer unproductive meetings still produce no solicitations."
@@ -206,10 +206,10 @@
     {
      "q": "Midway through a $50 million university campaign, totals have flattened at $31 million. The VP wants to hold a second gala to restart momentum. Gift officer data show 60 open major gift proposals with no decision in over six months. What should the campaign director prioritize?",
      "choices": [
-      "Plan the gala, since public excitement drives giving",
-      "Lower the goal to $40 million to avoid an embarrassing shortfall",
-      "Launch a broad direct mail appeal to all alumni",
-      "Work through the stalled proposals with gift officers and volunteers, and consider a challenge gift to create urgency"
+      "Plan the second gala, since a visible public event can restart excitement among donors and drive new giving",
+      "Lower the goal to $40 million now to avoid an embarrassing public shortfall at the end of the campaign",
+      "Launch a broad direct mail appeal to all alumni to widen the donor base and bring new dollars into the campaign",
+      "Work the stalled proposals with gift officers and volunteers, and add a challenge gift for urgency"
      ],
      "answer": 3,
      "why": "Sixty stalled proposals are the clearest source of remaining dollars, and a challenge can give donors a reason to decide now. A gala is tempting because it is visible, but events raise awareness far more than they move major gift decisions."
@@ -217,10 +217,10 @@
     {
      "q": "Two weeks before a community hospital's campaign closes, the foundation is $400,000 short of a $12 million goal. A staff member suggests counting a donor's expressed intention to leave something in her will, with no documentation, at $500,000. What should the foundation president do?",
      "choices": [
-      "Count it, since the donor is sincere and the amount is reasonable",
-      "Decline to count undocumented intentions, focus on closing open proposals, and report honestly if the goal is not fully met",
-      "Extend the campaign by two years without announcing why",
-      "Count it at half value as a compromise"
+      "Count it, since the donor is clearly sincere and $500,000 is a reasonable estimate of her estate",
+      "Decline to count undocumented intentions, focus on open proposals, and report honestly if the goal is missed",
+      "Extend the campaign quietly by two years without announcing why, to allow time to close the gap",
+      "Count it at half value, $250,000, as a compromise between her stated intention and the lack of paperwork"
      ],
      "answer": 1,
      "why": "Counting requires documentation and consistent standards, and stretching definitions to hit a number undermines trust in every figure reported. Counting the bequest feels harmless because the donor is sincere, but undocumented intentions are not commitments, and doing it once invites the practice to spread."
@@ -228,10 +228,10 @@
     {
      "q": "Greenway Conservancy is preparing its campaign launch announcement. Which opening is strongest?",
      "choices": [
-      "\"Today we launch a $15 million campaign, and thanks to 85 generous families, $9 million is already committed to protecting the Greenway for the next generation.\"",
-      "\"Today we launch our most ambitious campaign ever, and we need your help to reach $15 million.\"",
-      "\"We are thrilled to announce a $15 million campaign that will transform our organization.\"",
-      "\"Please give generously to our $15 million campaign so we do not have to cut programs.\""
+      "\"Today we launch a $15 million campaign, and thanks to 85 families, $9 million is already committed to the Greenway.\"",
+      "\"Today we launch our most ambitious campaign ever, and we need every one of you to help us reach $15 million for the Greenway.\"",
+      "\"We are thrilled to announce a $15 million campaign that will transform the Greenway and the communities it serves for decades.\"",
+      "\"Please give generously to our $15 million campaign so we do not have to cut trail maintenance and our youth education programs.\""
      ],
      "answer": 0,
      "why": "Announcing substantial progress alongside the goal shows the campaign is credible and invites people to join a successful effort. The plea for help sounds urgent, but without evidence of progress it signals risk rather than momentum."
@@ -253,10 +253,10 @@
     {
      "q": "Near the end of a campaign, the CFO of Bayside Medical Center Foundation suggests counting a $2 million federal research grant to the hospital toward the campaign total because \"it supports the same priority.\" What should the campaign director say?",
      "choices": [
-      "Agree, since the grant funds a campaign priority",
-      "Count it only if the campaign is short of goal",
-      "Explain that government grants are not philanthropic gifts and are excluded under campaign counting principles, though the grant can be mentioned separately as related support",
-      "Count half of it as a compromise"
+      "Agree to count it, since the grant funds a campaign priority and the total should reflect all the new support",
+      "Count it only if the campaign is short of goal at the close, and disclose the grant's source in a footnote",
+      "Explain that government grants are not gifts and are excluded from campaign totals, though they can be noted separately",
+      "Count half of it as a compromise, since the grant supports the priority but is not from a private donor"
      ],
      "answer": 2,
      "why": "Campaign totals are meant to measure philanthropy, so government grants are excluded even when they advance the same goal, though they can be reported separately. Counting it because it supports the priority sounds reasonable, but it inflates the total and makes the campaign incomparable with others and with its own policy."
@@ -264,10 +264,10 @@
     {
      "q": "A small college's campaign report shows a $25 million total. The board treasurer, Ray Delgado, proposes budgeting $5 million a year for five years in new spending. The total includes $9 million in documented bequest intentions. What should the advancement VP advise?",
      "choices": [
-      "Separate spendable cash and current pledges from revocable bequest intentions, and budget only from the former, adjusted for expected pledge shrinkage",
-      "Approve the plan, since the campaign total is $25 million",
-      "Budget only from bequest intentions because they are the most certain",
-      "Delay any spending until all pledges are paid in full"
+      "Budget only from cash and current pledges, net of expected shrinkage, never from revocable bequests",
+      "Approve the plan, since the campaign total of $25 million is documented and the board has celebrated it",
+      "Budget only from the bequest intentions, since they are documented and the most certain of all the commitments",
+      "Delay any new spending until every pledge is paid in full, even if that takes the entire five-year period"
      ],
      "answer": 0,
      "why": "Bequest intentions may not be realized for decades and can be revoked, so budgets should rest on cash and current pledges with a realistic reserve. Approving the plan uses the headline number the board already celebrated, but that number was never meant to be a spending forecast."
@@ -275,10 +275,10 @@
     {
      "q": "Six months after Ridgeline Academy's campaign closed above goal, annual giving is down 18 percent, and two donors have missed pledge payments. The head of school asks what went wrong. What is the most accurate response?",
      "choices": [
-      "The campaign failed to inspire donors",
-      "The decline means the goal was set too high",
-      "Annual giving and pledges should be dropped as priorities now that the campaign is over",
-      "A post-campaign dip is common and should be planned for, and pledge payments need active stewardship and respectful reminders"
+      "The campaign failed to inspire donors deeply enough, so they had little reason to keep giving once it closed",
+      "The decline shows the goal was set too high, so donors stretched beyond what they could sustain afterward",
+      "Annual giving and pledge follow-up should be dropped as priorities now that the campaign has closed",
+      "A post-campaign dip is normal and should be planned for, with active stewardship of open pledges"
      ],
      "answer": 3,
      "why": "A temporary dip after a campaign is normal and pledge fulfillment requires dedicated follow-up, so the fix is planning and stewardship rather than blame. Calling the goal too high is tempting, but the campaign closed above goal, and the drop reflects donor fatigue and lapsed stewardship, not overreach."

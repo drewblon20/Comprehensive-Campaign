@@ -18,10 +18,10 @@
     {
      "q": "A donor tells gift officer Ben Oduya at a community hospital foundation that she wants to give $400,000 to open a new sleep disorders clinic. The hospital has not budgeted for a clinic. What should Ben do?",
      "choices": [
-      "Accept the gift and let the hospital figure out how to staff the clinic",
-      "Thank her, explore her interest, and check with hospital leadership about whether a clinic is planned and can be sustained before making any commitment",
-      "Tell her the hospital does not accept restricted gifts",
-      "Redirect her to the cancer center campaign without asking why she cares about sleep disorders"
+      "Accept the gift and let the hospital work out staffing for the clinic, since $400,000 gives it a strong start",
+      "Thank her, explore her interest, and ask hospital leadership whether a clinic is planned and sustainable before committing",
+      "Tell her politely that the hospital does not accept restricted gifts for programs it has not yet budgeted",
+      "Redirect her to the approved cancer center campaign instead, without asking why she cares about sleep disorders"
      ],
      "answer": 1,
      "why": "A gift that assumes staffing and space the hospital has not planned can leave the donor disappointed and the hospital burdened, so Ben should explore and confirm feasibility first. Accepting immediately is tempting because the money is real, but a gift the hospital cannot sustain damages trust far more than a short delay."
@@ -29,10 +29,10 @@
     {
      "q": "Lena Park moves from a small community hospital foundation to an academic medical center. A donor wants to endow a research fellowship in neurology with $200,000. What should Lena check first?",
      "choices": [
-      "Whether the local newspaper will cover the gift",
-      "Whether the donor would rather fund equipment",
-      "Whether the neurology chair is willing to thank the donor personally",
-      "The minimum endowment level for a fellowship and the approvals required from the department and dean's office"
+      "Whether the local newspaper will cover the gift, since visibility helps attract other donors",
+      "Whether the donor would rather fund equipment, which the neurology department can use right away",
+      "Whether the neurology chair is willing to thank the donor personally once the fund is set up",
+      "The minimum endowment for a fellowship and the approvals needed from department and dean"
      ],
      "answer": 3,
      "why": "Academic medical centers usually set minimums for named endowed funds and require departmental and dean approval, so Lena must confirm the gift can do what the donor wants. Asking for the chair's thank-you matters later, but it does no good if the fund cannot be created at that level."
@@ -40,10 +40,10 @@
     {
      "q": "In a health system with a system foundation and three local hospital foundations, a longtime donor to Oakdale Hospital complains that the system campaign is \"taking money away from our community.\" How should the Oakdale foundation director respond?",
      "choices": [
-      "Explain concretely how system priorities benefit Oakdale patients and offer options to designate gifts to Oakdale-based programs",
-      "Agree with the donor and promise all her gifts will stay local regardless of policy",
-      "Tell her the system decides priorities and local foundations have no say",
-      "Suggest she stop giving until the campaign is over"
+      "Show how system priorities help Oakdale patients, and offer ways to designate gifts to Oakdale programs",
+      "Agree with the donor and promise that all her gifts will stay in Oakdale, whatever the system policy says",
+      "Tell her firmly that the system board sets all priorities and local foundations have no real say in them",
+      "Suggest she pause her giving until the campaign is over, so her loyalty to Oakdale is not tested"
      ],
      "answer": 0,
      "why": "Local donors need to see how shared priorities serve their community, and offering legitimate local designations respects their loyalty. Agreeing with her outright is tempting, but promising something outside policy creates a commitment the director may not be able to keep."
@@ -65,10 +65,10 @@
     {
      "q": "Gift officer Raj Patel sees that a high-capacity patient was discharged from the cardiac unit three days ago after bypass surgery. He wants to send a letter this week mentioning the excellent cardiac surgery team. What should he do instead?",
      "choices": [
-      "Send the letter today so the experience is fresh",
-      "Call the patient at home to ask about recovery",
-      "Wait several weeks for recovery, and send a general thank-you that does not reference the surgery unless the patient has shared it",
-      "Ask the surgeon to bring up a gift at the follow-up appointment"
+      "Send the letter today, while the surgery and his gratitude for the cardiac team are still fresh in his mind",
+      "Call the patient at home this week to ask about his recovery and thank him for choosing the hospital",
+      "Wait several weeks, then send a general thank-you that mentions surgery only if he has shared it",
+      "Ask the surgeon to bring up a gift at the follow-up appointment, when the patient is most grateful"
      ],
      "answer": 2,
      "why": "Outreach should wait until the patient has recovered and should not reference a procedure the patient has not disclosed to the foundation. Sending it while the experience is fresh feels efficient, but it is too soon after surgery and the mention of cardiac surgery can feel intrusive."
@@ -76,10 +76,10 @@
     {
      "q": "At Lakeshore Health, the grateful patient program relies entirely on monthly wealth screening. Physician referrals are almost zero. What is the most useful next step?",
      "choices": [
-      "Buy a more detailed wealth screening service",
-      "Build relationships with physicians and nurses, explain what a referral looks like, and report back when referrals lead to meaningful gifts",
-      "Require physicians to submit three referrals per quarter",
-      "Stop the screening, since it is not producing results"
+      "Buy a more detailed wealth screening service that adds giving history and real estate data to each record",
+      "Build relationships with physicians and nurses, explain what a referral is, and report results back",
+      "Require physicians to submit three referrals per quarter so the program has a steady pipeline",
+      "Stop the screening entirely, since it has not produced results and the budget is better spent elsewhere"
      ],
      "answer": 1,
      "why": "Clinician referrals identify patients who have actually expressed gratitude, and caregivers refer more when they understand the process and see the results. Mandating quotas seems decisive, but it turns physicians into reluctant salespeople and erodes the trust the program depends on."
@@ -87,10 +87,10 @@
     {
      "q": "A patient's daughter, Ellen Morrow, calls the foundation upset after receiving a fundraising letter two weeks after her father died in the ICU. What should the foundation do first?",
      "choices": [
-      "Apologize sincerely, remove the family from solicitations, and review the filtering process that failed to catch the death",
-      "Explain that the letter was generated automatically",
-      "Offer to make a memorial gift in her father's name",
-      "Ask whether she would like to make a memorial gift instead"
+      "Apologize, remove the family from all solicitations, and fix the filter that missed the death",
+      "Explain that the letter was generated automatically and that no one on staff ever intended to cause her pain",
+      "Offer sincerely to make a memorial gift in her father's name on the foundation's behalf as an apology",
+      "Ask whether she would like to make a memorial gift instead, so the contact ends on a positive note"
      ],
      "answer": 0,
      "why": "A sincere apology, immediate suppression and a review of the filtering process address both the family's pain and the cause. Explaining that it was automated is tempting because it is true, but it sounds like an excuse and does nothing to prevent it from happening to another family."
@@ -112,9 +112,9 @@
     {
      "q": "Development officer Mia Torres wants to send a letter to patients seen in the cardiology department, opening with \"As someone living with heart disease, you know how important our work is.\" What is the problem?",
      "choices": [
-      "Nothing, since department of service may be used for fundraising",
-      "The letter should be sent by email rather than mail",
-      "The letter must be signed by the treating physician",
+      "Nothing, since department of service is information the rules allow foundations to use in fundraising letters",
+      "The letter should go by email rather than by mail, so it stays private from others in the household",
+      "The letter must be signed by the treating physician, since it refers to the patient's own care",
       "It states a diagnosis inferred from department of service, which is not permitted without authorization"
      ],
      "answer": 3,
@@ -123,10 +123,10 @@
     {
      "q": "A hospital foundation's opt-out instructions read: \"To be removed from future mailings, send a signed letter to the Foundation Office, P.O. Box 1200.\" What should the foundation change?",
      "choices": [
-      "Add a simple method such as a toll-free number, email address or prepaid reply card, so opting out is not burdensome",
-      "Nothing, since an opt-out is included",
-      "Remove the opt-out because the notice of privacy practices covers it",
-      "Require the patient's medical record number to process the request"
+      "Add a simple option, like a toll-free number, email or prepaid reply card, so opting out is easy",
+      "Nothing, since an opt-out is included and a signed letter confirms the patient's request is genuine",
+      "Remove the opt-out, since the notice of privacy practices already covers fundraising use of patient data",
+      "Require the patient's medical record number so the request can be matched to the right person"
      ],
      "answer": 0,
      "why": "The opt-out must be clear and not burdensome, and requiring a signed letter by mail is generally considered too difficult. Leaving it as is seems acceptable because an opt-out exists, but the rule is about how easy it is to use, not just whether it is mentioned."
@@ -134,10 +134,10 @@
     {
      "q": "During a cultivation lunch, patient-donor Harold Jensen tells gift officer Amy Liu in detail about his prostate cancer treatment. Amy wants to record this in the donor database so colleagues understand his motivation. What should she do?",
      "choices": [
-      "Record full details so the next gift officer is well informed",
-      "Record nothing at all about the conversation",
-      "Follow her organization's policy on clinical information in donor records, recording his interest in the cancer program without unnecessary medical detail",
-      "Ask Harold to sign a HIPAA authorization before lunch ends"
+      "Record the full treatment details so the next gift officer understands exactly why Harold cares about cancer care",
+      "Record nothing at all about the conversation, so no trace of his health or interests appears in the file",
+      "Follow policy on clinical information, recording his interest in the cancer program without unnecessary medical detail",
+      "Ask Harold to sign a HIPAA authorization before lunch ends so she can record everything he shared with her"
      ],
      "answer": 2,
      "why": "Following policy and recording his philanthropic interest without unnecessary clinical detail protects his privacy while keeping useful context. Recording full detail feels helpful to colleagues, but it puts sensitive health information into a fundraising database where it may be widely visible."
@@ -159,10 +159,10 @@
     {
      "q": "Dr. Helen Brooks, an oncologist, tells the foundation she would like to help but is uncomfortable \"asking patients for money.\" What is the best response from the gift officer?",
      "choices": [
-      "Explain that most physicians get comfortable after a few asks",
-      "Assure her she will not be asked to solicit patients; her role is to refer interested patients and share her vision, while foundation staff handle any ask",
-      "Suggest she include a giving envelope with her discharge paperwork",
-      "Thank her and stop involving her since she is not comfortable"
+      "Explain that most physicians get comfortable after a few asks, and offer to coach her through her first one",
+      "Assure her she won't be asked to solicit; her role is to refer interested patients and share her vision",
+      "Suggest she include a giving envelope with discharge paperwork so she never has to ask anyone directly",
+      "Thank her and stop involving her, since physicians who are uncomfortable rarely make good partners"
      ],
      "answer": 1,
      "why": "Physicians should not solicit their own patients, and clarifying the referral and vision role addresses her concern while keeping her engaged. Telling her she will get used to asking is tempting, but it pushes her toward a role that can compromise the care relationship."
@@ -170,10 +170,10 @@
     {
      "q": "A foundation receives about 40 physician referrals a year but has never told physicians what happened to them. Referrals are declining. What should the foundation do?",
      "choices": [
-      "Offer physicians a gift card for each referral",
-      "Ask department chairs to require referrals",
-      "Send physicians a list of every patient who donated and how much",
-      "Close the loop with referring clinicians, sharing appropriate updates such as a visit, a gift or the program it funded, within donor confidentiality limits"
+      "Offer physicians a gift card for each referral to show appreciation and encourage more referrals over time",
+      "Ask department chairs to require referrals from every physician as part of their annual performance expectations",
+      "Send physicians a list of every patient who donated and how much, so they see their referrals paid off",
+      "Tell referring clinicians what came of their referrals, like a visit or a gift, within confidentiality limits"
      ],
      "answer": 3,
      "why": "Clinicians keep referring when they see their referrals matter, and appropriate updates respect donor confidentiality while building trust. Sending a full donor list seems transparent, but it shares confidential giving information far beyond what any referring physician needs."
@@ -181,10 +181,10 @@
     {
      "q": "A family wants to thank nurse Carla Ruiz, who cared for their mother in hospice. They ask the foundation how to do something meaningful. What is the best suggestion?",
      "choices": [
-      "Invite a gift in Carla's honor to a nursing education or recognition fund, and make sure Carla and her manager learn of the tribute",
-      "Suggest they give Carla a cash gift directly",
-      "Recommend they give to the general fund since it is most flexible",
-      "Explain that gifts cannot be made in honor of staff"
+      "Invite a gift in Carla's honor to a nursing fund, and make sure she and her manager learn of it",
+      "Suggest they give Carla a cash gift directly, since a personal thank-you means the most to a hospice nurse",
+      "Recommend they give to the general fund, since it is the most flexible way to support the hospice",
+      "Explain that gifts cannot be made in honor of staff, though they are welcome to send a card to the unit"
      ],
      "answer": 0,
      "why": "A tribute gift to a nursing fund honors Carla, supports her profession and lets her know her care mattered. A direct cash gift may seem personal, but most hospitals restrict staff from accepting cash gifts from patients and families."
@@ -206,10 +206,10 @@
     {
      "q": "A donor offers $300,000 to name a new MRI machine \"in perpetuity\" for his late wife. The machine's expected service life is eight years. What should the gift officer propose?",
      "choices": [
-      "Accept the perpetual naming to honor his wife",
-      "Decline because equipment cannot be named",
-      "Explain that equipment names last for the machine's service life, and offer an option such as an endowed fund or a named space for a lasting tribute",
-      "Name the MRI suite permanently at the $300,000 level"
+      "Accept the perpetual naming to honor his wife, and carry her name forward to every replacement machine",
+      "Decline politely, since equipment cannot be named, and suggest a memorial gift to the general fund instead",
+      "Explain that equipment names last as long as the machine, and offer an endowed fund or a named space",
+      "Name the whole MRI suite permanently at the $300,000 level, since rooms last much longer than machines do"
      ],
      "answer": 2,
      "why": "Equipment is replaced, so its name should match its service life, and offering an endowed fund or space gives the donor a lasting tribute. Accepting perpetual naming is tempting out of compassion, but it creates a promise the hospital cannot keep when the machine is retired."
@@ -217,10 +217,10 @@
     {
      "q": "A $20 million emergency department expansion will be funded by $8 million in philanthropy and $12 million in hospital bonds. A campaign brochure says \"Your gifts will build our new emergency department.\" What should the foundation adjust?",
      "choices": [
-      "Nothing, since donors will help build it",
-      "Remove any mention of the emergency department",
-      "Increase the philanthropic goal to $20 million",
-      "Clarify that philanthropy is funding a significant share alongside hospital investment, so donors understand their role accurately"
+      "Nothing, since donors will help build it and the brochure's wording is broadly accurate as written",
+      "Remove any mention of the emergency department, so the brochure cannot possibly be read as overpromising anything",
+      "Increase the philanthropic goal to $20 million so the brochure's statement becomes literally and fully true",
+      "Clarify that philanthropy funds a significant share alongside hospital investment, so donors know their role"
      ],
      "answer": 3,
      "why": "Donors should understand that their gifts fund part of the project, and clear language prevents later feelings of being misled. Leaving it as is seems harmless because it is broadly true, but it implies donors are paying for the whole project, which can surface awkwardly at dedication."
@@ -228,10 +228,10 @@
     {
      "q": "A board member asks the foundation to name the new pediatric wing for a longtime friend who has pledged $500,000. The naming policy sets the minimum at $2 million. What should the foundation president do?",
      "choices": [
-      "Uphold the policy, explain it to the board member, and offer the friend naming options consistent with a $500,000 gift",
-      "Make an exception because the board member is influential",
-      "Name the wing temporarily until the friend can give more",
-      "Ask the board to lower the minimum to $500,000"
+      "Uphold the policy, explain it to the board member, and offer options suited to a $500,000 gift",
+      "Make an exception, since the board member is influential and the friend has a long record of loyal giving",
+      "Name the wing temporarily until the friend can give more, with the full name confirmed at $2 million",
+      "Ask the board to lower the minimum to $500,000 so the policy reflects what donors will actually give"
      ],
      "answer": 0,
      "why": "Consistent naming policy protects the value of future naming opportunities and fairness to other donors, and a $500,000 gift can still carry meaningful recognition. Making an exception feels like good board relations, but it sets a precedent every future donor will cite."
@@ -253,10 +253,10 @@
     {
      "q": "While still in the hospital after heart surgery, patient George Whitman tells gift officer Nina Castillo he wants to pledge $1 million to the cardiac unit and asks her to bring the paperwork tomorrow. What should Nina do?",
      "choices": [
-      "Bring the pledge form tomorrow before he changes his mind",
-      "Thank him warmly and suggest continuing the conversation after he is home, ideally including his family or advisor",
-      "Decline the gift since patients cannot give while hospitalized",
-      "Ask his cardiologist to confirm he is competent to sign"
+      "Bring the pledge form tomorrow as he asked, since his wish is clear and his gratitude may fade at home",
+      "Thank him warmly and suggest continuing the conversation once he is home, ideally with his family or advisor",
+      "Decline the gift for now, since hospital policy does not allow patients to make gifts while they are hospitalized",
+      "Ask his cardiologist to confirm he is competent to sign before bringing the pledge paperwork tomorrow"
      ],
      "answer": 1,
      "why": "Slowing down a large commitment made during hospitalization protects both the donor and the hospital, while still honoring his gratitude. Bringing the form tomorrow is tempting because the gift seems sincere, but a signature obtained in that setting is easy to question later and may not reflect his settled wishes."
@@ -264,10 +264,10 @@
     {
      "q": "The adult son of a recently deceased donor calls, angry that his mother left the hospital a large bequest. He believes a foundation staff member influenced her. What is the most important thing the foundation should have done in advance?",
      "choices": [
-      "Kept the bequest confidential from the family",
-      "Required the donor to sign a statement that her family agreed",
-      "Documented that the donor initiated the gift, encouraged her to involve her own advisor and family, and avoided staff being the sole influence on her decision",
-      "Offered the son a refund to avoid conflict"
+      "Kept the bequest confidential from the family, so relatives had no chance to pressure her into changing it",
+      "Required the donor to sign a statement that her family agreed with the bequest, its purpose and its full amount",
+      "Documented that she initiated the gift, urged her to involve her own advisor and family, and avoided sole staff influence",
+      "Offered the son a partial refund as soon as he called, to avoid a dispute that could become public and costly"
      ],
      "answer": 2,
      "why": "Documentation, independent advice and family involvement are the best protection against claims of undue influence. Requiring family agreement sounds protective, but it gives relatives a veto over the donor's own wishes, which is not the foundation's role."
@@ -275,10 +275,10 @@
     {
      "q": "A grateful patient hands nurse Jamal Henderson an envelope with $500 in cash as thanks for his care. Jamal brings it to the foundation. What should the foundation suggest?",
      "choices": [
-      "Let Jamal keep it, since it was meant for him",
-      "Return the cash to the patient without explanation",
-      "Deposit it in the general fund without telling the patient",
-      "Contact the patient to thank them, explain the staff gift policy, and offer to direct the gift to a fund in Jamal's honor, such as nursing education"
+      "Let Jamal keep it, since the patient clearly meant it for him personally and $500 is a modest thank-you",
+      "Return the cash to the patient without explanation, so neither Jamal nor the patient is put in an awkward position",
+      "Deposit it in the general fund without telling the patient, since the money still supports patient care",
+      "Thank the patient, explain the gift policy, and offer to direct it to a nursing fund in Jamal's honor"
      ],
      "answer": 3,
      "why": "Honoring the patient's intent through a tribute gift respects both the patient's gratitude and the policy restricting gifts to staff. Depositing it quietly seems efficient, but it changes the gift's purpose without the donor's consent and denies the patient the chance to honor Jamal."

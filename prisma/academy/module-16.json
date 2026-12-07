@@ -18,10 +18,10 @@
     {
      "q": "A new dean of nursing gives gift officer Carmen Diaz a list of 12 \"priorities,\" none with costs. A major prospect visit is in three weeks. What should Carmen do first?",
      "choices": [
-      "Bring the full list to the visit and let the prospect choose",
-      "Ask the prospect what they would like to fund and build a priority around it",
-      "Work with the dean to narrow the list and cost the top few priorities, and identify which fits this prospect before the visit",
-      "Postpone the visit until the college completes its strategic plan"
+      "Bring the full list to the visit and let the prospect choose, so the donor feels ownership of the gift",
+      "Ask the prospect what they would most like to fund, and build a new college priority around that answer",
+      "Work with the dean to narrow the list, cost the top few, and pick the priority that fits this prospect",
+      "Postpone the visit until the college finishes a full strategic plan with costed priorities for every area"
      ],
      "answer": 2,
      "why": "A focused, costed priority that matches the prospect lets the dean make a credible ask in three weeks. Letting the prospect pick from a long list feels donor-centered, but it signals that the college has not decided what matters and usually produces a smaller, scattered gift."
@@ -29,10 +29,10 @@
     {
      "q": "Alumnus Roy Feldman tells the business school's gift officer he wants to fund a program in environmental science, which is housed in the College of Arts and Sciences. What should the gift officer do?",
      "choices": [
-      "Coordinate with central advancement and the arts and sciences development team to connect Roy with the right program",
-      "Suggest he fund a sustainability elective in the business school instead",
-      "Tell Roy the business school cannot help with environmental science",
-      "Keep the relationship and accept the gift on behalf of the business school"
+      "Work with central advancement and the arts and sciences team to connect Roy with the right program",
+      "Suggest he fund a sustainability elective in the business school, which keeps the gift in the portfolio",
+      "Tell Roy the business school cannot help with environmental science and leave the next step to him",
+      "Keep the relationship and accept the gift for the business school, then transfer the funds internally"
      ],
      "answer": 0,
      "why": "Donor-centered fundraising means finding the donor's best fit at the university and coordinating across units. Steering him to a business school elective is tempting because it keeps the gift in the portfolio, but it risks a smaller, less satisfying gift and harms colleague trust."
@@ -40,10 +40,10 @@
     {
      "q": "Dean Marcus Hale complains that his donor visits feel unproductive. Gift officers send him a calendar invitation with the donor's name and nothing else. What change would help most?",
      "choices": [
-      "Reduce the number of dean visits",
-      "Let the dean choose which donors to visit",
-      "Have gift officers make all asks without the dean present",
-      "Provide a one-page brief for each visit with the donor background, visit objective, roles and ask language, and debrief within a day"
+      "Reduce the number of dean visits so the donors he does see get more of his limited time and attention",
+      "Let the dean choose which donors to visit, since he will be more engaged with people he already knows",
+      "Have gift officers make all asks without the dean present, and use the dean only for thank-you visits",
+      "Send a one-page brief with the donor's background, the visit goal, roles and ask language, and debrief within a day"
      ],
      "answer": 3,
      "why": "A dean who knows the goal, his role and the exact ask can be far more effective, and a quick debrief keeps strategy moving. Reducing visits seems like a kindness to a busy dean, but it cuts the college's most persuasive fundraising time instead of fixing why it is wasted."
@@ -65,10 +65,10 @@
     {
      "q": "A longtime football season ticket holder, Linda Marsh, asks the athletics development officer whether her $15,000 annual payment for priority seating rights is fully tax deductible. What is the best response?",
      "choices": [
-      "Yes, because it goes to a nonprofit university",
-      "Explain that under current federal law, payments for the right to buy athletic tickets are not deductible, and suggest she confirm details with her tax advisor",
-      "Tell her 80 percent is deductible",
-      "Suggest she call it a scholarship gift so it is deductible"
+      "Tell her yes, because the payment goes to a nonprofit university and supports student-athlete scholarships every year",
+      "Explain that federal law no longer allows a deduction for ticket-rights payments; she should ask her advisor",
+      "Tell her 80 percent is deductible, which is the long-standing rule for priority seating contributions",
+      "Suggest she designate the payment as a scholarship gift so it is fully deductible while she keeps her seats"
      ],
      "answer": 1,
      "why": "Current federal law does not allow a charitable deduction for payments tied to the right to purchase athletic tickets, and the donor's advisor should confirm her situation. The 80 percent answer is tempting because it was the rule for many years, but that provision no longer applies."
@@ -76,10 +76,10 @@
     {
      "q": "Central development plans a $2 million ask of alumnus Tyrone Webb for engineering scholarships next month. Athletics is about to ask him for $500,000 for a basketball facility. Neither team knew about the other's plan until a database check. What should happen next?",
      "choices": [
-      "Athletics should ask first because it has a stronger relationship",
-      "Both teams should proceed separately, since he can say no to either",
-      "Hold a joint prospect review to agree on strategy, sequencing or a combined proposal, with one lead relationship manager",
-      "Engineering should ask first because the gift is larger"
+      "Let athletics ask first, since it has the stronger relationship with Tyrone and the smaller, easier ask",
+      "Both teams should proceed separately, since he is a sophisticated donor who can say no to either one",
+      "Hold a joint prospect review to agree on sequencing or a combined proposal, with one lead manager",
+      "Engineering should ask first because its gift is larger, and athletics can follow a month or two later"
      ],
      "answer": 2,
      "why": "A coordinated strategy protects the donor relationship and often produces the largest total gift. Letting the larger ask go first sounds logical, but without coordination the athletics team may still approach him in the same month, and the donor experiences two competing asks."
@@ -87,10 +87,10 @@
     {
      "q": "A booster asks gift officer Kevin Lam whether he can donate to the university's affiliated NIL collective and receive a tax deduction. Kevin is unsure how the collective is organized. What should he do?",
      "choices": [
-      "Avoid saying the payment is deductible, explain that he will check with the compliance office, and suggest the booster consult his tax advisor",
-      "Tell him it is deductible because the collective supports students",
-      "Tell him it is not deductible under any circumstances",
-      "Suggest he give to athletics scholarships instead without explaining why"
+      "Avoid calling it deductible, check with compliance, and suggest he consult his own tax advisor",
+      "Tell him it is deductible, since the collective is affiliated with the university and supports its students",
+      "Tell him plainly it is not deductible under any circumstances, so he does not form false expectations",
+      "Steer him toward athletics scholarships instead, without explaining the reason for the redirection"
      ],
      "answer": 0,
      "why": "NIL collectives vary in structure, many are not charities, and Kevin should not make a tax claim he cannot verify. Saying it is never deductible sounds cautious, but it is also a tax claim he cannot verify, and the right answer depends on facts he does not have."
@@ -112,10 +112,10 @@
     {
      "q": "During family weekend, a parent of a high school junior who is touring the college with an older sibling tells the parent giving director, \"We'd be happy to make a significant gift if it helps our younger one get in.\" What should the director say?",
      "choices": [
-      "Thank him and suggest they discuss it after the application is submitted",
-      "Say nothing about admissions and change the subject",
-      "Tell him that gifts can sometimes be considered for legacy families",
-      "Clearly explain that admission decisions are made separately from philanthropy, and refer any admissions questions to that office"
+      "Thank him warmly and suggest they discuss a gift after the application has been submitted and reviewed",
+      "Say nothing about admissions and change the subject, to avoid an awkward moment with the whole visiting family",
+      "Tell him that gifts can sometimes be considered for legacy families as part of the admissions review",
+      "State clearly that admission is separate from giving, and refer admissions questions to that office"
      ],
      "answer": 3,
      "why": "A clear, immediate statement that philanthropy and admissions are separate protects the family, the institution and the integrity of admissions. Changing the subject feels less awkward, but it leaves the impression that the offer might still be considered."
@@ -123,10 +123,10 @@
     {
      "q": "A college's parent fund raises most of its money from seniors' parents, and gifts drop by 70 percent after graduation. What change would most improve long-term results?",
      "choices": [
-      "Engage high-capacity families in the first year and build a transition plan, such as a parents emeriti group, before graduation",
-      "Focus parent fundraising on senior parents only",
-      "Send parents the alumni fund appeal after graduation",
-      "Stop the parent program and focus on alumni"
+      "Engage high-capacity families from the first year, and plan a transition like a parents emeriti group",
+      "Focus parent fundraising on senior parents only, since they give the most and feel the most engaged",
+      "Add parents to the alumni fund appeal after graduation so they stay connected to the college's annual giving",
+      "Stop the parent program and focus on alumni, who can give for a lifetime rather than only four years"
      ],
      "answer": 0,
      "why": "Starting early lengthens the giving window, and a deliberate transition gives parents a reason to stay involved after graduation. Sending the alumni appeal seems efficient, but parents are not alumni, and a generic appeal does not speak to why they gave."
@@ -134,10 +134,10 @@
     {
      "q": "Director of parent giving Owen Barker wants to increase leadership parent gifts. Current appeals describe the college's general budget needs. What is the most effective adjustment?",
      "choices": [
-      "Increase the number of appeals sent each year",
-      "Describe the endowment's investment performance",
-      "Focus appeals on specific student-experience priorities parents care about, such as counseling, career services or emergency aid, with concrete impact data",
-      "Ask parents to give to the general fund because it is most flexible"
+      "Increase the number of appeals sent each year, so parents have more chances to make a leadership gift",
+      "Describe the endowment's investment performance to show parents the college manages its money well over time",
+      "Focus appeals on priorities parents care about, such as counseling or emergency aid, backed by impact data",
+      "Ask parents to give to the general fund, since it is the most flexible and serves every student equally"
      ],
      "answer": 2,
      "why": "Parents respond to priorities that affect their children's experience, and specific data makes the case concrete. More appeals is the tempting fix because it is easy, but more of an unpersuasive message rarely produces leadership gifts."
@@ -159,10 +159,10 @@
     {
      "q": "A university's young alumni appeal asks recent graduates for $500 to join a leadership giving society. Response is under 1 percent. What should the young alumni officer change?",
      "choices": [
-      "Raise the society level to make it more prestigious",
-      "Stop asking young alumni until they reach their tenth reunion",
-      "Send the same appeal more often",
-      "Offer smaller and monthly giving options, emphasize consistency and peer participation, and recognize consecutive years of giving"
+      "Raise the society level to make membership more prestigious and appealing to the most ambitious young graduates",
+      "Stop asking young alumni until their tenth reunion, when they will have more income and can give at $500",
+      "Send the same appeal more often, since young alumni are busy and need several reminders before they respond",
+      "Offer smaller and monthly options, stress consistency and peer participation, and recognize consecutive years of giving"
      ],
      "answer": 3,
      "why": "Accessible amounts and recognition for consistency build habits that lead to larger gifts later. Waiting until the tenth reunion is tempting because current results are poor, but it gives up the years when giving habits form."
@@ -170,10 +170,10 @@
     {
      "q": "Six months before a 25th reunion, reunion giving officer Paul Navarro has a committee focused on participation but has not screened the class for major gift prospects. What should he do?",
      "choices": [
-      "Screen the class now, assign top prospects to gift officers and pursue major gift conversations alongside participation efforts",
-      "Continue focusing on participation, since that is the reunion goal",
-      "Ask committee members to mention major gifts in their participation calls",
-      "Postpone major gift asks until the 30th reunion"
+      "Screen the class now, assign top prospects to gift officers, and add major gift asks to the plan",
+      "Continue focusing on participation, since that is the reunion goal and the committee is built for it",
+      "Ask committee members to raise major gifts during their participation calls with classmates this spring",
+      "Postpone major gift asks until the 30th reunion, when classmates will have greater capacity to give"
      ],
      "answer": 0,
      "why": "Reunions are prime major gift opportunities, and six months is still enough time to screen, visit and ask. Leaving it to committee calls is tempting because the committee is already active, but peer participation calls are not the right setting for six-figure conversations."
@@ -181,10 +181,10 @@
     {
      "q": "A recent graduate, Jasmine Ortiz, has given $15 a year for four consecutive years. Her alumni office has never acknowledged her beyond an automated receipt. What is the most valuable next step?",
      "choices": [
-      "Ask her to increase her gift to $100",
-      "Wait until she gives more before thanking her personally",
-      "Thank her personally for four consecutive years and recognize her loyalty, perhaps through a consistency-based giving society",
-      "Remove her from the mailing list to save costs"
+      "Ask her to increase her gift to $100 this year, now that she has shown four years of loyalty",
+      "Wait until she gives more before thanking her personally, since a $15 gift is covered by the receipt",
+      "Thank her personally for four consecutive years, perhaps through a consistency-based giving society",
+      "Remove her from the printed mailing list to save costs, since $15 a year barely covers postage"
      ],
      "answer": 2,
      "why": "Recognizing consistent giving reinforces the habit that predicts future major and planned gifts. Asking her to upgrade is tempting because she is clearly loyal, but asking before thanking her tells her the relationship is only about the amount."
@@ -206,10 +206,10 @@
     {
      "q": "Oakridge School's spring gala grossed $250,000, spent $140,000 and used about 1,800 volunteer hours. The board wants to make it bigger next year. What should the development director recommend?",
      "choices": [
-      "Expand the silent auction to raise gross revenue",
-      "Analyze net revenue and volunteer time, and consider simplifying the event and adding a paddle raise tied to a specific priority",
-      "Cancel the gala and replace it with a direct mail appeal",
-      "Raise ticket prices by 50 percent"
+      "Expand the silent auction to raise gross revenue and give guests more ways to participate during the evening",
+      "Look at net revenue and volunteer time, and consider a simpler event with a focused paddle raise",
+      "Cancel the gala entirely and replace it with a direct mail appeal that costs far less to run each year",
+      "Raise ticket prices by 50 percent, since families attending a school gala can usually afford more"
      ],
      "answer": 1,
      "why": "Looking at net revenue and effort shows whether the event is worth its cost, and a focused paddle raise often increases net results. Expanding the auction raises gross numbers, which is tempting, but it usually adds expense and volunteer burden faster than it adds net revenue."
@@ -217,10 +217,10 @@
     {
      "q": "At a school auction, parent Elaine Chu pays $3,000 for a week at a vacation home with a fair market value of $2,000. She asks how much is deductible. What should the school tell her?",
      "choices": [
-      "The full $3,000 is deductible",
-      "Nothing is deductible because it was an auction",
-      "Half is deductible under school policy",
-      "Generally, the amount paid above fair market value, here $1,000, may be deductible, and she should confirm with her tax advisor"
+      "The full $3,000 is deductible, since the entire payment went to the school and supports its programs",
+      "Nothing is deductible, because an auction purchase is treated as a sale and never counts as a charitable gift at all",
+      "Half is deductible under school policy, which splits each auction payment between gift and purchase",
+      "Generally only the amount above fair market value, here $1,000, may be deductible, to confirm with her tax advisor"
      ],
      "answer": 3,
      "why": "For auction purchases, the potentially deductible amount is generally what was paid above the item's fair market value. Saying nothing is deductible sounds safely conservative, but it is inaccurate when a buyer clearly overpays and can discourage generous bidding."
@@ -228,10 +228,10 @@
     {
      "q": "A fifth-grade parent volunteer asks the development office for a list of every family's gift amounts over the past five years so she can \"see who is holding back.\" What should the office provide?",
      "choices": [
-      "Only what she needs for her assigned families, such as prior giving and a suggested ask, under confidentiality expectations",
-      "The full list, since she is a trusted volunteer",
-      "Nothing, since volunteers should not see gift information",
-      "Total giving by grade with family names included"
+      "Only what she needs for her assigned families, like prior giving and a suggested ask, kept confidential",
+      "The full list, since she is a trusted volunteer who already knows many of the school's families quite well",
+      "Nothing at all, since volunteers should never see gift information, even for the families they ask",
+      "Total giving by grade with family names included, so she can compare her own class with the other grades"
      ],
      "answer": 0,
      "why": "Volunteers need limited, relevant information to make effective asks, and confidentiality protects families. Refusing everything feels protective, but it leaves her unable to make informed, appropriate asks of her own families."
@@ -253,10 +253,10 @@
     {
      "q": "A regional manufacturer offers Ridgeview Community College $200,000 to fund a training program, on the condition that the college deliver 400 hours of customized training to the company's own employees. How should the foundation handle this?",
      "choices": [
-      "Accept it as a charitable gift and issue a full acknowledgment",
-      "Recognize that the arrangement provides substantial services to the company, treat it as a contract through the college, and discuss any separate philanthropic support",
-      "Decline the arrangement because colleges cannot work with employers",
-      "Accept it as a gift but do not mention the training in the acknowledgment"
+      "Accept it as a charitable gift and issue a full acknowledgment, since it supports the college's workforce mission",
+      "Treat it as a contract through the college, since the company receives substantial services, and discuss any separate gift",
+      "Decline the arrangement, since community colleges cannot accept any funds tied to training for a single employer",
+      "Accept it as a gift but leave the training hours out of the acknowledgment letter to keep the record simple"
      ],
      "answer": 1,
      "why": "When a company receives substantial services in return, the arrangement is a contract rather than a gift, and keeping them separate protects both parties. Accepting it as a gift is tempting because the money supports a college mission, but it misrepresents the transaction and can mislead the company about its tax treatment."
@@ -264,10 +264,10 @@
     {
      "q": "A local bank's foundation officer asks Tri-Valley Community College Foundation why private gifts are needed when the college receives state funding. What is the strongest response?",
      "choices": [
-      "Public funding covers everything, but gifts help the college grow",
-      "State budgets are unreliable, so the college depends on donors",
-      "Explain that public funds cover core instruction, while philanthropy fills specific gaps such as emergency aid, equipment and new programs, with data on outcomes like retention",
-      "Suggest the bank lobby the state for more funding instead"
+      "Explain that public funding covers everything essential, but gifts help the college grow and try new things",
+      "Explain that state budgets are unreliable, so the college depends on donors to keep programs running and its doors open",
+      "Explain that public funds cover core instruction, while gifts fill gaps like emergency aid, with outcome data",
+      "Suggest the bank use its influence to lobby the state for more funding, which would reach many more students"
      ],
      "answer": 2,
      "why": "A clear explanation of what philanthropy does that public funding does not, with outcomes, answers the question directly. Stressing unreliable state budgets is tempting because it may be true, but it frames giving as a bailout rather than an investment in specific results."
@@ -275,10 +275,10 @@
     {
      "q": "A community college foundation has given 300 emergency grants this year but has not tracked student outcomes. A family foundation is considering a $100,000 grant. What should the director do?",
      "choices": [
-      "Work with institutional research to measure retention and completion for grant recipients compared with similar students, and share the results with the foundation",
-      "Submit the proposal with stories from several grateful students",
-      "Ask the family foundation to fund outcome tracking first",
-      "Report the number of grants as the main outcome"
+      "Have institutional research compare recipients' retention and completion with peers, and share it",
+      "Submit the proposal with stories from several grateful students, since funders respond to real student voices",
+      "Ask the family foundation to fund outcome tracking first, before it supports any more emergency grants",
+      "Report the number of grants as the main outcome, since 300 students helped in one year is a strong result"
      ],
      "answer": 0,
      "why": "Outcome data comparing recipients with similar students shows whether the grants work, which is what funders need to see. Student stories are tempting because they are moving, but on their own they do not show whether the program changes retention."
