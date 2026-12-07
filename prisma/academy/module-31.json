@@ -17,10 +17,10 @@
     {
      "q": "You find that a prospect is listed in a hospital's annual report in the '$100,000 to $249,999' giving range. What should you record?",
      "choices": [
-      "$249,999, since they might have given the maximum",
-      "$175,000, the middle of the range",
+      "$249,999, since they may well have given the maximum in the range",
+      "$175,000, the middle of the range, as the most likely amount",
       "$100,000 to the hospital, with the annual report as the source",
-      "Nothing, because ranges are not precise enough to use"
+      "Nothing, since a range is not precise enough to record a figure"
      ],
      "answer": 2,
      "why": "Use the bottom of a listed range and record the source. It keeps estimates conservative and lets colleagues verify the figure."
@@ -29,7 +29,7 @@
      "q": "Which public source is generally the most reliable for the value of stock a corporate executive holds in their own company?",
      "choices": [
       "A news profile describing them as wealthy",
-      "SEC proxy statements and Form 4 filings",
+      "SEC proxy statements and Form 4 insider filings",
       "Their home's assessed value",
       "A guess based on their job title"
      ],
@@ -39,10 +39,10 @@
     {
      "q": "A colleague suggests adding a prospect's recent political contributions and the candidates they supported to the research file. What is the best response?",
      "choices": [
-      "Add them, since FEC records are public",
-      "Add only the candidates, not the amounts",
-      "Leave them out: they create risk, can feel invasive to the donor, and add little that other sources don't show",
-      "Add them but mark the file confidential"
+      "Add them, since FEC records are public and show a capacity to give",
+      "Add only the candidates, not the amounts, to limit what is recorded",
+      "Leave them out: they add risk, can feel invasive and rarely change strategy",
+      "Add them, but mark the file confidential so only the team can see it"
      ],
      "answer": 2,
      "why": "Being public does not make information appropriate. Partisan details in a donor file create reputational risk and rarely change the strategy."
@@ -63,7 +63,7 @@
     {
      "q": "A prospect's only known signal is a $25,000 gift to a local land trust. Using CC's rules, what is a reasonable five-year capacity range?",
      "choices": [
-      "$25,000 exactly",
+      "$25,000, exactly matching that gift",
       "$75,000 to $250,000",
       "$2.5 million",
       "Nothing can be estimated from a gift elsewhere"
@@ -74,10 +74,10 @@
     {
      "q": "Research shows a $1.5 million home and the title 'Senior Vice President' at a public company, with no SEC filing listing them. How should the title affect the estimate?",
      "choices": [
-      "It should double the estimate",
-      "It should replace the real estate estimate",
-      "Very little: titles are a weak signal and the real estate is better evidence",
-      "It means the prospect must be rated A"
+      "It should roughly double the estimate, since senior executives earn well",
+      "It should replace the real estate estimate as the stronger signal",
+      "Very little: titles are a weak signal next to real estate evidence",
+      "It means the prospect should be rated A, given the seniority of the role"
      ],
      "answer": 2,
      "why": "Titles say little about wealth on their own. When real evidence such as property exists, the career signal is set aside."
@@ -85,10 +85,10 @@
     {
      "q": "Two prospects have the same capacity estimate of $500,000. One has given every year for 20 years; the other has never given. What does the capacity estimate tell you about who will make a gift first?",
      "choices": [
-      "They are equally likely, since capacity is the same",
-      "The non-donor, because they have more unused capacity",
-      "Nothing: capacity shows ability, while inclination, such as loyal giving, shows likelihood",
-      "Whoever has more real estate"
+      "They are equally likely to give first, since their capacity is the same",
+      "The non-donor, because they have more unused capacity waiting to be asked",
+      "Nothing: capacity shows ability, while inclination shows likelihood",
+      "Whoever holds more real estate, since property is the strongest signal"
      ],
      "answer": 2,
      "why": "Capacity measures ability. Inclination, shown by loyalty, engagement and conversation, predicts who will actually give."
@@ -109,10 +109,10 @@
     {
      "q": "An AI search returns a James Ortega who sold a software company for $40 million. Your prospect James Ortega is a 1994 graduate living in Tucson. The article describes a James Ortega in Boston who founded the company in 2015 after leaving Microsoft. What should you do?",
      "choices": [
-      "Apply it; the name matches",
-      "Apply it, but lower the amount by half to be safe",
-      "Don't apply it until you can match another detail, such as city, age or education",
-      "Delete the prospect"
+      "Apply it; the name matches and the sale is well documented online",
+      "Apply it, but cut the amount in half to allow for uncertainty",
+      "Hold it until another detail matches, such as city, age or education",
+      "Remove the prospect from the pipeline, since the research is unreliable"
      ],
      "answer": 2,
      "why": "One matching detail (the name) and a mismatched one (the city) suggests a different person. Confirm with additional details before using the figure."
@@ -131,10 +131,10 @@
     {
      "q": "Your prospect's rating is B with Low confidence, based only on a screening vendor's estimate. Your director wants to ask for $1 million at the first meeting. What is the best response?",
      "choices": [
-      "Agree; the rating supports it",
-      "Suggest a qualification visit first and look for a second signal before setting an ask",
-      "Ask for $2 million to leave room to negotiate",
-      "Remove the prospect from the portfolio"
+      "Agree; a B rating supports a seven-figure ask at the first meeting",
+      "Suggest a qualification visit and a second signal before setting any ask",
+      "Ask for $2 million instead, to leave room to negotiate down to $1 million",
+      "Remove the prospect from the portfolio until the confidence improves"
      ],
      "answer": 1,
      "why": "A single unconfirmed signal should not set a seven-figure ask. Confirm capacity and learn inclination first."
@@ -155,10 +155,10 @@
     {
      "q": "Research rates a prospect at $1 million to $2 million in capacity. She has never given, attended one event in 2011, and did not answer two emails. What is the right next step?",
      "choices": [
-      "Send a proposal for $1 million",
-      "A qualification visit, ideally through a warm introduction, to learn her interests before any ask",
-      "Remove her from the portfolio immediately",
-      "Add her to the annual fund mailing only"
+      "Send a proposal for $1 million, since her capacity clearly supports it",
+      "A qualification visit, ideally through a warm introduction",
+      "Remove her from the portfolio immediately, since she isn't responding",
+      "Add her to the annual fund mailing only, and revisit her in a few years"
      ],
      "answer": 1,
      "why": "High capacity with little inclination calls for qualification. A warm introduction raises the chance of a meeting, and there is no basis for an ask yet."
@@ -166,10 +166,10 @@
     {
      "q": "A donor with an estimated $400,000 capacity has given for 15 years and has told you the scholarship fund is 'the cause closest to my heart.' Roughly what ask range does CC's approach suggest?",
      "choices": [
-      "About $25,000",
-      "About $100,000",
+      "About $25,000 to $50,000",
+      "About $100,000 to $150,000",
       "About $250,000 to $400,000",
-      "$1 million"
+      "About $1 million to $1.5 million"
      ],
      "answer": 2,
      "why": "With strong inclination toward a specific priority, the ask can approach the full capacity estimate, refined with your director."
@@ -177,10 +177,10 @@
     {
      "q": "Research shows a prospect sold his company for $30 million this year. Why does that matter for strategy beyond capacity?",
      "choices": [
-      "It doesn't; only the capacity number matters",
-      "Timing: the year of a liquidity event is often when a charitable gift is most useful to the donor",
-      "It means he will certainly give",
-      "It means you should wait several years before contacting him"
+      "It doesn't; only the capacity number matters for strategy and timing",
+      "Timing: the year of a sale is often when a gift helps the donor most",
+      "It means he will almost certainly give, since he now has cash on hand",
+      "It means you should wait a few years, until the sale proceeds settle"
      ],
      "answer": 1,
      "why": "A sale creates both cash and a large taxable gain, so the same year is often the best window for a significant gift."
@@ -212,10 +212,10 @@
     {
      "q": "After two visits, you learn the prospect's wealth is mostly tied up in a family farm shared with siblings, and she has little interest in your organization's priorities. What should you do?",
      "choices": [
-      "Keep visiting every quarter in case she changes her mind",
-      "Qualify her out, record why in neutral language, and update the research file",
-      "Ask for a gift of the farm",
-      "Delete all notes about her"
+      "Keep visiting every quarter in case her interest or situation changes",
+      "Qualify her out, record why in neutral language, and update the file",
+      "Ask for a gift of her share of the farm, since that is where her wealth is",
+      "Delete all your notes about her, since she is no longer a prospect"
      ],
      "answer": 1,
      "why": "Disqualifying with a clear, factual record is a good outcome. It keeps the portfolio focused and helps the next person who looks at the file."
@@ -223,10 +223,10 @@
     {
      "q": "Which contact report sentence is written appropriately?",
      "choices": [
-      "'She seemed stressed; I think her marriage is in trouble.'",
-      "'Mentioned she retired from the firm in June and is interested in nursing scholarships.'",
-      "'Obviously very rich. Push hard next time.'",
-      "'Her son has health problems, so money may be tight.'"
+      "'She seemed stressed today; I think her marriage is in trouble.'",
+      "'Retired from the firm in June; interested in nursing scholarships.'",
+      "'Obviously very wealthy. We should push hard for a big gift next time.'",
+      "'Her son has health problems, so money may be tight now.'"
      ],
      "answer": 1,
      "why": "Factual, relevant and neutral. Speculation, personal judgments and health or family details do not belong in contact reports."
@@ -247,10 +247,10 @@
     {
      "q": "AI research returns a strong wealth profile with identity confidence 'low.' What should you do first?",
      "choices": [
-      "Apply the suggestions and lower the estimate slightly",
-      "Add identifying details such as employer, city or class year and search again, or confirm identity yourself",
-      "Ignore the identity note; the figures look reasonable",
-      "Send the profile to the donor to confirm"
+      "Apply the suggestions but lower the estimate slightly to be safe",
+      "Add details like employer, city or class year and search again",
+      "Ignore the identity note, since the figures look reasonable",
+      "Send the profile to the donor and ask them to confirm the details"
      ],
      "answer": 1,
      "why": "Low identity confidence means the figures may belong to someone else. Confirm the person before using anything."
@@ -258,10 +258,10 @@
     {
      "q": "A colleague pastes a list of major donors, with giving histories, into a free consumer chatbot to get ideas for asks. What is the main problem?",
      "choices": [
-      "Chatbots are bad at math",
-      "Donor information may be stored or used outside your organization's control, which breaks donor trust and possibly policy",
-      "The list is probably too long",
-      "Nothing, if the chatbot is popular"
+      "Chatbots are bad at math, so the suggested ask amounts will be unreliable",
+      "Donor data may leave your organization's control, breaking donor trust",
+      "The list is probably too long for the chatbot to give useful, specific ideas",
+      "Nothing, as long as the chatbot is a popular and widely used one"
      ],
      "answer": 1,
      "why": "Donor data belongs in systems your organization controls. Consumer tools may keep or train on what you paste."
@@ -269,10 +269,10 @@
     {
      "q": "Which item from an AI research summary should never be applied to a donor record, even if it is accurate and public?",
      "choices": [
-      "Serves on the board of the regional food bank",
-      "Sold her accounting firm in 2024",
+      "Serves on the board of the regional food bank and chairs its gala",
+      "Sold her accounting firm in 2024, according to a business journal",
       "Recently completed treatment for cancer, according to a blog post",
-      "Listed as a $25,000+ donor to the symphony"
+      "Listed as a $25,000+ donor to the symphony in its annual report"
      ],
      "answer": 2,
      "why": "Health information does not belong in donor research, however it was found. The other items are appropriate professional and philanthropic information."

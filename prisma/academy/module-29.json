@@ -18,10 +18,10 @@
     {
      "q": "Lorraine is preparing a major gift ask for Mr. Adebayo, a retired engineer with a modest pension. During discovery he mentioned that his tech company shares, bought decades ago, now make up most of his net worth and he dreads the capital gains if he sells. What approach makes the most sense?",
      "choices": [
-      "Size the ask from his pension income",
-      "Explore a gift of appreciated shares, involving the gift planner and suggesting he consult his own advisor",
-      "Ask him to sell the shares and give cash",
-      "Avoid discussing assets because it is too personal"
+      "Size the ask from his pension income, since that is the steady money he can comfortably part with each year",
+      "Explore a gift of appreciated shares with the gift planner, and suggest he review it with his own advisor",
+      "Suggest he sell the shares first and give cash, so the gift is simple and he controls the timing",
+      "Avoid discussing his assets for now, since a retiree's investments are too personal a topic to raise early"
      ],
      "answer": 1,
      "why": "A gift of long-held appreciated shares is generally deductible at fair market value and avoids capital gains, matching both his wealth and his concern. Sizing the ask from pension income is tempting because income is easy to see, but it badly understates his capacity."
@@ -29,10 +29,10 @@
     {
      "q": "Wealth screening shows that Bettina Ruiz owns real estate valued at 12 million dollars, mostly apartment buildings she manages. She tells gift officer Marcus she 'never has cash lying around.' What is the most helpful next step?",
      "choices": [
-      "Ask for a 1 million dollar cash gift anyway, since she clearly has capacity",
-      "Conclude she has little capacity and move on",
-      "Ask her to donate one of her buildings immediately",
-      "Ask open questions about her plans for the properties, such as future sales or estate plans, to find a gift that fits her liquidity"
+      "Ask for a 1 million dollar cash gift anyway, since her real estate holdings show she clearly has capacity",
+      "Conclude that her wealth is locked up in buildings she manages, so her real capacity is low, and move on to other prospects",
+      "Ask her to donate one of her apartment buildings right away, since property is where most of her wealth sits",
+      "Ask open questions about her plans for the properties, such as future sales or estate plans, to find a gift that fits"
      ],
      "answer": 3,
      "why": "Learning about her plans for illiquid assets can reveal timing and structures that fit, such as a pledge tied to a sale or a planned gift. Asking for a large cash gift is tempting because her net worth is high, but it ignores her liquidity and is likely to produce a no."
@@ -41,9 +41,9 @@
      "q": "A community college foundation's prospect researcher rates a donor at 5 million dollars capacity based on a screening tool. Gift officer Tamsin has never met him. How should she use the rating?",
      "choices": [
       "Treat it as an estimate to test in discovery conversations before setting an ask amount",
-      "Ask for 500,000 dollars at the first meeting",
-      "Ignore it entirely",
-      "Share the rating with the donor to show the foundation's interest"
+      "Ask for 500,000 dollars at the first meeting, since the tool puts his capacity well above that",
+      "Set it aside entirely, since screening tools are often wrong and she should rely only on visits",
+      "Mention the rating to the donor so he sees how seriously the foundation takes his potential"
      ],
      "answer": 0,
      "why": "Screening ratings are estimates; conversations confirm what the donor holds, how liquid it is and what they care about. Asking for a large gift right away is tempting because the number looks solid, but it skips the discovery that makes an ask appropriate."
@@ -65,10 +65,10 @@
     {
      "q": "During a visit, longtime donor Ingrid Haugen mentions that her family's construction firm has 'had a couple of offers this year.' Gift officer Reuben is excited. What should he say?",
      "choices": [
-      "'What's the sale price? That will help me plan an ask.'",
-      "'Congratulations. Let me know after it closes, and we can talk about a gift then.'",
-      "'Many owners find it's helpful to plan a gift before a transition. Would it be useful for our gift planning director to talk with you and your advisors?'",
-      "'You should give some shares to us right away to save on taxes.'"
+      "'Congratulations! What sale price are you expecting? Knowing that will help me plan our next few conversations.'",
+      "'Congratulations. Let me know once the sale closes, and we can talk then about what a gift might look like for you.'",
+      "'Many owners plan a gift before a transition. Would it help to talk with our gift planner and your advisors?'",
+      "'You should give us some shares right away, before anything is signed, so you save on the capital gains taxes.'"
      ],
      "answer": 2,
      "why": "Offering planning help respects confidentiality and keeps pre-sale options open. Waiting until after closing is tempting because it seems polite, but it may forfeit the most tax-efficient structures, which generally must be in place before the sale is binding."
@@ -76,10 +76,10 @@
     {
      "q": "Elliot, a startup founder and university alumnus, says his company went public last month and he wants to make a 'big gift soon.' What should the gift officer, Naomi, keep in mind?",
      "choices": [
-      "He likely has full access to cash now, so ask immediately",
-      "He may be subject to a lockup period and insider trading restrictions, so coordinate timing with his advisors and company counsel",
-      "IPO shares cannot be given to charity",
-      "She should ask the company's investor relations office for his share count"
+      "He likely has full access to his shares and cash now, so she should ask while the IPO excitement is fresh",
+      "He may face a lockup period and insider trading rules, so timing should be coordinated with his advisors",
+      "IPO shares generally cannot be given to charity, so she should plan for a cash gift from his salary instead",
+      "She should ask the company's investor relations office for his share count so she can size the ask well"
      ],
      "answer": 1,
      "why": "Lockups and insider rules often limit when founders can sell or transfer shares, so planning must fit those constraints. Asking immediately is tempting because the IPO is fresh news, but he may not be able to act yet and an ill-timed ask can create pressure and confusion."
@@ -87,10 +87,10 @@
     {
      "q": "A business owner has signed a binding agreement to sell her company, closing next month. She now asks gift officer Paolo whether she can give shares to the foundation to avoid the capital gains. What should Paolo do?",
      "choices": [
-      "Assure her the gift will avoid capital gains",
-      "Tell her it is too late to give anything",
-      "Accept the shares immediately before closing",
-      "Explain that timing rules may limit the tax benefit at this stage and connect her and her advisors with the gift planning director, while noting that a gift of cash after the sale may still be valuable"
+      "Assure her the share gift will avoid capital gains, since the sale has not closed yet and she still owns the shares",
+      "Tell her it is too late for any tax benefit from giving this year, and suggest she wait until next year to consider a gift instead",
+      "Accept the shares immediately before closing, so the foundation receives them while she is still the legal owner",
+      "Explain that the binding sale may limit the tax benefit, bring in the gift planner and her advisors, and note other options"
      ],
      "answer": 3,
      "why": "Once a sale is legally binding, a gift of shares may not avoid the gain, so the donor's advisors need to assess it, and other options remain. Assuring her the gift will avoid capital gains is tempting because it is what she wants to hear, but it may be wrong and could harm her and the foundation's credibility."
@@ -112,10 +112,10 @@
     {
      "q": "Gift officer Coralie learns that a prospect, Mr. Liang, works with a well-known estate attorney in town. She knows the attorney from a community board. What should she do before discussing Mr. Liang's gift with the attorney?",
      "choices": [
-      "Call the attorney informally, since they already know each other",
-      "Get Mr. Liang's explicit permission and agree on what information can be shared",
-      "Send the attorney the foundation's planned giving brochure for Mr. Liang",
-      "Ask the attorney to encourage Mr. Liang to give more"
+      "Call the attorney informally to compare notes, since they already know each other from the board",
+      "Get Mr. Liang's explicit permission first and agree with him on what information can be shared",
+      "Send the attorney the foundation's planned giving brochure so he can share it with Mr. Liang",
+      "Ask the attorney to encourage Mr. Liang toward a larger gift, since advisors carry real influence"
      ],
      "answer": 1,
      "why": "Advisors work for their clients, and contacting them without consent breaches trust with both the donor and the advisor. An informal call is tempting because of the existing relationship, but it puts the attorney in an awkward position and can damage the donor relationship."
@@ -123,10 +123,10 @@
     {
      "q": "A donor's financial advisor tells gift officer Simone that he is worried a proposed 300,000 dollar pledge could strain his 80-year-old client's resources if she needs care. What is the best response?",
      "choices": [
-      "Acknowledge the concern and explore flexible options, such as a beneficiary designation, a smaller current gift with a planned gift, or IRA qualified charitable distributions",
-      "Remind him that the donor has already said yes",
-      "Ask the donor to find a different advisor",
-      "Reduce the pledge to 50,000 dollars without discussing alternatives"
+      "Acknowledge the concern and explore flexible options, like a beneficiary designation or a smaller gift plus a planned gift",
+      "Remind him respectfully that the donor has already said yes and that the decision is ultimately hers to make",
+      "Suggest to the donor that she consider working with a different advisor, one who is more supportive of her philanthropic goals",
+      "Reduce the pledge to 50,000 dollars right away so the advisor's concern is resolved without any more discussion"
      ],
      "answer": 0,
      "why": "Addressing the advisor's legitimate concern with flexible structures keeps the donor safe and the gift possible. Pointing to the donor's yes is tempting, but it treats the advisor as an obstacle and is likely to end the conversation."
@@ -134,10 +134,10 @@
     {
      "q": "A local wealth manager offers to refer clients to a children's museum's planned giving program if the museum pays him 1 percent of resulting gifts. What should the planned giving director, Abdul, do?",
      "choices": [
-      "Accept, since the referrals could produce large gifts",
-      "Accept, but only for gifts over 100,000 dollars",
-      "Ask the board to approve the arrangement",
-      "Decline the payment arrangement while welcoming the relationship, explaining that the museum does not pay commissions or finder's fees for gifts"
+      "Accept the arrangement, since the referrals could produce large planned gifts the museum would otherwise miss",
+      "Accept, but only for gifts over 100,000 dollars, so the fee is paid only when the gift clearly justifies it",
+      "Ask the board to review and approve the arrangement so the decision is made at the right level of authority",
+      "Decline the fee but welcome the relationship, explaining that the museum never pays commissions for gifts"
      ],
      "answer": 3,
      "why": "Paying advisors for gift referrals is unethical and can create legal and donor trust problems. Asking the board to approve it is tempting because it seems to share responsibility, but approval does not make the practice appropriate."
@@ -159,10 +159,10 @@
     {
      "q": "Marguerite Ellis, a trustee of her family foundation, asks a theater's development director, Owen, if the foundation can pay for her 10 tickets to the gala along with its annual grant. What should Owen say?",
      "choices": [
-      "Yes, the foundation can pay for everything in one check",
-      "Explain that private foundation rules generally prevent paying for benefits for family members, and suggest she buy the tickets personally while the foundation makes its grant",
-      "Offer the tickets for free to avoid the issue",
-      "Suggest she pay through her donor-advised fund instead"
+      "Yes, the foundation can cover the tickets and the grant in one check, since both payments support the theater",
+      "Explain that private foundation rules generally bar paying for her personal benefits, so she should buy the tickets herself",
+      "Offer her the 10 tickets free of charge as a thank-you for the annual grant, which avoids the question entirely",
+      "Suggest she pay for the tickets through her donor-advised fund instead, since the fund is a separate entity"
      ],
      "answer": 1,
      "why": "Self-dealing rules generally bar a private foundation from paying for personal benefits like gala tickets for family members. A DAF is tempting as a workaround, but DAF grants also cannot buy benefits, so it creates the same problem."
@@ -170,10 +170,10 @@
     {
      "q": "A donor tells gift officer Femi that all proposals now go through his family office's philanthropy director, Ms. Castillo. Femi has a strong personal relationship with the donor. What should he do?",
      "choices": [
-      "Keep sending proposals directly to the donor, since their relationship is strong",
-      "Stop contacting the donor entirely and work only with Ms. Castillo",
-      "Ask the donor to overrule Ms. Castillo",
-      "Meet Ms. Castillo, learn her process and needs, submit through her, and keep the donor personally informed with updates"
+      "Keep sending proposals directly to the donor, since their personal relationship is strong and long-standing",
+      "Stop contacting the donor entirely and work only with Ms. Castillo, since she now handles all philanthropy",
+      "Ask the donor privately to overrule Ms. Castillo on this proposal, given how long they have worked together",
+      "Meet Ms. Castillo, learn her process, submit through her, and keep the donor personally informed"
      ],
      "answer": 3,
      "why": "Working through the family office while staying in touch with the donor respects both the process and the relationship. Going directly to the donor is tempting because of their history, but it undermines the office the donor chose and can damage trust."
@@ -181,10 +181,10 @@
     {
      "q": "A foundation started by the late founder of a regional grocery chain is now governed by his four grandchildren, ages 28 to 40. A hospital gift officer, Wren, has worked only with the founder's widow. What is the best next step?",
      "choices": [
-      "Ask the widow's blessing to meet the grandchildren and learn their individual interests, then invite them to a small, hands-on visit",
-      "Send the grandchildren the same proposal the founder funded for years",
-      "Wait until the widow passes away",
-      "Ask the widow to tell her grandchildren to keep funding the hospital"
+      "Ask the widow's blessing to meet the grandchildren, learn their interests, and invite them for a visit",
+      "Send the grandchildren the same proposal the founder funded for years, since it honors the family's legacy of giving",
+      "Wait until the widow passes away, since approaching the grandchildren now could seem disrespectful to her",
+      "Ask the widow to urge her grandchildren to keep funding the hospital, since they will listen to her most"
      ],
      "answer": 0,
      "why": "Learning the grandchildren's own interests, with family support, builds relationships with the people who now decide. Sending the same proposal is tempting because it worked before, but the new trustees may care about different things and expect to be engaged directly."
@@ -206,10 +206,10 @@
     {
      "q": "On December 27, donor Phyllis Grant tells gift officer Antoine that she just asked her broker to transfer 50,000 dollars of stock to the university for this tax year. What should Antoine do?",
      "choices": [
-      "Assure her the gift counts for this year since she gave the instruction before December 31",
-      "Tell her to cancel the transfer and give next year instead",
-      "Thank her, send transfer instructions to her broker immediately, alert gift processing, and let her know the gift generally counts when the shares arrive, so she may want to check with her advisor",
-      "Ask her to write a check instead"
+      "Assure her the gift counts for this tax year, since she gave her broker the instruction before December 31",
+      "Suggest she cancel the transfer and give in January instead, since a late-December stock gift may not arrive in time to count",
+      "Thank her, send her broker transfer instructions immediately, alert gift processing, and note it counts when shares arrive",
+      "Ask her to write a check instead, so the gift is simpler for the university to process before the year ends"
      ],
      "answer": 2,
      "why": "Stock is generally given when it arrives in the charity's account, so speed and honesty about timing matter. Assuring her it counts based on her instruction is tempting because it reassures her, but it may be wrong if the transfer lands after December 31."
@@ -217,10 +217,10 @@
     {
      "q": "Victor, 76, wants to make a QCD from his IRA to his donor-advised fund at a community foundation so he can recommend grants later. What should the gift officer explain?",
      "choices": [
-      "QCDs cannot be made to donor-advised funds, but he could make a QCD directly to a charity he supports and talk with his advisor about other options",
-      "That works well and is a common strategy",
-      "He must be 80 to make a QCD",
-      "QCDs can go to a DAF only at year-end"
+      "QCDs cannot go to donor-advised funds, but he can make one directly to a charity and ask his advisor about options",
+      "That works well and is a common strategy, since the DAF lets him spread his grants out over later years",
+      "He must be at least 80 to make a QCD, so for now he should take regular IRA withdrawals and give those",
+      "QCDs can go to a donor-advised fund only at year-end, so he should wait until December to make the transfer"
      ],
      "answer": 0,
      "why": "QCDs cannot go to donor-advised funds or supporting organizations, but they can go directly to an eligible charity. Saying it works is tempting because DAFs are flexible, but it would give Victor incorrect information and could create tax problems for him."
@@ -228,10 +228,10 @@
     {
      "q": "After a sharp market decline in October, gift officer Lucinda is preparing to meet a donor who had discussed a 250,000 dollar gift of stock. What is the best approach?",
      "choices": [
-      "Cancel the meeting until markets recover",
-      "Press for the full gift by December 31 to meet the campaign goal",
-      "Lower the ask to 50,000 dollars without discussion",
-      "Keep the meeting, listen to how the donor feels, and offer flexible options such as a longer pledge or a delayed first payment"
+      "Cancel the meeting until markets recover, so the donor is not asked to discuss the gift while facing losses",
+      "Press for the full gift by December 31, since the campaign goal depends on gifts committed within this calendar year",
+      "Lower the ask to 50,000 dollars before the meeting so the donor does not feel any pressure in a down market",
+      "Keep the meeting, listen to how the donor feels, and offer flexible options like a longer pledge or later payment"
      ],
      "answer": 3,
      "why": "Listening and offering flexibility keeps the gift possible while respecting the donor's situation. Canceling the meeting is tempting because it avoids an awkward conversation, but it signals the relationship depends on market conditions and loses momentum."
@@ -253,10 +253,10 @@
     {
      "q": "A donor to a food bank tells gift officer Mateo, 'Your 990 shows 4 million dollars in net assets. Why are you asking me for 25,000 dollars?' Mateo knows most of it is restricted endowment and the warehouse. What should he do?",
      "choices": [
-      "Tell the donor the 990 is out of date and can be ignored",
-      "Explain the breakdown of net assets into restricted endowment, the building and available reserves, and show how the gift funds a need those assets cannot",
-      "Say the finance office handles those questions",
-      "Offer to reduce the ask to 10,000 dollars"
+      "Tell the donor the 990 is out of date and the net assets figure can be safely ignored for this conversation",
+      "Explain how net assets split into restricted endowment, the building and reserves, and show the need the gift fills",
+      "Say the finance office handles questions about net assets, and offer to have the CFO follow up with the donor",
+      "Offer to reduce the ask to 10,000 dollars, since the donor clearly sees the food bank as already well funded"
      ],
      "answer": 1,
      "why": "A clear breakdown of what is restricted, what is fixed assets and what is available answers the concern and shows why the gift matters. Referring the donor to finance is tempting if Mateo feels unsure, but it signals he does not understand his organization's finances and may lose the donor's confidence."
@@ -264,10 +264,10 @@
     {
      "q": "A prospect asks gift officer Hye-jin, 'Will 100 percent of my gift go to the scholarship program?' The college's audit shows 78 percent of spending on programs. What is the most accurate answer?",
      "choices": [
-      "'Yes, every dollar goes to scholarships.'",
-      "'I'm not sure; I'll have to check.'",
-      "'If you restrict your gift to scholarships, it will be used for scholarships, and the college's overall spending is about 78 percent programs, with the rest supporting the operations that make programs possible. Let me explain what that includes.'",
-      "'Overhead doesn't matter for good organizations.'"
+      "'Yes, every dollar of your gift goes straight to scholarships, because other donors and fees cover all our overhead costs.'",
+      "'I'm honestly not sure how our spending breaks down. Let me check with the finance office and get back to you this week.'",
+      "'If you restrict it to scholarships, it funds scholarships. Overall, about 78 percent of our spending is programs; I can explain the rest.'",
+      "'Overhead doesn't really matter for strong organizations like ours, so I wouldn't worry about that percentage at all.'"
      ],
      "answer": 2,
      "why": "Explaining how a restriction works and giving the accurate overall figure with context is honest and builds trust. Saying every dollar goes to scholarships is tempting because donors like hearing it, but if a gift fee or shared costs apply, it could be misleading."
@@ -275,10 +275,10 @@
     {
      "q": "Before meeting a prospect who is a retired auditor, development director Owen wants to be ready for financial questions. Which preparation is most useful?",
      "choices": [
-      "Review the latest 990 and audit with the finance office and get a one-page summary of key figures, including reserves, endowment and functional expense percentages",
-      "Memorize the total revenue figure",
-      "Bring a copy of the strategic plan instead",
-      "Plan to avoid financial topics in the meeting"
+      "Review the latest 990 and audit with finance and get a one-page summary of reserves, endowment and expense ratios",
+      "Memorize the total revenue figure and its growth rate, since those are the numbers auditors usually ask about first",
+      "Bring a copy of the strategic plan instead, since it explains priorities better than any financial statement could",
+      "Plan to steer away from financial topics, since a retired auditor may find gaps the gift officer cannot explain"
      ],
      "answer": 0,
      "why": "Walking through the documents with finance gives Owen accurate numbers and context for a knowledgeable donor's questions. Memorizing total revenue is tempting because it is quick, but one figure will not answer questions about reserves, restrictions or overhead."

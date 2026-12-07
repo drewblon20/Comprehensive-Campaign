@@ -18,10 +18,10 @@
     {
      "q": "Marcus is a major gift officer at a university who loves donor meetings but dreads the idea of supervising staff. His manager suggests he apply for a director role because 'that's the only way up.' What is Marcus's best move?",
      "choices": [
-      "Apply for the director role, since title growth matters most for future salary",
-      "Leave fundraising for a corporate sales role where individual contributors are valued",
-      "Explore a senior or principal gifts role that grows his portfolio and responsibility without supervision, and discuss that path with his manager",
-      "Stay in his current role indefinitely and avoid the conversation"
+      "Apply for the director role, since title growth matters most for future salary and long-term career options",
+      "Leave fundraising for a corporate sales role, where strong individual contributors are valued and paid well",
+      "Explore a senior or principal gifts role that grows his portfolio without supervising, and discuss it with his manager",
+      "Stay in his current role indefinitely and avoid raising the topic, since his manager may see it as disloyal"
      ],
      "answer": 2,
      "why": "Senior frontline roles are a legitimate long-term track, and naming the goal helps his manager support it. Applying for the director role is tempting because it sounds like a promotion, but taking a management job you do not want often leads to poor results for the team and for you."
@@ -29,10 +29,10 @@
     {
      "q": "Simone has raised money for six years at an independent school and is applying to a hospital foundation. Which line belongs on her resume?",
      "choices": [
-      "Managed a portfolio of 95 donors, made 30 solicitations last year and closed $1.4 million, including two six-figure gifts",
-      "Led Grandparents Day, the Head's Circle and the Spring Gala committee",
-      "Deep knowledge of the independent school parent community",
-      "Responsible for all fundraising activities as needed"
+      "Managed 95 donors, made 30 solicitations last year and closed $1.4 million, including two six-figure gifts",
+      "Led Grandparents Day, the Head's Circle and the Spring Gala committee, with record attendance at each event",
+      "Deep knowledge of the independent school parent community, its traditions and its most generous families and alumni",
+      "Responsible for all fundraising activities as needed, including events, appeals, stewardship and visits"
      ],
      "answer": 0,
      "why": "Numbers and behaviors translate across sectors, so a hospital hiring manager can compare her results directly. The event list is tempting because it shows real work, but it uses school-specific names that tell a hospital reader little about her fundraising capacity."
@@ -40,10 +40,10 @@
     {
      "q": "Owen, a prospect research analyst at an arts center, wants to become a chief development officer someday. Which step will most help him close the gap?",
      "choices": [
-      "Change jobs every year to collect as many titles as possible",
-      "Wait until a CDO role opens and apply, since research covers the whole donor base",
-      "Earn a second degree in an unrelated field",
-      "Ask for a stretch assignment carrying a small portfolio or managing a project with frontline officers, while keeping his research strengths"
+      "Change jobs every year or two to collect as many titles as possible, since CDO searches screen on titles",
+      "Wait until a CDO role opens and apply, since research already gives him a view of the whole donor base",
+      "Earn a second degree in an unrelated field such as law, to show breadth beyond the development office",
+      "Ask for a stretch assignment carrying a small portfolio or a project with frontline officers"
      ],
      "answer": 3,
      "why": "Leadership roles usually require experience in more than one track, and a stretch assignment builds frontline credibility deliberately. Applying directly is tempting because researchers know the donor base well, but CDO search committees will look for evidence of solicitation and leadership he has not yet shown."
@@ -65,10 +65,10 @@
     {
      "q": "Hannah, a gift officer at a regional hospital foundation, wants to become an associate director of major gifts. She has $4,000 of her own savings set aside for professional development. What should she do first?",
      "choices": [
-      "Enroll immediately in a master's program, since leadership roles favor graduate degrees",
-      "Review a set of real postings for the target role, ask people in that role what helped, and check whether her employer offers development funds",
-      "Buy several short online certificates to fill out her resume",
-      "Wait until her employer requires a credential"
+      "Enroll right away in a master's program, since leadership roles often favor candidates with graduate degrees today",
+      "Review real postings for the target role, ask people in it what helped, and see if her employer offers funds",
+      "Buy several short online certificates now to fill out her resume before she starts applying for internal promotions",
+      "Wait until her employer requires a specific credential, so she does not spend savings on the wrong one"
      ],
      "answer": 1,
      "why": "Researching what the target role actually values and checking for employer support keeps her from spending on the wrong thing. Enrolling in a master's is tempting because senior leaders often hold one, but it may not be what this role asks for and could cost far more than her budget."
@@ -76,9 +76,9 @@
     {
      "q": "A colleague tells Tomasz that the CFRE requires a specific number of points and a set fee, and that he should register today. What is Tomasz's best next step?",
      "choices": [
-      "Trust the colleague, since she earned the credential",
-      "Assume the credential is not worth pursuing if the requirements seem complex",
-      "Ask his manager to pay without checking the details",
+      "Trust the colleague and register today, since she earned the credential and knows the process well",
+      "Assume the credential is not worth pursuing if the requirements are this complex, and focus on his portfolio",
+      "Ask his manager to pay the fee right away, without checking the details, so he does not miss the registration deadline",
       "Confirm the current eligibility requirements and fees directly with the credentialing body before deciding"
      ],
      "answer": 3,
@@ -87,10 +87,10 @@
     {
      "q": "Ayesha recently finished a master's in nonprofit management but has never carried a portfolio. She is applying for major gift officer roles at universities. How should she present herself?",
      "choices": [
-      "Lead with concrete fundraising experience, such as a capstone campaign, volunteer solicitations or annual giving results, and frame the degree as a foundation for it",
-      "Apply only for director roles, since her degree qualifies her",
-      "Leave the degree off her resume",
-      "Emphasize her coursework and grades above any practical experience"
+      "Lead with real fundraising experience, like a capstone campaign or volunteer asks, and frame the degree as support",
+      "Apply only for director roles, since her graduate degree should qualify her to lead other gift officers",
+      "Leave the degree off her resume, so hiring managers do not see her as overqualified for frontline roles",
+      "Emphasize her coursework and grades above any practical experience, since they show what she knows best"
      ],
      "answer": 0,
      "why": "Hiring managers for frontline roles look first for evidence of asking and relationship work, and the degree supports that story. Applying for director roles is tempting given the graduate degree, but without portfolio experience she is unlikely to be competitive and may miss good entry points."
@@ -112,10 +112,10 @@
     {
      "q": "Before an interview at a community college foundation, Jerome wants to prove his results. He has access to his current employer's prospect reports showing his portfolio. What should he bring?",
      "choices": [
-      "Printouts of the prospect reports with donor names redacted",
-      "A copy of his top donors' contact information to show his network",
-      "Nothing, since metrics can sound like bragging",
-      "His own one-page summary of visits, asks, close rate and dollars raised, with donors described in general terms"
+      "Printouts of his prospect reports with all donor names carefully redacted, so the numbers can speak for themselves",
+      "A copy of his top donors' contact information, to show the network he could bring to the foundation",
+      "Nothing in writing, since detailed metrics can come across as bragging in a first-round interview",
+      "His own one-page summary of visits, asks, close rate and dollars raised, with donors described generally"
      ],
      "answer": 3,
      "why": "A personal metrics summary shows results without taking the employer's confidential information. Redacted printouts seem like a careful compromise, but they are still the organization's internal records and taking them is a breach of trust."
@@ -123,10 +123,10 @@
     {
      "q": "During an interview, Priya is asked about a $1 million gift on her resume. She prepared the strategy, but her vice president made the ask and closed it. How should she describe it?",
      "choices": [
-      "Say she closed it, since the gift was in her portfolio",
-      "Explain that she managed the relationship and built the strategy, and that her vice president made the final ask",
-      "Avoid mentioning the gift to prevent awkward questions",
-      "Say the details are confidential"
+      "Say she closed it, since the gift sat in her portfolio and she did most of the work that made it happen",
+      "Explain that she managed the relationship and built the strategy, and her vice president made the ask",
+      "Avoid bringing up the gift at all, to prevent awkward questions about who actually closed it",
+      "Say the details of the gift are confidential, so she does not need to explain exactly who did what on it"
      ],
      "answer": 1,
      "why": "Accurate attribution builds credibility and still shows meaningful work. Claiming she closed it is tempting since it was her prospect, but a reference check could expose the overstatement and cost her the offer."
@@ -134,10 +134,10 @@
     {
      "q": "Leon receives an offer of $78,000 for a major gift role at an arts organization. The posted range was $75,000 to $90,000, and he has a strong record. What is his best response?",
      "choices": [
-      "Accept immediately so he does not appear difficult",
-      "Demand $90,000 and say he has another offer when he does not",
-      "Thank them, express enthusiasm, and ask whether there is flexibility toward a specific number tied to his results and the role's scope, while asking about the full package",
-      "Decline and wait for a better posting"
+      "Accept immediately and warmly so he does not appear difficult or ungrateful before he has even started the job",
+      "Ask for $90,000 and mention another offer to create leverage, even though he does not have one",
+      "Thank them, express enthusiasm, and ask about flexibility toward a specific number tied to his results",
+      "Decline politely and wait for a better posting, since the offer sits too near the bottom of the posted range"
      ],
      "answer": 2,
      "why": "A warm, specific and reasoned counter is professional and often successful. Accepting immediately feels safe, but it leaves value on the table and signals less confidence than a fundraiser should show."
@@ -159,10 +159,10 @@
     {
      "q": "Two weeks before leaving a university for a role at a museum, Corinne considers emailing herself the spreadsheet of her 130 prospects, which she built herself. What should she do?",
      "choices": [
-      "Leave the spreadsheet with her employer, complete her contact reports, and take only her own general summary of results",
-      "Email it to herself, since she created it",
-      "Copy just the names and phone numbers, since they are publicly available",
-      "Ask a colleague to send it after she leaves"
+      "Leave the spreadsheet with her employer, finish her contact reports, and take only her own summary of results",
+      "Email it to herself, since she built the spreadsheet and the research in it is her own work",
+      "Copy only the names and phone numbers, since that contact information is publicly available to anyone anyway",
+      "Ask a trusted colleague to send it to her after she leaves, so nothing is taken while she is still on the payroll"
      ],
      "answer": 0,
      "why": "Donor information compiled on the job belongs to the organization, regardless of who built the spreadsheet. Arguing that she created it is tempting, but she made it as the university's employee using the university's records, and taking it breaches professional ethics and likely her employment agreement."
@@ -170,10 +170,10 @@
     {
      "q": "Javier has accepted a new job and has a $250,000 proposal pending with a donor to a human services agency. What is the best handoff plan?",
      "choices": [
-      "Ask the donor to decide before his last day",
-      "Tell the donor where he is going so they can stay in touch",
-      "With his manager, schedule a joint visit to introduce his successor, write a handoff memo on the proposal and complete the database record",
-      "Leave a note in the file and let his manager handle it"
+      "Ask the donor to decide before his last day, so the proposal closes with the person who built it",
+      "Tell the donor where he is going so they can stay in touch and continue the conversation there",
+      "With his manager, set a joint visit to introduce his successor, write a handoff memo and update the record",
+      "Leave a detailed note in the file and let his manager decide how to handle the donor and proposal after he leaves"
      ],
      "answer": 2,
      "why": "A joint introduction, a clear memo and a complete record give the donor continuity and the proposal the best chance to close. Pressing for a decision before he leaves is tempting to secure the gift, but it rushes the donor for the gift officer's convenience and can damage the relationship."
@@ -181,10 +181,10 @@
     {
      "q": "Six months after Mei moved from a land trust to a hospital foundation, a former land trust donor calls her and says she wants to support the hospital. What should Mei do?",
      "choices": [
-      "Decline to speak with the donor at all",
-      "Welcome the call, treat it as a new relationship at the hospital, be transparent with her manager, and use no confidential information from the land trust",
-      "Pull up her old notes on the donor's capacity to set an ask amount",
-      "Encourage the donor to redirect her land trust pledge to the hospital"
+      "Politely decline to speak with the donor at all, since any contact could look like poaching from the land trust",
+      "Welcome the call, treat it as a new relationship, tell her manager, and use nothing confidential from the land trust",
+      "Review her old land trust notes on the donor's capacity, since accurate information will help set a fair ask",
+      "Encourage the donor to redirect her land trust pledge to the hospital, since that is what she now prefers"
      ],
      "answer": 1,
      "why": "A donor may choose to support a new organization, and transparency without using old confidential data keeps Mei ethical. Using her old notes is tempting because they are accurate, but that information belongs to the land trust and using it would be a serious ethical breach."
@@ -206,10 +206,10 @@
     {
      "q": "Tanisha, a major gift officer at a children's museum, had two large proposals declined in one week and feels like a failure. What is the most useful next step?",
      "choices": [
-      "Stop making large asks until her confidence returns",
-      "Assume the donors were never qualified and drop them",
-      "Write a short debrief on each decline, schedule appropriate follow-ups, and review her pipeline of visits and pending proposals",
-      "Ask her manager to take over her largest prospects"
+      "Pause large asks for a few weeks until her confidence returns, so her next solicitations are stronger and calmer",
+      "Assume the donors were never truly qualified and drop them, so she can focus on better prospects",
+      "Write a short debrief on each decline, schedule follow-ups, and review her pipeline",
+      "Ask her manager to take over her largest prospects until she has a few successful closes again"
      ],
      "answer": 2,
      "why": "Debriefs turn declines into information and the pipeline review shows the work still in motion. Pausing large asks feels self-protective, but it reduces her results further and deepens the sense of failure."
@@ -217,10 +217,10 @@
     {
      "q": "A board member of a performing arts center often texts gift officer Rafael after 10 p.m. with routine questions and seems to expect immediate replies. What should Rafael do?",
      "choices": [
-      "Reply immediately every time to show excellent service",
-      "Ignore the texts entirely",
-      "Ask his manager to tell the board member to stop texting",
-      "Reply the next morning with a full answer, and if needed say warmly that he will follow up during business hours"
+      "Reply immediately every time, since a board member's questions deserve the fastest possible service from staff",
+      "Ignore the late texts entirely and let the board member learn that he is unavailable after hours",
+      "Ask his manager to tell the board member to stop texting, since the request should come from above",
+      "Reply the next morning with a full answer, noting warmly that he responds during business hours"
      ],
      "answer": 3,
      "why": "A prompt next-morning reply with a friendly expectation respects the donor and sets a sustainable boundary. Replying instantly is tempting because it seems like great service, but it trains the donor to expect constant availability that Rafael cannot sustain."
@@ -228,10 +228,10 @@
     {
      "q": "Elena manages five gift officers at a university. One officer has stopped scheduling visits, seems irritable and mentions poor sleep. What should Elena do first?",
      "choices": [
-      "Check in privately, ask how he is doing, review his workload and travel with him, and mention the employee assistance program",
-      "Put him on a performance improvement plan for low visit numbers",
-      "Wait until the end of the fiscal year to see whether he recovers",
-      "Reassign his portfolio without discussing it"
+      "Check in privately, ask how he is doing, review his workload with him, and mention the assistance program",
+      "Put him on a performance improvement plan, since visit numbers are the clearest and fairest measure of his work",
+      "Wait until the end of the fiscal year to see whether he recovers on his own before raising anything",
+      "Reassign his portfolio quietly to lighten his load, without discussing it so he is not embarrassed"
      ],
      "answer": 0,
      "why": "A private, supportive conversation addresses possible burnout early and keeps a valued officer and his relationships. Starting a performance plan is tempting because visits have dropped, but treating a likely wellbeing problem only as a performance problem can push him out of the organization."
@@ -253,10 +253,10 @@
     {
      "q": "Theo has just been promoted to lead the major gifts team at a regional hospital foundation. A teammate, Ines, also applied for the job. What should Theo do in his first week?",
      "choices": [
-      "Avoid the topic so Ines does not feel embarrassed",
+      "Avoid the topic for now so Ines does not feel embarrassed, and let things settle on their own",
       "Meet with Ines privately, acknowledge she applied, and ask about her career goals so he can support them",
-      "Assign Ines his former portfolio as a consolation",
-      "Mention in a team meeting that Ines was also a strong candidate"
+      "Assign Ines his former portfolio as a consolation, since she is ready for larger relationships",
+      "Mention in a team meeting that Ines was also a strong candidate, so everyone sees he respects her"
      ],
      "answer": 1,
      "why": "A private, respectful conversation early builds trust and turns a potential rift into a development opportunity. Avoiding the topic seems kind, but unspoken tension usually grows and can push a strong performer to leave."
@@ -264,10 +264,10 @@
     {
      "q": "In her first month as director, Fatima reviews portfolios and finds that one former peer has contacted only 30 of 150 assigned prospects in a year. What is her best approach?",
      "choices": [
-      "Meet privately, ask which relationships are most promising, and work with him on disqualifying unresponsive prospects and setting clear visit goals",
-      "Ignore it for now to preserve their friendship",
-      "Announce new team visit minimums and cite his numbers as an example",
-      "Reassign half his portfolio immediately without discussion"
+      "Meet privately, ask which relationships are most promising, and agree on disqualifying others and visit goals",
+      "Let it go for the first few months to preserve their friendship while she settles into the new role",
+      "Announce new team visit minimums and cite his numbers as an example, so expectations are clear to all",
+      "Reassign half his portfolio immediately without discussion, so those prospects get the attention they need right away"
      ],
      "answer": 0,
      "why": "A private, collaborative review addresses the issue and gives him a path to improve. Waiting to preserve the friendship is tempting, but avoiding performance problems hurts the team and becomes harder to correct later."
@@ -275,10 +275,10 @@
     {
      "q": "Kwame was promoted from top gift officer to manager of a five-person team at an independent school. He still has 110 prospects and is struggling to hold one on ones. What should he do?",
      "choices": [
-      "Keep his full portfolio since he is the strongest closer",
-      "Cancel one on ones and rely on email updates",
-      "Hand off all his prospects immediately without a transition plan",
-      "Work with his supervisor to reduce his portfolio to a manageable size, transferring relationships with proper handoffs, so he has time to lead"
+      "Keep his full portfolio, since he is the strongest closer and the team's results depend on his gifts",
+      "Cancel one on ones for now and rely on email updates, so he can keep up with his own prospects",
+      "Hand off all his prospects immediately, so he has time to lead, even without a transition plan",
+      "Work with his supervisor to shrink his portfolio, with proper handoffs, so he can lead"
      ],
      "answer": 3,
      "why": "Reducing his portfolio with planned handoffs creates time for management while protecting donor relationships. Keeping the full portfolio is tempting because he closes well, but the team's growth depends on his coaching, and his own results cannot substitute for theirs."
