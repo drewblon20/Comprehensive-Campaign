@@ -25,7 +25,7 @@ export default async function Agree({ searchParams }: { searchParams: Promise<{ 
         </ul>
         <label className="agreeitem">
           <input type="checkbox" name="agree_all" required />
-          <span><b>I have read and agree to {list(user.map((p) => p.title))}{org.length > 0 && <>, and I am authorized to accept the {list(org.map((p) => p.title))} on behalf of {s.org.name}</>}.</b></span>
+          <span><b>I have read and agree to {list(user.map((p) => p.title))}{org.length > 0 && <>, and I am authorized to accept {list(org.map((p) => p.title))} on behalf of {s.org.name}</>}.</b></span>
         </label>
         <p className="small muted">Version {POLICY_VERSION}. Questions first? <Link href="/#pilot">Contact us</Link>, or <Link href="/login">log out</Link> and come back later.</p>
       </ActionForm>
