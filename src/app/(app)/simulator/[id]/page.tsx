@@ -7,10 +7,12 @@ import { endSim, practiceAgain, startVideoMeeting, videoMinutesUsed } from "@/ap
 import { VIDEO_CALL_MINUTES, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 import { initials, firstName } from "@/lib/format";
 import { Chat } from "./Chat";
+import { VideoTimer } from "./VideoTimer";
+import { Scoring } from "./Scoring";
 
 export const metadata = { title: "Practice meeting" };
 
-export default async function SimRoom({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ video?: string }> }) {
+export default async function SimRoom({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ video?: string; scoring?: string }> }) {
   const s = await requireFeature("SIMULATOR");
   const { id } = await params;
   const sim = await db.simSession.findFirst({ where: { id, userId: s.user.id } });
@@ -18,7 +20,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
   const p = sim.persona as Persona;
   const lines = sim.transcript as Line[];
   const fb = sim.feedback as Feedback | null;
-  const { video } = await searchParams;
+  const { video, scoring } = await searchParams;
   const canVideo = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
   const minutesLeft = canVideo ? Math.max(0, VIDEO_ORG_MINUTES - (await videoMinutesUsed(s.org.id))) : 0;
   const live = Boolean(sim.videoUrl && !sim.endedAt && !sim.videoEnd);
@@ -36,9 +38,12 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
         <div className="simgrid">
           <aside className="panel simside">
             {live ? (
-              <div className="simvideo">
-                <iframe src={sim.videoUrl!} title={`Video meeting with ${p.name}`} allow="camera; microphone; autoplay; fullscreen; display-capture" />
-              </div>
+              <>
+                <div className="simvideo">
+                  <iframe src={sim.videoUrl!} title={`Video meeting with ${p.name}`} allow="camera; microphone; autoplay; fullscreen; display-capture" />
+                </div>
+                {sim.videoStart && <VideoTimer start={sim.videoStart.toISOString()} minutes={VIDEO_CALL_MINUTES} />}
+              </>
             ) : (
               <div className="simavatar" aria-hidden="true"><span>{initials(p.name)}</span></div>
             )}
@@ -54,10 +59,10 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
             ) : (
               <p className="small muted center">Video practice with a talking donor is available on request. Until then, the donor can speak aloud with your browser&apos;s voice.</p>
             ))}
-            {live && <p className="small muted center">Allow your camera and microphone. When you&apos;re done, end the meeting below to get your feedback.</p>}
+            {live && <p className="small muted center">Allow your camera and microphone, then talk to {firstName(p.name)} as you would across a table. When you&apos;re done, end the meeting to get your debrief.</p>}
             <h2 className="teamh">Your brief</h2>
             <dl className="brief-dl small">
-              {p.age && <><dt>Age</dt><dd>{p.age}</dd></>}
+              {p.age && <><dt>Age</dt><dd>{p.age}{p.gender ? ` · ${p.gender}` : ""}</dd></>}
               {p.location && <><dt>Lives in</dt><dd>{p.location}</dd></>}
               {p.occupation && <><dt>Work</dt><dd>{p.occupation}</dd></>}
               {p.connection && <><dt>Connection</dt><dd>{p.connection}</dd></>}
@@ -68,7 +73,12 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
             <p className="small muted">Their interests, finances and concerns are for you to discover.</p>
           </aside>
           <section>
-            {sim.endedAt ? (
+            {!sim.endedAt && sim.videoId && (scoring || sim.videoEnd) ? (
+              <>
+                <Scoring id={sim.id} />
+                {lines.length > 0 && <div className="panel chatlog">{lines.map((l, i) => <p key={i} className={"bubble " + l.role}><b>{l.role === "you" ? "You" : firstName(p.name)}:</b> {l.text}</p>)}</div>}
+              </>
+            ) : sim.endedAt ? (
               <>
                 {fb && (
                   <div className="panel" style={{ marginBottom: 16 }}>

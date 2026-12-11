@@ -1,16 +1,58 @@
-// Video donor through Tavus Conversational Video Interface. Off unless TAVUS_API_KEY and
-// TAVUS_REPLICA_ID are set (and the organization has the SIMULATOR_VIDEO feature).
+// Video donor through Tavus Conversational Video Interface. Off unless TAVUS_API_KEY is set
+// (and the organization has the SIMULATOR_VIDEO feature). The on-screen donor is picked from
+// Tavus stock replicas to match the donor's gender and age.
 // Each call is capped in length, and each organization has a monthly minute budget,
 // because Tavus bills by the minute.
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { donorSystemPrompt, type Persona } from "@/lib/simulator";
+import { donorSystemPrompt, type Line, type Persona } from "./simulator";
 
 const API = "https://tavusapi.com/v2";
-export const videoEnabled = () => Boolean(process.env.TAVUS_API_KEY && process.env.TAVUS_REPLICA_ID);
+export const videoEnabled = () => Boolean(process.env.TAVUS_API_KEY);
 /** Longest single call, in minutes. */
-export const VIDEO_CALL_MINUTES = Math.max(1, Number(process.env.TAVUS_MAX_CALL_MINUTES) || 15);
+export const VIDEO_CALL_MINUTES = Math.max(1, Number(process.env.TAVUS_MAX_CALL_MINUTES) || 10);
 /** Minutes each organization may use per calendar month. */
-export const VIDEO_ORG_MINUTES = Math.max(0, Number(process.env.TAVUS_ORG_MINUTES_PER_MONTH) || 300);
+export const VIDEO_ORG_MINUTES = Math.max(0, Number(process.env.TAVUS_ORG_MINUTES_PER_MONTH) || 150);
+
+/** Tavus stock replicas that work as a donor across a table: gender and whether they look under or over about 45. */
+export const REPLICAS: { id: string; name: string; gender: "woman" | "man"; older: boolean }[] = [
+  { id: "r042bf0ddb46", name: "Deborah", gender: "woman", older: true },
+  { id: "ra60269d91d3", name: "Janet", gender: "woman", older: true },
+  { id: "r8fbdfb197a8", name: "Audrey", gender: "woman", older: true },
+  { id: "r3f427f43c9d", name: "Gloria", gender: "woman", older: false },
+  { id: "rc8992fe8e8e", name: "Brooke", gender: "woman", older: false },
+  { id: "r4067604db72", name: "Lucy", gender: "woman", older: false },
+  { id: "r1ce7f5b22d4", name: "Maya", gender: "woman", older: false },
+  { id: "r4b03c679d42", name: "Joyce", gender: "woman", older: false },
+  { id: "r12de861fc9f", name: "Emily", gender: "woman", older: false },
+  { id: "rff4f230c435", name: "Thomas", gender: "man", older: true },
+  { id: "refaf3628ea7", name: "Evan", gender: "man", older: true },
+  { id: "r79996137c01", name: "Jamie", gender: "man", older: false },
+  { id: "r8495a788aa1", name: "Lee", gender: "man", older: false },
+  { id: "rbb3d627a705", name: "Mateo", gender: "man", older: false },
+  { id: "r7473bbefa5d", name: "Shane", gender: "man", older: false },
+];
+
+/** The replica for this donor: same gender (when given) and age group; random among the matches. */
+export function pickReplica(p: Pick<Persona, "gender" | "age">, rand: () => number = Math.random): string {
+  if (process.env.TAVUS_REPLICA_ID && !p.gender) return process.env.TAVUS_REPLICA_ID;
+  const older = (p.age ?? 50) >= 45;
+  const byGender = REPLICAS.filter((r) => !p.gender || r.gender === p.gender);
+  const best = byGender.filter((r) => r.older === older);
+  const pool = best.length ? best : byGender.length ? byGender : REPLICAS;
+  return pool[Math.floor(rand() * pool.length) % pool.length].id;
+}
+
+/** What the donor says first, by personality. */
+export function greeting(p: Persona): string {
+  const first = p.purpose === "stewardship" ? "It's good to see you again." : p.purpose === "discovery" ? "Hello. I wasn't sure what this was about, but come on in." : "Hello, it's nice to see you. Please, have a seat.";
+  switch (p.personality) {
+    case "busy": return "Hello. I have about ten minutes. What did you want to talk about?";
+    case "skeptical": return "Hi. I'll be honest, I almost cancelled. What's this about?";
+    case "reserved": return "Hello.";
+    case "negotiator": return "Good to meet you. Let's see what you have in mind.";
+    default: return first;
+  }
+}
 
 const secret = () => process.env.CRON_SECRET || process.env.TAVUS_API_KEY || "dev";
 export const videoToken = (simId: string) => createHmac("sha256", secret()).update(`tavus:${simId}`).digest("hex").slice(0, 40);
@@ -34,12 +76,13 @@ async function call(path: string, body?: unknown): Promise<Response> {
 export async function startVideo(simId: string, p: Persona, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
   try {
     const res = await call("/conversations", {
-      replica_id: process.env.TAVUS_REPLICA_ID,
+      replica_id: pickReplica(p),
       ...(process.env.TAVUS_PERSONA_ID ? { persona_id: process.env.TAVUS_PERSONA_ID } : {}),
       conversation_name: `Practice meeting with ${p.name}`,
-      conversational_context: donorSystemPrompt(p),
-      custom_greeting: p.personality === "busy" || p.personality === "skeptical" ? "Hello. I have about thirty minutes. What did you want to talk about?" : "Hello, it's nice to meet you. Please, have a seat.",
-      callback_url: `${appUrl}/api/tavus?sim=${simId}&token=${videoToken(simId)}`,
+      conversational_context: `${donorSystemPrompt(p)}\n\nThis video meeting lasts at most ${VIDEO_CALL_MINUTES} minutes, so let it move at a realistic pace.`,
+      custom_greeting: greeting(p),
+      // Tavus only calls back to public addresses; locally the transcript is fetched after the call instead.
+      ...(/^https:\/\/(?!localhost|127\.)/.test(appUrl) ? { callback_url: `${appUrl}/api/tavus?sim=${simId}&token=${videoToken(simId)}` } : {}),
       properties: { max_call_duration: VIDEO_CALL_MINUTES * 60, participant_left_timeout: 30, participant_absent_timeout: 120, language: "english" },
     });
     if (!res.ok) return { error: `The video service answered ${res.status}. Try the text conversation instead.` };
@@ -53,4 +96,28 @@ export async function startVideo(simId: string, p: Persona, appUrl: string): Pro
 
 export async function endVideo(id: string): Promise<void> {
   try { await call(`/conversations/${encodeURIComponent(id)}/end`); } catch { /* the call ends on its own at the time limit */ }
+}
+
+/** The finished call's transcript from Tavus, once it's ready (usually within a minute of the call ending). */
+export async function fetchTranscript(id: string): Promise<Line[] | null> {
+  try {
+    const res = await fetch(`${API}/conversations/${encodeURIComponent(id)}?verbose=true`, {
+      headers: { "x-api-key": process.env.TAVUS_API_KEY! },
+      signal: AbortSignal.timeout(15_000),
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const j = (await res.json()) as { events?: { event_type?: string; properties?: { transcript?: { role?: string; content?: string }[] } }[] };
+    const ev = j.events?.find((e) => e.event_type === "application.transcription_ready");
+    return ev?.properties?.transcript ? toLines(ev.properties.transcript) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Tavus transcript turns as meeting lines (the system prompt and empty turns dropped). */
+export function toLines(t: { role?: string; content?: string }[]): Line[] {
+  return t
+    .filter((x) => (x.role === "user" || x.role === "assistant") && x.content?.trim())
+    .map((x) => ({ role: x.role === "user" ? "you" : "donor", text: x.content!.trim().slice(0, 1500) }));
 }

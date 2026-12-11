@@ -997,3 +997,11 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .quickev { align-items: start; margin-top: 16px; }
 .qgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
 .qchecks { display: grid; gap: 6px; margin-top: 10px; }
+.form.surprisef { grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; }
+.form.surprisef .check { grid-column: 1 / -1; }
+@media (max-width: 900px) { .form.surprisef { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vtimer { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; padding: 8px 12px; border-radius: 8px; background: var(--soft); margin: 8px 0; }
+.vtimer b { font-variant-numeric: tabular-nums; font-size: 18px; }
+.vtimer.low { background: #fff4e0; }
+.vtimer.over { background: #fde8e8; }
+.scoring { text-align: center; padding: 32px 16px; }

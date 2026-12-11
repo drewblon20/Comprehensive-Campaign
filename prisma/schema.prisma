@@ -812,6 +812,8 @@ model SimSession {
   videoUrl   String?
   videoStart DateTime?
   videoEnd   DateTime?
+  /// When the video call's transcript was added to the meeting (so it's added once)
+  videoTranscriptAt DateTime?
   score      Int?
   feedback   Json?
   createdAt  DateTime     @default(now())

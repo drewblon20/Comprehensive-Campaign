@@ -5,7 +5,9 @@ import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
 import { aiEnabled } from "@/lib/ai";
 import { PERSONALITIES, PRESETS, PURPOSES, type Persona } from "@/lib/simulator";
-import { buildDonor, startPreset } from "@/app/sim-actions";
+import { buildDonor, startPreset, surpriseDonor } from "@/app/sim-actions";
+import { AGE_BANDS } from "@/lib/random-donor";
+import { VIDEO_CALL_MINUTES, videoEnabled } from "@/lib/tavus";
 import { skillScores, type Fb } from "@/lib/coach";
 
 export const metadata = { title: "Donor simulator" };
@@ -16,6 +18,10 @@ export default async function Simulator() {
   const ai = aiEnabled();
   const scored = await db.simSession.findMany({ where: { userId: s.user.id, score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
   const skills = skillScores(scored.map((x) => x.feedback as Fb | null));
+  const video = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
+  const videoBox = video && (
+    <label className="check"><input type="checkbox" name="video" defaultChecked /> Meet on video ({VIDEO_CALL_MINUTES} minutes, face to face with the donor)</label>
+  );
   return (
     <main className="band">
       <div className="wrap">
@@ -35,6 +41,19 @@ export default async function Simulator() {
           </section>
         )}
 
+        <section className="panel surprise" aria-labelledby="sp" style={{ marginBottom: 24 }}>
+          <h2 id="sp">Surprise me</h2>
+          <p className="small muted">A new donor every time: name, age, career, giving record, what they care about and what worries them, all fitting together. Choose anything you want to practise; leave the rest on Any.</p>
+          <ActionForm action={surpriseDonor} submitLabel={video ? "Meet a random donor" : "Start with a random donor"} className="form surprisef">
+            <Field name="gender" label="Donor" type="select" options={[["", "Any"], ["woman", "Woman"], ["man", "Man"]]} />
+            <Field name="age" label="Age" type="select" options={[["", "Any"], ...AGE_BANDS.map(([v, t]) => [v, t] as [string, string])]} />
+            <Field name="personality" label="Personality" type="select" options={[["", "Any"], ...PERSONALITIES.map(([v, t]) => [v, t] as [string, string])]} />
+            <Field name="purpose" label="Stage of the gift" type="select" options={[["", "Any"], ...PURPOSES.map(([v, t]) => [v, t] as [string, string])]} />
+            <Field name="difficulty" label="Difficulty" type="select" options={[["", "Any"], ["easy", "Easy"], ["realistic", "Realistic"], ["tough", "Tough"]]} />
+            {videoBox}
+          </ActionForm>
+        </section>
+
         <section aria-labelledby="qs" style={{ marginBottom: 24 }}>
           <h2 id="qs" className="teamh">Start with a ready-made donor</h2>
           <div className="cards">
@@ -44,7 +63,10 @@ export default async function Simulator() {
                 <h3>{p.label}</h3>
                 <p className="small muted">{p.p.name}, {p.p.age} · {p.p.location}<br />{p.p.connection}</p>
                 <p className="small">Goal: {PURPOSES.find((x) => x[0] === p.p.purpose)?.[1]} · {p.p.difficulty}</p>
-                <button type="submit" className="btn sm">Practise</button>
+                <div className="row">
+                  <button type="submit" className="btn sm">Practise</button>
+                  {video && <button type="submit" name="video" value="on" className="btn sm ghost">On video</button>}
+                </div>
               </form>
             ))}
           </div>
@@ -55,6 +77,7 @@ export default async function Simulator() {
             <h2 id="bd">Build a donor</h2>
             <ActionForm action={buildDonor} submitLabel="Start the meeting">
               <Field name="name" label="Donor name" required />
+              <Field name="gender" label="Donor is a" type="select" options={[["", "Not specified"], ["woman", "Woman"], ["man", "Man"]]} />
               <Field name="age" label="Age" type="number" />
               <Field name="location" label="Where they live" />
               <Field name="occupation" label="Occupation or background" />
@@ -71,6 +94,7 @@ export default async function Simulator() {
               <Field name="designation" label="What the gift would support" wide />
               <Field name="personality" label="Personality" type="select" options={PERSONALITIES.map(([v, t]) => [v, t])} />
               <Field name="difficulty" label="Difficulty" type="select" defaultValue="realistic" options={[["easy", "Easy"], ["realistic", "Realistic"], ["tough", "Tough"]]} />
+              {videoBox}
             </ActionForm>
           </section>
           <section className="panel" aria-labelledby="ps">

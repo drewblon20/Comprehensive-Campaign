@@ -10,12 +10,14 @@ import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, PERSONALITIES, PRESET
 import type { FormState } from "./actions";
 import { personaFromProspect } from "@/lib/moves";
 import { seesAllProspects } from "@/lib/permissions";
-import { endVideo, startVideo, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
+import { endVideo, fetchTranscript, startVideo, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
+import { AGE_BANDS, randomPersona, type Locks } from "@/lib/random-donor";
 
 const MAX_TURNS = 40;
 
 const PersonaSchema = z.object({
   name: z.string().trim().min(2, "Give the donor a name.").max(80),
+  gender: z.enum(["woman", "man", ""]).default(""),
   age: z.preprocess((v) => (v === "" || v == null ? null : v), z.coerce.number().int().min(18).max(110).nullable()),
   location: z.string().trim().max(80),
   occupation: z.string().trim().max(160),
@@ -34,18 +36,45 @@ const PersonaSchema = z.object({
   difficulty: z.enum(["easy", "realistic", "tough"]),
 });
 
-async function start(persona: Persona) {
+/** Starts the Tavus video donor for a meeting. Returns why it couldn't, if it couldn't. */
+async function launchVideo(sim: { id: string; orgId: string; persona: unknown }): Promise<"limit" | "error" | null> {
+  if ((await videoMinutesUsed(sim.orgId)) >= VIDEO_ORG_MINUTES) return "limit";
+  const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const r = await startVideo(sim.id, sim.persona as Persona, base);
+  if ("error" in r) return "error";
+  await db.simSession.update({ where: { id: sim.id }, data: { videoId: r.id, videoUrl: r.url, videoStart: new Date() } });
+  return null;
+}
+
+async function start(persona: Persona, video = false) {
   const s = await requireFeature("SIMULATOR");
   const today = await db.simSession.count({ where: { userId: s.user.id, createdAt: { gte: new Date(Date.now() - 86_400_000) } } });
   if (today >= 20) return { error: "You've started 20 practice meetings today. Come back tomorrow." };
   const sim = await db.simSession.create({ data: { persona, engine: aiEnabled() ? "ai" : "practice", userId: s.user.id, orgId: s.org.id } });
-  redirect(`/simulator/${sim.id}`);
+  const why = video && videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO") ? await launchVideo(sim) : null;
+  redirect(`/simulator/${sim.id}${why ? `?video=${why}` : ""}`);
 }
 
 export async function buildDonor(_: FormState, fd: FormData): Promise<FormState> {
   const r = PersonaSchema.safeParse(Object.fromEntries(fd));
   if (!r.success) return { error: r.error.issues[0]?.message ?? "Check the form." };
-  return start(r.data);
+  return start(r.data, fd.get("video") === "on");
+}
+
+/** A random donor. Anything the professional chose (gender, age, personality, stage, difficulty) is kept. */
+export async function surpriseDonor(_: FormState, fd: FormData): Promise<FormState> {
+  const one = <T extends string>(k: string, ok: readonly T[]) => {
+    const v = String(fd.get(k) ?? "");
+    return (ok as readonly string[]).includes(v) ? (v as T) : undefined;
+  };
+  const locks: Locks = {
+    gender: one("gender", ["woman", "man"] as const),
+    age: one("age", AGE_BANDS.map((b) => b[0])),
+    personality: one("personality", PERSONALITIES.map((p) => p[0])),
+    purpose: one("purpose", PURPOSES.map((p) => p[0])),
+    difficulty: one("difficulty", ["easy", "realistic", "tough"] as const),
+  };
+  return start(randomPersona(locks), fd.get("video") === "on");
 }
 
 /** Rehearse the next visit with a real prospect: the practice donor is built from their record. */
@@ -62,7 +91,7 @@ export async function rehearseProspect(fd: FormData) {
 
 export async function startPreset(fd: FormData) {
   const p = PRESETS.find((x) => x.key === fd.get("preset"));
-  if (p) await start(p.p);
+  if (p) await start(p.p, fd.get("video") === "on");
 }
 
 async function own(id: string) {
@@ -111,16 +140,47 @@ export async function startVideoMeeting(fd: FormData) {
   const s = await requireFeature("SIMULATOR_VIDEO");
   const id = String(fd.get("id") ?? "");
   const sim = await own(id);
-  if (!sim || sim.endedAt || sim.videoUrl || !videoEnabled()) redirect(`/simulator/${id}`);
-  if ((await videoMinutesUsed(s.org.id)) >= VIDEO_ORG_MINUTES) redirect(`/simulator/${id}?video=limit`);
-  const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
-  const r = await startVideo(sim.id, sim.persona as Persona, base);
-  if ("error" in r) redirect(`/simulator/${id}?video=error`);
-  await db.simSession.update({ where: { id: sim.id }, data: { videoId: r.id, videoUrl: r.url, videoStart: new Date() } });
-  redirect(`/simulator/${id}`);
+  if (!sim || sim.endedAt || sim.videoUrl || !videoEnabled() || sim.orgId !== s.org.id) redirect(`/simulator/${id}`);
+  const why = await launchVideo(sim);
+  redirect(`/simulator/${id}${why ? `?video=${why}` : ""}`);
 }
 
-/** Ends the meeting and scores it. */
+/** Adds the video call's transcript to the meeting, once, when Tavus has it. */
+async function mergeVideoTranscript(id: string): Promise<boolean> {
+  const sim = await db.simSession.findUnique({ where: { id }, select: { videoId: true, videoTranscriptAt: true, transcript: true } });
+  if (!sim?.videoId || sim.videoTranscriptAt) return true;
+  const lines = await fetchTranscript(sim.videoId);
+  if (!lines) return false;
+  await db.simSession.update({ where: { id }, data: { transcript: [...(sim.transcript as Line[]), ...lines].slice(-120), videoTranscriptAt: new Date() } });
+  return true;
+}
+
+/** Scores a meeting from its transcript and closes it. */
+async function scoreSim(id: string) {
+  const sim = await db.simSession.findUnique({ where: { id } });
+  if (!sim || sim.endedAt) return;
+  const persona = sim.persona as Persona;
+  const lines = sim.transcript as Line[];
+  let fb: Feedback | null = null;
+  if (sim.engine === "ai" && lines.length >= 2) {
+    const purpose = PURPOSES.find((x) => x[0] === persona.purpose)?.[1];
+    const spoken = sim.videoId ? " This was a spoken video meeting of at most ten minutes, transcribed automatically; judge it as a short spoken conversation." : "";
+    const text = await askClaude({
+      system: COACH_SYSTEM,
+      effort: "medium",
+      maxTokens: 6000,
+      schema: FEEDBACK_SCHEMA,
+      messages: [{ role: "user", content: `Meeting purpose: ${purpose}${persona.askAmount ? `; target ask $${persona.askAmount.toLocaleString("en-US")} for ${persona.designation}` : ""}.\nDonor brief: ${persona.name}, ${persona.occupation}; ${persona.givingHistory}; cares about ${persona.interests}; concerns: ${persona.objections}; difficulty ${persona.difficulty}.${spoken}\n\nTranscript:\n${lines.map((l) => `${l.role === "you" ? "PROFESSIONAL" : "DONOR"}: ${l.text}`).join("\n")}` }],
+    });
+    try { if (text) fb = JSON.parse(text) as Feedback; } catch { fb = null; }
+  }
+  fb ??= ruleFeedback(persona, lines);
+  fb.score = Math.max(0, Math.min(100, Math.round(fb.score)));
+  await db.simSession.update({ where: { id }, data: { endedAt: new Date(), score: fb.score, feedback: fb } });
+  revalidatePath("/simulator");
+}
+
+/** Ends the meeting and scores it. A video meeting waits for its transcript first. */
 export async function endSim(fd: FormData) {
   const id = String(fd.get("id") ?? "");
   const sim = await own(id);
@@ -129,28 +189,24 @@ export async function endSim(fd: FormData) {
     await endVideo(sim.videoId);
     await db.simSession.update({ where: { id: sim.id }, data: { videoEnd: new Date() } });
   }
-  const persona = sim.persona as Persona;
-  const lines = sim.transcript as Line[];
-  let fb: Feedback | null = null;
-  if (sim.engine === "ai" && lines.length >= 2) {
-    const purpose = PURPOSES.find((x) => x[0] === persona.purpose)?.[1];
-    const text = await askClaude({
-      system: COACH_SYSTEM,
-      effort: "medium",
-      maxTokens: 6000,
-      schema: FEEDBACK_SCHEMA,
-      messages: [{ role: "user", content: `Meeting purpose: ${purpose}${persona.askAmount ? `; target ask $${persona.askAmount.toLocaleString("en-US")} for ${persona.designation}` : ""}.\nDonor brief: ${persona.name}, ${persona.occupation}; ${persona.givingHistory}; cares about ${persona.interests}; concerns: ${persona.objections}; difficulty ${persona.difficulty}.\n\nTranscript:\n${lines.map((l) => `${l.role === "you" ? "PROFESSIONAL" : "DONOR"}: ${l.text}`).join("\n")}` }],
-    });
-    try { if (text) fb = JSON.parse(text) as Feedback; } catch { fb = null; }
-  }
-  fb ??= ruleFeedback(persona, lines);
-  fb.score = Math.max(0, Math.min(100, Math.round(fb.score)));
-  await db.simSession.update({ where: { id }, data: { endedAt: new Date(), score: fb.score, feedback: fb } });
-  revalidatePath("/simulator");
+  if (sim.videoId && !(await mergeVideoTranscript(sim.id))) redirect(`/simulator/${id}?scoring=1`);
+  await scoreSim(sim.id);
   redirect(`/simulator/${id}`);
+}
+
+/** Polled while a video meeting's transcript is on its way: scores once it arrives, or after two minutes regardless. */
+export async function finishVideoMeeting(id: string): Promise<{ done: boolean }> {
+  const sim = await own(id);
+  if (!sim || sim.endedAt) return { done: true };
+  const waited = Date.now() - (sim.videoEnd ?? new Date()).getTime();
+  if ((await mergeVideoTranscript(sim.id)) || waited > 120_000) {
+    await scoreSim(sim.id);
+    return { done: true };
+  }
+  return { done: false };
 }
 
 export async function practiceAgain(fd: FormData) {
   const sim = await own(String(fd.get("id") ?? ""));
-  if (sim) await start(sim.persona as Persona);
+  if (sim) await start(sim.persona as Persona, fd.get("video") === "on");
 }

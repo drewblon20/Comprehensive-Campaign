@@ -20,11 +20,17 @@ export const PERSONALITIES = [
   ["skeptical", "Skeptical of the institution"],
   ["busy", "Busy and direct"],
   ["reserved", "Reserved: slow to open up"],
+  ["sentimental", "Sentimental: moved by stories and memories"],
+  ["legacy", "Legacy-minded: thinking about family and what lasts"],
+  ["negotiator", "Negotiator: wants recognition and a say in terms"],
+  ["cautious", "Cautious with money: worried about the economy"],
 ] as const;
 export type Personality = (typeof PERSONALITIES)[number][0];
 
 export type Persona = {
   name: string;
+  /** "woman" or "man"; empty when not given (older practice meetings have none). */
+  gender?: "woman" | "man" | "";
   age: number | null;
   location: string;
   occupation: string;
@@ -47,27 +53,27 @@ export const PRESETS: { key: string; label: string; p: Persona }[] = [
   {
     key: "alumna",
     label: "Loyal alumna, first major gift",
-    p: { name: "Dana Whitfield", age: 54, location: "Charlotte, NC", occupation: "Partner at a regional accounting firm", connection: "Class of 1993, business school; former student government treasurer", givingHistory: "Gave $1,000 to $2,500 to the annual fund for 18 consecutive years", largestGift: 2500, capacity: "$100K–$250K over five years", interactions: "Attended two reunions and a regional reception last spring; met the dean once", interests: "First-generation students, financial literacy, women in business", family: "Married, two children in college elsewhere", objections: "Tuition at other schools is a stretch right now; wonders why the university needs more money with its endowment", purpose: "ask", askAmount: 100000, designation: "An endowed scholarship for first-generation business students", personality: "warm", difficulty: "realistic" },
+    p: { name: "Dana Whitfield", gender: "woman", age: 54, location: "Charlotte, NC", occupation: "Partner at a regional accounting firm", connection: "Class of 1993, business school; former student government treasurer", givingHistory: "Gave $1,000 to $2,500 to the annual fund for 18 consecutive years", largestGift: 2500, capacity: "$100K–$250K over five years", interactions: "Attended two reunions and a regional reception last spring; met the dean once", interests: "First-generation students, financial literacy, women in business", family: "Married, two children in college elsewhere", objections: "Tuition at other schools is a stretch right now; wonders why the university needs more money with its endowment", purpose: "ask", askAmount: 100000, designation: "An endowed scholarship for first-generation business students", personality: "warm", difficulty: "realistic" },
   },
   {
     key: "entrepreneur",
     label: "Skeptical entrepreneur, discovery",
-    p: { name: "Marcus Okafor", age: 41, location: "Austin, TX", occupation: "Founder of a logistics software company (recently acquired)", connection: "Engineering alumnus, left before graduating", givingHistory: "No gifts on record", largestGift: 0, capacity: "Wealth screening suggests $1M+", interactions: "Ignored two letters; accepted a coffee after a faculty member he admires reached out", interests: "Startups, applied AI, students who work while in school", family: "Single", objections: "Thinks universities are slow and wasteful; doesn't want his name on anything", purpose: "discovery", askAmount: 0, designation: "", personality: "skeptical", difficulty: "tough" },
+    p: { name: "Marcus Okafor", gender: "man", age: 41, location: "Austin, TX", occupation: "Founder of a logistics software company (recently acquired)", connection: "Engineering alumnus, left before graduating", givingHistory: "No gifts on record", largestGift: 0, capacity: "Wealth screening suggests $1M+", interactions: "Ignored two letters; accepted a coffee after a faculty member he admires reached out", interests: "Startups, applied AI, students who work while in school", family: "Single", objections: "Thinks universities are slow and wasteful; doesn't want his name on anything", purpose: "discovery", askAmount: 0, designation: "", personality: "skeptical", difficulty: "tough" },
   },
   {
     key: "widow",
     label: "Longtime donor, legacy conversation",
-    p: { name: "Eleanor Price", age: 78, location: "Rochester, NY", occupation: "Retired schoolteacher", connection: "Late husband was a chemistry professor for 30 years", givingHistory: "$500 a year for 26 years to the chemistry department", largestGift: 1500, capacity: "Modest income, significant home and retirement assets", interactions: "Comes to the annual lecture in her husband's name; handwritten notes to the department chair", interests: "Chemistry students, the lecture series, keeping her husband's memory alive", family: "Two adult children, four grandchildren", objections: "Wants to provide for her grandchildren first; finds estate talk uncomfortable", purpose: "planned", askAmount: 0, designation: "Endowing the lecture series through her estate", personality: "reserved", difficulty: "realistic" },
+    p: { name: "Eleanor Price", gender: "woman", age: 78, location: "Rochester, NY", occupation: "Retired schoolteacher", connection: "Late husband was a chemistry professor for 30 years", givingHistory: "$500 a year for 26 years to the chemistry department", largestGift: 1500, capacity: "Modest income, significant home and retirement assets", interactions: "Comes to the annual lecture in her husband's name; handwritten notes to the department chair", interests: "Chemistry students, the lecture series, keeping her husband's memory alive", family: "Two adult children, four grandchildren", objections: "Wants to provide for her grandchildren first; finds estate talk uncomfortable", purpose: "planned", askAmount: 0, designation: "Endowing the lecture series through her estate", personality: "reserved", difficulty: "realistic" },
   },
   {
     key: "lapsed",
     label: "Lapsed donor, re-engagement",
-    p: { name: "Raj Mehta", age: 47, location: "Chicago, IL", occupation: "Physician", connection: "Parent of a 2019 graduate", givingHistory: "Gave $5,000 a year to the parents fund 2015–2019, nothing since", largestGift: 5000, capacity: "$25K–$50K a year", interactions: "Complained in 2020 about how a housing issue for his son was handled; no visit since", interests: "Pre-med advising, mental health services", family: "Married; younger daughter applying to colleges", objections: "Still annoyed about the housing issue; feels forgotten after graduation", purpose: "reengage", askAmount: 5000, designation: "Student mental health services", personality: "busy", difficulty: "realistic" },
+    p: { name: "Raj Mehta", gender: "man", age: 47, location: "Chicago, IL", occupation: "Physician", connection: "Parent of a 2019 graduate", givingHistory: "Gave $5,000 a year to the parents fund 2015–2019, nothing since", largestGift: 5000, capacity: "$25K–$50K a year", interactions: "Complained in 2020 about how a housing issue for his son was handled; no visit since", interests: "Pre-med advising, mental health services", family: "Married; younger daughter applying to colleges", objections: "Still annoyed about the housing issue; feels forgotten after graduation", purpose: "reengage", askAmount: 5000, designation: "Student mental health services", personality: "busy", difficulty: "realistic" },
   },
   {
     key: "foundation",
     label: "Foundation program officer",
-    p: { name: "Teresa Alvarez", age: 45, location: "Denver, CO", occupation: "Senior program officer, a regional family foundation", connection: "Foundation funded a small pilot two years ago", givingHistory: "$50,000 pilot grant for summer bridge programs", largestGift: 50000, capacity: "Grants up to $500K over three years", interactions: "Received the final report; one call with the program director", interests: "Measurable outcomes, rural students, sustainability after the grant ends", family: "", objections: "Board wants evidence and a plan to sustain the program without them", purpose: "ask", askAmount: 300000, designation: "Expanding the summer bridge program over three years", personality: "analytical", difficulty: "tough" },
+    p: { name: "Teresa Alvarez", gender: "woman", age: 45, location: "Denver, CO", occupation: "Senior program officer, a regional family foundation", connection: "Foundation funded a small pilot two years ago", givingHistory: "$50,000 pilot grant for summer bridge programs", largestGift: 50000, capacity: "Grants up to $500K over three years", interactions: "Received the final report; one call with the program director", interests: "Measurable outcomes, rural students, sustainability after the grant ends", family: "", objections: "Board wants evidence and a plan to sustain the program without them", purpose: "ask", askAmount: 300000, designation: "Expanding the summer bridge program over three years", personality: "analytical", difficulty: "tough" },
   },
 ];
 
@@ -82,7 +88,7 @@ export function donorSystemPrompt(p: Persona): string {
   return `You are role-playing a donor in a practice meeting with a fundraising professional at a nonprofit. Stay fully in character as the donor; never act as the fundraiser, never coach, never mention being an AI or a simulation.
 
 The donor:
-Name: ${p.name}${p.age ? `, age ${p.age}` : ""}${p.location ? `, lives in ${p.location}` : ""}
+Name: ${p.name}${p.gender ? `, a ${p.gender}` : ""}${p.age ? `, age ${p.age}` : ""}${p.location ? `, lives in ${p.location}` : ""}
 Occupation: ${p.occupation || "not stated"}
 Connection to the organization: ${p.connection || "not stated"}
 Giving history: ${p.givingHistory || "none"}${p.largestGift ? ` (largest gift $${p.largestGift.toLocaleString("en-US")})` : ""}
@@ -206,7 +212,7 @@ export function practiceReply(p: Persona, history: Line[], said: string): string
   const t = said.trim();
   const turn = history.filter((l) => l.role === "you").length;
   const mood = readMood(p, [...history, { role: "you", text: t }]);
-  const cool = p.personality === "skeptical" || p.personality === "busy" || p.difficulty === "tough";
+  const cool = p.personality === "skeptical" || p.personality === "busy" || p.personality === "negotiator" || p.difficulty === "tough";
   const name = first(p);
   const interests = p.interests.split(/[,;]/).map((x) => x.trim()).filter(Boolean);
   const objections = p.objections.split(/[;.]/).map((x) => x.trim()).filter(Boolean);
@@ -219,7 +225,7 @@ export function practiceReply(p: Persona, history: Line[], said: string): string
 
   // 1. Rudeness ends the meeting. Real donors don't sit through it.
   if (isRude(t)) {
-    return end(p.personality === "warm" || p.personality === "reserved"
+    return end(p.personality === "warm" || p.personality === "reserved" || p.personality === "sentimental"
       ? `Excuse me? I agreed to this meeting in good faith. I don't think we should continue. I'll be letting your vice president know about this conversation.`
       : `We're done here. I've given to this place for years and I've never been spoken to like that. Don't call me again.`);
   }
@@ -291,7 +297,7 @@ export function practiceReply(p: Persona, history: Line[], said: string): string
       : "";
     const answers: Record<string, string | false> = {
       connection: !!p.connection && `Well, my connection goes back a long way: ${lc(p.connection)}. That shaped a lot of who I am, more than people realize.`,
-      interests: interests.length > 0 && (mood.trust >= 1 || p.personality === "warm" ? `I care about ${interests.slice(0, 2).join(" and ")}. That's where I'd want to make a difference, if I'm being honest.` : `Oh, the usual things. Why do you ask?`),
+      interests: interests.length > 0 && (mood.trust >= 1 || p.personality === "warm" || p.personality === "sentimental" ? `I care about ${interests.slice(0, 2).join(" and ")}. That's where I'd want to make a difference, if I'm being honest.` : `Oh, the usual things. Why do you ask?`),
       interactions: !!p.interactions && `${p.interactions.split(/[;.]/)[0]}. ${cool ? "I'm not sure anyone ever followed up." : "It was nice, though I don't hear much in between."}`,
       family: !!p.family && (mood.trust >= 1 || p.personality === "warm" ? `${p.family}. They come first, always.` : `I'd rather keep my family out of this, if you don't mind.`),
       objection: objections.length > 0 && (mood.trust >= 2 ? `If I'm candid: ${lc(objections[0])}.${objections[1] ? ` And ${lc(objections[1])}.` : ""}` : `I'm sure you'd like to know. Let's see how this conversation goes first.`),
