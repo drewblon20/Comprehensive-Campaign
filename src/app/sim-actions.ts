@@ -10,7 +10,7 @@ import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, PERSONALITIES, PRESET
 import type { FormState } from "./actions";
 import { personaFromProspect } from "@/lib/moves";
 import { seesAllProspects } from "@/lib/permissions";
-import { endVideo, fetchTranscript, startVideo, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
+import { endVideo, deleteVideo, fetchTranscript, startVideo, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 import { AGE_BANDS, randomPersona, type Locks } from "@/lib/random-donor";
 
 const MAX_TURNS = 40;
@@ -152,6 +152,7 @@ async function mergeVideoTranscript(id: string): Promise<boolean> {
   const lines = await fetchTranscript(sim.videoId);
   if (!lines) return false;
   await db.simSession.update({ where: { id }, data: { transcript: [...(sim.transcript as Line[]), ...lines].slice(-120), videoTranscriptAt: new Date() } });
+  await deleteVideo(sim.videoId);
   return true;
 }
 

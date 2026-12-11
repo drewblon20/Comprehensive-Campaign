@@ -100,6 +100,13 @@ export async function endVideo(id: string): Promise<void> {
   try { await call(`/conversations/${encodeURIComponent(id)}/end`); } catch { /* the call ends on its own at the time limit */ }
 }
 
+/** Asks Tavus to delete its record of a finished call, once the transcript is saved here. Best effort. */
+export async function deleteVideo(id: string): Promise<void> {
+  try {
+    await fetch(`${API}/conversations/${encodeURIComponent(id)}`, { method: "DELETE", headers: { "x-api-key": apiKey() }, signal: AbortSignal.timeout(10_000) });
+  } catch { /* nothing more to do */ }
+}
+
 /** The finished call's transcript from Tavus, once it's ready (usually within a minute of the call ending). */
 export async function fetchTranscript(id: string): Promise<Line[] | null> {
   try {

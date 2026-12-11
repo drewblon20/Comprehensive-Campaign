@@ -46,7 +46,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                 <button className="btn" type="submit">End the meeting and get feedback</button>
               </form>
             </div>
-            <p className="small muted">Talk to {firstName(p.name)} as you would across a table. Your browser will ask for your camera and microphone the first time.</p>
+            <p className="small muted">Talk to {firstName(p.name)} as you would across a table. Your browser will ask for your camera and microphone the first time. Headphones give the clearest conversation: without them, the donor can hear itself and pause. After you speak, give {firstName(p.name)} a second or two to answer.</p>
           </section>
         )}
         <div className="simgrid">
@@ -75,6 +75,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
               <dt>Personality</dt><dd>{PERSONALITIES.find((x) => x[0] === p.personality)?.[1]}</dd>
             </dl>
             <p className="small muted">Their interests, finances and concerns are for you to discover.</p>
+            <p className="small muted privacy"><b>Who sees this:</b> only you see this conversation. Your managers see your score and skill areas, not what was said.{sim.videoId ? " The video call isn't recorded: the video service sends a written transcript for your debrief, and we ask it to delete its copy once we have it." : ""}</p>
           </aside>
           <section>
             {!sim.endedAt && sim.videoId && (scoring || sim.videoEnd) ? (

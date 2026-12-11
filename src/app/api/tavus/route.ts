@@ -2,7 +2,7 @@
 // it becomes the meeting transcript so the debrief can score it.
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { checkVideoToken, toLines } from "@/lib/tavus";
+import { checkVideoToken, deleteVideo, toLines } from "@/lib/tavus";
 import type { Line } from "@/lib/simulator";
 
 type Event = { event_type?: string; conversation_id?: string; properties?: { transcript?: { role?: string; content?: string }[] } };
@@ -18,6 +18,7 @@ export async function POST(req: Request) {
   if (e.event_type === "application.transcription_ready" && Array.isArray(e.properties?.transcript) && !s.videoTranscriptAt) {
     const lines = toLines(e.properties.transcript);
     if (lines.length) await db.simSession.update({ where: { id: s.id }, data: { transcript: [...(s.transcript as Line[]), ...lines].slice(-120), videoEnd: s.videoEnd ?? new Date(), videoTranscriptAt: new Date() } });
+    if (lines.length) await deleteVideo(s.videoId);
   }
   return NextResponse.json({ ok: true });
 }

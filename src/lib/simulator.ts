@@ -186,6 +186,8 @@ const AMOUNT = /\$\s?\d[\d,.]*\s?(k|m|million|thousand)?/i;
 const IMPACT = /(student|scholar|impact|outcome|change|lives|research|patients|program|graduat|first-gen|community)/i;
 const REFLECT = /(it sounds like|you mentioned|you said|i hear|what i'm hearing|so for you|that must|i can tell)/i;
 const THANKS = /(thank|grateful|appreciate)/i;
+const CONCERN = /(worried|concern|not sure|hesitant|why should|why would|endowment|frustrat|disappoint|too much|can't afford|annoyed|wasteful|skeptic)/i;
+const ACK = /(understand|fair question|good point|that's fair|i hear you|makes sense|you're right|i appreciate you (saying|raising))/i;
 const NEXT = /(next step|follow up|follow-up|send you|meet again|visit|tour|introduce you|get back to you|calendar|schedule)/i;
 
 const RUDE = /\b(f+u+c+k+\w*|fck|fuk|sh[i1]t\w*|bullshit|damn you|screw you|go to hell|bitch\w*|asshole|a-hole|dick\b|piss off|shut up|stupid|idiot|moron|dumb\b|cheap(skate)?\b|stingy)\b/i;
@@ -398,15 +400,24 @@ export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
   const next = you.some((l) => NEXT.test(l.text));
   const thanks = you.slice(0, 3).some((l) => THANKS.test(l.text));
   const wantsAsk = p.purpose === "ask" || p.purpose === "upgrade";
+  // Quote the moments that matter, so the feedback points at what was actually said.
+  const q = (t: string) => { const w = t.trim().split(/\s+/); return `"${w.slice(0, 18).join(" ")}${w.length > 18 ? "…" : ""}"`; };
+  const firstOpen = you.find((l) => isOpen(l.text));
+  const longest = you.reduce((a, l) => (l.text.split(/\s+/).length > a.text.split(/\s+/).length ? l : a), you[0]);
+  const longN = longest.text.split(/\s+/).length;
+  const nextLine = you.find((l) => NEXT.test(l.text));
+  const concernIdx = lines.findIndex((l) => l.role === "donor" && CONCERN.test(l.text));
+  const reply = concernIdx >= 0 ? lines.slice(concernIdx + 1).find((l) => l.role === "you") : undefined;
+  const acknowledged = reply ? ACK.test(reply.text) : false;
   const c = (n: number) => Math.max(0, Math.min(10, Math.round(n)));
   const cats = [
-    { name: "Rapport and opening", score: c((thanks ? 5 : 2) + (you[0] && !ASK_RE.test(you[0].text) ? 4 : 0) + (you.length > 3 ? 1 : 0)), note: thanks ? "You opened with appreciation." : "Open by thanking them for their past support or time." },
-    { name: "Discovery questions", score: c(open * 2.5), note: `${open} open-ended questions (what, how, why, tell me).` },
-    { name: "Listening and reflecting", score: c(reflect * 3 + (ratio < 0.5 ? 4 : ratio < 0.65 ? 2 : 0)), note: `You spoke ${Math.round(ratio * 100)}% of the words; aim for under 50%. You reflected back what you heard ${reflect === 1 ? "once" : `${reflect} times`}.` },
+    { name: "Rapport and opening", score: c((thanks ? 5 : 2) + (you[0] && !ASK_RE.test(you[0].text) ? 4 : 0) + (you.length > 3 ? 1 : 0)), note: `You opened with ${q(you[0].text)}. ${thanks ? "Opening with appreciation sets the tone." : "Open by thanking them for their time or past support."}` },
+    { name: "Discovery questions", score: c(open * 2.5), note: firstOpen ? `${open} open-ended ${open === 1 ? "question" : "questions"}, starting with ${q(firstOpen.text)}. Aim for five or more before any ask.` : "No open-ended questions. Try \"What first drew you to us?\" or \"Tell me about…\"" },
+    { name: "Listening and reflecting", score: c(reflect * 3 + (ratio < 0.5 ? 4 : ratio < 0.65 ? 2 : 0)), note: `You spoke ${Math.round(ratio * 100)}% of the words; aim for under 50%. You reflected back what you heard ${reflect === 1 ? "once" : `${reflect} times`}.${longN > 60 ? ` Your longest turn ran ${longN} words, starting ${q(longest.text)}: stop sooner and ask.` : ""}` },
     { name: "Connecting to impact", score: c(impact * 2.5), note: impact ? "You tied the conversation to outcomes." : "Connect their interests to specific outcomes and people." },
-    { name: "Purpose achieved", score: wantsAsk ? c(askIdx < 0 ? 0 : (AMOUNT.test(askLine) ? 6 : 3) + (askIdx >= 2 ? 3 : 0) + (p.designation && IMPACT.test(askLine) ? 1 : 0)) : c((open >= 3 ? 5 : open * 1.5) + (next ? 5 : 0)), note: wantsAsk ? (askIdx < 0 ? "The meeting was for an ask, and no ask was made." : AMOUNT.test(askLine) ? "You made a specific ask." : "Name a specific amount and purpose when you ask.") : "For this purpose, success is learning their motivations and securing the next step." },
-    { name: "Handling objections", score: c(you.some((l) => /(understand|fair question|good point|that's fair|i hear you)/i.test(l.text)) ? 8 : 4), note: "Acknowledge a concern before you answer it." },
-    { name: "Clear next step", score: next ? 9 : 2, note: next ? "You agreed a next step." : "Close with a specific next step and a date." },
+    { name: "Purpose achieved", score: wantsAsk ? c(askIdx < 0 ? 0 : (AMOUNT.test(askLine) ? 6 : 3) + (askIdx >= 2 ? 3 : 0) + (p.designation && IMPACT.test(askLine) ? 1 : 0)) : c((open >= 3 ? 5 : open * 1.5) + (next ? 5 : 0)), note: wantsAsk ? (askIdx < 0 ? "The meeting was for an ask, and no ask was made." : AMOUNT.test(askLine) ? `You made a specific ask: ${q(askLine)}` : `Your ask, ${q(askLine)}, needs a specific amount and purpose.`) : "For this purpose, success is learning their motivations and securing the next step." },
+    { name: "Handling objections", score: c(concernIdx < 0 ? (you.some((l) => ACK.test(l.text)) ? 8 : 5) : acknowledged ? 8 : 3), note: concernIdx < 0 ? "No concern came up; a deeper conversation usually surfaces one." : acknowledged ? `When ${p.name.split(" ")[0]} raised ${q(lines[concernIdx].text)}, you acknowledged it first.` : `When ${p.name.split(" ")[0]} said ${q(lines[concernIdx].text)}, acknowledge it (\"That's fair…\") before you answer.` },
+    { name: "Clear next step", score: next ? 9 : 2, note: nextLine ? `You set up a next step: ${q(nextLine.text)}` : "Close with a specific next step and a date." },
   ];
   const rude = you.some((l) => isRude(l.text));
   const premature = you.filter((l, i) => isAsk(l.text) && you.slice(0, i).filter((x) => isOpen(x.text)).length < 2).length;

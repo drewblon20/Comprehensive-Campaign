@@ -20,7 +20,7 @@ export default async function Simulator() {
   const skills = skillScores(scored.map((x) => x.feedback as Fb | null));
   const video = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
   const videoBox = video && (
-    <label className="check"><input type="checkbox" name="video" defaultChecked /> Meet on video ({VIDEO_CALL_MINUTES} minutes, face to face with the donor)</label>
+    <label className="check"><input type="checkbox" name="video" defaultChecked /> Meet on video ({VIDEO_CALL_MINUTES} minutes, face to face with the donor; not recorded)</label>
   );
   return (
     <main className="band">
@@ -28,7 +28,7 @@ export default async function Simulator() {
         <div className="vh">
           <div>
             <h1>Donor meeting simulator</h1>
-            <p className="muted">Build any donor (their age, where they live, what they&apos;ve given, every past interaction, what this conversation is for) and practise the meeting. Type or speak; the donor answers, and you get a scored debrief at the end. {ai ? "An AI plays the donor and coaches you." : "The built-in practice donor plays the part; an AI donor turns on when your administrator adds a key."}</p>
+            <p className="muted">Build any donor (their age, where they live, what they&apos;ve given, every past interaction, what this conversation is for) and practise the meeting. Type or speak; the donor answers, and you get a scored debrief at the end. Your conversations are private to you; managers see scores and skill areas. {ai ? "An AI plays the donor and coaches you." : "The built-in practice donor plays the part; an AI donor turns on when your administrator adds a key."}</p>
           </div>
         </div>
 

@@ -10,6 +10,10 @@ import { tierName } from "@/lib/hierarchy";
 import { ROLE_LABEL } from "@/lib/format";
 import { assignLearning, removeAssignment } from "../../../readiness-actions";
 import { ActionForm } from "@/components/ActionForm";
+import { db } from "@/lib/db";
+import { personPractice, skillAverages, SKILL_MODULE, type SimRow } from "@/lib/practice-insights";
+import { videoMinutesUsed } from "@/app/sim-actions";
+import { VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 import { Field } from "@/components/Field";
 
 export const metadata = { title: "Readiness" };
@@ -29,6 +33,19 @@ export default async function Readiness() {
   ];
   const personOpts: [string, string][] = [["", "Everyone on the team"], ...members.map((m): [string, string] => [m.userId, m.user.name])];
   const in2weeks = new Date(today.getTime() + 14 * 86_400_000);
+  // Practice coaching: scores and skill areas only. The conversations themselves stay private to each person.
+  const since = new Date(now.getTime() - 90 * 86_400_000);
+  const practice: SimRow[] = (await db.simSession.findMany({ where: { orgId: s.org.id, endedAt: { gte: since }, score: { not: null } }, select: { userId: true, score: true, feedback: true, createdAt: true, videoId: true } }))
+    .map((x) => ({ userId: x.userId, score: x.score, feedback: x.feedback, createdAt: x.createdAt, video: Boolean(x.videoId) }));
+  const skills = skillAverages(practice);
+  const moduleNo = (n: number) => modules.find((m) => m.sort - ACADEMY_SORT === n);
+  const gap = skills.find((x) => x.avg < 6);
+  const gapModule = gap ? moduleNo(SKILL_MODULE[gap.name]) : undefined;
+  const people = members.map((m) => ({ m, pr: personPractice(practice.filter((x) => x.userId === m.userId), now) }))
+    .sort((a, b) => b.pr.meetings30 - a.pr.meetings30 || (b.pr.avg ?? -1) - (a.pr.avg ?? -1));
+  const notPractising = people.filter((x) => x.pr.meetings30 === 0).length;
+  const hasVideo = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
+  const videoUsed = hasVideo ? await videoMinutesUsed(s.org.id) : 0;
 
   return (
     <main className="band">
@@ -71,6 +88,65 @@ export default async function Readiness() {
             </table>
           </div>
           <p className="small muted" style={{ marginTop: 10 }}>Readiness weighs learning 40%, knowledge checks 25% and the last three practice scores 35%. Learning is progress through the 60 core lessons, averaged with assigned modules when there are any. Each overdue assignment takes off 5 points.</p>
+        </section>
+
+        <section className="panel" aria-labelledby="pc" style={{ marginBottom: 20 }}>
+          <h2 id="pc" className="sech">Practice coaching</h2>
+          <p className="small muted">From practice meetings with the donor simulator in the last 90 days. You see scores and skill areas; each person&apos;s conversations stay private to them.</p>
+          {practice.length === 0 ? (
+            <p className="muted">No scored practice meetings yet. Ask the team to try a ready-made donor in Learn → Donor simulator.</p>
+          ) : (
+            <div className="pcgrid">
+              <div>
+                <h3 className="teamh">Team skills, out of 10</h3>
+                <ul className="skillbars">
+                  {skills.map((k) => (
+                    <li key={k.name} className={k.avg < 5 ? "weak" : k.avg >= 7 ? "strong" : ""}>
+                      <span>{k.name}</span>
+                      <span className="bar" aria-hidden="true"><span style={{ width: `${k.avg * 10}%` }} /></span>
+                      <b>{k.avg.toFixed(1)}</b>
+                    </li>
+                  ))}
+                </ul>
+                {gap && (
+                  <div className="pcgap">
+                    <p className="small"><b>Biggest gap: {gap.name.toLowerCase()}.</b> {gapModule ? <>Academy module {SKILL_MODULE[gap.name]}, {gapModule.title}, teaches it.</> : null}</p>
+                    {gapModule && (
+                      <ActionForm action={assignLearning} submitLabel={`Assign module ${SKILL_MODULE[gap.name]} to everyone`} className="form inline">
+                        <input type="hidden" name="courseId" value={gapModule.id} />
+                        <input type="hidden" name="userId" value="" />
+                        <input type="hidden" name="due" value={toDateInput(in2weeks)} />
+                        <input type="hidden" name="note" value={`Our practice meetings show ${gap.name.toLowerCase()} is our biggest gap.`} />
+                      </ActionForm>
+                    )}
+                  </div>
+                )}
+              </div>
+              <div>
+                <h3 className="teamh">Who is practising</h3>
+                <div className="kpis mini">
+                  <div><span>Not practised in 30 days</span><b>{notPractising}</b><span>of {members.length}</span></div>
+                  {hasVideo && <div><span>Video minutes this month</span><b>{videoUsed}</b><span>of {VIDEO_ORG_MINUTES}</span></div>}
+                </div>
+                <div className="tablewrap">
+                  <table className="stack">
+                    <thead><tr><th>Person</th><th className="num">Meetings, 30 days</th><th className="num">Average</th><th>Work on</th><th>Last</th></tr></thead>
+                    <tbody>
+                      {people.map(({ m, pr }) => (
+                        <tr key={m.id}>
+                          <td data-l="Person">{m.user.name}</td>
+                          <td data-l="Meetings, 30 days" className="num">{pr.meetings30}{pr.video30 > 0 && <div className="small muted">{pr.video30} on video</div>}</td>
+                          <td data-l="Average" className="num">{pr.avg ?? "–"}</td>
+                          <td data-l="Work on" className="small">{pr.weakest ?? (pr.rated ? "No clear gap" : "–")}</td>
+                          <td data-l="Last" className="small muted">{pr.last ? formatDate(pr.last) : "Not yet"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          )}
         </section>
 
         <div className="grid2">

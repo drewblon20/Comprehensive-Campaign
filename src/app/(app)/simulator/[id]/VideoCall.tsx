@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { DailyCall, DailyParticipant } from "@daily-co/daily-js";
 
-type State = "joining" | "live" | "left" | "error";
+type State = "joining" | "live" | "left" | "error" | "blocked";
 
 /**
  * The video donor, full size. Joins the call as soon as the page opens (no
@@ -21,6 +21,7 @@ export function VideoCall({ url, donor, you }: { url: string; donor: string; you
   const [camOff, setCamOff] = useState(false);
   const [needTap, setNeedTap] = useState(false);
   const [classic, setClassic] = useState(false);
+  const [slow, setSlow] = useState(false);
 
   useEffect(() => {
     if (classic) return;
@@ -54,8 +55,10 @@ export function VideoCall({ url, donor, you }: { url: string; donor: string; you
         for (const ev of ["participant-joined", "participant-updated", "participant-left", "track-started", "track-stopped", "joined-meeting"] as const) co.on(ev, sync);
         co.on("left-meeting", () => !gone && setState("left"));
         co.on("error", () => !gone && setState("error"));
-        const slow = setTimeout(() => !gone && setState((x) => (x === "joining" ? "error" : x)), 15_000);
-        await co.join({ url, userName: you }).finally(() => clearTimeout(slow));
+        co.on("camera-error", () => !gone && setState("blocked"));
+        // Joining includes the browser's camera and microphone prompt, so a slow join isn't a failure: offer the standard window, keep trying.
+        const t = setTimeout(() => !gone && setSlow(true), 12_000);
+        await co.join({ url, userName: you }).finally(() => clearTimeout(t));
         if (!gone) { setState("live"); sync(); }
       } catch {
         if (!gone) setState("error");
@@ -86,15 +89,20 @@ export function VideoCall({ url, donor, you }: { url: string; donor: string; you
         <div className="vwait" role="status">
           {state === "error" ? (
             <>
-              <p>The video is taking too long to connect in this view.</p>
+              <p>The video couldn&apos;t connect in this view.</p>
               <button type="button" className="btn sm" onClick={() => setClassic(true)}>Open the standard call window</button>
+            </>
+          ) : state === "blocked" ? (
+            <>
+              <p>Your browser blocked the camera or microphone. Allow both (the camera icon in the address bar), then reload this page.</p>
+              <button type="button" className="linkbtn small" onClick={() => setClassic(true)}>Or use the standard call window</button>
             </>
           ) : state === "left" ? (
             <p>The call has ended. End the meeting below for your debrief.</p>
           ) : (
             <>
-              <p>{state === "joining" ? "Connecting your camera and microphone…" : `${donor} is joining…`}</p>
-              <button type="button" className="linkbtn small" onClick={() => setClassic(true)}>Having trouble? Use the standard call window</button>
+              <p>{state === "joining" ? (slow ? "Still connecting. If your browser is asking for your camera and microphone, click Allow." : "Connecting your camera and microphone…") : `${donor} is joining…`}</p>
+              {(slow || state === "live") && <button type="button" className="linkbtn small" onClick={() => setClassic(true)}>Having trouble? Use the standard call window</button>}
             </>
           )}
         </div>

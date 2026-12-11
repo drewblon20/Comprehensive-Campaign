@@ -1021,3 +1021,18 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .vbar .vtimer { flex: 1; margin: 0; min-width: 240px; }
 .vtype summary { cursor: pointer; font-weight: 600; }
 @media (max-width: 700px) { .vstage { aspect-ratio: 3 / 4; } .vstage .vself { width: 30%; bottom: 60px; } }
+
+/* Practice coaching on Team readiness */
+.pcgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; }
+@media (max-width: 900px) { .pcgrid { grid-template-columns: 1fr; } }
+.skillbars { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.skillbars li { display: grid; grid-template-columns: 11em 1fr 2.5em; align-items: center; gap: 10px; font-size: 14px; }
+.skillbars .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.skillbars .bar span { display: block; height: 100%; background: var(--ink); }
+.skillbars li.weak .bar span { background: #c2410c; }
+.skillbars li.strong .bar span { background: #15803d; }
+.skillbars b { text-align: right; font-variant-numeric: tabular-nums; }
+.pcgap { background: var(--soft); border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
+.pcgap .form.inline { display: block; margin-top: 6px; }
+.kpis.mini { grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); margin-bottom: 12px; }
+.kpis.mini b { font-size: 22px; }
