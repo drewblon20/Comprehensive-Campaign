@@ -7,7 +7,9 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { donorSystemPrompt, type Line, type Persona } from "./simulator";
 
 const API = "https://tavusapi.com/v2";
-export const videoEnabled = () => Boolean(process.env.TAVUS_API_KEY);
+/** The Tavus key. Either spelling of the variable name works, since hosting dashboards keep the case you type. */
+const apiKey = () => process.env.TAVUS_API_KEY || process.env.Tavus_API_Key || "";
+export const videoEnabled = () => Boolean(apiKey());
 /** Longest single call, in minutes. */
 export const VIDEO_CALL_MINUTES = Math.max(1, Number(process.env.TAVUS_MAX_CALL_MINUTES) || 10);
 /** Minutes each organization may use per calendar month. */
@@ -54,7 +56,7 @@ export function greeting(p: Persona): string {
   }
 }
 
-const secret = () => process.env.CRON_SECRET || process.env.TAVUS_API_KEY || "dev";
+const secret = () => process.env.CRON_SECRET || apiKey() || "dev";
 export const videoToken = (simId: string) => createHmac("sha256", secret()).update(`tavus:${simId}`).digest("hex").slice(0, 40);
 export function checkVideoToken(simId: string, token: string): boolean {
   const a = Buffer.from(videoToken(simId));
@@ -65,7 +67,7 @@ export function checkVideoToken(simId: string, token: string): boolean {
 async function call(path: string, body?: unknown): Promise<Response> {
   return fetch(`${API}${path}`, {
     method: "POST",
-    headers: { "x-api-key": process.env.TAVUS_API_KEY!, "Content-Type": "application/json" },
+    headers: { "x-api-key": apiKey(), "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(20_000),
     cache: "no-store",
@@ -102,7 +104,7 @@ export async function endVideo(id: string): Promise<void> {
 export async function fetchTranscript(id: string): Promise<Line[] | null> {
   try {
     const res = await fetch(`${API}/conversations/${encodeURIComponent(id)}?verbose=true`, {
-      headers: { "x-api-key": process.env.TAVUS_API_KEY! },
+      headers: { "x-api-key": apiKey() },
       signal: AbortSignal.timeout(15_000),
       cache: "no-store",
     });
