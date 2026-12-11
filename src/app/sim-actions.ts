@@ -6,7 +6,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireFeature } from "@/lib/auth";
 import { aiEnabled, askClaude } from "@/lib/ai";
-import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, PERSONALITIES, PRESETS, PURPOSES, practiceReply, ruleFeedback, meetingOver, isRude, LEFT_MARK, type Feedback, type Line, type Persona } from "@/lib/simulator";
+import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, PERSONALITIES, PRESETS, PURPOSES, practiceReply, ruleFeedback, silentFeedback, meetingOver, isRude, LEFT_MARK, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import type { FormState } from "./actions";
 import { personaFromProspect } from "@/lib/moves";
 import { seesAllProspects } from "@/lib/permissions";
@@ -156,13 +156,16 @@ async function mergeVideoTranscript(id: string): Promise<boolean> {
 }
 
 /** Scores a meeting from its transcript and closes it. */
-async function scoreSim(id: string) {
+async function scoreSim(id: string, noTranscript = false) {
   const sim = await db.simSession.findUnique({ where: { id } });
   if (!sim || sim.endedAt) return;
   const persona = sim.persona as Persona;
   const lines = sim.transcript as Line[];
-  let fb: Feedback | null = null;
-  if (sim.engine === "ai" && lines.length >= 2) {
+  const spokeWords = lines.some((l) => l.role === "you" && l.text.trim());
+  let fb: Feedback | null = spokeWords ? null : silentFeedback(
+    noTranscript ? "The video service didn't send a transcript of this call, so it couldn't be scored. If you spoke, check that your microphone was allowed and unmuted, then try again."
+    : sim.videoId ? "Nothing you said on the call was heard, so there is nothing to score. Make sure your microphone is allowed and unmuted, and talk to the donor before ending the meeting." : "");
+  if (!fb && sim.engine === "ai" && lines.length >= 2) {
     const purpose = PURPOSES.find((x) => x[0] === persona.purpose)?.[1];
     const spoken = sim.videoId ? " This was a spoken video meeting of at most ten minutes, transcribed automatically; judge it as a short spoken conversation." : "";
     const text = await askClaude({
@@ -199,8 +202,9 @@ export async function finishVideoMeeting(id: string): Promise<{ done: boolean }>
   const sim = await own(id);
   if (!sim || sim.endedAt) return { done: true };
   const waited = Date.now() - (sim.videoEnd ?? new Date()).getTime();
-  if ((await mergeVideoTranscript(sim.id)) || waited > 120_000) {
-    await scoreSim(sim.id);
+  const merged = await mergeVideoTranscript(sim.id);
+  if (merged || waited > 120_000) {
+    await scoreSim(sim.id, !merged);
     return { done: true };
   }
   return { done: false };

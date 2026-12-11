@@ -75,6 +75,51 @@ export const PRESETS: { key: string; label: string; p: Persona }[] = [
     label: "Foundation program officer",
     p: { name: "Teresa Alvarez", gender: "woman", age: 45, location: "Denver, CO", occupation: "Senior program officer, a regional family foundation", connection: "Foundation funded a small pilot two years ago", givingHistory: "$50,000 pilot grant for summer bridge programs", largestGift: 50000, capacity: "Grants up to $500K over three years", interactions: "Received the final report; one call with the program director", interests: "Measurable outcomes, rural students, sustainability after the grant ends", family: "", objections: "Board wants evidence and a plan to sustain the program without them", purpose: "ask", askAmount: 300000, designation: "Expanding the summer bridge program over three years", personality: "analytical", difficulty: "tough" },
   },
+  {
+    key: "youngalum",
+    label: "Young alumnus, annual fund upgrade",
+    p: { name: "Tyler Brennan", gender: "man", age: 32, location: "Seattle, WA", occupation: "Product manager at a cloud software company", connection: "Class of 2016, computer science; played club soccer", givingHistory: "$100 a year on Giving Day for six years", largestGift: 250, capacity: "$5K–$10K a year", interactions: "Volunteers as a career mentor on the alumni platform; replied to a class agent email", interests: "Career services, club sports, students who work part-time", family: "Recently engaged", objections: "Still paying student loans; thinks his small gifts don't matter", purpose: "upgrade", askAmount: 2500, designation: "A leadership-level annual gift to the career mentoring program", personality: "busy", difficulty: "easy" },
+  },
+  {
+    key: "booster",
+    label: "Athletics booster who wants his name on it",
+    p: { name: "Glenn Hartley", gender: "man", age: 61, location: "Tulsa, OK", occupation: "Owner of a chain of car dealerships", connection: "Former walk-on football player; season-ticket holder for 30 years", givingHistory: "$25,000 a year to the athletics fund for a decade", largestGift: 50000, capacity: "$2M–$5M", interactions: "Hosts a tailgate every home game; complained to the AD about parking", interests: "Football facilities, coaches, being recognized publicly", family: "Married, three grown sons who also played sports", objections: "Wants naming rights and a say in hiring; hates being passed between offices", purpose: "ask", askAmount: 1000000, designation: "The new football operations center", personality: "negotiator", difficulty: "tough" },
+  },
+  {
+    key: "parent",
+    label: "Parent of a current student, cultivation",
+    p: { name: "Priya Raman", gender: "woman", age: 48, location: "Edison, NJ", occupation: "Pharmaceutical research executive", connection: "Daughter is a sophomore in nursing", givingHistory: "$1,000 to the parents fund last year", largestGift: 1000, capacity: "$50K–$100K", interactions: "Attended family weekend; emailed the nursing dean about lab equipment", interests: "Nursing simulation labs, women in science, student wellbeing", family: "Married; son in high school", objections: "Already paying full tuition; wants to see where money goes", purpose: "cultivation", askAmount: 0, designation: "", personality: "analytical", difficulty: "realistic" },
+  },
+  {
+    key: "corporate",
+    label: "Corporate partner, sponsorship ask",
+    p: { name: "Angela Morris", gender: "woman", age: 50, location: "Atlanta, GA", occupation: "Director of corporate giving at a regional bank", connection: "The bank hires 40 graduates a year", givingHistory: "$20,000 a year sponsoring career fairs", largestGift: 25000, capacity: "Corporate budget up to $250K a year", interactions: "Annual renewal meeting; met the business school dean at a lunch", interests: "Workforce pipeline, financial literacy, employee volunteering, visibility", family: "", objections: "Needs measurable return and brand visibility; budget is set by a committee", purpose: "ask", askAmount: 150000, designation: "A three-year financial literacy partnership with named programming", personality: "analytical", difficulty: "realistic" },
+  },
+  {
+    key: "faculty",
+    label: "Retired faculty member, cautious",
+    p: { name: "Howard Lin", gender: "man", age: 72, location: "Ann Arbor, MI", occupation: "Retired professor of mathematics", connection: "Taught at the university for 35 years", givingHistory: "$250 a year to the math department since 1995", largestGift: 1000, capacity: "Large retirement account; paid-off home", interactions: "Still attends department colloquia; wrote a letter about cuts to graduate stipends", interests: "Graduate students, the math library, fair pay for teaching assistants", family: "Widowed; one daughter overseas", objections: "Worried about outliving his savings and about market swings", purpose: "planned", askAmount: 0, designation: "A graduate fellowship through his retirement account beneficiary designation", personality: "cautious", difficulty: "realistic" },
+  },
+  {
+    key: "steward",
+    label: "Major donor, stewardship visit",
+    p: { name: "Margaret Ellison", gender: "woman", age: 67, location: "Scottsdale, AZ", occupation: "Retired hospital system CEO", connection: "Alumna, nursing, 1980", givingHistory: "Gave $500,000 last year to endow a nursing scholarship", largestGift: 500000, capacity: "$5M+", interactions: "Gift signed with the president; no contact since the thank-you letter", interests: "Rural nursing, the scholars she funds, being kept informed", family: "Married; no children", objections: "Feels she only hears from the university when it wants money", purpose: "stewardship", askAmount: 0, designation: "", personality: "analytical", difficulty: "realistic" },
+  },
+  {
+    key: "grandfather",
+    label: "Sentimental grandfather, legacy gift",
+    p: { name: "Walter Kowalski", gender: "man", age: 83, location: "Milwaukee, WI", occupation: "Retired union electrician", connection: "First in his family to attend; graduated on the GI Bill", givingHistory: "$50 to $200 a year for 40 years", largestGift: 500, capacity: "Modest income; home and farmland worth about $1.2M", interactions: "Writes letters to the alumni magazine; came to his 60th reunion", interests: "First-generation students, veterans, trades and engineering", family: "Widowed; five grandchildren, one now a student here", objections: "Doesn't think of himself as a big donor; wants to treat his children fairly", purpose: "planned", askAmount: 0, designation: "A bequest to create a scholarship for veterans and first-generation students", personality: "sentimental", difficulty: "easy" },
+  },
+  {
+    key: "lapsedyoung",
+    label: "Lapsed young alumna, skeptical",
+    p: { name: "Jordan Ellis", gender: "woman", age: 30, location: "Brooklyn, NY", occupation: "Public school teacher", connection: "Class of 2018, education; resident assistant", givingHistory: "Gave $25 a year for three years after graduating, nothing since 2021", largestGift: 50, capacity: "$100–$500 a year", interactions: "Unsubscribed from fundraising email; still reads the alumni newsletter", interests: "Access and affordability, campus mental health, teacher preparation", family: "Single", objections: "Thinks tuition is too high and the university spends on buildings, not students", purpose: "reengage", askAmount: 100, designation: "The emergency fund for students in crisis", personality: "skeptical", difficulty: "tough" },
+  },
+  {
+    key: "couple",
+    label: "Retired couple, first meeting",
+    p: { name: "Robert Haynes", gender: "man", age: 69, location: "Naples, FL", occupation: "Retired orthopedic surgeon", connection: "Alumnus, medical school; wife is not an alumna", givingHistory: "$5,000 a year to the medical school, unrestricted", largestGift: 10000, capacity: "$1M–$2M", interactions: "Wealth screening flagged him; responded to a call from the dean's office", interests: "Sports medicine, rural health, golf, his grandchildren", family: "Married 42 years; wife makes giving decisions with him", objections: "Won't decide anything without his wife; dislikes being rushed", purpose: "discovery", askAmount: 0, designation: "", personality: "reserved", difficulty: "realistic" },
+  },
 ];
 
 export type Line = { role: "you" | "donor"; text: string };
@@ -326,9 +371,23 @@ export function practiceReply(p: Persona, history: Line[], said: string): string
 }
 
 
+/** The debrief when the professional said nothing: a zero, and why. */
+export function silentFeedback(why = ""): Feedback {
+  const names = ["Rapport and opening", "Discovery questions", "Listening and reflecting", "Connecting to impact", "Purpose achieved", "Handling objections", "Clear next step"];
+  return {
+    score: 0,
+    summary: why || "Nothing you said was recorded, so there is nothing to score. Start the meeting again and open the conversation.",
+    categories: names.map((name) => ({ name, score: 0, note: "Nothing was said in this area." })),
+    strengths: ["Not scored: no conversation was recorded."],
+    improve: ["Open with thanks, then ask an open question about why they care."],
+    betterLine: `"Thank you for making time today. What first drew you to supporting us?"`,
+  };
+}
+
 /** Rubric scoring for the practice donor (used when no AI key is set). */
-export function ruleFeedback(p: Persona, lines: Line[]): Feedback {
-  const you = lines.filter((l) => l.role === "you");
+export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
+  const you = lines.filter((l) => l.role === "you" && l.text.trim());
+  if (!you.length) return silentFeedback(why);
   const words = (ls: Line[]) => ls.reduce((n, l) => n + l.text.split(/\s+/).length, 0);
   const ratio = words(you) / Math.max(1, words(lines));
   const open = you.filter((l) => isOpen(l.text)).length;
@@ -353,12 +412,14 @@ export function ruleFeedback(p: Persona, lines: Line[]): Feedback {
   const premature = you.filter((l, i) => isAsk(l.text) && you.slice(0, i).filter((x) => isOpen(x.text)).length < 2).length;
   if (rude) for (const x of cats) x.score = Math.min(x.score, 1);
   if (premature) { const r = cats[0]; r.score = Math.max(0, r.score - 3); r.note = `You asked for money ${premature === 1 ? "once" : `${premature} times`} before learning anything about the donor. Earn the ask with questions first.`; }
-  const score = rude ? 3 : Math.round((cats.reduce((n, x) => n + x.score, 0) / (cats.length * 10)) * 100);
+  // A meeting of a few lines can't show much: the score grows with the conversation, reaching full weight at eight exchanges.
+  const weight = Math.min(1, you.length / 8);
+  const score = rude ? 3 : Math.round((cats.reduce((n, x) => n + x.score, 0) / (cats.length * 10)) * 100 * weight);
   const strengths = cats.filter((x) => x.score >= 7).map((x) => `${x.name}: ${x.note}`);
   const improve = cats.filter((x) => x.score < 6).map((x) => `${x.name}: ${x.note}`);
   return {
     score,
-    summary: rude ? "The donor ended the meeting because of how they were spoken to. In a real meeting this relationship, and likely the donor's future giving, would be lost." : you.length < 4 ? "A short practice. Try a full conversation of eight or more exchanges for a fuller picture." : `${score >= 75 ? "A strong meeting." : score >= 50 ? "A solid start with clear room to grow." : "Keep practising; focus on questions and listening."} Scored by the built-in rubric.`,
+    summary: rude ? "The donor ended the meeting because of how they were spoken to. In a real meeting this relationship, and likely the donor's future giving, would be lost." : you.length < 8 ? `A short practice: ${you.length} of the eight exchanges a full score needs, so the score is scaled down. Try a full conversation for a fuller picture.` : `${score >= 75 ? "A strong meeting." : score >= 50 ? "A solid start with clear room to grow." : "Keep practising; focus on questions and listening."} Scored by the built-in rubric.`,
     categories: cats,
     strengths: strengths.length ? strengths : ["You showed up and practised, which is how this gets easier."],
     improve: improve.length ? improve.slice(0, 4) : ["Try the same donor on a tougher difficulty."],

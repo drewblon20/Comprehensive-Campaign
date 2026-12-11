@@ -8,6 +8,7 @@ import { VIDEO_CALL_MINUTES, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus
 import { initials, firstName } from "@/lib/format";
 import { Chat } from "./Chat";
 import { VideoTimer } from "./VideoTimer";
+import { VideoCall } from "./VideoCall";
 import { Scoring } from "./Scoring";
 
 export const metadata = { title: "Practice meeting" };
@@ -35,18 +36,22 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
             <p className="muted">{purpose}{p.askAmount ? ` · ask about $${p.askAmount.toLocaleString("en-US")}` : ""}{p.designation ? ` for ${p.designation.charAt(0).toLowerCase() + p.designation.slice(1)}` : ""} · {p.difficulty} · {sim.engine === "ai" ? "AI donor" : "practice donor"}</p>
           </div>
         </div>
+        {live && (
+          <section className="vroom" aria-label={`Video meeting with ${p.name}`}>
+            <VideoCall url={sim.videoUrl!} donor={p.name} you={s.user.name || "You"} />
+            <div className="vbar">
+              {sim.videoStart && <VideoTimer start={sim.videoStart.toISOString()} minutes={VIDEO_CALL_MINUTES} />}
+              <form action={endSim}>
+                <input type="hidden" name="id" value={sim.id} />
+                <button className="btn" type="submit">End the meeting and get feedback</button>
+              </form>
+            </div>
+            <p className="small muted">Talk to {firstName(p.name)} as you would across a table. Your browser will ask for your camera and microphone the first time.</p>
+          </section>
+        )}
         <div className="simgrid">
           <aside className="panel simside">
-            {live ? (
-              <>
-                <div className="simvideo">
-                  <iframe src={sim.videoUrl!} title={`Video meeting with ${p.name}`} allow="camera; microphone; autoplay; fullscreen; display-capture" />
-                </div>
-                {sim.videoStart && <VideoTimer start={sim.videoStart.toISOString()} minutes={VIDEO_CALL_MINUTES} />}
-              </>
-            ) : (
-              <div className="simavatar" aria-hidden="true"><span>{initials(p.name)}</span></div>
-            )}
+            {!live && <div className="simavatar" aria-hidden="true"><span>{initials(p.name)}</span></div>}
             {!sim.endedAt && !live && (canVideo ? (
               sim.videoEnd ? <p className="small muted center">The video call has ended. End the meeting to get your feedback.</p> : (
               <form action={startVideoMeeting} className="center">
@@ -59,8 +64,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
             ) : (
               <p className="small muted center">Video practice with a talking donor is available on request. Until then, the donor can speak aloud with your browser&apos;s voice.</p>
             ))}
-            {live && <p className="small muted center">Allow your camera and microphone, then talk to {firstName(p.name)} as you would across a table. When you&apos;re done, end the meeting to get your debrief.</p>}
-            <h2 className="teamh">Your brief</h2>
+            <h2 className="teamh"{...(live ? { style: { marginTop: 0 } } : {})}>Your brief</h2>
             <dl className="brief-dl small">
               {p.age && <><dt>Age</dt><dd>{p.age}{p.gender ? ` · ${p.gender}` : ""}</dd></>}
               {p.location && <><dt>Lives in</dt><dd>{p.location}</dd></>}
@@ -97,6 +101,12 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                 )}
                 <div className="panel chatlog">{lines.map((l, i) => <p key={i} className={"bubble " + l.role}><b>{l.role === "you" ? "You" : firstName(p.name)}:</b> {l.text}</p>)}</div>
               </>
+            ) : live ? (
+              <details className="panel vtype">
+                <summary>Type to {firstName(p.name)} instead</summary>
+                <p className="small muted">For a quiet room. Typed lines are scored with the call.</p>
+                <Chat id={sim.id} donor={p.name} initial={lines} initialOver={meetingOver(lines)} />
+              </details>
             ) : (
               <>
                 <Chat id={sim.id} donor={p.name} initial={lines} initialOver={meetingOver(lines)} />

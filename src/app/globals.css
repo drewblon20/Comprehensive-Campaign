@@ -1005,3 +1005,19 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .vtimer.low { background: #fff4e0; }
 .vtimer.over { background: #fde8e8; }
 .scoring { text-align: center; padding: 32px 16px; }
+
+/* Video donor: a full-width stage, the donor large and you in a corner. */
+.vroom { margin: 0 0 20px; }
+.vstage { position: relative; background: #0b1324; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; max-height: 72vh; width: 100%; margin: 0 auto; }
+.vstage:fullscreen { max-height: none; border-radius: 0; }
+.vstage .vdonor { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vstage .vself { position: absolute; right: 14px; bottom: 64px; width: 22%; max-width: 240px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 2px solid rgba(255,255,255,.7); transform: scaleX(-1); background: #1d2a44; }
+.vstage .vwait { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center; color: #fff; font-size: 18px; padding: 16px; }
+.vstage .vctl { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; }
+.vstage .vctl .btn.ghost { background: rgba(255,255,255,.9); }
+.vstage .vtap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.vstage.classic iframe { width: 100%; height: 100%; border: 0; }
+.vbar { display: flex; align-items: center; gap: 12px; margin: 10px 0 4px; flex-wrap: wrap; }
+.vbar .vtimer { flex: 1; margin: 0; min-width: 240px; }
+.vtype summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 700px) { .vstage { aspect-ratio: 3 / 4; } .vstage .vself { width: 30%; bottom: 60px; } }
