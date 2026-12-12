@@ -102,6 +102,12 @@ export async function startPreset(fd: FormData) {
   if (p) await start(p.p, fd.get("video") === "on");
 }
 
+/** The same ready-made donor, straight onto video. */
+export async function startPresetVideo(fd: FormData) {
+  const p = PRESETS.find((x) => x.key === fd.get("preset"));
+  if (p) await start(p.p, true);
+}
+
 async function own(id: string) {
   const s = await requireFeature("SIMULATOR");
   const sim = await db.simSession.findFirst({ where: { id, userId: s.user.id } });

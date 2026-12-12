@@ -98,7 +98,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                       <div><h3 className="teamh">Work on</h3><ul className="brief">{fb.improve.map((x) => <li key={x}>{x}</li>)}</ul></div>
                     </div>
                     <p className="small"><b>A line to try:</b> {fb.betterLine}</p>
-                    <form action={practiceAgain}><input type="hidden" name="id" value={sim.id} /><button className="btn sm" type="submit">Practise this donor again</button></form>
+                    <form action={practiceAgain}><input type="hidden" name="id" value={sim.id} /><button className="btn sm" type="submit">Practice this donor again</button></form>
                   </div>
                 )}
                 <div className="panel chatlog">{lines.map((l, i) => <p key={i} className={"bubble " + l.role}><b>{l.role === "you" ? "You" : firstName(p.name)}:</b> {l.text}</p>)}</div>

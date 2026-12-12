@@ -5,7 +5,8 @@ import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
 import { aiEnabled } from "@/lib/ai";
 import { PERSONALITIES, PRESETS, PURPOSES, type Persona } from "@/lib/simulator";
-import { buildDonor, startPreset, surpriseDonor } from "@/app/sim-actions";
+import { buildDonor, startPreset, startPresetVideo, surpriseDonor } from "@/app/sim-actions";
+import { PendingButton } from "@/components/PendingButton";
 import { AGE_BANDS } from "@/lib/random-donor";
 import { VIDEO_CALL_MINUTES, videoEnabled } from "@/lib/tavus";
 import { skillScores, type Fb } from "@/lib/coach";
@@ -64,8 +65,8 @@ export default async function Simulator() {
                 <p className="small muted">{p.p.name}, {p.p.age} · {p.p.location}<br />{p.p.connection}</p>
                 <p className="small">Goal: {PURPOSES.find((x) => x[0] === p.p.purpose)?.[1]} · {p.p.difficulty}</p>
                 <div className="row">
-                  <button type="submit" className="btn sm">Practise</button>
-                  {video && <button type="submit" name="video" value="on" className="btn sm ghost">On video</button>}
+                  <PendingButton className="btn sm" pendingText="Starting…">Practice</PendingButton>
+                  {video && <PendingButton className="btn sm ghost" formAction={startPresetVideo} pendingText="Starting video…">On video</PendingButton>}
                 </div>
               </form>
             ))}
