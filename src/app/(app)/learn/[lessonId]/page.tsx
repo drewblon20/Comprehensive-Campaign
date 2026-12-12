@@ -6,6 +6,7 @@ import { ACADEMY_SORT, type Question } from "@/lib/academy";
 import { embedUrl } from "@/lib/video";
 import { Quiz } from "./Quiz";
 import { Listen } from "@/components/Listen";
+import { LessonBody, plainLesson } from "@/components/LessonBody";
 import { narrationFor } from "@/lib/narration";
 
 export const metadata = { title: "Lesson" };
@@ -37,14 +38,14 @@ export default async function LessonPage({ params }: { params: Promise<{ lessonI
         <h1>{l.title}</h1>
         <p className="small muted">Lesson {idx + 1} of {order.length} · {l.minutes} minutes{best ? ` · Your best: ${best.score}/${best.total}` : ""}</p>
         <div className="lessontools">
-          <Listen text={[l.title, l.body, l.takeaways.length ? "Key takeaways. " + l.takeaways.join(". ") : ""].join("\n\n")} label="Listen to this lesson" />
+          <Listen text={[l.title, plainLesson(l.body), l.takeaways.length ? "Key takeaways. " + l.takeaways.join(". ") : ""].join("\n\n")} label="Listen to this lesson" />
           {l.sort === 0 && narrationFor(moduleNo) && <Link href={`/learn/intro/${moduleNo}`} className="btn ghost sm">▶ Watch the module intro</Link>}
         </div>
         {src ? (
           <div className="video" style={{ margin: "16px 0" }}><iframe src={src} title={l.title} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="lazy" /></div>
         ) : null}
         <article className="prose panel" style={{ marginTop: 16 }}>
-          {l.body.split(/\n\s*\n/).map((p, k) => <p key={k}>{p}</p>)}
+          <LessonBody text={l.body} />
         </article>
         {l.takeaways.length > 0 && (
           <section className="panel takeaways" aria-labelledby="tk">

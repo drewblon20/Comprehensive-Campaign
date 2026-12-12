@@ -2,7 +2,7 @@
 // Academy lessons with knowledge-check results, scored practice meetings over the
 // last two months, and two assignments. Only adds to organizations that have no
 // scored practice meetings yet, so it is safe to run more than once.
-import { PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient } from "@prisma/client";
 import { ensureAcademy, ACADEMY_SORT } from "../src/lib/academy";
 import { refreshMentions } from "../src/lib/reports";
 import { seedTraining, TRAINING_SLUG } from "./seed-training";
@@ -40,6 +40,7 @@ export async function seedReadiness(db: PrismaClient) {
     await seedProfiles(db, org.memberships.map((m) => m.userId), n);
     if (slug === "riverside-demo") await seedReports(db, org.id, org.memberships[0]?.userId ?? null);
     if (!training) await seedHistory(db, org.id, n);
+    await seedCompetency(db, org.id, n);
     if (await db.simSession.count({ where: { orgId: org.id, score: { not: null } } })) continue;
     const r = rng(n * 7919 + 3);
     const now = Date.now();
@@ -72,6 +73,34 @@ export async function seedReadiness(db: PrismaClient) {
     }
     console.log(`Readiness sample data added for ${org.name}`);
   }
+}
+
+const SKILLS = ["Rapport and opening", "Discovery questions", "Listening and reflecting", "Connecting to impact", "Purpose achieved", "Handling objections", "Clear next step"];
+// A typical team: strong at relationships, weaker at discovery and the ask. Each person varies.
+const TEAM_BIAS = [1.4, -1.1, -0.7, -0.2, -0.9, -0.4, 1.0];
+const STAGES = ["discovery", "cultivation", "ask", "stewardship", "upgrade", "planned", "reengage"];
+
+/** Gives sample practice meetings (and only those) a meeting type and a skill breakdown, so the competency dashboard has something to show. Safe to re-run. */
+async function seedCompetency(db: PrismaClient, orgId: string, n: number) {
+  const sims = await db.simSession.findMany({ where: { orgId, score: { not: null }, feedback: { equals: Prisma.DbNull } }, select: { id: true, userId: true, score: true, persona: true } });
+  const sample = sims.filter((x) => (x.persona as { sample?: boolean } | null)?.sample);
+  if (!sample.length) return;
+  const r = rng(n * 104729 + 11);
+  const bias = new Map<string, number[]>();
+  for (const x of sample) {
+    if (!bias.has(x.userId)) bias.set(x.userId, TEAM_BIAS.map((b) => b + (r() - 0.5) * 3));
+    const b = bias.get(x.userId)!;
+    const purpose = STAGES[Math.floor(r() * STAGES.length)];
+    const categories = SKILLS.map((name, i) => ({ name, score: Math.max(0, Math.min(10, Math.round(x.score! / 10 + b[i] + (r() - 0.5) * 2))), note: "Sample practice meeting." }));
+    await db.simSession.update({
+      where: { id: x.id },
+      data: {
+        persona: { ...(x.persona as object), purpose },
+        feedback: { score: x.score, summary: "Sample practice meeting.", categories, strengths: [], improve: [], betterLine: "" },
+      },
+    });
+  }
+  console.log(`Competency sample data added to ${sample.length} practice meetings`);
 }
 
 if (process.argv[1]?.endsWith("seed-readiness.ts")) {

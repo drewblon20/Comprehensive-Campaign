@@ -58,6 +58,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       tabs: tabs(
         { href: "/team", label: "Your team" },
         { href: "/team/leaderboard", label: "Leaderboard" },
+        lead && on("SIMULATOR") && { href: "/team/competency", label: "Competency" },
         lead && { href: "/team/readiness", label: "Readiness" },
         lead && on("PIPELINE") && { href: "/team/results", label: "Results" },
         on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" },

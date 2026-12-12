@@ -1036,3 +1036,34 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .pcgap .form.inline { display: block; margin-top: 6px; }
 .kpis.mini { grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); margin-bottom: 12px; }
 .kpis.mini b { font-size: 22px; }
+
+/* Lesson body: section headings, lists and sample dialogue */
+.prose h3 { margin: 22px 0 8px; font-size: 18px; }
+.prose ul { margin: 6px 0 12px; padding-left: 20px; }
+.prose li { margin: 4px 0; }
+.prose .dialogue { border-left: 3px solid var(--gold); background: var(--soft); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 8px 0 14px; }
+.prose .dialogue p { margin: 4px 0; }
+
+/* Fundraising competency (VP dashboard) */
+.periods { display: flex; gap: 4px; background: var(--soft); border-radius: 8px; padding: 4px; align-self: center; }
+.periods a { padding: 6px 12px; border-radius: 6px; font-size: 14px; text-decoration: none; color: inherit; }
+.periods a.on { background: #fff; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.insight { margin-bottom: 20px; border-left: 4px solid var(--gold); }
+.insight p { margin: 6px 0; font-size: 16px; }
+.kpis.comp { grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); }
+.kpis.comp b small { font-size: 15px; font-weight: 600; color: var(--muted, #5b6475); margin-left: 2px; }
+.kpis.comp b.txt { font-size: 20px; line-height: 1.3; padding: 6px 0; }
+.kpis.comp div.gap { border-top-color: #c2410c; }
+.heatmap td.cell { font-weight: 700; font-variant-numeric: tabular-nums; }
+.heatmap td.h1, .heatkey i.h1 { background: #fde2d4; color: #8a2c0d; }
+.heatmap td.h2, .heatkey i.h2 { background: #feefd9; color: #7a4a06; }
+.heatmap td.h3, .heatkey i.h3 { background: #f3f4f6; color: #1f2937; }
+.heatmap td.h4, .heatkey i.h4 { background: #dcf3e4; color: #14532d; }
+.heatmap td.h5, .heatkey i.h5 { background: #b8e6c9; color: #0f3d22; }
+.heatmap td.up { color: #15803d; } .heatmap td.down { color: #b91c1c; }
+.heatkey { display: inline-flex; align-items: center; gap: 3px; color: var(--muted, #5b6475); }
+.heatkey i { display: inline-block; width: 18px; height: 12px; border-radius: 3px; }
+.stagebars li { grid-template-columns: 14em 1fr 2.5em; }
+.insightacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.insightacts .form.inline { display: block; margin: 0; }
+.hmhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
