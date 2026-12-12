@@ -240,7 +240,7 @@ export async function simSay(id: string, text: string): Promise<{ reply?: string
   if (sim.seat === "donor") {
     // Switch seats: the AI officer answers. Text needs the AI; video carries its own.
     if (sim.engine !== "ai" || !persona.officer) return { error: "Meeting the officer by text needs the AI key. Use video." };
-    const r = await askClaude({ system: officerPrompt(persona, persona.officer.knowledge, persona.officer.name), effort: "low", maxTokens: 1200, messages: [...lines, me].map((l) => ({ role: l.role === "you" ? "user" : "assistant", content: l.text })) });
+    const r = await askClaude({ tier: "fast", system: officerPrompt(persona, persona.officer.knowledge, persona.officer.name), effort: "low", maxTokens: 1200, messages: [...lines, me].map((l) => ({ role: l.role === "you" ? "user" : "assistant", content: l.text })) });
     if (!r?.trim()) return { error: "The officer didn't answer. Try again in a moment." };
     const next = [...lines, me, { role: "donor" as const, text: r.trim() }];
     await db.simSession.update({ where: { id }, data: { transcript: next } });
@@ -252,6 +252,7 @@ export async function simSay(id: string, text: string): Promise<{ reply?: string
     // With two professionals, the donor needs to know who said what.
     const team = Boolean(sim.partnerId);
     reply = await askClaude({
+      tier: "fast",
       system: donorSystemPrompt(persona),
       effort: "low",
       maxTokens: 1200,
@@ -329,6 +330,7 @@ async function scoreSim(id: string, noTranscript = false) {
       : institutional(persona) ? ` The donor speaks for ${persona.orgName || "an institution"} (${kind}); decision process: ${persona.process || "not stated"}. Add a category named "Their priorities and process": did the professional learn the funder's priorities and decision process, and fit the next step to it?` : "";
     const teamNote = team ? ` Two professionals ran this meeting together (${team.people.map((x) => x.name).join(" and ")}); each line says who spoke. Add a category named "Teamwork" (handoffs, who made the ask, shared talking), and name each person where it helps.` : "";
     const text = await askClaude({
+      tier: "smart",
       system: COACH_SYSTEM,
       effort: "medium",
       maxTokens: 6000,

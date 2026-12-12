@@ -57,7 +57,7 @@ npm run build               # production build
 3. Set `APP_URL` (your site's address) and `BILLING_TEST_MODE` (`true` until Stripe is connected).
 4. Connect a Vercel Blob store to the project for podcast recordings (it sets `BLOB_READ_WRITE_TOKEN`).
 5. Set `CRON_SECRET` to a long random value. Vercel uses it to call the daily job (`/api/cron/daily`, scheduled in `vercel.json`) that posts the day's question and refreshes Sector news.
-6. Optional: set `ANTHROPIC_API_KEY` to turn on the AI strategist and AI donor (and `CLAUDE_MODEL` to choose the model; it defaults to `claude-opus-5-5`, and `claude-haiku-5-5` costs far less).
+6. Optional: set `ANTHROPIC_API_KEY` to turn on the AI strategist and AI donor Practice replies and small jobs use `claude-haiku-5-5`; debriefs, research, the campaign brief and new scenarios use `claude-sonnet-5-5`. Override with `CLAUDE_FAST_MODEL` / `CLAUDE_SMART_MODEL`.
 7. Deploy. To load the demo organization, CC's own podcast and events a sample private group and three sample schools on different plans, set `SEED_DEMO=true` for one deploy and then remove it. Add `SUPERADMIN_EMAIL` and `SUPERADMIN_PASSWORD` (12+ characters) to the same deploy to create a CC admin login; remove both afterwards.
 8. The `vercel-build` script applies database migrations before each build (`scripts/migrate.mjs`). A database first created with `prisma db push` is marked as already having the initial migration.
 

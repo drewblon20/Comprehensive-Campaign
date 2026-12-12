@@ -34,6 +34,7 @@ export async function generateScenarios(_: FormState, fd: FormData): Promise<For
   const level = [m?.title, m?.tier ? tierName(m.tier) : ""].filter(Boolean).join(", ") || "a fundraiser";
   const avoid = [...SCENARIOS.filter((x) => x.category === category).map((x) => x.title), ...mine.map((x) => x.title)];
   const text = await askClaude({
+    tier: "smart",
     system: scenarioSystem(category, level, avoid),
     messages: [{ role: "user", content: `Write the next ${5} scenarios for "${category}".` }],
     maxTokens: 6000,

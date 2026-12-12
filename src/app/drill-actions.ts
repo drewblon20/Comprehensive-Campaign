@@ -20,6 +20,7 @@ export async function scoreDrill(_: DrillResult, fd: FormData): Promise<DrillRes
   let res = { ...checkDrill(d, answer), better: d.model };
   if (aiEnabled()) {
     const out = await askClaude({
+      tier: "fast",
       system: `You coach nonprofit gift officers. Score one short answer from 0 to 100 on this skill: ${d.skill}. The task was: ${d.task} Be specific and kind. notes: at most 3 short sentences. better: one improved line in their voice, under 40 words.`,
       messages: [{ role: "user", content: `Donor said: "${d.donor}"\nGift officer answered: "${answer}"` }],
       schema: SCHEMA as unknown as Record<string, unknown>,

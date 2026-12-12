@@ -172,6 +172,7 @@ export async function writeBrief(_: FormState): Promise<FormState> {
     });
     const segCounts = ["ask", "cultivate", "steward", "annual"].map((k) => `${k}: ${scored.filter((x) => x.sc.segment === k).length}`).join(", ");
     const text = await askClaude({
+      tier: "smart",
       system: SYSTEM,
       effort: "medium",
       maxTokens: 6000,

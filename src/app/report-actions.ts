@@ -43,6 +43,7 @@ export async function saveReport(_: FormState, fd: FormData): Promise<FormState>
   let tidied = false;
   if (fd.get("tidy") === "on" && aiEnabled()) {
     const out = await askClaude({
+      tier: "fast",
       system: "You turn a gift officer's rough notes into a clear contact report for a donor record. Keep every fact and name exactly as given; add nothing. Write 2 to 6 plain sentences in the past tense. Leave out sensitive personal details (health, religion, politics, family disputes). nextStep: one concrete action with a timeframe, from the notes, or an empty string.",
       messages: [{ role: "user", content: `Notes:\n${summary}\n\nNext step they wrote: ${nextStep || "(none)"}` }],
       schema: TIDY_SCHEMA as unknown as Record<string, unknown>,
@@ -91,6 +92,7 @@ export async function suggestWays(_: FormState, fd: FormData): Promise<FormState
   }
   const reports = await db.contactReport.findMany({ where: { prospectId: p.id }, orderBy: { date: "desc" }, take: 5, select: { date: true, summary: true } });
   const out = await askClaude({
+    tier: "fast",
     system: "You are an experienced advancement officer. Suggest 3 to 5 specific, realistic ways to engage one donor more deeply, before any ask. Prefer the organization's listed opportunities when they fit and name them exactly. Otherwise suggest concrete ideas (a student or patient meeting, a faculty or physician briefing, hosting an event, a volunteer or advisory role, a peer introduction). Use only the facts given; don't invent facts about the person. Each idea one sentence, each why one short sentence.",
     messages: [{ role: "user", content: JSON.stringify({ person: { location: person.location, interests: person.interests, career: person.career, alumni: person.alumni, volunteer: person.volunteer, board: person.boardOrCommittee, stage: p.stage, recentContact: reports.map((r) => r.summary.slice(0, 400)) }, opportunities: opps.map((o) => ({ title: o.title, kind: o.kind, date: o.date?.toISOString().slice(0, 10) ?? null, location: o.location, tags: o.tags })) }) }],
     schema: WAYS_SCHEMA as unknown as Record<string, unknown>,
