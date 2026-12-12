@@ -25,3 +25,6 @@ if (process.env.SEED_DEMO === "true") run("npm run db:seed");
 // Set SEED_READINESS=true for one build to add sample readiness activity to the
 // demo organization and sample schools (only where none exists yet).
 if (process.env.SEED_READINESS === "true") run("npx tsx --conditions=react-server prisma/seed-readiness.ts");
+
+// Hand-checked free live trainings: new ones go to the CC admin review queue.
+run("node scripts/import-trainings.mjs");
