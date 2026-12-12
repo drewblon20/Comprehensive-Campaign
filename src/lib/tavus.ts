@@ -16,30 +16,30 @@ export const VIDEO_CALL_MINUTES = Math.max(1, Number(process.env.TAVUS_MAX_CALL_
 /** Minutes each organization may use per calendar month. */
 export const VIDEO_ORG_MINUTES = Math.max(0, Number(process.env.TAVUS_ORG_MINUTES_PER_MONTH) || 150);
 
-/** Tavus stock replicas that work as a donor across a table: gender and whether they look under or over about 45. */
-export const REPLICAS: { id: string; name: string; gender: "woman" | "man"; older: boolean }[] = [
-  { id: "r042bf0ddb46", name: "Deborah", gender: "woman", older: true },
-  { id: "ra60269d91d3", name: "Janet", gender: "woman", older: true },
-  { id: "r8fbdfb197a8", name: "Audrey", gender: "woman", older: true },
+/**
+ * Tavus stock replicas recorded from real people (Tavus tags its AI-generated
+ * faces "generated"; those look less lifelike, so they are left out). Gender,
+ * and whether they read as over about 45. Realism comes before an exact age match.
+ */
+export const REPLICAS: { id: string; name: string; gender: "woman" | "man"; older: boolean; office?: boolean }[] = [
+  { id: "r8fbdfb197a8", name: "Audrey", office: true, gender: "woman", older: true },
+  { id: "r12de861fc9f", name: "Emily", gender: "woman", older: true },
+  { id: "rc8992fe8e8e", name: "Brooke", office: true, gender: "woman", older: false },
   { id: "r3f427f43c9d", name: "Gloria", gender: "woman", older: false },
-  { id: "rc8992fe8e8e", name: "Brooke", gender: "woman", older: false },
   { id: "r4067604db72", name: "Lucy", gender: "woman", older: false },
   { id: "r1ce7f5b22d4", name: "Maya", gender: "woman", older: false },
   { id: "r4b03c679d42", name: "Joyce", gender: "woman", older: false },
-  { id: "r12de861fc9f", name: "Emily", gender: "woman", older: false },
-  { id: "rff4f230c435", name: "Thomas", gender: "man", older: true },
-  { id: "refaf3628ea7", name: "Evan", gender: "man", older: true },
-  { id: "r79996137c01", name: "Jamie", gender: "man", older: false },
-  { id: "r8495a788aa1", name: "Lee", gender: "man", older: false },
-  { id: "rbb3d627a705", name: "Mateo", gender: "man", older: false },
-  { id: "r7473bbefa5d", name: "Shane", gender: "man", older: false },
+  { id: "rbb3d627a705", name: "Mateo", office: true, gender: "man", older: false },
+  { id: "r7473bbefa5d", name: "Shane", office: true, gender: "man", older: false },
 ];
 
 /** The replica for this donor: same gender (when given) and age group; random among the matches. */
-export function pickReplica(p: Pick<Persona, "gender" | "age">, rand: () => number = Math.random): string {
+export function pickReplica(p: Pick<Persona, "gender" | "age">, rand: () => number = Math.random, o: { office?: boolean } = {}): string {
   if (process.env.TAVUS_REPLICA_ID && !p.gender) return process.env.TAVUS_REPLICA_ID;
   const older = (p.age ?? 50) >= 45;
-  const byGender = REPLICAS.filter((r) => !p.gender || r.gender === p.gender);
+  let byGender = REPLICAS.filter((r) => !p.gender || r.gender === p.gender);
+  // A development officer should look like they're at work, not at home.
+  if (o.office && byGender.some((r) => r.office)) byGender = byGender.filter((r) => r.office);
   const best = byGender.filter((r) => r.older === older);
   const pool = best.length ? best : byGender.length ? byGender : REPLICAS;
   return pool[Math.floor(rand() * pool.length) % pool.length].id;
@@ -125,7 +125,7 @@ export async function startOfficerVideo(simId: string, p: Persona, appUrl: strin
   const o = p.officer;
   if (!o) return { error: "No officer for this meeting." };
   return startConversation(simId, {
-    replica: pickReplica({ gender: o.gender, age: 40 + Math.floor(Math.random() * 15) }),
+    replica: process.env.TAVUS_OFFICER_REPLICA_ID || pickReplica({ gender: o.gender, age: 40 + Math.floor(Math.random() * 15) }, Math.random, { office: true }),
     persona: process.env.TAVUS_OFFICER_PERSONA_ID,
     name: `Officer demonstration with ${p.name}`,
     context: `${officerPrompt(p, o.knowledge, o.name)}\n\n${OFFICER_VIDEO}`,

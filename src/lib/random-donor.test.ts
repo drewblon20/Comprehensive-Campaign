@@ -56,6 +56,14 @@ describe("randomPersona", () => {
 });
 
 describe("video donor", () => {
+  it("uses only real-person faces, and an office setting for the officer", () => {
+    const generated = ["r042bf0ddb46", "ra60269d91d3", "rff4f230c435", "refaf3628ea7", "r79996137c01", "r8495a788aa1", "r21a52c53fa4", "rc6fedbe63ea"];
+    expect(REPLICAS.some((r) => generated.includes(r.id))).toBe(false);
+    for (let i = 0; i < 30; i++) {
+      for (const gender of ["woman", "man"] as const) expect(REPLICAS.find((x) => x.id === pickReplica({ gender, age: 50 }, seeded(i), { office: true }))!.office).toBe(true);
+    }
+  });
+
   it("matches the on-screen donor to gender and age", () => {
     for (let i = 0; i < 50; i++) {
       const r = seeded(i);

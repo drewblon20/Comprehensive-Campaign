@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { knowledgeGaps, knowledgeText, officerGreeting, officerName, officerPrompt, officerReview, type OrgKnowledge } from "./officer";
+import { knowledgeGaps, knowledgeText, officerGreeting, officerName, officerPrompt, officerReview, openQuestionIn, type OrgKnowledge } from "./officer";
 import { PRESETS, type Line } from "./simulator";
 
 const k: OrgKnowledge = {
@@ -67,5 +67,12 @@ describe("switch seats: the AI officer", () => {
     expect(tags(8)).toContain("Secured a next step");
     expect(r.questionsBeforeAsk).toBe(1);
     expect(r.moments[0]).toMatch(/first open question/);
+  });
+});
+
+describe("open question quote", () => {
+  it("quotes the question, not the start of the line", () => {
+    expect(openQuestionIn("Ha, that's a first question! It might be the video, right? But I'm real, I promise. What first drew you to the foundation?")).toBe("What first drew you to the foundation?");
+    expect(openQuestionIn("Thanks for coming. Tell me about your family.")).toBe("Tell me about your family.");
   });
 });

@@ -119,6 +119,13 @@ export function officerGreeting(p: Persona, officer: string, orgName: string): s
 
 // ---------- The debrief: what the officer did, line by line ----------
 
+/** The sentence that holds the first open question, so a quote shows the question itself. */
+export function openQuestionIn(text: string): string {
+  const sentences = text.match(/[^.!?]*[.!?]+|[^.!?]+$/g) ?? [text];
+  const hit = sentences.find((x) => /\?/.test(x) && /^\s*(what|how|why|tell me|describe|walk me|share|who|in what way|which)\b/i.test(x)) ?? sentences.find((x) => /tell me (about|more)|walk me through/i.test(x));
+  return (hit ?? text).trim();
+}
+
 const OPEN = /(^|[.!?]\s+)(what|how|why|tell me|describe|walk me|share|who|in what way|which)\b[^.?!]*\?|tell me (about|more)|walk me through/i;
 const REFLECT = /(it sounds like|you mentioned|you said|i hear|what i'?m hearing|so for you|that must|i can tell|you'?ve (said|told))/i;
 const THANKS = /(thank|grateful|appreciate)/i;
@@ -178,6 +185,6 @@ export function officerReview(p: Persona, k: Pick<OrgKnowledge, "priorities" | "
   const officerWords = lines.filter((l) => l.role === "donor").reduce((n, l) => n + words(l.text), 0);
   const total = lines.reduce((n, l) => n + words(l.text), 0) || 1;
   const firstQ = lines.find((l) => l.role === "donor" && OPEN.test(l.text));
-  if (firstQ) moments.unshift(`The first open question: "${firstQ.text.slice(0, 140)}${firstQ.text.length > 140 ? "…" : ""}"`);
+  if (firstQ) { const q = openQuestionIn(firstQ.text); moments.unshift(`The first open question: "${q.slice(0, 160)}${q.length > 160 ? "…" : ""}"`); }
   return { kind: "officer", lines: out, share: officerWords / total, questionsBeforeAsk: askAt, moments: moments.slice(0, 5) };
 }
