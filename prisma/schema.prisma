@@ -206,7 +206,8 @@ model User {
   talkMaxTier     Int                 @default(8)
   meetingsAsked   Meeting[]           @relation("MeetingRequester")
   meetingsHosted  Meeting[]           @relation("MeetingHost")
-  simSessions     SimSession[]
+  simSessions     SimSession[] @relation("SimHost")
+  simPartnered    SimSession[] @relation("SimPartner")
   usage           Usage[]
   shares          Share[]
   comments        Comment[]
@@ -820,10 +821,14 @@ model SimSession {
   endedAt    DateTime?
   userId     String
   orgId      String
-  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user       User         @relation("SimHost", fields: [userId], references: [id], onDelete: Cascade)
+  /// A colleague from the same organization who joins the meeting live (two professionals, one donor)
+  partnerId  String?
+  partner    User?        @relation("SimPartner", fields: [partnerId], references: [id], onDelete: SetNull)
   org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+  @@index([partnerId])
   @@index([orgId])
 }
 

@@ -6,7 +6,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireFeature } from "@/lib/auth";
 import { aiEnabled, askClaude } from "@/lib/ai";
-import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, PERSONALITIES, PRESETS, PURPOSES, practiceReply, ruleFeedback, silentFeedback, meetingOver, isRude, LEFT_MARK, type Feedback, type Line, type Persona } from "@/lib/simulator";
+import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, KINDS, PERSONALITIES, PRESETS, PURPOSES, practiceTurn, splitCouple, kindOf, institutional, kindCategory, teamReview, ruleFeedback, silentFeedback, meetingOver, isRude, LEFT_MARK, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import type { FormState } from "./actions";
 import { personaFromProspect } from "@/lib/moves";
 import { seesAllProspects } from "@/lib/permissions";
@@ -16,6 +16,15 @@ import { AGE_BANDS, randomPersona, type Locks } from "@/lib/random-donor";
 const MAX_TURNS = 40;
 
 const PersonaSchema = z.object({
+  kind: z.enum(KINDS.map((k) => k[0]) as [Persona["kind"] & string, ...(Persona["kind"] & string)[]]).default("individual"),
+  orgName: z.string().trim().max(160).default(""),
+  process: z.string().trim().max(400).default(""),
+  spouseName: z.string().trim().max(80).default(""),
+  spouseGender: z.enum(["woman", "man", ""]).default(""),
+  spouseAge: z.preprocess((v) => (v === "" || v == null ? null : v), z.coerce.number().int().min(18).max(110).nullable()).default(null),
+  spouseOccupation: z.string().trim().max(160).default(""),
+  spouseInterests: z.string().trim().max(300).default(""),
+  spouseView: z.string().trim().max(400).default(""),
   name: z.string().trim().min(2, "Give the donor a name.").max(80),
   gender: z.enum(["woman", "man", ""]).default(""),
   age: z.preprocess((v) => (v === "" || v == null ? null : v), z.coerce.number().int().min(18).max(110).nullable()),
@@ -34,10 +43,19 @@ const PersonaSchema = z.object({
   designation: z.string().trim().max(200),
   personality: z.enum(PERSONALITIES.map((p) => p[0]) as [Persona["personality"], ...Persona["personality"][]]),
   difficulty: z.enum(["easy", "realistic", "tough"]),
-});
+}).superRefine((v, ctx) => {
+  if (v.kind === "couple" && v.spouseName.length < 2) ctx.addIssue({ code: "custom", message: "Give the spouse a name.", path: ["spouseName"] });
+  if ((v.kind === "corporate" || v.kind === "foundation") && v.orgName.length < 2) ctx.addIssue({ code: "custom", message: `Name the ${v.kind === "corporate" ? "company" : "foundation"}.`, path: ["orgName"] });
+}).transform(({ spouseName, spouseGender, spouseAge, spouseOccupation, spouseInterests, spouseView, orgName, process, ...p }): Persona => ({
+  ...p,
+  ...(p.kind === "couple" ? { partner: { name: spouseName, gender: spouseGender, age: spouseAge, occupation: spouseOccupation, interests: spouseInterests, view: spouseView } } : {}),
+  ...(p.kind === "corporate" || p.kind === "foundation" ? { orgName, process } : {}),
+}));
 
 /** Starts the Tavus video donor for a meeting. Returns why it couldn't, if it couldn't. */
-async function launchVideo(sim: { id: string; orgId: string; userId: string; persona: unknown }): Promise<"limit" | "error" | "busy" | null> {
+async function launchVideo(sim: { id: string; orgId: string; userId: string; persona: unknown }): Promise<"limit" | "error" | "busy" | "couple" | null> {
+  // The video donor is one face: a couple meets by text or voice.
+  if (kindOf(sim.persona as Persona) === "couple") return "couple";
   // One person is only ever in one video meeting: close their earlier one first, and any left open.
   await sweepOpenVideos({ userId: sim.userId, anyAge: true }).catch(() => 0);
   await sweepOpenVideos().catch(() => 0);
@@ -108,15 +126,46 @@ export async function startPresetVideo(fd: FormData) {
   if (p) await start(p.p, true);
 }
 
-async function own(id: string) {
+/** The meeting, if this person started it or was invited into it. */
+async function access(id: string) {
   const s = await requireFeature("SIMULATOR");
-  const sim = await db.simSession.findFirst({ where: { id, userId: s.user.id } });
-  return sim;
+  const sim = await db.simSession.findFirst({ where: { id, orgId: s.org.id, OR: [{ userId: s.user.id }, { partnerId: s.user.id }] } });
+  return { s, sim };
+}
+async function own(id: string) {
+  return (await access(id)).sim;
 }
 
-/** One exchange: the professional speaks, the donor answers. */
-export async function simSay(id: string, text: string): Promise<{ reply?: string; error?: string; over?: boolean }> {
-  const sim = await own(id);
+/** Invite a colleague from the same organization into a meeting you started: both talk to the same donor. */
+export async function inviteColleague(fd: FormData) {
+  const s = await requireFeature("SIMULATOR");
+  const id = String(fd.get("id") ?? "");
+  const who = String(fd.get("colleague") ?? "");
+  const sim = await db.simSession.findFirst({ where: { id, userId: s.user.id, endedAt: null } });
+  if (!sim || who === s.user.id) redirect(`/simulator/${id}`);
+  const mate = await db.membership.findFirst({ where: { userId: who, orgId: s.org.id }, select: { userId: true } });
+  if (mate) await db.simSession.update({ where: { id }, data: { partnerId: mate.userId } });
+  redirect(`/simulator/${id}?invited=${mate ? 1 : 0}`);
+}
+
+/** Take the colleague back out (only the person who started the meeting). */
+export async function removeColleague(fd: FormData) {
+  const s = await requireFeature("SIMULATOR");
+  const id = String(fd.get("id") ?? "");
+  await db.simSession.updateMany({ where: { id, userId: s.user.id, endedAt: null }, data: { partnerId: null } });
+  redirect(`/simulator/${id}`);
+}
+
+/** The conversation so far, for a two-person meeting that refreshes as the other person speaks. */
+export async function simLines(id: string): Promise<{ lines: Line[]; ended: boolean; video: boolean } | null> {
+  const { sim } = await access(id);
+  if (!sim) return null;
+  return { lines: sim.transcript as Line[], ended: Boolean(sim.endedAt), video: Boolean(sim.videoUrl && !sim.videoEnd) };
+}
+
+/** One exchange: a professional speaks, the donor answers. In a two-person meeting either colleague can speak. */
+export async function simSay(id: string, text: string): Promise<{ reply?: string; lines?: Line[]; error?: string; over?: boolean }> {
+  const { s, sim } = await access(id);
   if (!sim) return { error: "This practice meeting wasn't found." };
   if (sim.endedAt) return { error: "This meeting has ended. Start a new one to keep practising." };
   const said = text.trim().slice(0, 1500);
@@ -125,20 +174,33 @@ export async function simSay(id: string, text: string): Promise<{ reply?: string
   const lines = sim.transcript as Line[];
   if (meetingOver(lines)) return { error: `${persona.name} has left. End the meeting to get your feedback.`, over: true };
   if (lines.filter((l) => l.role === "you").length >= MAX_TURNS) return { error: `That's ${MAX_TURNS} exchanges. End the meeting to get your feedback.` };
+  const me: Line = { role: "you", text: said, by: s.user.name || s.user.email };
+  const couple = kindOf(persona) === "couple";
   let reply: string | null = null;
   if (sim.engine === "ai" && !isRude(said)) {
+    // With two professionals, the donor needs to know who said what.
+    const team = Boolean(sim.partnerId);
     reply = await askClaude({
       system: donorSystemPrompt(persona),
       effort: "low",
       maxTokens: 1200,
-      messages: [...lines, { role: "you", text: said }].map((l) => ({ role: l.role === "you" ? "user" : "assistant", content: l.text })),
+      messages: [...lines, me].map((l) => ({ role: l.role === "you" ? "user" : "assistant", content: (l.role === "you" && team && l.by ? `[${l.by}] ` : "") + (l.role === "donor" && couple && l.by ? `${l.by.split(" ")[0]}: ` : "") + l.text })),
     });
   }
-  if (!reply?.trim()) reply = practiceReply(persona, lines, said);
-  if (sim.engine === "ai" && reply.includes(LEFT_MARK)) reply = reply.slice(0, reply.indexOf(LEFT_MARK)).trim() + " " + LEFT_MARK;
-  await db.simSession.update({ where: { id }, data: { transcript: [...lines, { role: "you", text: said }, { role: "donor", text: reply }] } });
-  const next = [...lines, { role: "you" as const, text: said }, { role: "donor" as const, text: reply }];
-  return { reply, over: meetingOver(next) };
+  let answer: Line[];
+  if (reply?.trim()) {
+    if (reply.includes(LEFT_MARK)) reply = reply.slice(0, reply.indexOf(LEFT_MARK)).trim() + " " + LEFT_MARK;
+    answer = couple ? splitCouple(persona, reply) : [{ role: "donor", text: reply }];
+  } else answer = practiceTurn(persona, lines, said);
+  // Append under a row lock, so two colleagues speaking at once both land in the transcript.
+  const next = await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "SimSession" WHERE id = ${id} FOR UPDATE`;
+    const cur = await tx.simSession.findUnique({ where: { id }, select: { transcript: true } });
+    const all = [...((cur?.transcript as Line[]) ?? lines), me, ...answer];
+    await tx.simSession.update({ where: { id }, data: { transcript: all } });
+    return all;
+  });
+  return { reply: answer.map((l) => l.text).join(" "), lines: next, over: meetingOver(next) };
 }
 
 /** Minutes of video practice an organization has used this calendar month. */
@@ -183,14 +245,29 @@ async function scoreSim(id: string, noTranscript = false) {
   if (!fb && sim.engine === "ai" && lines.length >= 2) {
     const purpose = PURPOSES.find((x) => x[0] === persona.purpose)?.[1];
     const spoken = sim.videoId ? " This was a spoken video meeting of at most ten minutes, transcribed automatically; judge it as a short spoken conversation." : "";
+    const kind = kindOf(persona);
+    const team = teamReview(lines);
+    const extra = kind === "couple" && persona.partner ? ` This was a couple: ${persona.name} and ${persona.partner.name} (who ${persona.partner.view || "has their own view"}). Add a category named "Engaging both partners": did the professional draw out both spouses, address each by name, and make any ask to both?`
+      : institutional(persona) ? ` The donor speaks for ${persona.orgName || "an institution"} (${kind}); decision process: ${persona.process || "not stated"}. Add a category named "Their priorities and process": did the professional learn the funder's priorities and decision process, and fit the next step to it?` : "";
+    const teamNote = team ? ` Two professionals ran this meeting together (${team.people.map((x) => x.name).join(" and ")}); each line says who spoke. Add a category named "Teamwork" (handoffs, who made the ask, shared talking), and name each person where it helps.` : "";
     const text = await askClaude({
       system: COACH_SYSTEM,
       effort: "medium",
       maxTokens: 6000,
       schema: FEEDBACK_SCHEMA,
-      messages: [{ role: "user", content: `Meeting purpose: ${purpose}${persona.askAmount ? `; target ask $${persona.askAmount.toLocaleString("en-US")} for ${persona.designation}` : ""}.\nDonor brief: ${persona.name}, ${persona.occupation}; ${persona.givingHistory}; cares about ${persona.interests}; concerns: ${persona.objections}; difficulty ${persona.difficulty}.${spoken}\n\nTranscript:\n${lines.map((l) => `${l.role === "you" ? "PROFESSIONAL" : "DONOR"}: ${l.text}`).join("\n")}` }],
+      messages: [{ role: "user", content: `Meeting purpose: ${purpose}${persona.askAmount ? `; target ask $${persona.askAmount.toLocaleString("en-US")} for ${persona.designation}` : ""}.\nDonor brief: ${persona.name}, ${persona.occupation}; ${persona.givingHistory}; cares about ${persona.interests}; concerns: ${persona.objections}; difficulty ${persona.difficulty}.${spoken}${extra}${teamNote}\n\nTranscript:\n${lines.map((l) => `${l.role === "you" ? `PROFESSIONAL${team && l.by ? ` (${l.by})` : ""}` : `DONOR${l.by ? ` (${l.by})` : ""}`}: ${l.text}`).join("\n")}` }],
     });
     try { if (text) fb = JSON.parse(text) as Feedback; } catch { fb = null; }
+  }
+  if (fb && !fb.team) {
+    // The AI debrief gets the same couple, funder and team measures as the rubric.
+    const extra = kindCategory(persona, lines);
+    if (extra && !fb.categories.some((c) => c.name === extra.name)) fb.categories.push(extra);
+    const team = teamReview(lines);
+    if (team) {
+      fb.team = team;
+      if (!fb.categories.some((c) => c.name === "Teamwork")) fb.categories.push({ name: "Teamwork", score: team.score, note: team.notes[0] });
+    }
   }
   fb ??= ruleFeedback(persona, lines);
   fb.score = Math.max(0, Math.min(100, Math.round(fb.score)));

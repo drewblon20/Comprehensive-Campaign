@@ -10,10 +10,12 @@ type Props = {
   required?: boolean;
   autoComplete?: string;
   hint?: string;
+  /** Set when the same field name appears in two forms on one page, so labels stay tied to the right input. */
+  id?: string;
 };
 
-export function Field({ name, label, type = "text", defaultValue, options, wide, required, autoComplete, hint }: Props) {
-  const id = "f_" + name;
+export function Field({ name, label, type = "text", defaultValue, options, wide, required, autoComplete, hint, id: given }: Props) {
+  const id = given ?? "f_" + name;
   const common = { id, name, defaultValue: defaultValue ?? "", required, "aria-describedby": hint ? id + "_h" : undefined };
   return (
     <label className={"field" + (wide ? " wide" : "")} htmlFor={id}>

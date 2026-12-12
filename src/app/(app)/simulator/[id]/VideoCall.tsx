@@ -10,8 +10,11 @@ type State = "joining" | "live" | "left" | "error" | "blocked";
  * "ready to join?" screen): the donor fills the stage, you appear in a corner.
  * If the call can't load here, the standard call window is offered instead.
  */
-export function VideoCall({ url, donor, you, role = "" }: { url: string; donor: string; you: string; role?: string }) {
+export function VideoCall({ url, donor, you, role = "", mate = "" }: { url: string; donor: string; you: string; role?: string; mate?: string }) {
   const stage = useRef<HTMLVideoElement>(null);
+  const mateCam = useRef<HTMLVideoElement>(null);
+  const mateVoice = useRef<HTMLAudioElement>(null);
+  const [mateHere, setMateHere] = useState(false);
   const self = useRef<HTMLVideoElement>(null);
   const voice = useRef<HTMLAudioElement>(null);
   const call = useRef<DailyCall | null>(null);
@@ -38,16 +41,22 @@ export function VideoCall({ url, donor, you, role = "" }: { url: string; donor: 
       if (!track) { el.srcObject = null; return; }
       if (cur?.id === track.id) return;
       el.srcObject = new MediaStream([track]);
-      el.play().catch(() => { if (el === voice.current) setNeedTap(true); });
+      el.play().catch(() => { if (el === voice.current || el === mateVoice.current) setNeedTap(true); });
     };
     const sync = () => {
       if (!co || gone) return;
       const ps = Object.values(co.participants()) as DailyParticipant[];
       const local = ps.find((p) => p.local);
-      const remote = ps.find((p) => !p.local);
+      // A colleague joins under their own name; everyone else on the call is the video donor.
+      const isMate = (p: DailyParticipant) => Boolean(mate) && p.user_name === mate;
+      const remote = ps.find((p) => !p.local && !isMate(p));
+      const colleague = ps.find((p) => !p.local && isMate(p));
       attach(self.current, local?.tracks.video.persistentTrack);
       attach(stage.current, remote?.tracks.video.persistentTrack);
       attach(voice.current, remote?.tracks.audio.persistentTrack);
+      attach(mateCam.current, colleague?.tracks.video.persistentTrack);
+      attach(mateVoice.current, colleague?.tracks.audio.persistentTrack);
+      setMateHere(Boolean(colleague));
       setDonorHere(Boolean(remote?.tracks.video.persistentTrack));
       if (local) { setMuted(!local.audio); setCamOff(!local.video); }
     };
@@ -94,7 +103,7 @@ export function VideoCall({ url, donor, you, role = "" }: { url: string; donor: 
       call.current = null;
       if (c) c.leave().catch(() => {}).finally(() => c.destroy().catch(() => {}));
     };
-  }, [url, you, classic]);
+  }, [url, you, mate, classic]);
 
   // No sound from the microphone for 10 seconds while unmuted: say so, with what to try.
   useEffect(() => {
@@ -122,6 +131,13 @@ export function VideoCall({ url, donor, you, role = "" }: { url: string; donor: 
       <video ref={stage} className="vdonor" autoPlay playsInline aria-label={`${donor} on video`} />
       <audio ref={voice} autoPlay />
       <video ref={self} className="vself" autoPlay playsInline muted aria-label="You" hidden={camOff} />
+      <audio ref={mateVoice} autoPlay />
+      {mate && (
+        <div className="vmate" hidden={!mateHere}>
+          <video ref={mateCam} autoPlay playsInline aria-label={mate} />
+          <span>{mate.split(" ")[0]}</span>
+        </div>
+      )}
       {(!donorHere || state !== "live") && (
         <div className="vwait" role="status">
           {state === "error" ? (
@@ -145,7 +161,7 @@ export function VideoCall({ url, donor, you, role = "" }: { url: string; donor: 
         </div>
       )}
       {needTap && (
-        <button type="button" className="btn sm vtap" onClick={() => { voice.current?.play().catch(() => {}); stage.current?.play().catch(() => {}); setNeedTap(false); }}>
+        <button type="button" className="btn sm vtap" onClick={() => { voice.current?.play().catch(() => {}); mateVoice.current?.play().catch(() => {}); stage.current?.play().catch(() => {}); setNeedTap(false); }}>
           Tap to hear {donor.split(" ")[0]}
         </button>
       )}

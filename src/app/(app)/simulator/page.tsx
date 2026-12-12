@@ -4,7 +4,8 @@ import { db } from "@/lib/db";
 import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
 import { aiEnabled } from "@/lib/ai";
-import { PERSONALITIES, PRESETS, PURPOSES, type Persona } from "@/lib/simulator";
+import { PERSONALITIES, PRESETS, PURPOSES, donorLabel, institutional, kindOf, type Persona } from "@/lib/simulator";
+import { DonorTypeFields } from "./DonorTypeFields";
 import { buildDonor, startPreset, startPresetVideo, surpriseDonor } from "@/app/sim-actions";
 import { PendingButton } from "@/components/PendingButton";
 import { AGE_BANDS } from "@/lib/random-donor";
@@ -15,7 +16,8 @@ export const metadata = { title: "Donor simulator" };
 
 export default async function Simulator() {
   const s = await requireFeature("SIMULATOR");
-  const past = await db.simSession.findMany({ where: { userId: s.user.id }, orderBy: { createdAt: "desc" }, take: 15, select: { id: true, persona: true, score: true, createdAt: true, endedAt: true } });
+  const past = await db.simSession.findMany({ where: { orgId: s.org.id, OR: [{ userId: s.user.id }, { partnerId: s.user.id }] }, orderBy: { createdAt: "desc" }, take: 15, select: { id: true, persona: true, score: true, createdAt: true, endedAt: true, userId: true, partnerId: true, user: { select: { name: true } }, partner: { select: { name: true } } } });
+  const invites = await db.simSession.findMany({ where: { orgId: s.org.id, partnerId: s.user.id, endedAt: null, createdAt: { gte: new Date(Date.now() - 2 * 86_400_000) } }, orderBy: { createdAt: "desc" }, take: 5, select: { id: true, persona: true, user: { select: { name: true } } } });
   const ai = aiEnabled();
   const scored = await db.simSession.findMany({ where: { userId: s.user.id, score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
   const skills = skillScores(scored.map((x) => x.feedback as Fb | null));
@@ -29,9 +31,20 @@ export default async function Simulator() {
         <div className="vh">
           <div>
             <h1>Donor meeting simulator</h1>
-            <p className="muted">Build any donor (their age, where they live, what they&apos;ve given, every past interaction, what this conversation is for) and practise the meeting. Type or speak; the donor answers, and you get a scored debrief at the end. Your conversations are private to you; managers see scores and skill areas. {ai ? "An AI plays the donor and coaches you." : "The built-in practice donor plays the part; an AI donor turns on when your administrator adds a key."}</p>
+            <p className="muted">Practise with an individual donor, a couple, a corporate partner or a foundation. Build any donor (their age, where they live, what they&apos;ve given, every past interaction, what this conversation is for) and practise the meeting. Type or speak; the donor answers, and you get a scored debrief at the end. Your conversations are private to you; managers see scores and skill areas. {ai ? "An AI plays the donor and coaches you." : "The built-in practice donor plays the part; an AI donor turns on when your administrator adds a key."}</p>
           </div>
         </div>
+
+        {invites.length > 0 && (
+          <section className="panel" aria-labelledby="inv" style={{ marginBottom: 24, borderLeft: "4px solid var(--gold)" }}>
+            <h2 id="inv">A colleague invited you into a meeting</h2>
+            <ul className="mlist">
+              {invites.map((m) => (
+                <li key={m.id}><b>{m.user.name}</b> asked you to join their meeting with <b>{donorLabel(m.persona as Persona)}</b>. <Link className="btn sm" href={`/simulator/${m.id}`}>Join the meeting</Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {skills.length > 0 && (
           <section className="panel" aria-labelledby="sk" style={{ marginBottom: 24 }}>
@@ -46,11 +59,11 @@ export default async function Simulator() {
           <h2 id="sp">Surprise me</h2>
           <p className="small muted">A new donor every time: name, age, career, giving record, what they care about and what worries them, all fitting together. Choose anything you want to practise; leave the rest on Any.</p>
           <ActionForm action={surpriseDonor} submitLabel={video ? "Meet a random donor" : "Start with a random donor"} className="form surprisef">
-            <Field name="gender" label="Donor" type="select" options={[["", "Any"], ["woman", "Woman"], ["man", "Man"]]} />
-            <Field name="age" label="Age" type="select" options={[["", "Any"], ...AGE_BANDS.map(([v, t]) => [v, t] as [string, string])]} />
-            <Field name="personality" label="Personality" type="select" options={[["", "Any"], ...PERSONALITIES.map(([v, t]) => [v, t] as [string, string])]} />
-            <Field name="purpose" label="Stage of the gift" type="select" options={[["", "Any"], ...PURPOSES.map(([v, t]) => [v, t] as [string, string])]} />
-            <Field name="difficulty" label="Difficulty" type="select" options={[["", "Any"], ["easy", "Easy"], ["realistic", "Realistic"], ["tough", "Tough"]]} />
+            <Field id="s_gender" name="gender" label="Donor" type="select" options={[["", "Any"], ["woman", "Woman"], ["man", "Man"]]} />
+            <Field id="s_age" name="age" label="Age" type="select" options={[["", "Any"], ...AGE_BANDS.map(([v, t]) => [v, t] as [string, string])]} />
+            <Field id="s_personality" name="personality" label="Personality" type="select" options={[["", "Any"], ...PERSONALITIES.map(([v, t]) => [v, t] as [string, string])]} />
+            <Field id="s_purpose" name="purpose" label="Stage of the gift" type="select" options={[["", "Any"], ...PURPOSES.map(([v, t]) => [v, t] as [string, string])]} />
+            <Field id="s_difficulty" name="difficulty" label="Difficulty" type="select" options={[["", "Any"], ["easy", "Easy"], ["realistic", "Realistic"], ["tough", "Tough"]]} />
             {videoBox}
           </ActionForm>
         </section>
@@ -62,11 +75,11 @@ export default async function Simulator() {
               <form key={p.key} action={startPreset} className="card">
                 <input type="hidden" name="preset" value={p.key} />
                 <h3>{p.label}</h3>
-                <p className="small muted">{p.p.name}, {p.p.age} · {p.p.location}<br />{p.p.connection}</p>
+                <p className="small muted">{kindOf(p.p) === "couple" ? `${donorLabel(p.p)} · together` : institutional(p.p) ? `${p.p.name}, ${p.p.occupation} · ${p.p.orgName}` : `${p.p.name}, ${p.p.age}`} · {p.p.location}<br />{p.p.connection}</p>
                 <p className="small">Goal: {PURPOSES.find((x) => x[0] === p.p.purpose)?.[1]} · {p.p.difficulty}</p>
                 <div className="row">
                   <PendingButton className="btn sm" pendingText="Starting…">Practice</PendingButton>
-                  {video && <PendingButton className="btn sm ghost" formAction={startPresetVideo} pendingText="Starting video…">On video</PendingButton>}
+                  {video && kindOf(p.p) !== "couple" && <PendingButton className="btn sm ghost" formAction={startPresetVideo} pendingText="Starting video…">On video</PendingButton>}
                 </div>
               </form>
             ))}
@@ -77,7 +90,8 @@ export default async function Simulator() {
           <section className="panel" aria-labelledby="bd">
             <h2 id="bd">Build a donor</h2>
             <ActionForm action={buildDonor} submitLabel="Start the meeting">
-              <Field name="name" label="Donor name" required />
+              <DonorTypeFields />
+              <Field name="name" label="Name of the person you're meeting" required />
               <Field name="gender" label="Donor is a" type="select" options={[["", "Not specified"], ["woman", "Woman"], ["man", "Man"]]} />
               <Field name="age" label="Age" type="number" />
               <Field name="location" label="Where they live" />
@@ -106,14 +120,14 @@ export default async function Simulator() {
                   const p = x.persona as Persona;
                   return (
                     <li key={x.id}>
-                      <Link href={`/simulator/${x.id}`}><b>{p.name}</b></Link> <span className="small muted">· {PURPOSES.find((q) => q[0] === p.purpose)?.[1]} · {x.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
+                      <Link href={`/simulator/${x.id}`}><b>{donorLabel(p)}</b></Link> <span className="small muted">· {PURPOSES.find((q) => q[0] === p.purpose)?.[1]}{x.partnerId ? ` · with ${(x.userId === s.user.id ? x.partner?.name : x.user.name) ?? "a colleague"}` : ""} · {x.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                       <span className={"tag" + (x.score != null && x.score >= 75 ? " ok" : "")} style={{ marginLeft: 6 }}>{x.endedAt ? `${x.score ?? "–"}/100` : "In progress"}</span>
                     </li>
                   );
                 })}
               </ul>
             ) : <p className="muted">None yet. Pick a donor and start.</p>}
-            <p className="small muted" style={{ marginTop: 16 }}>Tip: practise the same donor at a harder difficulty after you score 75 or more. Voice works in Chrome, Edge and Safari: press the microphone and talk.</p>
+            <p className="small muted" style={{ marginTop: 16 }}>Tip: practise the same donor at a harder difficulty after you score 75 or more. Voice works in Chrome, Edge and Safari: press the microphone and talk. To practise as a team, start a meeting and invite a colleague from inside it.</p>
           </section>
         </div>
       </div>
