@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifyArea, freeFrom, keepLiveFree, parseIcs, parseJsonLdEvents, robotsAllows } from "./training-feed";
+import { classifyArea, explainError, freeFrom, icsLinks, keepLiveFree, parseEventPageText, parseIcs, parseJsonLdEvents, robotsAllows } from "./training-feed";
 
 const now = new Date("2026-12-12T12:00:00Z");
 const page = `<html><script type="application/ld+json">{"@context":"https://schema.org","@graph":[
@@ -35,5 +35,33 @@ describe("training feed", () => {
     expect(robotsAllows(r, "/events")).toBe(true);
     expect(robotsAllows(r, "/events/private/x")).toBe(false);
     expect(robotsAllows("User-agent: *\nDisallow: /", "/events")).toBe(false);
+    // Wildcard rules common on Drupal and WordPress sites must not block the whole site.
+    const d = "User-agent: *\nDisallow: /*?\nDisallow: /*.pdf$\nDisallow: /admin/\nDisallow: /search";
+    expect(robotsAllows(d, "/events")).toBe(true);
+    expect(robotsAllows(d, "/professional-development/webinars")).toBe(true);
+    expect(robotsAllows(d, "/events?page=2")).toBe(false);
+    expect(robotsAllows(d, "/files/a.pdf")).toBe(false);
+    expect(robotsAllows("User-agent: Googlebot\nUser-agent: *\nDisallow: /private", "/private/x")).toBe(false);
+  });
+  it("reads an event page that has no event data, from its visible text", () => {
+    const html = `<html><head><meta property="og:title" content="Laying the Groundwork: Before You Launch a Capital Campaign | Learning Lab">
+      <meta name="description" content="Campaign readiness, feasibility and the case for support."></head>
+      <body><nav>Posted December 1, 2026</nav><h1>Laying the Groundwork</h1>
+      <p>Free webinar on Zoom. Monday, January 25, 2027 | 2:00 p.m. – 3:00 p.m. ET</p></body></html>`;
+    const t = parseEventPageText(html, "https://example.org/webinars/laying-the-groundwork", "Learning Lab", now)!;
+    expect(t.title).toBe("Laying the Groundwork: Before You Launch a Capital Campaign");
+    expect(t.startsAt.toISOString()).toBe("2027-01-25T19:00:00.000Z");
+    expect(t).toMatchObject({ durationMinutes: 60, free: true, online: true, area: "Leadership and campaigns" });
+    // Central time, summer (daylight saving)
+    const c = parseEventPageText("<h1>Planned giving basics webinar</h1><p>June 3, 2027 at 11:30 AM CT</p>", "https://x.org/e/1", "X", now)!;
+    expect(c.startsAt.toISOString()).toBe("2027-06-03T16:30:00.000Z");
+    // Past dates and dates without a time are ignored
+    expect(parseEventPageText("<h1>Old session title here</h1><p>March 3, 2026 at 1 PM ET. Deadline January 9, 2027.</p>", "https://x.org/e/2", "X", now)).toBeNull();
+  });
+  it("finds calendar feeds and explains errors", () => {
+    expect(icsLinks(`<a href="webcal://ex.org/events/?ical=1">Sub</a><a href="/cal/events.ics">ics</a><a href="/about">x</a>`, "https://ex.org/events")).toEqual(["https://ex.org/events/?ical=1", "https://ex.org/cal/events.ics"]);
+    expect(explainError("HTTP 404")).toMatch(/moved/);
+    expect(explainError("HTTP 403")).toMatch(/by hand/);
+    expect(explainError("The operation was aborted due to timeout")).toMatch(/too long/);
   });
 });

@@ -7,6 +7,7 @@ import { Field } from "@/components/Field";
 import { addTraining, checkSourcesNow, approveTraining, rejectTraining, deleteSource, removeTraining, saveSource, toggleSource } from "../../../training-actions";
 
 export const metadata = { title: "Free trainings · CC Admin" };
+export const maxDuration = 60;
 
 const ET = { timeZone: "America/New_York" } as const;
 const when = (d: Date) => `${d.toLocaleDateString("en-US", { ...ET, weekday: "short", month: "short", day: "numeric", year: "numeric" })}, ${d.toLocaleTimeString("en-US", { ...ET, hour: "numeric", minute: "2-digit" })} ET`;
