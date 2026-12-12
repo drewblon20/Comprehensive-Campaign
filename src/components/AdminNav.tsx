@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/admin/orgs", label: "Organizations" },
   { href: "/admin/people", label: "People and time" },
   { href: "/admin/groups", label: "Groups" },
+  { href: "/admin/trainings", label: "Free trainings" },
   { href: "/admin/content", label: "Moderation" },
 ];
 

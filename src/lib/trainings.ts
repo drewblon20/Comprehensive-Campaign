@@ -1,0 +1,104 @@
+// Collects free live trainings from the sources the CC super admin lists. Everything found
+// waits for approval; only approved trainings reach the Live calendar of partner schools.
+// We link to the host's own page and never copy their content.
+import { db } from "@/lib/db";
+import { keepLiveFree, parseIcs, parseJsonLdEvents, robotsAllows, type FoundTraining } from "@/lib/training-feed";
+
+const UA = "TheComprehensiveCampaign/1.0 (+https://comprehensive-campaign.vercel.app)";
+
+export const DEFAULT_SOURCES: { name: string; url: string }[] = [
+  { name: "Candid Learning", url: "https://learning.candid.org/training/" },
+  { name: "CASE", url: "https://www.case.org/conferences-training" },
+  { name: "AFP Global", url: "https://afpglobal.org/events" },
+  { name: "Apra", url: "https://www.aprahome.org/events" },
+  { name: "Charitable Gift Planners", url: "https://charitablegiftplanners.org/events" },
+  { name: "ADRP", url: "https://www.adrp.net/events" },
+  { name: "Chronicle of Philanthropy", url: "https://www.philanthropy.com/events" },
+  { name: "Bloomerang", url: "https://bloomerang.co/webinars/" },
+];
+
+async function get(url: string): Promise<string> {
+  const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "text/html,text/calendar,*/*" }, signal: AbortSignal.timeout(10_000), redirect: "follow" });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return (await r.text()).slice(0, 3_000_000);
+}
+
+const robotsCache = new Map<string, string>();
+async function allowed(url: string): Promise<boolean> {
+  const u = new URL(url);
+  if (!robotsCache.has(u.origin)) robotsCache.set(u.origin, await get(`${u.origin}/robots.txt`).catch(() => ""));
+  return robotsAllows(robotsCache.get(u.origin)!, u.pathname);
+}
+
+/** Event pages linked from a listing on the same site (when the listing itself has no event data). */
+export function eventLinks(html: string, pageUrl: string, limit = 15): string[] {
+  const base = new URL(pageUrl);
+  const out = new Set<string>();
+  for (const m of html.matchAll(/href=["']([^"'#]+)["']/gi)) {
+    let u: URL;
+    try { u = new URL(m[1], base); } catch { continue; }
+    if (u.host !== base.host || u.toString() === base.toString()) continue;
+    if (!/(event|webinar|training|session|workshop|course)s?\//i.test(u.pathname) || !/[a-z0-9-]{8,}/i.test(u.pathname.split("/").filter(Boolean).pop() ?? "")) continue;
+    out.add(u.toString());
+    if (out.size >= limit) break;
+  }
+  return [...out];
+}
+
+/** Reads one source: an .ics feed, a page with event data, or a listing of event pages. */
+export async function readSource(src: { name: string; url: string }): Promise<FoundTraining[]> {
+  if (!(await allowed(src.url))) throw new Error("The site's robots.txt asks automated readers not to visit this page.");
+  const body = await get(src.url);
+  if (/BEGIN:VCALENDAR/.test(body.slice(0, 2000))) return parseIcs(body, src.url, src.name);
+  let found = parseJsonLdEvents(body, src.url, src.name);
+  if (!found.length) {
+    for (const link of eventLinks(body, src.url)) {
+      if (!(await allowed(link))) continue;
+      const page = await get(link).catch(() => "");
+      found = found.concat(parseJsonLdEvents(page, link, src.name).map((t) => ({ ...t, url: t.url || link })));
+    }
+  }
+  return found;
+}
+
+export async function ensureDefaultSources() {
+  if ((await db.trainingSource.count()) > 0) return;
+  await db.trainingSource.createMany({ data: DEFAULT_SOURCES, skipDuplicates: true });
+}
+
+/** Checks every active source and files new trainings as pending. Run daily and on demand. */
+export async function refreshTrainings(): Promise<{ checked: number; added: number; errors: number }> {
+  await ensureDefaultSources();
+  const sources = await db.trainingSource.findMany({ where: { active: true } });
+  let added = 0;
+  let errors = 0;
+  await Promise.all(sources.map(async (src) => {
+    try {
+      const list = keepLiveFree(await readSource(src));
+      let n = 0;
+      for (const t of list) {
+        const exists = await db.externalTraining.findUnique({ where: { url_startsAt: { url: t.url, startsAt: t.startsAt } }, select: { id: true } });
+        if (exists) continue;
+        await db.externalTraining.create({
+          data: { title: t.title, host: t.host, description: t.description, startsAt: t.startsAt, durationMinutes: t.durationMinutes, url: t.url, free: t.free, area: t.area, sourceId: src.id },
+        });
+        n++;
+      }
+      added += n;
+      await db.trainingSource.update({ where: { id: src.id }, data: { lastCheckedAt: new Date(), lastFound: list.length, lastError: list.length ? "" : "No upcoming free live sessions found on this page." } });
+    } catch (e) {
+      errors++;
+      await db.trainingSource.update({ where: { id: src.id }, data: { lastCheckedAt: new Date(), lastFound: 0, lastError: String((e as Error).message ?? e).slice(0, 300) } });
+    }
+  }));
+  return { checked: sources.length, added, errors };
+}
+
+/** Approved trainings still ahead (or under way), for the Live calendar. */
+export function upcomingApproved(limit = 60) {
+  return db.externalTraining.findMany({
+    where: { status: "APPROVED", startsAt: { gte: new Date(Date.now() - 3 * 3600_000) } },
+    orderBy: { startsAt: "asc" },
+    take: limit,
+  });
+}

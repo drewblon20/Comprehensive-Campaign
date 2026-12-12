@@ -1009,3 +1009,48 @@ model Opportunity {
 
   @@index([orgId, date])
 }
+
+enum TrainingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// A public events page or calendar feed the daily job checks for free live trainings.
+model TrainingSource {
+  id            String             @id @default(cuid())
+  name          String
+  url           String             @unique
+  active        Boolean            @default(true)
+  lastCheckedAt DateTime?
+  lastFound     Int                @default(0)
+  lastError     String             @default("")
+  createdAt     DateTime           @default(now())
+  trainings     ExternalTraining[]
+}
+
+/// A free live training run by someone else (an association, a university, a vendor).
+/// Found by the daily job or added by a super admin; members see it only once approved.
+model ExternalTraining {
+  id              String          @id @default(cuid())
+  title           String
+  host            String
+  description     String          @default("")
+  startsAt        DateTime
+  durationMinutes Int?
+  /// The host's own page, where people register
+  url             String
+  /// true when the listing says it is free, null when it doesn't say
+  free            Boolean?
+  /// Area of fundraising, e.g. "Planned giving"
+  area            String          @default("")
+  status          TrainingStatus  @default(PENDING)
+  foundAt         DateTime        @default(now())
+  reviewedAt      DateTime?
+  reviewedById    String?
+  sourceId        String?
+  source          TrainingSource? @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@unique([url, startsAt])
+  @@index([status, startsAt])
+}

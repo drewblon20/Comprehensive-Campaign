@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-export type CalItem = { id: string; title: string; iso: string; href: string; kind: "event" | "leadership" | "talk" | "mine" };
+export type CalItem = { id: string; title: string; iso: string; href: string; kind: "event" | "leadership" | "talk" | "mine" | "training" };
 
-const KIND_LABEL: Record<CalItem["kind"], string> = { event: "CC live event", leadership: "Leadership briefing", talk: "Open conversation", mine: "Your conversation" };
+const KIND_LABEL: Record<CalItem["kind"], string> = { event: "CC live event", leadership: "Leadership briefing", talk: "Open conversation", mine: "Your conversation", training: "Free training (outside host)" };
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
@@ -38,7 +38,7 @@ export function Calendar({ items }: { items: CalItem[] }) {
         </div>
       </div>
       <p className="calkey small">
-        {(["event", "leadership", "talk", "mine"] as const).map((k) => <span key={k}><i className={"dot " + k} aria-hidden="true" />{KIND_LABEL[k]}</span>)}
+        {(["event", "leadership", "talk", "mine", "training"] as const).map((k) => <span key={k}><i className={"dot " + k} aria-hidden="true" />{KIND_LABEL[k]}</span>)}
       </p>
       <div className="calgrid" role="grid" aria-readonly="true">
         {DAYS.map((d) => <div key={d} className="calday" role="columnheader">{d}</div>)}

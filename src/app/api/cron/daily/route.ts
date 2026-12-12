@@ -1,10 +1,11 @@
 // Daily job (see vercel.json): posts the day's discussion prompt and refreshes
-// Sector news and the jobs board. Vercel sends the CRON_SECRET as a bearer token.
+// Sector news, the jobs board and the free-trainings queue. Vercel sends the CRON_SECRET as a bearer token.
 import { timingSafeEqual } from "node:crypto";
 import { ensurePrompts, refreshWire } from "@/lib/wire";
 import { refreshJobs } from "@/lib/jobs";
 import { pausedFeatures } from "@/lib/settings";
 import { sendWeeklyDigests } from "@/lib/digest";
+import { refreshTrainings } from "@/lib/trainings";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -23,6 +24,9 @@ export async function GET(req: Request) {
   // A paused jobs board is left exactly as it was (no refresh, no pruning).
   const jobsPaused = (await pausedFeatures()).includes("JOBS");
   const [wire, jobs] = await Promise.all([refreshWire(), jobsPaused ? Promise.resolve("paused") : refreshJobs().catch((e) => ({ error: String(e) }))]);
-  const digest = await sendWeeklyDigests().catch((e) => `error: ${String(e)}`);
-  return Response.json({ ok: true, ...wire, jobs, digest });
+  const [digest, trainings] = await Promise.all([
+    sendWeeklyDigests().catch((e) => `error: ${String(e)}`),
+    refreshTrainings().catch((e) => ({ error: String(e) })),
+  ]);
+  return Response.json({ ok: true, ...wire, jobs, digest, trainings });
 }
