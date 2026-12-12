@@ -60,6 +60,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                 <p className="small muted">Up to {VIDEO_CALL_MINUTES} minutes. {minutesLeft} video minutes left for your organization this month.</p>
                 {video === "limit" && <p className="small msg err">Your organization has used this month&apos;s video minutes.</p>}
                 {video === "error" && <p className="small msg err">The video donor couldn&apos;t start. Use the text conversation, or try again in a minute.</p>}
+                {video === "busy" && <p className="small msg err">Another video practice meeting is running right now, and the video donor can hold one meeting at a time. Try again in a few minutes, or practice by text.</p>}
               </form>)
             ) : (
               <p className="small muted center">Video practice with a talking donor is available on request. Until then, the donor can speak aloud with your browser&apos;s voice.</p>

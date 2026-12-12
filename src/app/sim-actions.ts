@@ -37,12 +37,19 @@ const PersonaSchema = z.object({
 });
 
 /** Starts the Tavus video donor for a meeting. Returns why it couldn't, if it couldn't. */
-async function launchVideo(sim: { id: string; orgId: string; persona: unknown }): Promise<"limit" | "error" | null> {
+async function launchVideo(sim: { id: string; orgId: string; userId: string; persona: unknown }): Promise<"limit" | "error" | "busy" | null> {
+  // One person is only ever in one video meeting: close their earlier one first, and any left open.
+  await sweepOpenVideos({ userId: sim.userId, anyAge: true }).catch(() => 0);
   await sweepOpenVideos().catch(() => 0);
   if ((await videoMinutesUsed(sim.orgId)) >= VIDEO_ORG_MINUTES) return "limit";
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
-  const r = await startVideo(sim.id, sim.persona as Persona, base);
-  if ("error" in r) return "error";
+  let r = await startVideo(sim.id, sim.persona as Persona, base);
+  if ("error" in r && r.error === "busy") {
+    // The ended call can take a few seconds to free its slot.
+    await new Promise((ok) => setTimeout(ok, 4000));
+    r = await startVideo(sim.id, sim.persona as Persona, base);
+  }
+  if ("error" in r) return r.error === "busy" ? "busy" : "error";
   await db.simSession.update({ where: { id: sim.id }, data: { videoId: r.id, videoUrl: r.url, videoStart: new Date() } });
   return null;
 }

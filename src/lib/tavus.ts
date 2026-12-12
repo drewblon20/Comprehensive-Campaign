@@ -97,7 +97,11 @@ export async function startVideo(simId: string, p: Persona, appUrl: string): Pro
       ...(/^https:\/\/(?!localhost|127\.)/.test(appUrl) ? { callback_url: `${appUrl}/api/tavus?sim=${simId}&token=${videoToken(simId)}` } : {}),
       properties: { max_call_duration: VIDEO_CALL_MINUTES * 60, participant_left_timeout: 30, participant_absent_timeout: 120, language: "english" },
     });
-    if (!res.ok) return { error: `The video service answered ${res.status}. Try the text conversation instead.` };
+    if (!res.ok) {
+      const msg = await res.text().catch(() => "");
+      if (/concurrent/i.test(msg)) return { error: "busy" };
+      return { error: `The video service answered ${res.status}. Try the text conversation instead.` };
+    }
     const j = (await res.json()) as { conversation_id?: string; conversation_url?: string };
     if (!j.conversation_id || !j.conversation_url) return { error: "The video service didn't return a room." };
     return { id: j.conversation_id, url: j.conversation_url };
@@ -145,10 +149,10 @@ export function toLines(t: { role?: string; content?: string }[]): Line[] {
  * Ends video calls that were left open (tab closed without "End meeting"), so they stop
  * using minutes. A call past its time limit plus a margin is ended and marked as ended.
  */
-export async function sweepOpenVideos(where: { userId?: string } = {}): Promise<number> {
+export async function sweepOpenVideos(where: { userId?: string; anyAge?: boolean } = {}): Promise<number> {
   const { db } = await import("@/lib/db");
   const cutoff = new Date(Date.now() - (VIDEO_CALL_MINUTES + 3) * 60_000);
-  const open = await db.simSession.findMany({ where: { ...where, videoId: { not: null }, videoEnd: null, videoStart: { lt: cutoff } }, select: { id: true, videoId: true }, take: 50 });
+  const open = await db.simSession.findMany({ where: { ...(where.userId ? { userId: where.userId } : {}), videoId: { not: null }, videoEnd: null, ...(where.anyAge ? {} : { videoStart: { lt: cutoff } }) }, select: { id: true, videoId: true }, take: 50 });
   for (const s of open) {
     await endVideo(s.videoId!);
     await db.simSession.update({ where: { id: s.id }, data: { videoEnd: new Date() } });
