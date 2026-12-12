@@ -48,6 +48,8 @@ export type Persona = {
   orgName?: string;
   /** How the company or foundation decides: committee, board dates, proposal steps. */
   process?: string;
+  /** "Switch seats": the AI development officer who leads the meeting, and what they knew (snapshotted when it started). */
+  officer?: { name: string; gender: "woman" | "man"; knowledge: import("./officer").OrgKnowledge };
   name: string;
   /** "woman" or "man"; empty when not given (older practice meetings have none). */
   gender?: "woman" | "man" | "";

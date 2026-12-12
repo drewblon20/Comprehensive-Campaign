@@ -149,6 +149,8 @@ model Organization {
   heroPhoto          String              @default("")
   heroCredit         String              @default("")
   impactStories      Json                @default("[]")
+  /// Private notes for the practice development officer: naming levels, gift minimums, vehicles accepted, who follows up
+  talkingPoints      String              @default("")
 }
 
 model User {
@@ -806,6 +808,8 @@ model SimSession {
   persona    Json
   /// [{ role: "you" | "donor", text }]
   transcript Json         @default("[]")
+  /// "pro" when the person practises as the fundraiser; "donor" when they play the donor and an AI development officer leads
+  seat       String       @default("pro")
   /// "ai" when a language model played the donor, "practice" for the built-in donor
   engine     String       @default("practice")
   /// Video donor (Tavus): the conversation id and room URL, and when the call started and ended

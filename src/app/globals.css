@@ -1106,3 +1106,15 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .tcard h3 a:hover { text-decoration: underline; }
 .tcard .cardfoot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .tag.area { background: color-mix(in srgb, #7a4fb3 14%, transparent); color: inherit; }
+
+/* Switch seats: what each officer line did */
+.otags { list-style: none; margin: 8px 0 0; padding: 6px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 3px; }
+.otags li { font-size: 13px; line-height: 1.4; }
+.otags li b { color: var(--acc); }
+.otags li span { color: var(--mut); }
+.chatlog > div.bubble { display: block; }
+.seats { border-left: 4px solid var(--gold); }
+.seats .form { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+@media (max-width: 800px) { .seats .form { grid-template-columns: 1fr; } }
+.ratepick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 8px 0; }
+.ratepick label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }

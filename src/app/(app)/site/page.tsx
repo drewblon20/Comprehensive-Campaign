@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { ensureOrgSlug } from "@/lib/slug";
 import { canManageTeam } from "@/lib/permissions";
 import { SITE_SECTIONS } from "@/lib/site";
-import { savePageStories, savePublicPage } from "@/app/content-actions";
+import { savePageStories, savePublicPage, saveTalkingPoints } from "@/app/content-actions";
 import { PHOTOS, photoById } from "@/lib/photos";
 import { MAX_STORIES, parseStories } from "@/lib/stories";
 import { ActionForm } from "@/components/ActionForm";
@@ -20,7 +20,7 @@ export default async function Site() {
   const url = `${base}/c/${slug}`;
   const since = new Date(Date.now() - 30 * 86_400_000);
   const [org, campaign, posts, recent, episodes, views] = await Promise.all([
-    db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true, giveUrl: true, caseStatement: true, siteHidden: true, heroPhoto: true, heroCredit: true, impactStories: true } }),
+    db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true, giveUrl: true, caseStatement: true, siteHidden: true, heroPhoto: true, heroCredit: true, impactStories: true, talkingPoints: true } }),
     db.campaign.findUnique({ where: { orgId: s.org.id }, include: { priorities: true } }),
     db.post.count({ where: { orgId: s.org.id, status: "PUBLISHED", kind: { not: "UPDATE" } } }),
     db.post.count({ where: { orgId: s.org.id, status: "PUBLISHED", kind: { not: "UPDATE" }, publishedAt: { gte: since } } }),
@@ -91,6 +91,15 @@ export default async function Site() {
                       <label key={k} className="check"><input type="checkbox" name={`show_${k}`} defaultChecked={!org.siteHidden.includes(k)} /> <span>{label}</span></label>
                     ))}
                   </fieldset>
+                </ActionForm>
+              </section>
+            )}
+            {admin && (
+              <section className="panel" aria-labelledby="tpts" id="talking">
+                <h2 id="tpts" className="sech">Talking points for the practice officer</h2>
+                <p className="small muted">Private, never on the public page. In the donor simulator&rsquo;s &ldquo;Switch seats&rdquo;, an AI development officer meets your staff using your case for support, priorities, progress and impact stories above. Add what your officers would say that isn&rsquo;t written there, so it can mention specific options instead of staying general.</p>
+                <ActionForm action={saveTalkingPoints} submitLabel="Save talking points">
+                  <Field name="talkingPoints" label="Talking points" type="textarea" defaultValue={org.talkingPoints} wide hint="For example: endowed scholarships start at $50,000 and can be pledged over five years; naming a lab is $250,000; we accept stock, IRA rollovers and bequests; the dean joins second visits for gifts over $100,000." />
                 </ActionForm>
               </section>
             )}

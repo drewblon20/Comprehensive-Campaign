@@ -10,7 +10,8 @@ import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, KINDS, PERSONALITIES,
 import type { FormState } from "./actions";
 import { personaFromProspect } from "@/lib/moves";
 import { seesAllProspects } from "@/lib/permissions";
-import { endVideo, deleteVideo, fetchTranscript, startVideo, sweepOpenVideos, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
+import { officerName, officerPrompt, officerReview, type OfficerReview, type OrgKnowledge } from "@/lib/officer";
+import { endVideo, deleteVideo, fetchTranscript, startVideo, startOfficerVideo, sweepOpenVideos, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 import { AGE_BANDS, randomPersona, type Locks } from "@/lib/random-donor";
 
 const MAX_TURNS = 40;
@@ -53,7 +54,7 @@ const PersonaSchema = z.object({
 }));
 
 /** Starts the Tavus video donor for a meeting. Returns why it couldn't, if it couldn't. */
-async function launchVideo(sim: { id: string; orgId: string; userId: string; persona: unknown }): Promise<"limit" | "error" | "busy" | "couple" | null> {
+async function launchVideo(sim: { id: string; orgId: string; userId: string; persona: unknown; seat?: string }): Promise<"limit" | "error" | "busy" | "couple" | null> {
   // The video donor is one face: a couple meets by text or voice.
   if (kindOf(sim.persona as Persona) === "couple") return "couple";
   // One person is only ever in one video meeting: close their earlier one first, and any left open.
@@ -61,22 +62,23 @@ async function launchVideo(sim: { id: string; orgId: string; userId: string; per
   await sweepOpenVideos().catch(() => 0);
   if ((await videoMinutesUsed(sim.orgId)) >= VIDEO_ORG_MINUTES) return "limit";
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
-  let r = await startVideo(sim.id, sim.persona as Persona, base);
+  const go = () => (sim.seat === "donor" ? startOfficerVideo : startVideo)(sim.id, sim.persona as Persona, base);
+  let r = await go();
   if ("error" in r && r.error === "busy") {
     // The ended call can take a few seconds to free its slot.
     await new Promise((ok) => setTimeout(ok, 4000));
-    r = await startVideo(sim.id, sim.persona as Persona, base);
+    r = await go();
   }
   if ("error" in r) return r.error === "busy" ? "busy" : "error";
   await db.simSession.update({ where: { id: sim.id }, data: { videoId: r.id, videoUrl: r.url, videoStart: new Date() } });
   return null;
 }
 
-async function start(persona: Persona, video = false) {
+async function start(persona: Persona, video = false, seat: "pro" | "donor" = "pro") {
   const s = await requireFeature("SIMULATOR");
   const today = await db.simSession.count({ where: { userId: s.user.id, createdAt: { gte: new Date(Date.now() - 86_400_000) } } });
   if (today >= 20) return { error: "You've started 20 practice meetings today. Come back tomorrow." };
-  const sim = await db.simSession.create({ data: { persona, engine: aiEnabled() ? "ai" : "practice", userId: s.user.id, orgId: s.org.id } });
+  const sim = await db.simSession.create({ data: { persona, seat, engine: aiEnabled() ? "ai" : "practice", userId: s.user.id, orgId: s.org.id } });
   const why = video && videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO") ? await launchVideo(sim) : null;
   redirect(`/simulator/${sim.id}${why ? `?video=${why}` : ""}`);
 }
@@ -120,6 +122,66 @@ export async function startPreset(fd: FormData) {
   if (p) await start(p.p, fd.get("video") === "on");
 }
 
+/** Everything the organization has written down that a development officer would know. */
+export async function loadKnowledge(orgId: string): Promise<OrgKnowledge> {
+  const org = await db.organization.findUniqueOrThrow({ where: { id: orgId }, select: { name: true, tagline: true, caseStatement: true, impactStories: true, talkingPoints: true, campaign: { include: { priorities: { orderBy: { sort: "asc" } } } } } });
+  const c = org.campaign;
+  const sums = c ? await db.gift.groupBy({ by: ["priorityId"], where: { campaignId: c.id }, _sum: { amount: true } }) : [];
+  const raised = (id: string | null) => Number(sums.find((x) => x.priorityId === id)?._sum.amount ?? 0);
+  const total = sums.reduce((n, x) => n + Number(x._sum.amount ?? 0), 0);
+  const stories = (Array.isArray(org.impactStories) ? org.impactStories : []) as { title?: string; body?: string; quote?: string; who?: string }[];
+  return {
+    orgName: org.name,
+    tagline: org.tagline,
+    caseStatement: org.caseStatement,
+    campaign: c ? { name: c.name, goal: Number(c.goal), raised: total, endDate: c.endDate.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }) } : null,
+    priorities: c ? c.priorities.map((p) => ({ name: p.name, goal: Number(p.goal), raised: raised(p.id) })) : [],
+    stories: stories.filter((x) => x.title || x.body).map((x) => ({ title: x.title ?? "", body: x.body ?? "", quote: x.quote ?? "", who: x.who ?? "" })),
+    talkingPoints: org.talkingPoints,
+  };
+}
+
+/** "Switch seats": you play the donor; an AI development officer, who knows your organization's case, leads the meeting. */
+export async function startOfficer(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireFeature("SIMULATOR");
+  const video = fd.get("how") !== "text";
+  const canVideo = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
+  if (video && !canVideo) return { error: "Video practice isn't turned on for your organization." };
+  if (!video && !aiEnabled()) return { error: "Meeting the officer by text needs the AI key. Meet on video instead." };
+  const play = String(fd.get("play") ?? "");
+  const preset = PRESETS.find((x) => x.key === play && kindOf(x.p) !== "couple");
+  const base: Persona = preset ? { ...preset.p } : {
+    name: s.user.name || "Alex Donor", gender: "", age: null, location: "", occupation: "", connection: "A prospective donor the officer is meeting for the first time",
+    givingHistory: "", largestGift: 0, capacity: "", interactions: "", interests: "", family: "", objections: "", purpose: "discovery", askAmount: 0, designation: "", personality: "warm", difficulty: "realistic",
+  };
+  const purpose = PURPOSES.find((x) => x[0] === fd.get("purpose"))?.[0] ?? base.purpose;
+  const k = await loadKnowledge(s.org.id);
+  const prio = k.priorities.find((x) => x.name === fd.get("priority"));
+  const amount = Number(String(fd.get("askAmount") ?? "").replace(/[$,]/g, ""));
+  const g = String(fd.get("officer") ?? "");
+  const off = officerName(g === "woman" || g === "man" ? g : "");
+  const persona: Persona = {
+    ...base,
+    purpose,
+    askAmount: Number.isFinite(amount) && amount > 0 ? amount : purpose === "ask" || purpose === "upgrade" ? base.askAmount : 0,
+    designation: prio ? prio.name : base.designation,
+    officer: { name: off.name, gender: off.gender, knowledge: k },
+  };
+  return start(persona, video, "donor");
+}
+
+/** After an officer demonstration: how it felt to be the donor. */
+export async function rateOfficer(fd: FormData) {
+  const id = String(fd.get("id") ?? "");
+  const sim = await own(id);
+  const rating = Math.max(1, Math.min(5, Number(fd.get("rating")) || 0));
+  if (sim?.seat === "donor" && sim.endedAt && rating) {
+    const fb = sim.feedback as OfficerReview | null;
+    if (fb) await db.simSession.update({ where: { id }, data: { feedback: { ...fb, felt: { rating, note: String(fd.get("note") ?? "").trim().slice(0, 500) } } } });
+  }
+  redirect(`/simulator/${id}`);
+}
+
 /** The same ready-made donor, straight onto video. */
 export async function startPresetVideo(fd: FormData) {
   const p = PRESETS.find((x) => x.key === fd.get("preset"));
@@ -141,7 +203,7 @@ export async function inviteColleague(fd: FormData) {
   const s = await requireFeature("SIMULATOR");
   const id = String(fd.get("id") ?? "");
   const who = String(fd.get("colleague") ?? "");
-  const sim = await db.simSession.findFirst({ where: { id, userId: s.user.id, endedAt: null } });
+  const sim = await db.simSession.findFirst({ where: { id, userId: s.user.id, endedAt: null, seat: "pro" } });
   if (!sim || who === s.user.id) redirect(`/simulator/${id}`);
   const mate = await db.membership.findFirst({ where: { userId: who, orgId: s.org.id }, select: { userId: true } });
   if (mate) await db.simSession.update({ where: { id }, data: { partnerId: mate.userId } });
@@ -175,6 +237,15 @@ export async function simSay(id: string, text: string): Promise<{ reply?: string
   if (meetingOver(lines)) return { error: `${persona.name} has left. End the meeting to get your feedback.`, over: true };
   if (lines.filter((l) => l.role === "you").length >= MAX_TURNS) return { error: `That's ${MAX_TURNS} exchanges. End the meeting to get your feedback.` };
   const me: Line = { role: "you", text: said, by: s.user.name || s.user.email };
+  if (sim.seat === "donor") {
+    // Switch seats: the AI officer answers. Text needs the AI; video carries its own.
+    if (sim.engine !== "ai" || !persona.officer) return { error: "Meeting the officer by text needs the AI key. Use video." };
+    const r = await askClaude({ system: officerPrompt(persona, persona.officer.knowledge, persona.officer.name), effort: "low", maxTokens: 1200, messages: [...lines, me].map((l) => ({ role: l.role === "you" ? "user" : "assistant", content: l.text })) });
+    if (!r?.trim()) return { error: "The officer didn't answer. Try again in a moment." };
+    const next = [...lines, me, { role: "donor" as const, text: r.trim() }];
+    await db.simSession.update({ where: { id }, data: { transcript: next } });
+    return { reply: r.trim(), lines: next };
+  }
   const couple = kindOf(persona) === "couple";
   let reply: string | null = null;
   if (sim.engine === "ai" && !isRude(said)) {
@@ -238,6 +309,13 @@ async function scoreSim(id: string, noTranscript = false) {
   if (!sim || sim.endedAt) return;
   const persona = sim.persona as Persona;
   const lines = sim.transcript as Line[];
+  if (sim.seat === "donor") {
+    // Nothing to score: the debrief explains what the officer did and why.
+    const review = officerReview(persona, persona.officer?.knowledge ?? { priorities: [], stories: [] }, lines);
+    await db.simSession.update({ where: { id }, data: { endedAt: new Date(), feedback: review } });
+    revalidatePath("/simulator");
+    return;
+  }
   const spokeWords = lines.some((l) => l.role === "you" && l.text.trim());
   let fb: Feedback | null = spokeWords ? null : silentFeedback(
     noTranscript ? "The video service didn't send a transcript of this call, so it couldn't be scored. If you spoke, check that your microphone was allowed and unmuted, then try again."
@@ -304,5 +382,5 @@ export async function finishVideoMeeting(id: string): Promise<{ done: boolean }>
 
 export async function practiceAgain(fd: FormData) {
   const sim = await own(String(fd.get("id") ?? ""));
-  if (sim) await start(sim.persona as Persona, fd.get("video") === "on");
+  if (sim) await start(sim.persona as Persona, fd.get("video") === "on" || sim.seat === "donor", sim.seat === "donor" ? "donor" : "pro");
 }

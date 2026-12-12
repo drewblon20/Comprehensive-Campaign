@@ -6,7 +6,9 @@ import { Field } from "@/components/Field";
 import { aiEnabled } from "@/lib/ai";
 import { PERSONALITIES, PRESETS, PURPOSES, donorLabel, institutional, kindOf, type Persona } from "@/lib/simulator";
 import { DonorTypeFields } from "./DonorTypeFields";
-import { buildDonor, startPreset, startPresetVideo, surpriseDonor } from "@/app/sim-actions";
+import { buildDonor, loadKnowledge, startOfficer, startPreset, startPresetVideo, surpriseDonor } from "@/app/sim-actions";
+import { knowledgeGaps } from "@/lib/officer";
+import { canManageTeam } from "@/lib/permissions";
 import { PendingButton } from "@/components/PendingButton";
 import { AGE_BANDS } from "@/lib/random-donor";
 import { VIDEO_CALL_MINUTES, videoEnabled } from "@/lib/tavus";
@@ -16,12 +18,16 @@ export const metadata = { title: "Donor simulator" };
 
 export default async function Simulator() {
   const s = await requireFeature("SIMULATOR");
-  const past = await db.simSession.findMany({ where: { orgId: s.org.id, OR: [{ userId: s.user.id }, { partnerId: s.user.id }] }, orderBy: { createdAt: "desc" }, take: 15, select: { id: true, persona: true, score: true, createdAt: true, endedAt: true, userId: true, partnerId: true, user: { select: { name: true } }, partner: { select: { name: true } } } });
+  const past = await db.simSession.findMany({ where: { orgId: s.org.id, OR: [{ userId: s.user.id }, { partnerId: s.user.id }] }, orderBy: { createdAt: "desc" }, take: 15, select: { id: true, persona: true, score: true, createdAt: true, endedAt: true, seat: true, userId: true, partnerId: true, user: { select: { name: true } }, partner: { select: { name: true } } } });
   const invites = await db.simSession.findMany({ where: { orgId: s.org.id, partnerId: s.user.id, endedAt: null, createdAt: { gte: new Date(Date.now() - 2 * 86_400_000) } }, orderBy: { createdAt: "desc" }, take: 5, select: { id: true, persona: true, user: { select: { name: true } } } });
   const ai = aiEnabled();
   const scored = await db.simSession.findMany({ where: { userId: s.user.id, score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
   const skills = skillScores(scored.map((x) => x.feedback as Fb | null));
   const video = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
+  const know = await loadKnowledge(s.org.id);
+  const gaps = knowledgeGaps(know);
+  const seatsOn = video || ai;
+  const admin = canManageTeam(s.role);
   const videoBox = video && (
     <label className="check"><input type="checkbox" name="video" defaultChecked /> Meet on video ({VIDEO_CALL_MINUTES} minutes, face to face with the donor; not recorded)</label>
   );
@@ -67,6 +73,24 @@ export default async function Simulator() {
             {videoBox}
           </ActionForm>
         </section>
+
+        {seatsOn && (
+          <section className="panel seats" aria-labelledby="sw" style={{ marginBottom: 24 }}>
+            <h2 id="sw">Switch seats: you play the donor</h2>
+            <p className="small muted">Hear how a strong meeting sounds. You play the donor; an AI development officer from {know.orgName} runs the meeting using your campaign&apos;s case, priorities, progress and impact stories. Afterwards, every line the officer said is labelled with what it did and why it works. Nothing is scored.</p>
+            {gaps.length > 0 && (
+              <p className="small msg">The officer only knows what your organization has written down, and it&apos;s missing {gaps.join(", ")}. Without them the officer stays general and offers to follow up.{admin ? <> <Link href="/site#edit">Add them under Campaign site</Link> (the case and stories are public there; talking points are private).</> : " Ask an administrator to add them under Campaign site."}</p>
+            )}
+            <ActionForm action={startOfficer} submitLabel={video ? "Meet the officer on video" : "Meet the officer"} className="form">
+              <Field id="o_play" name="play" label="You'll play" type="select" options={[["me", "Yourself, a prospective donor"], ...PRESETS.filter((p) => kindOf(p.p) !== "couple").map((p) => [p.key, `${p.p.name}: ${p.label}`] as [string, string])]} />
+              <Field id="o_purpose" name="purpose" label="The officer's goal" type="select" options={[["", "The donor's usual goal"], ...PURPOSES.map(([v, t]) => [v, t] as [string, string])]} />
+              <Field id="o_priority" name="priority" label="Priority to discuss" type="select" options={[["", know.priorities.length ? "Officer chooses from what you share" : "No priorities set up yet"], ...know.priorities.map((p) => [p.name, p.name] as [string, string])]} />
+              <Field id="o_ask" name="askAmount" label="Ask amount, if it's an ask ($)" hint="Leave blank to use the donor's" />
+              <Field id="o_officer" name="officer" label="Officer" type="select" options={[["", "Any"], ["woman", "Woman"], ["man", "Man"]]} />
+              {video && ai ? <Field id="o_how" name="how" label="Meet" type="select" options={[["video", `On video (${VIDEO_CALL_MINUTES} minutes)`], ["text", "By text"]]} /> : <input type="hidden" name="how" value={video ? "video" : "text"} />}
+            </ActionForm>
+          </section>
+        )}
 
         <section aria-labelledby="qs" style={{ marginBottom: 24 }}>
           <h2 id="qs" className="teamh">Start with a ready-made donor</h2>
@@ -121,7 +145,7 @@ export default async function Simulator() {
                   return (
                     <li key={x.id}>
                       <Link href={`/simulator/${x.id}`}><b>{donorLabel(p)}</b></Link> <span className="small muted">· {PURPOSES.find((q) => q[0] === p.purpose)?.[1]}{x.partnerId ? ` · with ${(x.userId === s.user.id ? x.partner?.name : x.user.name) ?? "a colleague"}` : ""} · {x.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
-                      <span className={"tag" + (x.score != null && x.score >= 75 ? " ok" : "")} style={{ marginLeft: 6 }}>{x.endedAt ? `${x.score ?? "–"}/100` : "In progress"}</span>
+                      <span className={"tag" + (x.score != null && x.score >= 75 ? " ok" : "")} style={{ marginLeft: 6 }}>{x.seat === "donor" ? (x.endedAt ? "Officer demo" : "Officer demo, in progress") : x.endedAt ? `${x.score ?? "–"}/100` : "In progress"}</span>
                     </li>
                   );
                 })}

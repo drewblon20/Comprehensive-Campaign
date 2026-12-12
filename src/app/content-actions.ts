@@ -304,6 +304,17 @@ export async function savePublicPage(_: FormState, fd: FormData): Promise<FormSt
   return { ok: "Public page updated." };
 }
 
+/** Private talking points for the practice development officer ("Switch seats" in the simulator). Never shown on the public page. */
+export async function saveTalkingPoints(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canManageTeam);
+  const r = parse(z.object({ talkingPoints: text(3000) }), fd);
+  if ("error" in r) return r;
+  await db.organization.update({ where: { id: s.org.id }, data: { talkingPoints: r.data.talkingPoints } });
+  revalidatePath("/site");
+  revalidatePath("/simulator");
+  return { ok: "Talking points saved." };
+}
+
 /** Hero photo and impact stories for the public page. */
 export async function savePageStories(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireSession(canManageTeam);

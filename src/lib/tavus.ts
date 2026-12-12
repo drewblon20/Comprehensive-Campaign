@@ -5,6 +5,7 @@
 // because Tavus bills by the minute.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { donorSystemPrompt, type Line, type Persona } from "./simulator";
+import { officerGreeting, officerPrompt } from "./officer";
 
 const API = "https://tavusapi.com/v2";
 /** The Tavus key. Either spelling of the variable name works, since hosting dashboards keep the case you type. */
@@ -84,15 +85,16 @@ const VIDEO_REALISM = `You are on a live video call, so talk the way people actu
 - If you didn't catch what they said, or it was cut off, say so briefly ("Sorry, you cut out there, what was that?") instead of guessing.
 - Never read out lists, never summarize the meeting, never sound like a customer-service agent.`;
 
-/** Starts a video conversation with the donor. Returns the room URL to embed. */
-export async function startVideo(simId: string, p: Persona, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
+type Start = { replica: string; persona?: string; name: string; context: string; greeting: string };
+
+async function startConversation(simId: string, o: Start, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
   try {
     const res = await call("/conversations", {
-      replica_id: pickReplica(p),
-      ...(process.env.TAVUS_PERSONA_ID ? { persona_id: process.env.TAVUS_PERSONA_ID } : {}),
-      conversation_name: `Practice meeting with ${p.name}`,
-      conversational_context: `${donorSystemPrompt(p)}\n\n${VIDEO_REALISM}\n\nThis video meeting lasts at most ${VIDEO_CALL_MINUTES} minutes, so let it move at a realistic pace.`,
-      custom_greeting: greeting(p),
+      replica_id: o.replica,
+      ...(o.persona ? { persona_id: o.persona } : {}),
+      conversation_name: o.name,
+      conversational_context: `${o.context}\n\nThis video meeting lasts at most ${VIDEO_CALL_MINUTES} minutes, so let it move at a realistic pace.`,
+      custom_greeting: o.greeting,
       // Tavus only calls back to public addresses; locally the transcript is fetched after the call instead.
       ...(/^https:\/\/(?!localhost|127\.)/.test(appUrl) ? { callback_url: `${appUrl}/api/tavus?sim=${simId}&token=${videoToken(simId)}` } : {}),
       properties: { max_call_duration: VIDEO_CALL_MINUTES * 60, participant_left_timeout: 30, participant_absent_timeout: 120, language: "english" },
@@ -108,6 +110,27 @@ export async function startVideo(simId: string, p: Persona, appUrl: string): Pro
   } catch {
     return { error: "Couldn't reach the video service. Try the text conversation instead." };
   }
+}
+
+/** Starts a video conversation with the donor. Returns the room URL to embed. */
+export async function startVideo(simId: string, p: Persona, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
+  return startConversation(simId, { replica: pickReplica(p), persona: process.env.TAVUS_PERSONA_ID, name: `Practice meeting with ${p.name}`, context: `${donorSystemPrompt(p)}\n\n${VIDEO_REALISM}`, greeting: greeting(p) }, appUrl);
+}
+
+/** How a skilled officer sounds on a video call. */
+const OFFICER_VIDEO = `You are on a live video call. Keep each turn short (one to three spoken sentences), ask one question at a time, and leave pauses for the donor. Refer back to their exact words. If you didn't catch something, say so briefly instead of guessing. Never read out lists or summarize the meeting.`;
+
+/** "Switch seats": starts a video call with the AI development officer, who leads the meeting with the person playing the donor. */
+export async function startOfficerVideo(simId: string, p: Persona, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
+  const o = p.officer;
+  if (!o) return { error: "No officer for this meeting." };
+  return startConversation(simId, {
+    replica: pickReplica({ gender: o.gender, age: 40 + Math.floor(Math.random() * 15) }),
+    persona: process.env.TAVUS_OFFICER_PERSONA_ID,
+    name: `Officer demonstration with ${p.name}`,
+    context: `${officerPrompt(p, o.knowledge, o.name)}\n\n${OFFICER_VIDEO}`,
+    greeting: officerGreeting(p, o.name, o.knowledge.orgName),
+  }, appUrl);
 }
 
 export async function endVideo(id: string): Promise<void> {

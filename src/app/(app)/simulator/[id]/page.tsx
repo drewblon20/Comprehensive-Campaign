@@ -11,6 +11,7 @@ import { Chat } from "./Chat";
 import { VideoTimer } from "./VideoTimer";
 import { VideoCall } from "./VideoCall";
 import { Scoring } from "./Scoring";
+import { OfficerRoom } from "./OfficerRoom";
 
 export const metadata = { title: "Practice meeting" };
 
@@ -34,6 +35,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
   const { video, scoring, invited } = await searchParams;
   const canVideo = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
   const minutesLeft = canVideo ? Math.max(0, VIDEO_ORG_MINUTES - (await videoMinutesUsed(s.org.id))) : 0;
+  if (sim.seat === "donor" && p.officer) return <OfficerRoom sim={sim} me={me} canVideo={canVideo} minutesLeft={minutesLeft} video={video} scoring={scoring} />;
   const live = Boolean(sim.videoUrl && !sim.endedAt && !sim.videoEnd);
   const purpose = PURPOSES.find((x) => x[0] === p.purpose)?.[1];
   return (
