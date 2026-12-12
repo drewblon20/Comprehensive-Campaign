@@ -580,6 +580,7 @@ model Prospect {
   research         ProspectResearch?
   stageEvents      StageEvent[]
   reports          ContactReport[]
+  invitations      Invitation[]
   mentionsOut      Mention[]       @relation("MentionSource")
   mentionsIn       Mention[]       @relation("MentionTarget")
   relationsFrom    Relationship[]  @relation("RelFrom")
@@ -1019,10 +1020,34 @@ model Opportunity {
   tags        String       @default("")
   description String       @default("")
   contact     String       @default("")
+  /// For giving opportunities (kind GIFT): the gift it takes, e.g. 50000 to name a room
+  amount      Decimal?     @db.Decimal(14, 2)
+  /// The campaign priority a giving opportunity supports
+  priorityId  String?
   createdAt   DateTime     @default(now())
   org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  invitations Invitation[]
 
   @@index([orgId, date])
+}
+
+/// A donor invited to something (or offered a giving opportunity), and how it went.
+model Invitation {
+  id            String       @id @default(cuid())
+  prospectId    String
+  opportunityId String?
+  /// Kept so the record survives if the opportunity is removed
+  title         String
+  /// INVITED, ATTENDED, DECLINED
+  status        String       @default("INVITED")
+  userId        String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  prospect      Prospect     @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  opportunity   Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  @@index([prospectId])
+  @@index([opportunityId])
 }
 
 enum TrainingStatus {

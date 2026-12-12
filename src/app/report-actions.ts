@@ -8,7 +8,7 @@ import { seesAllProspects } from "@/lib/permissions";
 import { aiEnabled, askClaude } from "@/lib/ai";
 import { refreshMentions } from "@/lib/reports";
 import { audit } from "@/lib/audit";
-import { fit, type Opp } from "@/lib/engage";
+import { fit, KIND_CODES, type Opp } from "@/lib/engage";
 import { todayUTC } from "@/lib/dates";
 import type { FormState } from "./actions";
 
@@ -108,7 +108,9 @@ export async function saveOpportunity(_: FormState, fd: FormData): Promise<FormS
   const s = await requireFeature("PIPELINE");
   const r = z.object({
     title: z.string().trim().min(3, "Give it a title").max(140),
-    kind: z.enum(["EVENT", "TRIP", "CLASS", "TOUR", "VOLUNTEER", "BOARD", "OTHER"]),
+    kind: z.enum(KIND_CODES),
+    amount: z.string().trim().max(20).default(""),
+    priorityId: z.string().trim().max(40).default(""),
     date: z.string().optional(),
     location: z.string().trim().max(80).default(""),
     tags: z.string().trim().max(200).default(""),
@@ -117,7 +119,10 @@ export async function saveOpportunity(_: FormState, fd: FormData): Promise<FormS
   }).safeParse(Object.fromEntries(fd));
   if (!r.success) return { error: r.error.issues[0].message };
   const d = r.data.date && /^\d{4}-\d{2}-\d{2}$/.test(r.data.date) ? new Date(r.data.date + "T00:00:00Z") : null;
-  await db.opportunity.create({ data: { orgId: s.org.id, title: r.data.title, kind: r.data.kind, date: d, location: r.data.location, tags: r.data.tags, description: r.data.description, contact: r.data.contact } });
+  const amount = Number(r.data.amount.replace(/[$,\s]/g, "")) || null;
+  if (r.data.kind === "GIFT" && !amount) return { error: "Add the gift amount for a giving opportunity (for example 50000)." };
+  const priorityId = r.data.priorityId ? (await db.priority.findFirst({ where: { id: r.data.priorityId, campaign: { orgId: s.org.id } }, select: { id: true } }))?.id ?? null : null;
+  await db.opportunity.create({ data: { orgId: s.org.id, title: r.data.title, kind: r.data.kind, date: d, location: r.data.location, tags: r.data.tags, description: r.data.description, contact: r.data.contact, amount: r.data.kind === "GIFT" ? amount : null, priorityId } });
   revalidatePath("/engage");
   return { ok: "Added. Matching donors appear below it." };
 }

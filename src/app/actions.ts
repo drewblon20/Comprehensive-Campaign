@@ -1,5 +1,6 @@
 "use server";
 
+import { seedStarters } from "@/lib/engage-seed";
 import { tierLevel } from "@/lib/hierarchy";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -105,6 +106,8 @@ export async function signup(_: FormState, fd: FormData): Promise<FormState> {
     });
     return { user, org };
   });
+  // A ready-made list of typical events, roles and giving opportunities, so donor suggestions work on day one.
+  await seedStarters(org.id).catch(() => 0);
   await createSession(user.id, org.id);
   redirect(`/agree?next=${encodeURIComponent("/dashboard")}`);
 }

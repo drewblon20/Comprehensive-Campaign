@@ -1153,3 +1153,40 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .nc-acts { display: flex; gap: 16px; flex-wrap: wrap; }
 .rm-acts { margin-top: 8px; }
 @media (max-width: 800px) { .howto { grid-template-columns: 1fr; } .tcards { grid-template-columns: 1fr; } }
+
+/* Donor page: at a glance charts and engagement */
+.tl-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.glance h2 { margin: 0 0 10px; }
+.glance-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.dchart { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dchart figcaption { display: flex; flex-direction: column; gap: 4px; }
+.dchart figcaption b { font-size: 15px; }
+.dc-tone { font-size: 13px; line-height: 1.4; color: var(--mut); }
+.dc-tone.up { color: var(--ok); } .dc-tone.down, .dc-tone.lapsed { color: var(--err); }
+.dchart svg { width: 100%; height: auto; overflow: visible; margin-top: auto; }
+.dc-axis { stroke: var(--line); stroke-width: 1; }
+.dc-bar { fill: var(--ink); } .dc-bar.partial { fill: var(--ink); opacity: .45; }
+.dc-track { fill: var(--line); }
+.dc-dot { fill: var(--ink); stroke: var(--panel); stroke-width: 2; }
+.dc-gap { fill: color-mix(in srgb, var(--err) 9%, transparent); }
+.dc-gaplab { font-size: 12px; font-weight: 700; fill: var(--err); }
+.dc-lab { font-size: 12px; fill: var(--mut); }
+.dc-val { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.dc-ref { stroke: var(--mut); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.dc-hit:hover .dc-bar, .dc-hit:hover .dc-dot { fill: var(--acc); }
+.dc-table summary { font-size: 12px; color: var(--mut); cursor: pointer; }
+.dc-table table { font-size: 13px; margin-top: 6px; }
+.dc-table td { padding: 2px 10px 2px 0; }
+.eng-h { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); margin: 16px 0 6px; }
+.pals.eng li { align-items: center; justify-content: space-between; gap: 10px; }
+.pals.eng li > span:first-child { flex: 1; min-width: 0; }
+.pals.eng form { flex: none; }
+.inv-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.okt { color: var(--ok); font-weight: 600; }
+@media (max-width: 900px) { .glance-grid { grid-template-columns: 1fr; } }
+.tl-grid > .tl-main { flex: 999 1 560px; }
+.pals.eng li > span:first-child { display: flex; flex-direction: column; }
+.starter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.engage h2 { margin: 0; }
+.eng-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 24px; }
+.glance-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
