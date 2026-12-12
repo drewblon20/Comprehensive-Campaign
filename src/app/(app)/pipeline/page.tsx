@@ -2,25 +2,34 @@ import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { loadCampaign } from "@/lib/data";
 import { sum } from "@/lib/campaign";
-import { daysBetween, todayUTC } from "@/lib/dates";
+import { daysBetween, formatDate, todayUTC } from "@/lib/dates";
 import { money, moneyFull, STAGES, STAGE_LABEL } from "@/lib/format";
 import { isStaff, seesAllProspects } from "@/lib/permissions";
-import { nextMove } from "@/lib/moves";
+import { emailEnabled } from "@/lib/email";
+import { dueLabel, planFollowUps, STAGE_MEANING, todoFor, type Todo } from "@/lib/followup";
+import { snoozeFollowUp } from "@/app/followup-actions";
 
 export const metadata = { title: "Donor pipeline" };
 
-export default async function Pipeline({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+export default async function Pipeline({ searchParams }: { searchParams: Promise<{ q?: string; stage?: string }> }) {
   const s = await requireFeature("PIPELINE");
-  const { q = "" } = await searchParams;
+  const { q = "", stage = "" } = await searchParams;
   const c = await loadCampaign(s.org.id);
   const staff = seesAllProspects(s);
   const today = todayUTC();
   const mine = staff ? c.prospects : c.prospects.filter((p) => p.ownerId === s.user.id);
+  // The to-do list is always your own portfolio; leaders with none of their own see everyone's.
+  const own = c.prospects.filter((p) => p.ownerId === s.user.id);
+  const plan = planFollowUps(own.length || !staff ? own : mine, today);
+  const doNow = [...plan.overdue, ...plan.today];
   const needle = q.trim().toLowerCase();
   const list = mine
     .filter((p) => !needle || `${p.name} ${p.owner?.name ?? ""} ${p.notes}`.toLowerCase().includes(needle))
-    .sort((a, b) => STAGES.indexOf(b.stage) - STAGES.indexOf(a.stage) || b.ask - a.ask);
+    .filter((p) => !stage || p.stage === stage)
+    .sort((a, b) => (a.followUpOn?.getTime() ?? Infinity) - (b.followUpOn?.getTime() ?? Infinity) || STAGES.indexOf(b.stage) - STAGES.indexOf(a.stage) || b.ask - a.ask);
   const prio = new Map(c.priorities.map((p) => [p.id, p.name]));
+  const showOwner = staff && !own.length;
+  const nothingDue = !doNow.length && !plan.week.length && !plan.attention.length;
 
   return (
     <main className="band">
@@ -28,38 +37,78 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
         <div className="vh">
           <div>
             <h1>{staff ? "Donor pipeline" : "My prospects"}</h1>
-            <p className="muted">{staff ? "Every major-gift prospect, the next move with each, and who owns it." : "The people you're building relationships with and your next move with each."} Use Research to estimate capacity from public sources and get the next step, and Prepare before a visit to brush up and rehearse with a practice donor built from the prospect&rsquo;s record.</p>
+            <p className="muted">What to do next with each donor, when, and why it matters. Start at the top: overdue and due today first, then the rest of the week.</p>
           </div>
           <form className="tools" role="search">
             <input className="search" type="search" name="q" defaultValue={q} placeholder="Search prospects" aria-label="Search prospects" />
             <button type="submit" className="btn ghost sm">Search</button>
-            {s.org.features.includes("STRATEGIST") && <Link href="/strategy" className="btn ghost sm">Research and strategy</Link>}
             <Link href="/pipeline/new" className="btn">Add prospect</Link>
           </form>
         </div>
-        <div className="stages">
+
+        <ol className="howto" aria-label="How this page works">
+          <li><b>Do what&rsquo;s due.</b> Each card says what to do and why it matters now.</li>
+          <li><b>Prepare before visits.</b> Read the brief and rehearse with a practice donor built from their record.</li>
+          <li><b>Log it and set the next date.</b> After any contact, add a short report. The follow-up date becomes your next reminder.</li>
+        </ol>
+
+        <section className="panel todo" aria-labelledby="todo">
+          <div className="vh">
+            <h2 id="todo">{own.length || !staff ? "Your follow-ups" : "Team follow-ups"}</h2>
+            <span className="small muted">
+              {emailEnabled() ? "You also get an email the morning a follow-up is due." : "Add any follow-up to your calendar so it reminds you there too."}
+            </span>
+          </div>
+          {nothingDue ? (
+            <p className="empty">Nothing due this week.{plan.unplanned ? ` ${plan.unplanned} ${plan.unplanned === 1 ? "donor has" : "donors have"} no follow-up date yet; open one below and set the next step.` : " Nice work."}</p>
+          ) : (
+            <>
+              <Group title="Do now" tone="urgent" items={doNow} showOwner={showOwner} empty="Nothing overdue or due today." />
+              <Group title="This week" items={plan.week} showOwner={showOwner} />
+              <Group title="Needs a plan" hint="No follow-up date yet, and the relationship needs attention. Open the donor, decide the next step and set a date." items={plan.attention.slice(0, 6)} showOwner={showOwner} />
+            </>
+          )}
+          {(plan.later > 0 || plan.unplanned > plan.attention.length) && (
+            <p className="small muted">
+              {plan.later ? `${plan.later} more ${plan.later === 1 ? "follow-up is" : "follow-ups are"} scheduled later. ` : ""}
+              {plan.unplanned > plan.attention.length ? `${plan.unplanned - plan.attention.length} other ${plan.unplanned - plan.attention.length === 1 ? "donor has" : "donors have"} no date set.` : ""}
+            </p>
+          )}
+        </section>
+
+        <h2 className="sech">Where everyone stands</h2>
+        <div className="stages explained">
           {STAGES.map((st) => {
             const ps = mine.filter((p) => p.stage === st);
-            return <div key={st}><span>{STAGE_LABEL[st]}</span><b>{ps.length}</b><span>{money(sum(ps.map((p) => p.ask)))}</span></div>;
+            return (
+              <Link key={st} href={stage === st ? "/pipeline" : `/pipeline?stage=${st}`} className={stage === st ? "on" : undefined} aria-current={stage === st ? "true" : undefined}>
+                <span>{STAGE_LABEL[st]}</span>
+                <b>{ps.length}</b>
+                <span>{money(sum(ps.map((p) => p.ask)))}</span>
+                <small>{STAGE_MEANING[st]}</small>
+              </Link>
+            );
           })}
         </div>
+
         <div className="panel scroll">
+          {stage && <p className="small">Showing {STAGE_LABEL[stage as keyof typeof STAGE_LABEL] ?? stage} only · <Link href="/pipeline">Show everyone</Link></p>}
           {list.length ? (
             <table className="stack">
-              <thead><tr><th>Prospect</th><th>Stage</th><th className="n">Ask</th><th>Priority</th><th>Owner</th><th>Next move</th><th /></tr></thead>
+              <thead><tr><th>Prospect</th><th>Stage</th><th className="n">Ask</th><th>Owner</th><th>Next step</th><th>Follow-up</th><th /></tr></thead>
               <tbody>
                 {list.map((p) => {
                   const d = p.lastContact ? daysBetween(p.lastContact, today) : null;
                   const stale = p.stage !== "CLOSED" && (d === null || d > 60);
-                  const move = nextMove(p, today);
+                  const t = todoFor(p, today);
                   return (
                     <tr key={p.id}>
-                      <td data-l="Prospect"><b>{p.name}</b>{p.notes && <><br /><span className="muted small">{p.notes}</span></>}</td>
+                      <td data-l="Prospect"><Link href={`/pipeline/${p.id}`}><b>{p.name}</b></Link>{p.priorityId && <><br /><span className="muted small">{prio.get(p.priorityId)}</span></>}</td>
                       <td data-l="Stage"><span className={"tag" + (p.stage === "ASK_READY" ? " hot" : "")}>{STAGE_LABEL[p.stage]}</span></td>
                       <td data-l="Ask" className="n">{moneyFull(p.ask)}</td>
-                      <td data-l="Priority">{p.priorityId ? prio.get(p.priorityId) : ""}</td>
                       <td data-l="Owner">{p.owner?.name ?? <span className="muted">Unassigned</span>}</td>
-                      <td data-l="Next move"><span className={move.urgent ? "nm urgent" : "nm"}>{move.text}</span><br /><span className={"small " + (stale ? "late" : "muted")}>{d === null ? "Never contacted" : `Last contact ${d} days ago`}</span></td>
+                      <td data-l="Next step"><span className={t.when === "overdue" || t.when === "today" || (t.urgent && p.ownerId && p.stage !== "IDENTIFIED") ? "nm urgent" : "nm"}>{t.what}</span><br /><span className={"small " + (stale && p.ownerId && p.lastContact ? "late" : "muted")}>{d === null ? "Never contacted" : `Last contact ${d} days ago`}</span></td>
+                      <td data-l="Follow-up">{p.followUpOn ? <span className={t.when === "overdue" ? "late" : t.when === "today" ? "nm urgent" : ""}>{formatDate(p.followUpOn)}</span> : <span className="muted small">Not set</span>}</td>
                       <td className="acts"><Link href={`/pipeline/${p.id}/rehearse`} className="btn sm">Prepare</Link> {isStaff(s.role) && <Link href={`/pipeline/${p.id}/research`} className="btn ghost sm">Research</Link>} <Link href={`/pipeline/${p.id}`} className="btn ghost sm">Open</Link></td>
                     </tr>
                   );
@@ -67,10 +116,53 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
               </tbody>
             </table>
           ) : (
-            <p className="empty">{needle ? "No prospects match that search." : staff ? "No prospects yet. Add the people who could make your largest gifts." : "No prospects are assigned to you yet."}</p>
+            <p className="empty">{needle || stage ? "No prospects match." : staff ? "No prospects yet. Add the people who could make your largest gifts." : "No prospects are assigned to you yet."}</p>
           )}
         </div>
       </div>
     </main>
+  );
+}
+
+type Row = Todo<Todo["p"] & { owner?: { name: string } | null }>;
+
+function Group({ title, items, tone, hint, empty, showOwner }: { title: string; items: Row[]; tone?: "urgent"; hint?: string; empty?: string; showOwner: boolean }) {
+  if (!items.length && !empty) return null;
+  return (
+    <div className={"tgroup" + (tone ? " " + tone : "")}>
+      <h3>{title} <span className="muted small">{items.length || ""}</span></h3>
+      {hint && <p className="small muted">{hint}</p>}
+      {items.length ? (
+        <ul className="tcards">
+          {items.map((t) => (
+            <li key={t.p.id} className={t.when === "overdue" ? "over" : undefined}>
+              <div className="tc-head">
+                <Link href={`/pipeline/${t.p.id}`}><b>{t.p.name}</b></Link>
+                <span className="tag">{STAGE_LABEL[t.p.stage]}</span>
+                {t.p.ask > 0 && <span className="small muted">{moneyFull(t.p.ask)} ask</span>}
+                {showOwner && t.p.owner && <span className="small muted">· {t.p.owner.name}</span>}
+                <span className={"due " + t.when}>{dueLabel(t, t.p.followUpOn)}</span>
+              </div>
+              <p className="tc-what"><span className="eyebrow">What to do</span>{t.what}</p>
+              <p className="tc-why"><span className="eyebrow">Why</span>{t.why}</p>
+              <div className="tc-acts">
+                {t.meeting && <Link href={`/pipeline/${t.p.id}/rehearse`} className="btn sm">Prepare</Link>}
+                <Link href={`/pipeline/${t.p.id}?log=1#log`} className={"btn sm" + (t.meeting ? " ghost" : "")}>{t.when === "none" ? "Set the next step" : "Done: log it"}</Link>
+                {t.p.followUpOn && (
+                  <>
+                    <form action={snoozeFollowUp} className="inline">
+                      <input type="hidden" name="prospectId" value={t.p.id} />
+                      <input type="hidden" name="days" value="7" />
+                      <button className="btn ghost sm">Snooze a week</button>
+                    </form>
+                    <a href={`/api/followup-ics?id=${t.p.id}`} className="small">Add to calendar</a>
+                  </>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="small muted">{empty}</p>}
+    </div>
   );
 }

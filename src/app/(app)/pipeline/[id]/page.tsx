@@ -14,6 +14,9 @@ import { EvaluationView } from "@/components/Evaluation";
 import { evaluate, toEvaluable } from "@/lib/evaluate";
 import { Field } from "@/components/Field";
 import { deleteReport, saveReport, suggestWays } from "@/app/report-actions";
+import { clearFollowUp, setFollowUp, snoozeFollowUp } from "@/app/followup-actions";
+import { dueLabel, suggestFollowUp, todoFor } from "@/lib/followup";
+import { nextMove } from "@/lib/moves";
 
 export const metadata = { title: "Prospect" };
 
@@ -23,9 +26,10 @@ const FILTERS = [["", "All"], ["report", "Reports"], ["gift", "Gifts"], ["practi
 const n = (d: unknown) => (d == null ? null : Number(d));
 const initials = (name: string) => name.replace(/^the\s+/i, "").split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("") || "?";
 
-export default async function ProspectPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string }> }) {
+export default async function ProspectPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string; log?: string }> }) {
   const { id } = await params;
-  const t = (await searchParams).t ?? "";
+  const sp = await searchParams;
+  const t = sp.t ?? "";
   const s = await requireFeature("PIPELINE");
   const all = seesAllProspects(s);
   const p = await db.prospect.findFirst({
@@ -81,7 +85,10 @@ export default async function ProspectPage({ params, searchParams }: { params: P
   const person = { id: p.id, name: p.name, location: p.location, interests: [p.interests, r?.affiliations].filter(Boolean).join(", "), notes: p.notes, alumni: p.alumni, volunteer: p.volunteer, boardOrCommittee: p.boardOrCommittee, career: r?.career ?? "", employer: r?.employer ?? "" };
   const ways = opps.map((o) => ({ o, m: fit(o as Opp, person) })).filter((x) => x.m.score >= 25).sort((a, b) => b.m.score - a.m.score).slice(0, 3);
   const lastReport = p.reports[0];
-  const next = lastReport?.nextStep || sc.nextMove;
+  const today = todayUTC();
+  const todo = todoFor({ ...p, ask: Number(p.ask) }, today);
+  const next = p.followUpOn ? todo.what : lastReport?.nextStep || sc.nextMove;
+  const suggested = suggestFollowUp(p.stage, today).toISOString().slice(0, 10);
 
   return (
     <main className="band">
@@ -108,14 +115,15 @@ export default async function ProspectPage({ params, searchParams }: { params: P
                 {FILTERS.map(([k, label]) => <Link key={k} href={k ? `/pipeline/${p.id}?t=${k}` : `/pipeline/${p.id}`} aria-current={t === k ? "page" : undefined}>{label}</Link>)}
               </nav>
             </div>
-            <details className="addreport" open={!p.reports.length}>
+            <details className="addreport" id="log" open={!p.reports.length || sp.log === "1"}>
               <summary className="btn sm">+ Add a contact report</summary>
               <ActionForm action={saveReport} submitLabel="Save report" className="form">
                 <input type="hidden" name="prospectId" value={p.id} />
                 <Field name="date" label="Date" type="date" defaultValue={todayUTC().toISOString().slice(0, 10)} />
                 <Field name="kind" label="What happened" type="select" options={[["VISIT", "Visit or meeting"], ["CALL", "Call"], ["EMAIL", "Email or letter"], ["EVENT", "Event"], ["NOTE", "Note"]]} />
                 <Field name="summary" label="What you learned" type="textarea" wide hint="Name anyone who came up. They'll be connected automatically if they're in your pipeline." />
-                <Field name="nextStep" label="Next step" wide />
+                <Field name="nextStep" label="Next step" hint="One concrete action, e.g. “Send the Learning Center proposal”." />
+                <Field name="followUpOn" label="Remind me on" type="date" defaultValue={suggested} hint="Becomes your next reminder. Clear it if nothing is planned." />
                 {aiEnabled() && <label className="check wide"><input type="checkbox" name="tidy" /> Tidy my notes with AI (keeps every fact)</label>}
               </ActionForm>
             </details>
@@ -141,7 +149,28 @@ export default async function ProspectPage({ params, searchParams }: { params: P
             <section className="nextcard">
               <b className="eyebrow">Next step</b>
               <p>{next}</p>
-              <Link href={`/pipeline/${p.id}/rehearse`}>Prepare →</Link>
+              {p.followUpOn && <p className={"nc-due " + todo.when}>{dueLabel(todo, p.followUpOn)} · {formatDate(p.followUpOn)}</p>}
+              <p className="nc-why">{todo.why}</p>
+              <div className="nc-acts">
+                <Link href={`/pipeline/${p.id}/rehearse`}>Prepare →</Link>
+                {p.followUpOn && <a href={`/api/followup-ics?id=${p.id}`}>Add to calendar</a>}
+              </div>
+            </section>
+
+            <section className="panel" id="reminder" aria-labelledby="rmh">
+              <h2 id="rmh">{p.followUpOn ? "Change the reminder" : "Set a reminder"}</h2>
+              <ActionForm action={setFollowUp} submitLabel={p.followUpOn ? "Save reminder" : "Set reminder"} className="form one">
+                <input type="hidden" name="prospectId" value={p.id} />
+                <Field name="followUpOn" id="rm_on" label="Follow up on" type="date" defaultValue={(p.followUpOn ?? new Date(suggested + "T00:00:00Z")).toISOString().slice(0, 10)} />
+                <Field name="followUpNote" id="rm_note" label="What you'll do" defaultValue={p.followUpNote || (lastReport?.nextStep ?? "")} hint={`Suggested for this stage: ${nextMove({ ...p, ask: Number(p.ask) }, today).text}`} />
+              </ActionForm>
+              {p.followUpOn && (
+                <div className="small rm-acts">
+                  <form action={snoozeFollowUp} className="inline"><input type="hidden" name="prospectId" value={p.id} /><input type="hidden" name="days" value="7" /><button className="linkbtn small">Snooze a week</button></form>
+                  {" · "}
+                  <form action={clearFollowUp} className="inline"><input type="hidden" name="prospectId" value={p.id} /><button className="linkbtn small">Remove reminder</button></form>
+                </div>
+              )}
             </section>
 
             <section className="panel" id="evaluation" aria-labelledby="evh">

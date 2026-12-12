@@ -31,11 +31,14 @@ export async function saveReport(_: FormState, fd: FormData): Promise<FormState>
     kind: z.enum(KINDS),
     summary: z.string().trim().min(10, "Write at least a sentence about what happened").max(6000),
     nextStep: z.string().trim().max(300).default(""),
+    followUpOn: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, "Choose a valid follow-up date").default(""),
   }).safeParse(Object.fromEntries(fd));
   if (!r.success) return { error: r.error.issues[0].message };
   const { s, p } = await prospectFor(r.data.prospectId);
   const date = new Date(r.data.date + "T00:00:00Z");
   if (date > new Date(todayUTC().getTime() + 86_400_000)) return { error: "The date can't be in the future." };
+  const followUpOn = r.data.followUpOn ? new Date(r.data.followUpOn + "T00:00:00Z") : null;
+  if (followUpOn && followUpOn < todayUTC()) return { error: "The follow-up date should be today or later." };
   let { summary, nextStep } = r.data;
   let tidied = false;
   if (fd.get("tidy") === "on" && aiEnabled()) {
@@ -48,11 +51,20 @@ export async function saveReport(_: FormState, fd: FormData): Promise<FormState>
     try { const j = JSON.parse(out ?? ""); if (j.summary) { summary = String(j.summary).slice(0, 6000); nextStep = String(j.nextStep ?? nextStep).slice(0, 300); tidied = true; } } catch {}
   }
   const rep = await db.contactReport.create({ data: { prospectId: p.id, authorId: s.user.id, date, kind: r.data.kind, summary, nextStep } });
-  if (!p.lastContact || p.lastContact < date) await db.prospect.update({ where: { id: p.id }, data: { lastContact: date } });
+  // The report closes out the old reminder and sets the next one (or none, if the date is left empty).
+  await db.prospect.update({
+    where: { id: p.id },
+    data: {
+      ...(!p.lastContact || p.lastContact < date ? { lastContact: date } : {}),
+      ...(fd.has("followUpOn") ? { followUpOn, followUpNote: followUpOn ? nextStep : "" } : {}),
+    },
+  });
   const links = await refreshMentions(p.campaignId, [rep.id]);
   await audit(s, "report.save", p.id, p.name);
   revalidatePath(`/pipeline/${p.id}`);
-  return { ok: `Saved${tidied ? " (tidied by AI; check it reads right)" : ""}.${links ? ` Connected ${links} ${links === 1 ? "person" : "people"} you mentioned.` : ""}` };
+  revalidatePath("/pipeline");
+  revalidatePath("/dashboard");
+  return { ok: `Saved${followUpOn ? `, with a reminder for ${followUpOn.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}` : ""}${tidied ? " (tidied by AI; check it reads right)" : ""}.${links ? ` Connected ${links} ${links === 1 ? "person" : "people"} you mentioned.` : ""}` };
 }
 
 export async function deleteReport(fd: FormData) {

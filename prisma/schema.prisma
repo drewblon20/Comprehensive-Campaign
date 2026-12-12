@@ -169,6 +169,8 @@ model User {
   audits          AuditEvent[]
   /// Weekly "Your week" email
   emailDigest     Boolean             @default(true)
+  /// Email the morning a donor follow-up is due
+  notifyFollowUp  Boolean             @default(true)
   /// Email me when: something is assigned to me, someone mentions me, someone requests a conversation
   notifyAssign    Boolean             @default(true)
   notifyMention   Boolean             @default(true)
@@ -584,10 +586,14 @@ model Prospect {
   relationsTo      Relationship[]  @relation("RelTo")
   /// Interests and affiliations, comma-separated (from the CRM or added by hand), used to suggest ways to engage
   interests        String          @default("")
+  /// The next follow-up the owner committed to, and what it is. Drives reminders.
+  followUpOn       DateTime?       @db.Date
+  followUpNote     String          @default("")
 
   @@unique([campaignId, externalId])
   @@index([campaignId])
   @@index([ownerId])
+  @@index([ownerId, followUpOn])
 }
 
 /// A discussion in a community group, shared by every organization.

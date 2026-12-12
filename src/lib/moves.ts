@@ -41,6 +41,8 @@ export type ProspectLike = {
   volunteer?: boolean;
   boardOrCommittee?: boolean;
   priority?: string | null;
+  followUpOn?: Date | null;
+  followUpNote?: string;
 };
 
 const DAY = 86_400_000;
@@ -113,19 +115,24 @@ export function weekMoves(x: {
 }): Move[] {
   const out: Move[] = [];
   for (const o of x.overdue.slice(0, 2)) out.push({ key: "o" + o.href, kind: "learn", title: `Overdue: ${o.title}`, detail: "Assigned by your manager. Finishing it lifts your readiness.", href: o.href, cta: "Continue", urgent: true });
+  // Follow-ups that are due or overdue come first, then anything that has gone quiet.
   const ranked = x.prospects
-    .filter((p) => p.stage !== "CLOSED")
-    .map((p) => ({ p, m: nextMove(p, x.today) }))
-    .sort((a, b) => Number(b.m.urgent) - Number(a.m.urgent) || b.p.ask - a.p.ask);
-  for (const { p, m } of ranked.slice(0, 2)) {
+    .filter((p) => p.stage !== "CLOSED" || p.followUpOn)
+    .map((p) => {
+      const due = p.followUpOn ? Math.round((p.followUpOn.getTime() - x.today.getTime()) / DAY) : null;
+      return { p, m: nextMove(p, x.today), due: due !== null && due <= 0 ? due : null };
+    })
+    .sort((a, b) => Number(b.due !== null) - Number(a.due !== null) || (a.due ?? 0) - (b.due ?? 0) || Number(b.m.urgent) - Number(a.m.urgent) || b.p.ask - a.p.ask);
+  for (const { p, m, due } of ranked.slice(0, 2)) {
+    const when = due === null ? "" : due === 0 ? "Follow-up due today · " : `Follow-up ${-due} ${due === -1 ? "day" : "days"} overdue · `;
     out.push({
       key: "p" + p.id,
       kind: "donor",
-      title: `${p.name}: ${m.text}`,
-      detail: `${p.ask ? usd(p.ask) + " ask · " : ""}${x.simulator ? (p.rehearsed ? "You've rehearsed this visit." : "Rehearse it with a practice donor built from their record first.") : "Prepare with the matching Academy module."}`,
+      title: `${p.name}: ${due !== null && p.followUpNote ? p.followUpNote : m.text}`,
+      detail: `${when}${p.ask ? usd(p.ask) + " ask · " : ""}${x.simulator ? (p.rehearsed ? "You've rehearsed this visit." : "Rehearse it with a practice donor built from their record first.") : "Prepare with the matching Academy module."}`,
       href: `/pipeline/${p.id}`,
       cta: "Open",
-      urgent: m.urgent,
+      urgent: m.urgent || due !== null,
       secondary: x.simulator ? { href: `/pipeline/${p.id}/rehearse`, cta: "Rehearse" } : undefined,
     });
   }
