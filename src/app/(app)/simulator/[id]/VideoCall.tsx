@@ -10,7 +10,7 @@ type State = "joining" | "live" | "left" | "error" | "blocked";
  * "ready to join?" screen): the donor fills the stage, you appear in a corner.
  * If the call can't load here, the standard call window is offered instead.
  */
-export function VideoCall({ url, donor, you }: { url: string; donor: string; you: string }) {
+export function VideoCall({ url, donor, you, role = "" }: { url: string; donor: string; you: string; role?: string }) {
   const stage = useRef<HTMLVideoElement>(null);
   const self = useRef<HTMLVideoElement>(null);
   const voice = useRef<HTMLAudioElement>(null);
@@ -22,6 +22,11 @@ export function VideoCall({ url, donor, you }: { url: string; donor: string; you
   const [needTap, setNeedTap] = useState(false);
   const [classic, setClassic] = useState(false);
   const [slow, setSlow] = useState(false);
+  const [level, setLevel] = useState(0);
+  const [mics, setMics] = useState<{ id: string; label: string }[]>([]);
+  const [mic, setMic] = useState("");
+  const [quiet, setQuiet] = useState(false);
+  const heard = useRef(0);
 
   useEffect(() => {
     if (classic) return;
@@ -58,8 +63,27 @@ export function VideoCall({ url, donor, you }: { url: string; donor: string; you
         co.on("camera-error", () => !gone && setState("blocked"));
         // Joining includes the browser's camera and microphone prompt, so a slow join isn't a failure: offer the standard window, keep trying.
         const t = setTimeout(() => !gone && setSlow(true), 12_000);
-        await co.join({ url, userName: you }).finally(() => clearTimeout(t));
-        if (!gone) { setState("live"); sync(); }
+        await co.join({ url, userName: you, startAudioOff: false, startVideoOff: false }).finally(() => clearTimeout(t));
+        if (gone) return;
+        setState("live");
+        sync();
+        // Show the person that their voice is reaching the call, and let them pick the right microphone.
+        heard.current = Date.now();
+        co.on("local-audio-level", (e) => {
+          const v = e?.audioLevel ?? 0;
+          setLevel(v);
+          if (v > 0.02) heard.current = Date.now();
+        });
+        co.startLocalAudioLevelObserver(150).catch(() => {});
+        const listMics = async () => {
+          if (!co) return;
+          const { devices } = await co.enumerateDevices();
+          setMics(devices.filter((d) => d.kind === "audioinput" && d.deviceId).map((d, i) => ({ id: d.deviceId, label: d.label || `Microphone ${i + 1}` })));
+          const cur = (await co.getInputDevices()).mic as { deviceId?: string };
+          setMic(cur?.deviceId ?? "");
+        };
+        listMics().catch(() => {});
+        navigator.mediaDevices?.addEventListener?.("devicechange", () => { listMics().catch(() => {}); });
       } catch {
         if (!gone) setState("error");
       }
@@ -71,6 +95,19 @@ export function VideoCall({ url, donor, you }: { url: string; donor: string; you
       if (c) c.leave().catch(() => {}).finally(() => c.destroy().catch(() => {}));
     };
   }, [url, you, classic]);
+
+  // No sound from the microphone for 10 seconds while unmuted: say so, with what to try.
+  useEffect(() => {
+    if (state !== "live" || muted) { setQuiet(false); return; }
+    const t = setInterval(() => setQuiet(Date.now() - heard.current > 10_000), 1000);
+    return () => clearInterval(t);
+  }, [state, muted]);
+
+  const pickMic = (id: string) => {
+    setMic(id);
+    heard.current = Date.now();
+    call.current?.setInputDevicesAsync({ audioDeviceId: id }).catch(() => {});
+  };
 
   if (classic) {
     return (
@@ -112,8 +149,24 @@ export function VideoCall({ url, donor, you }: { url: string; donor: string; you
           Tap to hear {donor.split(" ")[0]}
         </button>
       )}
+      {donorHere && (
+        <div className="vname"><b>{donor}</b>{role && <span>{role}</span>}</div>
+      )}
+      {state === "live" && quiet && (
+        <div className="vquiet" role="alert">
+          <b>We aren&apos;t picking up your voice.</b> Check that the right microphone is selected below, that your computer&apos;s microphone isn&apos;t muted, and that no other app (Zoom, Teams) is using it. Headphones help the donor hear you clearly.
+        </div>
+      )}
       {state === "live" && (
         <div className="vctl">
+          <span className={"vmeter" + (muted ? " off" : "")} title={muted ? "Your microphone is muted" : "Your microphone level"} aria-hidden="true">
+            {[0.02, 0.06, 0.12, 0.2, 0.3].map((th) => <i key={th} className={!muted && level > th ? "on" : ""} />)}
+          </span>
+          {mics.length > 1 && (
+            <select className="vmic" value={mic} onChange={(e) => pickMic(e.target.value)} aria-label="Microphone">
+              {mics.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+            </select>
+          )}
           <button type="button" className={"btn sm" + (muted ? "" : " ghost")} aria-pressed={muted} onClick={() => call.current?.setLocalAudio(muted)}>
             {muted ? "Unmute" : "Mute"}
           </button>

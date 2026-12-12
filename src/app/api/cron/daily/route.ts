@@ -6,6 +6,7 @@ import { refreshJobs } from "@/lib/jobs";
 import { pausedFeatures } from "@/lib/settings";
 import { sendWeeklyDigests } from "@/lib/digest";
 import { refreshTrainings } from "@/lib/trainings";
+import { sweepOpenVideos } from "@/lib/tavus";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -24,9 +25,10 @@ export async function GET(req: Request) {
   // A paused jobs board is left exactly as it was (no refresh, no pruning).
   const jobsPaused = (await pausedFeatures()).includes("JOBS");
   const [wire, jobs] = await Promise.all([refreshWire(), jobsPaused ? Promise.resolve("paused") : refreshJobs().catch((e) => ({ error: String(e) }))]);
-  const [digest, trainings] = await Promise.all([
+  const [digest, trainings, videosClosed] = await Promise.all([
     sendWeeklyDigests().catch((e) => `error: ${String(e)}`),
     refreshTrainings().catch((e) => ({ error: String(e) })),
+    sweepOpenVideos().catch(() => 0),
   ]);
-  return Response.json({ ok: true, ...wire, jobs, digest, trainings });
+  return Response.json({ ok: true, ...wire, jobs, digest, trainings, videosClosed });
 }

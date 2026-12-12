@@ -38,7 +38,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
         </div>
         {live && (
           <section className="vroom" aria-label={`Video meeting with ${p.name}`}>
-            <VideoCall url={sim.videoUrl!} donor={p.name} you={s.user.name || "You"} />
+            <VideoCall url={sim.videoUrl!} donor={p.name} role={p.occupation} you={s.user.name || "You"} />
             <div className="vbar">
               {sim.videoStart && <VideoTimer start={sim.videoStart.toISOString()} minutes={VIDEO_CALL_MINUTES} />}
               <form action={endSim}>

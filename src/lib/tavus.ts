@@ -74,6 +74,16 @@ async function call(path: string, body?: unknown): Promise<Response> {
   });
 }
 
+/** How a real person sounds on a video call, added to every video donor. */
+const VIDEO_REALISM = `You are on a live video call, so talk the way people actually talk:
+- Keep most replies short, about one to three spoken sentences. Answer what was asked, then stop.
+- React before you answer when it fits ("That's a fair question." "Hm, I hadn't thought about it that way."), and use small natural words like "well" or "honestly" now and then, not in every reply.
+- Refer back to specific things the professional said earlier, by their words.
+- Ask them a question of your own sometimes, the way a curious donor would (about the program, the students, what the money really does).
+- Have opinions and a memory of your own experiences with the organization; mention a concrete detail from your background when it's relevant.
+- If you didn't catch what they said, or it was cut off, say so briefly ("Sorry, you cut out there, what was that?") instead of guessing.
+- Never read out lists, never summarize the meeting, never sound like a customer-service agent.`;
+
 /** Starts a video conversation with the donor. Returns the room URL to embed. */
 export async function startVideo(simId: string, p: Persona, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
   try {
@@ -81,7 +91,7 @@ export async function startVideo(simId: string, p: Persona, appUrl: string): Pro
       replica_id: pickReplica(p),
       ...(process.env.TAVUS_PERSONA_ID ? { persona_id: process.env.TAVUS_PERSONA_ID } : {}),
       conversation_name: `Practice meeting with ${p.name}`,
-      conversational_context: `${donorSystemPrompt(p)}\n\nThis video meeting lasts at most ${VIDEO_CALL_MINUTES} minutes, so let it move at a realistic pace.`,
+      conversational_context: `${donorSystemPrompt(p)}\n\n${VIDEO_REALISM}\n\nThis video meeting lasts at most ${VIDEO_CALL_MINUTES} minutes, so let it move at a realistic pace.`,
       custom_greeting: greeting(p),
       // Tavus only calls back to public addresses; locally the transcript is fetched after the call instead.
       ...(/^https:\/\/(?!localhost|127\.)/.test(appUrl) ? { callback_url: `${appUrl}/api/tavus?sim=${simId}&token=${videoToken(simId)}` } : {}),
@@ -129,4 +139,19 @@ export function toLines(t: { role?: string; content?: string }[]): Line[] {
   return t
     .filter((x) => (x.role === "user" || x.role === "assistant") && x.content?.trim())
     .map((x) => ({ role: x.role === "user" ? "you" : "donor", text: x.content!.trim().slice(0, 1500) }));
+}
+
+/**
+ * Ends video calls that were left open (tab closed without "End meeting"), so they stop
+ * using minutes. A call past its time limit plus a margin is ended and marked as ended.
+ */
+export async function sweepOpenVideos(where: { userId?: string } = {}): Promise<number> {
+  const { db } = await import("@/lib/db");
+  const cutoff = new Date(Date.now() - (VIDEO_CALL_MINUTES + 3) * 60_000);
+  const open = await db.simSession.findMany({ where: { ...where, videoId: { not: null }, videoEnd: null, videoStart: { lt: cutoff } }, select: { id: true, videoId: true }, take: 50 });
+  for (const s of open) {
+    await endVideo(s.videoId!);
+    await db.simSession.update({ where: { id: s.id }, data: { videoEnd: new Date() } });
+  }
+  return open.length;
 }

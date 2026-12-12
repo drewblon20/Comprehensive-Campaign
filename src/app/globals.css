@@ -1015,7 +1015,18 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .vstage .vdonor { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vstage .vself { position: absolute; right: 14px; bottom: 64px; width: 22%; max-width: 240px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 2px solid rgba(255,255,255,.7); transform: scaleX(-1); background: #1d2a44; }
 .vstage .vwait { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center; color: #fff; font-size: 18px; padding: 16px; }
-.vstage .vctl { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; }
+.vstage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, rgba(5,10,22,.75)); pointer-events: none; }
+.vstage .vctl { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; align-items: center; gap: 8px; z-index: 2; flex-wrap: wrap; padding: 0 12px; }
+.vstage .vname { position: absolute; left: 16px; top: 14px; z-index: 2; background: rgba(5,10,22,.62); color: #fff; padding: 6px 12px; border-radius: 8px; display: flex; flex-direction: column; line-height: 1.25; font-size: 15px; backdrop-filter: blur(4px); }
+.vstage .vname span { font-size: 12.5px; opacity: .8; }
+.vstage .vmeter { display: inline-flex; align-items: flex-end; gap: 3px; height: 30px; padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,.9); }
+.vstage .vmeter i { width: 4px; background: #c9d1de; border-radius: 2px; }
+.vstage .vmeter i:nth-child(1) { height: 6px; } .vstage .vmeter i:nth-child(2) { height: 9px; } .vstage .vmeter i:nth-child(3) { height: 12px; } .vstage .vmeter i:nth-child(4) { height: 15px; } .vstage .vmeter i:nth-child(5) { height: 18px; }
+.vstage .vmeter i.on { background: #2f8f5b; }
+.vstage .vmeter.off { opacity: .55; }
+.vstage .vmic { max-width: 220px; height: 34px; border-radius: 8px; border: 0; background: rgba(255,255,255,.9); padding: 0 8px; font-size: 13px; }
+.vstage .vquiet { position: absolute; left: 50%; top: 76px; transform: translateX(-50%); z-index: 3; width: min(560px, calc(100% - 32px)); background: #fff7e0; color: #3a2a00; border-left: 4px solid var(--gold); padding: 10px 14px; border-radius: 8px; font-size: 14px; line-height: 1.4; }
+.vstage .vself { z-index: 2; }
 .vstage .vctl .btn.ghost { background: rgba(255,255,255,.9); }
 .vstage .vtap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .vstage.classic iframe { width: 100%; height: 100%; border: 0; }

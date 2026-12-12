@@ -10,7 +10,7 @@ import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, PERSONALITIES, PRESET
 import type { FormState } from "./actions";
 import { personaFromProspect } from "@/lib/moves";
 import { seesAllProspects } from "@/lib/permissions";
-import { endVideo, deleteVideo, fetchTranscript, startVideo, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
+import { endVideo, deleteVideo, fetchTranscript, startVideo, sweepOpenVideos, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 import { AGE_BANDS, randomPersona, type Locks } from "@/lib/random-donor";
 
 const MAX_TURNS = 40;
@@ -38,6 +38,7 @@ const PersonaSchema = z.object({
 
 /** Starts the Tavus video donor for a meeting. Returns why it couldn't, if it couldn't. */
 async function launchVideo(sim: { id: string; orgId: string; persona: unknown }): Promise<"limit" | "error" | null> {
+  await sweepOpenVideos().catch(() => 0);
   if ((await videoMinutesUsed(sim.orgId)) >= VIDEO_ORG_MINUTES) return "limit";
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
   const r = await startVideo(sim.id, sim.persona as Persona, base);
