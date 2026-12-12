@@ -9,12 +9,15 @@ const UA = "TheComprehensiveCampaign/1.0 (+https://comprehensive-campaign.vercel
 export const DEFAULT_SOURCES: { name: string; url: string }[] = [
   { name: "Candid Learning", url: "https://learning.candid.org/training/" },
   { name: "CASE", url: "https://www.case.org/conferences-training" },
-  { name: "AFP Global", url: "https://afpglobal.org/events" },
+  { name: "AFP Global webinars", url: "https://afpglobal.org/professional-development/webinars" },
   { name: "Apra", url: "https://www.aprahome.org/events" },
   { name: "Charitable Gift Planners", url: "https://charitablegiftplanners.org/events" },
   { name: "ADRP", url: "https://www.adrp.net/events" },
   { name: "Chronicle of Philanthropy", url: "https://www.philanthropy.com/events" },
-  { name: "Bloomerang", url: "https://bloomerang.co/webinars/" },
+  { name: "Bloomerang", url: "https://bloomerang.com/webinars/" },
+  { name: "Nonprofit Learning Lab", url: "https://nonprofitlearninglab.org/webinars" },
+  { name: "Bonterra", url: "https://www.bonterratech.com/events-webinars" },
+  { name: "Donorbox webinars", url: "https://donorbox.org/webinars" },
 ];
 
 async function get(url: string): Promise<string> {
@@ -61,9 +64,15 @@ export async function readSource(src: { name: string; url: string }): Promise<Fo
   return found;
 }
 
+/** Adds default sources the admin hasn't been offered yet. One they remove isn't added back. */
 export async function ensureDefaultSources() {
-  if ((await db.trainingSource.count()) > 0) return;
-  await db.trainingSource.createMany({ data: DEFAULT_SOURCES, skipDuplicates: true });
+  const row = await db.setting.findUnique({ where: { key: "trainingSourcesOffered" } });
+  const offered = new Set((row?.value ?? "").split("\n").filter(Boolean));
+  const fresh = DEFAULT_SOURCES.filter((d) => !offered.has(d.url));
+  if (!fresh.length) return;
+  await db.trainingSource.createMany({ data: fresh, skipDuplicates: true });
+  const value = [...offered, ...fresh.map((d) => d.url)].join("\n");
+  await db.setting.upsert({ where: { key: "trainingSourcesOffered" }, create: { key: "trainingSourcesOffered", value }, update: { value } });
 }
 
 /** Checks every active source and files new trainings as pending. Run daily and on demand. */
