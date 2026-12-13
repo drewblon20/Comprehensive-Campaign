@@ -7,30 +7,28 @@ import { donorCard, donorEventAfterCard, donorEventSoonCard, liveSessionCard, ty
 
 const MAX_PER_RUN = 500;
 const DAY = 86_400_000;
-/** Donor events get a heads-up this many days ahead, and a "did they come?" the day after. */
-const EVENT_LEAD_DAYS = 2;
-
 /**
- * The morning donor email. Sent once a day (guarded by a Setting row), only to
- * people who kept donor reminders on and have something to act on today:
- *  - follow-ups due today, each with the facts needed to act (what, why,
- *    stage, last contact and note, interests, upcoming invitations);
- *  - donor events in two days where they invited someone;
- *  - donor events yesterday with guests still marked "invited".
- * Overdue items are mentioned as a count only, so it never nags daily.
+ * The Monday donor email: the week ahead in one place. Sent once a week
+ * (guarded by a Setting row), only to people who kept donor reminders on and
+ * have something to act on:
+ *  - overdue follow-ups and those due this week, each with the facts needed to
+ *    act (what, why, stage, last contact and note, interests, invitations);
+ *  - donor events this week where they invited someone;
+ *  - last week's donor events with guests still marked "invited".
  */
 export async function sendFollowUpReminders(now = new Date()): Promise<string> {
   if (!emailEnabled()) return "email off";
+  if (now.getUTCDay() !== 1) return "not Monday";
   const today = todayUTC(now);
   const key = `followups:${today.toISOString().slice(0, 10)}`;
   try { await db.setting.create({ data: { key, value: "started" } }); } catch { return "already sent"; }
   const base = appUrl();
+  const weekEnd = new Date(today.getTime() + 6 * DAY);
+  const lastWeek = new Date(today.getTime() - 7 * DAY);
 
-  // Donor events: soon (in EVENT_LEAD_DAYS) and yesterday, by the person who invited them (or the donor's owner).
-  const soonDay = new Date(today.getTime() + EVENT_LEAD_DAYS * DAY);
-  const yesterday = new Date(today.getTime() - DAY);
+  // Donor events this week and last week, for the person who invited the guest (or the donor's owner).
   const invites = await db.invitation.findMany({
-    where: { status: "INVITED", opportunity: { date: { in: [soonDay, yesterday] }, kind: { not: "GIFT" } } },
+    where: { status: "INVITED", opportunity: { date: { gte: lastWeek, lte: weekEnd }, kind: { not: "GIFT" } } },
     take: 5000,
     select: { userId: true, prospect: { select: { id: true, name: true, ownerId: true } }, opportunity: { select: { id: true, title: true, date: true, location: true } } },
   });
@@ -41,20 +39,20 @@ export async function sendFollowUpReminders(now = new Date()): Promise<string> {
     if (!to || !o?.date) continue;
     const mine = events.get(to) ?? { soon: new Map(), after: new Map() };
     events.set(to, mine);
-    const bucket = o.date.getTime() === soonDay.getTime() ? mine.soon : mine.after;
+    const bucket = o.date >= today ? mine.soon : mine.after;
     const e: DonorEvent = bucket.get(o.id) ?? { id: o.id, title: o.title, date: o.date, location: o.location, guests: [] };
     if (!e.guests.some((g) => g.id === i.prospect.id)) e.guests.push({ id: i.prospect.id, name: i.prospect.name });
     bucket.set(o.id, e);
   }
 
-  const owners = await db.prospect.groupBy({ by: ["ownerId"], where: { followUpOn: today, ownerId: { not: null } } });
+  const owners = await db.prospect.groupBy({ by: ["ownerId"], where: { followUpOn: { lte: weekEnd }, ownerId: { not: null }, stage: { not: "CLOSED" } } });
   const ids = [...new Set([...owners.map((o) => o.ownerId!), ...events.keys()])].slice(0, MAX_PER_RUN);
   const users = await db.user.findMany({
     where: { id: { in: ids }, notifyFollowUp: true },
     select: {
       id: true, email: true, name: true,
       prospects: {
-        where: { followUpOn: { lte: today } },
+        where: { followUpOn: { lte: weekEnd } },
         orderBy: { followUpOn: "asc" },
         select: {
           id: true, name: true, stage: true, ask: true, lastContact: true, followUpOn: true, followUpNote: true, interests: true,
@@ -68,38 +66,42 @@ export async function sendFollowUpReminders(now = new Date()): Promise<string> {
   let sent = 0;
   for (const u of users) {
     const todos = u.prospects.map((p) => ({ p, t: todoFor({ ...p, ask: Number(p.ask) }, today) }));
-    const due = todos.filter((x) => x.t.when === "today");
-    const overdue = todos.filter((x) => x.t.when === "overdue").length;
+    const overdue = todos.filter((x) => x.t.when === "overdue");
+    const week = todos.filter((x) => x.t.when === "today" || x.t.when === "week");
     const ev = events.get(u.id);
-    const soon = [...(ev?.soon.values() ?? [])];
+    const soon = [...(ev?.soon.values() ?? [])].sort((a, b) => a.date.getTime() - b.date.getTime());
     const after = [...(ev?.after.values() ?? [])];
-    if (!due.length && !soon.length && !after.length) continue;
+    if (!overdue.length && !week.length && !soon.length && !after.length) continue;
 
+    const card = ({ p, t }: (typeof todos)[number]) => donorCard(t, { lastReport: p.reports[0], interests: p.interests, upcoming: p.invitations.map((i) => ({ title: i.title, date: i.opportunity?.date ?? null })) }, today, base);
     const cards: EmailCard[] = [
-      ...due.slice(0, 8).map(({ p, t }) => donorCard(t, { lastReport: p.reports[0], interests: p.interests, upcoming: p.invitations.map((i) => ({ title: i.title, date: i.opportunity?.date ?? null })) }, today, base)),
+      ...overdue.slice(0, 4).map(card),
+      ...week.slice(0, 8).map(card),
       ...soon.map((e) => donorEventSoonCard(e, base)),
       ...after.map((e) => donorEventAfterCard(e, base)),
     ];
+    const n = (k: number, one: string, many: string) => (k === 1 ? one : `${k} ${many}`);
     const parts = [
-      due.length ? (due.length === 1 ? "one follow-up is due today" : `${due.length} follow-ups are due today`) : "",
-      soon.length ? (soon.length === 1 ? "a donor event is coming up" : `${soon.length} donor events are coming up`) : "",
-      after.length ? "an event needs its attendance logged" : "",
+      week.length ? `${n(week.length, "one follow-up is", "follow-ups are")} due this week` : "",
+      overdue.length ? `${n(overdue.length, "one is", "are")} overdue` : "",
+      soon.length ? `${n(soon.length, "a donor event is", "donor events are")} coming up` : "",
+      after.length ? `last week's ${after.length === 1 ? "event needs" : "events need"} attendance logged` : "",
     ].filter(Boolean);
-    const intro = `Good morning, ${u.name.split(" ")[0]}. ${parts.join(", ").replace(/, ([^,]*)$/, " and $1").replace(/^./, (c) => c.toUpperCase())}.`;
-    const subject = due.length === 1 && !soon.length && !after.length ? `Follow up today: ${due[0].p.name}`
-      : due.length ? `${due.length} donor follow-up${due.length === 1 ? "" : "s"} today${soon.length || after.length ? ", plus events" : ""}`
-      : soon.length ? `Coming up: ${soon[0].title}` : `Did they come? ${after[0].title}`;
+    const intro = `Good morning, ${u.name.split(" ")[0]}. Here's your donor week: ${parts.join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
+    const total = week.length + overdue.length;
+    const subject = total ? `Your donor week: ${total} follow-up${total === 1 ? "" : "s"}${soon.length ? ` and ${n(soon.length, "an event", "events")}` : ""}`
+      : soon.length ? `This week: ${soon[0].title}` : `Did they come? ${after[0].title}`;
     const ok = await sendEmail(u.email, subject, layout({
-      heading: "Today's donor to-dos",
+      heading: "Your donor week",
       paragraphs: [intro],
       cards,
       after: [
-        ...(due.length > 8 ? [`…and ${due.length - 8} more follow-ups due today.`] : []),
-        ...(overdue ? [`You also have ${overdue} overdue ${overdue === 1 ? "follow-up" : "follow-ups"}. Snooze or reschedule any that no longer fit.`] : []),
-        "After each one, log what happened and set the next date. That becomes your next reminder.",
+        ...(overdue.length > 4 ? [`…and ${overdue.length - 4} more overdue. Snooze or reschedule any that no longer fit.`] : []),
+        ...(week.length > 8 ? [`…and ${week.length - 8} more due this week.`] : []),
+        "After each one, log what happened and set the next date. That becomes next week's list.",
       ],
       button: { label: "Open your follow-ups", url: `${base}/pipeline` },
-      footer: "You get this because donor reminders are on in your profile. Turn them off any time under Profile › Email.",
+      footer: "You get this on Mondays because donor reminders are on in your profile. Turn them off any time under Profile › Email.",
     }));
     if (ok) sent++;
   }

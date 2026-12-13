@@ -56,7 +56,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
           <div className="vh">
             <h2 id="todo">{own.length || !staff ? "Your follow-ups" : "Team follow-ups"}</h2>
             <span className="small muted">
-              {emailEnabled() ? "You also get an email the morning a follow-up is due." : "Add any follow-up to your calendar so it reminds you there too."}
+              {emailEnabled() ? "You also get a Monday email with the week’s follow-ups." : "Add any follow-up to your calendar so it reminds you there too."}
             </span>
           </div>
           {nothingDue ? (
