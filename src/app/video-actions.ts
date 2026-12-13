@@ -74,3 +74,16 @@ export async function markWatched(fd: FormData) {
   revalidatePath("/learn/videos");
   revalidatePath(`/learn/videos/${v.id}`);
 }
+
+/** CC admins attach the video file (or a YouTube, Vimeo or Loom link) to a CC Academy entry; that also publishes it. */
+export async function setAcademyVideo(id: string, url: string): Promise<{ error?: string }> {
+  const s = await requireSession();
+  if (!s.user.superAdmin) return { error: "Only CC admins can do this." };
+  const u = url.trim();
+  if (!embedUrl(u) && !isUploadedVideo(u)) return { error: "Use an uploaded file or a YouTube, Vimeo or Loom link." };
+  const v = await db.videoTraining.findFirst({ where: { id, academyNo: { not: null }, org: { isPlatform: true } }, select: { id: true } });
+  if (!v) return { error: "That academy video wasn't found." };
+  await db.videoTraining.update({ where: { id: v.id }, data: { url: u, published: true } });
+  refresh();
+  return {};
+}

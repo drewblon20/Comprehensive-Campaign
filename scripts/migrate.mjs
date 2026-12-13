@@ -28,3 +28,6 @@ if (process.env.SEED_READINESS === "true") run("npx tsx --conditions=react-serve
 
 // Hand-checked free live trainings: new ones go to the CC admin review queue.
 run("node scripts/import-trainings.mjs");
+
+// CC Academy video series: finished videos get a hidden entry, ready for their file.
+run("node scripts/import-academy.mjs");

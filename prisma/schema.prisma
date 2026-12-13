@@ -440,6 +440,11 @@ model VideoTraining {
   presenter   String       @default("")
   published   Boolean      @default(true)
   sort        Int          @default(0)
+  /// CC Academy video number (1-105) for the platform's own series
+  academyNo   Int?         @unique
+  /// Closed captions and chapter markers (WebVTT files served by the app)
+  captions    String       @default("")
+  chapters    String       @default("")
   createdAt   DateTime     @default(now())
   org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
   views       VideoView[]

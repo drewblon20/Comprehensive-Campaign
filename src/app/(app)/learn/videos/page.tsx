@@ -21,7 +21,8 @@ export default async function Videos({ searchParams }: { searchParams: Promise<{
   const seen = new Set(watched.map((w) => w.videoId));
   const mark = <T extends { id: string }>(v: T) => ({ ...v, watched: seen.has(v.id) });
   const inCat = <T extends { category: string }>(v: T) => !cat || v.category === cat;
-  const cats = VIDEO_CATEGORIES.filter((c) => [...cc, ...ours].some((v) => v.category === c));
+  const present = new Set([...cc, ...ours].map((v) => v.category));
+  const cats = [...[...present].filter((c) => c.startsWith("Module ")).sort(), ...VIDEO_CATEGORIES.filter((c) => present.has(c))];
   const total = cc.length + ours.filter((v) => v.published).length;
   return (
     <main className="band">
