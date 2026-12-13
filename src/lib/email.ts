@@ -10,9 +10,22 @@ export const emailEnabled = () => Boolean(process.env.RESEND_API_KEY && process.
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-/** A simple branded email: a heading, paragraphs, one button. */
-export function layout(o: { heading: string; paragraphs: string[]; button?: { label: string; url: string }; footer?: string }) {
-  const text = [o.heading, "", ...o.paragraphs, ...(o.button ? ["", `${o.button.label}: ${o.button.url}`] : []), "", o.footer ?? "The Comprehensive Campaign"].join("\n");
+/** A boxed block in an email: a title, label/value rows and an optional link. */
+export type EmailCard = { title: string; rows: [string, string][]; link?: { label: string; url: string } };
+
+const cardHtml = (c: EmailCard) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #dfe4ee;border-radius:8px;margin:0 0 14px">
+<tr><td style="padding:14px 16px 4px;font-size:16px;font-weight:700;color:#0f1d38">${esc(c.title)}</td></tr>
+${c.rows.map(([k, v]) => `<tr><td style="padding:4px 16px;font-size:14px;line-height:1.5"><span style="color:#5a6780;font-weight:600">${esc(k)}:</span> ${esc(v)}</td></tr>`).join("")}
+${c.link ? `<tr><td style="padding:6px 16px 14px;font-size:14px"><a href="${esc(c.link.url)}" style="color:#0f1d38;font-weight:600">${esc(c.link.label)} &rarr;</a></td></tr>` : `<tr><td style="padding:0 0 10px"></td></tr>`}
+</table>`;
+
+const cardText = (c: EmailCard) => [c.title, ...c.rows.map(([k, v]) => `  ${k}: ${v}`), ...(c.link ? [`  ${c.link.label}: ${c.link.url}`] : [])].join("\n");
+
+/** A simple branded email: a heading, paragraphs, optional cards, one button. */
+export function layout(o: { heading: string; paragraphs: string[]; cards?: EmailCard[]; after?: string[]; button?: { label: string; url: string }; footer?: string }) {
+  const cards = o.cards ?? [];
+  const after = o.after ?? [];
+  const text = [o.heading, "", ...o.paragraphs, ...cards.flatMap((c) => ["", cardText(c)]), ...(after.length ? ["", ...after] : []), ...(o.button ? ["", `${o.button.label}: ${o.button.url}`] : []), "", o.footer ?? "The Comprehensive Campaign"].join("\n");
   const html = `<!doctype html><html><body style="margin:0;background:#eef1f6;font-family:Inter,Helvetica,Arial,sans-serif;color:#18223a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:10px;overflow:hidden">
@@ -20,6 +33,8 @@ export function layout(o: { heading: string; paragraphs: string[]; button?: { la
 <tr><td style="padding:28px">
 <h1 style="font-size:22px;margin:0 0 14px;color:#0f1d38">${esc(o.heading)}</h1>
 ${o.paragraphs.map((p) => `<p style="font-size:15px;line-height:1.55;margin:0 0 12px">${esc(p)}</p>`).join("")}
+${cards.map(cardHtml).join("")}
+${after.map((p) => `<p style="font-size:15px;line-height:1.55;margin:0 0 12px">${esc(p)}</p>`).join("")}
 ${o.button ? `<p style="margin:22px 0 6px"><a href="${esc(o.button.url)}" style="background:#0f1d38;color:#fff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:600;display:inline-block">${esc(o.button.label)}</a></p>` : ""}
 </td></tr>
 <tr><td style="padding:16px 28px;background:#f6f8fb;font-size:12px;color:#5a6780">${esc(o.footer ?? "The Comprehensive Campaign")}</td></tr>

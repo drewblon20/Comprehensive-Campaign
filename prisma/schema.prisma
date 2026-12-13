@@ -171,6 +171,8 @@ model User {
   emailDigest     Boolean             @default(true)
   /// Email the morning a donor follow-up is due
   notifyFollowUp  Boolean             @default(true)
+  /// Live-event confirmations and day-before reminders
+  notifyEvents    Boolean             @default(true)
   /// Email me when: something is assigned to me, someone mentions me, someone requests a conversation
   notifyAssign    Boolean             @default(true)
   notifyMention   Boolean             @default(true)

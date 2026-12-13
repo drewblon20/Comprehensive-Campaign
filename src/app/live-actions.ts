@@ -5,6 +5,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth";
 import { findVisibleEvent } from "@/lib/live-access";
+import { sendRegistrationConfirmation } from "@/lib/reminders";
 import type { FormState } from "./actions";
 
 const refresh = (id: string) => {
@@ -20,7 +21,11 @@ export async function register(fd: FormData) {
     await db.eventRegistration.deleteMany({ where: { eventId: ev.id, userId: s.user.id } });
   } else {
     if (ev.capacity && (await db.eventRegistration.count({ where: { eventId: ev.id } })) >= ev.capacity) return;
-    await db.eventRegistration.upsert({ where: { eventId_userId: { eventId: ev.id, userId: s.user.id } }, create: { eventId: ev.id, userId: s.user.id, orgId: s.org.id }, update: {} });
+    const had = await db.eventRegistration.findUnique({ where: { eventId_userId: { eventId: ev.id, userId: s.user.id } } });
+    if (!had) {
+      await db.eventRegistration.create({ data: { eventId: ev.id, userId: s.user.id, orgId: s.org.id } });
+      await sendRegistrationConfirmation(s.user.id, ev.id);
+    }
   }
   refresh(ev.id);
 }

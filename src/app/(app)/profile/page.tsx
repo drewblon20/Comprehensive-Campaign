@@ -89,7 +89,8 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
           <form action={setDigest} className="tools">
             <div className="checks">
               <label className="check"><input type="checkbox" name="digest" defaultChecked={m.user.emailDigest} /> <span>&ldquo;Your week&rdquo; every Monday: my next moves, assigned learning and upcoming live sessions</span></label>
-              <label className="check"><input type="checkbox" name="notifyFollowUp" defaultChecked={m.user.notifyFollowUp} /> <span>The morning a donor follow-up is due</span></label>
+              <label className="check"><input type="checkbox" name="notifyFollowUp" defaultChecked={m.user.notifyFollowUp} /> <span>Donor reminders: the morning a follow-up is due (with the donor&rsquo;s key facts), before donor events you invited people to, and the day after to log who came</span></label>
+              <label className="check"><input type="checkbox" name="notifyEvents" defaultChecked={m.user.notifyEvents} /> <span>Live sessions: a confirmation when I register and a reminder the day before</span></label>
               <label className="check"><input type="checkbox" name="notifyAssign" defaultChecked={m.user.notifyAssign} /> <span>When someone assigns me learning or a prospect</span></label>
               <label className="check"><input type="checkbox" name="notifyMention" defaultChecked={m.user.notifyMention} /> <span>When someone replies to or mentions me in a discussion</span></label>
               <label className="check"><input type="checkbox" name="notifyMeeting" defaultChecked={m.user.notifyMeeting} /> <span>When someone requests a conversation with me</span></label>
