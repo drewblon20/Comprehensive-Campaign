@@ -58,7 +58,7 @@ export default async function Meet({ searchParams }: { searchParams: Promise<Fil
           </div>
           <Link href="/profile" className="btn ghost">Offer your expertise</Link>
         </div>
-        <LiveTabs on="meet" />
+        <LiveTabs on="meet" hidden={s.org.features.includes("ESSENTIALS")} />
         {sent && <p className="banner ok" role="status">Request sent. You&rsquo;ll see it here when they answer.</p>}
 
         {incoming.length > 0 && (

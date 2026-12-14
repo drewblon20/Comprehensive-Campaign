@@ -31,3 +31,6 @@ run("node scripts/import-trainings.mjs");
 
 // CC Academy video series: finished videos get a hidden entry, ready for their file.
 run("node scripts/import-academy.mjs");
+
+// Sample team courses for the Texas Tech demo organization (added once, never overwritten).
+run("node scripts/import-demo-courses.mjs");

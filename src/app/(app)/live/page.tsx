@@ -49,7 +49,7 @@ export default async function Live() {
           </div>
           {s.user.superAdmin && <div className="tools"><Link href="/admin/trainings" className="btn ghost">Review free trainings</Link><Link href="/live/new" className="btn">Schedule an event</Link></div>}
         </div>
-        <LiveTabs on="live" />
+        <LiveTabs on="live" hidden={s.org.features.includes("ESSENTIALS")} />
         <Calendar items={items} />
         {featured && (
           <div style={{ marginBottom: 24 }}>

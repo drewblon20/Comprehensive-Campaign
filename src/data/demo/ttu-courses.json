@@ -1,0 +1,477 @@
+{
+  "courses": [
+    {
+      "title": "Telling the Texas Tech story to donors",
+      "description": "Five lessons for staff, board members and volunteers: where Texas Tech came from, who does what in Texas Tech giving, the ON&ON campaign in plain words, your own story, and turning a priority into a person.",
+      "lessons": [
+        {
+          "title": "Where Texas Tech came from",
+          "minutes": 7,
+          "body": "Every good donor conversation about Texas Tech eventually comes back to the same idea: this university exists because West Texas asked for it. Knowing the outline of that history lets you tell it in a minute, in your own words, without reading from a brochure.\n\nThe short version is this. In 1923 the Texas Legislature created a new college in West Texas, to be named Texas Technological College, and the governor signed the bill that February. The college opened its doors in Lubbock in 1925 with a first class of a little over nine hundred students, men and women together. In 1969 the Legislature renamed it Texas Tech University. Its history pages tell the full story, and they are worth twenty minutes of your time before your first visit.\n\nWhy does this matter to a donor? Because it answers a question many of them carry without saying it: does my gift make a difference here, or is this a big institution that will be fine without me? The founding story says that Texas Tech was built by people who believed a region far from the state's older universities deserved one of its own. Donors today are continuing something that started with a region deciding not to wait.\n\nYou do not need to recite dates. What helps is a sentence you are comfortable saying, such as: \"Texas Tech started because West Texas wanted its kids to have a great university close to home, and every generation since has added to what the first one built.\" Then stop and ask about them: \"When did Texas Tech first become part of your life?\"\n\nBe careful with numbers you are not sure of. Enrollment, rankings and research figures change every year, and the university publishes current ones. If a donor asks, say you will send the latest figures, and then do it. That follow-up is a small promise kept, and it builds more trust than a confident guess.",
+          "takeaways": [
+            "Texas Tech was created in 1923, opened in Lubbock in 1925 and became Texas Tech University in 1969.",
+            "The founding story is about a region choosing to build its own university; donors continue that work.",
+            "Have one sentence of history you can say naturally, then turn the conversation to the donor.",
+            "Do not guess at current figures; offer to send the latest ones and follow through."
+          ],
+          "questions": [
+            {
+              "q": "A donor asks how many students Texas Tech enrolls this year and you are not sure. What should you do?",
+              "choices": [
+                "Give your best estimate so the conversation keeps moving",
+                "Say you will send the current figure, then do it promptly",
+                "Change the subject to the campaign priorities instead",
+                "Quote the enrollment number from the founding year"
+              ],
+              "answer": 1,
+              "why": "Current figures change every year. Offering to send the official number, and following through, builds trust; a wrong guess undermines it."
+            },
+            {
+              "q": "What is the main point of telling Texas Tech's founding story to a donor?",
+              "choices": [
+                "To show the donor how old the university really is",
+                "To prove Texas Tech is larger than other universities",
+                "To show that gifts continue what the region started",
+                "To explain why tuition and fees have risen over time"
+              ],
+              "answer": 2,
+              "why": "The founding story connects a donor's gift to a long line of people who built the university for West Texas."
+            }
+          ]
+        },
+        {
+          "title": "Who does what in Texas Tech giving",
+          "minutes": 8,
+          "body": "Texas Tech giving can look complicated from the outside, and donors sometimes ask about it directly: \"If I write a check, where does it actually go?\" You do not need an organization chart, but you should understand the main pieces well enough to explain them simply and to know when to hand the question to staff.\n\nTexas Tech University is part of the Texas Tech University System, which is governed by a Board of Regents. The System includes several separate universities. One of them, the Texas Tech University Health Sciences Center, shares the Texas Tech name and much of its history but is legally its own institution, not a college of Texas Tech University, and it has been accredited separately since 2004. This matters for donors: a gift to a medical, nursing or pharmacy program is usually a gift to the Health Sciences Center, not to the university.\n\nFundraising is shared between levels. The System has an Office of Institutional Advancement that handles fundraising, donor cultivation, recognition and stewardship across its institutions. At the university, Texas Tech Advancement oversees fundraising for the university and its colleges, and each college typically has development staff who know its priorities. The Texas Tech Foundation is a separately incorporated nonprofit that accepts and manages gifts for the benefit of the System and its institutions. Athletics giving runs largely through the Red Raider Club.\n\nWhat should you say to a donor? Usually something like: \"Your gift goes exactly where you designate it, whether that's a scholarship in your college, the library or athletics, and our team makes sure it is recorded and used that way.\" If they want detail about how a specific fund is held or invested, that is a question for the gift officer or the foundation, not for you.\n\nYour most useful habit is to tell staff before you talk to anyone about a gift. Many Texas Tech donors are connected to more than one college, to athletics and sometimes to the Health Sciences Center. A quick check prevents two people asking the same person for two different things in the same month.",
+          "takeaways": [
+            "Texas Tech University is one institution within the Texas Tech University System.",
+            "The Health Sciences Center is a separate institution, so health-related gifts usually go there.",
+            "System advancement, Texas Tech Advancement, college development staff, the Texas Tech Foundation and the Red Raider Club each have a role.",
+            "Check with staff before any gift conversation so the donor is not asked twice."
+          ],
+          "questions": [
+            {
+              "q": "A donor wants to support nursing education and assumes it is part of Texas Tech University. What is most accurate?",
+              "choices": [
+                "Nursing is a department inside the College of Arts & Sciences",
+                "Health programs usually belong to the separate Health Sciences Center",
+                "All health gifts go to the Red Raider Club first for approval",
+                "Only the Board of Regents can accept a gift for nursing"
+              ],
+              "answer": 1,
+              "why": "The Health Sciences Center is legally a separate institution within the System, so its programs are usually supported through it."
+            },
+            {
+              "q": "A donor asks exactly how the foundation invests endowed funds. What is the best response?",
+              "choices": [
+                "Explain the investment strategy as best you can remember it",
+                "Tell them the details are confidential and cannot be shared",
+                "Connect them with the gift officer or foundation for the answer",
+                "Suggest they wait until the gift is made to ask about it"
+              ],
+              "answer": 2,
+              "why": "Investment and fund-management details belong with the gift officer or the foundation, who can answer accurately."
+            }
+          ]
+        },
+        {
+          "title": "ON&ON in plain words",
+          "minutes": 8,
+          "body": "Texas Tech is in the middle of a comprehensive campaign called ON&ON: The Campaign for Texas Tech University. It was publicly launched in October 2024 and runs through August 2028. The university announced in May 2026 that the campaign had passed $1 billion. Before you quote any total, check the campaign website or ask staff for the current figure, because it changes all the time.\n\nA campaign is not a separate pot of money. It is a way of organizing the university's fundraising around a few big goals for a set period, so that donors can see how their gift fits into something larger. ON&ON is built around four priorities:\n\nTransform Lives: scholarships and student success, so that talented students can come to Texas Tech and finish.\nFuel Academic Excellence: broadly, faculty, research and academic programs.\nElevate Campus & Community: broadly, places and programs that serve students and the wider community.\nBuild Champions: Texas Tech Athletics.\n\nYou do not need to memorize descriptions. What helps is being able to name the four in a sentence and then ask which one sounds most like the donor: \"The campaign has four parts: students, academics, the campus and community, and athletics. Which of those means the most to you?\" Most people answer quickly, and their answer tells you where the gift officer should focus.\n\nThree things to avoid. First, do not describe the campaign as an emergency or say the university needs money to survive; donors respond to ambition, not alarm. Second, do not promise that a gift will be recognized in a specific way, such as a name on a room. Naming and recognition follow university policy and are decided by staff. Third, do not let the campaign crowd out the donor. The campaign is a frame. The conversation is still about what the donor cares about and what their gift would make possible.\n\nA good closing line for this part of a visit: \"Whatever you choose, your gift counts toward ON&ON and becomes part of the biggest effort in Texas Tech's history.\"",
+          "takeaways": [
+            "ON&ON runs through August 2028; check the current total before quoting it.",
+            "The four priorities: Transform Lives, Fuel Academic Excellence, Elevate Campus & Community, Build Champions.",
+            "Name the four simply and ask which one matters most to the donor.",
+            "Lead with ambition, never alarm, and leave recognition promises to staff."
+          ],
+          "questions": [
+            {
+              "q": "Which of the following is one of the four ON&ON campaign priorities?",
+              "choices": [
+                "Build Champions",
+                "Expand Online Degrees",
+                "Renew the Medical District",
+                "Grow the Endowment Only"
+              ],
+              "answer": 0,
+              "why": "The four priorities are Transform Lives, Fuel Academic Excellence, Elevate Campus & Community and Build Champions."
+            },
+            {
+              "q": "A donor asks whether their gift would put their family name on a classroom. What should you say?",
+              "choices": [
+                "Yes, any campaign gift earns a naming opportunity",
+                "No, Texas Tech never names rooms after donors",
+                "Naming follows policy, and staff can explain what fits",
+                "Only athletics facilities can carry a donor's name"
+              ],
+              "answer": 2,
+              "why": "Naming and recognition follow university policy and are decided by staff, so you should not promise or rule anything out."
+            }
+          ]
+        },
+        {
+          "title": "Your own story first",
+          "minutes": 7,
+          "body": "When a board member or volunteer talks to a donor, the most persuasive thing they bring is not a fact about Texas Tech. It is their own reason for caring. A gift officer can explain the campaign. Only you can say, \"Here is why I give, and why I agreed to be part of this.\"\n\nBefore your first visit, write your Texas Tech story down in five or six sentences. Think about three questions. What first connected you to Texas Tech: a degree, a child or grandchild who went there, a game, a professor, a hospital stay, a business that hires its graduates? What have you seen Texas Tech do that made you proud? And why did you decide to give your own time and money?\n\nKeep it specific. \"Texas Tech is a great institution\" tells a donor nothing. \"My daughter was the first in our family to go to college, and a scholarship from a donor she never met is the reason she stayed after her first year\" is a story they will remember. If you are not an alumnus, that is fine; some of the strongest advocates are parents, Lubbock business owners and people who simply saw what Texas Tech does for the region.\n\nThen practice saying it out loud in under a minute. Read it to your spouse or a friend. You will find the sentence that matters most and the three that can go. When you use it in a conversation, tell it once, briefly, and then hand the conversation back: \"That's why it matters to me. What's your connection?\"\n\nOne more thing: if you have made a gift yourself, say so. You do not have to say how much. \"I've made my own campaign gift\" is enough, and it changes how everything else you say is heard. If you have not given yet, talk with staff about doing that first. Asking others to do something you have not done is the hardest conversation there is.",
+          "takeaways": [
+            "Your own reason for caring is more persuasive than any statistic.",
+            "Write your Texas Tech story in five or six specific sentences and practice it aloud.",
+            "Tell it once, briefly, then ask about the donor's connection.",
+            "Make your own gift first and say that you have, without naming the amount."
+          ],
+          "questions": [
+            {
+              "q": "Which opening is most likely to move a donor?",
+              "choices": [
+                "A short, specific story about why you personally give",
+                "A list of Texas Tech's most recent national rankings",
+                "A detailed summary of every campaign priority",
+                "An explanation of how the System is governed"
+              ],
+              "answer": 0,
+              "why": "Peers are persuaded by a peer's personal reason for giving; facts support the story but do not replace it."
+            },
+            {
+              "q": "You are a board member who has not yet made your own campaign gift. What is the best next step before asking others?",
+              "choices": [
+                "Ask others first and decide on your gift afterward",
+                "Tell donors you plan to give once the campaign closes",
+                "Talk with staff about making your own gift first",
+                "Avoid the topic if a donor asks whether you gave"
+              ],
+              "answer": 2,
+              "why": "Your own gift gives you credibility; it is much harder to ask others to do what you have not done."
+            }
+          ]
+        },
+        {
+          "title": "Turning a priority into a person",
+          "minutes": 8,
+          "body": "Donors rarely give to a category. They give to a person they can picture. \"Scholarships\" is a category. \"A student from a small town two hours from Lubbock who works twenty hours a week and is on track to graduate in engineering\" is a person. Your job, with staff's help, is to turn the campaign's priorities into pictures like that.\n\nStart by asking the gift officer or your college's development staff for one or two real examples they are allowed to share, for each priority you expect to discuss. Many colleges publish stories about scholarship recipients, faculty research and student programs, and the university's news site runs them regularly. Use those, and only those. Never invent a student, change details to make a story more moving, or share anything a student or family has not agreed to make public.\n\nThen connect the example to what the donor told you. If a donor mentions that they nearly left college for money reasons, the scholarship story is the one to tell. If they light up talking about a professor who changed their career, talk about faculty support under Fuel Academic Excellence. If they have had season tickets for thirty years, they already know what Build Champions means to them; ask what they would want student-athletes to have that they did not.\n\nA simple structure works: the person, the obstacle, what a gift made possible, and what happens next. \"She almost transferred home after her first year because of cost. A scholarship closed the gap. She graduates in May and has a job offer in Midland. There are hundreds more students like her waiting on the same kind of help.\"\n\nFinish by bringing it back to the donor's own power to do this: \"A gift like yours could be that for the next student.\" Then be quiet and let them respond. The silence after a good story is where donors decide how they feel.",
+          "takeaways": [
+            "Donors give to a person they can picture, not to a category.",
+            "Use only real, approved stories from staff or university publications; never invent or embellish.",
+            "Match the story to what the donor told you they care about.",
+            "Person, obstacle, what the gift made possible, what happens next; then pause."
+          ],
+          "questions": [
+            {
+              "q": "You cannot find an approved story about a scholarship student for an upcoming visit. What should you do?",
+              "choices": [
+                "Combine details from several students into one story",
+                "Ask staff for an approved example before the visit",
+                "Describe a likely student based on your own guess",
+                "Skip scholarships even if the donor cares about them"
+              ],
+              "answer": 1,
+              "why": "Only real stories that are cleared for sharing should be used; staff can provide them."
+            },
+            {
+              "q": "A donor says a professor changed their career. Which priority is the most natural one to explore?",
+              "choices": [
+                "Build Champions",
+                "Elevate Campus & Community",
+                "Fuel Academic Excellence",
+                "Transform Lives"
+              ],
+              "answer": 2,
+              "why": "Faculty and academic programs are the heart of Fuel Academic Excellence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Engaging Red Raider alumni and families",
+      "description": "Four lessons on using Texas Tech traditions as connection points, welcoming parents and first-time donors, reaching alumni who live far from Lubbock, and moving loyal fans toward a lasting gift.",
+      "lessons": [
+        {
+          "title": "Traditions as connection points",
+          "minutes": 7,
+          "body": "Texas Tech traditions are not decoration. For many alumni they are the strongest memories they have of the university, and a mention of one can open a conversation faster than any campaign brochure. You should know the main ones well enough to ask about them naturally.\n\nThe Masked Rider leads the football team onto the field at home games and is the university calls it the oldest of its active mascots; it became an official mascot in 1954. Raider Red, the costumed mascot, fires his guns after scores. Guns Up, the hand sign, is how Red Raiders greet each other and celebrate a win. The Double T has been a Texas Tech symbol since the college's early football teams wore it.\n\nSome traditions belong to quieter moments. The statue of Will Rogers on his horse Soapsuds, dedicated in 1950, is wrapped in red crepe paper by the Saddle Tramps before home football games. The Victory Bells in the Administration Building, given by Saddle Tramp seniors in 1936, are rung for special occasions. Since 1999 graduates have received the Official Texas Tech Ring from the Alumni Association, presented at a ring ceremony where the Victory Bells are rung over the rings.\n\nHow do you use this? Not by reciting it. Ask: \"What tradition do you remember most?\" or \"Do you still have your ring?\" People tell you a great deal in the answer: whether their connection is athletics or academics, whether they were involved in student organizations, whether they have brought their own children back to campus.\n\nTwo cautions. First, check the details of any tradition you plan to mention, because stories get passed around with errors, and the university's traditions pages are the place to confirm them. Second, do not assume everyone's Texas Tech is the same. A graduate student who spent five years in a lab or a transfer student who worked full time may not have been at many games. Follow their memories, not the brochure.",
+          "takeaways": [
+            "Traditions are memories; asking about one opens a conversation quickly.",
+            "Know the basics: Masked Rider, Raider Red, Guns Up, Double T, Will Rogers and Soapsuds, Victory Bells, the Official Ring.",
+            "Ask what the donor remembers rather than reciting history.",
+            "Check details on the university's traditions pages and don't assume everyone shared the same experience."
+          ],
+          "questions": [
+            {
+              "q": "Which question is most likely to start a useful conversation with an alumnus?",
+              "choices": [
+                "\"Did you know the Masked Rider became official in 1954?\"",
+                "\"What Texas Tech tradition do you remember most?\"",
+                "\"Have you read the full history of the Victory Bells?\"",
+                "\"How many home football games do you attend each year?\""
+              ],
+              "answer": 1,
+              "why": "An open question about their own memories tells you what their connection is; reciting facts does not."
+            },
+            {
+              "q": "A donor earned a graduate degree and spent most of their time in a lab. What should you keep in mind?",
+              "choices": [
+                "Their memories may center on research, not game day",
+                "They will be most interested in giving to athletics",
+                "They are unlikely to feel much connection to Texas Tech",
+                "They should be referred only to the Alumni Association"
+              ],
+              "answer": 0,
+              "why": "Not every graduate's Texas Tech revolves around game day; follow their memories, which may be about research or a mentor."
+            }
+          ]
+        },
+        {
+          "title": "Parents, families and first gifts",
+          "minutes": 8,
+          "body": "Some of the most generous people in Texas Tech's future are not alumni yet. They are parents and grandparents of current students. They have just watched someone they love move into a residence hall in Lubbock, and for four years they will care a great deal about what happens there.\n\nFamilies usually want three things from the university: to know their student is supported, to feel welcome when they visit, and to understand how they can help. Giving fits naturally into the third. Most first family gifts are modest: a contribution to their student's college, a program that helped their student, or a scholarship fund. What matters is that someone thanked them, told them what the gift did, and invited them back.\n\nTexas Tech's annual Day of Giving is one of the easiest ways to bring families and other first-time donors in. It is a short, focused period, usually in spring, when Red Raiders everywhere are encouraged to give to the fund they care about, and the university has reported record numbers of first-time donors in recent years. If you are a volunteer, sharing your own Day of Giving gift on social media or with friends who have students at Texas Tech is genuinely useful.\n\nWhen you talk with parents, start with their student, not with giving. \"What is your son studying? How is the first year going?\" If they are happy, ask what made the difference. If they are worried, listen, and pass the concern to someone who can help. A family whose problem got solved is far more likely to give later than one that was asked for money while frustrated.\n\nDo not treat a first gift as small. A $50 gift from a parent is the beginning of a relationship that, handled well, can last decades. Someone who gives every year is the person most likely to make a major gift or include Texas Tech in a will later on. Make sure every first-time donor you know of gets a personal thank-you, from you or from staff, within a few days.",
+          "takeaways": [
+            "Parents and grandparents of current students are some of Texas Tech's most important future donors.",
+            "Start with their student, not with giving; pass on any concerns to someone who can help.",
+            "Day of Giving is an easy, low-pressure way to bring in first-time donors.",
+            "Thank every first-time donor personally and quickly; a small first gift starts a long relationship."
+          ],
+          "questions": [
+            {
+              "q": "A parent tells you they are frustrated with how a housing problem was handled. What should you do first?",
+              "choices": [
+                "Ask for a gift to show the university cares",
+                "Listen and pass the concern to someone who can help",
+                "Explain that housing is not related to advancement",
+                "Suggest they wait until Day of Giving to raise it"
+              ],
+              "answer": 1,
+              "why": "Solving a family's problem builds trust; asking for money while they are frustrated does the opposite."
+            },
+            {
+              "q": "Why does a small first gift from a family matter?",
+              "choices": [
+                "It always qualifies them for a giving society",
+                "Regular givers are most likely to give more later",
+                "It is required before they can attend events",
+                "It replaces the need for any thank-you note"
+              ],
+              "answer": 1,
+              "why": "Consistent annual giving is the strongest predictor of future major and planned gifts."
+            }
+          ]
+        },
+        {
+          "title": "Alumni who live far from Lubbock",
+          "minutes": 7,
+          "body": "Many Texas Tech alumni live hundreds of miles from Lubbock: in Dallas, Houston, Austin and San Antonio, across the country and abroad. Distance does not weaken their loyalty, but it does change how you stay in touch with them. They will not run into the dean at a restaurant on a Saturday, and they may not have been on campus in years.\n\nThe good news is that distance makes personal attention stand out. An alumnus in another state who gets a call from a fellow Red Raider, or a handwritten note after a regional event, remembers it. Your job is to make Texas Tech feel close.\n\nPractical ways to do that:\n\nFind out where alumni gather near them. Staff can tell you whether Texas Tech or the Alumni Association holds events in a donor's area. If there is one, offer to meet them there.\nBring campus to them. A photo of their old building, a link to a story about their college, or a short video from a student they helped all travel well.\nInvite them back. Homecoming, a football game, a college event or a tour of something new on campus are all good reasons for a visit, and a visit is often when a donor's connection deepens. Ask staff to arrange a personal welcome if they come.\n\nAsk questions that recognize the gap: \"When were you last on campus? What would you want to see if you came back?\" Many alumni are surprised by how much has changed, and that surprise is a natural start to a conversation about what their gift could add.\n\nBe clear about your role. You can open the door, make the connection and report what you learn. The gift officer for that region or college will usually lead the formal conversation. Record what you heard, such as the city, their college, their memories and anything they mentioned about family or plans, and share it with staff the same week, while it is fresh.",
+          "takeaways": [
+            "Distance changes how you stay in touch, not how loyal alumni are.",
+            "Personal attention stands out more for alumni far from Lubbock.",
+            "Use regional events, campus news and invitations back to campus.",
+            "Open the door, then share what you learned with the right gift officer the same week."
+          ],
+          "questions": [
+            {
+              "q": "An alumnus in another state has not visited campus in fifteen years. Which question is the best opener?",
+              "choices": [
+                "\"Would you consider a gift to the campaign this year?\"",
+                "\"What would you want to see if you came back to campus?\"",
+                "\"Are you aware of the campaign's four priorities?\"",
+                "\"Do you still follow the football team closely?\""
+              ],
+              "answer": 1,
+              "why": "It acknowledges the distance, invites a memory and often leads naturally to an invitation back."
+            },
+            {
+              "q": "After a good conversation with an out-of-state alumna, what should you do?",
+              "choices": [
+                "Wait until her next visit to mention it to anyone",
+                "Make a gift request yourself while she is interested",
+                "Share what you learned with the right gift officer that week",
+                "Add her to your personal mailing list for updates"
+              ],
+              "answer": 2,
+              "why": "Fresh notes passed to the right staff member keep the relationship moving and coordinated."
+            }
+          ]
+        },
+        {
+          "title": "From loyal fan to lasting gift",
+          "minutes": 8,
+          "body": "Some of Texas Tech's most loyal supporters have been giving for decades: season tickets, Red Raider Club membership, a scholarship in their college, Day of Giving every spring. For many of them, the most meaningful gift they will ever make is one they have not thought about yet: a gift in their will or estate plan.\n\nTexas Tech recognizes donors who have documented a planned gift through the Matador Society. The university has reported that Matador Society members gave more than $80 million in planned gifts in a single recent year. Those gifts usually come from ordinary, loyal donors, not only the wealthiest. A person who has given modestly for thirty years and has no children may leave a gift larger than everything they gave during their lifetime.\n\nYou are not expected to explain trusts or tax rules. Your role is to notice the moment and open the door. Good moments include when a donor talks about how long they have been connected to Texas Tech, mentions retirement or estate planning, or says something like \"I wish I could do more.\" A simple sentence works: \"Some people who love Texas Tech as much as you do have included it in their will. Is that something you've ever thought about?\"\n\nIf they say they already have, thank them warmly and ask whether they would be willing to let the university know, so that it can welcome them to the Matador Society and make sure the gift is used as they intend. If they are interested, tell them that Texas Tech has staff who specialize in these gifts and would be glad to answer questions, with no obligation, and pass the name on. If they say no, that is fine. You have planted a seed.\n\nAvoid talking about deaths or estates in a way that feels morbid. Talk about legacy and about what will continue: \"Texas Tech has been part of your family for three generations. A gift like this is how you make sure it stays that way.\" The campaign's name, ON&ON, fits this conversation better than any other.",
+          "takeaways": [
+            "Many of Texas Tech's largest gifts come from loyal donors through their wills and estate plans.",
+            "The Matador Society recognizes donors who have documented a planned gift.",
+            "Your job is to notice the moment and open the door; specialists handle the details.",
+            "Talk about legacy and what continues, never about death."
+          ],
+          "questions": [
+            {
+              "q": "A long-time donor says, \"I wish I could do more, but I'm retired now.\" What is a good response?",
+              "choices": [
+                "Suggest they increase their annual gift anyway",
+                "Ask whether they have considered a gift in their will",
+                "Explain the tax rules for charitable remainder trusts",
+                "Thank them and move on to another topic quickly"
+              ],
+              "answer": 1,
+              "why": "This is a natural opening for a planned-gift conversation; specialists can follow up with details."
+            },
+            {
+              "q": "A donor tells you they have already included Texas Tech in their will. What should you do?",
+              "choices": [
+                "Ask them to tell you the amount of the gift",
+                "Thank them and ask if they'd let the university know",
+                "Suggest they also make a large gift this year",
+                "Recommend they review the will with their lawyer"
+              ],
+              "answer": 1,
+              "why": "Thank them, and invite them to share their plans so Texas Tech can welcome them and honor their intent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Working across colleges and athletics on a gift",
+      "description": "Four lessons for staff and volunteers on donors with more than one Texas Tech connection: mapping their interests, coordinating before anyone asks, athletics giving, and gifts that span more than one area.",
+      "lessons": [
+        {
+          "title": "One donor, many doors",
+          "minutes": 7,
+          "body": "Ask a long-time Texas Tech donor about their connection and you will often hear several answers at once. They studied in one college, their daughter graduated from another, they have had football season tickets for twenty years, and a family member was treated by Texas Tech physicians. Each of those is a door, and each one may have its own development staff.\n\nTexas Tech University has many colleges and schools, among them the Whitacre College of Engineering, the Rawls College of Business, the Davis College of Agricultural Sciences & Natural Resources, the Huckabee College of Architecture, the Talkington College of Visual & Performing Arts and the School of Law, alongside the libraries, student programs and other units. Texas Tech Athletics raises money through the Red Raider Club. The Texas Tech University Health Sciences Center is a separate institution in the same System, with its own schools and advancement staff.\n\nFor a donor, this structure is invisible and should stay that way. They think of themselves as a Red Raider, not as a constituent of several units. The worst experience a loyal donor can have is three calls in a month from three Texas Tech offices, each asking for something different and none aware of the others.\n\nYour first job with any significant donor is to map their doors. What did they study? Where did their family members study? Do they give to athletics? Have they given to a college, a scholarship or the Health Sciences Center? What do they bring up first when they talk about Texas Tech? Most of this should already be in the donor database, and staff can pull it for you. What you can add is the part the database cannot hold: which door they care about most right now.\n\nWrite that down and share it. \"He mentions the engineering scholarship every time, but he lights up talking about the band\" is exactly what staff need to plan the next conversation.",
+          "takeaways": [
+            "Loyal donors often have several Texas Tech connections, each with its own staff.",
+            "The Health Sciences Center is a separate institution with its own advancement staff.",
+            "Donors think of themselves as Red Raiders, not constituents of separate units; keep the structure invisible.",
+            "Map a donor's connections and note which one matters most to them right now."
+          ],
+          "questions": [
+            {
+              "q": "A donor receives three different gift requests from three Texas Tech offices in one month. What is the main problem?",
+              "choices": [
+                "The requests were not large enough to be meaningful",
+                "The donor experiences Texas Tech as uncoordinated",
+                "Only the first office should have been allowed to ask",
+                "The offices used different gift forms and templates"
+              ],
+              "answer": 1,
+              "why": "Donors see one Texas Tech; uncoordinated requests damage trust and often reduce giving."
+            },
+            {
+              "q": "What can a volunteer usually add that the donor database cannot?",
+              "choices": [
+                "The donor's complete giving history across all units",
+                "Which connection the donor cares most about right now",
+                "The official designation for every fund they gave to",
+                "The donor's wealth rating from outside research tools"
+              ],
+              "answer": 1,
+              "why": "Databases record history; conversations reveal current passion, which is what shapes the next ask."
+            }
+          ]
+        },
+        {
+          "title": "Coordinate before anyone asks",
+          "minutes": 8,
+          "body": "Coordination is not paperwork; it protects the donor. At Texas Tech, as at most large universities, development staff use a shared database and agreed rules about who leads the relationship with each major donor. The details are set by Texas Tech Advancement and can change, so ask your staff partner how it works for the donors you know. The principle is the same everywhere: before anyone asks a donor for a significant gift, everyone with an interest in that donor should know.\n\nFor volunteers and board members, this comes down to three habits.\n\nCheck before you reach out. If you plan to talk to someone about a gift, even informally, tell the gift officer you work with first. They will know whether another college, athletics or the Health Sciences Center already has a conversation under way, and whether the timing is right.\n\nReport after every contact. A short note within a few days is enough: who you saw, what you talked about, anything new you learned, and what you agreed to do next. Staff will put it in the record. Without it, the next person to call that donor starts from nothing.\n\nNever promise what is not yours to promise. You may hear a donor say they would like their gift to go to a specific program, carry a particular name or be matched by someone else. Write it down, thank them, and say you will make sure the right person follows up. Gift agreements, naming and fund terms follow university and System policy, and they are settled by staff.\n\nWhen two areas both want to talk to the same donor, the decision about who leads is made by staff and their managers, usually based on the donor's strongest interest. As a volunteer, your role is to give them good information, not to choose sides. If you believe the donor is being steered away from what they care about, say so to your staff partner; that is useful feedback.",
+          "takeaways": [
+            "Before anyone asks a donor for a significant gift, everyone with an interest should know.",
+            "Check with your gift officer before reaching out and report after every contact.",
+            "Never promise gift terms, naming or matches; staff settle those under policy.",
+            "Staff decide who leads; your role is to give them good information."
+          ],
+          "questions": [
+            {
+              "q": "You are about to have coffee with a donor and plan to mention a gift to your college. What should you do first?",
+              "choices": [
+                "Make the ask and inform staff only if they agree",
+                "Tell your gift officer so they can check for other conversations",
+                "Ask the donor whether anyone else at Texas Tech has called",
+                "Look up the donor's full giving record on your own"
+              ],
+              "answer": 1,
+              "why": "Staff can see whether another area already has a conversation under way and advise on timing."
+            },
+            {
+              "q": "A donor says they want their gift matched by their employer and named for their parents. What should you do?",
+              "choices": [
+                "Confirm both on the spot to secure the commitment",
+                "Tell them naming is not possible for gifts at Texas Tech",
+                "Write it down and have the right staff member follow up",
+                "Suggest they make the gift to athletics instead"
+              ],
+              "answer": 2,
+              "why": "Naming and gift terms follow policy and are settled by staff; your job is to capture the wish accurately."
+            }
+          ]
+        },
+        {
+          "title": "Athletics gifts and the Red Raider Club",
+          "minutes": 8,
+          "body": "Athletics is one of the most visible parts of Texas Tech and, for many donors, the first and strongest connection. Build Champions, the athletics priority, is one of the four pillars of the ON&ON campaign. Most athletics giving runs through the Red Raider Club, which works with donors on annual support, seating-related contributions, sport-specific funds and larger gifts. The university has also announced leadership giving groups within athletics; staff can tell you which apply to a given donor.\n\nYou will also hear about the Matador Club. In 2023 Texas Tech Athletics described the Matador Club as a separate entity from the Red Raider Club and as the official NIL collective, supporting student-athletes through name, image and likeness arrangements. Ask staff about the current arrangement before you discuss it. Donors sometimes confuse the two. If a donor asks about NIL support, do not try to explain the rules, which are complex and change often; connect them with Red Raider Club staff, who can explain the options and the differences.\n\nThree points matter most when you are working with a donor who loves athletics.\n\nFirst, athletics and academics are not competitors. Many donors give to both, and a donor who feels respected in their athletics giving is often more open to an academic gift, not less. Never criticize athletics giving to make the case for a college, or the other way round.\n\nSecond, tax treatment can differ by type of gift. Contributions connected to tickets or seating, or to NIL arrangements, may be treated differently from an outright gift. Do not give tax advice. Tell donors to talk with their own advisor, and let staff explain what the university can.\n\nThird, coordinate. A major athletics donor is often a major prospect for a college too, and the Red Raider Club staff and college development staff should both know when either is planning a significant conversation. If you sit on both an athletics and a college committee, you are a natural bridge; use that by keeping both staff partners informed.",
+          "takeaways": [
+            "Build Champions is the athletics priority of ON&ON; most athletics giving runs through the Red Raider Club.",
+            "The Matador Club, the NIL collective, is separate from the Red Raider Club; refer NIL questions to staff.",
+            "Athletics and academic giving support each other; never set one against the other.",
+            "Do not give tax advice, especially on seating-related or NIL contributions."
+          ],
+          "questions": [
+            {
+              "q": "A donor asks you whether their NIL contribution is tax-deductible. What should you say?",
+              "choices": [
+                "Yes, all athletics-related contributions are deductible",
+                "No, NIL contributions are never deductible in Texas",
+                "Talk with your own advisor; staff can explain the options",
+                "It depends on the size of the contribution made"
+              ],
+              "answer": 2,
+              "why": "Tax treatment of seating and NIL contributions can differ; volunteers should not give tax advice."
+            },
+            {
+              "q": "A college development officer suggests telling a donor that athletics already gets too much money. What is the best response?",
+              "choices": [
+                "Agree, since it strengthens the case for academics",
+                "Suggest instead that both areas deserve the donor's support",
+                "Tell the donor athletics giving is not part of the campaign",
+                "Ask the Red Raider Club to stop contacting the donor"
+              ],
+              "answer": 1,
+              "why": "Many donors support both; criticizing one area damages the donor's trust in all of Texas Tech."
+            }
+          ]
+        },
+        {
+          "title": "Gifts that span more than one area",
+          "minutes": 8,
+          "body": "Sometimes the right gift for a donor touches more than one part of Texas Tech. A former student-athlete who became an engineer might want to fund scholarships for student-athletes in engineering. A family with ties to both the university and the Health Sciences Center might want to support a program that involves both. A rancher might want to support agricultural research and the rodeo program. These gifts can be the most meaningful a donor makes, because they reflect the whole of their connection.\n\nThey also need the most care. When a gift involves more than one college, athletics or the separate Health Sciences Center, staff from each area need to agree on the purpose, how the gift is structured, where it is recorded, how the donor will be recognized and who will report back to them. That conversation happens among staff, often with help from central advancement. As a volunteer or board member, you are not expected to design the gift.\n\nWhat you can do is listen carefully for the combination. When a donor says something like \"I'd love to help kids like me who played ball and still wanted a real degree,\" that is a cross-area idea. Write down their words exactly and share them with your staff partner. The donor's own language is often the best starting point for the gift's purpose.\n\nOnce a combined gift is in progress, keep the donor's experience simple. Ideally one person leads the conversation and the donor does not have to repeat their story to several offices. If you are close to the donor, ask staff who the lead is, and point the donor to that person if they have questions.\n\nAfter the gift, make sure the donor hears from every area it supports. A thank-you from the athletics director and a note from the dean, coordinated so that they arrive close together, show the donor that Texas Tech really is one place. That is the experience that leads to the next gift.",
+          "takeaways": [
+            "Some of the most meaningful gifts span more than one area of Texas Tech.",
+            "Staff from each area agree the purpose, structure, recognition and reporting; volunteers do not design the gift.",
+            "Listen for the combination and share the donor's exact words.",
+            "One lead contact during the gift; coordinated thanks from every area after it."
+          ],
+          "questions": [
+            {
+              "q": "A donor says they want to help student-athletes who also want a rigorous academic degree. What should you do?",
+              "choices": [
+                "Design a combined fund and present it to the donor",
+                "Send the idea to athletics only, since it mentions athletes",
+                "Write down their exact words and share them with staff",
+                "Tell the donor such gifts are too complex to arrange"
+              ],
+              "answer": 2,
+              "why": "Cross-area ideas are designed by staff; the donor's own words are the best starting point."
+            },
+            {
+              "q": "What best describes a good donor experience during a gift involving two colleges and athletics?",
+              "choices": [
+                "One lead contact, so the donor need not repeat their story",
+                "Separate meetings with each area to compare their offers",
+                "A written proposal from each area for the donor to choose",
+                "No contact until the gift agreement is finished and signed"
+              ],
+              "answer": 0,
+              "why": "A single lead contact keeps the experience simple while staff coordinate behind the scenes."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
