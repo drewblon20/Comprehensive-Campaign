@@ -93,15 +93,15 @@ export async function savePost(_: FormState, fd: FormData): Promise<FormState> {
       data: { ...data, orgId: s.org.id, authorId: s.user.id, publishedAt: data.status === "PUBLISHED" ? new Date() : null },
     });
   }
-  done("/news");
-  redirect("/news");
+  done("/feed");
+  redirect("/feed");
 }
 
 export async function deletePost(fd: FormData) {
   const s = await requireSession(canEditCampaignData);
   await db.post.deleteMany({ where: { id: String(fd.get("id")), orgId: s.org.id } });
-  done("/news");
-  redirect("/news");
+  done("/feed");
+  redirect("/feed");
 }
 
 // ---------- podcast ----------
@@ -304,13 +304,23 @@ export async function savePublicPage(_: FormState, fd: FormData): Promise<FormSt
   return { ok: "Public page updated." };
 }
 
+/** What the practice development officer knows ("Switch seats" in the simulator): the case for support and talking points. Private to the team. */
+export async function saveOfficerKnowledge(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canManageTeam);
+  const r = parse(z.object({ caseStatement: text(4000), talkingPoints: text(3000) }), fd);
+  if ("error" in r) return r;
+  await db.organization.update({ where: { id: s.org.id }, data: { caseStatement: r.data.caseStatement, talkingPoints: r.data.talkingPoints } });
+  revalidatePath("/settings");
+  revalidatePath("/simulator");
+  return { ok: "Saved. The practice officer will use this from now on." };
+}
+
 /** Private talking points for the practice development officer ("Switch seats" in the simulator). Never shown on the public page. */
 export async function saveTalkingPoints(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireSession(canManageTeam);
   const r = parse(z.object({ talkingPoints: text(3000) }), fd);
   if ("error" in r) return r;
   await db.organization.update({ where: { id: s.org.id }, data: { talkingPoints: r.data.talkingPoints } });
-  revalidatePath("/site");
   revalidatePath("/simulator");
   return { ok: "Talking points saved." };
 }

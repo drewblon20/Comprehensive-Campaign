@@ -79,7 +79,7 @@ export default async function Simulator() {
             <h2 id="sw">Switch seats: you play the donor</h2>
             <p className="small muted">Hear how a strong meeting sounds. You play the donor; an AI development officer from {know.orgName} runs the meeting using your campaign&apos;s case, priorities, progress and impact stories. Afterwards, every line the officer said is labelled with what it did and why it works. Nothing is scored.</p>
             {gaps.length > 0 && (
-              <p className="small msg">The officer only knows what your organization has written down, and it&apos;s missing {gaps.join(", ")}. Without them the officer stays general and offers to follow up.{admin ? <> <Link href="/site#edit">Add them under Campaign site</Link> (the case and stories are public there; talking points are private).</> : " Ask an administrator to add them under Campaign site."}</p>
+              <p className="small msg">The officer only knows what your organization has written down, and it&apos;s missing {gaps.join(", ")}. Without them the officer stays general and offers to follow up.{admin ? <> <Link href="/settings#officer">Add them in Settings</Link>.</> : " Ask an administrator to add them in Settings."}</p>
             )}
             <ActionForm action={startOfficer} submitLabel={video ? "Meet the officer on video" : "Meet the officer"} className="form">
               <Field id="o_play" name="play" label="You'll play" type="select" options={[["me", "Yourself, a prospective donor"], ...PRESETS.filter((p) => kindOf(p.p) !== "couple").map((p) => [p.key, `${p.p.name}: ${p.label}`] as [string, string])]} />

@@ -52,7 +52,6 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
             <h1>{org.name}</h1>
             <p className="muted">
               {org.campaign ? `Campaign: ${org.campaign.name}` : "No campaign"} · joined <LocalTime iso={org.createdAt.toISOString()} withTime={false} />
-              {org.slug && <> · <a href={`/c/${org.slug}`} target="_blank" rel="noopener">Public page ↗</a></>}
               {org.rosterPublic && org.slug && <> · <Link href={`/directory/${org.slug}`}>Roster</Link></>}
             </p>
           </div>
@@ -102,7 +101,7 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
                 <select id="f_plan" name="plan" defaultValue={org.plan}><option value="STARTER">Starter</option><option value="PRO">Pro</option><option value="CAMPAIGN">Campaign</option></select>
               </label>
               <div className="featgrid">
-                {FEATURES.map((f) => (
+                {FEATURES.filter((f) => f.key !== "NEWS").map((f) => (
                   <label key={f.key} className="check">
                     <input type="checkbox" name={"f_" + f.key} defaultChecked={on.has(f.key)} />
                     <span><b>{f.label}</b><br /><span className="small muted">{f.hint}</span></span>

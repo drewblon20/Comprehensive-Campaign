@@ -4,7 +4,7 @@ import { loadCampaign } from "@/lib/data";
 import { toDateInput } from "@/lib/dates";
 import { canManageTeam } from "@/lib/permissions";
 import { saveCampaign } from "../../actions";
-import { savePublicPage } from "../../content-actions";
+import { saveOfficerKnowledge } from "../../content-actions";
 import { saveOrgPrefs } from "../../profile-actions";
 import { ensureOrgSlug } from "@/lib/slug";
 import { db } from "@/lib/db";
@@ -19,7 +19,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   const c = await loadCampaign(s.org.id);
   const donors = s.org.features.includes("PIPELINE");
   const slug = await ensureOrgSlug(s.org.id);
-  const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true, emailDomain: true, rosterPublic: true } });
+  const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true, emailDomain: true, rosterPublic: true, caseStatement: true, talkingPoints: true } });
   const base = (process.env.APP_URL ?? "").replace(/\/$/, "");
   const rows = [...c.priorities.map((p) => ({ id: p.id, name: p.name, goal: String(p.goal) })), { id: "", name: "", goal: "" }, { id: "", name: "", goal: "" }];
   return (
@@ -70,9 +70,14 @@ export default async function Settings({ searchParams }: { searchParams: Promise
             )}
           </ActionForm>
         </div>
-        {s.org.features.includes("NEWS") && (
-          <div className="panel" style={{ marginTop: 20 }}>
-            <div className="ph"><h2>Public campaign page</h2><Link href="/site">Manage it under Campaign site →</Link></div>
+        {s.org.features.includes("SIMULATOR") && (
+          <div className="panel" style={{ marginTop: 20 }} id="officer">
+            <div className="ph"><h2>What the practice officer knows</h2></div>
+            <p className="small muted">In the donor simulator&rsquo;s &ldquo;Switch seats&rdquo; mode, an AI development officer asks you, as the donor, for a gift. It only knows what you write here. This stays private to your team.</p>
+            <ActionForm action={saveOfficerKnowledge} submitLabel="Save">
+              <Field name="caseStatement" label="Why this campaign" type="textarea" defaultValue={org.caseStatement} wide hint="Two or three short paragraphs: the need, what the campaign will change, and why now." />
+              <Field name="talkingPoints" label="Talking points" type="textarea" defaultValue={org.talkingPoints} wide hint="For example: endowed scholarships start at $50,000 and can be pledged over five years; naming a lab is $250,000; we accept stock, IRA rollovers and bequests." />
+            </ActionForm>
           </div>
         )}
         <div className="panel" style={{ marginTop: 20 }}>

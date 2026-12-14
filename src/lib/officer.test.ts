@@ -16,7 +16,7 @@ const dana = PRESETS[0].p;
 describe("switch seats: the AI officer", () => {
   it("lists what the officer is missing", () => {
     expect(knowledgeGaps(k)).toEqual([]);
-    expect(knowledgeGaps({ ...k, caseStatement: "", stories: [], talkingPoints: "" })).toEqual(["a case for support (why this campaign, why now)", "impact stories", "talking points (gift levels, naming minimums, ways to give)"]);
+    expect(knowledgeGaps({ ...k, caseStatement: "", stories: [], talkingPoints: "" })).toEqual(["a case for support (why this campaign, why now)", "talking points (gift levels, naming minimums, ways to give)"]);
   });
 
   it("gives the officer the organization's facts and nothing private about the donor", () => {

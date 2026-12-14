@@ -64,7 +64,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" },
       ),
     },
-    { label: "Campaign site", tabs: tabs(on("NEWS") && { href: "/site", label: "Public page" }, on("NEWS") && { href: "/news", label: "Stories" }) },
     { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }, { href: "/profile", label: "Your profile" }) },
   ].filter((x) => x.tabs.length);
   return (
@@ -76,7 +75,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </Link>
           <div className="who">
             {s.user.superAdmin && <Link href="/admin" className="btn sm hot">CC Admin</Link>}
-            {on("NEWS") && <a href={`/c/${slug}`} target="_blank" rel="noopener" className="publink">Public page ↗</a>}
             <Link href="/profile" className="publink">{s.user.name}</Link>
             <span className="muted small">{ROLE_LABEL[s.role]}</span>
             <form action={logout}>

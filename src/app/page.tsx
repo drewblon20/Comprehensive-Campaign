@@ -19,7 +19,6 @@ const ALSO: { k: string; f?: string; t: string; d: string }[] = [
   { k: "feed", t: "Feed and community", d: "Philanthropy news from across the sector and discussions with advancement professionals at other organizations." },
   { k: "live", t: "Live sessions", d: "Live trainings and conversations with experienced leaders, on a shared calendar." },
   { k: "news", f: "JOBS", t: "Jobs", d: "Hundreds of current fundraising openings, filtered by area, level, sector and state." },
-  { k: "page", t: "Campaign site", d: "A public page for donors with your progress, stories and podcast episodes." },
   { k: "chart2", t: "Gift range chart", d: "Built from your goal and filled in as gifts arrive, so everyone sees which gifts the campaign still needs." },
 ];
 
@@ -91,7 +90,7 @@ export default async function Home() {
         <section className="band" id="tour" aria-labelledby="tourh">
           <div className="wrap">
             <h2 id="tourh" className="sechead">See it in action</h2>
-            <p className="muted landsub">Want the full picture? <Link href="/guide">Watch the complete guide</Link>, chapter by chapter. Or take the one-minute version here: one minute through a gift officer&rsquo;s week: what to do next, a donor&rsquo;s whole story on one timeline, the connections hidden in other donors&rsquo; contact reports, practice before the ask, and the campaign page donors see.</p>
+            <p className="muted landsub">Want the full picture? <Link href="/guide">Watch the complete guide</Link>, chapter by chapter. Or take the one-minute version here: one minute through a gift officer&rsquo;s week: what to do next, a donor&rsquo;s whole story on one timeline, the connections hidden in other donors&rsquo; contact reports, and practice before the ask.</p>
             <div className="tourframe">
               <video controls preload="none" poster="/video/tour-poster.jpg" playsInline>
                 <source src="/video/tour.mp4" type="video/mp4" />

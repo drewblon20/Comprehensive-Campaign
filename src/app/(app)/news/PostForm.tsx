@@ -9,7 +9,7 @@ type P = { id: string; kind: string; title: string; body: string; status: string
 export function PostForm({ post, kind }: { post?: P; kind?: string }) {
   const kinds = POST_KINDS.filter((k) => k !== "UPDATE").map((k) => [k, POST_KIND_LABEL[k]] as [string, string]);
   return (
-    <ActionForm action={savePost} submitLabel={post ? "Save" : "Save post"} footer={<Link href="/news">Cancel</Link>}>
+    <ActionForm action={savePost} submitLabel={post ? "Save" : "Save post"} footer={<Link href="/feed">Cancel</Link>}>
       {post && <input type="hidden" name="id" value={post.id} />}
       <Field name="title" label="Title" defaultValue={post?.title} wide required />
       <Field name="kind" label="Type" type="select" defaultValue={post?.kind ?? kind ?? "NEWS"} options={kinds} />

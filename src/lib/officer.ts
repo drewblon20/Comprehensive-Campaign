@@ -23,7 +23,6 @@ export function knowledgeGaps(k: OrgKnowledge): string[] {
   if (k.caseStatement.trim().length < 150) gaps.push("a case for support (why this campaign, why now)");
   if (!k.campaign) gaps.push("a campaign with a goal");
   if (!k.priorities.length) gaps.push("campaign priorities");
-  if (!k.stories.length) gaps.push("impact stories");
   if (k.talkingPoints.trim().length < 40) gaps.push("talking points (gift levels, naming minimums, ways to give)");
   return gaps;
 }

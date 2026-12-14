@@ -32,7 +32,7 @@ export function orgFeatures(org: { isPlatform: boolean; features: string[] }): F
  */
 export const PACKAGES = {
   TRAINING: { label: "Training", hint: "Your week, Learn, Network, Live and meetings, Team and Settings. No donor data.", features: ["ACADEMY", "SIMULATOR", "TRAINING", "LIVE", "COMMUNITY", "LEADERSHIP"] },
-  FULL: { label: "Training + donors", hint: "Everything in Training plus the pipeline, gifts, research and strategy, and the public campaign page.", features: ["ACADEMY", "SIMULATOR", "TRAINING", "LIVE", "COMMUNITY", "LEADERSHIP", "PIPELINE", "GIFTS", "STRATEGIST", "NEWS", "JOBS"] },
+  FULL: { label: "Training + donors", hint: "Everything in Training plus the pipeline, gifts, and research and strategy.", features: ["ACADEMY", "SIMULATOR", "TRAINING", "LIVE", "COMMUNITY", "LEADERSHIP", "PIPELINE", "GIFTS", "STRATEGIST", "JOBS"] },
 } as const satisfies Record<string, { label: string; hint: string; features: readonly Feature[] }>;
 export type PackageKey = keyof typeof PACKAGES;
 
