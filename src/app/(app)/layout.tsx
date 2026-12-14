@@ -17,6 +17,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const slug = await ensureOrgSlug(s.org.id);
   const staff = canEditCampaignData(s.role);
   const on = (f: (typeof s.org.features)[number]) => s.org.features.includes(f);
+  // Essentials: the lightest menu, for organizations that only want the core.
+  const core = on("ESSENTIALS");
   type Tab = { href: string; label: string };
   const tabs = (...t: (Tab | false)[]) => t.filter(Boolean) as Tab[];
   // Sections, each with its own tabs underneath when it's open. Kept short on purpose.
@@ -42,22 +44,22 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         on("SIMULATOR") && { href: "/simulator", label: "Donor simulator" },
         on("ACADEMY") && { href: "/learn/vehicles", label: "Giving vehicles" },
         { href: "/learn/videos", label: "Videos" },
-        { href: "/podcast", label: "Podcast" },
+        !core && { href: "/podcast", label: "Podcast" },
         on("TRAINING") && { href: "/training", label: "Our courses" },
         { href: "/learn/guide", label: "Platform guide" },
       ),
     },
     {
       label: "Network",
-      tabs: tabs({ href: "/feed", label: "News" }, on("COMMUNITY") && { href: "/community", label: "Discussions" }, { href: "/directory", label: "People" }),
+      tabs: tabs({ href: "/feed", label: "News" }, on("COMMUNITY") && { href: "/community", label: "Discussions" }),
     },
-    { label: "Live and meetings", tabs: tabs(on("LIVE") && { href: "/live", label: "Live calendar" }, on("LIVE") && { href: "/meet", label: "Conversations" }) },
+    { label: core ? "Live" : "Live and meetings", tabs: tabs(on("LIVE") && { href: "/live", label: "Live calendar" }, on("LIVE") && !core && { href: "/meet", label: "Conversations" }) },
     { label: "Jobs", tabs: tabs(on("JOBS") && { href: "/jobs", label: "Jobs" }) },
     {
       label: "Team",
       tabs: tabs(
         { href: "/team", label: "Your team" },
-        { href: "/team/leaderboard", label: "Leaderboard" },
+        !core && { href: "/team/leaderboard", label: "Leaderboard" },
         lead && on("SIMULATOR") && { href: "/team/competency", label: "Competency" },
         lead && { href: "/team/readiness", label: "Readiness" },
         lead && on("PIPELINE") && { href: "/team/results", label: "Results" },
