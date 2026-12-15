@@ -1201,3 +1201,17 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .editbox[open] { flex: 1 1 100%; }
 .editbox > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; color: var(--mut); font-size: 15px; }
 .editbox[open] > summary { color: var(--ink); }
+
+/* My progress */
+.split2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26em), 1fr)); gap: 20px; }
+.nextsteps { margin: 0; padding-left: 1.3em; display: grid; gap: 12px; }
+.nextsteps li { padding-left: 4px; }
+.nextsteps li > a { display: inline-block; }
+.nextsteps li > span { display: block; }
+.parts, .skillrows { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.parts li, .skillrows li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 2.5em; gap: 4px 12px; align-items: center; }
+.parts li > .small, .skillrows li > .small { grid-column: 2 / -1; }
+.skillrows li { grid-template-columns: 12em minmax(0, 1fr) 2.5em 9em; }
+.skillrows li > .small { grid-column: auto; }
+@media (max-width: 640px) { .skillrows li { grid-template-columns: 1fr 2.5em; } .skillrows li .meter { grid-column: 1 / -1; } }
+.plain .meter { margin: 6px 0 2px; }

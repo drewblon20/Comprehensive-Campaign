@@ -1,0 +1,196 @@
+import Link from "next/link";
+import { requireSession } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { formatDate } from "@/lib/dates";
+import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
+import { teamReadiness } from "@/lib/readiness-data";
+import { personPractice, skillAverages, SKILL_MODULE, type SimRow } from "@/lib/practice-insights";
+import { LocalTime } from "@/components/LocalTime";
+
+export const metadata = { title: "My progress" };
+
+// One page for every development officer: where they stand, what is assigned to them,
+// which practice skill to work on next and what to do this week. Managers see the same
+// page for themselves, plus the team tabs.
+export default async function MyProgress() {
+  const s = await requireSession();
+  const on = (f: (typeof s.org.features)[number]) => s.org.features.includes(f);
+  const me = s.user.id;
+  const now = new Date();
+  const academyOrg = await ensureAcademy();
+  const { today, assignments, rows, progressOf } = await teamReadiness(s.org.id);
+  const row = rows.find((r) => r.m.userId === me);
+  const rank = row ? rows.indexOf(row) + 1 : null;
+
+  const [academyLessons, done, sims, ourCourses, regs, videosWatched] = await Promise.all([
+    academyOrg
+      ? db.lesson.findMany({
+          where: { course: { orgId: academyOrg, sort: { gte: ACADEMY_SORT } } },
+          orderBy: [{ course: { sort: "asc" } }, { sort: "asc" }],
+          select: { id: true, title: true, minutes: true, course: { select: { sort: true, title: true } } },
+        })
+      : Promise.resolve([]),
+    db.lessonCompletion.findMany({ where: { userId: me }, select: { lessonId: true, score: true, total: true } }),
+    db.simSession.findMany({
+      where: { orgId: s.org.id, userId: me, score: { not: null } },
+      orderBy: { createdAt: "asc" },
+      select: { userId: true, score: true, feedback: true, createdAt: true, videoId: true },
+    }),
+    on("TRAINING")
+      ? db.course.findMany({ where: { orgId: s.org.id }, orderBy: { sort: "asc" }, select: { id: true, title: true, lessons: { select: { id: true } } } })
+      : Promise.resolve([]),
+    on("LIVE")
+      ? db.eventRegistration.findMany({
+          where: { userId: me, event: { startsAt: { gte: now } } },
+          include: { event: { select: { id: true, title: true, startsAt: true } } },
+          orderBy: { event: { startsAt: "asc" } },
+          take: 3,
+        })
+      : Promise.resolve([]),
+    db.videoView.count({ where: { userId: me } }),
+  ]);
+
+  const doneIds = new Set(done.map((d) => d.lessonId));
+  const nextLesson = academyLessons.find((l) => !doneIds.has(l.id));
+  const practice: SimRow[] = sims.map((x) => ({ userId: x.userId, score: x.score, feedback: x.feedback, createdAt: x.createdAt, video: Boolean(x.videoId) }));
+  const pr = personPractice(practice, now);
+  const skills = skillAverages(practice);
+  const firstLessonOfModule = (n: number) => academyLessons.find((l) => l.course.sort - ACADEMY_SORT === n);
+  const mine = assignments.filter((a) => !a.userId || a.userId === me);
+  const r = row?.r;
+
+  // This week's next steps, most useful first.
+  const steps: { text: string; href: string; why: string }[] = [];
+  const overdue = mine.find((a) => progressOf(me, a.course.lessons.map((l) => l.id)) < a.course.lessons.length && a.dueDate < today);
+  if (overdue) steps.push({ text: `Finish “${overdue.course.title}”`, href: `/learn`, why: `Assigned to you and due ${formatDate(overdue.dueDate)}.` });
+  if (on("SIMULATOR") && pr.meetings30 === 0) steps.push({ text: "Have a practice donor meeting", href: "/simulator", why: "Practice is 35% of your readiness, and you haven't practised in 30 days." });
+  const weak = skills.find((x) => x.avg < 6);
+  const weakLesson = weak ? firstLessonOfModule(SKILL_MODULE[weak.name]) : undefined;
+  if (weak && weakLesson) steps.push({ text: `Work on ${weak.name.toLowerCase()}`, href: `/learn/${weakLesson.id}`, why: `Your weakest practice skill (${weak.avg} of 10). This lesson teaches it.` });
+  if (nextLesson) steps.push({ text: `Next lesson: ${nextLesson.title}`, href: `/learn/${nextLesson.id}`, why: `${nextLesson.minutes ? `About ${nextLesson.minutes} minutes. ` : ""}Picks up where you left off.` });
+  if (on("LIVE") && !regs.length) steps.push({ text: "Sign up for a live session", href: "/live", why: "Free live trainings and Q&A with experienced fundraisers." });
+
+  const quiz = done.filter((d) => d.total).reduce((a, d) => ({ right: a.right + (d.score ?? 0), asked: a.asked + (d.total ?? 0) }), { right: 0, asked: 0 });
+
+  return (
+    <main className="band">
+      <div className="wrap">
+        <div className="vh">
+          <div>
+            <h1>My progress</h1>
+            <p className="muted">Where you stand, what's assigned to you and what to do next. Your practice conversations stay private: your manager sees scores and skill areas, never what you said.</p>
+          </div>
+        </div>
+
+        <div className="kpis">
+          <div>
+            <span>My readiness</span>
+            <b>{r?.score ?? 0}</b>
+            <span>{r?.band ?? "Getting started"}, out of 100{rank && rows.length > 1 ? ` · ${rank} of ${rows.length} on your team` : ""}</span>
+          </div>
+          <div><span>Academy lessons</span><b>{row?.lessonsDone ?? 0}</b><span>of {academyLessons.length} finished</span></div>
+          <div><span>Knowledge checks</span><b>{quiz.asked ? `${Math.round((quiz.right / quiz.asked) * 100)}%` : "–"}</b><span>{quiz.asked ? `${quiz.right} of ${quiz.asked} right` : "none taken yet"}</span></div>
+          {on("SIMULATOR") ? (
+            <div><span>Practice meetings, 30 days</span><b>{pr.meetings30}</b><span>{pr.avg !== null ? `average score ${pr.avg}` : "none scored yet"}</span></div>
+          ) : (
+            <div><span>Videos watched</span><b>{videosWatched}</b><span>in Learn</span></div>
+          )}
+        </div>
+
+        <div className="split2">
+          <section className="panel" aria-labelledby="next">
+            <h2 id="next" className="sech">Do this next</h2>
+            {steps.length ? (
+              <ol className="nextsteps">
+                {steps.slice(0, 4).map((x) => (
+                  <li key={x.text}><Link href={x.href}><b>{x.text}</b></Link><span className="small muted">{x.why}</span></li>
+                ))}
+              </ol>
+            ) : <p className="muted">You're caught up. Try a harder practice donor, or pick a course in Learn.</p>}
+          </section>
+
+          <section className="panel" aria-labelledby="how">
+            <h2 id="how" className="sech">How your readiness is built</h2>
+            <ul className="parts">
+              <li><span>Learning</span><div className="meter" aria-hidden="true"><span style={{ width: `${r?.learning ?? 0}%` }} /></div><b>{r?.learning ?? 0}</b><span className="small muted">40% · lessons finished, plus anything assigned to you</span></li>
+              <li><span>Knowledge</span><div className="meter" aria-hidden="true"><span style={{ width: `${r?.accuracy ?? 0}%` }} /></div><b>{r?.accuracy ?? "–"}</b><span className="small muted">25% · your knowledge-check accuracy</span></li>
+              <li><span>Practice</span><div className="meter" aria-hidden="true"><span style={{ width: `${r?.practice ?? 0}%` }} /></div><b>{r?.practice ?? "–"}</b><span className="small muted">35% · your last three practice meeting scores{r?.growth !== null && r?.growth !== undefined ? ` (${r.growth >= 0 ? "up" : "down"} ${Math.abs(r.growth)} since you started)` : ""}</span></li>
+            </ul>
+            {row && row.overdue > 0 && <p className="small">Overdue assignments take 5 points each off your score until they're finished.</p>}
+          </section>
+        </div>
+
+        {on("SIMULATOR") && (
+          <section className="panel" aria-labelledby="skills" style={{ marginTop: 20 }}>
+            <h2 id="skills" className="sech">My practice skills</h2>
+            {skills.length ? (
+              <ul className="skillrows">
+                {skills.map((k) => {
+                  const l = firstLessonOfModule(SKILL_MODULE[k.name]);
+                  return (
+                    <li key={k.name}>
+                      <span>{k.name}</span>
+                      <div className="meter" aria-hidden="true"><span style={{ width: `${k.avg * 10}%` }} /></div>
+                      <b>{k.avg}</b>
+                      <span className="small">{k.avg < 6 && l ? <Link href={`/learn/${l.id}`}>Lesson that helps</Link> : <span className="muted">{k.n} {k.n === 1 ? "meeting" : "meetings"}</span>}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : <p className="muted">Your skill scores show up after your first scored practice meeting. <Link href="/simulator">Start one</Link>.</p>}
+          </section>
+        )}
+
+        <div className="split2" style={{ marginTop: 20 }}>
+          <section className="panel" aria-labelledby="assigned">
+            <h2 id="assigned" className="sech">Assigned to me</h2>
+            {mine.length ? (
+              <ul className="plain">
+                {mine.map((a) => {
+                  const ls = a.course.lessons.map((l) => l.id);
+                  const d = progressOf(me, ls);
+                  const late = d < ls.length && a.dueDate < today;
+                  return (
+                    <li key={a.id}>
+                      <b>{a.course.title}</b> <span className={late ? "tag hot" : "tag soft"}>{d >= ls.length ? "Done" : late ? "Overdue" : `Due ${formatDate(a.dueDate)}`}</span>
+                      <div className="meter" aria-hidden="true"><span style={{ width: `${ls.length ? (d / ls.length) * 100 : 0}%` }} /></div>
+                      <span className="small muted">{d} of {ls.length} lessons{a.note ? ` · ${a.note}` : ""}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : <p className="muted">Nothing assigned right now.</p>}
+          </section>
+
+          <section className="panel" aria-labelledby="ours">
+            <h2 id="ours" className="sech">{on("TRAINING") ? "Our courses" : "Coming up"}</h2>
+            {on("TRAINING") && (ourCourses.length ? (
+              <ul className="plain">
+                {ourCourses.map((c) => {
+                  const d = progressOf(me, c.lessons.map((l) => l.id));
+                  return (
+                    <li key={c.id}>
+                      <Link href={`/training/${c.id}`}>{c.title}</Link>
+                      <div className="meter" aria-hidden="true"><span style={{ width: `${c.lessons.length ? (d / c.lessons.length) * 100 : 0}%` }} /></div>
+                      <span className="small muted">{d} of {c.lessons.length} lessons</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : <p className="muted">Your organization hasn't added its own courses yet.</p>)}
+            {on("LIVE") && (
+              <>
+                {on("TRAINING") && <h3 className="small sech" style={{ marginTop: 16 }}>Live sessions I'm signed up for</h3>}
+                {regs.length ? (
+                  <ul className="plain">
+                    {regs.map((x) => <li key={x.eventId}><Link href={`/live/${x.event.id}`}>{x.event.title}</Link> <span className="small muted">· <LocalTime iso={x.event.startsAt.toISOString()} /></span></li>)}
+                  </ul>
+                ) : <p className="small muted">None yet. <Link href="/live">See the Live calendar</Link>.</p>}
+              </>
+            )}
+          </section>
+        </div>
+      </div>
+    </main>
+  );
+}

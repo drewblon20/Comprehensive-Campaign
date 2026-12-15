@@ -15,7 +15,7 @@ const one = (n: number) => (n >= 10 ? Math.round(n).toString() : n.toFixed(1).re
 
 export default async function Results({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
   const s = await requireFeature("PIPELINE");
-  if (!(canManageTeam(s.role) || canSeeTeamActivity(s))) redirect("/team");
+  if (!(canManageTeam(s.role) || canSeeTeamActivity(s))) redirect("/progress");
   const sp = await searchParams;
   const days = WINDOWS.find(([d]) => String(d) === sp.days)?.[0] ?? 90;
   const since = new Date(Date.now() - days * 86_400_000);

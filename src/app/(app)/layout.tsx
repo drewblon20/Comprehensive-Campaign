@@ -56,14 +56,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     { label: core ? "Live" : "Live and meetings", tabs: tabs(on("LIVE") && { href: "/live", label: "Live calendar" }, on("LIVE") && !core && { href: "/meet", label: "Conversations" }) },
     { label: "Jobs", tabs: tabs(on("JOBS") && { href: "/jobs", label: "Jobs" }) },
     {
-      label: "Team",
+      // Progress: every officer's own page first; team views only for managers and leaders.
+      label: "Progress",
       tabs: tabs(
-        { href: "/team", label: "Your team" },
-        !core && { href: "/team/leaderboard", label: "Leaderboard" },
-        lead && on("SIMULATOR") && { href: "/team/competency", label: "Competency" },
-        lead && { href: "/team/readiness", label: "Readiness" },
+        { href: "/progress", label: "My progress" },
+        lead && { href: "/team/readiness", label: "Team progress" },
+        lead && on("SIMULATOR") && { href: "/team/competency", label: "Skills" },
         lead && on("PIPELINE") && { href: "/team/results", label: "Results" },
         on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" },
+        { href: "/team", label: "Org chart" },
       ),
     },
     { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }, { href: "/profile", label: "Your profile" }) },

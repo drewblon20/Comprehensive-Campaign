@@ -16,11 +16,11 @@ import { videoMinutesUsed } from "@/app/sim-actions";
 import { VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 import { Field } from "@/components/Field";
 
-export const metadata = { title: "Readiness" };
+export const metadata = { title: "Team progress" };
 
 export default async function Readiness() {
   const s = await requireSession();
-  if (!(canManageTeam(s.role) || canSeeTeamActivity(s))) redirect("/team");
+  if (!(canManageTeam(s.role) || canSeeTeamActivity(s))) redirect("/progress");
   const now = new Date();
   const { today, members, modules, assignments, sims, rows, progressOf } = await teamReadiness(s.org.id);
   const trend = teamTrend(sims.map((x) => ({ score: x.score!, at: x.createdAt })), now);
@@ -52,7 +52,7 @@ export default async function Readiness() {
       <div className="wrap">
         <div className="vh">
           <div>
-            <h1>Team readiness</h1>
+            <h1>Team progress</h1>
             <p className="muted">How ready each person is to have donor conversations, from what they have learned, how they score on knowledge checks and how they perform in practice meetings with the donor simulator.</p>
           </div>
         </div>

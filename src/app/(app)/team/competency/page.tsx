@@ -18,7 +18,7 @@ const fmt = (x: number | null) => (x === null ? "–" : x.toFixed(1));
 
 export default async function Competency({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
   const s = await requireSession();
-  if (!(canManageTeam(s.role) || canSeeTeamActivity(s))) redirect("/team");
+  if (!(canManageTeam(s.role) || canSeeTeamActivity(s))) redirect("/progress");
   const want = (await searchParams).days;
   const days = PERIODS.find((p) => String(p[0]) === want)?.[0] ?? 90;
   const now = new Date();
@@ -131,7 +131,7 @@ export default async function Competency({ searchParams }: { searchParams: Promi
               </table>
             </div>
           )}
-          {notPractising > 0 && <p className="small muted" style={{ marginTop: 8 }}>{notPractising} {notPractising === 1 ? "person has" : "people have"} no scored practice meetings in this period. <Link href="/team/readiness">See readiness</Link>.</p>}
+          {notPractising > 0 && <p className="small muted" style={{ marginTop: 8 }}>{notPractising} {notPractising === 1 ? "person has" : "people have"} no scored practice meetings in this period. <Link href="/team/readiness">See team progress</Link>.</p>}
         </section>
 
         <div className="grid2">

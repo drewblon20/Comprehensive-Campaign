@@ -24,7 +24,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
   return (
     <main className="band">
       <div className="wrap narrow">
-        <p className="small crumbs">{own ? <Link href="/team">Team</Link> : <Link href={`/directory/${m.org.slug}`}>{m.org.name}</Link>} /</p>
+        <p className="small crumbs">{own ? <Link href="/team">Org chart</Link> : <Link href={`/directory/${m.org.slug}`}>{m.org.name}</Link>} /</p>
         <div className="profilehead">
           <span className="avatar ink big" aria-hidden="true">{initials(m.user.name)}</span>
           <div>
