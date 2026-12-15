@@ -180,7 +180,7 @@ export default async function MyProgress() {
             ) : <p className="muted">Your organization hasn't added its own courses yet.</p>)}
             {on("LIVE") && (
               <>
-                {on("TRAINING") && <h3 className="small sech" style={{ marginTop: 16 }}>Live sessions I'm signed up for</h3>}
+                {on("TRAINING") && <h3 className="sech" style={{ marginTop: 18, fontSize: 16 }}>Live sessions I'm signed up for</h3>}
                 {regs.length ? (
                   <ul className="plain">
                     {regs.map((x) => <li key={x.eventId}><Link href={`/live/${x.event.id}`}>{x.event.title}</Link> <span className="small muted">· <LocalTime iso={x.event.startsAt.toISOString()} /></span></li>)}

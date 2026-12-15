@@ -1215,3 +1215,5 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .skillrows li > .small { grid-column: auto; }
 @media (max-width: 640px) { .skillrows li { grid-template-columns: 1fr 2.5em; } .skillrows li .meter { grid-column: 1 / -1; } }
 .plain .meter { margin: 6px 0 2px; }
+.parts .meter, .skillrows .meter { max-width: none; margin-top: 0; height: 8px; border-radius: 4px; }
+.plain .meter { max-width: 16em; }
