@@ -1217,3 +1217,28 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .plain .meter { margin: 6px 0 2px; }
 .parts .meter, .skillrows .meter { max-width: none; margin-top: 0; height: 8px; border-radius: 4px; }
 .plain .meter { max-width: 16em; }
+/* My progress: weekly bars, sparkline, milestones, recordings */
+.weekbars { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; height: 120px; align-items: end; }
+.wb { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 4px; }
+.wbcol { display: flex; flex-direction: column-reverse; justify-content: flex-start; background: var(--line); border-radius: 4px; overflow: hidden; }
+.wbl { background: var(--gold); display: block; }
+.wbp { background: light-dark(#1f3a6b, #8fb0e8); display: block; }
+.wblab { font-size: 12px; color: var(--mut); text-align: center; white-space: nowrap; }
+.legendrow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.key { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.key.kl { background: var(--gold); }
+.key.kp { background: light-dark(#1f3a6b, #8fb0e8); margin-left: 8px; }
+.spark { width: 100%; max-width: 420px; height: auto; display: block; }
+.spark .sline { fill: none; stroke: light-dark(#1f3a6b, #8fb0e8); stroke-width: 2; }
+.spark .sdot { fill: var(--gold); }
+.spark .sref { stroke: var(--line); stroke-dasharray: 4 4; }
+.badges { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13em, 1fr)); gap: 10px; }
+.badges li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; opacity: .6; }
+.badges li.on { opacity: 1; }
+.badges li > span:last-child { display: grid; }
+.bdot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.badges li.on .bdot { background: var(--gold); border-color: var(--gold); color: #0c1a33; }
+.recs { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22em), 1fr)); gap: 12px; }
+.recs li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
+.recs li > span { display: grid; }
+.recplay { width: 44px; height: 44px; border-radius: 8px; background: #0c1a33; color: var(--gold); display: grid; place-items: center; text-decoration: none; font-size: 16px; }
