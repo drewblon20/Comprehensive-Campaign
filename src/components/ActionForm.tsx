@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import type { FormState } from "@/app/actions";
 
 type Props = {
@@ -9,6 +9,8 @@ type Props = {
   className?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  /** Clear the fields after a successful save, e.g. a reply box. */
+  resetOnOk?: boolean;
 };
 
 export function Submit({ label, pending, className = "btn" }: { label: string; pending: boolean; className?: string }) {
@@ -19,11 +21,16 @@ export function Submit({ label, pending, className = "btn" }: { label: string; p
   );
 }
 
-export function ActionForm({ action, submitLabel, className, children, footer }: Props) {
+export function ActionForm({ action, submitLabel, className, children, footer, resetOnOk }: Props) {
   const [state, formAction, pending] = useActionState(action, undefined);
   const [copied, setCopied] = useState(false);
+  const ref = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (resetOnOk && state?.ok) ref.current?.reset();
+  }, [state, resetOnOk]);
   return (
     <form
+      ref={ref}
       className={className ?? "form"}
       noValidate
       // Submitting through onSubmit (not the action prop) keeps what people typed

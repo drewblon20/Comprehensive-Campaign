@@ -160,8 +160,8 @@ model User {
   passwordHash    String
   createdAt       DateTime            @default(now())
   memberships     Membership[]
-  assignedToMe    Assignment[]    @relation("AssignedTo")
-  assignedByMe    Assignment[]    @relation("AssignedBy")
+  assignedToMe    Assignment[]        @relation("AssignedTo")
+  assignedByMe    Assignment[]        @relation("AssignedBy")
   scenarioAnswers ScenarioAnswer[]
   genScenarios    GeneratedScenario[]
   videoViews      VideoView[]
@@ -194,6 +194,8 @@ model User {
   prospects       Prospect[]          @relation("ProspectOwner")
   posts           Post[]
   completions     LessonCompletion[]
+  threadLikes     ThreadLike[]
+  replyLikes      ReplyLike[]
   threads         Thread[]
   replies         Reply[]
   isSuperAdmin    Boolean             @default(false)
@@ -212,8 +214,8 @@ model User {
   talkMaxTier     Int                 @default(8)
   meetingsAsked   Meeting[]           @relation("MeetingRequester")
   meetingsHosted  Meeting[]           @relation("MeetingHost")
-  simSessions     SimSession[] @relation("SimHost")
-  simPartnered    SimSession[] @relation("SimPartner")
+  simSessions     SimSession[]        @relation("SimHost")
+  simPartnered    SimSession[]        @relation("SimPartner")
   usage           Usage[]
   shares          Share[]
   comments        Comment[]
@@ -282,16 +284,16 @@ model Invite {
 }
 
 model Campaign {
-  id         String       @id @default(cuid())
-  name       String
-  goal       Decimal      @db.Decimal(14, 2)
-  startDate  DateTime     @db.Date
-  endDate    DateTime     @db.Date
-  orgId      String       @unique
-  org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  priorities Priority[]
-  gifts      Gift[]
-  prospects  Prospect[]
+  id            String       @id @default(cuid())
+  name          String
+  goal          Decimal      @db.Decimal(14, 2)
+  startDate     DateTime     @db.Date
+  endDate       DateTime     @db.Date
+  orgId         String       @unique
+  org           Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  priorities    Priority[]
+  gifts         Gift[]
+  prospects     Prospect[]
   /// Latest AI strategist brief (JSON) and when it was written
   strategyBrief Json?
   strategyAt    DateTime?
@@ -554,49 +556,49 @@ model Gift {
 }
 
 model Prospect {
-  id               String    @id @default(cuid())
+  id               String            @id @default(cuid())
   name             String
-  stage            Stage     @default(IDENTIFIED)
-  ask              Decimal   @db.Decimal(14, 2)
-  lastContact      DateTime? @db.Date
-  notes            String    @default("")
-  createdAt        DateTime  @default(now())
+  stage            Stage             @default(IDENTIFIED)
+  ask              Decimal           @db.Decimal(14, 2)
+  lastContact      DateTime?         @db.Date
+  notes            String            @default("")
+  createdAt        DateTime          @default(now())
   campaignId       String
   priorityId       String?
   ownerId          String?
-  campaign         Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  priority         Priority? @relation(fields: [priorityId], references: [id], onDelete: SetNull)
-  owner            User?     @relation("ProspectOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  campaign         Campaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  priority         Priority?         @relation(fields: [priorityId], references: [id], onDelete: SetNull)
+  owner            User?             @relation("ProspectOwner", fields: [ownerId], references: [id], onDelete: SetNull)
   /// Record ID in the organization's CRM, for re-imports
   externalId       String?
   /// Which system it came from, e.g. "Raiser's Edge NXT"
-  crm              String    @default("")
-  location         String    @default("")
+  crm              String            @default("")
+  location         String            @default("")
   age              Int?
   /// Estimated giving capacity from a wealth screening
-  capacity         Decimal?  @db.Decimal(14, 2)
-  lifetimeGiving   Decimal   @default(0) @db.Decimal(14, 2)
-  largestGift      Decimal   @default(0) @db.Decimal(14, 2)
-  lastGiftDate     DateTime? @db.Date
+  capacity         Decimal?          @db.Decimal(14, 2)
+  lifetimeGiving   Decimal           @default(0) @db.Decimal(14, 2)
+  largestGift      Decimal           @default(0) @db.Decimal(14, 2)
+  lastGiftDate     DateTime?         @db.Date
   firstGiftYear    Int?
-  giftYears        Int       @default(0)
-  eventsAttended   Int       @default(0)
-  alumni           Boolean   @default(false)
-  volunteer        Boolean   @default(false)
-  boardOrCommittee Boolean   @default(false)
+  giftYears        Int               @default(0)
+  eventsAttended   Int               @default(0)
+  alumni           Boolean           @default(false)
+  volunteer        Boolean           @default(false)
+  boardOrCommittee Boolean           @default(false)
   research         ProspectResearch?
   stageEvents      StageEvent[]
   reports          ContactReport[]
   invitations      Invitation[]
-  mentionsOut      Mention[]       @relation("MentionSource")
-  mentionsIn       Mention[]       @relation("MentionTarget")
-  relationsFrom    Relationship[]  @relation("RelFrom")
-  relationsTo      Relationship[]  @relation("RelTo")
+  mentionsOut      Mention[]         @relation("MentionSource")
+  mentionsIn       Mention[]         @relation("MentionTarget")
+  relationsFrom    Relationship[]    @relation("RelFrom")
+  relationsTo      Relationship[]    @relation("RelTo")
   /// Interests and affiliations, comma-separated (from the CRM or added by hand), used to suggest ways to engage
-  interests        String          @default("")
+  interests        String            @default("")
   /// The next follow-up the owner committed to, and what it is. Drives reminders.
-  followUpOn       DateTime?       @db.Date
-  followUpNote     String          @default("")
+  followUpOn       DateTime?         @db.Date
+  followUpNote     String            @default("")
 
   @@unique([campaignId, externalId])
   @@index([campaignId])
@@ -621,6 +623,8 @@ model Thread {
   author         User?         @relation(fields: [authorId], references: [id], onDelete: Cascade)
   org            Organization? @relation(fields: [orgId], references: [id], onDelete: Cascade)
   replies        Reply[]
+  likes          ThreadLike[]
+  editedAt       DateTime?
   cohortId       String?
   cohort         Cohort?       @relation(fields: [cohortId], references: [id], onDelete: Cascade)
 
@@ -636,11 +640,35 @@ model Reply {
   threadId  String
   authorId  String
   orgId     String
+  editedAt  DateTime?
   thread    Thread       @relation(fields: [threadId], references: [id], onDelete: Cascade)
   author    User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
   org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  likes     ReplyLike[]
 
   @@index([threadId, createdAt])
+}
+
+/// One person liking a discussion post. Kept separate so a like can be undone.
+model ThreadLike {
+  threadId  String
+  userId    String
+  createdAt DateTime @default(now())
+  thread    Thread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([threadId, userId])
+}
+
+/// One person liking a reply in a discussion.
+model ReplyLike {
+  replyId   String
+  userId    String
+  createdAt DateTime @default(now())
+  reply     Reply    @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([replyId, userId])
 }
 
 /// A headline from a public news feed about nonprofits. Only the headline,
@@ -817,33 +845,33 @@ model Meeting {
 
 /// A practice conversation with an AI donor.
 model SimSession {
-  id         String       @id @default(cuid())
+  id                String       @id @default(cuid())
   /// The donor as built: name, age, location, giving history, purpose...
-  persona    Json
+  persona           Json
   /// [{ role: "you" | "donor", text }]
-  transcript Json         @default("[]")
+  transcript        Json         @default("[]")
   /// "pro" when the person practises as the fundraiser; "donor" when they play the donor and an AI development officer leads
-  seat       String       @default("pro")
+  seat              String       @default("pro")
   /// "ai" when a language model played the donor, "practice" for the built-in donor
-  engine     String       @default("practice")
+  engine            String       @default("practice")
   /// Video donor (Tavus): the conversation id and room URL, and when the call started and ended
-  videoId    String?
-  videoUrl   String?
-  videoStart DateTime?
-  videoEnd   DateTime?
+  videoId           String?
+  videoUrl          String?
+  videoStart        DateTime?
+  videoEnd          DateTime?
   /// When the video call's transcript was added to the meeting (so it's added once)
   videoTranscriptAt DateTime?
-  score      Int?
-  feedback   Json?
-  createdAt  DateTime     @default(now())
-  endedAt    DateTime?
-  userId     String
-  orgId      String
-  user       User         @relation("SimHost", fields: [userId], references: [id], onDelete: Cascade)
+  score             Int?
+  feedback          Json?
+  createdAt         DateTime     @default(now())
+  endedAt           DateTime?
+  userId            String
+  orgId             String
+  user              User         @relation("SimHost", fields: [userId], references: [id], onDelete: Cascade)
   /// A colleague from the same organization who joins the meeting live (two professionals, one donor)
-  partnerId  String?
-  partner    User?        @relation("SimPartner", fields: [partnerId], references: [id], onDelete: SetNull)
-  org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  partnerId         String?
+  partner           User?        @relation("SimPartner", fields: [partnerId], references: [id], onDelete: SetNull)
+  org               Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
   @@index([partnerId])
@@ -879,33 +907,33 @@ model Setting {
 /// and confirmed by staff. Never holds health, religion, politics beyond public
 /// filings, or anything not from a public source.
 model ProspectResearch {
-  prospectId       String    @id
-  prospect         Prospect  @relation(fields: [prospectId], references: [id], onDelete: Cascade)
-  title            String    @default("")
-  employer         String    @default("")
+  prospectId   String    @id
+  prospect     Prospect  @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  title        String    @default("")
+  employer     String    @default("")
   /// public_exec, private_owner, senior, professional, retired, other
-  career           String    @default("")
+  career       String    @default("")
   /// Estimated value of real estate owned (public property records)
-  realEstate       Decimal?  @db.Decimal(14, 2)
-  properties       Int       @default(0)
+  realEstate   Decimal?  @db.Decimal(14, 2)
+  properties   Int       @default(0)
   /// Public company stock held as an insider (SEC filings)
-  stock            Decimal?  @db.Decimal(14, 2)
+  stock        Decimal?  @db.Decimal(14, 2)
   /// Value of a business owned, or proceeds from a reported sale
-  business         Decimal?  @db.Decimal(14, 2)
+  business     Decimal?  @db.Decimal(14, 2)
   /// Assets of a family foundation they direct (IRS Form 990-PF)
-  foundation       Decimal?  @db.Decimal(14, 2)
+  foundation   Decimal?  @db.Decimal(14, 2)
   /// Gifts to other organizations found in annual reports and donor lists: [{org, amount, year}]
-  publicGifts      Json      @default("[]")
+  publicGifts  Json      @default("[]")
   /// Nonprofit boards and other affiliations
-  affiliations     String    @default("")
+  affiliations String    @default("")
   /// [{label, url}]
-  sources          Json      @default("[]")
-  summary          String    @default("")
+  sources      Json      @default("[]")
+  summary      String    @default("")
   /// Last AI research run, and its unconfirmed suggestions
-  aiAt             DateTime?
-  aiDraft          Json?
-  updatedAt        DateTime  @updatedAt
-  updatedById      String?
+  aiAt         DateTime?
+  aiDraft      Json?
+  updatedAt    DateTime  @updatedAt
+  updatedById  String?
 }
 
 /// Each stage change on a prospect, for results reporting.
@@ -988,14 +1016,14 @@ model ContactReport {
 
 /// Another prospect named in a contact report: connects people nobody linked by hand.
 model Mention {
-  id         String        @id @default(cuid())
-  reportId   String
-  sourceId   String
-  targetId   String
-  snippet    String
-  report     ContactReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
-  source     Prospect      @relation("MentionSource", fields: [sourceId], references: [id], onDelete: Cascade)
-  target     Prospect      @relation("MentionTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  id       String        @id @default(cuid())
+  reportId String
+  sourceId String
+  targetId String
+  snippet  String
+  report   ContactReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  source   Prospect      @relation("MentionSource", fields: [sourceId], references: [id], onDelete: Cascade)
+  target   Prospect      @relation("MentionTarget", fields: [targetId], references: [id], onDelete: Cascade)
 
   @@unique([reportId, targetId])
   @@index([targetId])

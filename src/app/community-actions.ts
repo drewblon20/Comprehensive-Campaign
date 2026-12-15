@@ -92,3 +92,49 @@ export async function deleteReply(fd: FormData) {
   revalidatePath(`/community/t/${r.threadId}`);
   refresh();
 }
+
+/** People can fix their own discussion post or reply. Only the author can edit. */
+export async function editThread(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession();
+  const r = parse(z.object({ id: z.string().min(1), title: required("A title", 200), body: required("Your post", 10_000) }), fd);
+  if ("error" in r) return r;
+  const t = await db.thread.findFirst({ where: { id: r.data.id, authorId: s.user.id }, select: { group: true } });
+  if (!t) return { error: "You can only edit your own posts." };
+  await db.thread.update({ where: { id: r.data.id }, data: { title: r.data.title, body: r.data.body, editedAt: new Date() } });
+  revalidatePath(`/community/t/${r.data.id}`);
+  refresh(t.group);
+  return { ok: "Saved." };
+}
+
+export async function editReply(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession();
+  const r = parse(z.object({ id: z.string().min(1), body: required("Your reply", 10_000) }), fd);
+  if ("error" in r) return r;
+  const reply = await db.reply.findFirst({ where: { id: r.data.id, authorId: s.user.id }, select: { threadId: true } });
+  if (!reply) return { error: "You can only edit your own replies." };
+  await db.reply.update({ where: { id: r.data.id }, data: { body: r.data.body, editedAt: new Date() } });
+  revalidatePath(`/community/t/${reply.threadId}`);
+  return { ok: "Saved." };
+}
+
+/** Like or unlike a discussion post or a reply. Clicking again takes the like back. */
+export async function toggleLike(fd: FormData) {
+  const s = await requireSession();
+  const kind = String(fd.get("kind"));
+  const id = String(fd.get("id"));
+  if (kind === "thread") {
+    const t = await db.thread.findUnique({ where: { id }, select: { id: true, cohortId: true } });
+    if (!t || !(await canSeeCohort(s, t.cohortId))) return;
+    const key = { threadId_userId: { threadId: id, userId: s.user.id } };
+    if (await db.threadLike.findUnique({ where: key })) await db.threadLike.delete({ where: key });
+    else await db.threadLike.create({ data: { threadId: id, userId: s.user.id } });
+    revalidatePath(`/community/t/${id}`);
+  } else if (kind === "reply") {
+    const r = await db.reply.findUnique({ where: { id }, select: { threadId: true, thread: { select: { cohortId: true } } } });
+    if (!r || !(await canSeeCohort(s, r.thread.cohortId))) return;
+    const key = { replyId_userId: { replyId: id, userId: s.user.id } };
+    if (await db.replyLike.findUnique({ where: key })) await db.replyLike.delete({ where: key });
+    else await db.replyLike.create({ data: { replyId: id, userId: s.user.id } });
+    revalidatePath(`/community/t/${r.threadId}`);
+  }
+}

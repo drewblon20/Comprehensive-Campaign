@@ -1190,3 +1190,14 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .engage h2 { margin: 0; }
 .eng-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 24px; }
 .glance-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+/* Discussion likes and edits */
+.postacts { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 18px; margin-top: 6px; }
+.likeform { display: inline; }
+.likebtn { background: none; border: 0; padding: 0; font: inherit; font-size: 15px; color: var(--mut); cursor: pointer; min-height: 44px; }
+.likebtn:hover { color: var(--ink); }
+.likebtn.on { color: light-dark(#b4233a, #ff8a9c); font-weight: 600; }
+.editbox { flex: 0 0 auto; }
+.editbox[open] { flex: 1 1 100%; }
+.editbox > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; color: var(--mut); font-size: 15px; }
+.editbox[open] > summary { color: var(--ink); }
