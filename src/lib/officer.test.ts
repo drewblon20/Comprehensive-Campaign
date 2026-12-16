@@ -76,3 +76,21 @@ describe("open question quote", () => {
     expect(openQuestionIn("Thanks for coming. Tell me about your family.")).toBe("Tell me about your family.");
   });
 });
+
+describe("officer knowledge from the organization's own courses", () => {
+  const bare: OrgKnowledge = { orgName: "Texas Tech University", tagline: "", caseStatement: "", campaign: null, priorities: [], stories: [], talkingPoints: "" };
+  const withCourses: OrgKnowledge = {
+    ...bare,
+    background: [{ course: "ON&ON in plain words", points: Array.from({ length: 10 }, (_, i) => `Point ${i + 1}`) }],
+  };
+  it("writes the course takeaways into what the officer knows", () => {
+    const t = knowledgeText(withCourses);
+    expect(t).toContain("What your institution teaches its own staff");
+    expect(t).toContain("ON&ON in plain words:\n- Point 1");
+  });
+  it("doesn't ask for a campaign or priorities when the courses cover them", () => {
+    expect(knowledgeGaps(bare)).toContain("a campaign with a goal");
+    expect(knowledgeGaps(withCourses)).not.toContain("a campaign with a goal");
+    expect(knowledgeGaps(withCourses)).not.toContain("campaign priorities");
+  });
+});

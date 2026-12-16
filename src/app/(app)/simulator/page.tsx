@@ -14,6 +14,14 @@ import { AGE_BANDS } from "@/lib/random-donor";
 import { VIDEO_CALL_MINUTES, videoEnabled } from "@/lib/tavus";
 import { skillScores, type Fb } from "@/lib/coach";
 
+/** The four kinds of meeting people most want to see done well, shown first. */
+const FOCUS: [string, string, string][] = [
+  ["cultivation", "Engagement", "Reconnect, learn what they care about and invite them closer. No ask."],
+  ["stewardship", "Stewardship", "Thank them and show what their gift has done. No ask."],
+  ["ask", "Major giving", "Discovery, then a specific ask tied to a priority."],
+  ["planned", "Planned giving", "A gentle conversation about legacy and their estate plans."],
+];
+
 export const metadata = { title: "Donor simulator" };
 
 export default async function Simulator() {
@@ -77,13 +85,28 @@ export default async function Simulator() {
         {seatsOn && (
           <section className="panel seats" aria-labelledby="sw" style={{ marginBottom: 24 }}>
             <h2 id="sw">Switch seats: you play the donor</h2>
-            <p className="small muted">Hear how a strong meeting sounds. You play the donor; an AI development officer from {know.orgName} runs the meeting using your campaign&apos;s case, priorities, progress and impact stories. Afterwards, every line the officer said is labelled with what it did and why it works. Nothing is scored.</p>
+            <p className="small muted">Hear how a strong meeting sounds. You play the donor; an AI development officer from {know.orgName} runs the meeting using your case for support, talking points, campaign and your own courses, so it speaks about {know.orgName} the way your staff are taught to. Afterwards, every line the officer said is labelled with what it did and why it works. Nothing is scored.</p>
             {gaps.length > 0 && (
               <p className="small msg">The officer only knows what your organization has written down, and it&apos;s missing {gaps.join(", ")}. Without them the officer stays general and offers to follow up.{admin ? <> <Link href="/settings#officer">Add them in Settings</Link>.</> : " Ask an administrator to add them in Settings."}</p>
             )}
             <ActionForm action={startOfficer} submitLabel={video ? "Meet the officer on video" : "Meet the officer"} className="form">
               <Field id="o_play" name="play" label="You'll play" type="select" options={[["me", "Yourself, a prospective donor"], ...PRESETS.filter((p) => kindOf(p.p) !== "couple").map((p) => [p.key, `${p.p.name}: ${p.label}`] as [string, string])]} />
-              <Field id="o_purpose" name="purpose" label="The officer's goal" type="select" options={[["", "The donor's usual goal"], ...PURPOSES.map(([v, t]) => [v, t] as [string, string])]} />
+              <fieldset className="field wide focuschips">
+                <legend>What the officer is there to do</legend>
+                {FOCUS.map(([v, t, d], i) => (
+                  <label key={v} className="chip">
+                    <input type="radio" name="purpose" value={v} defaultChecked={i === 0} />
+                    <span><b>{t}</b><span className="small muted">{d}</span></span>
+                  </label>
+                ))}
+                <details className="small">
+                  <summary>More meeting goals</summary>
+                  {PURPOSES.filter(([v]) => !FOCUS.some((f) => f[0] === v)).map(([v, t]) => (
+                    <label key={v} className="chip"><input type="radio" name="purpose" value={v} /><span>{t}</span></label>
+                  ))}
+                </details>
+              </fieldset>
+              <Field id="o_conn" name="connection" label={`Your connection to ${know.orgName}`} wide hint="Optional. For example: a 1998 business graduate who gives to scholarships, or a parent of a current student." />
               <Field id="o_priority" name="priority" label="Priority to discuss" type="select" options={[["", know.priorities.length ? "Officer chooses from what you share" : "No priorities set up yet"], ...know.priorities.map((p) => [p.name, p.name] as [string, string])]} />
               <Field id="o_ask" name="askAmount" label="Ask amount, if it's an ask ($)" hint="Leave blank to use the donor's" />
               <Field id="o_officer" name="officer" label="Officer" type="select" options={[["", "Any"], ["woman", "Woman"], ["man", "Man"]]} />

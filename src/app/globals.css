@@ -1242,3 +1242,14 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .recs li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
 .recs li > span { display: grid; }
 .recplay { width: 44px; height: 44px; border-radius: 8px; background: #0c1a33; color: var(--gold); display: grid; place-items: center; text-decoration: none; font-size: 16px; }
+/* Switch seats: what the officer is there to do */
+.focuschips { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr)); gap: 10px; }
+.focuschips legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.focuschips .chip { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; border: 1px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; background: var(--card, transparent); min-height: 44px; }
+.focuschips .chip > span { display: grid; gap: 2px; }
+.focuschips .chip:has(input:checked) { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 35%, transparent); }
+.focuschips input { margin-top: 3px; accent-color: var(--gold); }
+.focuschips details { grid-column: 1 / -1; }
+.focuschips details > summary { cursor: pointer; text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
+.focuschips details[open] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr)); gap: 8px; }
+.focuschips details[open] > summary { grid-column: 1 / -1; }

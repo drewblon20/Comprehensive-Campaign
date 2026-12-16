@@ -13,6 +13,8 @@ export type OrgKnowledge = {
   priorities: { name: string; goal: number; raised: number }[];
   stories: { title: string; body: string; quote: string; who: string }[];
   talkingPoints: string;
+  /** Key facts from the organization's own courses (lesson takeaways), grouped by course. */
+  background?: { course: string; points: string[] }[];
 };
 
 const usd = (n: number) => (n >= 1e6 ? `$${+(n / 1e6).toFixed(1)} million` : `$${Math.round(n).toLocaleString("en-US")}`);
@@ -20,9 +22,11 @@ const usd = (n: number) => (n >= 1e6 ? `$${+(n / 1e6).toFixed(1)} million` : `$$
 /** What's missing from what the officer knows, worst first, so the setup page can say what to fill in. */
 export function knowledgeGaps(k: OrgKnowledge): string[] {
   const gaps: string[] = [];
+  // An organization that has written its own courses has usually covered its campaign and priorities there.
+  const courses = (k.background ?? []).reduce((n, c) => n + c.points.length, 0) >= 10;
   if (k.caseStatement.trim().length < 150) gaps.push("a case for support (why this campaign, why now)");
-  if (!k.campaign) gaps.push("a campaign with a goal");
-  if (!k.priorities.length) gaps.push("campaign priorities");
+  if (!k.campaign && !courses) gaps.push("a campaign with a goal");
+  if (!k.priorities.length && !courses) gaps.push("campaign priorities");
   if (k.talkingPoints.trim().length < 40) gaps.push("talking points (gift levels, naming minimums, ways to give)");
   return gaps;
 }
@@ -38,6 +42,9 @@ export function knowledgeText(k: OrgKnowledge): string {
   if (k.priorities.length) out.push(`Campaign priorities:\n${k.priorities.map((p) => `- ${p.name}: goal ${usd(p.goal)}, ${usd(p.raised)} raised`).join("\n")}`);
   if (k.stories.length) out.push(`Stories you can tell (use the real details, briefly):\n${k.stories.map((s) => `- ${s.title}: ${s.body}${s.quote ? ` "${s.quote}"${s.who ? ` (${s.who})` : ""}` : ""}`).join("\n")}`);
   if (k.talkingPoints.trim()) out.push(`Talking points from your office:\n${k.talkingPoints.trim()}`);
+  if (k.background?.length) {
+    out.push(`What your institution teaches its own staff (from its courses). Use these facts naturally, one at a time, never as a lecture. Where a point says to check a figure or date, don't quote one; offer to follow up:\n${k.background.map((c) => `${c.course}:\n${c.points.map((x) => `- ${x}`).join("\n")}`).join("\n")}`);
+  }
   return out.join("\n\n");
 }
 

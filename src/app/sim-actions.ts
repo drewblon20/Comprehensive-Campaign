@@ -130,14 +130,21 @@ export async function loadKnowledge(orgId: string): Promise<OrgKnowledge> {
   const raised = (id: string | null) => Number(sums.find((x) => x.priorityId === id)?._sum.amount ?? 0);
   const total = sums.reduce((n, x) => n + Number(x._sum.amount ?? 0), 0);
   const stories = (Array.isArray(org.impactStories) ? org.impactStories : []) as { title?: string; body?: string; quote?: string; who?: string }[];
+  // The organization's own courses: their lesson takeaways are what its staff are taught to say.
+  const courses = await db.course.findMany({ where: { orgId }, orderBy: { sort: "asc" }, take: 12, select: { title: true, lessons: { orderBy: { sort: "asc" }, select: { takeaways: true } } } });
+  const background = courses
+    .map((c) => ({ course: c.title, points: c.lessons.flatMap((l) => l.takeaways).filter(Boolean).slice(0, 24) }))
+    .filter((c) => c.points.length);
   return {
-    orgName: org.name,
+    // A demo account's "(demo)" label is for us, not for the officer to say out loud.
+    orgName: org.name.replace(/\s*\(demo\)\s*$/i, ""),
     tagline: org.tagline,
     caseStatement: org.caseStatement,
     campaign: c ? { name: c.name, goal: Number(c.goal), raised: total, endDate: c.endDate.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }) } : null,
     priorities: c ? c.priorities.map((p) => ({ name: p.name, goal: Number(p.goal), raised: raised(p.id) })) : [],
     stories: stories.filter((x) => x.title || x.body).map((x) => ({ title: x.title ?? "", body: x.body ?? "", quote: x.quote ?? "", who: x.who ?? "" })),
     talkingPoints: org.talkingPoints,
+    background,
   };
 }
 
@@ -151,11 +158,13 @@ export async function startOfficer(_: FormState, fd: FormData): Promise<FormStat
   const play = String(fd.get("play") ?? "");
   const preset = PRESETS.find((x) => x.key === play && kindOf(x.p) !== "couple");
   const base: Persona = preset ? { ...preset.p } : {
-    name: s.user.name || "Alex Donor", gender: "", age: null, location: "", occupation: "", connection: "A prospective donor the officer is meeting for the first time",
+    name: s.user.name || "Alex Donor", gender: "", age: null, location: "", occupation: "",
+    connection: String(fd.get("connection") ?? "").trim().slice(0, 300) || "A prospective donor the officer is meeting for the first time",
     givingHistory: "", largestGift: 0, capacity: "", interactions: "", interests: "", family: "", objections: "", purpose: "discovery", askAmount: 0, designation: "", personality: "warm", difficulty: "realistic",
   };
   const purpose = PURPOSES.find((x) => x[0] === fd.get("purpose"))?.[0] ?? base.purpose;
   const k = await loadKnowledge(s.org.id);
+  if (preset && String(fd.get("connection") ?? "").trim()) base.connection = String(fd.get("connection")).trim().slice(0, 300);
   const prio = k.priorities.find((x) => x.name === fd.get("priority"));
   const amount = Number(String(fd.get("askAmount") ?? "").replace(/[$,]/g, ""));
   const g = String(fd.get("officer") ?? "");
