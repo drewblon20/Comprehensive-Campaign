@@ -151,6 +151,7 @@ model Organization {
   impactStories      Json                @default("[]")
   /// Private notes for the practice development officer: naming levels, gift minimums, vehicles accepted, who follows up
   talkingPoints      String              @default("")
+  strategyNotes      String              @default("")
 }
 
 model User {

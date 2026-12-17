@@ -19,7 +19,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   const c = await loadCampaign(s.org.id);
   const donors = s.org.features.includes("PIPELINE");
   const slug = await ensureOrgSlug(s.org.id);
-  const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true, emailDomain: true, rosterPublic: true, caseStatement: true, talkingPoints: true } });
+  const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true, emailDomain: true, rosterPublic: true, caseStatement: true, talkingPoints: true, strategyNotes: true } });
   const base = (process.env.APP_URL ?? "").replace(/\/$/, "");
   const rows = [...c.priorities.map((p) => ({ id: p.id, name: p.name, goal: String(p.goal) })), { id: "", name: "", goal: "" }, { id: "", name: "", goal: "" }];
   return (
@@ -72,11 +72,12 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         </div>
         {s.org.features.includes("SIMULATOR") && (
           <div className="panel" style={{ marginTop: 20 }} id="officer">
-            <div className="ph"><h2>What the practice officer knows</h2></div>
-            <p className="small muted">In the donor simulator&rsquo;s &ldquo;Switch seats&rdquo; mode, an AI development officer asks you, as the donor, for a gift. It only knows what you write here. This stays private to your team.</p>
+            <div className="ph"><h2>What the officer and strategist know</h2></div>
+            <p className="small muted">The AI development officer (&ldquo;Switch seats&rdquo;) and the video strategist use what you write here, along with your campaign, priorities, impact stories and your own courses. The strategist also brings general knowledge of the profession. This stays private to your team.</p>
             <ActionForm action={saveOfficerKnowledge} submitLabel="Save">
               <Field name="caseStatement" label="Why this campaign" type="textarea" defaultValue={org.caseStatement} wide hint="Two or three short paragraphs: the need, what the campaign will change, and why now." />
               <Field name="talkingPoints" label="Talking points" type="textarea" defaultValue={org.talkingPoints} wide hint="For example: endowed scholarships start at $50,000 and can be pledged over five years; naming a lab is $250,000; we accept stock, IRA rollovers and bequests." />
+              <Field name="strategyNotes" label="Anything else the strategist should know about your institution" type="textarea" defaultValue={org.strategyNotes} wide hint="Policies, structure and goals: for example, gift acceptance rules, giving societies and their levels, this year's goals and metrics (visits, proposals, dollars), who approves proposals, how prospects are assigned, key dates, colleges and their priorities. No donor names or private details." />
             </ActionForm>
           </div>
         )}

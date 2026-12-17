@@ -80,6 +80,17 @@ export default async function Simulator() {
             </div>
           </section>
         )}
+        {video && (
+          <section className="panel" aria-labelledby="sg" style={{ marginBottom: 24 }}>
+            <div className="vh">
+              <div>
+                <h2 id="sg">Strategist</h2>
+                <p className="small muted">A video session with a senior advancement strategist who knows the profession and your institution. Bring a real situation and leave with a plan.</p>
+              </div>
+              <Link className="btn ghost" href="/strategist">Talk it through</Link>
+            </div>
+          </section>
+        )}
 
         <section className="panel surprise" aria-labelledby="sp" style={{ marginBottom: 24 }}>
           <h2 id="sp">Surprise me</h2>

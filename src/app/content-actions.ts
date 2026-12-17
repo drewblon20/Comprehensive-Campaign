@@ -307,12 +307,13 @@ export async function savePublicPage(_: FormState, fd: FormData): Promise<FormSt
 /** What the practice development officer knows ("Switch seats" in the simulator): the case for support and talking points. Private to the team. */
 export async function saveOfficerKnowledge(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireSession(canManageTeam);
-  const r = parse(z.object({ caseStatement: text(4000), talkingPoints: text(3000) }), fd);
+  const r = parse(z.object({ caseStatement: text(4000), talkingPoints: text(3000), strategyNotes: text(10000) }), fd);
   if ("error" in r) return r;
-  await db.organization.update({ where: { id: s.org.id }, data: { caseStatement: r.data.caseStatement, talkingPoints: r.data.talkingPoints } });
+  await db.organization.update({ where: { id: s.org.id }, data: { caseStatement: r.data.caseStatement, talkingPoints: r.data.talkingPoints, ...(fd.has("strategyNotes") ? { strategyNotes: r.data.strategyNotes } : {}) } });
   revalidatePath("/settings");
   revalidatePath("/simulator");
-  return { ok: "Saved. The practice officer will use this from now on." };
+  revalidatePath("/strategist");
+  return { ok: "Saved. The officer and strategist will use this from now on." };
 }
 
 /** Private talking points for the practice development officer ("Switch seats" in the simulator). Never shown on the public page. */

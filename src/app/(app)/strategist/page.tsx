@@ -1,0 +1,102 @@
+import Link from "next/link";
+import { requireFeature } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { ActionForm } from "@/components/ActionForm";
+import { startStrategist, strategistSessionsThisMonth } from "@/app/strategist-actions";
+import { callPlan } from "@/lib/coldcall";
+import { FOCUSES, ROLES, SESSIONS_PER_PERSON, STRATEGIST_MINUTES, type StrategistPlan, type StrategistSetup } from "@/lib/strategist";
+import { canManageTeam } from "@/lib/permissions";
+import { videoEnabled } from "@/lib/tavus";
+
+export const metadata = { title: "Strategist" };
+
+export default async function Strategist() {
+  const s = await requireFeature("SIMULATOR");
+  const on = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
+  const allowed = SESSIONS_PER_PERSON[callPlan(s.org.features)];
+  const used = await strategistSessionsThisMonth(s.user.id, s.org.id);
+  const left = Math.max(0, allowed - used);
+  const member = await db.membership.findFirst({ where: { userId: s.user.id, orgId: s.org.id }, select: { team: true } });
+  const myRole = ROLES.find((r) => r.key === member?.team)?.key ?? "Major Gifts";
+  const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { strategyNotes: true, caseStatement: true, talkingPoints: true } });
+  const thin = !org.strategyNotes.trim() && org.caseStatement.trim().length < 150;
+  const past = await db.simSession.findMany({ where: { userId: s.user.id, orgId: s.org.id, mode: "strategist", endedAt: { not: null } }, orderBy: { createdAt: "desc" }, take: 10, select: { id: true, persona: true, feedback: true, createdAt: true } });
+
+  return (
+    <main className="band">
+      <div className="wrap">
+        <div className="vh">
+          <div>
+            <h1>Strategist</h1>
+            <p className="muted">A video session with a senior advancement strategist who knows the profession and knows {s.org.name.replace(/\s*\(demo\)\s*$/i, "")}. Bring a real situation: a donor, a program, a campaign question, your team or your career. Up to {STRATEGIST_MINUTES} minutes, and you leave with a written plan.</p>
+          </div>
+        </div>
+
+        <section className="panel" aria-labelledby="al" style={{ marginBottom: 24 }}>
+          <div className="vh"><h2 id="al">Your sessions this month</h2><b>{left} of {allowed} left</b></div>
+          <span className="callbar" aria-hidden="true"><i className={left ? "" : "low"} style={{ width: `${Math.min(100, Math.round((used / allowed) * 100))}%` }} /></span>
+          <p className="small muted">{allowed} video session{allowed === 1 ? "" : "s"} per person each month on your plan. Sessions reset on the 1st.</p>
+        </section>
+
+        {thin && canManageTeam(s.role) && (
+          <p className="panel small" style={{ marginBottom: 24 }}><b>Make the strategist yours.</b> It already knows your campaign, priorities, stories and courses. Add your policies, structure and goals in <Link href="/settings#officer">Settings → What the officer and strategist know</Link>.</p>
+        )}
+
+        {!on ? (
+          <p className="panel">The video strategist turns on when video practice is set up for your organization.</p>
+        ) : (
+          <section className="panel" aria-labelledby="ns" style={{ marginBottom: 24 }}>
+            <h2 id="ns">Book a session now</h2>
+            <ActionForm action={startStrategist} submitLabel={left ? "Start the video session" : "No sessions left this month"} className="form">
+              <Field label="Your area" name="role">
+                <select id="role" name="role" defaultValue={myRole}>{ROLES.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}</select>
+              </Field>
+              <fieldset className="field wide focuschips">
+                <legend>What do you want to work on?</legend>
+                {FOCUSES.map(([v, t], i) => (
+                  <label key={v} className="chip"><input type="radio" name="focus" value={v} defaultChecked={i === 0} /><span><b>{t}</b></span></label>
+                ))}
+              </fieldset>
+              <Field label="Tell the strategist about it (optional, helps a lot)" name="situation" wide>
+                <textarea id="situation" name="situation" rows={4} maxLength={1200} placeholder="For example: a $250,000 prospect went quiet after our proposal in March. Or: our day of giving dropped 12% and I need a new plan. Leave out donors' private details." />
+              </Field>
+              <fieldset className="field wide focuschips tight">
+                <legend>Strategist</legend>
+                <label className="chip"><input type="radio" name="face" value="" defaultChecked /><span><b>Either</b></span></label>
+                <label className="chip"><input type="radio" name="face" value="woman" /><span><b>Woman</b></span></label>
+                <label className="chip"><input type="radio" name="face" value="man" /><span><b>Man</b></span></label>
+              </fieldset>
+              <p className="small muted wide">Your browser will ask for your camera and microphone. Headphones give the clearest conversation. Only you see the session; it isn&apos;t recorded, and the transcript is kept for your plan.</p>
+            </ActionForm>
+          </section>
+        )}
+
+        {past.length > 0 && (
+          <section className="panel" aria-labelledby="ps">
+            <h2 id="ps">Your plans</h2>
+            <ul className="mlist">
+              {past.map((x) => {
+                const p = x.persona as unknown as StrategistSetup;
+                const plan = (x.feedback as { plan?: StrategistPlan | null } | null)?.plan;
+                return (
+                  <li key={x.id}>
+                    <Link href={`/strategist/${x.id}`}>{FOCUSES.find((f) => f[0] === p.focus)?.[1] ?? "Session"}</Link> with {p.strategist.name}{plan?.steps.length ? ` · ${plan.steps.length} steps` : ""} <span className="small muted">{x.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+      </div>
+    </main>
+  );
+}
+
+function Field({ label, name, children, wide = false }: { label: string; name: string; children: React.ReactNode; wide?: boolean }) {
+  return (
+    <div className={"field" + (wide ? " wide" : "")}>
+      <label htmlFor={name}>{label}</label>
+      {children}
+    </div>
+  );
+}

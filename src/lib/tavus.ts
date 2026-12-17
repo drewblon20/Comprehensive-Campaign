@@ -13,6 +13,8 @@ const apiKey = () => process.env.TAVUS_API_KEY || process.env.Tavus_API_Key || "
 export const videoEnabled = () => Boolean(apiKey());
 /** Longest single call, in minutes. */
 export const VIDEO_CALL_MINUTES = Math.max(1, Number(process.env.TAVUS_MAX_CALL_MINUTES) || 10);
+/** Longest strategist session (see lib/strategist), for closing sessions left open. */
+const STRATEGIST_SWEEP_MINUTES = 20;
 /** Minutes each organization may use per calendar month. */
 export const VIDEO_ORG_MINUTES = Math.max(0, Number(process.env.TAVUS_ORG_MINUTES_PER_MONTH) || 150);
 
@@ -85,7 +87,7 @@ const VIDEO_REALISM = `You are on a live video call, so talk the way people actu
 - If you didn't catch what they said, or it was cut off, say so briefly ("Sorry, you cut out there, what was that?") instead of guessing.
 - Never read out lists, never summarize the meeting, never sound like a customer-service agent.`;
 
-type Start = { replica: string; persona?: string; name: string; context: string; greeting: string; audioOnly?: boolean; seconds?: number };
+type Start = { replica: string; persona?: string; name: string; context: string; greeting: string; audioOnly?: boolean; seconds?: number; timeNote?: boolean };
 
 async function startConversation(simId: string, o: Start, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
   try {
@@ -93,7 +95,7 @@ async function startConversation(simId: string, o: Start, appUrl: string): Promi
       replica_id: o.replica,
       ...(o.persona ? { persona_id: o.persona } : {}),
       conversation_name: o.name,
-      conversational_context: o.audioOnly ? o.context : `${o.context}\n\nThis video meeting lasts at most ${VIDEO_CALL_MINUTES} minutes, so let it move at a realistic pace.`,
+      conversational_context: o.audioOnly || o.timeNote === false ? o.context : `${o.context}\n\nThis video meeting lasts at most ${VIDEO_CALL_MINUTES} minutes, so let it move at a realistic pace.`,
       ...(o.audioOnly ? { audio_only: true } : {}),
       custom_greeting: o.greeting,
       // Tavus only calls back to public addresses; locally the transcript is fetched after the call instead.
@@ -142,6 +144,20 @@ export async function startPhoneCall(simId: string, o: { gender: "woman" | "man"
   return startConversation(simId, { replica: pickReplica({ gender: o.gender, age: o.age }), persona: process.env.TAVUS_PERSONA_ID, name: o.name, context: o.context, greeting: o.greeting, audioOnly: true, seconds: o.seconds }, appUrl);
 }
 
+/** The strategist: a senior advisor on video, in an office setting, for up to the given minutes. */
+export async function startStrategistVideo(simId: string, o: { gender: "woman" | "man"; name: string; context: string; greeting: string; minutes: number }, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
+  return startConversation(simId, {
+    replica: process.env.TAVUS_STRATEGIST_REPLICA_ID || pickReplica({ gender: o.gender, age: 55 }, Math.random, { office: true }),
+    persona: process.env.TAVUS_OFFICER_PERSONA_ID,
+    name: o.name,
+    context: o.context,
+    greeting: o.greeting,
+    audioOnly: false,
+    seconds: o.minutes * 60,
+    timeNote: false,
+  }, appUrl);
+}
+
 export async function endVideo(id: string): Promise<void> {
   try { await call(`/conversations/${encodeURIComponent(id)}/end`); } catch { /* the call ends on its own at the time limit */ }
 }
@@ -184,7 +200,10 @@ export function toLines(t: { role?: string; content?: string }[]): Line[] {
 export async function sweepOpenVideos(where: { userId?: string; anyAge?: boolean } = {}): Promise<number> {
   const { db } = await import("@/lib/db");
   const cutoff = new Date(Date.now() - (VIDEO_CALL_MINUTES + 3) * 60_000);
-  const open = await db.simSession.findMany({ where: { ...(where.userId ? { userId: where.userId } : {}), videoId: { not: null }, videoEnd: null, ...(where.anyAge ? {} : { videoStart: { lt: cutoff } }) }, select: { id: true, videoId: true }, take: 50 });
+  const longCut = new Date(Date.now() - (STRATEGIST_SWEEP_MINUTES + 3) * 60_000);
+  const found = await db.simSession.findMany({ where: { ...(where.userId ? { userId: where.userId } : {}), videoId: { not: null }, videoEnd: null, ...(where.anyAge ? {} : { videoStart: { lt: cutoff } }) }, select: { id: true, videoId: true, mode: true, videoStart: true }, take: 50 });
+  // Strategist sessions run longer than practice meetings, so they get their own limit.
+  const open = found.filter((s) => where.anyAge || s.mode !== "strategist" || (s.videoStart && s.videoStart < longCut));
   for (const s of open) {
     await endVideo(s.videoId!);
     await db.simSession.update({ where: { id: s.id }, data: { videoEnd: new Date() } });
