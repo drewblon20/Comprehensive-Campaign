@@ -49,6 +49,13 @@ export function newCall(choice: { answerer?: string; situation?: string; mood?: 
   const difficulty = (["easy", "realistic", "tough"].includes(choice.difficulty ?? "") ? choice.difficulty : pick(r, ["easy", "realistic", "realistic", "tough"])) as Persona["difficulty"];
   const locks: Locks = { purpose: situation as Purpose, difficulty, personality: mood === "warm" ? "warm" : mood };
   const persona = randomPersona(locks, r);
+  if (situation === "upgrade") {
+    // A loyal small donor: a modest yearly gift, never visited.
+    const yearly = pick(r, [100, 150, 250, 500, 750, 1000, 1500, 2500]);
+    persona.givingHistory = `Gives $${yearly.toLocaleString("en-US")} a year and has for ${3 + Math.floor(r() * 15)} years`;
+    persona.largestGift = yearly * 2;
+    persona.interactions = "Never visited by anyone from the development office";
+  }
   let helper: CallSetup["helper"];
   if (answerer === "spouse") {
     const g = persona.gender === "man" ? "woman" : "man";

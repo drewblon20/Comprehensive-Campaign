@@ -195,6 +195,7 @@ export function PhoneCall({ id, url, calling, answeredBy, voicemail, minutes, vm
       {phase === "error" && <p className="small">The call couldn&apos;t connect. Check your internet connection and microphone, then start a new call.</p>}
       <div className="phone-keys">
         {phase === "ready" && <button type="button" className="phone-dial" onClick={() => void dial()} aria-label={`Call ${calling}`}>Call</button>}
+        {phase === "error" && <button type="button" className="phone-end" onClick={() => void finish()}>Hang up</button>}
         {(phase === "ringing" || phase === "live" || phase === "tone") && (
           <>
             {phase !== "ringing" && <button type="button" className={"btn sm" + (muted ? "" : " ghost")} aria-pressed={muted} onClick={() => call.current?.setLocalAudio(muted)}>{muted ? "Unmute" : "Mute"}</button>}
