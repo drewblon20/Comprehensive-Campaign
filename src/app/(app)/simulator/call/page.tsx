@@ -88,7 +88,7 @@ export default async function CallPractice({ searchParams }: { searchParams: Pro
               <Chips name="answerer" legend="Who picks up" items={ANSWERERS} wide />
               <Chips name="situation" legend="The donor" items={SITUATIONS} wide />
               <Chips name="mood" legend="Their mood" items={MOODS.map(([v, t]) => [v, t] as const)} />
-              <Chips name="difficulty" legend="Difficulty" items={[["easy", "Easy"], ["realistic", "Realistic"], ["tough", "Tough"]] as const} />
+              <Chips name="difficulty" legend="Difficulty" items={[["easy", "Easy", "Patient; rarely hangs up."], ["realistic", "Realistic", "Hangs up if you ramble or stumble."], ["tough", "Tough", "Little patience; hangs up fast."]] as const} wide />
             </ActionForm>
           </section>
         )}
@@ -103,7 +103,7 @@ export default async function CallPractice({ searchParams }: { searchParams: Pro
                 const what = x.seat === "donor" ? "Model call (you answered)" : x.mode === "voicemail" ? "Voicemail drill" : f && f.kind === "call" ? OUTCOME_LABEL[f.metrics.outcome] : "Call";
                 return (
                   <li key={x.id}>
-                    <Link href={`/simulator/call/${x.id}`}>{p.call ? whoAnswers(p, p.call) : p.name}</Link> · {what}{x.score !== null && x.seat === "pro" ? ` · ${x.score}/100` : ""} <span className="small muted">{x.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
+                    <Link href={`/simulator/call/${x.id}`}>{p.call ? whoAnswers(p, p.call) : p.name}</Link> · {what}{p.call ? ` · ${p.call.difficulty}` : ""}{x.score !== null && x.seat === "pro" ? ` · ${x.score}/100` : ""} <span className="small muted">{x.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                   </li>
                 );
               })}

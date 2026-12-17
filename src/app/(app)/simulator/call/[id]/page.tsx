@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import type { CallPersona } from "@/lib/call-usage";
-import { CALLBACK_NUMBER, CALL_MINUTES, OUTCOME_LABEL, SITUATIONS, VOICEMAIL_SECONDS, whoAnswers, type CallFeedback, type VoicemailFeedback } from "@/lib/coldcall";
+import { DIFFICULTY_NOTE, CALLBACK_NUMBER, CALL_MINUTES, OUTCOME_LABEL, SITUATIONS, VOICEMAIL_SECONDS, whoAnswers, type CallFeedback, type VoicemailFeedback } from "@/lib/coldcall";
 import type { Line } from "@/lib/simulator";
 import { rateComfort, redialCall } from "@/app/call-actions";
 import { PhoneCall } from "./PhoneCall";
@@ -39,6 +39,7 @@ export default async function CallPage({ params }: { params: Promise<{ id: strin
             <section className="panel" style={{ marginBottom: 16 }}>
               <h1>Call {p.name}</h1>
               <p className="small muted">{situation}. Your goal: book a short visit. Don&apos;t ask for money on this call.</p>
+              <p className={`diff diff-${c.difficulty}`}><b>Difficulty: {DIFFICULTY_NOTE[c.difficulty][0]}</b> · {c.mood === "busy" ? "Busy" : c.mood === "skeptical" ? "Skeptical" : "Friendly"}. {DIFFICULTY_NOTE[c.difficulty][1]}</p>
               <ul className="small">
                 <li><b>Who they are:</b> {p.age ? `${p.age}, ` : ""}{p.occupation}, {p.location}</li>
                 <li><b>Connection:</b> {p.connection}</li>

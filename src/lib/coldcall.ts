@@ -35,6 +35,13 @@ export const MOODS = [
 ] as const;
 export type Mood = (typeof MOODS)[number][0];
 
+/** What each difficulty means on the phone, shown before the call. */
+export const DIFFICULTY_NOTE: Record<"easy" | "realistic" | "tough", [string, string]> = {
+  easy: ["Easy", "Patient and fairly open. One mild brush-off; rarely hangs up."],
+  realistic: ["Realistic", "One or two brush-offs. Hangs up if you ramble, stumble a lot or don't say why you're calling within 30 seconds."],
+  tough: ["Tough", "Two or three brush-offs and little patience. Hangs up fast if you sound unsure or push."],
+};
+
 export type CallSetup = { answerer: Answerer; situation: Situation; mood: Mood; difficulty: Persona["difficulty"]; helper?: { name: string; gender: "woman" | "man"; role: "spouse" | "assistant" }; school: string };
 
 const pick = <T,>(r: () => number, a: readonly T[]): T => a[Math.floor(r() * a.length) % a.length];
