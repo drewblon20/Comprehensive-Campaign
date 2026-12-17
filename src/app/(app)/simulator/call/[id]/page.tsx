@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import type { CallPersona } from "@/lib/call-usage";
 import { CALLBACK_NUMBER, CALL_MINUTES, OUTCOME_LABEL, SITUATIONS, VOICEMAIL_SECONDS, whoAnswers, type CallFeedback, type VoicemailFeedback } from "@/lib/coldcall";
 import type { Line } from "@/lib/simulator";
-import { rateComfort } from "@/app/call-actions";
+import { rateComfort, redialCall } from "@/app/call-actions";
 import { PhoneCall } from "./PhoneCall";
 
 export const metadata = { title: "Practice call" };
@@ -134,7 +134,10 @@ export default async function CallPage({ params }: { params: Promise<{ id: strin
           ) : <p className="small muted">No words were captured on this call.</p>}
         </section>
 
-        <p><Link className="btn" href="/simulator/call">Make another call</Link></p>
+        <div className="callbtns">
+          <form action={redialCall}><input type="hidden" name="id" value={sim.id} /><button className="btn" type="submit">{switched ? "Hear it again" : `Call ${p.name.split(" ")[0]} again`}</button></form>
+          <Link className="btn ghost" href="/simulator/call">New call</Link>
+        </div>
       </div>
     </main>
   );

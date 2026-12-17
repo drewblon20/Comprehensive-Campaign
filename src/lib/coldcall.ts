@@ -93,7 +93,15 @@ const PHONE = `You are on a real phone call, voice only. Talk like a person on t
 const RULES = `How it ends:
 - If you agree to meet (or to a call back at a set time), confirm it back in your own words with the day and time, like "Okay, Tuesday at ten works."
 - If you won't meet, say so plainly, like "I'm not interested, thanks" or "Please just mail me something."
-- Never invent a meeting the caller didn't propose. If they never ask for a meeting, don't offer one.`;
+- Never invent a meeting the caller didn't propose. If they never ask for a meeting, don't offer one.
+- When the call is over for you (agreed, declined, or you're hanging up), end your last sentence with the word "Goodbye."`;
+
+/** When the person who answers hangs up on the caller, by difficulty. */
+const HANG_UP: Record<Persona["difficulty"], string> = {
+  easy: "You're patient. Only hang up if the caller is rude, asks you for money on this first call, or still hasn't said who they are and why after a full minute.",
+  realistic: "Hang up politely (\"I'm going to let you go. Goodbye.\") if the caller hasn't said who they are and why they're calling within about 30 seconds; rambles for more than 40 seconds without asking you anything; stumbles, restarts or contradicts themselves again and again so you can't follow; gets your name wrong twice; asks you for money on this first call; or argues with you after you've said no.",
+  tough: "You have little patience. Hang up (\"I've got to go. Goodbye.\") the moment the caller sounds scripted or unsure, stumbles over their words, doesn't say who they are and why in the first 20 seconds, talks for 30 seconds without asking you anything, asks for money, or pushes after your first brush-off without acknowledging it.",
+};
 
 /** The AI's instructions for this call (whoever picks up). */
 export function callPrompt(p: Persona, c: CallSetup): string {
@@ -107,17 +115,17 @@ export function callPrompt(p: Persona, c: CallSetup): string {
     return `You are ${c.helper.name}, ${p.name}'s ${c.helper.gender === "woman" ? "wife" : "husband"}, answering the home phone. ${first} is out (at a meeting, back this evening). ${caller}
 What you know about ${first}: ${p.occupation}; ${p.connection}; giving: ${p.givingHistory}; cares about ${p.interests}. Family: ${p.family}.
 How you behave: protective of ${first}'s time and wary of fundraising calls. You can take a message, or say when ${first} is usually free, or set a call-back time, if the caller is courteous, explains who they are and why, and asks rather than pushes. ${c.mood === "skeptical" ? "You suspect this is a sales call." : c.mood === "busy" ? "You're in the middle of something." : "You're friendly."} ${hard}
-${RULES}\n\n${PHONE}`;
+${RULES}\n${HANG_UP[c.difficulty]}\n\n${PHONE}`;
   }
   if (c.answerer === "assistant" && c.helper) {
     return `You are ${c.helper.name}, executive assistant to ${p.name} (${p.occupation}), answering the office line. ${caller}
 ${first}'s calendar is full and you screen calls. You put calls through, or book a short meeting, only when the caller is clear about who they are, why it matters to ${first}, and respects your role. You can offer a 15-minute slot or a call back time if they earn it. ${c.mood === "skeptical" ? "You're suspicious of cold calls." : c.mood === "busy" ? "Phones are ringing; you're brisk." : "You're polite and helpful."} ${hard}
-${RULES}\n\n${PHONE}`;
+${RULES}\n${HANG_UP[c.difficulty]}\n\n${PHONE}`;
   }
   const why = c.situation === "reengage" ? `You gave ${p.givingHistory}. You stopped because: ${p.interactions}.` : c.situation === "upgrade" ? `You give ${p.givingHistory}. Nobody from the school has ever visited you.` : c.situation === "discovery" ? `${p.givingHistory}. You don't know anyone in the development office. ${p.interactions}.` : `${p.givingHistory}. You met someone from the school briefly at a recent event.`;
   return `You are ${p.name}, ${p.age ?? 55}, ${p.occupation}, in ${p.location}. ${p.connection}. ${why} You care about ${p.interests}. Family: ${p.family}. Concerns: ${p.objections}.
 ${caller} The phone just rang and you answered. ${c.mood === "busy" ? "You're busy and want this short." : c.mood === "skeptical" ? "You're wary of fundraising calls." : "You're friendly but have no idea why they're calling."} ${hard}
-${RULES}\n\n${PHONE}`;
+${RULES}\n${HANG_UP[c.difficulty]}\n\n${PHONE}`;
 }
 
 /** "Switch seats" on the phone: the AI officer calls and the person plays whoever answers. */
@@ -153,9 +161,11 @@ const YES = /(that works|works for me|sounds (good|great|fine)|sure|okay|ok\b|ye
 const NO = /(not interested|no thank|no,? thanks|please (just )?(mail|send|email)|take me off|don'?t call|i'?ll pass|not going to happen|i'?m going to (hang up|go)|goodbye\.?$)/i;
 const NEXT = /(send (you )?(a |an )?(calendar|invite|invitation|confirmation|email|note|text)|look forward|see you (then|on)|i'?ll (follow up|call|send|email|text|reach out)|talk (to you )?soon)/i;
 const FILLER = /\b(um+|uh+|erm|you know|i mean|kind of|sort of|basically|literally)\b/gi;
+/** Stumbles: a word said twice in a row ("I I", "the the") or a restart ("sorry, let me", "what I meant"). */
+const STUMBLE = /\b(\w+)[\s,.-]+\1\b|\b(sorry,? let me|let me start (over|again)|what i meant|i mean to say|scratch that)\b/gi;
 
-export type Outcome = "booked" | "maybe" | "declined";
-export const OUTCOME_LABEL: Record<Outcome, string> = { booked: "Meeting booked", maybe: "Maybe or call back", declined: "Declined" };
+export type Outcome = "booked" | "maybe" | "declined" | "hungup";
+export const OUTCOME_LABEL: Record<Outcome, string> = { booked: "Meeting booked", maybe: "Maybe or call back", declined: "Declined", hungup: "They hung up" };
 
 export type CallMetrics = {
   outcome: Outcome;
@@ -163,6 +173,8 @@ export type CallMetrics = {
   talkShare: number;
   questions: number;
   fillersPerMin: number;
+  stumbles: number;
+  hungUp: boolean;
   asks: number;
   askAt: number | null;
   seconds: number;
@@ -225,7 +237,7 @@ export function outcomeOf(lines: Said[]): Outcome {
 }
 
 /** Scores a cold call out of 100, with the hard numbers. */
-export function scoreCall(raw: Said[], p: Persona, c: CallSetup, seconds?: number): CallFeedback {
+export function scoreCall(raw: Said[], p: Persona, c: CallSetup, seconds?: number, hungUp = false): CallFeedback {
   const lines = withTimes(raw.filter((l) => l.text.trim()));
   const me = lines.filter((l) => l.role === "you");
   const them = lines.filter((l) => l.role === "donor");
@@ -293,7 +305,8 @@ export function scoreCall(raw: Said[], p: Persona, c: CallSetup, seconds?: numbe
   const askNote = !asks ? "You never asked for a meeting. Ask clearly: \"Could I come by for 20 minutes next Tuesday or Thursday?\"" : asks > 2 ? `You asked ${asks} times, which can feel pushy. Ask clearly, handle the concern, ask once more at most.` : askLines.some((l) => WHEN.test(l.text)) ? "A clear ask with specific options." : "Offer two specific options (a day and a time) instead of an open-ended ask.";
 
   // Close (10)
-  const outcome = outcomeOf(lines);
+  const said = outcomeOf(lines);
+  const outcome: Outcome = hungUp && said !== "booked" ? "hungup" : said;
   let close = 0;
   const after = askAt === null ? [] : me.filter((l) => (l.t ?? 0) >= askAt);
   if (outcome === "booked") {
@@ -306,7 +319,8 @@ export function scoreCall(raw: Said[], p: Persona, c: CallSetup, seconds?: numbe
 
   // Delivery (5)
   const minutes = Math.max(0.25, total / 60);
-  const fillers = (mine.match(FILLER) ?? []).length;
+  const stumbles = (mine.match(STUMBLE) ?? []).length;
+  const fillers = (mine.match(FILLER) ?? []).length + stumbles;
   const fillersPerMin = Math.round((fillers / minutes) * 10) / 10;
   const myMinutes = raw.every((l) => typeof l.t === "number") && me.length ? me.reduce((n, l, i) => {
     const next = lines[lines.indexOf(l) + 1];
@@ -323,12 +337,14 @@ export function scoreCall(raw: Said[], p: Persona, c: CallSetup, seconds?: numbe
     { name: "Handling brush-offs", score: brush, max: 20, note: brushNote },
     { name: "Asking for the meeting", score: ask, max: 20, note: askNote },
     { name: "Close", score: close, max: 10, note: outcome === "booked" ? (close >= 10 ? "Confirmed the time and the next step." : "Confirm the day and time back, and say you'll send a calendar note.") : "Even without a meeting, thank them and say what happens next." },
-    { name: "Delivery", score: delivery, max: 5, note: `${fillersPerMin} filler words a minute${wpm ? `, about ${wpm} words a minute` : ""}.` },
+    { name: "Delivery", score: delivery, max: 5, note: `${fillersPerMin} filler words and stumbles a minute${stumbles ? ` (${stumbles} stumble${stumbles === 1 ? "" : "s"} or restart${stumbles === 1 ? "" : "s"})` : ""}${wpm ? `, about ${wpm} words a minute` : ""}.` },
   ];
   let score = categories.reduce((n, x) => n + x.score, 0);
   if (!me.length) score = 0;
   if (outcome === "booked") score = Math.max(score, 60);
-  const metrics: CallMetrics = { outcome, reasonAt, talkShare, questions, fillersPerMin, asks, askAt, seconds: total, wpm, brushoffs };
+  // Being hung up on caps the call: something lost them.
+  if (outcome === "hungup") score = Math.min(score, 45);
+  const metrics: CallMetrics = { outcome, reasonAt, talkShare, questions, fillersPerMin, stumbles, hungUp: outcome === "hungup", asks, askAt, seconds: total, wpm, brushoffs };
   const ranked = [...categories].sort((a, b) => a.score / a.max - b.score / b.max);
   const strengths = [...categories].sort((a, b) => b.score / b.max - a.score / a.max).filter((x) => x.score / x.max >= 0.7).slice(0, 3).map((x) => `${x.name}: ${x.note}`);
   const improve = ranked.filter((x) => x.score / x.max < 0.7).slice(0, 3).map((x) => `${x.name}: ${x.note}`);
@@ -339,7 +355,7 @@ export function scoreCall(raw: Said[], p: Persona, c: CallSetup, seconds?: numbe
     ? `"Hi ${first}, this is [your name] from ${c.school}. I'm calling to thank you for ${p.givingHistory.toLowerCase().startsWith("no gift") ? "your interest" : "your support"}. Do you have two minutes?"`
     : `"That's completely fair. That's why I'd rather hear it from you in person. Could I buy you a coffee next week?"`;
   const summary = me.length
-    ? `${OUTCOME_LABEL[outcome]} in ${fmtSec(total)}. ${outcome === "booked" ? "You got the visit." : outcome === "maybe" ? "You left the door open; follow up when you said you would." : "No visit this time."}`
+    ? `${OUTCOME_LABEL[outcome]} in ${fmtSec(total)}. ${outcome === "booked" ? "You got the visit." : outcome === "maybe" ? "You left the door open; follow up when you said you would." : outcome === "hungup" ? `${whoAnswers(p, c).split(",")[0]} hung up. ${reasonAt === null || reasonAt > 30 ? "They never heard why you were calling in time." : stumbles >= 3 ? "The stumbles made it hard to follow." : !questions ? "Nothing drew them in: ask them something about themselves early." : "Something lost them; read the notes below."}` : "No visit this time."}`
     : "Nothing you said was heard, so the call couldn't be scored. Check that your microphone is allowed and unmuted.";
   return { kind: "call", score: Math.max(0, Math.min(100, score)), summary, categories, metrics, strengths, improve, betterLine };
 }

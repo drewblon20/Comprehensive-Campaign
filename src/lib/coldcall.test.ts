@@ -49,6 +49,19 @@ describe("cold-call practice", () => {
     expect(fb.score).toBeLessThan(40);
   });
 
+  it("caps a call the donor hung up on, and counts stumbles", () => {
+    const lines: Said[] = [
+      { role: "donor", text: "Hello?", t: 0 },
+      { role: "you", text: "Hi I I was the the um calling, sorry, let me start over, I was calling about about the thing.", t: 2 },
+      { role: "donor", text: "I'm going to let you go. Goodbye.", t: 20 },
+    ];
+    const fb = scoreCall(lines, persona, call, 25, true);
+    expect(fb.metrics.outcome).toBe("hungup");
+    expect(fb.metrics.stumbles).toBeGreaterThanOrEqual(3);
+    expect(fb.score).toBeLessThanOrEqual(45);
+    expect(fb.summary).toMatch(/hung up/);
+  });
+
   it("scores a voicemail", () => {
     const good = scoreVoicemail([{ role: "you", text: "Hi, this is Jordan from Texas Tech University, 806-555-0147. I'm calling to thank you for your support. I'll try you again Thursday morning. Again, 806-555-0147." }], persona, call, 22);
     expect(good.score).toBe(100);

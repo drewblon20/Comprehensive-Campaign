@@ -21,7 +21,22 @@ export async function startCall(_: FormState, fd: FormData): Promise<FormState> 
   const v = (k: string) => String(fd.get(k) ?? "");
   const school = s.org.name.replace(/\s*\(demo\)\s*$/i, "");
   const { persona, call } = newCall({ answerer: v("answerer"), situation: v("situation"), mood: v("mood"), difficulty: v("difficulty") }, school);
-  const seat = v("seat") === "donor" ? "donor" : "pro";
+  return place(s, persona, call, v("seat") === "donor" ? "donor" : "pro");
+}
+
+/** Calls the same person again, the same way: a second try after the debrief. */
+export async function redialCall(fd: FormData) {
+  const s = await requireFeature("SIMULATOR");
+  const sim = await ownCall(String(fd.get("id") ?? ""));
+  if (!sim) redirect("/simulator/call");
+  const { call, caller: _caller, ...persona } = sim.persona as unknown as CallPersona;
+  const r = await place(s, persona, call, sim.seat === "donor" ? "donor" : "pro");
+  if (r?.error) redirect(`/simulator/call?error=${encodeURIComponent(r.error)}`);
+}
+
+async function place(s: Awaited<ReturnType<typeof requireFeature>>, persona: Persona, call: CallSetup, seat: "pro" | "donor"): Promise<FormState> {
+  if (!videoEnabled()) return { error: "Phone practice needs the voice service, which isn't set up yet." };
+  const school = call.school;
   const voicemail = call.answerer === "voicemail" && seat === "pro";
   if (!voicemail) {
     const m = await callsThisMonth(s.org.id, s.org.features);
@@ -71,7 +86,7 @@ async function ownCall(id: string) {
 }
 
 /** Scores the call from what was said. */
-async function scoreIt(id: string, said: Said[] | null, seconds?: number) {
+async function scoreIt(id: string, said: Said[] | null, seconds?: number, theyHungUp = false) {
   const sim = await db.simSession.findUnique({ where: { id } });
   if (!sim || sim.endedAt) return;
   const p = sim.persona as unknown as CallPersona;
@@ -84,7 +99,7 @@ async function scoreIt(id: string, said: Said[] | null, seconds?: number) {
   if (sim.seat === "donor") {
     await db.simSession.update({ where: { id }, data: { endedAt: new Date(), transcript: lines.map(({ role, text }) => ({ role, text })) } });
   } else {
-    const fb: CallFeedback | VoicemailFeedback = sim.mode === "voicemail" ? scoreVoicemail(lines, p, p.call, seconds) : scoreCall(lines, p, p.call, seconds);
+    const fb: CallFeedback | VoicemailFeedback = sim.mode === "voicemail" ? scoreVoicemail(lines, p, p.call, seconds) : scoreCall(lines, p, p.call, seconds, theyHungUp);
     await db.simSession.update({ where: { id }, data: { endedAt: new Date(), score: fb.score, feedback: fb, transcript: lines.map(({ role, text }) => ({ role, text })) } });
   }
   if (sim.videoId) await deleteVideo(sim.videoId);
@@ -92,7 +107,7 @@ async function scoreIt(id: string, said: Said[] | null, seconds?: number) {
 }
 
 /** Hangs up. The browser sends what it heard, with timings; otherwise the service's transcript is used. */
-export async function hangUp(id: string, said: Said[], seconds: number): Promise<{ done: boolean }> {
+export async function hangUp(id: string, said: Said[], seconds: number, theyHungUp = false): Promise<{ done: boolean }> {
   const sim = await ownCall(id);
   if (!sim) return { done: true };
   if (sim.videoId && !sim.videoEnd) {
@@ -103,12 +118,12 @@ export async function hangUp(id: string, said: Said[], seconds: number): Promise
   const clean = (Array.isArray(said) ? said : []).slice(0, 200).map((l) => ({ role: l.role === "you" ? "you" as const : "donor" as const, text: String(l.text ?? "").slice(0, 1500), t: Number.isFinite(l.t) ? Math.max(0, Number(l.t)) : undefined })).filter((l) => l.text.trim());
   const secs = Number.isFinite(seconds) && seconds > 0 ? Math.min(seconds, CALL_MINUTES * 60 + 30) : undefined;
   if (clean.some((l) => l.role === "you") || !secs) {
-    await scoreIt(id, clean, secs);
+    await scoreIt(id, clean, secs, theyHungUp);
     return { done: true };
   }
   // Nothing captured in the browser: wait for the service's transcript (polled by the page).
   if (sim.videoId && (await fetchTranscript(sim.videoId))) {
-    await scoreIt(id, null, secs);
+    await scoreIt(id, null, secs, theyHungUp);
     return { done: true };
   }
   return { done: false };

@@ -28,6 +28,9 @@ export function PhoneCall({ id, url, calling, answeredBy, voicemail, minutes, vm
   const toneAt = useRef(0);
   const said = useRef<Said[]>([]);
   const done = useRef(false);
+  /** The other side said goodbye: the call ends when they finish speaking. */
+  const theyHungUp = useRef(false);
+  const [gone, setGone] = useState(false);
 
   // The ringback tone (440 + 480 Hz, two seconds on, three off), made in the browser.
   const ring = () => {
@@ -64,6 +67,21 @@ export function PhoneCall({ id, url, calling, answeredBy, voicemail, minutes, vm
     o.stop(ac.currentTime + 0.45);
   };
 
+  // The click of the other end hanging up.
+  const click = () => {
+    const ac = ctx.current;
+    if (!ac) return;
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = "square";
+    o.frequency.value = 180;
+    g.gain.setValueAtTime(0.1, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.12);
+    o.connect(g).connect(ac.destination);
+    o.start();
+    o.stop(ac.currentTime + 0.15);
+  };
+
   const finish = async () => {
     if (done.current) return;
     done.current = true;
@@ -73,8 +91,9 @@ export function PhoneCall({ id, url, calling, answeredBy, voicemail, minutes, vm
     call.current = null;
     if (c) await c.leave().catch(() => {}).finally(() => c.destroy().catch(() => {}));
     const lines = voicemail ? said.current.filter((l) => l.role === "you" && (l.t ?? 0) >= (toneAt.current - answeredAt.current) / 1000 - 1) : said.current;
+    if (theyHungUp.current) click();
     const seconds = voicemail && toneAt.current ? (Date.now() - toneAt.current) / 1000 : answeredAt.current ? (Date.now() - answeredAt.current) / 1000 : 0;
-    let r = await hangUp(id, lines, seconds).catch(() => ({ done: false }));
+    let r = await hangUp(id, lines, seconds, theyHungUp.current).catch(() => ({ done: false }));
     while (!r.done) {
       await new Promise((ok) => setTimeout(ok, 5000));
       r = await finishCall(id).catch(() => ({ done: false }));
@@ -143,8 +162,18 @@ export function PhoneCall({ id, url, calling, answeredBy, voicemail, minutes, vm
       for (const ev of ["participant-joined", "participant-updated", "track-started", "joined-meeting"] as const) co.on(ev, sync);
       co.on("app-message", (e) => {
         const d = e?.data as { event_type?: string; properties?: { role?: string; speech?: string } } | undefined;
+        if (!voicemail && theyHungUp.current && d?.event_type === "conversation.replica.stopped_speaking") {
+          setTimeout(() => void finish(), 700);
+          return;
+        }
         if (d?.event_type !== "conversation.utterance" || !d.properties?.speech?.trim()) return;
         const t = answeredAt.current ? (Date.now() - answeredAt.current) / 1000 : 0;
+        // Whoever answered said goodbye: they're ending the call (it closes when they stop talking, or in 8 seconds).
+        if (!voicemail && d.properties.role !== "user" && /\b(good ?bye|bye now)\b/i.test(d.properties.speech) && !theyHungUp.current) {
+          theyHungUp.current = true;
+          setGone(true);
+          setTimeout(() => void finish(), 8000);
+        }
         said.current.push({ role: d.properties.role === "user" ? "you" : "donor", text: d.properties.speech.trim(), t: Math.max(0, t - Math.min(20, d.properties.speech.split(/\s+/).length / 2.5)) });
       });
       co.on("left-meeting", () => { void finish(); });
@@ -186,13 +215,26 @@ export function PhoneCall({ id, url, calling, answeredBy, voicemail, minutes, vm
         <div className="phone-avatar" aria-hidden="true">{(phase === "live" || phase === "tone" ? answeredBy : calling).split(" ").map((w) => w[0]).slice(0, 2).join("")}</div>
         <b>{phase === "live" || phase === "tone" ? answeredBy : calling}</b>
         <span className="phone-status" role="status">
-          {phase === "ready" ? "Ready when you are" : phase === "ringing" ? "Ringing…" : phase === "live" ? clock : phase === "tone" ? `Leave your message: ${left}s` : phase === "ending" ? "Call ended. Scoring your call…" : phase === "blocked" ? "Microphone blocked" : "The call didn't connect"}
+          {phase === "ready" ? "Ready when you are" : phase === "ringing" ? "Ringing…" : phase === "live" ? clock : phase === "tone" ? `Leave your message: ${left}s` : phase === "ending" ? (gone ? "They hung up. Scoring your call…" : "Call ended. Scoring your call…") : phase === "blocked" ? "Microphone blocked" : "The call didn't connect"}
         </span>
       </div>
       {lastMinute && <p className="phone-cue" role="alert">About a minute left. Time to ask for the visit and confirm it.</p>}
       {needTap && <button type="button" className="btn sm" onClick={() => { voice.current?.play().catch(() => {}); setNeedTap(false); }}>Tap to hear the call</button>}
       {phase === "blocked" && <p className="small">Your browser blocked the microphone. Allow it (the icon in the address bar), then reload this page.</p>}
       {phase === "error" && <p className="small">The call couldn&apos;t connect. Check your internet connection and microphone, then start a new call.</p>}
+      {(phase === "ready" || phase === "ringing" || phase === "live") && !voicemail && (
+        <details className="phone-cheat" open={phase !== "live"}>
+          <summary>Your game plan</summary>
+          <ol>
+            <li>Name, school and why you&apos;re calling, in the first 20 seconds.</li>
+            <li>&ldquo;Is now a good time for two minutes?&rdquo;</li>
+            <li>One question about them, then listen.</li>
+            <li>Brush-off? &ldquo;That&apos;s fair&rdquo;, answer in a sentence, back to the visit.</li>
+            <li>Ask for 20 minutes with two specific times. Confirm it back.</li>
+          </ol>
+          <p>Stumble, ramble or push and they may hang up.</p>
+        </details>
+      )}
       <div className="phone-keys">
         {phase === "ready" && <button type="button" className="phone-dial" onClick={() => void dial()} aria-label={`Call ${calling}`}>Call</button>}
         {phase === "error" && <button type="button" className="phone-end" onClick={() => void finish()}>Hang up</button>}

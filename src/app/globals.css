@@ -1284,3 +1284,9 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .callbar i.low { background: #c0392b; }
 .callcats { display: grid; gap: 14px; }
 .callcats p { margin: 0; }
+.phone-cheat { width: 100%; text-align: left; background: color-mix(in srgb, #fff 8%, transparent); border-radius: 12px; padding: 8px 14px; font-size: .92rem; }
+.phone-cheat summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.phone-cheat ol { margin: 4px 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.phone-cheat p { margin: 6px 0 0; opacity: .85; }
+.chip-hungup { display: inline-block; border-radius: 999px; padding: 2px 10px; font-weight: 600; font-size: .9em; margin-right: 6px; background: #f6dcdc; color: #7b1d1d; }
+.callbtns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }

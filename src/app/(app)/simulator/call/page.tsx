@@ -21,8 +21,9 @@ function Chips({ name, legend, items, wide = false }: { name: string; legend: st
   );
 }
 
-export default async function CallPractice() {
+export default async function CallPractice({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const s = await requireFeature("SIMULATOR");
+  const { error } = await searchParams;
   const on = videoEnabled();
   const m = await callsThisMonth(s.org.id, s.org.features);
   const plan = callPlan(s.org.features);
@@ -51,6 +52,7 @@ export default async function CallPractice() {
           </div>
         </div>
 
+        {error && <p className="msg" role="alert">{error.slice(0, 300)}</p>}
         <section className="panel" aria-labelledby="al" style={{ marginBottom: 24 }}>
           <div className="vh"><h2 id="al">Your team&apos;s calls this month</h2><b>{m.used} of {m.pool}</b></div>
           <span className="callbar" aria-hidden="true"><i className={m.state === "ok" ? "" : "low"} style={{ width: `${pct}%` }} /></span>
