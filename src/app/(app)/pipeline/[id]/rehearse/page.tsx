@@ -30,7 +30,7 @@ export default async function Rehearse({ params }: { params: Promise<{ id: strin
   const past = (await db.simSession.findMany({ where: { userId: s.user.id, persona: { path: ["prospectId"], equals: p.id } }, orderBy: { createdAt: "desc" }, take: 5, select: { id: true, score: true, createdAt: true, feedback: true, transcript: true } }));
   const recent = past.some((x) => x.feedback) ? past : await db.simSession.findMany({ where: { userId: s.user.id, score: { not: null }, engine: { not: "drill" } }, orderBy: { createdAt: "desc" }, take: 5, select: { id: true, score: true, createdAt: true, feedback: true, transcript: true } });
   const cards = coachCards(recent.map((x) => ({ feedback: x.feedback as Fb | null, transcript: (x.transcript as Line[]) ?? [] })));
-  const mine = await db.simSession.findMany({ where: { userId: s.user.id, score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
+  const mine = await db.simSession.findMany({ where: { userId: s.user.id, mode: "meeting", score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
   const skills = skillScores(mine.map((x) => x.feedback as Fb | null));
   const weakest = skills[0];
   const askLine = Number(p.ask) ? oneSentenceAsk({ name: p.name, ask: Number(p.ask), priority: p.priority?.name }) : null;

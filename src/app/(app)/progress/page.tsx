@@ -34,7 +34,7 @@ export default async function MyProgress() {
       : Promise.resolve([]),
     db.lessonCompletion.findMany({ where: { userId: me }, select: { lessonId: true, score: true, total: true } }),
     db.simSession.findMany({
-      where: { orgId: s.org.id, userId: me, score: { not: null } },
+      where: { orgId: s.org.id, userId: me, mode: "meeting", score: { not: null } },
       orderBy: { createdAt: "asc" },
       select: { userId: true, score: true, feedback: true, createdAt: true, videoId: true },
     }),

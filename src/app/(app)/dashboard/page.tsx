@@ -47,7 +47,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     loadCampaign(s.org.id),
     academyOrg ? db.course.findMany({ where: { orgId: academyOrg, sort: { gte: ACADEMY_SORT } }, orderBy: { sort: "asc" }, select: { title: true, sort: true, lessons: { orderBy: { sort: "asc" }, select: { id: true, title: true } } } }) : Promise.resolve([]),
     db.lessonCompletion.findMany({ where: { userId: s.user.id }, select: { lessonId: true, score: true, total: true, createdAt: true } }),
-    db.simSession.findMany({ where: { userId: s.user.id }, orderBy: { createdAt: "asc" }, select: { score: true, createdAt: true, persona: true } }),
+    db.simSession.findMany({ where: { userId: s.user.id, mode: "meeting" }, orderBy: { createdAt: "asc" }, select: { score: true, createdAt: true, persona: true } }),
     db.assignment.findMany({ where: { orgId: s.org.id, OR: [{ userId: s.user.id }, { userId: null }] }, orderBy: { dueDate: "asc" }, include: { course: { select: { title: true, lessons: { orderBy: { sort: "asc" }, select: { id: true } } } } } }),
     on("LIVE") ? db.liveEvent.findMany({ where: { startsAt: { gte: now }, status: "SCHEDULED", OR: [{ orgId: s.org.id }, { org: { isPlatform: true }, access: "PUBLIC" }] }, orderBy: { startsAt: "asc" }, take: 1, include: { registrations: { where: { userId: s.user.id }, select: { userId: true } } } }) : Promise.resolve([]),
     on("COMMUNITY") ? db.thread.findUnique({ where: { promptDate: dayKey(now) }, select: { id: true, title: true, replyCount: true } }) : Promise.resolve(null),

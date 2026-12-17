@@ -27,7 +27,7 @@ export default async function Competency({ searchParams }: { searchParams: Promi
 
   const [members, rows, answers, academy] = await Promise.all([
     db.membership.findMany({ where: { orgId: s.org.id }, include: { user: { select: { id: true, name: true } } }, orderBy: { createdAt: "asc" } }),
-    db.simSession.findMany({ where: { orgId: s.org.id, score: { not: null }, createdAt: { gte: prevFrom } }, select: { userId: true, score: true, feedback: true, persona: true, createdAt: true } }),
+    db.simSession.findMany({ where: { orgId: s.org.id, mode: "meeting", score: { not: null }, createdAt: { gte: prevFrom } }, select: { userId: true, score: true, feedback: true, persona: true, createdAt: true } }),
     db.scenarioAnswer.findMany({ where: { user: { memberships: { some: { orgId: s.org.id } } }, createdAt: { gte: from } }, select: { userId: true, correct: true } }),
     ensureAcademy(),
   ]);

@@ -288,7 +288,7 @@ export async function simSay(id: string, text: string): Promise<{ reply?: string
 export async function videoMinutesUsed(orgId: string): Promise<number> {
   const now = new Date();
   const from = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-  const rows = await db.simSession.findMany({ where: { orgId, videoStart: { gte: from } }, select: { videoStart: true, videoEnd: true, endedAt: true } });
+  const rows = await db.simSession.findMany({ where: { orgId, mode: "meeting", videoStart: { gte: from } }, select: { videoStart: true, videoEnd: true, endedAt: true } });
   return Math.round(rows.reduce((n, r) => n + ((r.videoEnd ?? r.endedAt ?? now).getTime() - r.videoStart!.getTime()) / 60_000, 0));
 }
 

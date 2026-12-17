@@ -8,7 +8,7 @@ export const metadata = { title: "Two-minute drill" };
 
 export default async function DrillPage({ searchParams }: { searchParams: Promise<{ skill?: string }> }) {
   const s = await requireFeature("SIMULATOR");
-  const mine = await db.simSession.findMany({ where: { userId: s.user.id, score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
+  const mine = await db.simSession.findMany({ where: { userId: s.user.id, mode: "meeting", score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
   const skills = skillScores(mine.map((x) => x.feedback as Fb | null));
   const asked = (await searchParams).skill ?? "";
   const skill = DRILLS[asked] ? asked : skills[0]?.skill ?? "Purpose achieved";

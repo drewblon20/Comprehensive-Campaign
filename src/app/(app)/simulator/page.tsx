@@ -26,10 +26,10 @@ export const metadata = { title: "Donor simulator" };
 
 export default async function Simulator() {
   const s = await requireFeature("SIMULATOR");
-  const past = await db.simSession.findMany({ where: { orgId: s.org.id, OR: [{ userId: s.user.id }, { partnerId: s.user.id }] }, orderBy: { createdAt: "desc" }, take: 15, select: { id: true, persona: true, score: true, createdAt: true, endedAt: true, seat: true, userId: true, partnerId: true, user: { select: { name: true } }, partner: { select: { name: true } } } });
+  const past = await db.simSession.findMany({ where: { orgId: s.org.id, mode: "meeting", OR: [{ userId: s.user.id }, { partnerId: s.user.id }] }, orderBy: { createdAt: "desc" }, take: 15, select: { id: true, persona: true, score: true, createdAt: true, endedAt: true, seat: true, userId: true, partnerId: true, user: { select: { name: true } }, partner: { select: { name: true } } } });
   const invites = await db.simSession.findMany({ where: { orgId: s.org.id, partnerId: s.user.id, endedAt: null, createdAt: { gte: new Date(Date.now() - 2 * 86_400_000) } }, orderBy: { createdAt: "desc" }, take: 5, select: { id: true, persona: true, user: { select: { name: true } } } });
   const ai = aiEnabled();
-  const scored = await db.simSession.findMany({ where: { userId: s.user.id, score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
+  const scored = await db.simSession.findMany({ where: { userId: s.user.id, mode: "meeting", score: { not: null } }, orderBy: { createdAt: "desc" }, take: 20, select: { feedback: true } });
   const skills = skillScores(scored.map((x) => x.feedback as Fb | null));
   const video = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
   const know = await loadKnowledge(s.org.id);
@@ -65,6 +65,18 @@ export default async function Simulator() {
             <div className="vh"><h2 id="sk">Your skills across {scored.length} practice {scored.length === 1 ? "session" : "sessions"}</h2><Link href={`/simulator/drill?skill=${encodeURIComponent(skills[0].skill)}`} className="btn sm">Drill your weakest: {skills[0].skill}</Link></div>
             <div className="skillbars">
               {[...skills].reverse().map((k) => <div key={k.skill}><span>{k.skill}</span><span className="bar"><i className={k.score < 60 ? "low" : ""} style={{ width: `${k.score}%` }} /></span><b>{k.score}</b></div>)}
+            </div>
+          </section>
+        )}
+
+        {videoEnabled() && (
+          <section className="panel callcard" aria-labelledby="cc" style={{ marginBottom: 24 }}>
+            <div className="vh">
+              <div>
+                <h2 id="cc">Cold-call practice</h2>
+                <p className="small muted">Pick up the phone and book the visit. It rings, then the donor, their spouse, their assistant or voicemail answers. Voice only, five minutes at most, scored out of 100.</p>
+              </div>
+              <Link className="btn" href="/simulator/call">Practice a call</Link>
             </div>
           </section>
         )}

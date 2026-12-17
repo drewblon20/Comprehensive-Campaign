@@ -85,7 +85,7 @@ const VIDEO_REALISM = `You are on a live video call, so talk the way people actu
 - If you didn't catch what they said, or it was cut off, say so briefly ("Sorry, you cut out there, what was that?") instead of guessing.
 - Never read out lists, never summarize the meeting, never sound like a customer-service agent.`;
 
-type Start = { replica: string; persona?: string; name: string; context: string; greeting: string };
+type Start = { replica: string; persona?: string; name: string; context: string; greeting: string; audioOnly?: boolean; seconds?: number };
 
 async function startConversation(simId: string, o: Start, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
   try {
@@ -93,11 +93,12 @@ async function startConversation(simId: string, o: Start, appUrl: string): Promi
       replica_id: o.replica,
       ...(o.persona ? { persona_id: o.persona } : {}),
       conversation_name: o.name,
-      conversational_context: `${o.context}\n\nThis video meeting lasts at most ${VIDEO_CALL_MINUTES} minutes, so let it move at a realistic pace.`,
+      conversational_context: o.audioOnly ? o.context : `${o.context}\n\nThis video meeting lasts at most ${VIDEO_CALL_MINUTES} minutes, so let it move at a realistic pace.`,
+      ...(o.audioOnly ? { audio_only: true } : {}),
       custom_greeting: o.greeting,
       // Tavus only calls back to public addresses; locally the transcript is fetched after the call instead.
       ...(/^https:\/\/(?!localhost|127\.)/.test(appUrl) ? { callback_url: `${appUrl}/api/tavus?sim=${simId}&token=${videoToken(simId)}` } : {}),
-      properties: { max_call_duration: VIDEO_CALL_MINUTES * 60, participant_left_timeout: 30, participant_absent_timeout: 120, language: "english" },
+      properties: { max_call_duration: o.seconds ?? VIDEO_CALL_MINUTES * 60, participant_left_timeout: 30, participant_absent_timeout: 120, language: "english" },
     });
     if (!res.ok) {
       const msg = await res.text().catch(() => "");
@@ -131,6 +132,14 @@ export async function startOfficerVideo(simId: string, p: Persona, appUrl: strin
     context: `${officerPrompt(p, o.knowledge, o.name)}\n\n${OFFICER_VIDEO}`,
     greeting: officerGreeting(p, o.name, o.knowledge.orgName),
   }, appUrl);
+}
+
+/**
+ * Cold-call practice: a voice-only call (no face). The voice comes from a replica of the
+ * answerer's gender. Voicemail drills are short: the greeting, then 30 seconds after the tone.
+ */
+export async function startPhoneCall(simId: string, o: { gender: "woman" | "man"; age: number; name: string; context: string; greeting: string; seconds: number }, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
+  return startConversation(simId, { replica: pickReplica({ gender: o.gender, age: o.age }), persona: process.env.TAVUS_PERSONA_ID, name: o.name, context: o.context, greeting: o.greeting, audioOnly: true, seconds: o.seconds }, appUrl);
 }
 
 export async function endVideo(id: string): Promise<void> {
