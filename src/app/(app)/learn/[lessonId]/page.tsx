@@ -8,6 +8,7 @@ import { Quiz } from "./Quiz";
 import { Listen } from "@/components/Listen";
 import { LessonBody, plainLesson } from "@/components/LessonBody";
 import { narrationFor } from "@/lib/narration";
+import { moduleOn, visibleModules } from "@/lib/content-server";
 
 export const metadata = { title: "Lesson" };
 
@@ -18,12 +19,12 @@ export default async function LessonPage({ params }: { params: Promise<{ lessonI
     where: { id: lessonId, course: { sort: { gte: ACADEMY_SORT }, org: { isPlatform: true } } },
     include: { course: { select: { id: true, title: true, sort: true, orgId: true } }, completions: { where: { userId: s.user.id } } },
   });
-  if (!l) notFound();
-  const order = await db.lesson.findMany({
-    where: { course: { orgId: l.course.orgId, sort: { gte: ACADEMY_SORT } } },
-    orderBy: [{ course: { sort: "asc" } }, { sort: "asc" }],
-    select: { id: true, title: true },
+  if (!l || !moduleOn(s.org.content, l.course.sort - ACADEMY_SORT)) notFound();
+  const courses = await db.course.findMany({
+    where: { orgId: l.course.orgId, sort: { gte: ACADEMY_SORT } },
+    select: { sort: true, lessons: { orderBy: { sort: "asc" }, select: { id: true, title: true } } },
   });
+  const order = visibleModules(courses, s, ACADEMY_SORT).flatMap((c) => c.lessons);
   const idx = order.findIndex((x) => x.id === l.id);
   const prev = order[idx - 1];
   const next = order[idx + 1];

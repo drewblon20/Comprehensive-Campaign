@@ -8,6 +8,8 @@ import { newToken, requireSuperAdmin, sha256 } from "@/lib/auth";
 import { tierLevel } from "@/lib/hierarchy";
 import { FEATURE_KEYS, PACKAGES, type PackageKey } from "@/lib/features";
 import { setPausedFeatures } from "@/lib/settings";
+import { contentDiff } from "@/lib/content";
+import { CATALOG } from "@/lib/content-server";
 import { slugify } from "@/lib/slug";
 import type { FormState } from "./actions";
 
@@ -31,6 +33,18 @@ export async function setFeatures(_: FormState, fd: FormData): Promise<FormState
   });
   refresh();
   return { ok: "Saved. Changes apply on their next page view." };
+}
+
+/** Switches learning content on or off for one organization. Only differences from the defaults are stored. */
+export async function setContent(_: FormState, fd: FormData): Promise<FormState> {
+  await requireSuperAdmin();
+  const org = await db.organization.findUnique({ where: { id: id(fd) }, select: { id: true, isPlatform: true } });
+  if (!org) return { error: "Organization not found." };
+  if (org.isPlatform) return { error: "The CC organization always sees all content." };
+  const want = new Set(CATALOG.filter((c) => fd.get("c_" + c.key) === "on").map((c) => c.key));
+  await db.organization.update({ where: { id: org.id }, data: contentDiff(want, CATALOG) });
+  refresh();
+  return { ok: `Saved: ${want.size} of ${CATALOG.length} items on. Changes apply on their next page view.` };
 }
 
 /** Applies a package in one click. Extras such as an approved podcast or video donor are kept. */

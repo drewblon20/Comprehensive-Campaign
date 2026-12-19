@@ -4,6 +4,7 @@ import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canManageTeam, canSeeTeamActivity } from "@/lib/permissions";
 import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
+import { moduleOn } from "@/lib/content-server";
 import { PURPOSES, PERSONALITIES } from "@/lib/simulator";
 import { COMPETENCIES, coverage, insight, profile, MIN_MEETINGS, type CompKey, type CompSim, type Officer } from "@/lib/competency";
 import { toDateInput, todayUTC } from "@/lib/dates";
@@ -49,7 +50,7 @@ export default async function Competency({ searchParams }: { searchParams: Promi
   const covered = stages.filter((x) => x.n > 0).length;
   const maxStage = Math.max(1, ...stages.map((x) => x.n));
   const bankRight = answers.filter((a) => a.correct).length;
-  const modules = academy ? await db.course.findMany({ where: { orgId: academy, sort: { gte: ACADEMY_SORT } }, select: { id: true, title: true, sort: true } }) : [];
+  const modules = academy ? await db.course.findMany({ where: { orgId: academy, sort: { gte: ACADEMY_SORT } }, select: { id: true, title: true, sort: true } }).then((ms) => ms.filter((m) => moduleOn(s.org.content, m.sort - ACADEMY_SORT))) : [];
   const moduleFor = (k: CompKey) => { const n = COMPETENCIES.find((c) => c.key === k)!.module; return modules.find((m) => m.sort - ACADEMY_SORT === n); };
   const due = toDateInput(new Date(todayUTC().getTime() + 14 * 86_400_000));
   const coachBy = new Map<string, CompKey[]>();

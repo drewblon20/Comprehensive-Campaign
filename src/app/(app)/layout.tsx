@@ -43,7 +43,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         on("ACADEMY") && { href: "/learn/scenarios", label: "Scenarios" },
         on("SIMULATOR") && { href: "/simulator", label: "Donor simulator" },
         on("SIMULATOR") && on("SIMULATOR_VIDEO") && { href: "/strategist", label: "Strategist" },
-        on("ACADEMY") && { href: "/learn/vehicles", label: "Giving vehicles" },
+        on("ACADEMY") && s.org.content.includes("guide:vehicles") && { href: "/learn/vehicles", label: "Giving vehicles" },
         { href: "/learn/videos", label: "Videos" },
         !core && { href: "/podcast", label: "Podcast" },
         on("TRAINING") && { href: "/training", label: "Our courses" },
@@ -74,7 +74,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <>
       <header className="top apphead">
         <div className="wrap hrow">
-          <Link href="/dashboard" className="brandlink" aria-label="The Comprehensive Campaign, overview">
+          <Link href="/dashboard" className="brandlink">
             <Logo light sub={s.org.name} />
           </Link>
           <div className="who">

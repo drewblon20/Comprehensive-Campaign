@@ -7,6 +7,9 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { Role } from "@prisma/client";
 import { db } from "@/lib/db";
+import { headers } from "next/headers";
+import { AUDIENCE_KEYS, isLight, type Audience } from "@/lib/content";
+import { clearFailures, overLimit, recentFailures, recordFailure } from "@/lib/signin-limit";
 import { missingPolicies } from "@/lib/policies";
 import {
   createSession,
@@ -62,8 +65,9 @@ async function campaignFor(orgId: string) {
 
 async function staffSeatCount(orgId: string, extra = 0) {
   const [members, invites] = await Promise.all([
-    db.membership.count({ where: { orgId, role: { in: STAFF_ROLES } } }),
-    db.invite.count({ where: { orgId, role: { in: STAFF_ROLES }, acceptedAt: null, expiresAt: { gt: new Date() } } }),
+    // Light askers (deans, faculty, coaches) use lighter seats and don't count against staff seats.
+    db.membership.count({ where: { orgId, role: { in: STAFF_ROLES }, audience: "OFFICER" } }),
+    db.invite.count({ where: { orgId, role: { in: STAFF_ROLES }, audience: "OFFICER", acceptedAt: null, expiresAt: { gt: new Date() } } }),
   ]);
   return members + invites + extra;
 }
@@ -115,14 +119,19 @@ export async function signup(_: FormState, fd: FormData): Promise<FormState> {
 export async function login(_: FormState, fd: FormData): Promise<FormState> {
   const r = parse(z.object({ email, password: z.string().min(1, "Enter your password.") }), fd);
   if ("error" in r) return r;
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const fails = await recentFailures(r.data.email, ip);
+  if (overLimit(fails.email, fails.ip)) return { error: "Too many sign-in attempts. Wait 15 minutes and try again, or reset your password." };
   const user = await db.user.findUnique({
     where: { email: r.data.email },
     include: { memberships: { orderBy: { createdAt: "asc" }, take: 1 } },
   });
   // Same message either way so the form doesn't reveal which emails have accounts.
   if (!user || !(await verifyPassword(r.data.password, user.passwordHash)) || !user.memberships[0]) {
+    await recordFailure(r.data.email, ip);
     return { error: "That email and password don't match an account." };
   }
+  await clearFailures(r.data.email);
   await createSession(user.id, user.memberships[0].orgId);
   // Straight to the agreements when a policy is new or changed, without passing through the dashboard.
   const owed = await missingPolicies(user.id, user.memberships[0].orgId, user.memberships[0].role === "OWNER");
@@ -268,9 +277,11 @@ const ROLES = ["ADMIN", "STAFF", "BOARD", "VOLUNTEER"] as const;
 
 export async function createInvite(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireSession(canManageTeam);
-  const r = parse(z.object({ email, role: z.enum(ROLES), tier: z.coerce.number().int().min(1).max(8).default(3), team: z.string().trim().max(80).default("") }), fd);
+  const r = parse(z.object({ email, role: z.enum(ROLES), tier: z.coerce.number().int().min(1).max(8).default(3), team: z.string().trim().max(80).default(""), audience: z.enum(AUDIENCE_KEYS as [Audience, ...Audience[]]).optional() }), fd);
   if ("error" in r) return r;
   const { email: em, role, tier, team } = r.data;
+  // Board members and volunteers who aren't given a type take the board track.
+  const audience: Audience = !isStaff(role) && (r.data.audience ?? "OFFICER") === "OFFICER" ? "BOARD" : (r.data.audience ?? "OFFICER");
   const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { emailDomain: true } });
   const domains = org.emailDomain.split(",").map((d) => d.trim().toLowerCase().replace(/^@/, "")).filter(Boolean);
   if (domains.length && isStaff(role) && !domains.some((d) => em.endsWith("@" + d))) {
@@ -279,14 +290,14 @@ export async function createInvite(_: FormState, fd: FormData): Promise<FormStat
 
   const existing = await db.user.findUnique({ where: { email: em }, include: { memberships: { where: { orgId: s.org.id } } } });
   if (existing?.memberships.length) return { error: "That person is already on your team." };
-  if (isStaff(role) && !seatsAllowed(s.org.plan, await staffSeatCount(s.org.id, 1))) {
+  if (isStaff(role) && !isLight(audience) && !seatsAllowed(s.org.plan, await staffSeatCount(s.org.id, 1))) {
     return { error: `Your plan includes ${PLANS[s.org.plan].included} staff seats, and they're all in use. Invite this person as a board member or volunteer (always free), or contact us to add staff seats.` };
   }
 
   const token = newToken();
   await db.invite.deleteMany({ where: { orgId: s.org.id, email: em, acceptedAt: null } });
   await db.invite.create({
-    data: { orgId: s.org.id, email: em, role, tier: isStaff(role) ? tier : 1, level: isStaff(role) ? tierLevel(tier) : "ASSOCIATE", team, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 14 * 86_400_000) },
+    data: { orgId: s.org.id, email: em, role, tier: isStaff(role) ? tier : 1, level: isStaff(role) ? tierLevel(tier) : "ASSOCIATE", team, audience, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 14 * 86_400_000) },
   });
   revalidatePath("/team");
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -352,7 +363,7 @@ export async function acceptInvite(_: FormState, fd: FormData): Promise<FormStat
   await db.$transaction([
     db.membership.upsert({
       where: { userId_orgId: { userId, orgId: invite.orgId } },
-      create: { userId, orgId: invite.orgId, role: invite.role, level: invite.level, tier: invite.tier, team: invite.team },
+      create: { userId, orgId: invite.orgId, role: invite.role, level: invite.level, tier: invite.tier, team: invite.team, audience: invite.audience },
       update: {},
     }),
     db.invite.update({ where: { id: invite.id }, data: { acceptedAt: new Date() } }),

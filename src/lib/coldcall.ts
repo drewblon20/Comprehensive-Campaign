@@ -410,8 +410,11 @@ export function callPlan(features: readonly string[]): CallPlan {
   return "professional";
 }
 
-export function callPool(features: readonly string[], people: number): number {
-  return Math.max(MIN_POOL, CALLS_PER_PERSON[callPlan(features)] * Math.max(1, people));
+/** Campus askers, boards and volunteers practise less: each adds this many calls a month. */
+export const LIGHT_CALLS = 2;
+
+export function callPool(features: readonly string[], people: number, light = 0): number {
+  return Math.max(MIN_POOL, CALLS_PER_PERSON[callPlan(features)] * Math.max(light ? 0 : 1, people) + LIGHT_CALLS * light);
 }
 
 /** "warn" from 80% used, "out" at 100%. */

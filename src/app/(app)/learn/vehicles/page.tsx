@@ -1,11 +1,13 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
 import { slug, VEHICLE_CATEGORIES, VEHICLES } from "@/lib/guides";
 
 export const metadata = { title: "Giving vehicles" };
 
 export default async function Vehicles({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
-  await requireFeature("ACADEMY");
+  const s = await requireFeature("ACADEMY");
+  if (!s.org.content.includes("guide:vehicles")) notFound();
   const { cat } = await searchParams;
   const active = VEHICLE_CATEGORIES.find((c) => slug(c) === cat);
   const list = active ? VEHICLES.filter((v) => v.category === active) : VEHICLES;

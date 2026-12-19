@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { requireSuperAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { FEATURES, PACKAGES, packageOf, orgFeatures, type PackageKey } from "@/lib/features";
+import { CATALOG, orgContent } from "@/lib/content-server";
+import { AUDIENCE_LABEL, isAudience } from "@/lib/content";
 import { ROLE_LABEL } from "@/lib/format";
 import { isStaff } from "@/lib/permissions";
 import { TIER_OPTS, tierName } from "@/lib/hierarchy";
@@ -10,7 +12,7 @@ import { TEAMS } from "@/lib/permissions";
 import { Field } from "@/components/Field";
 import { duration } from "@/lib/usage";
 import { secondsByDay, secondsBySection, secondsByUser } from "@/lib/usage-data";
-import { adminAddPerson, adminRemovePerson, adminRevokeInvite, adminUpdatePerson, decidePodcast, deleteOrg, setCohortOrg, setFeatures, setPackage, setSuspended } from "../../../../admin-actions";
+import { adminAddPerson, adminRemovePerson, adminRevokeInvite, adminUpdatePerson, decidePodcast, deleteOrg, setCohortOrg, setContent, setFeatures, setPackage, setSuspended } from "../../../../admin-actions";
 import { ActionForm } from "@/components/ActionForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { DayBars, SectionBars } from "@/components/UsageCharts";
@@ -35,6 +37,8 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
     db.invite.findMany({ where: { orgId: id, acceptedAt: null, expiresAt: { gt: new Date() } }, orderBy: { createdAt: "desc" } }),
   ]);
   const on = new Set(orgFeatures(org));
+  const content = orgContent(org);
+  const groups = [...new Set(CATALOG.map((c) => c.group))];
   const inCohort = new Set(org.cohorts.map((c) => c.cohortId));
   // Time per team (department)
   const teams = new Map<string, { people: number; seconds: number }>();
@@ -113,6 +117,29 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
           )}
         </section>
 
+        {!org.isPlatform && (
+          <section className="panel" aria-labelledby="cont" style={{ marginBottom: 20 }}>
+            <h2 id="cont" className="sech">Content</h2>
+            <p className="small muted">Choose the learning this organization sees: {content.size} of {CATALOG.length} items are on. Core modules, scenario areas and guides start on; audience tracks start off. A track covers its module and its scenario area.</p>
+            <ActionForm action={setContent} submitLabel="Save content" className="form one">
+              <input type="hidden" name="id" value={org.id} />
+              {groups.map((g) => (
+                <fieldset key={g} className="contentgroup">
+                  <legend><b>{g}</b></legend>
+                  <div className="featgrid">
+                    {CATALOG.filter((c) => c.group === g).map((c) => (
+                      <label key={c.key} className="check">
+                        <input type="checkbox" name={"c_" + c.key} defaultChecked={content.has(c.key)} />
+                        <span><b>{c.label}</b>{c.hint && <><br /><span className="small muted">{c.hint}</span></>}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+            </ActionForm>
+          </section>
+        )}
+
         <div className="grid2">
           <section className="panel scroll" aria-labelledby="mem">
             <h2 id="mem" className="sech">People and time</h2>
@@ -122,7 +149,7 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
                 {org.memberships.map((m) => (
                   <tr key={m.id}>
                     <td data-l="Person"><b><Link href={`/admin/people/${m.userId}`}>{m.user.name}</Link></b><br /><span className="small muted">{m.title || m.user.email}</span></td>
-                    <td data-l="Role and access">{ROLE_LABEL[m.role]}{isStaff(m.role) ? ` · ${tierName(m.tier)}` : ""}</td>
+                    <td data-l="Role and access">{ROLE_LABEL[m.role]}{isStaff(m.role) ? ` · ${tierName(m.tier)}` : ""}{isAudience(m.audience) && m.audience !== "OFFICER" ? <><br /><span className="small muted">{AUDIENCE_LABEL[m.audience]}</span></> : null}</td>
                     <td data-l="Team">{m.team || <span className="muted">None</span>}</td>
                     <td data-l="7 days" className="num">{duration(week.get(m.userId) ?? 0)}</td>
                     <td data-l="30 days" className="num">{duration(month.get(m.userId) ?? 0)}</td>

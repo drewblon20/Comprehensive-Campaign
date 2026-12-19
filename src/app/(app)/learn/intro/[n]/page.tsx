@@ -5,14 +5,15 @@ import { db } from "@/lib/db";
 import { ACADEMY_SORT } from "@/lib/academy";
 import { minutesOf, narrationFor, RECORDED } from "@/lib/narration";
 import { ModuleIntro } from "@/components/ModuleIntro";
+import { moduleOn } from "@/lib/content-server";
 
 export const metadata = { title: "Module introduction" };
 
 export default async function IntroPage({ params }: { params: Promise<{ n: string }> }) {
-  await requireFeature("ACADEMY");
+  const s = await requireFeature("ACADEMY");
   const n = Number((await params).n);
   const nar = Number.isInteger(n) ? narrationFor(n) : undefined;
-  if (!nar) notFound();
+  if (!nar || !moduleOn(s.org.content, n)) notFound();
   const first = await db.lesson.findFirst({ where: { course: { sort: ACADEMY_SORT + n, org: { isPlatform: true } } }, orderBy: { sort: "asc" }, select: { id: true } });
   return (
     <main className="band">

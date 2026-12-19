@@ -3,6 +3,7 @@ import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/dates";
 import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
+import { moduleOn } from "@/lib/content-server";
 import { teamReadiness } from "@/lib/readiness-data";
 import { personPractice, skillAverages, SKILL_MODULE, type SimRow } from "@/lib/practice-insights";
 import { LocalTime } from "@/components/LocalTime";
@@ -20,7 +21,7 @@ export default async function MyProgress() {
   const me = s.user.id;
   const now = new Date();
   const academyOrg = await ensureAcademy();
-  const { today, assignments, rows, progressOf } = await teamReadiness(s.org.id);
+  const { today, assignments, rows, progressOf } = await teamReadiness(s.org.id, s.org.content);
   const row = rows.find((r) => r.m.userId === me);
   const rank = row ? rows.indexOf(row) + 1 : null;
 
@@ -30,7 +31,7 @@ export default async function MyProgress() {
           where: { course: { orgId: academyOrg, sort: { gte: ACADEMY_SORT } } },
           orderBy: [{ course: { sort: "asc" } }, { sort: "asc" }],
           select: { id: true, title: true, minutes: true, course: { select: { sort: true, title: true } } },
-        })
+        }).then((ls) => ls.filter((l) => moduleOn(s.org.content, l.course.sort - ACADEMY_SORT)))
       : Promise.resolve([]),
     db.lessonCompletion.findMany({ where: { userId: me }, select: { lessonId: true, score: true, total: true } }),
     db.simSession.findMany({

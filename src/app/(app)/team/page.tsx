@@ -7,7 +7,8 @@ import { canManageTeam, isStaff, LEVEL_ACCESS, TEAMS } from "@/lib/permissions";
 import { TIER_OPTS, TIERS, tierLevel, tierName } from "@/lib/hierarchy";
 import { PLANS } from "@/lib/plans";
 import { changeRole, createInvite, removeMember, revokeInvite } from "../../actions";
-import { setAccess } from "../../profile-actions";
+import { setAccess, setAudience } from "../../profile-actions";
+import { AUDIENCES, AUDIENCE_LABEL, isAudience, isLight } from "@/lib/content";
 import { ActionForm } from "@/components/ActionForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { Field } from "@/components/Field";
@@ -33,7 +34,9 @@ export default async function Team() {
   const done = await db.lessonCompletion.groupBy({ by: ["userId"], where: { userId: { in: members.map((m) => m.userId) } }, _count: { _all: true } });
   const doneBy = new Map(done.map((d) => [d.userId, d._count._all]));
   const plan = PLANS[s.org.plan];
-  const staffSeats = members.filter((m) => isStaff(m.role)).length + invites.filter((i) => isStaff(i.role)).length;
+  const staffSeats = members.filter((m) => isStaff(m.role) && !isLight(m.audience)).length + invites.filter((i) => isStaff(i.role) && !isLight(i.audience)).length;
+  const lightSeats = members.filter((m) => isStaff(m.role) && isLight(m.audience)).length + invites.filter((i) => isStaff(i.role) && isLight(i.audience)).length;
+  const AUD_OPTS = AUDIENCES.map((a) => [a.key, a.label] as [string, string]);
   const chart: ChartMember[] = members.map((m) => ({
     id: m.id, userId: m.userId, name: m.user.name, title: m.title, team: m.team, tier: m.tier, staff: isStaff(m.role), reportsToId: m.reportsToId,
     email: m.user.email, role: m.role, roleLabel: ROLE_LABEL[m.role], tierLabel: tierName(m.tier), credentials: m.user.credentials, years: m.user.yearsExperience,
@@ -68,6 +71,7 @@ export default async function Team() {
             </div>
             <div className="kpis">
               <div><b>{staffSeats}{plan.extraSeat === null ? ` of ${plan.included}` : ""}</b><span>staff seats in use{plan.extraSeat !== null ? ` (${plan.included} included)` : ""}</span></div>
+              {lightSeats > 0 && <div><b>{lightSeats}</b><span>campus askers (faculty, deans, athletics) on lighter seats</span></div>}
               <div><b>{members.filter((m) => !isStaff(m.role)).length}</b><span>board and volunteers, free</span></div>
               <div><b>{requests.length}</b><span>{requests.length === 1 ? "access request" : "access requests"}</span></div>
             </div>
@@ -80,7 +84,7 @@ export default async function Team() {
               <div className="panel scroll">
                 <h2 style={{ marginBottom: 12 }}>Members</h2>
                 <table className="stack">
-                  <thead><tr><th>Name</th><th>Role</th><th>Access and team</th><th /></tr></thead>
+                  <thead><tr><th>Name</th><th>Role</th><th>Asks as</th><th>Access and team</th><th /></tr></thead>
                   <tbody>
                     {members.map((m) => (
                       <tr key={m.id}>
@@ -96,6 +100,14 @@ export default async function Team() {
                               </select>
                             </ActionForm>
                           )}
+                        </td>
+                        <td data-l="Asks as">
+                          <ActionForm action={setAudience} submitLabel="Save" className="tools">
+                            <input type="hidden" name="id" value={m.id} />
+                            <select name="audience" defaultValue={isAudience(m.audience) ? m.audience : "OFFICER"} aria-label={`${m.user.name} asks as`} style={{ width: "auto", maxWidth: "13em" }}>
+                              {AUD_OPTS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+                            </select>
+                          </ActionForm>
                         </td>
                         <td data-l="Access and team">
                           {isStaff(m.role) ? (
@@ -139,7 +151,7 @@ export default async function Team() {
                         {invites.map((i) => (
                           <tr key={i.id}>
                             <td data-l="Email">{i.email}</td>
-                            <td data-l="Role">{ROLE_LABEL[i.role]}{isStaff(i.role) ? ` · Tier ${i.tier}` : ""}{i.team ? ` · ${i.team}` : ""}</td>
+                            <td data-l="Role">{ROLE_LABEL[i.role]}{isStaff(i.role) ? ` · Tier ${i.tier}` : ""}{i.team ? ` · ${i.team}` : ""}{isAudience(i.audience) && i.audience !== "OFFICER" ? ` · ${AUDIENCE_LABEL[i.audience]}` : ""}</td>
                             <td data-l="Expires">{formatDate(i.expiresAt)}</td>
                             <td className="acts">
                               <form action={revokeInvite}>
@@ -159,6 +171,7 @@ export default async function Team() {
                 <ActionForm action={createInvite} submitLabel="Create invite link" className="form one">
                   <Field name="email" label="Work email" type="email" required hint={org.emailDomain ? `Staff need an address ending in ${org.emailDomain.split(", ").map((d) => "@" + d).join(" or ")}.` : "Set your work email domain in Settings to require work addresses."} />
                   <Field name="role" label="Role" type="select" defaultValue="STAFF" options={ROLE_OPTS} />
+                  <Field name="audience" label="Asks as" type="select" defaultValue="OFFICER" options={AUD_OPTS} hint="Deans, faculty and coaches get their own track first, a lighter seat and a smaller call allowance." />
                   <Field name="tier" label="Advancement tier (staff)" type="select" defaultValue="3" options={TIER_OPTS} />
                   <label className="field" htmlFor="f_team">
                     <span>Team</span>

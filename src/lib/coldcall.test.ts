@@ -80,3 +80,10 @@ describe("cold-call practice", () => {
     expect(poolState(10, 360)).toBe("ok");
   });
 });
+
+describe("light askers", () => {
+  it("adds a smaller allowance for campus askers", () => {
+    expect(callPool(["SIMULATOR"], 30, 10)).toBe(360 + 20);
+    expect(callPool(["SIMULATOR"], 0, 5)).toBe(20);
+  });
+});

@@ -32,11 +32,14 @@ import m28 from "../../prisma/academy/module-28.json";
 import m29 from "../../prisma/academy/module-29.json";
 import m30 from "../../prisma/academy/module-30.json";
 import m31 from "../../prisma/academy/module-31.json";
+import m32 from "../../prisma/academy/module-32.json";
+import m33 from "../../prisma/academy/module-33.json";
+import m34 from "../../prisma/academy/module-34.json";
 
 export type Question = { q: string; choices: string[]; answer: number; why: string };
 type ModuleFile = { number: number; title: string; description: string; lessons: { title: string; minutes: string | number; body: string; takeaways: string[]; script: string; questions: Question[] }[] };
 
-export const MODULES = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23, m24, m25, m26, m27, m28, m29, m30, m31] as unknown as ModuleFile[];
+export const MODULES = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23, m24, m25, m26, m27, m28, m29, m30, m31, m32, m33, m34] as unknown as ModuleFile[];
 export const ACADEMY_LESSONS = MODULES.reduce((n, m) => n + m.lessons.length, 0);
 /** Changes whenever any module file changes, so edited lessons and questions reach the database. */
 export const ACADEMY_HASH = createHash("sha256").update(JSON.stringify(MODULES)).digest("hex").slice(0, 16);

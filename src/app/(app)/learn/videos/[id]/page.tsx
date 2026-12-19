@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { canManageTeam } from "@/lib/permissions";
 import { embedUrl, isUploadedVideo } from "@/lib/video";
 import { markWatched } from "@/app/video-actions";
+import { videoAllowed } from "@/lib/content";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const v = await db.videoTraining.findUnique({ where: { id: (await params).id }, select: { title: true } });
@@ -15,7 +16,7 @@ export default async function Video({ params }: { params: Promise<{ id: string }
   const { id } = await params;
   const s = await requireSession();
   const v = await db.videoTraining.findFirst({ where: { id, OR: [{ org: { isPlatform: true } }, { orgId: s.org.id }] }, include: { org: { select: { isPlatform: true } } } });
-  if (!v || (!v.published && !(s.user.superAdmin || (v.orgId === s.org.id && canManageTeam(s.role))))) notFound();
+  if (!v || (v.org.isPlatform && v.orgId !== s.org.id && (!s.org.content.includes("guide:videos") || !videoAllowed(v.category, s.org.content))) || (!v.published && !(s.user.superAdmin || (v.orgId === s.org.id && canManageTeam(s.role))))) notFound();
   const [seen, more] = await Promise.all([
     db.videoView.findUnique({ where: { userId_videoId: { userId: s.user.id, videoId: v.id } } }),
     db.videoTraining.findMany({ where: { id: { not: v.id }, published: true, category: v.category, OR: [{ org: { isPlatform: true } }, { orgId: s.org.id }] }, orderBy: [{ sort: "asc" }, { createdAt: "asc" }], take: 4, select: { id: true, title: true, minutes: true } }),

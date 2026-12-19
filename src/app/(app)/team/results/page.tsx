@@ -20,7 +20,7 @@ export default async function Results({ searchParams }: { searchParams: Promise<
   const days = WINDOWS.find(([d]) => String(d) === sp.days)?.[0] ?? 90;
   const since = new Date(Date.now() - days * 86_400_000);
   const [{ rows }, events, sims] = await Promise.all([
-    teamReadiness(s.org.id),
+    teamReadiness(s.org.id, s.org.content),
     db.stageEvent.findMany({ where: { at: { gte: since }, prospect: { campaign: { orgId: s.org.id } } }, select: { userId: true, from: true, to: true, at: true, prospect: { select: { ask: true } } } }),
     db.simSession.groupBy({ by: ["userId"], where: { orgId: s.org.id, createdAt: { gte: since } }, _count: { _all: true } }),
   ]);

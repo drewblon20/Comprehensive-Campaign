@@ -2,6 +2,9 @@ import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
+import { visibleModules } from "@/lib/content-server";
+import { trackFor } from "@/lib/content";
+import { narrationFor } from "@/lib/narration";
 import { pct } from "@/lib/campaign";
 import { formatDate, todayUTC } from "@/lib/dates";
 
@@ -10,13 +13,15 @@ export const metadata = { title: "CC Academy" };
 export default async function Learn() {
   const s = await requireFeature("ACADEMY");
   const orgId = await ensureAcademy();
-  const modules = orgId
+  const found = orgId
     ? await db.course.findMany({
         where: { orgId, sort: { gte: ACADEMY_SORT } },
         orderBy: { sort: "asc" },
         include: { lessons: { orderBy: { sort: "asc" }, select: { id: true, title: true, minutes: true, completions: { where: { userId: s.user.id }, select: { score: true, total: true } } } } },
       })
     : [];
+  const modules = visibleModules(found, s, ACADEMY_SORT);
+  const track = trackFor(s.audience);
   const all = modules.flatMap((m) => m.lessons);
   const done = all.filter((l) => l.completions.length);
   const right = done.reduce((n, l) => n + (l.completions[0].score ?? 0), 0);
@@ -36,6 +41,7 @@ export default async function Learn() {
         <div className="vh">
           <div>
             <h1>CC Academy</h1>
+            {track && modules.some((m) => m.sort - ACADEMY_SORT === track.module) && <p className="small" style={{ marginBottom: 6 }}><b>Start with your track:</b> {track.label}, made for people who ask for gifts alongside other work.</p>}
             <p className="muted">A complete fundraising program in {modules.length} modules and {all.length} lessons, from why people give to leading a campaign. Each lesson takes about eight minutes and ends with a three-question knowledge check built on real situations.</p>
           </div>
           {next && <Link href={`/learn/${next.id}`} className="btn">{done.length ? "Continue" : "Start lesson 1"}</Link>}
@@ -59,13 +65,15 @@ export default async function Learn() {
           <div><span>Time to finish</span><b>{Math.round(all.filter((l) => !l.completions.length).reduce((n, l) => n + l.minutes, 0) / 60 * 10) / 10} hrs</b><span>remaining</span></div>
         </div>
         <ol className="modules">
-          {modules.map((m, i) => {
+          {modules.map((m) => {
             const d = m.lessons.filter((l) => l.completions.length).length;
+            const n = m.sort - ACADEMY_SORT;
+            const yours = track?.module === n;
             return (
               <li key={m.id} className="panel">
                 <div className="lessonhead">
-                  <span className="lessonno">{i + 1}</span>
-                  <div><h2>{m.title}</h2><p className="small muted">{m.description}</p><Link href={`/learn/intro/${i + 1}`} className="small">▶ Module intro video</Link></div>
+                  <span className="lessonno">{n}</span>
+                  <div><h2>{m.title}{yours && <span className="tag" style={{ marginLeft: 8 }}>Your track</span>}</h2><p className="small muted">{m.description}</p>{narrationFor(n) && <Link href={`/learn/intro/${n}`} className="small">▶ Module intro video</Link>}</div>
                   <span className={"tag" + (d === m.lessons.length ? " ok" : "")}>{d}/{m.lessons.length}</span>
                 </div>
                 <ol className="lessonlist">

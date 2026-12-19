@@ -2,6 +2,7 @@ import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { cache } from "react";
 import { cookies } from "next/headers";
+import { orgContent } from "./content-server";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import type { Level, Role } from "@prisma/client";
@@ -40,8 +41,10 @@ export async function destroySession() {
 
 export type SessionInfo = {
   user: { id: string; name: string; email: string; superAdmin: boolean };
-  org: { id: string; name: string; plan: "STARTER" | "PRO" | "CAMPAIGN"; isPlatform: boolean; features: Feature[] };
+  org: { id: string; name: string; plan: "STARTER" | "PRO" | "CAMPAIGN"; isPlatform: boolean; features: Feature[]; content: string[] };
   role: Role;
+  /** Who the person is as an asker (OFFICER, FACULTY, ATHLETICS, BOARD). */
+  audience: string;
   /** Approved access level (what the person can see). */
   level: Level;
   team: string;
@@ -63,8 +66,9 @@ export const getSession = cache(async (): Promise<SessionInfo | null> => {
   const paused = await pausedFeatures();
   return {
     user: { id: s.user.id, name: s.user.name, email: s.user.email, superAdmin: s.user.isSuperAdmin },
-    org: { id: s.org.id, name: s.org.name, plan: s.org.plan, isPlatform: s.org.isPlatform, features: orgFeatures(s.org).filter((f) => !paused.includes(f)) },
+    org: { id: s.org.id, name: s.org.name, plan: s.org.plan, isPlatform: s.org.isPlatform, features: orgFeatures(s.org).filter((f) => !paused.includes(f)), content: [...orgContent(s.org)] },
     role: m.role,
+    audience: m.audience,
     level: m.level,
     team: m.team,
     profileDone: !!m.profileDoneAt,

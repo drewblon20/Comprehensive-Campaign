@@ -5,6 +5,7 @@ import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { aiEnabled, askClaude } from "@/lib/ai";
 import { SCENARIO_CATEGORIES, SCENARIOS } from "@/lib/guides";
+import { scenariosOn } from "@/lib/content-server";
 import { GEN_PER_DAY, parseGenerated, SCENARIO_SCHEMA, scenarioSystem } from "@/lib/scenario-gen";
 import { tierName } from "@/lib/hierarchy";
 import type { FormState } from "./actions";
@@ -20,7 +21,7 @@ export async function recordScenario(key: string, correct: boolean) {
 export async function generateScenarios(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireFeature("ACADEMY");
   const category = String(fd.get("category") ?? "");
-  if (!SCENARIO_CATEGORIES.includes(category)) return { error: "Choose an area." };
+  if (!SCENARIO_CATEGORIES.includes(category) || !scenariosOn(s.org.content, category)) return { error: "Choose an area." };
   const bankKeys = SCENARIOS.map((x, i) => ({ x, key: `bank:${i + 1}` })).filter((b) => b.x.category === category).map((b) => b.key);
   const answered = await db.scenarioAnswer.count({ where: { userId: s.user.id, key: { in: bankKeys } } });
   if (answered < bankKeys.length) return { error: `Finish the ${bankKeys.length} scenarios in this area first (${answered} done).` };

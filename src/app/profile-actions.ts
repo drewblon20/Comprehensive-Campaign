@@ -1,5 +1,7 @@
 "use server";
 
+import { isAudience } from "@/lib/content";
+
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -86,6 +88,18 @@ export async function setAccess(_: FormState, fd: FormData): Promise<FormState> 
     }
   }
   await db.membership.update({ where: { id: m.id }, data: { tier, level: tierLevel(tier), team: r.data.team, ...(reportsToId !== undefined ? { reportsToId } : {}) } });
+  revalidatePath("/team");
+  return { ok: "Saved." };
+}
+
+/** Admins set who someone is as an asker: their learning track and practice allowance follow. */
+export async function setAudience(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession(canManageTeam);
+  const a = String(fd.get("audience") ?? "");
+  if (!isAudience(a)) return { error: "Choose who this person is." };
+  const m = await db.membership.findFirst({ where: { id: String(fd.get("id") ?? ""), orgId: s.org.id } });
+  if (!m) return { error: "That person isn't on your team." };
+  await db.membership.update({ where: { id: m.id }, data: { audience: a } });
   revalidatePath("/team");
   return { ok: "Saved." };
 }

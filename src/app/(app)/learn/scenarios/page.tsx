@@ -6,19 +6,24 @@ import { SCENARIO_CATEGORIES, SCENARIOS, slug, type Scenario } from "@/lib/guide
 import { generateScenarios } from "@/app/scenario-actions";
 import { ActionForm } from "@/components/ActionForm";
 import { Practice } from "./Practice";
+import { scenariosOn } from "@/lib/content-server";
+import { trackFor } from "@/lib/content";
 
 export const metadata = { title: "Scenario practice" };
 
 export default async function Scenarios({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
   const s = await requireFeature("ACADEMY");
   const { cat } = await searchParams;
-  const active = SCENARIO_CATEGORIES.find((c) => slug(c) === cat) ?? SCENARIO_CATEGORIES[0];
+  const own = trackFor(s.audience)?.scenarios;
+  const areas = SCENARIO_CATEGORIES.filter((c) => scenariosOn(s.org.content, c)).sort((a, b) => Number(b === own) - Number(a === own));
+  if (!areas.length) return <main className="band"><div className="wrap narrow"><h1>Scenario practice</h1><p className="empty panel">No scenario areas are switched on for your organization yet.</p></div></main>;
+  const active = areas.find((c) => slug(c) === cat) ?? areas[0];
   const [answers, generated] = await Promise.all([
     db.scenarioAnswer.findMany({ where: { userId: s.user.id }, select: { key: true, correct: true } }),
     db.generatedScenario.findMany({ where: { userId: s.user.id }, orderBy: { createdAt: "desc" } }),
   ]);
   const done = new Map(answers.map((a) => [a.key, a.correct]));
-  const bank = SCENARIOS.map((x, i) => ({ s: x, key: `bank:${i + 1}`, n: i + 1 }));
+  const bank = SCENARIOS.map((x, i) => ({ s: x, key: `bank:${i + 1}`, n: i + 1 })).filter((x) => areas.includes(x.s.category));
   const list = bank.filter((x) => x.s.category === active);
   const finished = list.filter((x) => done.has(x.key)).length;
   const right = list.filter((x) => done.get(x.key)).length;
@@ -32,11 +37,11 @@ export default async function Scenarios({ searchParams }: { searchParams: Promis
         <div className="vh">
           <div>
             <h1>Scenario practice</h1>
-            <p className="muted">{SCENARIOS.length} real situations across {SCENARIO_CATEGORIES.length} areas. Read the situation, choose what you would do, and see why. When you finish an area, AI writes new scenarios for you so practice never runs out.</p>
+            <p className="muted">{bank.length} real situations across {areas.length} areas. Read the situation, choose what you would do, and see why. When you finish an area, AI writes new scenarios for you so practice never runs out.</p>
           </div>
         </div>
         <nav className="chips" aria-label="Choose an area" style={{ marginBottom: 16 }}>
-          {SCENARIO_CATEGORIES.map((c) => {
+          {areas.map((c) => {
             const all = countIn(c);
             const d = all.filter((x) => done.has(x.key)).length;
             return <Link key={c} href={`/learn/scenarios?cat=${slug(c)}`} aria-current={active === c ? "page" : undefined}>{d === all.length ? "✓ " : ""}{c} <span className="muted">· {d}/{all.length}</span></Link>;

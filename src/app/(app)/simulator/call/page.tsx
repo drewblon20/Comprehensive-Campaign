@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { ActionForm } from "@/components/ActionForm";
 import { startCall } from "@/app/call-actions";
 import { callsThisMonth, type CallPersona } from "@/lib/call-usage";
-import { ANSWERERS, CALL_MINUTES, CALLS_PER_PERSON, MOODS, OUTCOME_LABEL, SITUATIONS, callPlan, whoAnswers, type CallFeedback, type VoicemailFeedback } from "@/lib/coldcall";
+import { ANSWERERS, CALL_MINUTES, CALLS_PER_PERSON, LIGHT_CALLS, MOODS, OUTCOME_LABEL, SITUATIONS, callPlan, whoAnswers, type CallFeedback, type VoicemailFeedback } from "@/lib/coldcall";
 import { videoEnabled } from "@/lib/tavus";
 
 export const metadata = { title: "Cold-call practice" };
@@ -56,7 +56,7 @@ export default async function CallPractice({ searchParams }: { searchParams: Pro
         <section className="panel" aria-labelledby="al" style={{ marginBottom: 24 }}>
           <div className="vh"><h2 id="al">Your team&apos;s calls this month</h2><b>{m.used} of {m.pool}</b></div>
           <span className="callbar" aria-hidden="true"><i className={m.state === "ok" ? "" : "low"} style={{ width: `${pct}%` }} /></span>
-          <p className="small muted">{CALLS_PER_PERSON[plan]} practice calls per person each month on your plan, shared across your team. Voicemail drills don&apos;t count. {m.state === "warn" ? "Your team has used 80% of this month's calls." : m.state === "out" ? "Your team has used every call this month; voicemail drills still work." : "Calls reset on the 1st."}</p>
+          <p className="small muted">{CALLS_PER_PERSON[plan]} practice calls per person each month on your plan ({LIGHT_CALLS} for campus askers and board members), shared across your team. Voicemail drills don&apos;t count. {m.state === "warn" ? "Your team has used 80% of this month's calls." : m.state === "out" ? "Your team has used every call this month; voicemail drills still work." : "Calls reset on the 1st."}</p>
         </section>
 
         {calls.length > 0 && (

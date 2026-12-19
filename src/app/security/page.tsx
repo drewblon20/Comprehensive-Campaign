@@ -47,10 +47,10 @@ export default function Security() {
 
       <h2>Platform safeguards</h2>
       <ul>
-        <li>Repeated failed sign-ins and password-reset requests are rate-limited.</li>
+        <li>Repeated failed sign-ins are paused for 15 minutes, and password-reset requests are rate-limited.</li>
         <li>Every form is validated on the server, and every database query is scoped to the signed-in organization.</li>
         <li>Data exports are protected against spreadsheet formula injection.</li>
-        <li>Backups are encrypted and kept for 35 days; we test restoring from them.</li>
+        <li>The database is backed up continuously by our managed database provider, with point-in-time recovery.</li>
         <li>Software dependencies are kept up to date and reviewed for known vulnerabilities.</li>
         <li>Changes to the platform are reviewed and tested before release, with an automated test suite.</li>
       </ul>

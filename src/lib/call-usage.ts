@@ -13,8 +13,10 @@ const monthStart = () => {
 export async function callsThisMonth(orgId: string, features: readonly string[]): Promise<{ used: number; pool: number; state: "ok" | "warn" | "out" }> {
   const [used, people] = await Promise.all([
     db.simSession.count({ where: { orgId, mode: "call", videoStart: { not: null }, createdAt: { gte: monthStart() } } }),
-    db.membership.count({ where: { orgId } }),
+    db.membership.groupBy({ by: ["audience"], where: { orgId }, _count: { _all: true } }),
   ]);
-  const pool = callPool(features, people);
+  const full = people.filter((g) => g.audience === "OFFICER").reduce((n, g) => n + g._count._all, 0);
+  const light = people.filter((g) => g.audience !== "OFFICER").reduce((n, g) => n + g._count._all, 0);
+  const pool = callPool(features, full, light);
   return { used, pool, state: poolState(used, pool) };
 }

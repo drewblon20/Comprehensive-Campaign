@@ -1,0 +1,478 @@
+[
+ {
+  "category": "Deans and faculty",
+  "title": "What would my gift change?",
+  "situation": "Nora, an alumna who did undergraduate research in your materials science lab fifteen years ago, visits with your gift officer. Over coffee she asks, \"Honestly, what would a gift from me actually change in your lab?\" No amount has been discussed.",
+  "question": "What is the best way to answer?",
+  "choices": [
+   "Name the largest equipment need and its price so she can see the scale of the opportunity",
+   "Describe one concrete change, like more student researchers, and let the officer follow up",
+   "Tell her that a gift of any size would make a meaningful difference to the lab's daily work",
+   "Say you would prefer not to discuss money and suggest she ask the gift officer later"
+  ],
+  "answer": 1,
+  "why": "A specific, human example of impact answers her question honestly, while the officer handles amounts and gift options."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "A say in the chair",
+  "situation": "Victor is ready to endow a chair in environmental economics. At the final meeting, he says he wants the right to approve whoever is appointed and to remove the holder if he disagrees with their work.",
+  "question": "How should the dean respond?",
+  "choices": [
+   "Accept the approval right but not the removal right, as a reasonable compromise",
+   "Agree informally, as long as the condition stays out of the written gift agreement",
+   "Accept both terms, since a chair gift at this level justifies some donor involvement",
+   "Explain that faculty make appointments and offer ways for him to meet and know the holder"
+  ],
+  "answer": 3,
+  "why": "Appointments and evaluation of faculty belong to the institution; donors can be involved in other meaningful ways."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "Who owns the results?",
+  "situation": "A battery manufacturer offers $500,000 to support your lab's electrode research. Their representative asks whether the company will own the results and whether it can delay publication for a year if needed.",
+  "question": "What should you do?",
+  "choices": [
+   "Refer them to the research office, since these terms belong in a research agreement",
+   "Accept it as a gift through advancement and settle ownership questions informally later",
+   "Agree to a one-year delay, since corporate partners normally expect that much control",
+   "Tell them gifts can never involve companies, so the support cannot go forward at all"
+  ],
+  "answer": 0,
+  "why": "Ownership of results and publication terms are negotiated in sponsored research agreements, not handled as gifts."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "The admissions hint",
+  "situation": "At a reception, Gloria, the parent of a high school senior, mentions that her family has \"always planned to do something big for the engineering school\" and that her daughter applied this fall.",
+  "question": "What should the dean say?",
+  "choices": [
+   "Suggest that she mention the family's giving plans in a note to the admissions office",
+   "Say that a gift would help, but cannot guarantee anything about the daughter's application",
+   "Be warm and clear that admissions is separate from giving, then let the gift officer know",
+   "Offer to put in a good word with admissions, since the family's support is valued here"
+  ],
+  "answer": 2,
+  "why": "Admissions must never be tied to gifts. A kind but unambiguous answer, plus a note to the officer, is the right response."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "The first-year payout",
+  "situation": "Henry has just endowed a $1 million fund for graduate fellowships. He calls the department chair and asks why the first fellowship is not being awarded this semester.",
+  "question": "What is the most accurate explanation?",
+  "choices": [
+   "The fund lost value right away, so no fellowship can be awarded for several years",
+   "The full gift is being held until the department decides how to spend all of it",
+   "Many endowments have a waiting period, and payout is a set share of value each year",
+   "Endowments only pay out once the principal doubles through investment returns"
+  ],
+  "answer": 2,
+  "why": "Endowments are invested permanently, often with a waiting period before the first distribution, and pay out a percentage each year."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "A course on her topic",
+  "situation": "Ingrid, a longtime donor, offers to fund a new upper-level seminar on early childhood nutrition, a cause close to her family. She asks whether you can promise the course will run next fall.",
+  "question": "What is the best response?",
+  "choices": [
+   "Welcome the idea and explain the curriculum committee reviews new courses",
+   "Promise the course for next fall, since her gift would cover the full cost",
+   "Say the department never accepts gifts that are connected to specific courses",
+   "Agree to run it as a one-time course so the committee does not need to review it"
+  ],
+  "answer": 0,
+  "why": "Faculty control the curriculum. \"Yes, and\" welcomes her interest and connects it to the right process."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "The lab visit thank-you",
+  "situation": "Your department received a gift from Oscar that paid for a new teaching microscope. Six months later, the gift officer asks if you would like to do something personal to thank him.",
+  "question": "Which option is the strongest?",
+  "choices": [
+   "Send him a copy of the department's annual report with a brief cover letter",
+   "Email him a thank-you that also mentions the department's next equipment priority",
+   "Ask the dean to sign a formal letter on department letterhead on your behalf",
+   "Invite him to see students using the microscope and thank him in person"
+  ],
+  "answer": 3,
+  "why": "Showing the donor the gift in use, with personal thanks, is specific and memorable stewardship."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "Close enough",
+  "situation": "A scholarship fund in your school is restricted to first-generation students in nursing. This year there are more funds than eligible nursing applicants, and a colleague proposes awarding the extra to pharmacy students.",
+  "question": "What should you do?",
+  "choices": [
+   "Award the extra to pharmacy students, since both programs serve health care",
+   "Raise it with the gift officer and business office before any use outside the terms",
+   "Return the unused amount to the donor's family without consulting anyone first",
+   "Split the extra among all first-generation students across the university"
+  ],
+  "answer": 1,
+  "why": "Restricted funds must be used as the gift agreement says; any change needs proper review, not a local decision."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "The vacation offer",
+  "situation": "After a successful joint visit, Paul, a donor considering a major gift to your institute, offers you and your spouse a week at his beach house this summer.",
+  "question": "What is the right response?",
+  "choices": [
+   "Thank him, hold off and check the conflict of interest policy with your officer",
+   "Accept, since the visit is personal and has no connection to the pending gift",
+   "Accept, as long as you pay a modest fee to cover the full cost of the stay",
+   "Accept, but only after his gift has been signed so the timing looks appropriate"
+  ],
+  "answer": 0,
+  "why": "A personal benefit from a prospective donor can create a conflict of interest; disclose it and follow institutional policy."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "A professor for my company",
+  "situation": "Diane, a donor who runs a software company, wants to endow a professorship in data science. She asks that the holder also serve as a paid advisor to her company.",
+  "question": "How should the dean handle the request?",
+  "choices": [
+   "Agree, since outside consulting is common among data science faculty anyway",
+   "Accept the gift and leave the advising arrangement for the holder to decide later",
+   "Explain that the professorship cannot carry that condition and seek gift review",
+   "Decline the gift outright and avoid any further contact with her company at all"
+  ],
+  "answer": 2,
+  "why": "Tying a faculty position to paid work for the donor creates a conflict of interest and goes beyond what a gift can require."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "Ninety seconds at the reunion",
+  "situation": "At a reunion, an alumnus named Arturo asks what your linguistics department is working on these days. He studied finance and has never taken a linguistics course.",
+  "question": "Which opening is most effective?",
+  "choices": [
+   "\"We focus on morphosyntactic variation in endangered languages using corpus methods.\"",
+   "\"Many of the world's languages may vanish this century. We help communities keep them.\"",
+   "\"It's hard to explain briefly, but I could send you some of our recent journal articles.\"",
+   "\"We have twelve faculty and a strong ranking, and our graduate program keeps growing.\""
+  ],
+  "answer": 1,
+  "why": "Starting with a problem a non-expert can grasp invites curiosity and leads to the next question."
+ },
+ {
+  "category": "Deans and faculty",
+  "title": "Choosing the winner",
+  "situation": "Leah wants to endow a scholarship in your music school and asks to personally interview finalists each year and choose the winner.",
+  "question": "What is the best response?",
+  "choices": [
+   "Agree, as long as the financial aid office approves her final choice each year",
+   "Agree, since she is the donor and the scholarship will carry her family's name",
+   "Decline the scholarship, since donor involvement with students is not allowed",
+   "Explain that the school selects recipients and offer a chance to meet them"
+  ],
+  "answer": 3,
+  "why": "Donors can set criteria within policy but do not choose recipients; meeting the students is a meaningful alternative."
+ },
+ {
+  "category": "Athletics",
+  "title": "The coaching change",
+  "situation": "Hank, a booster who has given $10,000 a year for fifteen years, emails after the men's basketball coach is replaced. He writes that he is \"done with this place\" and won't renew.",
+  "question": "What is the best first step?",
+  "choices": [
+   "Call him, listen fully and reflect back his frustration before explaining anything",
+   "Email him the athletic director's press release explaining the reasons for the change",
+   "Wait a few weeks for his anger to cool before reaching out about his renewal",
+   "Offer him a courtside seat upgrade if he agrees to renew at his usual level"
+  ],
+  "answer": 0,
+  "why": "Angry donors need to feel heard first. A personal call that starts with listening keeps the relationship open."
+ },
+ {
+  "category": "Athletics",
+  "title": "Can my gift go to NIL?",
+  "situation": "At a pregame reception, Sylvia, a longtime donor, asks whether her $25,000 annual gift can go \"straight to NIL for the players.\"",
+  "question": "How should you respond?",
+  "choices": [
+   "Say yes, since revenue sharing now lets schools pass donor gifts through to athletes",
+   "Say yes, as long as she gives through the collective instead of the booster club",
+   "Explain that gifts can't be directed to athletes' NIL and refer specifics to compliance",
+   "Say no, and tell her that the university doesn't allow any discussion of NIL with donors"
+  ],
+  "answer": 2,
+  "why": "Gifts to the university can't be directed to specific athletes or deals. Explain the basics and let compliance handle the details under current rules."
+ },
+ {
+  "category": "Athletics",
+  "title": "The locker room name",
+  "situation": "The Carter family wants to give $750,000 to name the new women's soccer locker room after their late daughter, a former player. The naming committee has not reviewed the request.",
+  "question": "What should you do?",
+  "choices": [
+   "Confirm the naming at the meeting so the family can begin planning a dedication",
+   "Explain the naming policy, submit the request to the committee and confirm in writing",
+   "Tell the family that locker rooms can't be named, since only buildings are eligible",
+   "Accept the gift now and let the naming committee review the request after construction"
+  ],
+  "answer": 1,
+  "why": "Naming requires approval under the institution's policy. Explain the process and confirm only after approval, in writing."
+ },
+ {
+  "category": "Athletics",
+  "title": "The deductible seat",
+  "situation": "A season-ticket holder named Doug says his accountant told him years ago that 80 percent of his required $4,000 seat contribution is deductible.",
+  "question": "What should you tell him?",
+  "choices": [
+   "That the 80 percent rule still applies as long as tickets are billed separately",
+   "That his accountant is right, since the seat contribution goes to scholarships",
+   "That the full $4,000 is now deductible because the old 80 percent limit was removed",
+   "That the rule changed after 2017, so it's generally not deductible; ask his adviser"
+  ],
+  "answer": 3,
+  "why": "The Tax Cuts and Jobs Act ended the deduction for payments tied to the right to buy athletic tickets. Explain plainly and refer him to his adviser."
+ },
+ {
+  "category": "Athletics",
+  "title": "The donor and the recruit",
+  "situation": "A booster named Phil tells you he plans to call a top high school recruit's father, an old college friend, to \"talk up the program.\"",
+  "question": "What should you do?",
+  "choices": [
+   "Encourage it, since a personal connection between old friends is not recruiting",
+   "Encourage it, as long as Phil doesn't mention money, NIL or scholarships on the call",
+   "Ask Phil to hold off and contact compliance right away about booster recruiting rules",
+   "Ask Phil to send a letter instead, since written contact is easier to document"
+  ],
+  "answer": 2,
+  "why": "Boosters are generally barred from recruiting contact. Compliance needs to review any contact before it happens."
+ },
+ {
+  "category": "Athletics",
+  "title": "The coach without a briefing",
+  "situation": "The head volleyball coach is scheduled to have coffee with Irene, a major gift prospect, tomorrow. The coach knows nothing about Irene and asks you what to say.",
+  "question": "What is the most useful thing to give the coach?",
+  "choices": [
+   "A short briefing on Irene's ties, interests, the meeting goal and what to leave to you",
+   "Irene's wealth screening and a suggested ask amount the coach can use at coffee",
+   "A list of the team's recent wins and rankings to lead the conversation with",
+   "A reminder to keep the coffee short, since the meeting is mainly a courtesy visit"
+  ],
+  "answer": 0,
+  "why": "Coaches do best when they know who they're meeting and what the meeting is for. Amounts and terms stay with the officer."
+ },
+ {
+  "category": "Athletics",
+  "title": "The scholarship pick",
+  "situation": "A couple endows a baseball scholarship and asks to choose the first recipient, a pitcher whose family they know.",
+  "question": "How should you respond?",
+  "choices": [
+   "Agree, since endowed scholarship donors may pick the first recipient as a courtesy",
+   "Agree, provided the pitcher already meets the program's academic standards",
+   "Let the coach decide quietly whether to honor their preference this one time",
+   "Explain that they can name the fund and sport, but the institution picks recipients"
+  ],
+  "answer": 3,
+  "why": "Donors can't select recipients of athletics aid. The institution awards aid under NCAA and conference rules."
+ },
+ {
+  "category": "Athletics",
+  "title": "The surprise relocation",
+  "situation": "A renovation will move 200 season-ticket holders next year. The marketing team wants to announce it on social media tomorrow.",
+  "question": "What should you recommend?",
+  "choices": [
+   "Announce it tomorrow, since social media reaches every affected donor equally",
+   "Delay the post until the most affected donors are called personally first",
+   "Announce it tomorrow and follow up with letters to affected donors next month",
+   "Hold all news until renewal time so donors aren't upset during the season"
+  ],
+  "answer": 1,
+  "why": "Donors with the most at stake should hear personally before any public announcement. It protects trust."
+ },
+ {
+  "category": "Athletics",
+  "title": "The collective's tax letter",
+  "situation": "A donor named Glen shows you a letter from a local NIL collective and asks whether his $5,000 payment to it will be tax-deductible like his university gift.",
+  "question": "What is the best response?",
+  "choices": [
+   "Tell him it is deductible, since the collective supports university athletes",
+   "Tell him it is deductible if he notes the university's name on the check memo line",
+   "Explain that collective payments are often not deductible; refer him to his adviser",
+   "Tell him it is deductible up to the amount of his university gift in the same year"
+  ],
+  "answer": 2,
+  "why": "Collectives are typically outside organizations, and many are not charities. Don't suggest the payment is deductible, and refer him to his adviser."
+ },
+ {
+  "category": "Athletics",
+  "title": "The equity question",
+  "situation": "A family offers a large gift to build a new football team meeting room. No comparable gift is in the works for women's sports.",
+  "question": "What should you do early on?",
+  "choices": [
+   "Involve compliance and the senior woman administrator to review equity implications",
+   "Decline the gift, since any sport-specific gift creates a Title IX problem",
+   "Accept the gift and deal with any equity questions after the room is built",
+   "Ask the family to split the gift evenly between football and a women's sport"
+  ],
+  "answer": 0,
+  "why": "Title IX makes the institution responsible for overall equity. Reviewing large sport-specific gifts early avoids problems later."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "Asking a close friend",
+  "situation": "You want to ask Nora, a friend of twenty years, to support the library's new teen center. You've already made your own gift. You're worried that asking will make dinners awkward.",
+  "question": "What is the best way to approach the ask?",
+  "choices": [
+   "Mention it casually over dinner with no amount, so she can bring it up later if she wants",
+   "Plan with staff, then invite her as a fellow donor with a specific amount and purpose",
+   "Send her a pledge form by mail so she can decide privately without any face-to-face talk",
+   "Ask a staff member to call her directly so your friendship stays separate from the request"
+  ],
+  "answer": 1,
+  "why": "A planned peer ask from someone who has given is an invitation, not a pitch. A clear amount and purpose respect her time."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "The thank-you call that turns",
+  "situation": "You call a donor named Phil to thank him for his gift. He says he's glad you called, because nobody answered his three emails about a wrong name on his tax receipt.",
+  "question": "What should you do?",
+  "choices": [
+   "Promise him a corrected receipt by Friday and assure him it will never happen again",
+   "Explain that staff are very busy this time of year and suggest he try emailing again",
+   "Steer the call back to thanking him, since complaints are not part of a board member's role",
+   "Apologize, thank him for telling you, and say staff will follow up, then report it today"
+  ],
+  "answer": 3,
+  "why": "Listen and acknowledge without making promises you can't keep. Prompt reporting lets staff fix the problem and reach back out."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "Meeting the president",
+  "situation": "Your neighbor Ruth, a retired physician, often asks about your service on the university's board. The president is hosting a small lecture reception next month.",
+  "question": "What is a good way to introduce Ruth to the president?",
+  "choices": [
+   "Invite Ruth as your guest, brief staff on her interests, and introduce her at the reception",
+   "Give the president Ruth's phone number so he can call her and set up a meeting on his own",
+   "Bring Ruth to the reception and suggest she ask the president how she can make a gift",
+   "Email the president a summary of Ruth's finances so he is ready for a serious conversation"
+  ],
+  "answer": 0,
+  "why": "A personal invitation, a staff briefing and a warm introduction open the door without pressure or oversharing."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "The trustee who hasn't given",
+  "situation": "It's April, and the foundation board's fiscal year ends in June. Every trustee has given except Victor, who is active and well liked. A grant application asks for board participation.",
+  "question": "As board chair, what should you do?",
+  "choices": [
+   "Report 100% participation, since Victor will almost certainly give before the year is out",
+   "Mention at the next board meeting that one unnamed trustee still has not given this year",
+   "Reach out to Victor privately, remind him of the policy and ask how you can help him decide",
+   "Ask staff to stop sending Victor board materials until he completes his annual gift"
+  ],
+  "answer": 2,
+  "why": "A private, respectful conversation is the right step. Reporting participation that hasn't happened would be inaccurate."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "When the friend says the amount is high",
+  "situation": "You ask your college roommate for $10,000 for the scholarship fund. She says, \"That's more than I was thinking, but I do want to help.\"",
+  "question": "What is the best response?",
+  "choices": [
+   "Tell her $10,000 is what other donors at her level have given and ask her to reconsider",
+   "Say that any amount at all is fine, and suggest she just send whatever is convenient",
+   "Thank her and ask whether there's a level, or a pledge over a few years, that would fit",
+   "Withdraw the request and tell her you'll ask again next year when the timing is better"
+  ],
+  "answer": 2,
+  "why": "\"Not this much\" is often a yes at a different level. Asking about a comfortable amount or pledge keeps the conversation open."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "Two volunteers, one donor",
+  "situation": "You plan to ask a former business partner for a campaign gift. At a committee meeting, you learn another volunteer has been talking with the same person about a planned gift.",
+  "question": "What should you do?",
+  "choices": [
+   "Talk with campaign staff so a single, coordinated approach can be planned for the donor",
+   "Go ahead with your ask quickly, since your relationship with the donor is much stronger",
+   "Drop your involvement entirely and avoid mentioning the campaign to your former partner",
+   "Ask the donor directly which volunteer they would prefer to hear from about the campaign"
+  ],
+  "answer": 0,
+  "why": "Staff coordinate prospects so donors receive one thoughtful approach rather than competing asks."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "The vendor on the board",
+  "situation": "Your board is choosing a firm to manage the campaign gala. Diego, a fellow trustee, owns an event company that has submitted a bid. He says he can be objective.",
+  "question": "How should the board handle this?",
+  "choices": [
+   "Let Diego vote, since he says he can be objective and knows the event business better",
+   "Disqualify Diego's company from bidding, since trustees may never do business with the board",
+   "Let Diego take part in the discussion but not the vote, so the board benefits from his expertise",
+   "Ask Diego to disclose the interest, leave the discussion and vote, and record it in the minutes"
+  ],
+  "answer": 3,
+  "why": "Conflict policies typically require disclosure, recusal from discussion and voting, and documentation, regardless of intent."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "The gift you can afford",
+  "situation": "You've just joined a hospital foundation board. Other trustees give $25,000 or more. The policy asks for a personally meaningful gift, and $2,500 is a real stretch for you.",
+  "question": "What should you do?",
+  "choices": [
+   "Wait to give until you can match other trustees, so your gift does not look out of place",
+   "Make the $2,500 gift, knowing it is meaningful to you and counts toward full participation",
+   "Give $500 now and explain to the chair that the board's expectations are set too high",
+   "Skip a personal gift and focus on raising money from others to make up the difference"
+  ],
+  "answer": 1,
+  "why": "A personally meaningful gift fits your circumstances, and every member's participation matters to funders."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "The gossip question",
+  "situation": "At a neighborhood party, someone asks whether it's true the Larkin family gave the museum $2 million. You know the amount from a board report. The gift has not been announced.",
+  "question": "What is the best response?",
+  "choices": [
+   "Say you can't discuss individual gifts, and offer to share why you support the museum",
+   "Confirm the amount quietly, since the gift will probably be announced publicly soon anyway",
+   "Say you'd guess it was less than that, so the rumor doesn't spread with the wrong figure",
+   "Tell them to ask the Larkins directly, since only the donors can confirm their gift amount"
+  ],
+  "answer": 0,
+  "why": "Gift information is confidential until the donor and organization choose to share it. Redirecting to your own story is gracious."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "Hosting with a promise",
+  "situation": "You invited eight friends to a dinner to meet the food bank's director and promised there would be no ask. The director now wants to mention a $50,000 matching challenge in her remarks.",
+  "question": "What should you do?",
+  "choices": [
+   "Agree, since a matching challenge is exciting news and does not really count as an ask",
+   "Cancel the dinner and plan a separate event where an ask would be expected by the guests",
+   "Ask her to keep remarks to the mission and plan personal follow-up with interested guests",
+   "Let her mention it, then apologize to each guest afterward for breaking your earlier promise"
+  ],
+  "answer": 2,
+  "why": "Keeping your word protects your credibility. Staff can follow up afterward with guests who show interest."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "Not now, not never",
+  "situation": "You ask a fellow parent from your child's school for a gift to the youth orchestra. He says, \"Not this year. We just started a kitchen renovation.\"",
+  "question": "What should you do next?",
+  "choices": [
+   "Suggest a smaller gift right away so he can still participate before the year ends",
+   "Thank him, ask if you might check back next year, and pass his words along to staff",
+   "Accept it as a final no and remove him from the list of people you plan to invite",
+   "Point out that pledges can be paid over time, so the renovation shouldn't stop him"
+  ],
+  "answer": 1,
+  "why": "A clear timing reason usually means not now. Respecting it and noting it for staff keeps the door open."
+ },
+ {
+  "category": "Boards and volunteers",
+  "title": "Sharing what you know",
+  "situation": "Staff ask you to review a prospect list. You recognize a former colleague, Anita, who once told you in confidence about a large inheritance she expects from her aunt.",
+  "question": "What should you share with staff?",
+  "choices": [
+   "The expected inheritance and its size, so staff can plan an ask sized to her future capacity",
+   "Nothing at all, since board members should never share anything about people on the list",
+   "A note suggesting staff research her aunt's estate to estimate the inheritance on their own",
+   "How you know her and what she cares about, while keeping the inheritance detail private"
+  ],
+  "answer": 3,
+  "why": "Share what helps build a relationship and what you'd be comfortable having her know. Details told in confidence stay private."
+ }
+]

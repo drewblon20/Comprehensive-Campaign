@@ -15,14 +15,24 @@ import { personPractice, skillAverages, SKILL_MODULE, type SimRow } from "@/lib/
 import { videoMinutesUsed } from "@/app/sim-actions";
 import { VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 import { Field } from "@/components/Field";
+import { AUDIENCES, AUDIENCE_LABEL, isAudience } from "@/lib/content";
 
 export const metadata = { title: "Team progress" };
 
-export default async function Readiness() {
+export default async function Readiness({ searchParams }: { searchParams: Promise<{ who?: string }> }) {
   const s = await requireSession();
   if (!(canManageTeam(s.role) || canSeeTeamActivity(s))) redirect("/progress");
   const now = new Date();
-  const { today, members, modules, assignments, sims, rows, progressOf } = await teamReadiness(s.org.id);
+  const { who } = await searchParams;
+  const all = await teamReadiness(s.org.id, s.org.content);
+  const present = AUDIENCES.filter((a) => all.members.some((m) => m.audience === a.key));
+  const filterBy = isAudience(who) && present.some((a) => a.key === who) ? who : null;
+  const keep = <T extends { audience: string }>(m: T) => !filterBy || m.audience === filterBy;
+  const { today, modules, assignments, progressOf } = all;
+  const members = all.members.filter(keep);
+  const rows = all.rows.filter((r) => keep(r.m));
+  const memberIds = new Set(members.map((m) => m.userId));
+  const sims = all.sims.filter((x) => memberIds.has(x.userId));
   const trend = teamTrend(sims.map((x) => ({ score: x.score!, at: x.createdAt })), now);
   const teamScore = rows.length ? Math.round(rows.reduce((n, r) => n + r.r.score, 0) / rows.length) : 0;
   const active = members.filter((m) => m.user.lastSeenAt && daysBetween(m.user.lastSeenAt, today) <= 14).length;
@@ -56,8 +66,14 @@ export default async function Readiness() {
             <p className="muted">How ready each person is to have donor conversations, from what they have learned, how they score on knowledge checks and how they perform in practice meetings with the donor simulator.</p>
           </div>
         </div>
+        {present.length > 1 && (
+          <nav className="chips" aria-label="Show people who ask as" style={{ marginBottom: 16 }}>
+            <Link href="/team/readiness" aria-current={!filterBy ? "page" : undefined}>Everyone <span className="muted">· {all.members.length}</span></Link>
+            {present.map((a) => <Link key={a.key} href={`/team/readiness?who=${a.key}`} aria-current={filterBy === a.key ? "page" : undefined}>{a.label} <span className="muted">· {all.members.filter((m) => m.audience === a.key).length}</span></Link>)}
+          </nav>
+        )}
         <div className="kpis">
-          <div><span>Team readiness</span><b>{teamScore}</b><span>average of {rows.length} {rows.length === 1 ? "person" : "people"}, out of 100</span></div>
+          <div><span>{filterBy ? AUDIENCE_LABEL[filterBy] : "Team"} readiness</span><b>{teamScore}</b><span>average of {rows.length} {rows.length === 1 ? "person" : "people"}, out of 100</span></div>
           <div><span>Practice meetings, 30 days</span><b>{trend.sessions30}</b><span>with the donor simulator</span></div>
           <div>
             <span>Average practice score</span>

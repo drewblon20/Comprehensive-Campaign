@@ -146,7 +146,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
               {r.growth !== null && <div><b className={r.growth >= 0 ? "up" : "down"}>{r.growth >= 0 ? "+" : ""}{r.growth}</b><span>practice score since you started</span></div>}
             </div>
           </div>
-          <Link href={on("ACADEMY") ? "/learn" : "/simulator"} className="ringlink" aria-label="Your readiness: see how to raise it">
+          <Link href={on("ACADEMY") ? "/learn" : "/simulator"} className="ringlink" title="See how to raise your readiness">
             <Ring value={r.score} />
             <span className="small">{r.band}. Learning {r.learning}% · checks {r.accuracy ?? "–"}{r.accuracy !== null ? "%" : ""} · practice {r.practice ?? "–"}</span>
           </Link>

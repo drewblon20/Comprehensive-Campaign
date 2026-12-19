@@ -152,6 +152,10 @@ model Organization {
   /// Private notes for the practice development officer: naming levels, gift minimums, vehicles accepted, who follows up
   talkingPoints      String              @default("")
   strategyNotes      String              @default("")
+  /// Content switched on beyond the defaults (keys from src/lib/content.ts), set by CC super admins
+  contentOn          String[]            @default([])
+  /// Default content switched off for this organization
+  contentOff         String[]            @default([])
 }
 
 model User {
@@ -243,6 +247,8 @@ model Membership {
   /// Access bucket derived from the tier; decides what the person can see
   level         Level        @default(OFFICER)
   profileDoneAt DateTime?
+  /// Who the person is as an asker: OFFICER (fundraising staff), FACULTY, ATHLETICS, BOARD. Sets their learning path and allowance.
+  audience      String       @default("OFFICER")
   /// The person this one reports to (another membership in the same organization)
   reportsToId   String?
   reportsTo     Membership?  @relation("ReportsTo", fields: [reportsToId], references: [id], onDelete: SetNull)
@@ -280,6 +286,7 @@ model Invite {
   level      Level        @default(OFFICER)
   tier       Int          @default(3)
   team       String       @default("")
+  audience   String       @default("OFFICER")
 
   @@index([orgId])
 }
@@ -1132,4 +1139,13 @@ model ExternalTraining {
 
   @@unique([url, startsAt])
   @@index([status, startsAt])
+}
+
+/// A failed sign-in, kept briefly to slow down password guessing. key is a hash of the email or the IP address.
+model SignInFailure {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
 }

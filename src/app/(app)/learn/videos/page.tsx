@@ -6,6 +6,7 @@ import { VIDEO_CATEGORIES } from "@/lib/video";
 import { addVideo } from "@/app/video-actions";
 import { VideoManager } from "@/components/VideoManager";
 import { VideoList } from "./VideoList";
+import { videoAllowed } from "@/lib/content";
 
 export const metadata = { title: "Video trainings" };
 
@@ -14,7 +15,7 @@ export default async function Videos({ searchParams }: { searchParams: Promise<{
   const { cat } = await searchParams;
   const admin = canManageTeam(s.role);
   const [cc, ours, watched] = await Promise.all([
-    db.videoTraining.findMany({ where: { org: { isPlatform: true }, published: true }, orderBy: [{ sort: "asc" }, { createdAt: "asc" }] }),
+    s.org.content.includes("guide:videos") ? db.videoTraining.findMany({ where: { org: { isPlatform: true }, published: true }, orderBy: [{ sort: "asc" }, { createdAt: "asc" }] }).then((vs) => vs.filter((v) => videoAllowed(v.category, s.org.content))) : Promise.resolve([]),
     db.videoTraining.findMany({ where: { orgId: s.org.id, ...(admin ? {} : { published: true }) }, orderBy: [{ sort: "asc" }, { createdAt: "asc" }] }),
     db.videoView.findMany({ where: { userId: s.user.id }, select: { videoId: true } }),
   ]);
