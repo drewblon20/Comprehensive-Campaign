@@ -68,7 +68,7 @@ export default async function Home() {
               </div>
             </div>
             <div className="landart">
-              <a href="#tour" className="tourcard" aria-label="Watch the one-minute product tour">
+              <a href="#tour" className="tourcard">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/video/tour-poster.jpg" alt="" />
                 <span className="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M8 5l14 8-14 8z" fill="currentColor" /></svg></span>
