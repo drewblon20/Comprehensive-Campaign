@@ -73,10 +73,10 @@ describe("cold-call practice", () => {
     expect(callPlan(["ESSENTIALS"])).toBe("essentials");
     expect(callPlan(["SIMULATOR"])).toBe("professional");
     expect(callPlan(["PIPELINE"])).toBe("enterprise");
-    expect(callPool(["SIMULATOR"], 30)).toBe(450);
+    expect(callPool(["SIMULATOR"], 30)).toBe(360);
     expect(callPool(["ESSENTIALS"], 1)).toBe(20);
-    expect(poolState(360, 450)).toBe("warn");
-    expect(poolState(450, 450)).toBe("out");
-    expect(poolState(10, 450)).toBe("ok");
+    expect(poolState(288, 360)).toBe("warn");
+    expect(poolState(360, 360)).toBe("out");
+    expect(poolState(10, 360)).toBe("ok");
   });
 });

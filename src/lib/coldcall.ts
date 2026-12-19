@@ -397,7 +397,8 @@ export function scoreVoicemail(raw: Said[], p: Persona, c: CallSetup, seconds?: 
 // ---------- Monthly allowance ----------
 
 /** Practice calls per person per month, by plan; pooled across the organization. */
-export const CALLS_PER_PERSON = { essentials: 7, professional: 15, enterprise: 21 } as const;
+// Price list v3 (December 2026): smaller allowances, lower prices; extra calls come in packs.
+export const CALLS_PER_PERSON = { essentials: 5, professional: 12, enterprise: 18 } as const;
 export type CallPlan = keyof typeof CALLS_PER_PERSON;
 /** Every organization's pool is at least this many calls, so a small team can still practise. */
 export const MIN_POOL = 20;
