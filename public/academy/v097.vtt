@@ -1,0 +1,455 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:06.030
+It was nine at night, and Ben had a major
+donor meeting in the morning,
+
+00:00:06.050 --> 00:00:12.175
+six contact reports to review and a free AI
+chatbot open in another tab.
+
+00:00:12.250 --> 00:00:16.703
+It would be easy to paste everything
+in and ask for a summary.
+
+00:00:16.836 --> 00:00:23.495
+Ben paused, closed the tab and opened the
+university's approved assistant instead.
+
+00:00:24.182 --> 00:00:27.381
+That pause is what this video is about.
+
+00:00:27.421 --> 00:00:32.893
+We'll look at why donor data is protected,
+which AI tools you may use,
+
+00:00:32.913 --> 00:00:38.477
+data minimization and access, donor
+rights, bias in models,
+
+00:00:38.497 --> 00:00:43.612
+verifying AI output and what to do
+if you make a mistake.
+
+00:00:44.309 --> 00:00:49.873
+Donors share a great deal with us: their
+giving, their family stories,
+
+00:00:49.893 --> 00:00:52.814
+sometimes their health or financial plans.
+
+00:00:52.854 --> 00:00:55.693
+They share it because they trust us.
+
+00:00:55.826 --> 00:01:00.416
+Every record carries a promise to use
+that information carefully,
+
+00:01:00.436 --> 00:01:04.018
+as they'd expect, and to keep it safe.
+
+00:01:04.696 --> 00:01:07.210
+Several layers of protection apply.
+
+00:01:07.250 --> 00:01:13.096
+Privacy laws, such as FERPA for student
+records and state privacy laws.
+
+00:01:13.136 --> 00:01:16.846
+Your institution's data and
+technology policies.
+
+00:01:16.921 --> 00:01:19.330
+And professional ethics codes.
+
+00:01:19.463 --> 00:01:24.970
+You don't need to be a lawyer, but you do need
+to know your institution's policies,
+
+00:01:24.990 --> 00:01:27.840
+and to ask when you're unsure.
+
+00:01:28.531 --> 00:01:31.440
+Here's the most important rule for AI.
+
+00:01:31.712 --> 00:01:35.759
+Use only tools your institution has
+approved for your work.
+
+00:01:35.799 --> 00:01:39.842
+Approved tools come with agreements
+about how data is stored,
+
+00:01:39.862 --> 00:01:43.491
+who can see it and whether it's
+used to train models.
+
+00:01:43.566 --> 00:01:47.728
+Free public tools usually make
+no such promises.
+
+00:01:48.422 --> 00:01:50.376
+Here's what not to do.
+
+00:01:50.396 --> 00:01:53.885
+This is a free chatbot on a
+personal account.
+
+00:01:53.925 --> 00:01:57.400
+The prompt includes a donor's
+name, her giving,
+
+00:01:57.420 --> 00:02:02.441
+a note about her husband's illness and
+six pasted contact reports.
+
+00:02:02.574 --> 00:02:07.477
+Once you press send, that information has
+left the university's control,
+
+00:02:07.497 --> 00:02:10.081
+and you can't call it back.
+
+00:02:10.769 --> 00:02:12.969
+Here's what Ben actually did.
+
+00:02:13.010 --> 00:02:15.335
+In the university's approved assistant,
+
+00:02:15.355 --> 00:02:18.574
+he asked for help structuring
+his meeting brief,
+
+00:02:18.594 --> 00:02:21.886
+without pasting in confidential details.
+
+00:02:22.019 --> 00:02:27.653
+Even in an approved tool, follow your
+office's rules on what it may hold,
+
+00:02:27.673 --> 00:02:31.220
+and share only what the task needs.
+
+00:02:31.914 --> 00:02:37.714
+Never paste confidential donor information
+into an unauthorized or public tool.
+
+00:02:37.754 --> 00:02:42.796
+That includes giving history, contact
+reports, family details,
+
+00:02:42.816 --> 00:02:45.678
+health information and finances.
+
+00:02:45.753 --> 00:02:50.064
+If you aren't sure whether a tool is
+approved, assume it isn't,
+
+00:02:50.084 --> 00:02:53.759
+and ask your manager or your data office.
+
+00:02:54.443 --> 00:02:56.838
+Data minimization means collecting
+
+00:02:56.858 --> 00:03:00.707
+and sharing only what's needed for
+a legitimate purpose.
+
+00:03:00.840 --> 00:03:04.164
+Does a contact report need a
+donor's diagnosis,
+
+00:03:04.184 --> 00:03:06.883
+or just that she's postponing travel?
+
+00:03:07.086 --> 00:03:13.269
+The less sensitive information you store and
+share, the less can go wrong.
+
+00:03:13.969 --> 00:03:18.062
+Access controls do the same job
+inside the system.
+
+00:03:18.265 --> 00:03:23.771
+Many institutions limit certain records,
+such as those of anonymous donors,
+
+00:03:23.791 --> 00:03:25.376
+to a small group.
+
+00:03:25.509 --> 00:03:28.046
+Use only the access you need,
+
+00:03:28.087 --> 00:03:32.841
+never share your login and lock your
+screen when you step away.
+
+00:03:33.520 --> 00:03:35.024
+Here's an example.
+
+00:03:35.099 --> 00:03:39.177
+Ben searches for a family and finds
+a restricted record,
+
+00:03:39.197 --> 00:03:43.418
+showing only a name and a contact
+in the research office.
+
+00:03:43.458 --> 00:03:44.947
+That's not an error.
+
+00:03:44.967 --> 00:03:47.864
+The record needs extra protection.
+
+00:03:48.067 --> 00:03:53.460
+Ben calls the research office, which shares
+what he needs for his meeting.
+
+00:03:54.142 --> 00:03:56.389
+Donors have rights, too.
+
+00:03:56.522 --> 00:04:01.483
+The Donor Bill of Rights, a widely used
+statement of fundraising ethics,
+
+00:04:01.503 --> 00:04:06.675
+says in general terms that donors should
+know how their gifts will be used,
+
+00:04:06.750 --> 00:04:12.094
+receive appropriate acknowledgment, have their
+information handled with respect
+
+00:04:12.114 --> 00:04:15.577
+and confidentiality, and get prompt,
+
+00:04:15.597 --> 00:04:18.866
+honest answers to their questions.
+
+00:04:19.545 --> 00:04:21.966
+Transparency builds trust.
+
+00:04:22.041 --> 00:04:27.965
+If a donor asks what information you keep
+about them, explain in plain terms,
+
+00:04:27.985 --> 00:04:32.612
+and follow your institution's process
+for any formal request.
+
+00:04:32.653 --> 00:04:36.023
+If a donor asks to be removed
+from a mailing list,
+
+00:04:36.043 --> 00:04:39.764
+honor it promptly and record
+the preference.
+
+00:04:40.455 --> 00:04:44.777
+AI models and predictive scores
+learn from past data,
+
+00:04:44.797 --> 00:04:47.915
+and past data carries past patterns.
+
+00:04:48.048 --> 00:04:53.755
+A model trained mostly on yesterday's donors
+may rank people like them highly
+
+00:04:53.888 --> 00:04:57.641
+and overlook others, such as
+younger alumni,
+
+00:04:57.661 --> 00:05:04.203
+first-generation graduates or women whose giving
+was recorded under a spouse's name.
+
+00:05:04.891 --> 00:05:06.543
+Here's a simple check.
+
+00:05:06.563 --> 00:05:12.211
+Ben's team compared model scores with
+actual giving by graduation decade.
+
+00:05:12.345 --> 00:05:18.597
+Recent graduates scored low, yet several
+had made generous first gifts.
+
+00:05:18.637 --> 00:05:23.589
+The model mirrored the past, but missed a
+group the school wanted to reach.
+
+00:05:23.664 --> 00:05:27.943
+So researchers reviewed those
+prospects by hand.
+
+00:05:28.622 --> 00:05:34.213
+AI tools can produce confident, polished
+answers that are simply wrong.
+
+00:05:34.253 --> 00:05:35.754
+They can invent sources,
+
+00:05:35.774 --> 00:05:40.052
+confuse people with similar names and
+state guesses as facts.
+
+00:05:40.127 --> 00:05:45.390
+Treat every AI output as a draft or
+a lead, never as fact,
+
+00:05:45.410 --> 00:05:49.863
+and verify it before you act on
+it or record it.
+
+00:05:50.551 --> 00:05:53.971
+Here's a research summary from the
+approved assistant.
+
+00:05:54.011 --> 00:05:57.732
+Two claims cite public
+sources Ben can check.
+
+00:05:57.807 --> 00:06:03.166
+A third, about a recent business sale,
+cites no source at all.
+
+00:06:03.299 --> 00:06:06.971
+Ben sends that claim to the
+research office to confirm,
+
+00:06:06.991 --> 00:06:10.678
+and records nothing about it
+until they do.
+
+00:06:11.356 --> 00:06:12.892
+Mistakes happen.
+
+00:06:12.912 --> 00:06:17.594
+You might paste the wrong text or email
+a file to the wrong person.
+
+00:06:17.614 --> 00:06:20.348
+What matters most is speed.
+
+00:06:20.481 --> 00:06:22.969
+Report it right away to your manager and
+
+00:06:22.989 --> 00:06:26.687
+to the office your institution
+names for data incidents.
+
+00:06:26.890 --> 00:06:29.378
+Quick reporting limits the harm.
+
+00:06:29.398 --> 00:06:32.318
+Hiding a mistake makes it worse.
+
+00:06:32.998 --> 00:06:35.524
+Let's look at some common mistakes.
+
+00:06:35.726 --> 00:06:39.425
+Using unapproved AI tools for donor work.
+
+00:06:39.465 --> 00:06:43.360
+Pasting confidential information
+into public tools.
+
+00:06:43.435 --> 00:06:46.495
+Recording more sensitive
+detail than needed.
+
+00:06:46.698 --> 00:06:48.376
+Sharing logins.
+
+00:06:48.416 --> 00:06:52.030
+Trusting model scores without
+checking for bias.
+
+00:06:52.050 --> 00:06:55.446
+And presenting AI output as fact.
+
+00:06:56.128 --> 00:06:57.841
+Here's an exercise.
+
+00:06:57.881 --> 00:07:03.329
+Find your institution's data policy and
+its list of approved AI tools,
+
+00:07:03.349 --> 00:07:05.283
+and read both this week.
+
+00:07:05.358 --> 00:07:08.940
+Write down whom to contact
+about a data incident.
+
+00:07:09.015 --> 00:07:13.793
+Then ask the research office one
+question you've been unsure about.
+
+00:07:14.478 --> 00:07:17.546
+Next, review three recent contact reports,
+
+00:07:17.566 --> 00:07:21.961
+and rewrite anything more sensitive
+than the purpose requires.
+
+00:07:22.001 --> 00:07:27.174
+And before you use any AI tool this
+month, ask three questions.
+
+00:07:27.214 --> 00:07:29.086
+Is this tool approved?
+
+00:07:29.106 --> 00:07:31.025
+Do I need to share this data?
+
+00:07:31.045 --> 00:07:33.907
+And how will I verify the result?
+
+00:07:34.604 --> 00:07:39.962
+To recap. Donor data is protected
+because donors trust us with it.
+
+00:07:40.096 --> 00:07:42.537
+Use only approved AI tools,
+
+00:07:42.557 --> 00:07:47.161
+and never paste confidential donor
+information into public ones.
+
+00:07:47.294 --> 00:07:51.875
+Share only what's needed, and
+respect access controls.
+
+00:07:51.915 --> 00:07:53.694
+Honor donor rights.
+
+00:07:53.714 --> 00:07:55.448
+Watch for bias.
+
+00:07:55.468 --> 00:07:57.735
+Verify AI output.
+
+00:07:57.755 --> 00:08:00.582
+And report mistakes quickly.
+
+00:08:01.260 --> 00:08:02.447
+In the next video,
+
+00:08:02.467 --> 00:08:07.663
+we'll begin a new module on professional
+development and career advancement,
+
+00:08:07.704 --> 00:08:11.646
+starting with building your personal
+network in advancement.
+
+00:08:11.779 --> 00:08:16.600
+Until then, find your institution's
+list of approved AI tools,
+
+00:08:16.620 --> 00:08:20.979
+and save the name of the person to call
+if something goes wrong.
+

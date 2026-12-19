@@ -1,0 +1,453 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:04.745
+When Ben took over a new group of
+engineering donors,
+
+00:00:04.785 --> 00:00:09.540
+he opened the record of a retired
+executive named Helen Ward.
+
+00:00:09.742 --> 00:00:14.927
+The last contact report, written two
+years earlier, said only this:
+
+00:00:15.129 --> 00:00:17.829
+Good visit. Will follow up.
+
+00:00:17.904 --> 00:00:21.857
+No interests, no
+commitments, no next step.
+
+00:00:21.990 --> 00:00:26.606
+Ben had to start the relationship
+almost from scratch.
+
+00:00:27.291 --> 00:00:31.149
+In the last video, we looked at
+predictive analytics,
+
+00:00:31.169 --> 00:00:34.937
+which depends entirely on the
+records in your CRM.
+
+00:00:35.070 --> 00:00:39.914
+In this video, we'll work inside a
+donor database, step by step.
+
+00:00:39.934 --> 00:00:44.628
+We'll write a strong contact report,
+use moves management fields,
+
+00:00:44.648 --> 00:00:49.878
+keep next steps current and practice
+good records hygiene.
+
+00:00:50.578 --> 00:00:54.877
+A CRM, or constituent
+relationship management system,
+
+00:00:54.897 --> 00:00:57.957
+is your institution's shared memory.
+
+00:00:58.159 --> 00:01:01.959
+Gift officers, researchers,
+stewardship staff,
+
+00:01:01.979 --> 00:01:05.701
+deans and senior leaders all
+read the same records.
+
+00:01:05.834 --> 00:01:09.750
+When you write something down, you're
+writing for all of them,
+
+00:01:09.770 --> 00:01:14.048
+and for whoever holds your
+portfolio after you.
+
+00:01:14.727 --> 00:01:17.636
+Here's what a well-kept record looks like.
+
+00:01:17.711 --> 00:01:20.677
+Ben opens the record of Thomas Reyes.
+
+00:01:20.718 --> 00:01:26.526
+It shows his giving summary, his assigned
+officer, his moves management stage,
+
+00:01:26.546 --> 00:01:30.917
+his last substantive contact and
+a clear next step.
+
+00:01:30.992 --> 00:01:36.200
+In thirty seconds, anyone can see where
+this relationship stands.
+
+00:01:36.891 --> 00:01:39.367
+Now let's look at a contact report.
+
+00:01:39.387 --> 00:01:42.342
+Here's the old note in Helen
+Ward's record.
+
+00:01:42.475 --> 00:01:46.208
+It shows that a visit happened,
+and nothing else.
+
+00:01:46.249 --> 00:01:49.410
+A reader can't tell what
+Helen cares about,
+
+00:01:49.430 --> 00:01:52.826
+what she was told or what
+should happen next.
+
+00:01:52.959 --> 00:01:56.507
+It's a record, but not a useful one.
+
+00:01:57.200 --> 00:02:01.293
+A strong contact report answers a
+few simple questions.
+
+00:02:01.426 --> 00:02:02.686
+Who was there?
+
+00:02:02.726 --> 00:02:04.808
+When and where did you meet?
+
+00:02:04.828 --> 00:02:06.413
+What did you discuss?
+
+00:02:06.453 --> 00:02:11.394
+What did the donor say about their interests,
+in their own words where possible?
+
+00:02:11.434 --> 00:02:13.097
+What did you commit to do?
+
+00:02:13.117 --> 00:02:16.537
+And what's the next step, with a date?
+
+00:02:17.221 --> 00:02:21.430
+Here's the report Ben wrote after
+his own visit with Helen.
+
+00:02:21.470 --> 00:02:23.903
+It's short, but complete.
+
+00:02:24.036 --> 00:02:29.751
+It notes her interest in first-generation
+students, her question about endowments,
+
+00:02:29.771 --> 00:02:34.886
+the materials Ben promised and a
+follow-up call set for March tenth.
+
+00:02:34.926 --> 00:02:37.533
+Any colleague could pick it up from here.
+
+00:02:38.209 --> 00:02:41.164
+Write facts, not speculation.
+
+00:02:41.239 --> 00:02:45.747
+Record what the donor said and did, not
+guesses about their marriage,
+
+00:02:45.767 --> 00:02:47.770
+health or finances.
+
+00:02:47.903 --> 00:02:53.061
+A good test is to write every report as if
+the donor might read it one day,
+
+00:02:53.081 --> 00:02:55.964
+because in some cases they can ask to.
+
+00:02:55.984 --> 00:02:59.729
+Keep it professional, accurate
+and respectful.
+
+00:03:00.425 --> 00:03:02.347
+Timing matters, too.
+
+00:03:02.387 --> 00:03:06.326
+Ben enters his contact reports
+within forty-eight hours,
+
+00:03:06.346 --> 00:03:11.704
+while the details are fresh, usually the
+same day or the next morning.
+
+00:03:11.780 --> 00:03:17.301
+Reports written two weeks later lose the
+specifics that make them useful.
+
+00:03:17.991 --> 00:03:23.036
+Most CRMs track each donor's progress
+through moves management.
+
+00:03:23.111 --> 00:03:28.931
+The stages usually run from identification
+and qualification to cultivation,
+
+00:03:28.951 --> 00:03:31.302
+solicitation and stewardship.
+
+00:03:31.342 --> 00:03:33.226
+The stage tells your colleagues
+
+00:03:33.246 --> 00:03:38.582
+and your manager what kind of work the
+relationship needs right now.
+
+00:03:39.267 --> 00:03:43.313
+Here are the moves management
+fields in Thomas's record.
+
+00:03:43.354 --> 00:03:45.682
+His stage is cultivation.
+
+00:03:45.757 --> 00:03:51.136
+The planned ask is two hundred fifty thousand
+dollars for a scholarship endowment,
+
+00:03:51.156 --> 00:03:53.600
+with a target date in April.
+
+00:03:53.640 --> 00:03:57.594
+The strategy field explains the
+plan in one sentence.
+
+00:03:57.727 --> 00:04:01.576
+Each field is short, specific and current.
+
+00:04:02.267 --> 00:04:05.826
+Maya reviews these fields with
+Ben every month.
+
+00:04:05.959 --> 00:04:10.075
+When a stage hasn't changed in a
+year, she asks why.
+
+00:04:10.150 --> 00:04:15.520
+Sometimes the donor isn't ready, and
+sometimes the record is out of date.
+
+00:04:15.560 --> 00:04:20.126
+Either way, the conversation keeps Ben
+focused on the right donors,
+
+00:04:20.146 --> 00:04:23.368
+and it keeps the pipeline numbers honest.
+
+00:04:24.064 --> 00:04:28.227
+Every active relationship needs a
+next step with a date.
+
+00:04:28.267 --> 00:04:32.659
+Not someday, but a specific
+action: a call, a visit,
+
+00:04:32.679 --> 00:04:35.445
+a proposal or an impact update.
+
+00:04:35.465 --> 00:04:39.129
+When the step is done, record it
+and set the next one.
+
+00:04:39.204 --> 00:04:44.098
+A record without a next step is a
+relationship that's drifting.
+
+00:04:44.791 --> 00:04:48.211
+Ben starts each Monday with a
+simple filter:
+
+00:04:48.286 --> 00:04:52.355
+his next steps that are overdue
+or due this week.
+
+00:04:52.488 --> 00:04:58.857
+Today it shows five items, including a
+proposal follow-up and a thank-you call.
+
+00:04:58.897 --> 00:05:02.871
+In two minutes, he knows exactly
+where his week should begin,
+
+00:05:02.891 --> 00:05:05.428
+and nothing quietly slips.
+
+00:05:06.119 --> 00:05:08.134
+Then he works the list.
+
+00:05:08.174 --> 00:05:11.440
+He calls the donor whose
+proposal has been waiting,
+
+00:05:11.460 --> 00:05:16.168
+records the conversation and sets a new
+step for the following week.
+
+00:05:16.371 --> 00:05:19.349
+The system doesn't build the relationship.
+
+00:05:19.389 --> 00:05:23.552
+It simply makes sure Ben doesn't
+forget his promises.
+
+00:05:24.234 --> 00:05:26.606
+Next, records hygiene.
+
+00:05:26.626 --> 00:05:32.155
+Clean data means one record per person,
+correct addresses and emails,
+
+00:05:32.175 --> 00:05:38.622
+linked spouses and family members, accurate
+preferences such as no phone calls,
+
+00:05:38.642 --> 00:05:40.587
+and current employment.
+
+00:05:40.662 --> 00:05:42.537
+Small errors add up.
+
+00:05:42.613 --> 00:05:47.750
+A misspelled name or an old address
+can undo a lot of goodwill.
+
+00:05:48.435 --> 00:05:50.252
+Here's a common problem.
+
+00:05:50.327 --> 00:05:55.396
+Ben searches for a donor and finds two
+records for the same person,
+
+00:05:55.529 --> 00:05:58.449
+each holding part of his giving history.
+
+00:05:58.582 --> 00:06:00.965
+Ben doesn't merge them himself.
+
+00:06:00.985 --> 00:06:04.773
+He flags both and sends a
+request to the data team,
+
+00:06:04.793 --> 00:06:09.072
+who follow a careful process to
+combine them correctly.
+
+00:06:09.763 --> 00:06:12.498
+Hygiene is a team habit.
+
+00:06:12.631 --> 00:06:17.652
+Once a month, Ben's team spends fifteen
+minutes on a short data report:
+
+00:06:17.785 --> 00:06:23.899
+bounced emails, missing next steps and
+records with no contact in a year.
+
+00:06:23.939 --> 00:06:28.461
+They fix what they can and send the
+rest to advancement services.
+
+00:06:28.594 --> 00:06:32.211
+It's dull work that pays off every day.
+
+00:06:32.893 --> 00:06:35.474
+Let's look at some common mistakes.
+
+00:06:35.494 --> 00:06:38.005
+Writing vague contact reports.
+
+00:06:38.025 --> 00:06:40.864
+Recording opinions instead of facts.
+
+00:06:40.939 --> 00:06:43.229
+Waiting weeks to enter notes.
+
+00:06:43.249 --> 00:06:45.461
+Leaving stages out of date.
+
+00:06:45.501 --> 00:06:47.888
+Creating duplicate records.
+
+00:06:48.021 --> 00:06:53.948
+And keeping important information in your inbox
+or your head instead of the system.
+
+00:06:54.639 --> 00:06:56.352
+Here's an exercise.
+
+00:06:56.485 --> 00:07:00.589
+Open the records of your five
+most important donors.
+
+00:07:00.723 --> 00:07:05.068
+For each one, check the last
+contact report, the stage,
+
+00:07:05.088 --> 00:07:08.008
+the planned ask and the next step.
+
+00:07:08.211 --> 00:07:13.090
+Ask yourself whether a colleague could pick up
+this relationship tomorrow using only
+
+00:07:13.110 --> 00:07:14.486
+the record.
+
+00:07:15.183 --> 00:07:17.291
+Then fix what you find.
+
+00:07:17.366 --> 00:07:20.286
+Add a fuller note where a report is thin,
+
+00:07:20.326 --> 00:07:25.894
+update any stale stages and give every
+record a dated next step.
+
+00:07:26.027 --> 00:07:32.569
+Finally, save a filter for your overdue tasks,
+and check it every Monday morning.
+
+00:07:33.245 --> 00:07:38.333
+To recap. The CRM is your
+institution's shared memory.
+
+00:07:38.353 --> 00:07:42.130
+Write contact reports promptly,
+with facts, interests,
+
+00:07:42.150 --> 00:07:45.116
+commitments and a dated next step.
+
+00:07:45.191 --> 00:07:48.123
+Keep moves management fields current.
+
+00:07:48.198 --> 00:07:51.943
+Give every active
+relationship a next step.
+
+00:07:52.018 --> 00:07:58.154
+And practice good records hygiene, sending
+complex fixes to your data team.
+
+00:07:58.831 --> 00:08:03.919
+In the next video, we'll look at building a
+data-driven fundraising strategy,
+
+00:08:03.939 --> 00:08:08.508
+and how to use your records to set
+goals and forecast results.
+
+00:08:08.641 --> 00:08:13.196
+Until then, open one donor record you
+haven't touched in months,
+
+00:08:13.216 --> 00:08:16.785
+and give it a clear, dated next step.
+
