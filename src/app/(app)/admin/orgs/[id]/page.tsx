@@ -12,7 +12,8 @@ import { TEAMS } from "@/lib/permissions";
 import { Field } from "@/components/Field";
 import { duration } from "@/lib/usage";
 import { secondsByDay, secondsBySection, secondsByUser } from "@/lib/usage-data";
-import { adminAddPerson, adminRemovePerson, adminRevokeInvite, adminUpdatePerson, decidePodcast, deleteOrg, setCohortOrg, setContent, setFeatures, setPackage, setSuspended } from "../../../../admin-actions";
+import { adminAddPerson, adminRemovePerson, adminRevokeInvite, adminUpdatePerson, decidePodcast, deleteOrg, setCohortOrg, setContent, setFeatures, setPackage, setSso, setSuspended } from "../../../../admin-actions";
+import { ssoEnabled } from "@/lib/sso";
 import { ActionForm } from "@/components/ActionForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { DayBars, SectionBars } from "@/components/UsageCharts";
@@ -136,6 +137,18 @@ export default async function AdminOrg({ params }: { params: Promise<{ id: strin
                   </div>
                 </fieldset>
               ))}
+            </ActionForm>
+          </section>
+        )}
+
+        {!org.isPlatform && (
+          <section className="panel" aria-labelledby="sso" style={{ marginBottom: 20 }}>
+            <h2 id="sso" className="sech">University sign-in</h2>
+            <p className="small muted">{ssoEnabled() ? "Connect this account to its university's login through WorkOS. People already on the account (or with an open invite) can then sign in with their university credentials." : "Not available yet: add the WorkOS keys to the platform first."} It shows on the sign-in page only when the University sign-in (SSO) feature is on.</p>
+            <ActionForm action={setSso} submitLabel="Save sign-in" className="form one">
+              <input type="hidden" name="id" value={org.id} />
+              <label>WorkOS organization id <input name="ssoOrgId" defaultValue={org.ssoOrgId ?? ""} placeholder="org_01H…" /></label>
+              <label>Work email domains <input name="emailDomain" defaultValue={org.emailDomain} placeholder="ttu.edu" /></label>
             </ActionForm>
           </section>
         )}

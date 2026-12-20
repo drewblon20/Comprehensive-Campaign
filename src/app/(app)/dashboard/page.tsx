@@ -14,6 +14,8 @@ import { dayKey } from "@/lib/community";
 import { ensurePrompts } from "@/lib/wire";
 import { pausedFeatures } from "@/lib/settings";
 import { LocalTime } from "@/components/LocalTime";
+import { startSteps } from "@/lib/start-here";
+import { finishStart } from "@/app/practice-actions";
 
 export const metadata = { title: "Your week" };
 
@@ -127,6 +129,21 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const joined = (await db.user.findUnique({ where: { id: s.user.id }, select: { createdAt: true } }))?.createdAt ?? now;
   const greet = now.getTime() - joined.getTime() < DAY ? "Welcome" : "Welcome back";
 
+  // Start here: the first steps for someone new, until they're done or put away.
+  const me = await db.user.findUnique({ where: { id: s.user.id }, select: { startDone: true } });
+  const steps = me?.startDone ? [] : startSteps({
+    ...(await Promise.all([
+      db.videoView.count({ where: { userId: s.user.id } }),
+      db.scenarioAnswer.count({ where: { userId: s.user.id } }),
+      db.contactReport.count({ where: { authorId: s.user.id } }),
+      db.videoCheck.count({ where: { userId: s.user.id } }),
+      db.videoTraining.findFirst({ where: { academyNo: 1, published: true }, select: { id: true } }),
+    ]).then(([videos, scenarios, reports, videoChecks, v1]) => ({ videos, scenarios, reports, videoChecks, firstVideo: v1?.id ?? null }))),
+    lessons: done.size, meetings: sims.length, prospects: mine.length,
+    academy: on("ACADEMY"), simulator: on("SIMULATOR"), pipeline: on("PIPELINE"), officer: s.audience === "OFFICER" && isStaff(s.role),
+  });
+  const stepsLeft = steps.filter((x) => !x.done).length;
+
   return (
     <>
       {offLabel && (
@@ -153,6 +170,26 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         </div>
       </section>
       <main className="band">
+        {stepsLeft > 0 && (
+          <div className="wrap">
+            <section className="panel starthere" aria-labelledby="sh">
+              <div className="vh">
+                <h2 id="sh" className="sech">Start here</h2>
+                <span className="small muted">{steps.length - stepsLeft} of {steps.length} done</span>
+              </div>
+              <ol className="steps">
+                {steps.map((x) => (
+                  <li key={x.key} className={x.done ? "done" : ""}>
+                    <span className="shtick" aria-hidden="true">{x.done ? "✓" : ""}</span>
+                    <div><b>{x.done ? x.title : <Link href={x.href}>{x.title}</Link>}</b><span className="small muted">{x.detail}</span></div>
+                    {x.done && <span className="sr-only">Done</span>}
+                  </li>
+                ))}
+              </ol>
+              <form action={finishStart}><button className="btn ghost sm">I know my way around: hide this</button></form>
+            </section>
+          </div>
+        )}
         <div className="wrap grid2">
           <section aria-labelledby="moves">
             <h2 id="moves" className="sech">Your next moves</h2>

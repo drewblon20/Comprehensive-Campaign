@@ -6,6 +6,10 @@ import { canManageTeam } from "@/lib/permissions";
 import { embedUrl, isUploadedVideo } from "@/lib/video";
 import { markWatched } from "@/app/video-actions";
 import { videoAllowed } from "@/lib/content";
+import { publicQuestions, PURPOSE_STAGES, videoPractice } from "@/lib/video-practice";
+import { PURPOSES } from "@/lib/simulator";
+import { practiceSkill } from "@/app/sim-actions";
+import { Quiz } from "../../[lessonId]/Quiz";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const v = await db.videoTraining.findUnique({ where: { id: (await params).id }, select: { title: true } });
@@ -22,6 +26,15 @@ export default async function Video({ params }: { params: Promise<{ id: string }
     db.videoTraining.findMany({ where: { id: { not: v.id }, published: true, category: v.category, OR: [{ org: { isPlatform: true } }, { orgId: s.org.id }] }, orderBy: [{ sort: "asc" }, { createdAt: "asc" }], take: 4, select: { id: true, title: true, minutes: true } }),
   ]);
   const embed = embedUrl(v.url);
+  const vp = videoPractice(v.academyNo);
+  const sim = s.org.features.includes("SIMULATOR") && !!vp?.purpose;
+  const [check, donor] = vp ? await Promise.all([
+    db.videoCheck.findUnique({ where: { userId_academyNo: { userId: s.user.id, academyNo: v.academyNo! } } }),
+    vp.purpose && s.org.features.includes("PIPELINE")
+      ? db.prospect.findFirst({ where: { ownerId: s.user.id, campaign: { orgId: s.org.id }, stage: { in: PURPOSE_STAGES[vp.purpose] ?? [] } }, orderBy: [{ followUpOn: { sort: "asc", nulls: "last" } }, { lastContact: { sort: "asc", nulls: "first" } }], select: { id: true, name: true } })
+      : null,
+  ]) : [null, null];
+  const purposeLabel = vp?.purpose ? PURPOSES.find((p) => p[0] === vp.purpose)?.[1] : null;
   return (
     <main className="band">
       <div className="wrap">
@@ -52,6 +65,37 @@ export default async function Video({ params }: { params: Promise<{ id: string }
             </aside>
           )}
         </div>
+        {vp && (
+          <section className="vpractice" aria-labelledby="vp">
+            <h2 id="vp" className="sech">Practise what you watched</h2>
+            <p className="muted small">{vp.purpose ? "Three steps: check the ideas, try them on a practice donor, then use them with a real one this week." : "Check the ideas, then put them to work this week."}</p>
+            <Quiz videoNo={v.academyNo!} questions={publicQuestions(vp)} />
+            {check && <p className="small muted">Your best: {check.score} of {check.total}.</p>}
+            <div className={vp.purpose ? "grid2 vpsteps" : "vpsteps"}>
+              {vp.purpose && <div className="panel">
+                <h3>2. Practise it</h3>
+                {sim ? (
+                  <>
+                    <p>A practice donor for a {purposeLabel?.toLowerCase()} meeting{vp.skill ? <>, with the coach paying extra attention to <b>{vp.skill.toLowerCase()}</b></> : null}. About ten minutes.</p>
+                    <form action={practiceSkill}>
+                      <input type="hidden" name="purpose" value={vp.purpose!} />
+                      <input type="hidden" name="focus" value={vp.skill ?? ""} />
+                      <input type="hidden" name="video" value={v.academyNo!} />
+                      <button className="btn">Start a practice meeting</button>
+                    </form>
+                  </>
+                ) : <p className="muted">Talk it through with a colleague: one of you plays the donor for five minutes, then switch.</p>}
+              </div>}
+              <div className="panel">
+                <h3>{vp.purpose ? "3." : "2."} Do it this week</h3>
+                <p>{vp.action}</p>
+                {donor ? (
+                  <p className="small">A donor this fits: <Link href={`/pipeline/${donor.id}`}><b>{donor.name}</b></Link>{sim && <> · <Link href={`/pipeline/${donor.id}/rehearse`}>rehearse the visit</Link></>}</p>
+                ) : s.org.features.includes("PIPELINE") ? <p className="small"><Link href="/pipeline">Choose a donor from your pipeline</Link></p> : null}
+              </div>
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );

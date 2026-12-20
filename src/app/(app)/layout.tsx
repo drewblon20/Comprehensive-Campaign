@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { canReviewSims } from "@/lib/review";
 import { requireSession } from "@/lib/auth";
 import { ROLE_LABEL } from "@/lib/format";
 import { canEditCampaignData, canManageTeam, canSeeLeadership, canSeeTeamActivity, seesAllProspects } from "@/lib/permissions";
@@ -63,6 +64,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         { href: "/progress", label: "My progress" },
         lead && { href: "/team/readiness", label: "Team progress" },
         lead && on("SIMULATOR") && { href: "/team/competency", label: "Skills" },
+        on("SIMULATOR") && canReviewSims(s) && { href: "/team/reviews", label: "Expert checks" },
         lead && on("PIPELINE") && { href: "/team/results", label: "Results" },
         on("LEADERSHIP") && canSeeLeadership(s) && { href: "/leadership", label: "Leadership view" },
         { href: "/team", label: "Org chart" },

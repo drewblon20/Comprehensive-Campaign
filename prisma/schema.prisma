@@ -156,6 +156,10 @@ model Organization {
   contentOn          String[]            @default([])
   /// Default content switched off for this organization
   contentOff         String[]            @default([])
+  /// The day training began here: work results before it are the baseline (blank: the first training activity)
+  trainingStart      DateTime?
+  /// Single sign-on: the WorkOS organization for this account, once the university's login is connected
+  ssoOrgId           String?             @unique
 }
 
 model User {
@@ -170,6 +174,10 @@ model User {
   scenarioAnswers ScenarioAnswer[]
   genScenarios    GeneratedScenario[]
   videoViews      VideoView[]
+  videoChecks     VideoCheck[]
+  simReviews      SimReview[]
+  /// When the person put away the "Start here" checklist on Your week
+  startDone       DateTime?
   resets          PasswordReset[]
   audits          AuditEvent[]
   /// Weekly "Your week" email
@@ -882,6 +890,13 @@ model SimSession {
   partnerId         String?
   partner           User?        @relation("SimPartner", fields: [partnerId], references: [id], onDelete: SetNull)
   org               Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  /// The skill this round practises (a rubric area), when it was started from a video or lesson
+  focus             String?
+  /// The academy video that sent the person here
+  fromVideo         Int?
+  /// When the person asked for an experienced colleague to score this meeting (it opens the transcript to reviewers)
+  reviewAsked       DateTime?
+  reviews           SimReview[]
 
   @@index([userId, createdAt])
   @@index([partnerId])
@@ -1148,4 +1163,32 @@ model SignInFailure {
   createdAt DateTime @default(now())
 
   @@index([key, createdAt])
+}
+
+/// The knowledge check after an academy video: the person's best score.
+model VideoCheck {
+  id        String   @id @default(cuid())
+  userId    String
+  academyNo Int
+  score     Int
+  total     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, academyNo])
+}
+
+/// An experienced fundraiser's own score for a practice meeting, to check the AI coach against people.
+model SimReview {
+  id         String     @id @default(cuid())
+  simId      String
+  reviewerId String
+  score      Int
+  note       String     @default("")
+  createdAt  DateTime   @default(now())
+  sim        SimSession @relation(fields: [simId], references: [id], onDelete: Cascade)
+  reviewer   User       @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  @@unique([simId, reviewerId])
 }

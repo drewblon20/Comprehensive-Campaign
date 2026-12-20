@@ -2,21 +2,22 @@
 
 import { useState } from "react";
 import { submitQuiz, type QuizResult } from "@/app/academy-actions";
+import { submitVideoQuiz } from "@/app/practice-actions";
 
 /** The knowledge check: scenario questions, then the reasoning behind each answer. */
-export function Quiz({ lessonId, questions }: { lessonId: string; questions: { q: string; choices: string[] }[] }) {
+export function Quiz({ lessonId, videoNo, questions }: { lessonId?: string; videoNo?: number; questions: { q: string; choices: string[] }[] }) {
   const [picks, setPicks] = useState<(number | null)[]>(questions.map(() => null));
   const [res, setRes] = useState<QuizResult | null>(null);
   const [busy, setBusy] = useState(false);
   const ready = picks.every((p) => p !== null);
   const check = async () => {
     setBusy(true);
-    setRes(await submitQuiz(lessonId, picks as number[]));
+    setRes(videoNo ? await submitVideoQuiz(videoNo, picks as number[]) : await submitQuiz(lessonId ?? "", picks as number[]));
     setBusy(false);
   };
   return (
     <section className="panel quiz" aria-labelledby="kc">
-      <h2 id="kc">Knowledge check</h2>
+      <h2 id="kc">{videoNo ? "1. Check yourself" : "Knowledge check"}</h2>
       {questions.map((q, i) => {
         const r = res?.results?.[i];
         return (
@@ -35,7 +36,7 @@ export function Quiz({ lessonId, questions }: { lessonId: string; questions: { q
       {res?.error && <p className="msg err" role="alert">{res.error}</p>}
       {res?.results ? (
         <div className="quizfoot">
-          <p><b>{res.score} of {res.total} correct.</b> {res.score === res.total ? "Lesson complete." : "Lesson complete; review the reasoning above, then try again any time."}</p>
+          <p><b>{res.score} of {res.total} correct.</b> {videoNo ? (res.score === res.total ? "Nicely done." : "Review the reasoning above, then try again any time.") : res.score === res.total ? "Lesson complete." : "Lesson complete; review the reasoning above, then try again any time."}</p>
           <button type="button" className="btn ghost sm" onClick={() => { setRes(null); setPicks(questions.map(() => null)); }}>Try again</button>
         </div>
       ) : (

@@ -14,6 +14,7 @@ export const FEATURES = [
   { key: "SIMULATOR", label: "Donor meeting simulator", hint: "Practice conversations with a donor you build, scored with feedback" },
   { key: "ESSENTIALS", label: "Essentials only", hint: "A lighter menu: hides Podcast, Conversations and the Leaderboard" },
   { key: "SIMULATOR_VIDEO", label: "Video donor (Tavus)", hint: "Face-to-face practice with a talking video donor; billed by the minute, capped per organization each month" },
+  { key: "SSO", label: "University sign-in (SSO)", hint: "Staff sign in with their own university login (WorkOS); a separately billed add-on" },
 ] as const;
 
 export type Feature = (typeof FEATURES)[number]["key"];
@@ -43,7 +44,7 @@ export function packageOf(features: readonly string[]): PackageKey | null {
   const has = new Set(features);
   for (const k of Object.keys(PACKAGES) as PackageKey[]) {
     const want = PACKAGES[k].features as readonly string[];
-    if (want.every((f) => has.has(f)) && [...has].every((f) => want.includes(f) || f === "PODCAST" || f === "SIMULATOR_VIDEO")) return k;
+    if (want.every((f) => has.has(f)) && [...has].every((f) => want.includes(f) || f === "PODCAST" || f === "SIMULATOR_VIDEO" || f === "SSO")) return k;
   }
   return null;
 }

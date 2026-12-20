@@ -13,6 +13,7 @@ import { seesAllProspects } from "@/lib/permissions";
 import { officerName, officerPrompt, officerReview, type OfficerReview, type OrgKnowledge } from "@/lib/officer";
 import { endVideo, deleteVideo, fetchTranscript, startVideo, startOfficerVideo, sweepOpenVideos, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 import { AGE_BANDS, randomPersona, type Locks } from "@/lib/random-donor";
+import { SKILLS } from "@/lib/video-practice";
 
 const MAX_TURNS = 40;
 
@@ -74,11 +75,11 @@ async function launchVideo(sim: { id: string; orgId: string; userId: string; per
   return null;
 }
 
-async function start(persona: Persona, video = false, seat: "pro" | "donor" = "pro") {
+async function start(persona: Persona, video = false, seat: "pro" | "donor" = "pro", extra: { focus?: string; fromVideo?: number } = {}) {
   const s = await requireFeature("SIMULATOR");
   const today = await db.simSession.count({ where: { userId: s.user.id, createdAt: { gte: new Date(Date.now() - 86_400_000) } } });
   if (today >= 20) return { error: "You've started 20 practice meetings today. Come back tomorrow." };
-  const sim = await db.simSession.create({ data: { persona, seat, engine: aiEnabled() ? "ai" : "practice", userId: s.user.id, orgId: s.org.id } });
+  const sim = await db.simSession.create({ data: { persona, seat, engine: aiEnabled() ? "ai" : "practice", userId: s.user.id, orgId: s.org.id, ...extra } });
   const why = video && videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO") ? await launchVideo(sim) : null;
   redirect(`/simulator/${sim.id}${why ? `?video=${why}` : ""}`);
 }
@@ -103,6 +104,19 @@ export async function surpriseDonor(_: FormState, fd: FormData): Promise<FormSta
     difficulty: one("difficulty", ["easy", "realistic", "tough"] as const),
   };
   return start(randomPersona(locks), fd.get("video") === "on");
+}
+
+/** A practice round for one skill, started from a video or lesson: a random donor for that kind of meeting. */
+export async function practiceSkill(fd: FormData) {
+  const purpose = String(fd.get("purpose") ?? "");
+  const focus = String(fd.get("focus") ?? "");
+  const no = Number(fd.get("video") ?? 0);
+  const locks: Locks = { purpose: (PURPOSES.map((p) => p[0]) as string[]).includes(purpose) ? (purpose as Locks["purpose"]) : undefined, difficulty: "realistic" };
+  const r = await start(randomPersona(locks), false, "pro", {
+    ...(SKILLS.includes(focus) ? { focus } : {}),
+    ...(Number.isInteger(no) && no > 0 && no < 1000 ? { fromVideo: no } : {}),
+  });
+  if (r?.error) redirect(`/simulator?limit=1`);
 }
 
 /** Rehearse the next visit with a real prospect: the practice donor is built from their record. */
@@ -344,7 +358,7 @@ async function scoreSim(id: string, noTranscript = false) {
       effort: "medium",
       maxTokens: 6000,
       schema: FEEDBACK_SCHEMA,
-      messages: [{ role: "user", content: `Meeting purpose: ${purpose}${persona.askAmount ? `; target ask $${persona.askAmount.toLocaleString("en-US")} for ${persona.designation}` : ""}.\nDonor brief: ${persona.name}, ${persona.occupation}; ${persona.givingHistory}; cares about ${persona.interests}; concerns: ${persona.objections}; difficulty ${persona.difficulty}.${spoken}${extra}${teamNote}\n\nTranscript:\n${lines.map((l) => `${l.role === "you" ? `PROFESSIONAL${team && l.by ? ` (${l.by})` : ""}` : `DONOR${l.by ? ` (${l.by})` : ""}`}: ${l.text}`).join("\n")}` }],
+      messages: [{ role: "user", content: `Meeting purpose: ${purpose}${persona.askAmount ? `; target ask $${persona.askAmount.toLocaleString("en-US")} for ${persona.designation}` : ""}.\nDonor brief: ${persona.name}, ${persona.occupation}; ${persona.givingHistory}; cares about ${persona.interests}; concerns: ${persona.objections}; difficulty ${persona.difficulty}.${spoken}${extra}${teamNote}${sim.focus ? ` The professional chose this round to practise "${sim.focus}": score it fairly like the rest, and make at least one point in "improve" about that skill.` : ""}\n\nTranscript:\n${lines.map((l) => `${l.role === "you" ? `PROFESSIONAL${team && l.by ? ` (${l.by})` : ""}` : `DONOR${l.by ? ` (${l.by})` : ""}`}: ${l.text}`).join("\n")}` }],
     });
     try { if (text) fb = JSON.parse(text) as Feedback; } catch { fb = null; }
   }

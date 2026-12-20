@@ -250,3 +250,18 @@ export async function deleteOrg(_: FormState, fd: FormData): Promise<FormState> 
   refresh();
   redirect("/admin/orgs?deleted=1");
 }
+
+/** Connects an account to its university's login: the WorkOS organization id and the email domains it covers. */
+export async function setSso(_: FormState, fd: FormData): Promise<FormState> {
+  await requireSuperAdmin();
+  const org = await db.organization.findUnique({ where: { id: id(fd) }, select: { id: true } });
+  if (!org) return { error: "Organization not found." };
+  const ssoOrgId = String(fd.get("ssoOrgId") ?? "").trim();
+  if (ssoOrgId && !/^org_[A-Za-z0-9]{10,40}$/.test(ssoOrgId)) return { error: "A WorkOS organization id looks like org_01H… ." };
+  const emailDomain = String(fd.get("emailDomain") ?? "").split(",").map((d) => d.trim().toLowerCase().replace(/^@/, "")).filter((d) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)).join(", ");
+  const taken = ssoOrgId ? await db.organization.findFirst({ where: { ssoOrgId, id: { not: org.id } }, select: { name: true } }) : null;
+  if (taken) return { error: `That WorkOS organization is already connected to ${taken.name}.` };
+  await db.organization.update({ where: { id: org.id }, data: { ssoOrgId: ssoOrgId || null, emailDomain } });
+  refresh();
+  return { ok: ssoOrgId ? "Saved. Turn on University sign-in (SSO) under features for it to show." : "Saved. University sign-in is disconnected." };
+}

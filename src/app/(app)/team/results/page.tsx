@@ -6,6 +6,8 @@ import { canManageTeam, canSeeTeamActivity } from "@/lib/permissions";
 import { teamReadiness } from "@/lib/readiness-data";
 import { byBand, resultsBy } from "@/lib/results";
 import { money } from "@/lib/format";
+import { beforeAfter, change, MAX_DAYS, MEASURES, MIN_DAYS, sum, trainingStartFor, type Compare } from "@/lib/before-after";
+import { setTrainingStart } from "@/app/practice-actions";
 
 export const metadata = { title: "Results" };
 
@@ -35,6 +37,39 @@ export default async function Results({ searchParams }: { searchParams: Promise<
   const restAsks = rest.length ? rest.reduce((n, b) => n + b.asks * b.people, 0) / rest.reduce((n, b) => n + b.people, 0) : 0;
   const enough = ready.people >= 2 && rest.length > 0 && events.length >= 10;
 
+  // Before and after training, per person, from CC's own records.
+  const ids = people.map((p) => p.id);
+  const now = new Date();
+  const [org, firstLesson, firstSim, firstVideo] = await Promise.all([
+    db.organization.findUnique({ where: { id: s.org.id }, select: { trainingStart: true } }),
+    db.lessonCompletion.groupBy({ by: ["userId"], where: { userId: { in: ids } }, _min: { createdAt: true } }),
+    db.simSession.groupBy({ by: ["userId"], where: { orgId: s.org.id, userId: { in: ids } }, _min: { createdAt: true } }),
+    db.videoView.groupBy({ by: ["userId"], where: { userId: { in: ids } }, _min: { createdAt: true } }),
+  ]);
+  const firstOf = (xs: { userId: string; _min: { createdAt: Date | null } }[]) => new Map(xs.map((x) => [x.userId, x._min.createdAt]));
+  const [fl, fs, fv] = [firstOf(firstLesson), firstOf(firstSim), firstOf(firstVideo)];
+  const starts = new Map(ids.map((id) => [id, trainingStartFor(org?.trainingStart ?? null, [fl.get(id), fs.get(id), fv.get(id)])]));
+  const earliest = Math.min(now.getTime(), ...[...starts.values()].filter((d): d is Date => !!d).map((d) => d.getTime()));
+  const from = new Date(earliest - MAX_DAYS * 86_400_000);
+  const [reports, moves] = await Promise.all([
+    db.contactReport.findMany({ where: { date: { gte: from }, prospect: { campaign: { orgId: s.org.id } } }, select: { date: true, kind: true, authorId: true, prospect: { select: { ownerId: true } } } }),
+    db.stageEvent.findMany({ where: { at: { gte: from }, prospect: { campaign: { orgId: s.org.id } } }, select: { userId: true, from: true, to: true, at: true, prospect: { select: { ask: true } } } }),
+  ]);
+  const compares = new Map<string, Compare>();
+  for (const id of ids) {
+    const st = starts.get(id);
+    if (!st) continue;
+    compares.set(id, beforeAfter({
+      reports: reports.filter((r) => (r.authorId ?? r.prospect.ownerId) === id).map((r) => ({ date: r.date, kind: r.kind })),
+      moves: moves.filter((m) => m.userId === id).map((m) => ({ at: m.at, from: m.from, to: m.to, ask: Number(m.prospect.ask) })),
+    }, st, now));
+  }
+  const counted = [...compares.values()].filter((c) => c.enough);
+  const teamBefore = sum(counted.map((c) => c.before)), teamAfter = sum(counted.map((c) => c.after));
+  const noBaseline = counted.length > 0 && counted.every((c) => c.beforeRecords === 0);
+  const fmt = (k: string, v: number) => (k === "closedAmount" ? money(v) : one(v));
+  const startValue = org?.trainingStart ? org.trainingStart.toISOString().slice(0, 10) : "";
+
   return (
     <main className="band">
       <div className="wrap">
@@ -61,6 +96,38 @@ export default async function Results({ searchParams }: { searchParams: Promise<
               : <>So far, people rated <b>Ready</b> made <b>{one(ready.asks)}</b> asks each, compared with <b>{one(restAsks)}</b> for everyone else. Look at portfolios: readiness only turns into asks when ready people have prospects to ask.</>}
           </div>
         )}
+
+        <section className="panel" aria-labelledby="ba" style={{ marginBottom: 20 }}>
+          <h2 id="ba" className="sech">Before and after training</h2>
+          <p className="small muted">Each person compared with themselves: the same number of days before and after their training began (up to six months each), counted per 30 days. Visits and contacts come from contact reports, including CRM history you&rsquo;ve imported; asks and closes from pipeline moves.</p>
+          {counted.length ? (
+            <>
+              <div className="tablewrap">
+                <table>
+                  <thead><tr><th>Per 30 days, whole team</th><th className="num">Before</th><th className="num">After</th><th className="num">Change</th></tr></thead>
+                  <tbody>
+                    {MEASURES.map(([k, label]) => {
+                      const c = change(teamBefore[k], teamAfter[k]);
+                      const d = teamAfter[k] - teamBefore[k];
+                      const dir = c !== null ? c : d;
+                      const shown = c !== null ? `${c > 0 ? "+" : ""}${c}%` : d === 0 ? "–" : `${d > 0 ? "+" : "−"}${fmt(k, Math.abs(d))}`;
+                      return <tr key={k}><td data-l="Measure"><b>{label}</b></td><td data-l="Before" className="num">{fmt(k, teamBefore[k])}</td><td data-l="After" className="num">{fmt(k, teamAfter[k])}</td><td data-l="Change" className={"num" + (dir > 0 ? " up" : dir < 0 ? " down" : "")}>{shown}</td></tr>;
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="small muted" style={{ marginTop: 8 }}>{counted.length} {counted.length === 1 ? "person has" : "people have"} at least {MIN_DAYS} days since training began{compares.size > counted.length ? `; ${compares.size - counted.length} more will be counted once they reach ${MIN_DAYS} days` : ""}.</p>
+              {noBaseline && <p className="msg" role="note">There are no records from before training yet, so every &ldquo;before&rdquo; figure is zero. Import contact history from your CRM to set a fair baseline, or set the start date to when your team began logging here.</p>}
+            </>
+          ) : <p className="empty">Results appear once people have been training for {MIN_DAYS} days.</p>}
+          {canManageTeam(s.role) && (
+            <form action={setTrainingStart} className="tools" style={{ marginTop: 12 }}>
+              <label>Training began <input type="date" name="start" defaultValue={startValue} max={new Date().toISOString().slice(0, 10)} /></label>
+              <button className="btn ghost sm">Save</button>
+              <span className="small muted">Leave blank to use each person&rsquo;s first lesson, video or practice meeting.</span>
+            </form>
+          )}
+        </section>
 
         <section className="panel" aria-labelledby="bb" style={{ marginBottom: 20 }}>
           <h2 id="bb" className="sech">By readiness, per person</h2>
@@ -89,7 +156,7 @@ export default async function Results({ searchParams }: { searchParams: Promise<
           <h2 id="pp" className="sech">People</h2>
           <div className="tablewrap">
             <table>
-              <thead><tr><th>Person</th><th className="num">Readiness</th><th className="num">Practice</th><th className="num">Moved forward</th><th className="num">Asks</th><th className="num">Closed</th></tr></thead>
+              <thead><tr><th>Person</th><th className="num">Readiness</th><th className="num">Practice</th><th className="num">Moved forward</th><th className="num">Asks</th><th className="num">Closed</th><th className="num">Visits per 30 days, before → after</th></tr></thead>
               <tbody>
                 {people.map((p) => (
                   <tr key={p.id}>
@@ -99,6 +166,7 @@ export default async function Results({ searchParams }: { searchParams: Promise<
                     <td data-l="Moved forward" className="num">{p.res.forward}</td>
                     <td data-l="Asks" className="num">{p.res.asks}</td>
                     <td data-l="Closed" className="num">{p.res.closed}{p.res.closedAmount ? <span className="small muted"> · {money(p.res.closedAmount)}</span> : null}</td>
+                    <td data-l="Visits, before → after" className="num">{(() => { const c = compares.get(p.id); return c?.enough ? `${one(c.before.visits)} → ${one(c.after.visits)}` : <span className="small muted">{c ? `${c.days} of ${MIN_DAYS} days` : "not started"}</span>; })()}</td>
                   </tr>
                 ))}
               </tbody>

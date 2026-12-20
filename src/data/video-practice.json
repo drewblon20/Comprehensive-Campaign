@@ -1,0 +1,4242 @@
+{
+ "1": {
+  "questions": [
+   {
+    "q": "A donor has given $250 every year for twelve years and owns a growing business. What is the best way to read this record?",
+    "choices": [
+     "Treat them as a reliable annual donor and focus your time elsewhere",
+     "Send a larger annual appeal and see if they respond",
+     "Wait until their annual gift increases before reaching out",
+     "Treat the long loyalty as a signal worth a discovery visit"
+    ],
+    "answer": 3,
+    "why": "Long, steady loyalty is one of the strongest signals of future generosity, so it merits a personal discovery visit."
+   },
+   {
+    "q": "What is the main goal of a first discovery visit with a promising donor?",
+    "choices": [
+     "Make a modest first ask so the donor knows why you came",
+     "Present the institution's top campaign priorities in detail",
+     "Learn what moves them, connect, and secure a next step",
+     "Confirm their capacity by asking about their finances"
+    ],
+    "answer": 2,
+    "why": "A discovery visit is for learning, building connection and agreeing on a next step, not for asking."
+   },
+   {
+    "q": "A donor has been cultivated for three years with tours, lunches and updates but has never been asked. What does this video suggest?",
+    "choices": [
+     "Plan a specific ask, since endless cultivation wastes time",
+     "Keep cultivating until the donor brings up giving on their own",
+     "Hand the donor to annual giving for a mailed appeal instead",
+     "Pause contact for a while so the donor does not feel overwhelmed"
+    ],
+    "answer": 0,
+    "why": "Endless cultivation without an ask wastes the donor's time and yours, and many donors expect to be asked."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "discovery",
+  "action": "Pull one donor in your portfolio who has given for ten or more years in a row and request a short visit to thank them and ask what first connected them to your institution."
+ },
+ "2": {
+  "questions": [
+   {
+    "q": "Which ask best reflects the idea that an ask is an invitation, not a favor?",
+    "choices": [
+     "\"We were hoping you could help us out a little bit this year.\"",
+     "\"Any amount at all would really help our students right now.\"",
+     "\"I know this is a lot to ask, but would you think about it?\"",
+     "\"Would you consider $10,000 for the book fund you care about?\""
+    ],
+    "answer": 3,
+    "why": "It uses the donor's own values and names a specific amount and purpose without apologizing or pressuring."
+   },
+   {
+    "q": "A donor answers your ask with \"I can't do that right now.\" What is the best response?",
+    "choices": [
+     "Lower the amount right away so they can still say yes today",
+     "Thank them and ask what would make a gift feel right",
+     "Explain again why the gift is so urgent for the institution",
+     "Close the file politely and move on to a more likely prospect"
+    ],
+    "answer": 1,
+    "why": "A no is usually \"not now,\" \"not that amount\" or \"not that project,\" and a curious follow-up question keeps the door open."
+   },
+   {
+    "q": "You've just stated your ask and the donor goes quiet. What should you do?",
+    "choices": [
+     "Stay silent and give them time to think it over",
+     "Mention a smaller option so they feel less pressure",
+     "Add more facts about the program's impact",
+     "Reassure them that there is no rush to decide"
+    ],
+    "answer": 0,
+    "why": "The silence is the donor's time to think, and filling it undercuts the invitation you just made."
+   }
+  ],
+  "skill": "Purpose achieved",
+  "purpose": "ask",
+  "action": "Write out one specific ask you need to make this year, using the donor's own words, an amount and a purpose, and say it out loud three times before practicing it in the donor simulator."
+ },
+ "3": {
+  "questions": [
+   {
+    "q": "You are planning a ten-minute call with a donor. What should your preparation include?",
+    "choices": [
+     "Three separate goals so the call is worth the donor's time",
+     "One objective, a few open questions and a next step",
+     "A full word-for-word script so you don't lose your place",
+     "A summary of all of the institution's current priorities"
+    ],
+    "answer": 1,
+    "why": "Great calls start with a single written objective, two or three open questions and a planned next step."
+   },
+   {
+    "q": "Which question is most likely to uncover what a donor cares about?",
+    "choices": [
+     "Did you enjoy your time on campus while you were a student?",
+     "Are you interested in supporting scholarships for students?",
+     "What would you want a student to experience that you didn't?",
+     "Would you like to hear about some of our exciting new programs?"
+    ],
+    "answer": 2,
+    "why": "Open questions invite stories that reveal what a donor cares about and why."
+   },
+   {
+    "q": "A first call with a prospect went warmly. How should you close it?",
+    "choices": [
+     "Propose a specific visit date and confirm it before hanging up",
+     "Say you'll stay in touch and let them reach out when they're ready",
+     "Ask for an annual gift since the conversation went so well",
+     "Promise to send a general brochure about the university's programs"
+    ],
+    "answer": 0,
+    "why": "Every good call ends with a specific, confirmed next step, which in early conversations is usually a visit or invitation."
+   }
+  ],
+  "skill": "Clear next step",
+  "purpose": "discovery",
+  "action": "Before your next donor call this week, write down your single objective, two open questions and the exact next step you will propose, and log a contact report within a day."
+ },
+ "4": {
+  "questions": [
+   {
+    "q": "Why does donor outreach so often get pushed to the end of the week?",
+    "choices": [
+     "Donors usually prefer to be contacted later in the week, on Fridays",
+     "It takes far longer per contact than almost any internal task",
+     "Most offices discourage outreach until all the reports are done",
+     "It's important but rarely urgent, and feels riskier than admin work"
+    ],
+    "answer": 3,
+    "why": "Donor work has no fixed deadline and carries the risk of rejection, so safer, urgent tasks crowd it out."
+   },
+   {
+    "q": "Which weekly target is most within a gift officer's control?",
+    "choices": [
+     "Closing at least two major gifts every single week",
+     "Raising a set dollar amount each and every month",
+     "Fifteen meaningful outreach attempts each week",
+     "Getting three donors to increase their gifts this week"
+    ],
+    "answer": 2,
+    "why": "Gifts take months to arrive, but outreach activity is something you control every week."
+   },
+   {
+    "q": "A colleague asks for help during your Tuesday outreach block. What is the best reply?",
+    "choices": [
+     "Offer to help Thursday afternoon, after your donor block",
+     "Help right away and move the outreach block to Friday afternoon",
+     "Decline politely and suggest they ask someone else on the team",
+     "Skip the block this week and make up the calls next month"
+    ],
+    "answer": 0,
+    "why": "Protecting outreach time means saying \"not yet\" helpfully while keeping donor blocks fixed."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Block two recurring two-hour outreach sessions on next week's calendar, and the afternoon before each one, list the ten donors you'll contact with a reason and one question for each."
+ },
+ "5": {
+  "questions": [
+   {
+    "q": "Which habit best reflects relationship thinking rather than transactional thinking?",
+    "choices": [
+     "Contacting donors mainly when a campaign needs new gifts",
+     "Making most touches non-asks, like thanks or updates",
+     "Measuring success mainly by gifts closed each quarter",
+     "Focusing most conversations on the institution's priorities"
+    ],
+    "answer": 1,
+    "why": "Relationship thinking means many meaningful non-ask contacts so an eventual ask feels natural."
+   },
+   {
+    "q": "A donor has given $100 a year for twenty-two years and has never been called except to ask. What fits this video's advice?",
+    "choices": [
+     "Move them to an email-only appeal list to save staff time",
+     "Ask them to double their gift this year since they're so loyal",
+     "Call simply to thank them and ask what keeps them giving",
+     "Wait for a larger gift before investing in a personal visit"
+    ],
+    "answer": 2,
+    "why": "Loyalty, not wealth, is often the signal for planned gifts, and a thank-you call starts a real relationship."
+   },
+   {
+    "q": "The medical school and business school both know the same family. What does abundance thinking ask?",
+    "choices": [
+     "How can we serve this family's interests together?",
+     "Which school should get the credit for the family's next gift?",
+     "Who met the family first and therefore owns the relationship?",
+     "How do we keep the other school from asking the family first?"
+    ],
+    "answer": 0,
+    "why": "Abundance thinking focuses on serving the donor's interests together, not on who gets credit."
+   }
+  ],
+  "skill": "Rapport and opening",
+  "purpose": "stewardship",
+  "action": "Look at your last ten donor contacts, count how many were asks, and schedule your next three touches as non-asks such as a thank-you call, an impact update or a request for advice."
+ },
+ "6": {
+  "questions": [
+   {
+    "q": "Which subject line is most likely to get a busy donor to open your email?",
+    "choices": [
+     "An important update from the university",
+     "Following up from the engineering reception",
+     "NEWSLETTER: Exciting news inside for all our alumni!",
+     "Opportunities to support our campaign this year"
+    ],
+    "answer": 1,
+    "why": "Short, specific and personal subject lines get opened, while generic or mass-mail ones get ignored."
+   },
+   {
+    "q": "How should you close an outreach email asking for a visit?",
+    "choices": [
+     "Let me know if you'd ever like to connect sometime this year",
+     "Feel free to reach out whenever works best for your schedule",
+     "I'll keep you posted on our upcoming events and programs",
+     "Would coffee next Tuesday or Wednesday morning work?"
+    ],
+    "answer": 3,
+    "why": "Offering two specific options makes saying yes easy because the donor only has to choose."
+   },
+   {
+    "q": "A donor hasn't replied to your email after a week. What is the best next move?",
+    "choices": [
+     "Send a shorter follow-up with a new specific option",
+     "Write \"just checking in, since I haven't heard back from you\"",
+     "Assume they are not interested and remove them from your list",
+     "Resend the original email with a few colleagues copied"
+    ],
+    "answer": 0,
+    "why": "Silence usually means busy, so a brief, pressure-free follow-up a week later is appropriate."
+   }
+  ],
+  "skill": "Clear next step",
+  "purpose": "discovery",
+  "action": "Find one donor email you sent recently that got no reply, rewrite it in three to five sentences with a personal subject line and two specific meeting options, and send it as a follow-up."
+ },
+ "7": {
+  "questions": [
+   {
+    "q": "How long should a typical donor voicemail be?",
+    "choices": [
+     "About ten seconds, just your name and number",
+     "As long as it takes to explain the program",
+     "About one minute, to cover the full context",
+     "About twenty to thirty seconds, start to finish"
+    ],
+    "answer": 3,
+    "why": "Twenty to thirty seconds is enough to be clear and friendly before the listener deletes it."
+   },
+   {
+    "q": "Which voicemail detail best takes pressure off the donor to call back?",
+    "choices": [
+     "Apologizing for bothering them during the day",
+     "Saying when you'll try them again, such as Thursday",
+     "Listing several reasons you'd like to talk",
+     "Asking them to return the call as soon as possible"
+    ],
+    "answer": 1,
+    "why": "Saying when you'll try again removes the burden of calling back and shows reliability."
+   },
+   {
+    "q": "You just left a voicemail for a prospect. What is the best follow-through?",
+    "choices": [
+     "Leave the same message again tomorrow, just to be safe",
+     "Wait a full month so the donor doesn't feel crowded by you",
+     "Text them right away with the same message you left",
+     "Send a short email the same day and log the attempt"
+    ],
+    "answer": 3,
+    "why": "Pairing the voicemail with a brief email gives the donor an easy choice, and logging it keeps your promise on track."
+   }
+  ],
+  "skill": "Rapport and opening",
+  "purpose": "discovery",
+  "action": "Before your next outreach block, write the four voicemail essentials for three donors (who you are, the connection, one request, your number) and leave each message in under thirty seconds with a same-day follow-up email."
+ },
+ "8": {
+  "questions": [
+   {
+    "q": "Which follow-up contact passes the test of being welcome even if the donor never replies?",
+    "choices": [
+     "A note sharing a short story about a scholarship student",
+     "An email saying that you still haven't heard back from them yet",
+     "A third copy of your original visit request, marked urgent",
+     "A voicemail asking whether they got your last message"
+    ],
+    "answer": 0,
+    "why": "Each persistence contact should carry real value, so it feels attentive rather than pushy."
+   },
+   {
+    "q": "A prospect hasn't answered two emails and a voicemail. What does a good persistence plan do next?",
+    "choices": [
+     "Stop reaching out, since three tries without a reply means no",
+     "Send a weekly email with the same request until they respond",
+     "Vary the channel, like a handwritten note or invitation",
+     "Ask your director to call them and press for a meeting"
+    ],
+    "answer": 2,
+    "why": "Mixing channels over several weeks gives a busy person many easy chances to respond."
+   },
+   {
+    "q": "You've reached the end of a two-month sequence with no reply. What should you send?",
+    "choices": [
+     "A final reminder stressing the program's urgent need",
+     "A short, gracious note that leaves the door open",
+     "Nothing at all, and quietly move the donor off your list",
+     "A request for their assistant's contact details instead"
+    ],
+    "answer": 1,
+    "why": "A generous closing note removes pressure, often prompts a reply, and leaves a warm impression for later."
+   }
+  ],
+  "skill": null,
+  "purpose": "reengage",
+  "action": "Choose three donors who haven't responded to you, and map a six-to-eight contact plan for each over the next two months, mixing email, phone, a handwritten note and an invitation, each with a specific reason."
+ },
+ "9": {
+  "questions": [
+   {
+    "q": "What is the main purpose of a first donor meeting?",
+    "choices": [
+     "To present a proposal while the donor's interest is still high",
+     "To share the institution's full set of campaign priorities",
+     "To confirm the donor's capacity with a few direct questions",
+     "To learn what they care about and agree on a next step"
+    ],
+    "answer": 3,
+    "why": "A first meeting is for discovery, not asking, and should end with an agreed next step."
+   },
+   {
+    "q": "Your research turned up a donor's home value and a talk they gave at a public event. What should you mention?",
+    "choices": [
+     "Both, so they can see how thoroughly prepared you are",
+     "Neither, since mentioning any research always feels intrusive",
+     "Only the home value, since it's a strong signal of capacity",
+     "Only the public talk, which they'd expect you to know"
+    ],
+    "answer": 3,
+    "why": "Bring up only what the donor would reasonably expect you to know."
+   },
+   {
+    "q": "Early in a first meeting, a donor asks, \"So what are you hoping I'll do?\" What is the best reply?",
+    "choices": [
+     "Thank them and say you'd like to learn their interests first",
+     "Name a gift amount right away, since they asked you directly",
+     "Change the subject back to their memories of time on campus",
+     "Hand them the case statement and campaign brochure to review"
+    ],
+    "answer": 0,
+    "why": "Don't dodge or rush to a number; explain you want to learn their interests so any suggestion is meaningful."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "discovery",
+  "action": "For one upcoming first meeting, write three things you want to learn and one next step you'll propose, send a confirmation note with the time and your mobile number, and file a contact report within a day afterward."
+ },
+ "10": {
+  "questions": [
+   {
+    "q": "A donor mentions a professor who changed her life. What should you do next?",
+    "choices": [
+     "Move on to your next prepared question to keep the pace up",
+     "Ask a follow-up, like \"Tell me about that professor\"",
+     "Share a story about one of your current faculty members",
+     "Note it and plan to come back to it at the next meeting"
+    ],
+    "answer": 1,
+    "why": "Follow-up questions are the most powerful and most often skipped, and they reveal values and hopes."
+   },
+   {
+    "q": "Which question is a stacked or leading question to avoid?",
+    "choices": [
+     "What do you remember most about your time here as a student?",
+     "What's the most meaningful gift you've ever made, and why?",
+     "Don't you think scholarships are the most important need?",
+     "May I ask you something a bit more personal about that?"
+    ],
+    "answer": 2,
+    "why": "Leading questions steer the donor toward your agenda instead of revealing theirs."
+   },
+   {
+    "q": "When is it usually best to ask who else a donor involves in major gift decisions?",
+    "choices": [
+     "In the first ten minutes, so you don't waste their time",
+     "In an email before the first meeting, to help you prepare",
+     "Only after they have made a first gift to the institution",
+     "In a later meeting, once more trust has been built"
+    ],
+    "answer": 3,
+    "why": "Questions about decision-making and finances come last and often belong in a later meeting."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "discovery",
+  "action": "Pick two questions from the video's question bank you've never used, such as \"What's the most meaningful gift you've ever made?\", and use them in your next donor conversation this week, following up on each answer at least once."
+ },
+ "11": {
+  "questions": [
+   {
+    "q": "A donor told you in discovery that a mentor shaped her career. Which between-meeting touch fits best?",
+    "choices": [
+     "A copy of the general alumni newsletter with a sticky note",
+     "A reminder about the year-end annual appeal deadline",
+     "A story about the new mentoring program, with a note",
+     "An invitation to the athletics booster club's spring dinner"
+    ],
+    "answer": 2,
+    "why": "The best touches connect directly to what the donor shared in discovery."
+   },
+   {
+    "q": "Roughly how often should a top prospect get a meaningful touch between meetings?",
+    "choices": [
+     "About once a month",
+     "About once a week",
+     "Only right before an ask",
+     "About once a year"
+    ],
+    "answer": 0,
+    "why": "About one meaningful touch a month helps you feel present without becoming persistent."
+   },
+   {
+    "q": "You have no news for a donor this month. What is a good touch?",
+    "choices": [
+     "Skip contact this month until there's something new to report",
+     "Forward the latest press release without adding any comment",
+     "Send a short note saying you thought of your last talk",
+     "Ask whether they're ready to talk about a gift this year"
+    ],
+    "answer": 2,
+    "why": "Not every touch needs news; sometimes the message is simply that you remembered them."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "cultivation",
+  "action": "Reread the contact reports for your three most important donors and send each one touch in the next two weeks tied to something they told you, such as a student story, a handwritten note or an invitation."
+ },
+ "12": {
+  "questions": [
+   {
+    "q": "Within what time frame should you personally thank a donor after a gift?",
+    "choices": [
+     "Within a month, along with the formal receipt",
+     "Within forty-eight hours of the gift",
+     "At the year-end donor event",
+     "When the first impact report is ready"
+    ],
+    "answer": 1,
+    "why": "A prompt, personal thank-you within forty-eight hours shows a real person noticed the gift."
+   },
+   {
+    "q": "Which impact update is most likely to strengthen a donor relationship?",
+    "choices": [
+     "A report listing the latest rankings and enrollment figures",
+     "A note confirming the fund received the gift as planned",
+     "A long newsletter about the institution's strategic priorities",
+     "One named student's story plus how many the fund helped"
+    ],
+    "answer": 3,
+    "why": "Combining a specific story with a few numbers answers both the heart's and the head's question."
+   },
+   {
+    "q": "A program a donor funded ran behind schedule this year. How should you handle the impact report?",
+    "choices": [
+     "Share the delay honestly and what you learned",
+     "Leave it out and focus only on the good news",
+     "Wait until the project is back on track to report",
+     "Ask the program staff to send the report instead"
+    ],
+    "answer": 0,
+    "why": "Donors trust institutions that share the full picture, and candor often deepens the relationship."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "stewardship",
+  "action": "Choose five donors who gave in the last year, check whether each got a personal thank-you and knows what their gift did, and this month do one thing for each, such as a call, a student photo or an invitation to meet a beneficiary."
+ },
+ "13": {
+  "questions": [
+   {
+    "q": "Which donor comment is the clearest signal that it may be time to make an ask?",
+    "choices": [
+     "\"I really enjoyed the campus tour last spring.\"",
+     "\"Please keep me on your mailing list for news.\"",
+     "\"How much would a project like this one cost?\"",
+     "\"My daughter is starting to think about colleges.\""
+    ],
+    "answer": 2,
+    "why": "Asking about cost or how others support a project is an invitation to move the conversation toward an ask."
+   },
+   {
+    "q": "When should you hand a donor the short written proposal during an ask meeting?",
+    "choices": [
+     "At the very start, so they can follow along with you",
+     "Before the meeting, by email, as a preview to read",
+     "Only if they specifically ask for something in writing",
+     "After you've made the ask, for them to review at home"
+    ],
+    "answer": 3,
+    "why": "Handing it over early makes the donor read instead of listen, so share it after the ask."
+   },
+   {
+    "q": "A donor responds to your ask with \"I need to talk with my spouse.\" What is the best next step?",
+    "choices": [
+     "Treat it as a polite no and move on to other prospects",
+     "Ask them to commit now and finalize the details later",
+     "Lower the amount right away to make the decision easier",
+     "Offer to meet with both of them and set a follow-up"
+    ],
+    "answer": 3,
+    "why": "\"Not yet\" is rarely a rejection; welcome the family and agree on when you'll follow up."
+   }
+  ],
+  "skill": "Purpose achieved",
+  "purpose": "ask",
+  "action": "Choose one donor who is showing readiness signals and write down the specific project, the amount, and two sentences connecting it to their own words, then rehearse the ask out loud with a colleague."
+ },
+ "14": {
+  "questions": [
+   {
+    "q": "What should come before asking a never-given prospect for money?",
+    "choices": [
+     "A mailed appeal to test their interest in giving",
+     "An invitation to get involved, like a program visit",
+     "A detailed written proposal for a leadership-level gift",
+     "A call from the president to signal how important they are"
+    ],
+    "answer": 1,
+    "why": "People give to what they know and trust, so involvement should come before the first ask."
+   },
+   {
+    "q": "How should you size a first ask for someone who has never given?",
+    "choices": [
+     "Realistic and tied to one concrete need, like a stipend",
+     "As large as their capacity allows, to set a high bar early",
+     "Left open, so they can pick any amount they like",
+     "Matched to the largest gift anyone in their peer group made"
+    ],
+    "answer": 0,
+    "why": "A first ask is about starting a relationship, so it should feel comfortable and concrete."
+   },
+   {
+    "q": "Many first-time donors never give again. What is the main reason the video gives?",
+    "choices": [
+     "Their first gift was too large for them to repeat",
+     "They were asked for a second gift far too soon",
+     "They never hear what their gift accomplished",
+     "They usually prefer to give only once to each cause"
+    ],
+    "answer": 2,
+    "why": "Prompt thanks and an impact update within a few months are what turn a first gift into a second."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "cultivation",
+  "action": "Identify one prospect in your portfolio who has never given but has shown interest, and invite them this week to visit a program, meet a student or share advice on an initiative."
+ },
+ "15": {
+  "questions": [
+   {
+    "q": "Which lapsed donor is usually the best to contact first?",
+    "choices": [
+     "Someone who gave once, about ten years ago",
+     "Someone who gave ten years, then stopped two years ago",
+     "Someone who attended several events but has never given",
+     "Someone who made a single large gift right after college"
+    ],
+    "answer": 1,
+    "why": "Prioritize donors who gave consistently, gave more, or stopped recently."
+   },
+   {
+    "q": "What should your first outreach to a lapsed donor focus on?",
+    "choices": [
+     "Gratitude for past support and curiosity about them",
+     "A reminder that their gift hasn't been renewed this year",
+     "A renewal ask at the same level they used to give",
+     "An overview of the institution's new campaign priorities"
+    ],
+    "answer": 0,
+    "why": "Lead with thanks and curiosity to reopen the conversation before any ask."
+   },
+   {
+    "q": "A lapsed donor says he stopped giving after his request for an update went unanswered. What is the best response?",
+    "choices": [
+     "Explain how busy and short-staffed the office was back then",
+     "Ask whether he'd consider renewing his gift today",
+     "Point out that he can find student updates on the website",
+     "Apologize, thank him, and offer to introduce him to students"
+    ],
+    "answer": 3,
+    "why": "Listening without defensiveness and repairing what you can starts rebuilding trust."
+   }
+  ],
+  "skill": "Listening and reflecting",
+  "purpose": "reengage",
+  "action": "Pull a list of donors who gave at least three years but not in the last two, pick the most promising one, and send a personal note this week thanking them for what their gifts made possible and asking how they're doing."
+ },
+ "16": {
+  "questions": [
+   {
+    "q": "A close friend is a strong prospect. Where is the best place to raise a gift?",
+    "choices": [
+     "At a dinner party, while everyone's mood is relaxed",
+     "In a quick aside during a family holiday gathering",
+     "In a separate meeting you set up to talk about work",
+     "In a group email to several friends at the same time"
+    ],
+    "answer": 2,
+    "why": "A separate conversation gives your friend time to prepare and keeps social time free of pressure."
+   },
+   {
+    "q": "Your friend once told you privately about a large inheritance. How should you use that?",
+    "choices": [
+     "Don't use it for the ask or put it in the database",
+     "Use it to set the ask amount, but keep the source private",
+     "Record it so colleagues have a better sense of their capacity",
+     "Mention it gently so they know you remember what they said"
+    ],
+    "answer": 0,
+    "why": "Information shared in friendship should never be used to plan an ask or stored in institutional records."
+   },
+   {
+    "q": "Which line matters most when asking a friend for a gift?",
+    "choices": [
+     "\"I'd really appreciate this as a personal favor to me.\"",
+     "\"Others in our circle of friends have already said yes.\"",
+     "\"I'll need to have your answer by the end of the week.\"",
+     "\"Whatever you decide, it won't change our friendship.\""
+    ],
+    "answer": 3,
+    "why": "Making it explicit that the friendship doesn't depend on the answer lets the gift be made freely."
+   }
+  ],
+  "skill": "Purpose achieved",
+  "purpose": "ask",
+  "action": "List three personal connections who might care about your institution's work, note for each whether you or a colleague should approach them, and review the list with your manager this week."
+ },
+ "17": {
+  "questions": [
+   {
+    "q": "Which donor is often the strongest planned giving prospect?",
+    "choices": [
+     "A first-time donor who just made a large current gift",
+     "A corporate partner that sponsors a major campus event",
+     "A young alum who recently founded a successful company",
+     "A modest donor who has given every year for decades"
+    ],
+    "answer": 3,
+    "why": "In planned giving, loyalty matters more than wealth."
+   },
+   {
+    "q": "A donor mentions they recently met their attorney to update their wills. What is a good response?",
+    "choices": [
+     "Suggest a specific percentage of their estate to leave",
+     "Ask if they've ever thought of including the university",
+     "Explain the tax benefits of naming a charity in a will",
+     "Change the subject, since estate plans are a private matter"
+    ],
+    "answer": 1,
+    "why": "A gentle, curious question opens the door without pressure or advice."
+   },
+   {
+    "q": "A donor asks you whether leaving their IRA to charity would lower their heirs' taxes. What should you do?",
+    "choices": [
+     "Give your best estimate so they can start planning",
+     "Explain exactly how the tax rules would apply to them",
+     "Refer them to their advisor and your gift planners",
+     "Tell them it nearly always saves money for families"
+    ],
+    "answer": 2,
+    "why": "Never give legal, tax or financial advice; refer donors to their advisors and your specialists."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "planned",
+  "action": "Run a list of donors who have given for ten or more years, pick one you know well, and plan one gentle legacy question, such as \"Have you ever thought about supporting us beyond your lifetime?\", for your next conversation with them."
+ },
+ "18": {
+  "questions": [
+   {
+    "q": "What is the most common reason foundation proposals fail?",
+    "choices": [
+     "The requested budget is too small to get noticed",
+     "A poor fit with the foundation's priorities",
+     "The proposal was submitted too early in the cycle",
+     "The institution was not well known enough to the board"
+    ],
+    "answer": 1,
+    "why": "Applying where your work doesn't match the foundation's priorities wastes time and can hurt future requests."
+   },
+   {
+    "q": "Before submitting a full proposal, what is the best first step with a foundation that allows contact?",
+    "choices": [
+     "Email the full proposal directly to the board chair",
+     "Send the same proposal to several foundations at once",
+     "Wait for the foundation's staff to reach out to you first",
+     "Ask the program officer whether the project fits"
+    ],
+    "answer": 3,
+    "why": "Program officers prefer a short early conversation to reading a proposal that doesn't fit."
+   },
+   {
+    "q": "A funded program's start date slips by a semester. What should you do?",
+    "choices": [
+     "Tell the program officer early and explain the plan",
+     "Wait and explain the delay in the final grant report",
+     "Quietly shift spending so the budget still lines up",
+     "Ask the faculty lead to handle the conversation alone"
+    ],
+    "answer": 0,
+    "why": "Telling funders about challenges early shows you're a reliable, honest partner."
+   }
+  ],
+  "skill": null,
+  "purpose": "proposal",
+  "action": "Choose one project at your institution and research one regional foundation that funds similar work, checking its priorities, recent grant sizes and guidelines, then share your notes with your foundation relations office before any outreach."
+ },
+ "19": {
+  "questions": [
+   {
+    "q": "What is the strongest foundation for a lasting corporate partnership?",
+    "choices": [
+     "Mutual benefit, where both sides gain something they value",
+     "A single large gift from the CEO's discretionary fund",
+     "Treating the company exactly like an individual donor",
+     "Keeping business goals completely out of the conversation"
+    ],
+    "answer": 0,
+    "why": "Companies usually expect support to advance their goals too, and shared value makes partnerships last."
+   },
+   {
+    "q": "Which is one of the most overlooked ways to grow corporate support?",
+    "choices": [
+     "Asking more companies to sponsor athletics events",
+     "Inviting more executives to the president's gala",
+     "Sending the annual appeal to every company office",
+     "Helping donors claim employer matching gifts"
+    ],
+    "answer": 3,
+    "why": "Many eligible matches go unclaimed, and matching gifts open conversations about deeper partnerships."
+   },
+   {
+    "q": "Your main contact at a corporate partner is changing jobs. What would have best protected the relationship?",
+    "choices": [
+     "Asking the departing contact to recommend a replacement",
+     "Signing a longer agreement with stricter renewal terms",
+     "Knowing several people at the company, not just one",
+     "Increasing public recognition for the outgoing contact"
+    ],
+    "answer": 2,
+    "why": "Corporate contacts move often, so relationships with many people and good records protect the partnership."
+   }
+  ],
+  "skill": null,
+  "purpose": "proposal",
+  "action": "List five companies that hire your graduates, note for each what it might want from a partnership and who you know there, and check with your corporate relations office before choosing one to approach."
+ },
+ "20": {
+  "questions": [
+   {
+    "q": "Your goal is to close ten major gifts and about half of your asks succeed. Roughly how many asks should you plan?",
+    "choices": [
+     "About ten",
+     "About fifteen",
+     "About twenty",
+     "About forty"
+    ],
+    "answer": 2,
+    "why": "If roughly half of asks succeed, you need about twice as many asks as the gifts you need."
+   },
+   {
+    "q": "When should you start conversations with donors you hope will give before calendar year end?",
+    "choices": [
+     "In early December, when giving is top of mind",
+     "In September and October, ahead of year end",
+     "In January, for the following year",
+     "Whenever the fiscal year closes"
+    ],
+    "answer": 1,
+    "why": "Many donors give their largest gifts in November and December, so they need time to decide."
+   },
+   {
+    "q": "Which annual plan is most likely to fall short?",
+    "choices": [
+     "One that spreads asks evenly across the year",
+     "One that builds in some room for delays and surprises",
+     "One that includes cultivation and stewardship",
+     "One counting on most gifts closing in June"
+    ],
+    "answer": 3,
+    "why": "Concentrating asks at year end leaves no room when donors decide on their own schedules."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Work backward from your annual dollar goal to the number of gifts, asks and visits you need, divide by the weeks left in the year, and put your weekly visit target on your calendar for Monday review."
+ },
+ "21": {
+  "questions": [
+   {
+    "q": "Which three factors should you weigh together when prioritizing a donor?",
+    "choices": [
+     "Capacity, inclination and readiness",
+     "Wealth, age and location",
+     "Last gift, event attendance and title",
+     "Responsiveness, familiarity and gift size"
+    ],
+    "answer": 0,
+    "why": "Good prioritization weighs capacity, inclination and readiness together rather than wealth alone."
+   },
+   {
+    "q": "A prospect has high capacity but little connection to your institution. What do they most need?",
+    "choices": [
+     "An immediate ask at their full capacity level",
+     "Removal from your portfolio right away",
+     "Engagement to build their connection first",
+     "A planned giving conversation at the next visit"
+    ],
+    "answer": 2,
+    "why": "High capacity with low inclination calls for engagement before an ask."
+   },
+   {
+    "q": "A prospect has declined contact several times and shows little interest. What is the right move?",
+    "choices": [
+     "Keep them in your top tier in case things change",
+     "Release them to annual giving to free your time",
+     "Increase contact to once a week",
+     "Ask a dean to call them without warning"
+    ],
+    "answer": 1,
+    "why": "Disqualifying isn't failure; it frees time for donors who are ready to engage."
+   }
+  ],
+  "skill": null,
+  "purpose": "discovery",
+  "action": "Rate every donor in your portfolio high, medium or low on capacity, inclination and readiness, pick your top twenty, and put a dated next step for each of them on your calendar."
+ },
+ "22": {
+  "questions": [
+   {
+    "q": "Where are some of your most promising new major gift prospects often hiding?",
+    "choices": [
+     "Among loyal annual donors who've never been visited",
+     "In purchased lists of wealthy households in your region",
+     "Among donors who just made the largest gift of their lives",
+     "In lists of alumni who have asked to be removed from mail"
+    ],
+    "answer": 0,
+    "why": "Long-time annual donors often have greater capacity and deep affection, and simply have never been asked."
+   },
+   {
+    "q": "A board member refers a friend to you. What makes future referrals most likely?",
+    "choices": [
+     "Asking the board member for a long list of other names",
+     "Waiting to see whether the friend makes a gift first",
+     "Reporting back and thanking them for the introduction",
+     "Contacting the friend without mentioning who referred them"
+    ],
+    "answer": 2,
+    "why": "People refer again when they see their introductions handled well and hear how it went."
+   },
+   {
+    "q": "Which approach to wealth screening results is best?",
+    "choices": [
+     "Use them as the only basis for picking prospects",
+     "Ignore them, since affinity is all that matters",
+     "Ask for gifts at the screened capacity right away",
+     "Treat them as leads worth learning more about"
+    ],
+    "answer": 3,
+    "why": "Screening points you toward people worth learning about, but should be weighed with affinity."
+   }
+  ],
+  "skill": null,
+  "purpose": "discovery",
+  "action": "Ask your research team for donors who have given ten or more years in a row without a personal visit, choose five, and make a discovery contact with at least two of them this week."
+ },
+ "23": {
+  "questions": [
+   {
+    "q": "Which annual appeal opening fits a donor who has given for twenty straight years?",
+    "choices": [
+     "\"Northbridge needs your help again this year.\"",
+     "\"Our rankings rose again this year, thanks to alumni.\"",
+     "\"Have you ever considered making your very first gift?\"",
+     "\"For twenty years, you've stood with our students.\""
+    ],
+    "answer": 3,
+    "why": "Loyal donors should be recognized for their loyalty in the appeal itself, not sent a generic letter."
+   },
+   {
+    "q": "A donor gave $100 last year. What ask options does the video suggest?",
+    "choices": [
+     "$25, $50 or $75 to make it easy",
+     "$500, $1,000 or $2,500 to stretch them",
+     "$100, $125 or $150, based on last year",
+     "Any amount they feel comfortable with"
+    ],
+    "answer": 2,
+    "why": "Base the ask on the prior gift, suggesting slightly higher options."
+   },
+   {
+    "q": "An annual donor increases their gift and adds a personal note. What should happen?",
+    "choices": [
+     "Share their name with a major gift officer",
+     "Send them the same appeal again next year",
+     "Ask them to switch to giving monthly instead",
+     "Wait a few years to see if the pattern continues"
+    ],
+    "answer": 0,
+    "why": "Increased or extra gifts and personal notes can signal greater interest worth a personal visit."
+   }
+  ],
+  "skill": null,
+  "purpose": "upgrade",
+  "action": "Read your institution's latest annual appeal through a donor's eyes, check whether it uses \"you\" more than \"we\" and tells one specific story, and send one concrete improvement to your annual giving team."
+ },
+ "24": {
+  "questions": [
+   {
+    "q": "What is the most important decision in planning a cultivation event?",
+    "choices": [
+     "The venue and the catering",
+     "Who is on the guest list",
+     "The printed program",
+     "The speaker's topic"
+    ],
+    "answer": 1,
+    "why": "Inviting the right people matters more than size or polish, and a small, well-chosen group is often more valuable."
+   },
+   {
+    "q": "At a reception, a top prospect says, \"I'd love to see that lab sometime.\" What should you do?",
+    "choices": [
+     "Make an ask right away while their interest is high",
+     "Follow up within days and propose a private lab visit",
+     "Thank them and wait for them to bring it up again later",
+     "Add them to the general event mailing list for next year"
+    ],
+    "answer": 1,
+    "why": "Events are for deepening relationships, and that comment is a natural next step to follow up on quickly."
+   },
+   {
+    "q": "A key invitee couldn't attend your event. What is the best follow-up?",
+    "choices": [
+     "Remove them from future invitation lists to save postage",
+     "Send the same generic thank-you that all the guests got",
+     "Wait until next year's event to reconnect with them",
+     "Send a short note with a highlight and offer a visit"
+    ],
+    "answer": 3,
+    "why": "Missing the event can create an even better reason for a personal visit."
+   }
+  ],
+  "skill": "Clear next step",
+  "purpose": "cultivation",
+  "action": "For your next event, write its purpose and three measurable goals, call your five most important invitees personally, and block time two days after the event to send personal follow-up notes with a specific next step."
+ },
+ "25": {
+  "questions": [
+   {
+    "q": "How should you price a sponsorship for a career fair?",
+    "choices": [
+     "By what the event itself costs to produce",
+     "By what other schools charge for similar events",
+     "By the value of the audience it reaches for them",
+     "By the largest amount the company has given before"
+    ],
+    "answer": 2,
+    "why": "Sponsorships should be priced on the value they offer the sponsor, such as access to the right audience."
+   },
+   {
+    "q": "A company wants a speaking slot and student access that you haven't confirmed. What should you do?",
+    "choices": [
+     "Promise them now and sort out the details later",
+     "Leave those benefits out of the written agreement",
+     "Offer a bigger package to make up for any gaps",
+     "Confirm with event and career staff first"
+    ],
+    "answer": 3,
+    "why": "Promising benefits that fall through damages trust more than a smaller package you can fully honor."
+   },
+   {
+    "q": "When is the best time to start a renewal conversation with a sponsor?",
+    "choices": [
+     "Right after you deliver a strong fulfillment report",
+     "A few weeks before the current agreement expires",
+     "Only after the sponsor raises the subject themselves",
+     "Once next year's event date is finally set"
+    ],
+    "answer": 0,
+    "why": "Renewal goes best when it follows clear proof of value, well before the agreement ends."
+   }
+  ],
+  "skill": null,
+  "purpose": "proposal",
+  "action": "List every sponsorship and grant your program received last year with its expiration and next report date, then send a short fulfillment report or check-in to the most important one this week."
+ },
+ "26": {
+  "questions": [
+   {
+    "q": "A screening suggests a prospect could give $10 million, but he hasn't been to campus in twenty years. What does that rating mean?",
+    "choices": [
+     "A $10 million gift is likely with the right ask",
+     "A gift that size is possible, but not likely yet",
+     "He should be asked for at least $1 million now",
+     "The rating is probably wrong and should be ignored"
+    ],
+    "answer": 1,
+    "why": "Capacity ratings show what is possible if your institution were a top priority, not what will happen."
+   },
+   {
+    "q": "Which prospect is most likely to make a significant gift in the next few years?",
+    "choices": [
+     "A very wealthy founder with no ties to campus at all",
+     "A wealthy neighbor who gives mainly to their church",
+     "A loyal donor of thirty years who speaks warmly of you",
+     "A recent graduate with a high-paying first job in tech"
+    ],
+    "answer": 2,
+    "why": "A major gift needs interest as well as capacity, and loyalty and affection are strong signals."
+   },
+   {
+    "q": "Your dean sees a $10 million capacity rating and expects that gift. What should you do?",
+    "choices": [
+     "Agree, and plan a $10 million ask for later this year",
+     "Explain his real interest and a realistic next step",
+     "Avoid the topic entirely until the donor makes a gift",
+     "Ask the research team to lower the capacity rating"
+    ],
+    "answer": 1,
+    "why": "Honestly explaining the gap between capacity and interest prevents disappointment and leads to better strategy."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "cultivation",
+  "action": "Take your ten highest-capacity prospects, rate each one's affinity, inclination and timing as high, medium or low, and pick one with low interest to invite to a meaningful engagement, such as speaking to students."
+ },
+ "27": {
+  "questions": [
+   {
+    "q": "A business owner is worth tens of millions on paper. What should you keep in mind?",
+    "choices": [
+     "They can easily give a large cash gift right now",
+     "They should be asked for a gift near their full net worth",
+     "Their real estate holdings show their true capacity",
+     "Much of their wealth may be tied up in the business"
+    ],
+    "answer": 3,
+    "why": "Wealth and liquidity differ, so where wealth is held shapes what gift is possible and when."
+   },
+   {
+    "q": "Which source is often the clearest window into a donor's interests and giving size?",
+    "choices": [
+     "The value of their primary home and vacation property",
+     "Their record of political contributions",
+     "Their professional networking profile and job titles",
+     "Their gift history at similar organizations"
+    ],
+    "answer": 3,
+    "why": "Philanthropic history, such as gifts elsewhere or a family foundation's grants, shows both interest and willingness to give."
+   },
+   {
+    "q": "What is a good test for whether something belongs in a donor's research file?",
+    "choices": [
+     "Would you be comfortable if the donor read it?",
+     "Could it help raise the donor's capacity estimate?",
+     "Did a trusted colleague mention it to you?",
+     "Is it more recent than about five years old?"
+    ],
+    "answer": 0,
+    "why": "Record only respectful, fundraising-relevant facts you'd be comfortable having the donor see."
+   }
+  ],
+  "skill": null,
+  "purpose": "discovery",
+  "action": "For one prospect you'll visit soon, outline their career, business interests, philanthropy elsewhere and ties to your institution from public and database sources, then write three discovery questions based on what you found."
+ },
+ "28": {
+  "questions": [
+   {
+    "q": "You learn a prospect just sold his company. What should your first contact be?",
+    "choices": [
+     "A note of congratulations with no mention of giving",
+     "A proposal timed to his tax year",
+     "A call to ask what he plans to do with the proceeds",
+     "An invitation to the president's major donor dinner with an ask"
+    ],
+    "answer": 0,
+    "why": "Respond first with genuine congratulations, not a request, and give the donor space."
+   },
+   {
+    "q": "A prospect with little connection to your school receives a large inheritance. What is most true?",
+    "choices": [
+     "Their interest will naturally grow along with their wealth",
+     "They are now a top-tier prospect for an immediate ask",
+     "Their capacity changed, but their affinity has not",
+     "They should be referred to annual giving instead"
+    ],
+    "answer": 2,
+    "why": "A wealth event changes capacity, not affinity, so engagement is still needed."
+   },
+   {
+    "q": "A donor mentions a pending business sale and wants to give company shares. What should you do?",
+    "choices": [
+     "Wait until after the sale closes to discuss it",
+     "Involve planned giving and gift acceptance early",
+     "Advise them on the likely tax savings yourself",
+     "Ask for a cash gift instead to keep things simple"
+    ],
+    "answer": 1,
+    "why": "Gifts before a sale need early planning with advisors and your gift acceptance team."
+   }
+  ],
+  "skill": "Listening and reflecting",
+  "purpose": "cultivation",
+  "action": "Identify the prospects in your portfolio who own private businesses, hold significant stock or recently retired, and ask your research team this week to set up news alerts for each of them."
+ },
+ "29": {
+  "questions": [
+   {
+    "q": "A prospect makes all major financial decisions with his spouse. How should your strategy handle this?",
+    "choices": [
+     "Include the spouse in visits and conversations early",
+     "Invite the spouse only to the final ask meeting",
+     "Keep working with the prospect and let him brief her",
+     "Send the spouse a copy of the written proposal"
+    ],
+    "answer": 0,
+    "why": "Major gifts are often family decisions, and leaving key decision-makers out can stall a strategy late."
+   },
+   {
+    "q": "What makes a contact a \"move\" in a major gift strategy?",
+    "choices": [
+     "It happens in person rather than by phone or email",
+     "It involves the dean, the president or a board member",
+     "It has a purpose and moves the donor forward",
+     "It is logged in the database within a week"
+    ],
+    "answer": 2,
+    "why": "A move is an intentional action with a purpose that brings the donor closer to a gift."
+   },
+   {
+    "q": "Your top prospect is also being cultivated by athletics and the medical school. What should happen?",
+    "choices": [
+     "Ask quickly before another unit gets there first",
+     "Let each unit pursue its own ask separately",
+     "Step back and let the larger unit take over the donor",
+     "Agree on one relationship manager and one strategy"
+    ],
+    "answer": 3,
+    "why": "Coordinating through prospect management prevents mixed messages that undermine major gifts."
+   }
+  ],
+  "skill": "Purpose achieved",
+  "purpose": "cultivation",
+  "action": "Write a one-page strategy for one of your top five prospects covering their interests, capacity and timing, key relationships including family, the gift goal, the opportunity and your next three moves, and review it with your manager."
+ },
+ "30": {
+  "questions": [
+   {
+    "q": "A prospect hasn't responded after six attempts over several months. What is the best move?",
+    "choices": [
+     "Keep trying every week until they finally respond",
+     "Ask a board member to call them unannounced",
+     "Move on and keep them on broader communications",
+     "Mark them as ready for solicitation anyway"
+    ],
+    "answer": 2,
+    "why": "Qualification should be efficient, and an engaged portfolio is worth more than a list of non-responders."
+   },
+   {
+    "q": "Which question works as a trial question before a formal solicitation?",
+    "choices": [
+     "\"What would you hope a significant gift here would do?\"",
+     "\"Can we count on you for a $50,000 gift this year?\"",
+     "\"Did you enjoy the student lunch we hosted last week?\"",
+     "\"Would you like to be added to our mailing list?\""
+    ],
+    "answer": 0,
+    "why": "A trial question tests readiness by inviting the donor to imagine a gift without making the ask."
+   },
+   {
+    "q": "A donor in cultivation keeps postponing meetings and changes the subject when you discuss the future. What should you do?",
+    "choices": [
+     "Make the ask right away, before their interest fades further",
+     "Gently ask where they see themselves in the story",
+     "Stop contacting them for at least a full year",
+     "Hand the relationship over to a colleague"
+    ],
+    "answer": 1,
+    "why": "Stalling doesn't always mean no, so ask gently and listen to learn what has changed."
+   }
+  ],
+  "skill": "Clear next step",
+  "purpose": "cultivation",
+  "action": "Assign a stage to every donor in your portfolio, flag anyone stuck in the same stage for over a year, and plan a trial question for two cultivation donors showing readiness signals."
+ },
+ "31": {
+  "questions": [
+   {
+    "q": "Where does the best giving opportunity for a donor sit?",
+    "choices": [
+     "Wherever the institution has the biggest funding gap",
+     "Where the donor's interests meet approved priorities",
+     "In whatever new program the donor proposes on their own",
+     "In the largest named-gift opportunity that's available"
+    ],
+    "answer": 1,
+    "why": "The right opportunity connects what the donor cares about with what the institution truly needs."
+   },
+   {
+    "q": "How many giving options should you usually present to a donor?",
+    "choices": [
+     "Just one, so the choice is simple",
+     "Two or three well-chosen options",
+     "Five or six, to show the full range",
+     "As many as the campaign case includes"
+    ],
+    "answer": 1,
+    "why": "A small number of strong options lets donors compare without feeling overwhelmed."
+   },
+   {
+    "q": "A couple wants to fund scholarships but worries about retirement income. Which structure fits best?",
+    "choices": [
+     "A large outright cash gift paid this year",
+     "An unrestricted gift they can adjust later on",
+     "A gift of their home now, with no income",
+     "A modest annual gift plus a larger estate gift"
+    ],
+    "answer": 3,
+    "why": "A blended gift lets donors see impact now and create a lasting legacy without straining current income."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "proposal",
+  "action": "Meet with your dean or program leader to build a list of approved funding priorities with approximate costs, then match three donors in your portfolio to the one or two priorities that best fit their motivations."
+ },
+ "32": {
+  "questions": [
+   {
+    "q": "A donor is likely to give about $50,000. Which ask amount best fits this video's advice?",
+    "choices": [
+     "$25,000, so they can say yes easily",
+     "$50,000, exactly what you expect",
+     "$75,000, a reasonable stretch for them",
+     "$500,000, their full screened capacity"
+    ],
+    "answer": 2,
+    "why": "Ask toward the upper end of the realistic range so the donor is inspired but not overwhelmed."
+   },
+   {
+    "q": "Which is the strongest rationale for a $50,000 ask?",
+    "choices": [
+     "\"Others in your class have already given at this level.\"",
+     "\"It would mentor twenty students a year for five years.\"",
+     "\"Our campaign goal requires several gifts of this size.\"",
+     "\"It matches the capacity rating our research team set.\""
+    ],
+    "answer": 1,
+    "why": "A rationale tied to concrete impact makes the number meaningful rather than arbitrary."
+   },
+   {
+    "q": "After your ask, a donor suggests a lower amount. What is a good response?",
+    "choices": [
+     "Accept immediately so you don't risk losing the gift",
+     "Repeat the original amount again more firmly",
+     "Thank them and explore a longer payment schedule",
+     "Offer an even lower option, just to be safe"
+    ],
+    "answer": 2,
+    "why": "A different payment schedule may make the original goal possible without negotiating against yourself."
+   }
+  ],
+  "skill": "Purpose achieved",
+  "purpose": "ask",
+  "action": "For a donor you expect to ask in the next six months, write a low, middle and high amount, pick your ask, write a one-sentence impact rationale, and rehearse saying it aloud with a colleague who responds \"not now\" and \"less.\""
+ },
+ "33": {
+  "questions": [
+   {
+    "q": "A donor wants a scholarship limited to students from one small town studying one subject. What should you do?",
+    "choices": [
+     "Accept it exactly as written to honor their intent",
+     "Decline the gift, since it would likely go unused",
+     "Ask the dean to set the criteria without the donor",
+     "Broaden criteria together, with a town preference"
+    ],
+    "answer": 3,
+    "why": "Overly narrow restrictions can leave funds unused, so shape criteria that honor intent and can be used."
+   },
+   {
+    "q": "A pledge payment is two months late. What is the best first step?",
+    "choices": [
+     "Have gift processing send a formal past-due notice",
+     "Reach out kindly and offer to adjust the schedule",
+     "Wait until the next payment date to bring it up",
+     "Pause the donor's recognition until it's fully paid"
+    ],
+    "answer": 1,
+    "why": "Circumstances change, and a respectful personal conversation usually keeps the commitment and the relationship."
+   },
+   {
+    "q": "A donor offers to give a piece of commercial real estate. What should happen first?",
+    "choices": [
+     "Thank them and announce the gift publicly right away",
+     "Accept it and let finance decide what to do with it later",
+     "Have gift acceptance and finance review it first",
+     "Ask them to sell it and give you the cash instead"
+    ],
+    "answer": 2,
+    "why": "Non-cash gifts like real estate often need review and appraisal so generosity doesn't become a burden."
+   }
+  ],
+  "skill": null,
+  "purpose": "stewardship",
+  "action": "Review each active pledge in your portfolio for amount paid, next payment date and last impact update, then send one multi-year donor a payment reminder this month that includes a note from someone their gift supports."
+ },
+ "34": {
+  "questions": [
+   {
+    "q": "After your ask, a donor says, \"I need some time to think.\" What is the best response?",
+    "choices": [
+     "\"Of course. Is there anything you'd like to know more about?\"",
+     "\"Could you possibly give me an answer by this Friday?\"",
+     "\"Would a smaller amount make it easier for you to decide?\"",
+     "\"Many of your peers have already made their commitments.\""
+    ],
+    "answer": 0,
+    "why": "Acknowledge the hesitation and ask a clarifying question to uncover the real concern."
+   },
+   {
+    "q": "A donor says the amount is more than they planned. What should you explore first?",
+    "choices": [
+     "Whether half the original amount would feel better",
+     "Whether a longer payment schedule would help them",
+     "Whether a different program might cost them less",
+     "Whether their spouse might agree to a larger amount"
+    ],
+    "answer": 1,
+    "why": "Ask whether the issue is total or timing before lowering the amount; a multi-year schedule may solve it."
+   },
+   {
+    "q": "You expect a donor to worry about how a fund will pick student teams. When is the best time to address it?",
+    "choices": [
+     "Only if they bring it up themselves after the ask",
+     "In the fine print at the end of the written proposal",
+     "During cultivation, by having them help design it",
+     "After the gift agreement has already been signed"
+    ],
+    "answer": 2,
+    "why": "Anticipating objections and addressing them during cultivation turns concerns into the donor's own ideas."
+   }
+  ],
+  "skill": "Handling objections",
+  "purpose": "ask",
+  "action": "Write down the five objections you hear most often, draft a clarifying question and a respectful response for each, and practice them aloud with a colleague, then try them in a simulator ask this week."
+ },
+ "35": {
+  "questions": [
+   {
+    "q": "A donor just said yes in the meeting. What should you do before leaving?",
+    "choices": [
+     "Hand them the gift agreement to sign on the spot",
+     "Thank them, confirm key details and set next steps",
+     "Ask for the first payment so the gift is official",
+     "Discuss public recognition and the announcement plan"
+    ],
+    "answer": 1,
+    "why": "Thank warmly in the moment, gently confirm key details and agree on what happens next."
+   },
+   {
+    "q": "A naming opportunity needs board approval that may take weeks. How should you handle it?",
+    "choices": [
+     "Start approvals early and tell the donor the timeline",
+     "Promise the name now and seek approval afterward",
+     "Wait to mention approvals until they're all complete",
+     "Drop the naming to avoid delaying the gift agreement"
+    ],
+    "answer": 0,
+    "why": "Begin approvals early and keep donors informed, since silence makes them uneasy."
+   },
+   {
+    "q": "Why should a gift agreement include a clause for changing circumstances?",
+    "choices": [
+     "To let the institution use the funds however it wants",
+     "To allow the donor to reduce the gift amount later",
+     "To redirect the fund to a related purpose if needed",
+     "To meet the requirements for issuing a tax receipt"
+    ],
+    "answer": 2,
+    "why": "It protects the donor's intent and the gift's long-term usefulness if the original purpose can't be fulfilled."
+   }
+  ],
+  "skill": "Clear next step",
+  "purpose": "ask",
+  "action": "Read your institution's gift agreement template and write a one-page closing checklist covering details to confirm, colleagues to involve, approvals needed, documents to send and thank-yous to arrange."
+ },
+ "36": {
+  "questions": [
+   {
+    "q": "Which sign shows a prospect is not really being managed?",
+    "choices": [
+     "They are in the cultivation stage",
+     "They have no dated next step",
+     "They gave a gift last year",
+     "They live in another city"
+    ],
+    "answer": 1,
+    "why": "If you can't name a dated next action for a donor, they are not truly being managed."
+   },
+   {
+    "q": "You inherit a portfolio of 200 names, many untouched for years. What is the best approach?",
+    "choices": [
+     "Keep every name so the portfolio looks robust to leaders",
+     "Release everyone you haven't yet met personally",
+     "Try each one, qualify the best and release the rest",
+     "Focus only on the ten largest past donors on the list"
+    ],
+    "answer": 2,
+    "why": "A smaller, qualified portfolio you can truly manage beats a long list of inactive names."
+   },
+   {
+    "q": "What best predicts a major gift officer's future results?",
+    "choices": [
+     "Steady activity like visits, proposals and asks",
+     "Total dollars raised in the past month alone",
+     "The number of names currently in the portfolio",
+     "Hours spent in internal planning meetings each week"
+    ],
+    "answer": 0,
+    "why": "Activity predicts results; if visits and asks are on track, gifts usually follow."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Export your portfolio, sort it into three tiers, make sure every prospect has a stage, estimated ask and dated next step, and pick ten names to qualify or release in the next month."
+ },
+ "37": {
+  "questions": [
+   {
+    "q": "A research report flags an alumnus with significant wealth, but you have never spoken. What stage is this prospect in?",
+    "choices": [
+     "Cultivation, since the capacity is already confirmed",
+     "Qualification, since connection and openness are unknown",
+     "Solicitation planning, since wealth signals readiness",
+     "Stewardship, since he is already on the institution's list"
+    ],
+    "answer": 1,
+    "why": "Research is only a starting point; a first conversation must still confirm capacity, connection, openness and interests before cultivation begins."
+   },
+   {
+    "q": "After a year of pleasant visits with several friendly donors, you have no proposals or asks. What trap does this most likely signal?",
+    "choices": [
+     "Qualifying many new names without ever cultivating them",
+     "Moving prospects backward too quickly after a lull",
+     "Endless cultivation of people never truly qualified",
+     "Recording stage changes too often in the database"
+    ],
+    "answer": 2,
+    "why": "The video warns that visiting friendly people with no real intention to give feels productive but produces no gifts."
+   },
+   {
+    "q": "A qualification visit shows capacity and interest, and the prospect welcomes another meeting. What should you do next?",
+    "choices": [
+     "Update the stage, set an ask and date, and write a plan",
+     "Keep asking discovery questions until you feel fully certain",
+     "Send the name to annual giving for a year of lighter touches",
+     "Wait for the prospect to call you before taking another step"
+    ],
+    "answer": 0,
+    "why": "Moving a prospect into cultivation should be deliberate, with a stage update, estimated ask, target date and short cultivation plan, or the prospect drifts."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "discovery",
+  "action": "Pick one unqualified prospect in your portfolio and schedule a 30-minute qualification conversation this week, writing down the four things you want to learn: capacity, connection, openness and interests."
+ },
+ "38": {
+  "questions": [
+   {
+    "q": "You can make about 120 visits a year. Twenty top donors need four visits each. How many visits remain for other relationships?",
+    "choices": [
+     "Twenty visits remain for the rest of the portfolio",
+     "Sixty visits remain for the rest of the portfolio",
+     "One hundred visits remain for the rest of the portfolio",
+     "Forty visits remain for the rest of the portfolio"
+    ],
+    "answer": 3,
+    "why": "Twenty donors at four visits each uses 80 visits, leaving 40 for other cultivation relationships."
+   },
+   {
+    "q": "Sorting by last contact, you find a third of your names have had no meaningful contact in twelve months. What does this suggest?",
+    "choices": [
+     "You should add new names to balance out the quiet ones",
+     "Your portfolio is likely too small to reach your dollar goal",
+     "Those donors are simply loyal and need no more attention",
+     "Your portfolio is likely larger than you can truly manage"
+    ],
+    "answer": 3,
+    "why": "The video's audit rule is that more than a quarter untouched in a year usually means too many names or some that should be released."
+   },
+   {
+    "q": "Which approach to releasing a long-time, unresponsive prospect does the video recommend?",
+    "choices": [
+     "Keep the name assigned to you in case they reconnect someday",
+     "Remove the name quietly so the portfolio count drops quickly",
+     "Try genuinely, record why, and pass them to a better fit",
+     "Ask your manager to delete the record from the database"
+    ],
+    "answer": 2,
+    "why": "Releasing thoughtfully means trying genuinely, documenting the reason and considering a colleague in annual or planned giving."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Count how many visits you can realistically make this year, calculate how many relationships that supports, and send that number and your current portfolio size to your manager before your next check-in."
+ },
+ "39": {
+  "questions": [
+   {
+    "q": "Internal meetings keep landing on your Tuesday morning call block. What does the video suggest?",
+    "choices": [
+     "Drop calls that week and catch up during next month's block",
+     "Treat it like a donor meeting and reschedule it that week",
+     "Move all outreach to email so it can fit around meetings",
+     "Shorten the call block to fifteen minutes so it always fits"
+    ],
+    "answer": 1,
+    "why": "Outreach blocks should be protected like donor meetings, and a lost block should be rescheduled the same week rather than disappear."
+   },
+   {
+    "q": "When is the best time to write a contact report after a donor visit?",
+    "choices": [
+     "At the end of the month, in one batch",
+     "Before your next visit with the same donor",
+     "The same day, while the details are fresh",
+     "Only when a gift is likely to be discussed"
+    ],
+    "answer": 2,
+    "why": "Prompt, same-day contact reports are short, accurate and save hours of trying to remember later."
+   },
+   {
+    "q": "Your weekly system has grown into color-coded spreadsheets you rarely update. What is the best fix?",
+    "choices": [
+     "Pause the system until the busy season is completely over",
+     "Add a second tracker so nothing important ever gets missed",
+     "Ask a colleague to maintain the spreadsheets on your behalf",
+     "Simplify it so you can follow it even when you're tired"
+    ],
+    "answer": 3,
+    "why": "The best system is simple enough to follow every single week, even when you are behind."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Open next week's calendar and block 30 minutes for planning, two mornings for donor outreach and 15 minutes each afternoon for follow-up, then write your three fundraising goals for the week."
+ },
+ "40": {
+  "questions": [
+   {
+    "q": "Three asks of $100,000 each sit at 90, 50 and 25 percent likelihood. What is the weighted forecast?",
+    "choices": [
+     "$300,000, the full value of all three asks combined",
+     "$165,000, the sum of each amount times its odds",
+     "$100,000, the value of the most likely ask",
+     "$215,000, the average of the three asks"
+    ],
+    "answer": 1,
+    "why": "Multiplying each amount by its likelihood gives $90,000 + $50,000 + $25,000, or $165,000."
+   },
+   {
+    "q": "A donor's business sale is delayed, so a spring gift will likely slip to fall. What should you do?",
+    "choices": [
+     "Keep the spring date so the annual forecast stays on target",
+     "Lower the odds to zero until the sale is finalized",
+     "Wait until year-end to see whether the gift arrives",
+     "Move the date to fall and tell leadership right away"
+    ],
+    "answer": 3,
+    "why": "Honest, early updates build credibility, and leaders trust fundraisers whose forecasts reflect what is really happening."
+   },
+   {
+    "q": "Your weighted forecast is $800,000 against a $1 million goal. What is the most useful response?",
+    "choices": [
+     "Plan more asks or advance prospects to close the gap",
+     "Raise the likelihood on uncertain gifts to reach the goal",
+     "Report the full ask amounts so the gap disappears",
+     "Remove the largest gift so the forecast looks safer"
+    ],
+    "answer": 0,
+    "why": "Seeing the gap early lets you add asks, move prospects forward or pursue larger gifts in time to close it."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "List every ask you expect to make in the next 12 months with amount, date and likelihood, total the weighted values by quarter, and share the forecast with your manager."
+ },
+ "41": {
+  "questions": [
+   {
+    "q": "You have strong visit numbers but few asks. What is the most likely issue to look at?",
+    "choices": [
+     "Your outreach time and the length of your call lists",
+     "Whether you are advancing ready donors toward a decision",
+     "Whether your stewardship notes go out on time",
+     "Whether your ask amounts are set too high for your donors"
+    ],
+    "answer": 1,
+    "why": "Many visits with few asks usually means relationships ready for solicitation are being left in cultivation."
+   },
+   {
+    "q": "Your close rate is nearly 100 percent, and donors usually give exactly what you ask. What might this suggest?",
+    "choices": [
+     "You are asking well before your donors are ready to decide",
+     "Your cultivation needs much more depth and time",
+     "You may be asking too conservatively for your donors",
+     "Your portfolio has too few qualified prospects"
+    ],
+    "answer": 2,
+    "why": "A very high close rate and gifts that match the ask exactly can mean asks are set too low."
+   },
+   {
+    "q": "Why are visits called a leading indicator and dollars a lagging indicator?",
+    "choices": [
+     "Visits are easy to change, while dollars are fixed by leadership",
+     "Visits are counted first, while dollars are counted at year-end",
+     "Visits matter more to managers than dollars ever do",
+     "Visits predict future gifts, while dollars reflect earlier work"
+    ],
+    "answer": 3,
+    "why": "Activity predicts results, while gifts closed this year often reflect relationships built months or years before."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Pull your last 12 months of visits, proposals, asks, gifts and close rate, pick one weak spot, and schedule one specific action this week to improve it, such as booking two solicitation meetings."
+ },
+ "42": {
+  "questions": [
+   {
+    "q": "A donor asks how many students a program could serve and what it would take to double that. What does this signal?",
+    "choices": [
+     "She needs a pause while she weighs other causes",
+     "She should be reassigned to a planned giving officer",
+     "She needs several more months of cultivation first",
+     "She may be ready to advance toward an ask"
+    ],
+    "answer": 3,
+    "why": "Detailed questions about a program and how to grow it are signals that a prospect is ready to move toward solicitation planning."
+   },
+   {
+    "q": "You have been holding off on asking a ready donor because the ask feels intimidating. Is this a valid pause?",
+    "choices": [
+     "Yes, because any hesitation means the timing is wrong",
+     "No, because a pause should come from the donor's situation",
+     "Yes, as long as you set a revisit date in six months",
+     "No, because pauses are only allowed right after a gift closes"
+    ],
+    "answer": 1,
+    "why": "A genuine pause comes from the donor's circumstances, not from your own discomfort with the ask."
+   },
+   {
+    "q": "A high-capacity prospect has not replied to two emails. What is the best next step?",
+    "choices": [
+     "Keep trying across channels before disqualifying",
+     "Disqualify now, since silence means they are not interested",
+     "Pause the relationship and stop contact for a full year",
+     "Advance to an ask, since capacity outweighs the silence"
+    ],
+    "answer": 0,
+    "why": "The video suggests six to eight attempts over two or three months, using different channels, before disqualifying for no response."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "List every prospect who hasn't moved stages in six months, write the evidence for each, and mark advance, pause (with a revisit date) or disqualify (with a reason), then review the hard calls with your manager."
+ },
+ "43": {
+  "questions": [
+   {
+    "q": "A quiet prospect still renews her annual gift on time and just registered for reunion. What is the most likely reading?",
+    "choices": [
+     "She is upset with the institution and avoiding staff",
+     "She has decided against any future major gift",
+     "She is likely busy rather than disengaged",
+     "She wants a different gift officer assigned"
+    ],
+    "answer": 2,
+    "why": "Outside signals like continued giving and event attendance usually mean a donor is simply busy, not losing interest."
+   },
+   {
+    "q": "Which re-engagement message best fits the video's advice?",
+    "choices": [
+     "A student update that ends with one easy question",
+     "A reminder of the three times you tried to call",
+     "A full proposal so they can see everything you planned",
+     "A request to book a 60-minute meeting next week"
+    ],
+    "answer": 0,
+    "why": "Leading with value and ending with a short, specific question makes replying easy and pressure-free."
+   },
+   {
+    "q": "A donor finally calls back after three months and apologizes. How should you respond?",
+    "choices": [
+     "Mention how many messages you left so they understand",
+     "Move straight to the proposal you had planned to share",
+     "Ask them to commit to a firm meeting schedule from now on",
+     "Reassure them warmly and ask about what kept them busy"
+    ],
+    "answer": 3,
+    "why": "Welcoming them back without guilt and listening to what changed makes returning to the conversation comfortable."
+   }
+  ],
+  "skill": "Rapport and opening",
+  "purpose": "reengage",
+  "action": "Choose one prospect who hasn't responded in three months and send a short note through a channel you haven't tried yet, sharing one update they'd care about and ending with a single easy question."
+ },
+ "44": {
+  "questions": [
+   {
+    "q": "Which is the strongest objective for a 90-day plan?",
+    "choices": [
+     "Deepen the relationship with the donor this quarter",
+     "Keep in regular touch with the donor through spring",
+     "Make a $200,000 ask for the research program by March 31",
+     "Stay top of mind with the donor ahead of the spring campaign"
+    ],
+    "answer": 2,
+    "why": "Strong objectives describe a specific, observable, timed change in the relationship, not a vague activity."
+   },
+   {
+    "q": "Your 90-day list has twelve donors, all of them close to an ask. What risk does this create?",
+    "choices": [
+     "Next quarter may be empty with nothing in cultivation",
+     "You will close too many gifts for leadership to process",
+     "Your manager will want you to drop several of the names",
+     "The donors will compare notes and feel pressured"
+    ],
+    "answer": 0,
+    "why": "A balanced plan mixes near-term asks, cultivation and qualification so results stay steady quarter after quarter."
+   },
+   {
+    "q": "Your plan needs the dean at a donor dinner in week six. When should you involve the dean?",
+    "choices": [
+     "In week five, once the dinner date is confirmed",
+     "Only after the donor agrees to attend the dinner",
+     "At the midpoint review with your manager",
+     "At the start of the quarter, to secure the date"
+    ],
+    "answer": 3,
+    "why": "Senior leaders' calendars fill quickly, so partners should be engaged early with key dates set."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Write a one-page 90-day plan with 10 to 15 priority prospects, one specific objective and two to four dated moves for each, then put every move on your calendar this week."
+ },
+ "45": {
+  "questions": [
+   {
+    "q": "A prospect scores 5 on capacity but 2 on readiness. Which tier fits best?",
+    "choices": [
+     "Tier one, because capacity matters most",
+     "Tier two, for active cultivation",
+     "Tier three, for lighter-touch contact",
+     "Remove them until readiness improves"
+    ],
+    "answer": 1,
+    "why": "High capacity with lower readiness usually belongs in tier two, where cultivation can move them toward tier one."
+   },
+   {
+    "q": "Your contact counts show most of last quarter went to tier three donors because they were easy to reach. What should you do?",
+    "choices": [
+     "Move those tier three donors up to tier one",
+     "Leave it, since any contact is useful contact",
+     "Rebuild your calendar so about half goes to tier one",
+     "Ask your manager to take over the tier one donors for you"
+    ],
+    "answer": 2,
+    "why": "Your time should follow your tiers, with roughly half your donor time on tier one."
+   },
+   {
+    "q": "What makes a portfolio review a working session rather than a name reading?",
+    "choices": [
+     "Bringing your worries and leaving with written actions",
+     "Reading the system report aloud so nothing is skipped",
+     "Spending equal time on every name in the portfolio",
+     "Sharing only your successes so the review stays positive"
+    ],
+    "answer": 0,
+    "why": "The most useful reviews are honest, focus on tier one and stalled prospects, and end with written decisions and owners."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Before your next portfolio review, score every prospect 1 to 5 on capacity and readiness, sort them into three tiers, and count last quarter's contacts per tier to bring to your manager."
+ },
+ "46": {
+  "questions": [
+   {
+    "q": "A donor keeps asking how success will be measured and how she will hear results. Which motivation does this most suggest?",
+    "choices": [
+     "Recognition and belonging among peers",
+     "Family legacy and honoring a parent",
+     "Gratitude for a past scholarship",
+     "A desire to make a measurable impact"
+    ],
+    "answer": 3,
+    "why": "Donors who ask about outcomes and reporting are usually motivated by impact."
+   },
+   {
+    "q": "A donor tells you he wants to \"pay it forward.\" How should that shape your proposal?",
+    "choices": [
+     "Lead with the tax benefits so the gift feels practical",
+     "Use his words to show how the gift pays it forward",
+     "Describe the institution's most urgent budget gap",
+     "Avoid repeating his phrase so it doesn't seem rehearsed"
+    ],
+    "answer": 1,
+    "why": "Reflecting the donor's own language shows you listened and helps them see their values in the opportunity."
+   },
+   {
+    "q": "A donor's interest includes having her name on the scholarship. How should you view this?",
+    "choices": [
+     "As a problem to raise with your manager first",
+     "As a sign her generosity is not fully sincere",
+     "As a reason to steer her toward an anonymous gift",
+     "As a normal mix of motives that deserves respect"
+    ],
+    "answer": 3,
+    "why": "Mixed motivations are normal, and a donor who enjoys recognition is just as generous as one who prefers anonymity."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "discovery",
+  "action": "Before your next donor visit this week, write two open questions about what made their experience meaningful and what they want their giving to accomplish, then record the motivations you hear in your contact report."
+ },
+ "47": {
+  "questions": [
+   {
+    "q": "You are about to discuss a larger gift with an alumna. What opening does the video recommend?",
+    "choices": [
+     "Start with the full budget so she sees the plan",
+     "Start with the tax savings of a multi-year pledge",
+     "Start with a student story, then share the details",
+     "Start with the gift amount so expectations are clear"
+    ],
+    "answer": 2,
+    "why": "Emotion usually starts a major decision, so lead with meaning through a story, then support it with substance."
+   },
+   {
+    "q": "A donor hesitates over a seven-figure gift and worries about committing so much at once. What could reduce his risk?",
+    "choices": [
+     "Offer a multi-year pledge with an annual results review",
+     "Set a firm deadline so he decides before the end of the month",
+     "Lower the ask to a smaller one-time amount right away",
+     "Give him space and wait for him to raise it again"
+    ],
+    "answer": 0,
+    "why": "Spreading the commitment and building in reviews lowers perceived risk while keeping the gift whole."
+   },
+   {
+    "q": "After you make the ask, the donor goes quiet. What is the best response?",
+    "choices": [
+     "Fill the silence with more facts about the program",
+     "Offer a smaller amount so she feels less pressure",
+     "Remind her of the campaign deadline to help her decide",
+     "Let her think, then ask what would help her decide"
+    ],
+    "answer": 3,
+    "why": "Giving space and then asking what questions remain shows you exactly where to focus without pressure."
+   }
+  ],
+  "skill": "Handling objections",
+  "purpose": "ask",
+  "action": "Pick one donor who is weighing a major gift, note which decision stage they're in and who else is involved, and offer to meet with their spouse or financial advisor this week."
+ },
+ "48": {
+  "questions": [
+   {
+    "q": "A donor replies in two-line emails and always asks for the bottom line. How should you communicate?",
+    "choices": [
+     "Send a detailed report so nothing is left out",
+     "Lead with the key point and one clear question",
+     "Schedule a long coffee meeting to build personal warmth",
+     "Wait several weeks so they don't feel rushed"
+    ],
+    "answer": 1,
+    "why": "Direct communicators want the key point first and a clear request, so mirroring their brevity shows respect."
+   },
+   {
+    "q": "At a visit, one spouse asks about numbers while the other asks about students. What works best?",
+    "choices": [
+     "Focus on the spouse who seems to make the decisions",
+     "Bring a one-page summary and a student story",
+     "Ask them to choose which topic to cover first",
+     "Schedule separate meetings so each gets their style"
+    ],
+    "answer": 1,
+    "why": "Serving both styles at the table, with a story and key facts, helps each person feel heard."
+   },
+   {
+    "q": "Which guide works better than the golden rule for donor communication?",
+    "choices": [
+     "Treat each donor the way they'd like to be treated",
+     "Use the style your manager prefers for every single donor",
+     "Keep every message formal until the donor gives",
+     "Use your own natural style so you stay authentic"
+    ],
+    "answer": 0,
+    "why": "Your own preferences aren't a reliable guide, so adapt to how each donor prefers to communicate."
+   }
+  ],
+  "skill": "Rapport and opening",
+  "purpose": "cultivation",
+  "action": "Pick three donors you'll contact this week, note each one's likely style and preferred channel from past emails, and adjust your next message to match, such as a shorter email or a pre-meeting briefing."
+ },
+ "49": {
+  "questions": [
+   {
+    "q": "You've met an alumna alone for two years about a scholarship. What does the video suggest you do?",
+    "choices": [
+     "Keep meeting with her alone, since she is the alum",
+     "Ask whether her husband would like to join a visit",
+     "Wait until the ask to bring her husband in",
+     "Send her husband a separate proposal in the mail this week"
+    ],
+    "answer": 1,
+    "why": "Many couples decide together, so including the partner early prevents surprises and often shapes the gift."
+   },
+   {
+    "q": "One partner loves engineering and the other cares about first-generation students. What gift idea fits best?",
+    "choices": [
+     "An engineering lab gift, since it is the larger interest",
+     "Two separate asks timed a year apart from each other",
+     "A scholarship for first-generation engineering students",
+     "A gift to the general fund so neither one is left out"
+    ],
+    "answer": 2,
+    "why": "A gift that reflects the overlap between both partners' values is more meaningful and more likely to move forward."
+   },
+   {
+    "q": "A gift arrives from a donor-advised fund sponsor on behalf of a family. What should you be sure to do?",
+    "choices": [
+     "Wait for the family to confirm before you say thank you",
+     "Thank the sponsor only, since the check came from them",
+     "Record it as a binding pledge payment from the family",
+     "Thank the family personally and credit the gift to them"
+    ],
+    "answer": 3,
+    "why": "Even when the payment comes from a sponsor, the family should be thanked personally and credited accurately."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "cultivation",
+  "action": "Pick one household in your portfolio where you've only met one partner, and invite both partners to your next visit or campus event this week."
+ },
+ "50": {
+  "questions": [
+   {
+    "q": "A donor tells you about her children's hospital gift, a literacy program and a youth music school. How should you use this?",
+    "choices": [
+     "Point out how your institution outperforms those groups",
+     "Ask her to shift part of those gifts to your campaign",
+     "Avoid the topic so she doesn't feel overextended",
+     "Look for the theme and offer a program that reflects it"
+    ],
+    "answer": 3,
+    "why": "Finding the themes that connect a donor's causes lets you offer an opportunity that fits naturally into her philanthropic life."
+   },
+   {
+    "q": "A donor mentions two years left on a large hospital pledge. What is the wiser approach?",
+    "choices": [
+     "Keep him engaged and plan the ask for when it ends",
+     "Make your ask now so you are first in line when it ends",
+     "Suggest he redirect the rest of the pledge to you",
+     "Disqualify him, since his capacity is already used"
+    ],
+    "answer": 0,
+    "why": "A donor's capacity is shared, so timing your larger conversation to his giving cycle shows respect and improves results."
+   },
+   {
+    "q": "What most often moves an institution up a multi-cause donor's list?",
+    "choices": [
+     "Asking more often than her other causes",
+     "Meaningful involvement and great stewardship",
+     "Sharing research on her gifts elsewhere",
+     "Offering bigger naming rights than her other groups do"
+    ],
+    "answer": 1,
+    "why": "Donors give most to causes where they feel involved and valued, and clear, personal stewardship sets one cause apart."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "cultivation",
+  "action": "At your next donor conversation this week, ask what other causes they're most involved with, then write in their profile the theme that connects them and one program of yours that fits."
+ },
+ "51": {
+  "questions": [
+   {
+    "q": "An analytical donor asks how the endowment is invested, and you aren't sure. What builds trust?",
+    "choices": [
+     "Give your best estimate so you don't seem unprepared",
+     "Change the subject to the program's student results",
+     "Say you'll find out, then follow up the next day",
+     "Tell him that detail is handled by another office"
+    ],
+    "answer": 2,
+    "why": "Being honest about what you don't know and following up quickly shows competence and reliability."
+   },
+   {
+    "q": "A donor shares in confidence that he plans to sell his company. What should you do?",
+    "choices": [
+     "Tell the full development team so everyone can plan",
+     "Keep it close and wait for him to bring it up again",
+     "Ask him to put the sale details in writing for the file",
+     "Move his ask date up so it lands right after the sale"
+    ],
+    "answer": 1,
+    "why": "Discretion with sensitive information tells donors they are safe with you and often earns their largest gifts."
+   },
+   {
+    "q": "When it is time to ask a high-net-worth donor, how should you frame it?",
+    "choices": [
+     "Name the amount, the purpose and the timing",
+     "Keep it open so the donor can pick an amount",
+     "Hint at a range and wait for the donor to react",
+     "Let the president raise the money topic first"
+    ],
+    "answer": 0,
+    "why": "Wealthy donors usually prefer clarity, and a specific ask shows you've thought carefully about their capacity and interests."
+   }
+  ],
+  "skill": "Rapport and opening",
+  "purpose": "cultivation",
+  "action": "Look through your contact reports from the last month for anything you promised a donor, and deliver every outstanding item by Friday."
+ },
+ "52": {
+  "questions": [
+   {
+    "q": "A donor calls, upset that a program he funded changed without notice. What should you do first?",
+    "choices": [
+     "Correct the facts he has wrong right away",
+     "Explain the leadership's reasoning in full detail first",
+     "Offer to refund his gift to calm him down",
+     "Listen fully, then reflect back what you heard"
+    ],
+    "answer": 3,
+    "why": "Most people need to feel fully heard before they can consider an explanation, and reflecting lowers the emotion."
+   },
+   {
+    "q": "A donor emails you an angry complaint. What is the best reply?",
+    "choices": [
+     "Send a detailed written response covering each point",
+     "Forward it to your manager and let them respond",
+     "Reply briefly and warmly, then offer to talk",
+     "Wait a week so the donor has time to cool off"
+    ],
+    "answer": 2,
+    "why": "Serious concerns deserve a call or meeting, since long email threads are easily misread and harden positions."
+   },
+   {
+    "q": "A donor's business had a hard year and he can't make his next pledge payment. What should you explore first?",
+    "choices": [
+     "Extending the payment schedule before any cut",
+     "Reducing the pledge to half its original amount",
+     "Canceling the pledge to protect the relationship",
+     "Asking a family member to cover the payment"
+    ],
+    "answer": 0,
+    "why": "Responding with understanding and exploring a longer schedule first keeps both the program and relationship on track."
+   }
+  ],
+  "skill": "Handling objections",
+  "purpose": "stewardship",
+  "action": "Choose one donor conversation you've been putting off, write down the facts, what you can and cannot offer and your first sentence, then schedule the call this week."
+ },
+ "53": {
+  "questions": [
+   {
+    "q": "During lunch, a donor asks, \"How much would it take to fund that?\" How should you respond?",
+    "choices": [
+     "Deflect politely so you don't seem too eager",
+     "Say you'll need several months to work it out",
+     "Ask what amount she had in mind before you give an answer",
+     "Give a specific amount, its impact, and ask how it feels"
+    ],
+    "answer": 3,
+    "why": "This is a buying indicator, one of the clearest invitations you'll get, and deserves a direct, specific answer."
+   },
+   {
+    "q": "A donor says \"That sounds wonderful\" about every project but never asks questions or books another meeting. What does this suggest?",
+    "choices": [
+     "Polite courtesy rather than real commitment",
+     "Strong readiness for a major ask this quarter",
+     "A need for a much larger opportunity to excite her",
+     "A reserved donor who shows interest only quietly"
+    ],
+    "answer": 0,
+    "why": "Enthusiasm without follow-up action is usually courtesy, so look for what the donor does next."
+   },
+   {
+    "q": "A donor asks if a gift could be paid in company shares. When should you follow up?",
+    "choices": [
+     "At your next scheduled quarterly visit",
+     "Within a day or two, with clear options",
+     "After the gift office drafts a full proposal",
+     "Once he raises the question a second time"
+    ],
+    "answer": 1,
+    "why": "Strong signals have a window, so buying indicators deserve a prompt response, ideally within a day or two."
+   }
+  ],
+  "skill": "Listening and reflecting",
+  "purpose": "cultivation",
+  "action": "Review your last three contact reports for one donor, label each signal as interest, engagement, capacity, timing, buying or caution, and schedule the matching next step this week."
+ },
+ "54": {
+  "questions": [
+   {
+    "q": "Which thank-you best fits the video's guidance after a major gift?",
+    "choices": [
+     "A form letter that confirms the gift amount",
+     "A call within 48 hours naming what it will do",
+     "A plaque mailed at the end of the fiscal year",
+     "A spot in the next annual honor roll listing"
+    ],
+    "answer": 1,
+    "why": "Prompt, personal thanks that mention what the gift will do and why the donor gave feel like gratitude, not a receipt."
+   },
+   {
+    "q": "How should you open an impact update that has both numbers and a student story?",
+    "choices": [
+     "Lead with the total dollars the fund has awarded",
+     "Lead with a chart of outcomes across five years",
+     "Lead with one student, then the overall number",
+     "Lead with the budget so the donor sees good use"
+    ],
+    "answer": 2,
+    "why": "Starting with the person makes the number meaningful, and the number shows the story isn't an exception."
+   },
+   {
+    "q": "A donor completed a gift two months ago. When is it wise to start a new giving conversation?",
+    "choices": [
+     "After she has seen a full impact report and shows interest",
+     "Right away, while she still feels the warmth of her recent gift",
+     "Only after she tells you she wants to give more",
+     "At the next campaign kickoff, whatever her experience"
+    ],
+    "answer": 0,
+    "why": "Donors should see the impact of their last gift before being invited to consider another."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "stewardship",
+  "action": "Choose one donor who gave in the past three years and hasn't heard from you lately, and send a short update that opens with one student's story and one number about what their gift made possible."
+ },
+ "55": {
+  "questions": [
+   {
+    "q": "A first-time donor gave $500 last month. What matters most for keeping her?",
+    "choices": [
+     "Quick thanks, early impact and an invitation to stay involved",
+     "A renewal appeal right away while the gift is still fresh",
+     "Adding her to the monthly newsletter and annual appeal list",
+     "Waiting a full year before contact so she doesn't feel pressed"
+    ],
+    "answer": 0,
+    "why": "The second gift is critical, and the first year of thanks, impact and involvement often decides whether a donor stays."
+   },
+   {
+    "q": "When lapsed donors explain why they stopped giving, which reason is most within your control?",
+    "choices": [
+     "A change in their finances after retirement",
+     "A move to a new city far from campus",
+     "Never hearing how their gift was used",
+     "A new passion for a different local cause"
+    ],
+    "answer": 2,
+    "why": "Common reasons like no thanks or no impact report are things fundraisers can fix directly."
+   },
+   {
+    "q": "You inherit a portfolio from a departing colleague. What protects donor loyalty best?",
+    "choices": [
+     "Wait until each donor's next gift arrives to introduce yourself",
+     "Send a form letter announcing the staffing change",
+     "Ask each donor to restate their interests from scratch",
+     "Call each donor soon and mention a detail from past notes"
+    ],
+    "answer": 3,
+    "why": "Warm, prompt handoffs that reference what the donor shared before make the relationship feel continued, not restarted."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "stewardship",
+  "action": "Call one of your longest-standing donors this week simply to thank them, mention one thing their giving has made possible, and don't ask for anything."
+ },
+ "56": {
+  "questions": [
+   {
+    "q": "A donor asks what a $100,000 endowed scholarship would provide each year at a 4 percent payout. What is the best answer?",
+    "choices": [
+     "About $10,000 a year, enough for a full award",
+     "About $4,000 a year, with the rest reinvested",
+     "The full $100,000, spread over the next decade",
+     "About $1,000 a year until the fund grows larger"
+    ],
+    "answer": 1,
+    "why": "Endowments pay out a modest share, around 4 to 5 percent, while the principal stays invested to grow and last."
+   },
+   {
+    "q": "A donor wants her scholarship limited to students from one small town who major in a rare field. What should you do?",
+    "choices": [
+     "Agree, since the donor's wishes should come first",
+     "Decline the gift, since the criteria are unusable",
+     "Encourage broader criteria and a fallback clause",
+     "Let the donor personally select each recipient"
+    ],
+    "answer": 2,
+    "why": "Criteria that are too narrow can leave funds unused, so encourage flexibility and include a fallback clause."
+   },
+   {
+    "q": "A donor wants to meet a student in the first year, but the endowment won't pay out for a year. What could help?",
+    "choices": [
+     "A current-use bridge gift while the fund builds",
+     "Asking aid to award early from other funds",
+     "Telling the donor to wait for the first payout",
+     "Letting the donor pick a student to fund directly"
+    ],
+    "answer": 0,
+    "why": "A current-use bridge gift lets a student receive support right away so the donor can meet a recipient sooner."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "proposal",
+  "action": "Look up your institution's endowed scholarship minimum and payout rate, calculate what $50,000, $100,000 and $250,000 funds would provide each year, and practice the one-minute explanation with a colleague this week."
+ },
+ "57": {
+  "questions": [
+   {
+    "q": "A donor offers to fund a chair if he can choose the professor who holds it. How should you respond?",
+    "choices": [
+     "Agree, since a chair is his to name and fill",
+     "Explain he can define the field, but the school selects the holder",
+     "Suggest he fund a scholarship instead of a chair",
+     "Say the dean will consider his candidate during the search"
+    ],
+    "answer": 1,
+    "why": "Faculty appointments follow the academic process to protect academic freedom, though donors can define the field."
+   },
+   {
+    "q": "How does the video suggest you introduce the idea of an endowed chair?",
+    "choices": [
+     "Start with the minimum gift and the payout math",
+     "Start with the naming rights and the investiture",
+     "Start with the tax benefits of an endowed gift",
+     "Start with the dean's vision for the program"
+    ],
+    "answer": 3,
+    "why": "Leading with vision gives the conversation focus and credibility before explaining how the fund works."
+   },
+   {
+    "q": "A donor wants a chair for one specific technology that's popular today. What is the main risk?",
+    "choices": [
+     "The chair may be hard to fill as the field changes",
+     "The donor may lose interest once a holder is named",
+     "The payout may be too large for one position to use",
+     "The dean may want the chair in a different school"
+    ],
+    "answer": 0,
+    "why": "Fields evolve, so a chair should be defined broadly with language allowing adjustment if its purpose becomes impractical."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "cultivation",
+  "action": "Ask your dean which faculty positions matter most to the school's future, then pick one donor who often talks about a favorite teacher and invite them to a lecture or lab visit this quarter."
+ },
+ "58": {
+  "questions": [
+   {
+    "q": "A new program needs funding to prove its model before it can become permanent. Which gift structure fits best?",
+    "choices": [
+     "An endowment only, so the program is secured",
+     "A bequest, so the gift grows over the years",
+     "Current-use now, with an endowment to follow",
+     "An unrestricted gift to the general fund"
+    ],
+    "answer": 2,
+    "why": "Combined gifts let a program start right away while building toward lasting support."
+   },
+   {
+    "q": "A donor says she wants to mentor the students her gift helps while she still can. What does this suggest?",
+    "choices": [
+     "She will likely value current-use, visible impact",
+     "She will likely want a permanent named endowment",
+     "She will likely prefer a contingent bequest",
+     "She will likely want to stay anonymous"
+    ],
+    "answer": 0,
+    "why": "Donors who want to see results in their lifetime often lean toward current-use gifts, or a combination."
+   },
+   {
+    "q": "Why should you avoid pushing an endowment when a donor clearly wants immediate impact?",
+    "choices": [
+     "Endowments rarely count toward campaign goals",
+     "Endowed gifts always provide less total support",
+     "Current-use gifts are easier for staff to process",
+     "Trust grows when donors feel options are fair"
+    ],
+    "answer": 3,
+    "why": "Presenting the choice honestly, without overselling endowments, builds the donor's trust."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "proposal",
+  "action": "For one donor you'll see soon, sketch side by side what a current-use, endowed and combined gift would do for their favorite program using your real payout rate, and bring it to the meeting."
+ },
+ "59": {
+  "questions": [
+   {
+    "q": "Who is often the strongest bequest prospect in a portfolio?",
+    "choices": [
+     "The donor with the largest single recent gift",
+     "A donor who has given modestly for 30 years",
+     "A new donor who just gave a first major gift",
+     "A prospect with high capacity who never gave"
+    ],
+    "answer": 1,
+    "why": "Long, consistent giving, even in small amounts, is one of the strongest predictors of a bequest."
+   },
+   {
+    "q": "A donor wants to give but says she must protect her savings for retirement. What option could fit?",
+    "choices": [
+     "A larger current gift paid over three years",
+     "A gift of appreciated stock this tax year",
+     "A bequest that takes effect after her lifetime",
+     "A smaller annual gift she can increase later"
+    ],
+    "answer": 2,
+    "why": "Bequests let donors keep control of their assets while living and often unlock capacity they didn't know they had."
+   },
+   {
+    "q": "A donor tells you she has included the university in her will. What should you do next?",
+    "choices": [
+     "Stop regular contact so you don't seem pushy",
+     "Record the gift as guaranteed future revenue",
+     "Ask her attorney for a copy of the full will",
+     "Thank her warmly and ask if she'll share details"
+    ],
+    "answer": 3,
+    "why": "Thank her, invite her to share details on an intention form, and keep stewarding her, since intentions are revocable."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "planned",
+  "action": "Pull a list of donors in your portfolio who've given for ten or more years, pick one, and at your next contact ask what they'd like their legacy at the institution to be."
+ },
+ "60": {
+  "questions": [
+   {
+    "q": "A $10,000 grant arrives from a donor's donor-advised fund. What should the donor receive from you?",
+    "choices": [
+     "A formal tax receipt for the full $10,000",
+     "A personal thank-you without receipt language",
+     "A receipt split between the donor and sponsor",
+     "No letter, since the sponsor made the grant"
+    ],
+    "answer": 1,
+    "why": "The donor already took the deduction when funding the account, so they get a warm thank-you, not a tax receipt."
+   },
+   {
+    "q": "A donor wants to use his donor-advised fund to buy a table at the spring gala. What is the issue?",
+    "choices": [
+     "Fund grants can't pay for personal benefits",
+     "Fund grants must be at least $25,000 to count",
+     "Fund grants can only go to endowed purposes",
+     "Fund grants must be approved by the dean first"
+    ],
+    "answer": 0,
+    "why": "Donor-advised fund grants generally can't pay for event tickets or other benefits to the donor."
+   },
+   {
+    "q": "You notice a donor's annual gift has come from a giving fund for three years. What might this signal?",
+    "choices": [
+     "He has lost interest and gives out of habit",
+     "He wants all his gifts to stay anonymous",
+     "He prefers not to discuss larger gifts",
+     "He may have more charitable dollars set aside"
+    ],
+    "answer": 3,
+    "why": "A donor-advised fund gift shows planned giving in advance, and funds often hold balances that could support a larger gift."
+   }
+  ],
+  "skill": "Clear next step",
+  "purpose": "ask",
+  "action": "Ask your gift processing team which donors in your portfolio gave through donor-advised funds in the last three years, and prepare a one-page sheet with your legal name, tax ID and grant instructions to share."
+ },
+ "61": {
+  "questions": [
+   {
+    "q": "A donor bought shares for $10,000 that are now worth $50,000 and plans to sell them and give cash. What could you suggest?",
+    "choices": [
+     "Sell first so the gift is easy to process",
+     "Give the shares directly, with an advisor's input",
+     "Wait for the price to rise before giving",
+     "Give half in cash and keep the rest invested"
+    ],
+    "answer": 1,
+    "why": "Giving long-term appreciated stock directly generally avoids capital gains tax, so the institution gets the full value, but the donor's advisor should confirm."
+   },
+   {
+    "q": "A donor wants to give shares that have lost value since purchase. What is usually better for her?",
+    "choices": [
+     "Give the shares directly to the institution",
+     "Hold them until they recover, then give them",
+     "Sell, claim the loss, and give the cash",
+     "Transfer them to a donor-advised fund first"
+    ],
+    "answer": 2,
+    "why": "Giving shares worth less than their cost generally forfeits the loss, so selling and giving cash is usually better, as her advisor can confirm."
+   },
+   {
+    "q": "A donor offers you his vacation cabin as a gift during a visit. What should you do?",
+    "choices": [
+     "Thank him and bring in planned giving for review",
+     "Accept on the spot so he doesn't change his mind",
+     "Decline, since real estate is too complicated",
+     "Ask him to sell it first and give the proceeds"
+    ],
+    "answer": 0,
+    "why": "Non-cash gifts like property need review under the gift acceptance policy, so thank the donor and involve planned giving colleagues."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "planned",
+  "action": "Find your institution's stock transfer instructions and gift acceptance policy, then pick one business owner or investor in your portfolio and ask at your next contact how they're thinking about funding their next gift."
+ },
+ "62": {
+  "questions": [
+   {
+    "q": "A retired couple wants to make a big gift but relies on rent from a property they'd like to sell. What might fit?",
+    "choices": [
+     "A charitable lead trust that pays the school first",
+     "A charitable remainder trust that pays them income",
+     "A donor-advised fund grant spread over ten years",
+     "A specific bequest of the property in their wills"
+    ],
+    "answer": 1,
+    "why": "A remainder trust can sell appreciated property without immediate capital gains tax and pay the donors income, with the rest later going to the institution."
+   },
+   {
+    "q": "Which statement correctly describes a charitable lead trust?",
+    "choices": [
+     "The donor gets income first and the school gets the rest",
+     "The school gets a fixed sum the donor can change later",
+     "The school gets payments first, then heirs get the rest",
+     "The donor's heirs get income and the school gets nothing"
+    ],
+    "answer": 2,
+    "why": "A lead trust pays the charity first, and the remainder later passes to the donor's family or back to the donor."
+   },
+   {
+    "q": "A donor seems interested in a trust. What is your main role as a gift officer?",
+    "choices": [
+     "Introduce the idea simply and bring in planned giving",
+     "Draft the trust terms so the donor can review them",
+     "Estimate the tax savings so the donor can decide",
+     "Recommend which trustee the donor should choose"
+    ],
+    "answer": 0,
+    "why": "Your role is to identify, introduce and support, while planned giving colleagues and the donor's advisors handle the design and tax questions."
+   }
+  ],
+  "skill": "Listening and reflecting",
+  "purpose": "planned",
+  "action": "Review your portfolio for two donors with appreciated property or retirement income worries, and book a 20-minute meeting with your planned giving colleague this week to discuss whether a trust conversation makes sense."
+ },
+ "63": {
+  "questions": [
+   {
+    "q": "A donor at the right gift level asks to name a lab for his late father. What should you say?",
+    "choices": [
+     "Confirm the name today so he can plan the dedication",
+     "Explain names need leadership approval before you confirm",
+     "Suggest he name it for himself, since it's his gift",
+     "Offer a larger space so the gift feels more important to him"
+    ],
+    "answer": 1,
+    "why": "Most significant names require approval, so never promise a name before it's approved."
+   },
+   {
+    "q": "You're discussing a classroom naming with a donor. Where should the gift level come from?",
+    "choices": [
+     "Your memory of the level from last year",
+     "A colleague's recent gift for a similar room",
+     "The current naming list from the gift office",
+     "The donor's own sense of a fair amount"
+    ],
+    "answer": 2,
+    "why": "Levels change and spaces get claimed, so always use the current list rather than quoting from memory."
+   },
+   {
+    "q": "Before a named plaque is installed, what matters most?",
+    "choices": [
+     "Confirming the exact wording with the donor",
+     "Choosing the largest plaque the budget allows",
+     "Announcing the name in the alumni magazine",
+     "Scheduling the plaque before the pledge is paid"
+    ],
+    "answer": 0,
+    "why": "Small details like a missing initial can undo years of relationship building, so confirm wording, design and placement first."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "proposal",
+  "action": "Get the current naming opportunities list for one active project, walk the space, and before your next major gift visit write down whom that donor might want to honor and which space fits their interests."
+ },
+ "64": {
+  "questions": [
+   {
+    "q": "A donor gives $100,000 to the engineering school with no other instructions. How can it be used?",
+    "choices": [
+     "Anywhere at the university the president chooses",
+     "Only for engineering scholarships next fall",
+     "Only after it is invested as an endowment",
+     "For any engineering need the dean chooses"
+    ],
+    "answer": 3,
+    "why": "The gift is restricted to engineering but flexible within it, so the dean can use it for any engineering need."
+   },
+   {
+    "q": "A donor wants a scholarship only for students from one small town. What wording does the video suggest?",
+    "choices": [
+     "Students from the region, preferring that town",
+     "Students from that town only, as requested",
+     "Any student at all, with no restriction",
+     "Students from that town or the dean's choice"
+    ],
+    "answer": 0,
+    "why": "Broader wording with a preference keeps the donor's intent while ensuring the gift can actually be used."
+   },
+   {
+    "q": "A loyal donor only gives to one program. How should you raise unrestricted support?",
+    "choices": [
+     "Explain that program gifts matter less than flexible ones",
+     "Redirect her next gift to the general fund for her",
+     "Share stories of what flexible gifts made possible",
+     "Wait until she asks about the dean's fund herself"
+    ],
+    "answer": 2,
+    "why": "Concrete examples of what flexible dollars do help donors see the value without pressure or overriding their wishes."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "cultivation",
+  "action": "Ask your dean for two specific examples of what flexible dollars made possible last year, then share one with a donor who gives only restricted gifts at your next contact."
+ },
+ "65": {
+  "questions": [
+   {
+    "q": "Why should every gift agreement include a changed circumstances clause?",
+    "choices": [
+     "To let the school spend the gift however it likes",
+     "To guide what happens if the purpose becomes impossible",
+     "To allow the donor to reclaim the gift at any point later on",
+     "To set a deadline for when the gift must be spent"
+    ],
+    "answer": 1,
+    "why": "It explains how the gift will be redirected, ideally after consulting the donor or family, to a purpose close to the original intent."
+   },
+   {
+    "q": "How does the video suggest presenting a draft agreement to a donor?",
+    "choices": [
+     "As a required legal form the donor must sign",
+     "As a formality the attorneys will handle for you",
+     "As a way to make sure the gift is used as intended",
+     "As a document to review only if questions arise"
+    ],
+    "answer": 2,
+    "why": "Framing the agreement as honoring the donor's wishes, and walking through it together, makes it feel personal, not legalistic."
+   },
+   {
+    "q": "Years later, a department asks whether a fund can pay for a new purpose. What should guide the answer?",
+    "choices": [
+     "The donor's own words in the signed agreement",
+     "The department's current budget priorities",
+     "What the dean believes the donor would want",
+     "What similar funds have been used for lately"
+    ],
+    "answer": 0,
+    "why": "Honoring donor intent depends on good records, so the answer should be grounded in the agreement and the donor's own words."
+   }
+  ],
+  "skill": "Clear next step",
+  "purpose": "proposal",
+  "action": "Pull one signed gift agreement for a fund in your area, check that it's being used as written and the donor is getting the promised reports, and flag any gaps to your gift office this week."
+ },
+ "66": {
+  "questions": [
+   {
+    "q": "You want to contact an alumna who is assigned to a colleague in another school. What should you do first?",
+    "choices": [
+     "Reach out directly, since she is an engineering alum",
+     "Check with the assigned colleague to get clearance",
+     "Wait until she contacts your school on her own",
+     "Ask the alumna which fundraiser she'd prefer"
+    ],
+    "answer": 1,
+    "why": "Clearance prevents competing requests and often leads to a stronger, coordinated approach."
+   },
+   {
+    "q": "A loyal annual donor has quietly doubled her gift two years in a row. Who is most useful to talk with?",
+    "choices": [
+     "Gift processing, to confirm her receipts",
+     "Communications, to feature her in the magazine",
+     "Events, to seat her at the next big gala",
+     "Annual giving, to see if she is ready for more"
+    ],
+    "answer": 3,
+    "why": "Annual giving teams often spot donors who may be ready for a major gift conversation."
+   },
+   {
+    "q": "Several colleagues helped close a major gift. What does the video recommend about credit?",
+    "choices": [
+     "Split credit equally regardless of each role",
+     "Claim primary credit since you made the ask",
+     "Leave credit decisions to your manager alone",
+     "Learn the sharing rules and be generous"
+    ],
+    "answer": 3,
+    "why": "Fundraisers who share credit generously build reputations as trusted partners that colleagues want to work with."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Draw a quick map of your advancement office's teams, then schedule a 20-minute coffee this week with someone on a team where you don't know anyone yet."
+ },
+ "67": {
+  "questions": [
+   {
+    "q": "You're preparing your dean for dinner with a key donor couple. What kind of briefing works best?",
+    "choices": [
+     "A five-page history of every gift, contact and family detail",
+     "A one-page note on interests, goals and what to avoid",
+     "A verbal summary in the car on the way there",
+     "A copy of the donor's full database profile"
+    ],
+    "answer": 1,
+    "why": "Deans will read one page, so keep briefings short, specific and easy to read on a phone."
+   },
+   {
+    "q": "Research suggests a donor could give $500,000, but your dean plans to ask for $100,000. What should you do?",
+    "choices": [
+     "Raise it with the dean before the meeting, with evidence",
+     "Let the dean ask, then suggest more at the follow-up",
+     "Correct the amount during the meeting itself",
+     "Say nothing, since the dean knows the donor best"
+    ],
+    "answer": 0,
+    "why": "Deans rely on your honest judgment about amounts, so raise concerns before the meeting, not afterward."
+   },
+   {
+    "q": "What did the video identify as the clearest way to earn a dean's trust after a donor meeting?",
+    "choices": [
+     "Sending a full report at the next monthly check-in",
+     "Waiting for the dean to share their impressions first",
+     "A summary and draft thank-you note within a day",
+     "Scheduling the next donor meeting right away"
+    ],
+    "answer": 2,
+    "why": "Prompt follow-up, without the dean having to chase it, is one of the clearest ways to build trust."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Write down your dean's top three priorities as you understand them and ask the dean to confirm or correct them this week, then draft a one-page briefing for the first donor you want the dean to meet."
+ },
+ "68": {
+  "questions": [
+   {
+    "q": "Which is the most fundable way to present a strategic priority to a donor?",
+    "choices": [
+     "Help us strengthen interdisciplinary research",
+     "Support our plan to enhance student success",
+     "Invest in expanding experiential learning",
+     "Fund two summer researchers in the water lab"
+    ],
+    "answer": 3,
+    "why": "Donors give to specific, priced opportunities they can picture, not broad strategic goals."
+   },
+   {
+    "q": "A professor describes her lab in dense technical terms. How should you turn it into donor language?",
+    "choices": [
+     "Rewrite it in plain words and check it with her",
+     "Use her wording exactly so it stays accurate",
+     "Leave out the research and focus on the cost",
+     "Ask communications to write it without her input"
+    ],
+    "answer": 0,
+    "why": "Find plain words for complex ideas, then check with the faculty member so it's clear for donors and correct for experts."
+   },
+   {
+    "q": "A donor's interest doesn't match anything on your school's approved menu. What is the best approach?",
+    "choices": [
+     "Create a new project around exactly what the donor wants",
+     "Steer the donor toward your top priority instead",
+     "Listen, then work with the dean to see if a fit exists",
+     "Tell the donor the school has no opportunity for them"
+    ],
+    "answer": 2,
+    "why": "Shape opportunities together with the dean and faculty, but don't build projects the school doesn't actually want."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "proposal",
+  "action": "Choose one priority from your dean's plan, meet with the faculty member who leads it, and draft a one-page opportunity with a plain-language need, one story and three giving levels for the dean to approve."
+ },
+ "69": {
+  "questions": [
+   {
+    "q": "How does the video suggest opening a conversation about student support?",
+    "choices": [
+     "Share the school's total financial aid budget",
+     "Explain the difference between need and merit aid",
+     "Ask whether anyone helped them pay for school",
+     "Show the list of available scholarship funds"
+    ],
+    "answer": 2,
+    "why": "Starting with the donor's own story often reveals exactly what kind of student support they'd find most meaningful."
+   },
+   {
+    "q": "A donor wants to personally pick the student who receives her scholarship each year. How should you respond?",
+    "choices": [
+     "Agree, as long as the student meets the criteria",
+     "Explain the aid office selects, but she can meet recipients",
+     "Let her review a shortlist chosen by faculty",
+     "Suggest she give directly to a student she already knows"
+    ],
+    "answer": 1,
+    "why": "Selection follows the criteria through financial aid or a committee for fairness and tax reasons, but donors can meet recipients afterward."
+   },
+   {
+    "q": "A donor is moved to learn a student nearly left school over a sudden medical bill. Which option fits a modest gift?",
+    "choices": [
+     "An emergency fund for students in crisis",
+     "A fully endowed graduate fellowship",
+     "A named endowed chair in the department",
+     "A naming gift for a new campus building"
+    ],
+    "answer": 0,
+    "why": "Emergency funds use small grants to keep students in school, and a few hundred dollars can make a real difference."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "cultivation",
+  "action": "At your next donor visit this week, ask whether anyone helped them pay for school, then follow up by inviting them to meet a current scholarship student."
+ },
+ "70": {
+  "questions": [
+   {
+    "q": "A donor wants results now and isn't sure about a permanent commitment to faculty. What could fit?",
+    "choices": [
+     "A fully endowed chair at the minimum level",
+     "A bequest that endows a chair later on",
+     "A term professorship funded for five years",
+     "A gift to the general faculty salary pool"
+    ],
+    "answer": 2,
+    "why": "Term positions create immediate impact and can be a good fit for donors who want results now or want to test a relationship."
+   },
+   {
+    "q": "A $2 million chair pays out about 4.5 percent. What should the donor understand?",
+    "choices": [
+     "It provides about $90,000 a year, not the full cost",
+     "It covers the holder's entire salary and research",
+     "It pays out $2 million spread over twenty years",
+     "It provides $450,000 a year for the holder"
+    ],
+    "answer": 0,
+    "why": "A chair's payout supports part of a salary and research costs, and the institution usually funds the rest."
+   },
+   {
+    "q": "A donor talks often about a professor who believed in her. How can you make faculty support feel real?",
+    "choices": [
+     "Send a brochure on the school's faculty rankings",
+     "Describe how chairs raise academic reputation",
+     "Explain the endowment's investment strategy",
+     "Arrange for her to meet early-career faculty"
+    ],
+    "answer": 3,
+    "why": "Abstract ideas rarely move donors, so introducing them to faculty makes the support tangible."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "proposal",
+  "action": "Ask your dean which faculty positions are most needed, then pick one donor who has mentioned a favorite professor and arrange a short visit with a faculty member this month."
+ },
+ "71": {
+  "questions": [
+   {
+    "q": "When describing a new building to a donor, what should you focus on?",
+    "choices": [
+     "The square footage and construction materials",
+     "The architect's reputation and design awards",
+     "The people who will use it and what becomes possible",
+     "The total cost and the borrowing plan that supports it all"
+    ],
+    "answer": 2,
+    "why": "Donors aren't really giving to bricks and mortar; they're giving to what happens inside."
+   },
+   {
+    "q": "A dean mentions a building idea that is still being debated by leadership. Should you share it with donors?",
+    "choices": [
+     "Not until the project has been formally approved",
+     "Yes, to test interest before plans are final",
+     "Yes, but only with your largest prospects",
+     "Only if the donor asks about new buildings"
+    ],
+    "answer": 0,
+    "why": "Projects still under debate may change or be cancelled, and sharing too early can damage donor trust."
+   },
+   {
+    "q": "Construction on a donor's named space is delayed six months. What should you do?",
+    "choices": [
+     "Wait until the new date is final before telling her",
+     "Share the news early with the reasons and the plan",
+     "Mention it only if she asks about the timeline",
+     "Send a general update to all donors at year-end"
+    ],
+    "answer": 1,
+    "why": "Donors are usually understanding when they hear news directly and promptly, rather than discovering it later."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "cultivation",
+  "action": "Visit the current space a planned project will replace, note three specific details about how students use it today, and invite one interested donor to tour it with a student this month."
+ },
+ "72": {
+  "questions": [
+   {
+    "q": "During a campaign's quiet phase, what is the main fundraising focus?",
+    "choices": [
+     "Broad appeals to all alumni, parents and friends of the school",
+     "Securing lead gifts from the closest donors",
+     "Planning the public launch celebration",
+     "Reunion and annual giving drives"
+    ],
+    "answer": 1,
+    "why": "Much of the goal is raised in the quiet phase, as lead gifts from trustees and close donors set the pace."
+   },
+   {
+    "q": "Your campaign needs one $2 million gift from your school. About how many qualified prospects should you have for it?",
+    "choices": [
+     "One, the donor most likely to say yes",
+     "Two, in case the first donor declines",
+     "Ten, so every gift is fully covered",
+     "Three or four for that one gift"
+    ],
+    "answer": 3,
+    "why": "Not every conversation results in a gift at the planned level, so campaigns aim for three or four prospects per gift needed."
+   },
+   {
+    "q": "What is a natural, low-pressure way to involve a donor early in a campaign?",
+    "choices": [
+     "Invite them to the launch after it is announced",
+     "Ask for a pledge before the public launch event",
+     "Send them the full gift range chart to review",
+     "Ask for their advice on the school's priorities"
+    ],
+    "answer": 3,
+    "why": "Asking for advice invites donors into the campaign and often leads to deeper involvement and lead commitments."
+   }
+  ],
+  "skill": "Clear next step",
+  "purpose": "cultivation",
+  "action": "Identify the five donors in your portfolio most likely to make their largest gift during a campaign, and for each write the best-fit priority, a possible gift range and a next step to share with your dean."
+ },
+ "73": {
+  "questions": [
+   {
+    "q": "You learn a major prospect you hoped to visit is already assigned to a central officer. What should you do first?",
+    "choices": [
+     "Visit anyway, since the donor already loves your school",
+     "Send the donor a short note introducing yourself",
+     "Ask your dean to call the donor directly instead",
+     "Contact the assigned fundraiser before reaching out"
+    ],
+    "answer": 3,
+    "why": "The assigned fundraiser coordinates all contact, so clearing with them first prevents confusing, overlapping asks."
+   },
+   {
+    "q": "A donor wants to split a gift between your school and another. How should you respond?",
+    "choices": [
+     "Steer the gift toward the option that credits you",
+     "Ask the donor to choose just one school this year",
+     "Encourage it and follow the crediting policy",
+     "Delay the gift until credit rules are rewritten"
+    ],
+    "answer": 2,
+    "why": "Credit should never come before the donor; shared gifts are encouraged and credited under institutional policy."
+   },
+   {
+    "q": "A donor in your portfolio shows capacity for a gift of $10 million or more. What's the best move?",
+    "choices": [
+     "Share what you know with central leaders",
+     "Keep the relationship quiet to protect it",
+     "Make the ask quickly before central hears",
+     "Pass the donor along and step away fully"
+    ],
+    "answer": 0,
+    "why": "Principal-gift capacity calls for a team effort with central leaders, and you stay involved where you can."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Pick one donor in your portfolio with ties to another school, check who they're assigned to, and email that fundraiser to set a 20-minute call to compare notes."
+ },
+ "74": {
+  "questions": [
+   {
+    "q": "An alumnus isn't ready to talk about a gift but lights up about a student program. What's the strongest next step?",
+    "choices": [
+     "Wait a year and then try the gift conversation again",
+     "Invite them to mentor or help with that program",
+     "Send them the annual fund appeal right away",
+     "Add them to the general alumni newsletter list"
+    ],
+    "answer": 1,
+    "why": "Engagement in what they care about often comes long before giving, and it makes later gift conversations natural."
+   },
+   {
+    "q": "How should you choose a volunteer opportunity for a busy executive alumna?",
+    "choices": [
+     "Offer the role your office most needs filled",
+     "Ask her to join the board, since she's very senior",
+     "Give her one request and wait for an answer",
+     "Ask what she'd enjoy and offer a few choices"
+    ],
+    "answer": 3,
+    "why": "Matching considers career, interests and time, and offering choices respects the person rather than making one request."
+   },
+   {
+    "q": "Why does the video warn against overlooking younger alumni?",
+    "choices": [
+     "Their engagement now shapes decades of relationship",
+     "They usually make the largest first gifts of any group",
+     "They are the easiest group to ask for money",
+     "They rarely need thanks for volunteering time"
+    ],
+    "answer": 0,
+    "why": "Young alumni who engage today are often tomorrow's leadership donors and board members."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "cultivation",
+  "action": "Choose one alumnus who hasn't been engaged lately and send a specific invitation, such as speaking to a class or mentoring a student team, with two dates to choose from."
+ },
+ "75": {
+  "questions": [
+   {
+    "q": "A company offers funding but wants specific research work and rights to any inventions. How should you treat it?",
+    "choices": [
+     "As a gift, recorded through advancement as usual",
+     "As a gift, with a few extra reporting promises added in",
+     "As sponsored research, bringing in the research office",
+     "As a naming gift, handled by central stewardship"
+    ],
+    "answer": 2,
+    "why": "Deliverables and IP rights make it a contract, which the research office manages, not a voluntary gift."
+   },
+   {
+    "q": "What matters most when deciding whether to approach a foundation?",
+    "choices": [
+     "How urgent your school's funding need is",
+     "A genuine match with the foundation's mission",
+     "How large the foundation's endowment has grown",
+     "Whether a colleague has applied there before"
+    ],
+    "answer": 1,
+    "why": "Foundations fund their own missions, so a strong match matters far more than a strong need."
+   },
+   {
+    "q": "A foundation declines your proposal. What's the best response?",
+    "choices": [
+     "Ask for feedback and stay in touch",
+     "Resubmit the same proposal next month",
+     "Move on, since a no means never",
+     "Ask a trustee to overturn the decision"
+    ],
+    "answer": 0,
+    "why": "A decline often means not now, and many partnerships began with a polite no followed by feedback and contact."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "proposal",
+  "action": "Pick one foundation that might fit a school priority, read its guidelines and last two years of grants, and write a one-paragraph fit statement to share with your corporate and foundation relations team."
+ },
+ "76": {
+  "questions": [
+   {
+    "q": "What's the best way to uncover which student experience a donor might fund?",
+    "choices": [
+     "Show them a list of every program at once",
+     "Ask which fund has the biggest tax benefit",
+     "Ask about experiences that shaped them in college",
+     "Lead with the program that needs the money most urgently"
+    ],
+    "answer": 2,
+    "why": "Donors' own memories often reveal their motivations, like an internship that nearly didn't happen."
+   },
+   {
+    "q": "A donor's athletics gift comes with the right to buy priority seats. What should you tell them?",
+    "choices": [
+     "That the entire payment is fully deductible as a gift",
+     "That only seat costs above $1,000 count",
+     "Nothing, since tax rules don't apply here",
+     "That it's generally not deductible; check an adviser"
+    ],
+    "answer": 3,
+    "why": "Under current federal rules, payments for the right to buy seats generally aren't deductible, and donors should ask their own advisers."
+   },
+   {
+    "q": "What makes the impact of a student experience gift feel real to a donor?",
+    "choices": [
+     "Concrete examples and a chance to meet students",
+     "A detailed, well-designed brochure about the program",
+     "General statistics about the whole university",
+     "A promise the fund will be named forever"
+    ],
+    "answer": 0,
+    "why": "Specific costs and personal conversations with students are more persuasive than any brochure."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "discovery",
+  "action": "Ask one donor this week about an experience that shaped their college years, write down what you hear, and match it to one student program they could see in person."
+ },
+ "77": {
+  "questions": [
+   {
+    "q": "Which layer of a strategic plan do donors usually connect with most easily?",
+    "choices": [
+     "The broad themes such as student success",
+     "The concrete initiatives, like a mentoring program",
+     "The measurable goals, such as higher graduation rates",
+     "The plan's opening vision statement and mission"
+    ],
+    "answer": 1,
+    "why": "Donors picture specific, costed initiatives more easily than themes or goals."
+   },
+   {
+    "q": "A donor wants to fund a project that doesn't fit any institutional priority. What should you do?",
+    "choices": [
+     "Accept it gladly, since any gift is a good gift to take",
+     "Tell the donor the plan forbids such gifts",
+     "Add the project to the plan on your own",
+     "Listen for a fit, then be honest about priorities"
+    ],
+    "answer": 3,
+    "why": "Listen first for a hidden connection; if none exists, be honest, since unsustainable projects create lasting burdens."
+   },
+   {
+    "q": "Why should you share donors' reactions to the plan with your dean?",
+    "choices": [
+     "It shows the dean you are working hard",
+     "It lets the dean blame donors for slow progress",
+     "It helps leaders learn what inspires donors",
+     "It replaces the need for a gift chart later"
+    ],
+    "answer": 2,
+    "why": "Donor feedback creates a loop where fundraising helps shape which initiatives move forward."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "cultivation",
+  "action": "Read your school's strategic plan, highlight three initiatives that need outside funding, and bring one of them to a donor whose interests match in your next visit."
+ },
+ "78": {
+  "questions": [
+   {
+    "q": "A fundraiser makes many visits each month but rarely asks for gifts. Which quality most likely needs work?",
+    "choices": [
+     "Courage to make a specific ask",
+     "Curiosity about the institution",
+     "Organization of donor records",
+     "Collaboration with colleagues"
+    ],
+    "answer": 0,
+    "why": "Many visits with few asks points to courage or focus, not a lack of activity."
+   },
+   {
+    "q": "What does the video say about steady activity versus working in bursts?",
+    "choices": [
+     "Bursts are fine as long as the yearly total is met",
+     "Only large asks count, so visits can wait",
+     "Activity numbers matter less than charisma",
+     "Consistency keeps the pipeline from drying up"
+    ],
+    "answer": 3,
+    "why": "Fundraisers who work in bursts often find their pipelines dry up between them."
+   },
+   {
+    "q": "You rated yourself a 5 on listening. What's the best next step?",
+    "choices": [
+     "Trust the rating, since you know yourself best",
+     "Skip feedback to avoid hurting the relationship",
+     "Compare it with evidence and ask others' views",
+     "Move on to rating the qualities you find weak"
+    ],
+    "answer": 2,
+    "why": "Evidence and outside feedback often tell a slightly different story than your instincts."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Rate yourself 1 to 5 on curiosity, listening, courage, follow-up and focus, pick the lowest, and put one specific habit for it on your calendar this week, such as asking in every qualified visit."
+ },
+ "79": {
+  "questions": [
+   {
+    "q": "What belongs at the top of a one-page leader brief?",
+    "choices": [
+     "The donor's full giving history by year",
+     "The purpose, any ask and sensitivities",
+     "A list of every past event they attended",
+     "Background on the school's priorities"
+    ],
+    "answer": 1,
+    "why": "Leaders read briefs on the run, so the most important information goes first and background goes below."
+   },
+   {
+    "q": "Your dean wants to ask a newly reconnected prospect for a major gift at the first meeting. What should you do?",
+    "choices": [
+     "Agree in public, then quietly cancel the visit",
+     "Go along with it, since the dean outranks you and decides",
+     "Tell the donor in advance what will be asked",
+     "Privately recommend a campus visit first, with reasons"
+    ],
+    "answer": 3,
+    "why": "Disagree respectfully and privately with evidence, then support whatever the leader decides."
+   },
+   {
+    "q": "A major gift you've been tracking is in trouble. When should your leader hear about it?",
+    "choices": [
+     "Early, with your recommendation",
+     "After you have tried to fix it",
+     "At the next quarterly report",
+     "Only if the gift is finally lost"
+    ],
+    "answer": 0,
+    "why": "Leaders can handle bad news; hearing it late or from someone else is what damages trust."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Before your next visit with a dean or leader, send a one-page brief with purpose, ask and sensitivities at the top and the role you'd like them to play."
+ },
+ "80": {
+  "questions": [
+   {
+    "q": "A gift officer says a donor isn't ready to be asked. What's the best coaching response?",
+    "choices": [
+     "Tell them the donor is ready and to ask now",
+     "Offer to make the ask yourself next month",
+     "Ask what ready would look like to them",
+     "Agree and move on to the next prospect"
+    ],
+    "answer": 2,
+    "why": "Open questions build the fundraiser's own judgment, and often they find the answer themselves."
+   },
+   {
+    "q": "Which piece of feedback follows the video's model best?",
+    "choices": [
+     "Nice job today, keep doing what you do",
+     "When you named the amount and paused, it gave space",
+     "You talk too much in visits and really need to fix that",
+     "That visit could have gone a lot better"
+    ],
+    "answer": 1,
+    "why": "Good feedback is specific about what was observed, its effect, and what to repeat or try."
+   },
+   {
+    "q": "Why does the video warn against coaching only underperformers?",
+    "choices": [
+     "Top performers dislike any feedback at all",
+     "Underperformers rarely improve with coaching",
+     "Coaching time is limited to new hires only",
+     "Strong fundraisers may be ready for more"
+    ],
+    "answer": 3,
+    "why": "Investing in your best people often produces the biggest results and helps keep them."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Plan your next one-on-one with a teammate or peer using GROW, write three open questions in advance, and after they answer each one, pause before saying anything."
+ },
+ "81": {
+  "questions": [
+   {
+    "q": "A fundraiser expects 20 asks, about half close, average gift $100,000. What's a reasonable results goal?",
+    "choices": [
+     "About $2 million",
+     "About $1 million",
+     "About $500,000",
+     "About $1.5 million"
+    ],
+    "answer": 1,
+    "why": "Twenty asks times a 50% close rate times $100,000 is about $1 million, a goal grounded in the pipeline."
+   },
+   {
+    "q": "Why combine dollar goals with activity and proposal goals?",
+    "choices": [
+     "Dollar goals are too hard to track from month to month",
+     "Activity goals are easier for managers to set",
+     "Major gifts are lumpy and one delay can skew a year",
+     "Donors prefer officers who make many visits"
+    ],
+    "answer": 2,
+    "why": "Balanced goals keep a fundraiser doing excellent work from being judged solely on one donor's timing."
+   },
+   {
+    "q": "A fundraiser misses a goal. What should a manager do first?",
+    "choices": [
+     "Start with curiosity about why it happened",
+     "Begin a formal performance improvement plan",
+     "Raise next year's goal to make up the gap",
+     "Reassign their best prospects to someone else"
+    ],
+    "answer": 0,
+    "why": "The cause could be an unrealistic goal, changed circumstances, focus or skills, and each needs a different fix."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Rewrite one of your own goals this year so it says what, how much and by when, and work it out from your actual pipeline, such as asks planned times your close rate times average gift."
+ },
+ "82": {
+  "questions": [
+   {
+    "q": "An officer admits a forecast proposal has stalled. What response builds a high-performance culture?",
+    "choices": [
+     "Note it for their annual performance review",
+     "Thank them for raising it early and replan",
+     "Ask why they forecast it in the first place",
+     "Quietly reassign the prospect to someone else"
+    ],
+    "answer": 1,
+    "why": "Thanking people for early bad news builds trust, so problems surface while there's time to fix them."
+   },
+   {
+    "q": "Which recognition is most powerful?",
+    "choices": [
+     "Thanking someone for a great year overall",
+     "Praising only the team's largest gifts",
+     "Naming the patient work to re-engage a lapsed donor",
+     "A general shout-out to everyone at the year-end party"
+    ],
+    "answer": 2,
+    "why": "Specific recognition, including the quiet work behind gifts, reinforces what you want repeated."
+   },
+   {
+    "q": "Why does the video call retention a leadership responsibility?",
+    "choices": [
+     "Turnover stalls relationships and takes a year to recover",
+     "Human resources has no role in keeping staff",
+     "Exit interviews already tell leaders all they need to know",
+     "Strong performers rarely think about leaving"
+    ],
+    "answer": 0,
+    "why": "When an officer leaves, donors feel forgotten and a replacement can take a year or more to be productive."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Hold a 20-minute stay conversation with one colleague or teammate this week: ask what keeps them here, what frustrates them and what would help them grow, then act on one thing."
+ },
+ "83": {
+  "questions": [
+   {
+    "q": "A central officer is angry that your officer visited her prospect without clearance. How should you open the call?",
+    "choices": [
+     "Explain why your officer had good reasons to go",
+     "Point out that she never shared her plan",
+     "Suggest the donor preferred your officer",
+     "Acknowledge the misstep before anything else"
+    ],
+    "answer": 3,
+    "why": "Opening with acknowledgment, not defense, de-escalates and keeps focus on protecting the donor."
+   },
+   {
+    "q": "Two colleagues both insist, \"I should lead this donor.\" What helps most?",
+    "choices": [
+     "Ask questions to uncover each side's interests",
+     "Pick whoever has more seniority in the whole office",
+     "Let the donor decide who they would prefer",
+     "Split the donor's visits evenly between them"
+    ],
+    "answer": 0,
+    "why": "Positions clash, but the interests behind them, like years invested or goals, can usually be combined."
+   },
+   {
+    "q": "A disagreement with a dean needs a real conversation. What's the best format?",
+    "choices": [
+     "A detailed email that lays out your case in full",
+     "A comment in the next big staff meeting",
+     "In person or video, starting with shared goals",
+     "A note through the dean's assistant"
+    ],
+    "answer": 2,
+    "why": "Hard conversations go best in person or by video, without blame, and confirmed in writing afterward."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Pick one internal relationship that's harder than it should be, write down the other person's interests behind their position, and book a 20-minute in-person or video conversation within two weeks."
+ },
+ "84": {
+  "questions": [
+   {
+    "q": "Before inviting someone onto an advisory council, what should you give them?",
+    "choices": [
+     "A vague invitation so they don't feel pressured",
+     "A pledge form to sign at the first meeting",
+     "A list of prestigious current members to impress them",
+     "A short role description with clear expectations"
+    ],
+    "answer": 3,
+    "why": "Volunteers who know the meetings, help and giving expected are more likely to deliver and less likely to feel ambushed."
+   },
+   {
+    "q": "A volunteer chair is joining a solicitation visit. What should happen first?",
+    "choices": [
+     "Agree on each person's role and rehearse briefly",
+     "Let the chair improvise, since peers sound natural",
+     "Have the chair name an amount they find fair",
+     "Skip prep so the visit doesn't feel scripted"
+    ],
+    "answer": 0,
+    "why": "Unclear roles lead to awkward silences or surprise amounts; a short rehearsal makes it easy."
+   },
+   {
+    "q": "A volunteer promised a donor a naming that doesn't exist. What should you do?",
+    "choices": [
+     "Ignore it and hope the donor forgets about it",
+     "Remove the volunteer from the council as soon as possible",
+     "Create the naming so no one is embarrassed",
+     "Address it quickly and privately, with respect"
+    ],
+    "answer": 3,
+    "why": "Explain the policy kindly, thank them for their enthusiasm and agree how to handle it next time."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Call one volunteer or board member you work with, thank them for something specific, and ask for one concrete piece of help, such as a single introduction this month."
+ },
+ "85": {
+  "questions": [
+   {
+    "q": "The president hopes for a $1 billion goal, but prospect analysis supports about $750 million. What's the sound approach?",
+    "choices": [
+     "Announce $1 billion and push the team harder",
+     "Quietly cut the goal without telling the president",
+     "Present both with evidence and let the quiet phase decide",
+     "Split the difference at $875 million to keep everyone happy"
+    ],
+    "answer": 2,
+    "why": "Good goals are built from the gift chart and real prospects, with leadership gift results informing the final number."
+   },
+   {
+    "q": "Why do the largest gifts usually come first in a campaign?",
+    "choices": [
+     "They set the standard and show the campaign is serious",
+     "They are always the easiest gifts to close in a campaign",
+     "Smaller donors refuse to give until the end",
+     "Public launch events require them to be named"
+    ],
+    "answer": 0,
+    "why": "Lead gifts set the bar for others; many campaigns secure 40 to 60 percent before going public."
+   },
+   {
+    "q": "Your weighted forecast comes in below what the campaign needs. What does that gap tell you?",
+    "choices": [
+     "That the forecast weighting must simply be wrong",
+     "That the goal should be raised to motivate",
+     "That staff should focus on public events",
+     "Where to focus and how much pipeline to build"
+    ],
+    "answer": 3,
+    "why": "The gap between the weighted forecast and the need shows where to focus and how much new pipeline is required."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Sketch a gift chart for one school priority and, at each level, list the real prospects you have today who could give there, marking the gaps."
+ },
+ "86": {
+  "questions": [
+   {
+    "q": "You're asked to build fundraising for a brand-new school. What should the first weeks focus on?",
+    "choices": [
+     "Launching a big public appeal to all alumni at once",
+     "Printing a glossy case for support",
+     "Hiring several support staff right away",
+     "Assessing what exists and listening widely"
+    ],
+    "answer": 3,
+    "why": "An honest assessment and listening meetings surface relationships and opportunities no database shows."
+   },
+   {
+    "q": "Which first hire fits a start-up development office best?",
+    "choices": [
+     "A builder who has started a portfolio from nothing",
+     "Someone who thrived managing a large, mature portfolio",
+     "An events coordinator to raise visibility fast",
+     "A data analyst to build dashboards first"
+    ],
+    "answer": 0,
+    "why": "Start-up offices need builders who are energized by discovery and comfortable with ambiguity."
+   },
+   {
+    "q": "What's a realistic expectation for a new office's first year?",
+    "choices": [
+     "It should raise more than it costs right away",
+     "It should close several large gifts quickly",
+     "Discovery and relationships, not big dollars",
+     "It should match the oldest school's totals"
+    ],
+    "answer": 2,
+    "why": "Early visits plant seeds for gifts two to three years later, and new offices often cost more than they raise at first."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "List the central advancement services your office relies on, name the person for each, and send one of them a thank-you note this week."
+ },
+ "87": {
+  "questions": [
+   {
+    "q": "A unit shows strong visit numbers but few proposals. What does the VP read that as?",
+    "choices": [
+     "A time problem",
+     "A coaching problem",
+     "A data problem",
+     "A budgeting problem"
+    ],
+    "answer": 1,
+    "why": "Many visits with few proposals points to coaching; few visits points to a time problem."
+   },
+   {
+    "q": "Why does the VP's forecast separate new commitments from cash received?",
+    "choices": [
+     "A multi-year pledge shows up very differently in each",
+     "Cash is the only number that the board really cares about",
+     "Commitments are not counted in any campaign total",
+     "It hides slow quarters from the finance office"
+    ],
+    "answer": 0,
+    "why": "A $10 million pledge paid over five years is one commitment but arrives as cash over time."
+   },
+   {
+    "q": "How should a VP allocate the advancement budget?",
+    "choices": [
+     "Evenly across every unit, every year",
+     "The same way it was split last year",
+     "By return on investment over time",
+     "Mostly toward events and visibility"
+    ],
+    "answer": 2,
+    "why": "The best VPs allocate by long-term return, not by habit."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Ask one senior leader in your division for 30 minutes to learn how forecasting, budget or operations works, and write down three things that change how you do your own work."
+ },
+ "88": {
+  "questions": [
+   {
+    "q": "Which task is the best fit for an AI writing assistant?",
+    "choices": [
+     "Recalling a donor's largest past gift",
+     "Summarizing a public report you attach",
+     "Judging if a donor is ready to be asked",
+     "Confirming a prospect's current employer"
+    ],
+    "answer": 1,
+    "why": "AI is strong at summarizing documents you supply, and unreliable for facts about people or relationship judgment."
+   },
+   {
+    "q": "An AI summary says a center supports 40 graduate students. What should you do before using it?",
+    "choices": [
+     "Use it, since the tool read the report",
+     "Round it to about 40 to be safe",
+     "Ask the tool again if it's sure",
+     "Check it against the original report"
+    ],
+    "answer": 3,
+    "why": "Summaries are only as good as your checking; the report actually said 34."
+   },
+   {
+    "q": "What are the four parts of a good prompt in the video?",
+    "choices": [
+     "Task, context, format and limits",
+     "Name, giving history, tone and goal",
+     "Question, answer, source and date",
+     "Audience, budget, deadline and owner"
+    ],
+    "answer": 0,
+    "why": "Plain task, who it's for and why, the format, and limits like tone or length make drafts useful."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Find out which AI tools your institution has approved and what data each may hold, then use one to draft a visit agenda with no donor details and note what you changed."
+ },
+ "89": {
+  "questions": [
+   {
+    "q": "An AI profile cites a source for a prospect's early career. What should you do?",
+    "choices": [
+     "Trust it, since a source was cited",
+     "Ask the tool to rewrite it more clearly",
+     "Copy it into the CRM with a note to check it later",
+     "Open the source and confirm it's the same person"
+    ],
+    "answer": 3,
+    "why": "AI can mix up people with the same name; one line in Ben's profile came from a different Karen Holt."
+   },
+   {
+    "q": "A blog post claims the prospect's company has a buyer. How should you treat it?",
+    "choices": [
+     "As a confirmed liquidity event",
+     "As a reason to ask right away",
+     "As a rumor to note, not act on",
+     "As solid proof of higher capacity"
+    ],
+    "answer": 2,
+    "why": "Sort sources by strength: a single blog post is a rumor, not a fact."
+   },
+   {
+    "q": "Which prompt may be the most valuable in the research process?",
+    "choices": [
+     "Asking the tool what it can't answer",
+     "Asking for an estimated net worth",
+     "Asking for a ready-to-send ask letter",
+     "Asking it to rank the prospect's love"
+    ],
+    "answer": 0,
+    "why": "Listing the gaps tells the research office what needs a person, and what only the donor can answer."
+   }
+  ],
+  "skill": null,
+  "purpose": "discovery",
+  "action": "For one new prospect, list what you know from public sources, label each item verified, unverified or unknown, and send the list to your research office with your questions."
+ },
+ "90": {
+  "questions": [
+   {
+    "q": "An AI brief says a donor prefers email, but your notes say she prefers phone calls. What do you do?",
+    "choices": [
+     "Use email, since the brief is newer",
+     "Ask the donor which she prefers",
+     "Follow your notes and fix the brief",
+     "Leave it, since it's only a small detail"
+    ],
+    "answer": 2,
+    "why": "Check every line against the record; small details signal respect."
+   },
+   {
+    "q": "How many questions should you bring to a donor meeting?",
+    "choices": [
+     "As many as the tool can generate",
+     "Two or three good open ones",
+     "Ten, so you never run out",
+     "None, to keep it spontaneous"
+    ],
+    "answer": 1,
+    "why": "A short list of open questions leaves room for the donor to lead."
+   },
+   {
+    "q": "Why rehearse with a colleague as well as the AI tool?",
+    "choices": [
+     "A colleague can notice things a tool can't",
+     "The tool refuses to play a donor's role well",
+     "Colleagues always know the donor better",
+     "It saves time compared with using a tool"
+    ],
+    "answer": 0,
+    "why": "Ben pushed back harder and noticed Maya talked too long before asking a question."
+   }
+  ],
+  "skill": "Discovery questions",
+  "purpose": "upgrade",
+  "action": "For your next visit, write three open questions about what the donor hopes their giving will achieve, and rehearse the hardest moment once with a colleague."
+ },
+ "91": {
+  "questions": [
+   {
+    "q": "An AI-drafted thank-you is polite and correct. What's missing that matters most?",
+    "choices": [
+     "Formal phrases like truly grateful",
+     "Why the donor gave and a real next step",
+     "A longer description of the institution",
+     "A reminder about the next annual fund appeal"
+    ],
+    "answer": 1,
+    "why": "A generic draft could go to anyone; personal memory, impact and a dated invitation make it yours."
+   },
+   {
+    "q": "An AI impact update says \"more than twenty teams\" when the facts say fourteen. What's the lesson?",
+    "choices": [
+     "Round numbers read better for most donors anyway",
+     "Fourteen is close enough to use as is",
+     "Ask the tool to add a footnote instead",
+     "AI can inflate numbers, so check every claim"
+    ],
+    "answer": 3,
+    "why": "Donors repeat what you tell them, so every number must match the source."
+   },
+   {
+    "q": "Which message should you write yourself from the start?",
+    "choices": [
+     "A short impact update",
+     "A list of subject lines",
+     "A condolence note to a donor",
+     "A shorter version of a student paragraph"
+    ],
+    "answer": 2,
+    "why": "Condolences, apologies and sensitive matters deserve your own words and time."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "stewardship",
+  "action": "Take a thank-you note you're about to send and add one specific memory from your last conversation with that donor, one concrete result and one dated next step."
+ },
+ "92": {
+  "questions": [
+   {
+    "q": "A prospect has a likelihood score of 0.34. What does that mean?",
+    "choices": [
+     "This person is 34% committed to giving",
+     "About 34 in 100 similar people may give",
+     "This person will give within 34 months",
+     "The score is too low to be worth a visit"
+    ],
+    "answer": 1,
+    "why": "A score is a probability about a group, not a prediction about one person."
+   },
+   {
+    "q": "A record shows high capacity but low affinity. What approach fits?",
+    "choices": [
+     "Ask for a major gift right away",
+     "Treat them as a likely planned giving donor",
+     "Remove them from your prospect list",
+     "Engage them before asking for a gift"
+    ],
+    "answer": 3,
+    "why": "High capacity with low connection suggests building engagement before any ask."
+   },
+   {
+    "q": "A volunteer asks why a classmate wasn't invited to a dinner. What should you say?",
+    "choices": [
+     "Explain the classmate's low model score",
+     "Share the list of who was invited and why",
+     "Invite them to share more about the classmate",
+     "Tell them the data says the classmate won't give"
+    ],
+    "answer": 2,
+    "why": "Scores stay inside the office; never share or describe someone by their score."
+   }
+  ],
+  "skill": null,
+  "purpose": "discovery",
+  "action": "Ask your research office for five high-scored and five low-scored records in your area, review each yourself, and send back notes on what you know that the model doesn't."
+ },
+ "93": {
+  "questions": [
+   {
+    "q": "Which contact report entry is most useful to the next reader?",
+    "choices": [
+     "Good visit, will follow up soon",
+     "Long lunch, lots discussed, more later",
+     "Seemed distracted today, maybe some marriage trouble",
+     "Interested in first-gen students; call March 10"
+    ],
+    "answer": 3,
+    "why": "A strong report records the donor's interests, your commitments and a dated next step, not guesses."
+   },
+   {
+    "q": "You find two records for the same donor, each with part of his giving. What should you do?",
+    "choices": [
+     "Merge them yourself right away",
+     "Delete the one with less history",
+     "Flag both and ask the data team",
+     "Leave them, since totals still add"
+    ],
+    "answer": 2,
+    "why": "Complex fixes go to the data team, who follow a careful process to combine records."
+   },
+   {
+    "q": "A donor's stage hasn't changed in a year. What should it prompt?",
+    "choices": [
+     "Nothing, as long as the record exists",
+     "Closing the record to keep data clean",
+     "Moving them up to solicitation to show some progress",
+     "A review: either the donor or the record is stuck"
+    ],
+    "answer": 3,
+    "why": "A stale stage means the donor isn't ready or the record is out of date, and both are worth discussing."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Open the records of your five most important donors and make sure each has a current stage, a factual last contact report and a dated next step; then save a filter for overdue tasks."
+ },
+ "94": {
+  "questions": [
+   {
+    "q": "Your remaining goal is $5.7 million and planned asks total $11.2 million. What does that tell you?",
+    "choices": [
+     "Coverage is about 2x, below the 3x you want",
+     "Coverage is strong, so no new prospects needed",
+     "You've already met your goal for the year",
+     "Coverage doesn't matter once proposals exist"
+    ],
+    "answer": 0,
+    "why": "Many teams want about three times coverage because not every ask succeeds."
+   },
+   {
+    "q": "How should a $500,000 ask with a 70% chance count in a forecast?",
+    "choices": [
+     "$500,000",
+     "$350,000",
+     "$150,000",
+     "$0 until signed"
+    ],
+    "answer": 1,
+    "why": "Weighting multiplies each proposal by its likelihood: $500,000 × 0.7 = $350,000."
+   },
+   {
+    "q": "Where should your conversion rates come from?",
+    "choices": [
+     "A national benchmark from a conference",
+     "The best year your team ever had",
+     "Your own team's recent history",
+     "An average of peer institutions"
+    ],
+    "answer": 2,
+    "why": "Ratios vary by team and gift level, so use your own history."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Pull your planned asks expected to close this fiscal year, divide by the dollars you still need, and if coverage is under about three times, schedule two qualification visits this week."
+ },
+ "95": {
+  "questions": [
+   {
+    "q": "Which of these is a leading indicator?",
+    "choices": [
+     "Dollars raised this year",
+     "Donors retained from the year before",
+     "Proposals submitted this quarter",
+     "Gifts closed last month"
+    ],
+    "answer": 2,
+    "why": "Leading indicators measure activity that produces future results, like proposals and visits."
+   },
+   {
+    "q": "Dollars are up 12% but donor count is down 9%. What's the best reading?",
+    "choices": [
+     "A higher total is hiding a shrinking base",
+     "The team is doing better on every single measure",
+     "The donor drop is a data entry error",
+     "Small donors no longer matter to results"
+    ],
+    "answer": 0,
+    "why": "Looking beneath totals reveals that the gain comes from fewer, larger gifts."
+   },
+   {
+    "q": "Visits suddenly look low on the dashboard. What should you check first?",
+    "choices": [
+     "Whether to cut the visit goal for the rest of the year",
+     "Whether the team needs a new dashboard tool",
+     "Whether last year's numbers were inflated",
+     "Whether officers are behind on contact reports"
+    ],
+    "answer": 3,
+    "why": "A dashboard is only as good as its data, so treat odd numbers as questions first."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Pick two leading indicators, such as substantive visits and overdue next steps, set a weekly target for each, and check them every Monday this month."
+ },
+ "96": {
+  "questions": [
+   {
+    "q": "Which task should never be automated?",
+    "choices": [
+     "A gift receipt",
+     "A late pledge alert",
+     "A birthday reminder task",
+     "A condolence message"
+    ],
+    "answer": 3,
+    "why": "Condolences, major asks, complaints and difficult news need a person's full attention."
+   },
+   {
+    "q": "Before a lapsed-donor email goes out, who should be removed?",
+    "choices": [
+     "Donors who gave less than $100",
+     "Donors with open proposals or new commitments",
+     "Donors who live outside the state",
+     "Donors who haven't opened any of the recent emails"
+    ],
+    "answer": 1,
+    "why": "Suppressions exclude open proposals, recent commitments, no-email requests and recent losses."
+   },
+   {
+    "q": "How do you make a templated thank-you feel personal?",
+    "choices": [
+     "Add one true detail only you would know",
+     "Use a warmer font and make the message longer",
+     "Send it from the dean's email address",
+     "Mail it rather than sending by email"
+    ],
+    "answer": 0,
+    "why": "One real detail from your last conversation turns a form letter into a note."
+   }
+  ],
+  "skill": null,
+  "purpose": "stewardship",
+  "action": "Work with your data team to set one rule that creates a personal thank-you call task within two business days for gifts above a set amount, then make the first call it creates."
+ },
+ "97": {
+  "questions": [
+   {
+    "q": "You're unsure whether an AI tool is approved for donor work. What should you assume?",
+    "choices": [
+     "That it's fine if it's a paid plan",
+     "That it's fine as long as you remove donor names",
+     "That it's fine for summaries only",
+     "That it isn't, and ask your manager"
+    ],
+    "answer": 3,
+    "why": "If you aren't sure a tool is approved, assume it isn't and ask."
+   },
+   {
+    "q": "A contact report could mention a donor's diagnosis or just that she's postponing travel. Which follows data minimization?",
+    "choices": [
+     "Note only that she's postponing travel",
+     "Record the diagnosis for future context",
+     "Record it, but mark it as confidential",
+     "Leave out the visit from the record"
+    ],
+    "answer": 0,
+    "why": "Store and share only what's needed for a legitimate purpose."
+   },
+   {
+    "q": "You accidentally email a donor file to the wrong person. What matters most?",
+    "choices": [
+     "Waiting to see if anyone notices",
+     "Fixing it quietly first, before telling anyone else",
+     "Reporting it right away to the right office",
+     "Asking the recipient not to mention it"
+    ],
+    "answer": 2,
+    "why": "Speed matters: quick reporting limits harm, and hiding a mistake makes it worse."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Find your institution's approved AI tool list and data incident contact, save both, and rewrite one recent contact report to remove detail the purpose doesn't need."
+ },
+ "98": {
+  "questions": [
+   {
+    "q": "A peer at another university asks how you structured a recent gift. What can you share?",
+    "choices": [
+     "The donor's name and the full gift amount they gave",
+     "The structure and lessons, not donor details",
+     "Nothing at all about your institution",
+     "Your prospect research on the donor"
+    ],
+    "answer": 1,
+    "why": "Share practices and lessons freely, but never donor names, gift details or research."
+   },
+   {
+    "q": "What's the difference between a mentor and a sponsor?",
+    "choices": [
+     "A sponsor uses influence on your behalf",
+     "A sponsor only teaches one specific skill",
+     "A mentor must work at your institution",
+     "A mentor recommends you for promotions"
+    ],
+    "answer": 0,
+    "why": "Mentors give advice; sponsors recommend you for projects and roles."
+   },
+   {
+    "q": "What makes a conference most valuable, according to the video?",
+    "choices": [
+     "Attending every single session offered",
+     "Collecting as many business cards as you can",
+     "Going with goals, meetings and follow-up",
+     "Sitting with your own team at each lunch"
+    ],
+    "answer": 2,
+    "why": "A plan before, active listening during and a note within a week afterward turns sessions into relationships."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Send a short note this week to one peer at another institution you haven't spoken with in a while, offering something useful such as an article or an idea."
+ },
+ "99": {
+  "questions": [
+   {
+    "q": "A donor asks how a $1 million endowed fund helps each year. What's a good answer?",
+    "choices": [
+     "It provides the full $1 million to spend right away",
+     "It provides about $40,000 to $50,000 a year",
+     "It provides $100,000 a year for ten years",
+     "It provides whatever the dean decides"
+    ],
+    "answer": 1,
+    "why": "Endowments typically pay out about 4 to 5 percent a year, forever."
+   },
+   {
+    "q": "A donor asks a budget question you can't answer. What should you do?",
+    "choices": [
+     "Give your best estimate to keep momentum",
+     "Change the subject to a priority you know",
+     "Say you don't know and follow up quickly",
+     "Quote last year's figure from memory"
+    ],
+    "answer": 2,
+    "why": "Never guess at a budget figure; one inaccurate claim can undo years of trust."
+   },
+   {
+    "q": "How should you describe a research priority to a donor?",
+    "choices": [
+     "Lead with what it makes possible for people",
+     "Explain the technique in full detail",
+     "Use the faculty's technical terms",
+     "Read the strategic plan's wording aloud to stay accurate"
+    ],
+    "answer": 0,
+    "why": "Donors fund what research makes possible, in language a friend outside the field would understand."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "cultivation",
+  "action": "Write one-page talking points for your top priority with one clear fact, one memorable number and one person, and use them in your next donor conversation."
+ },
+ "100": {
+  "questions": [
+   {
+    "q": "A president asks you in a hallway where a gift stands. How should you start?",
+    "choices": [
+     "With the history of the relationship",
+     "With the answer and what you need",
+     "With the donor's full giving record",
+     "With a summary of recent events"
+    ],
+    "answer": 1,
+    "why": "Bottom line first: conclusion or request, then reasons, then details only if needed."
+   },
+   {
+    "q": "Which email subject line works best for an executive?",
+    "choices": [
+     "Update on the Grant gift and other items",
+     "Quick question when you have a minute",
+     "Grant gift: decision needed by Friday",
+     "Some thoughts on our major donors lately"
+    ],
+    "answer": 2,
+    "why": "A clear subject line tells a busy leader what the message is and how urgent it is."
+   },
+   {
+    "q": "A donor cuts a pledge from $3 million to $1 million. When should your dean hear?",
+    "choices": [
+     "After you have a recovery plan in place",
+     "At the next monthly update meeting",
+     "Only if the donor cancels completely",
+     "The same day, plainly, with a plan"
+    ],
+    "answer": 3,
+    "why": "Difficult news should travel fast, stated plainly with what you know and what you're doing about it."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Write a two-minute briefing on one current priority for your dean or leader using bottom line, why it matters, the request with a date and any risk, and time yourself reading it aloud."
+ },
+ "101": {
+  "questions": [
+   {
+    "q": "A donor asks whether a lab can carry his name for half the usual amount. What should you do?",
+    "choices": [
+     "Say yes and sort out approval later",
+     "Explain the policy and offer other options",
+     "Tell him you'll make a one-time exception for him",
+     "Avoid answering until he asks again"
+    ],
+    "answer": 1,
+    "why": "Integrity means honest answers and promising only what the institution can deliver."
+   },
+   {
+    "q": "A colleague starts sharing a donor's divorce details in a hallway. What's the best response?",
+    "choices": [
+     "Listen closely, since it may help with your strategy",
+     "Share it with your dean so they know too",
+     "Write it down in the contact report later",
+     "Move somewhere private and ask if it's relevant"
+    ],
+    "answer": 3,
+    "why": "Protecting confidences sometimes means not repeating information that doesn't bear on giving."
+   },
+   {
+    "q": "You forgot to send materials you promised a donor. What should you do?",
+    "choices": [
+     "Own it, apologize simply and send them now",
+     "Explain how busy the season has been for the team",
+     "Wait until the donor asks about it",
+     "Send them with no mention of the delay"
+    ],
+    "answer": 0,
+    "why": "Owning mistakes quickly, without excuses, can even strengthen trust."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Start a single dated list of every promise you make to donors and colleagues this week, and check it each morning until every item is done."
+ },
+ "103": {
+  "questions": [
+   {
+    "q": "As a new manager, what should you do with your own portfolio?",
+    "choices": [
+     "Keep every donor to protect your numbers",
+     "Hand all donors off on the first day",
+     "Right-size it with your manager's input",
+     "Ignore it until the team is settled"
+    ],
+    "answer": 2,
+    "why": "Many new managers keep key relationships close to a gift and carefully transition others."
+   },
+   {
+    "q": "How should you hand off a donor to a team member?",
+    "choices": [
+     "Send the donor a note with the new name",
+     "Update the CRM and let it speak for itself",
+     "Let the new officer reach out on their own when ready",
+     "Introduce them personally and share history"
+    ],
+    "answer": 3,
+    "why": "A personal introduction plus written history and next steps protects the relationship."
+   },
+   {
+    "q": "A former peer who also applied for your role now reports to you. What's the best approach?",
+    "choices": [
+     "Acknowledge it openly and ask for their ideas",
+     "Keep a careful, polite distance to avoid any favoritism",
+     "Avoid the topic so things aren't awkward",
+     "Give them the best prospects to make peace"
+    ],
+    "answer": 0,
+    "why": "Honesty and fairness, without favoritism or overcorrecting, build trust with former peers."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Block next week's calendar with protected time for one-on-ones, coaching and your own top donors, and plan a listening conversation with one teammate using four questions."
+ },
+ "105": {
+  "questions": [
+   {
+    "q": "What does the video recommend for steady growth over a long career?",
+    "choices": [
+     "Learn one new area deeply each year",
+     "Change roles every year to gain breadth",
+     "Stop formal learning once you're competent",
+     "Focus only on raising your yearly totals"
+    ],
+    "answer": 0,
+    "why": "Ben's single-year learning goals added up to remarkable breadth over a decade."
+   },
+   {
+    "q": "A colleague is working late most nights during a campaign year. What helps most?",
+    "choices": [
+     "Praise their dedication and let them keep going strong",
+     "Suggest they cut donor visits to rest",
+     "Wait until the campaign ends to address it",
+     "Ask how they're doing and rebalance the load"
+    ],
+    "answer": 3,
+    "why": "Noticing early signs and rebalancing work and time off prevents burnout."
+   },
+   {
+    "q": "Which habit helps fundraisers stay connected to the mission?",
+    "choices": [
+     "Reviewing the team dashboard every single morning",
+     "Tracking titles and totals each year",
+     "Seeing philanthropy's results firsthand",
+     "Taking on more events each season"
+    ],
+    "answer": 2,
+    "why": "Visiting a lab, attending a luncheon or reading a student letter renews energy and purpose."
+   }
+  ],
+  "skill": null,
+  "purpose": null,
+  "action": "Pick one area to learn deeply this year, such as charitable trusts, and book a 30-minute conversation with a campus expert on it this month."
+ },
+ "106": {
+  "questions": [
+   {
+    "q": "In a joint visit, a donor asks you how much they should give. What should you say?",
+    "choices": [
+     "Name a number that feels fair to you as the expert",
+     "Promise the right information and turn to your gift officer",
+     "Suggest the largest amount you can imagine, so they aim high",
+     "Tell them that any amount at all would be wonderful"
+    ],
+    "answer": 1,
+    "why": "Faculty inspire; the gift officer handles the ask and the details."
+   },
+   {
+    "q": "A donor says, \"I wish I'd had something like this as a student.\" What does that signal?",
+    "choices": [
+     "They are imagining being part of your work",
+     "They want you to make an ask right away",
+     "They are politely trying to end the conversation",
+     "They are unhappy with the university"
+    ],
+    "answer": 0,
+    "why": "Comments like this are interest signals; share them with your gift officer the same day."
+   },
+   {
+    "q": "A donor wants a say in who fills an endowed chair. How should you respond?",
+    "choices": [
+     "Agree to it, since the gift is so large and important",
+     "Politely decline the whole gift right there on the spot",
+     "Welcome the support and explain searches follow process",
+     "Tell them to take it up directly with the provost's office"
+    ],
+    "answer": 2,
+    "why": "Yes, and: welcome their support while staying clear that searches follow university process."
+   }
+  ],
+  "skill": "Connecting to impact",
+  "purpose": "cultivation",
+  "action": "Write a 90-second description of your work using the problem, the person, the progress and the possibility, then say it out loud to your gift officer before your next joint visit."
+ },
+ "107": {
+  "questions": [
+   {
+    "q": "After you make a peer ask, what should you do next?",
+    "choices": [
+     "Explain why the amount is reasonable",
+     "Stop talking and let them respond",
+     "Offer a smaller amount just in case",
+     "Thank them and move to another topic"
+    ],
+    "answer": 1,
+    "why": "Silence gives your friend room to think; don't fill it, lower the amount or apologize."
+   },
+   {
+    "q": "A friend says, \"I need to talk with my spouse.\" How should you read it?",
+    "choices": [
+     "As a polite way of saying no",
+     "As a sign you should lower the ask",
+     "As a reason to drop the topic",
+     "As a good sign they're serious"
+    ],
+    "answer": 3,
+    "why": "Offer to meet with both or send a summary, and agree when to follow up."
+   },
+   {
+    "q": "Why should board members give before asking others?",
+    "choices": [
+     "It lets them say \"join me\" as an invitation",
+     "It earns them the right to set the amount asked",
+     "It means staff will make all the asks",
+     "It ensures they get recognition first"
+    ],
+    "answer": 0,
+    "why": "Giving first turns a request into an invitation and shows the board believes."
+   }
+  ],
+  "skill": "Handling objections",
+  "purpose": "ask",
+  "action": "Write your 60-second story of why you care about the mission, practise it aloud twice, and use it in one thank-you call or invitation this week."
+ },
+ "108": {
+  "questions": [
+   {
+    "q": "A donor is angry after a losing season and threatens to stop giving. What should you do first?",
+    "choices": [
+     "Explain why the coach will turn things around",
+     "Listen and let them be heard without arguing",
+     "Remind them of their priority point standing",
+     "Refer them straight to the athletic director"
+    ],
+    "answer": 1,
+    "why": "Anger often comes from how much they care; listening first, then acknowledging, keeps the relationship."
+   },
+   {
+    "q": "A donor asks if their gift can go to a specific athlete's NIL deal. What's the right answer?",
+    "choices": [
+     "Yes, as long as the gift is large enough",
+     "Yes, it can be routed to them through the scholarship fund",
+     "Explain what gifts support; refer NIL to compliance",
+     "Promise to pass the request along informally"
+    ],
+    "answer": 2,
+    "why": "Never promise a gift will reach a particular athlete; compliance handles NIL questions."
+   },
+   {
+    "q": "In a joint visit with a coach, how should roles be divided?",
+    "choices": [
+     "The coach makes the ask and sets the gift amount too",
+     "The officer tells the stories while the coach listens",
+     "Both of them decide on the fly, based on how the room feels",
+     "The coach shares the vision; the officer handles the ask"
+    ],
+    "answer": 3,
+    "why": "Coaches inspire and development officers follow through, with roles agreed beforehand."
+   }
+  ],
+  "skill": "Handling objections",
+  "purpose": "reengage",
+  "action": "Call one donor who stepped back after a hard season, listen to their frustration without arguing, and share one story about a student athlete their past gifts supported."
+ }
+}
