@@ -9,15 +9,17 @@ import { allowBrowserUploads, presignPut, publicSize, r2Enabled, r2Key, r2Public
 export async function POST(request: Request) {
   const s = await getSession();
   if (!s?.user.superAdmin) return NextResponse.json({ error: "Not allowed" }, { status: 403 });
-  if (!r2Enabled()) return NextResponse.json({ error: "Video storage isn't set up yet." }, { status: 400 });
   const b = (await request.json().catch(() => ({}))) as { action?: string; name?: string; no?: number; url?: string; size?: number };
 
+  // Attaching needs only the public address; signing uploads and browser access need the full R2 settings.
+  if (b.action !== "attach" && !r2Enabled()) return NextResponse.json({ error: "Video storage isn't set up yet." }, { status: 400 });
   if (b.action === "sign") {
     const key = r2Key("academy", String(b.name ?? "video.mp4"));
     return NextResponse.json({ uploadUrl: await presignPut(key), url: r2PublicUrl(key) });
   }
   if (b.action === "attach") {
     const no = Number(b.no), url = String(b.url ?? "");
+    if (!r2PublicBase().startsWith("https://")) return NextResponse.json({ error: "Video storage isn't set up yet." }, { status: 400 });
     if (!Number.isInteger(no) || no < 1 || !url.startsWith(r2PublicBase() + "/")) return NextResponse.json({ error: "Bad request" }, { status: 400 });
     const got = await publicSize(url);
     if (got === null || (b.size && got !== Number(b.size))) return NextResponse.json({ error: `Stored file isn't complete (${got ?? "unreadable"} of ${b.size ?? "?"} bytes).` }, { status: 409 });
