@@ -5,6 +5,7 @@ import { addVideo } from "../../../video-actions";
 import { VideoManager } from "@/components/VideoManager";
 import { VideoList } from "../../learn/videos/VideoList";
 import { AcademyUpload } from "@/components/AcademyUpload";
+import { r2Enabled } from "@/lib/r2";
 import { toggleVideo } from "../../../video-actions";
 import academy from "@/data/academy-videos.json";
 
@@ -41,7 +42,7 @@ export default async function AdminVideos() {
                     <td className="small">{status}</td>
                     <td>{v && (
                       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-                        <AcademyUpload id={v.id} title={a.title} hasFile={!!v.url} />
+                        <AcademyUpload id={v.id} title={a.title} hasFile={!!v.url} r2={r2Enabled()} />
                         {v.url && <form action={toggleVideo}><input type="hidden" name="id" value={v.id} /><button className="btn ghost sm">{v.published ? "Hide" : "Show"}</button></form>}
                       </div>
                     )}</td>

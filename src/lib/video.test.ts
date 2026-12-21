@@ -21,6 +21,7 @@ describe("training videos", () => {
     expect(embedUrl("https://www.loom.com/share/0123456789abcdef0123456789abcdef")).toBe("https://www.loom.com/embed/0123456789abcdef0123456789abcdef");
     expect(isUploadedVideo("https://abc123.public.blob.vercel-storage.com/videos/ask-x1.mp4")).toBe(true);
     expect(isUploadedVideo("https://evil.example.com/x.mp4")).toBe(false);
+    expect(isUploadedVideo("https://pub-0123abcd.r2.dev/academy/v1.mp4")).toBe(true);
     expect(videoThumb("https://youtu.be/dQw4w9WgXcQ")).toBe("https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg");
   });
 });

@@ -33,7 +33,15 @@ export function embedUrl(url: string): string | null {
 export const safeHttps = (url: string) => (/^https:\/\//i.test(url.trim()) ? url.trim() : "");
 
 /** A video file uploaded to the app's own storage. */
-export const isUploadedVideo = (url: string) => /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/[^\s"'<>]+$/i.test(url.trim());
+export const isUploadedVideo = (url: string) => {
+  const u = url.trim();
+  if (/[\s"'<>]/.test(u)) return false;
+  if (/^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/.+$/i.test(u)) return true;
+  if (/^https:\/\/pub-[a-f0-9]+\.r2\.dev\/.+$/i.test(u)) return true;
+  // The video store's own public address (Cloudflare R2 with a custom domain), when set.
+  const base = (process.env.R2_PUBLIC_URL ?? "").replace(/\/$/, "");
+  return Boolean(base) && base.startsWith("https://") && u.startsWith(base + "/");
+};
 
 /** A preview picture for YouTube videos; other services don't expose one without an API call. */
 export function videoThumb(url: string): string | null {

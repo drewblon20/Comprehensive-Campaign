@@ -19,6 +19,7 @@
     "@daily-co/daily-js": "^0.95.0",
     "@prisma/client": "^6.19.3",
     "@vercel/blob": "^1.1.1",
+    "aws4fetch": "^1.0.20",
     "bcryptjs": "^3.0.3",
     "next": "^15.5.29",
     "react": "^19.3.1",
