@@ -89,8 +89,27 @@ const DAY = 86_400_000;
 /** "YYYY-MM-DD" in UTC. */
 export const dayKey = (d: Date) => d.toISOString().slice(0, 10);
 
-/** The prompt for a given day: the same day always gets the same prompt. */
+/** Days a new discussion question goes up (UTC weekday: 1 Monday, 2 Tuesday, 4 Thursday). Never on weekends. */
+export const QUESTION_DAYS = [1, 2, 4];
+export const isQuestionDay = (d: Date) => QUESTION_DAYS.includes(d.getUTCDay());
+
+/** The prompt for a question day: the same day always gets the same prompt, and the list runs in order with none skipped. */
 export function promptFor(d: Date): Prompt {
-  const n = Math.floor(d.getTime() / DAY);
+  const days = Math.floor(d.getTime() / DAY);
+  const week = Math.floor((days + 4) / 7); // weeks starting Sunday (1 Jan 1970 was a Thursday)
+  const slot = Math.max(0, QUESTION_DAYS.filter((w) => w < d.getUTCDay()).length + (isQuestionDay(d) ? 0 : -1));
+  const n = week * QUESTION_DAYS.length + slot;
   return PROMPTS[((n % PROMPTS.length) + PROMPTS.length) % PROMPTS.length];
 }
+
+/** The day key of the question that is current on `now`: the latest question day up to today. */
+export function currentQuestionDay(now: Date): string {
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now.getTime() - i * DAY);
+    if (isQuestionDay(d)) return dayKey(d);
+  }
+  return dayKey(now);
+}
+
+/** Whether the home page should show the discussion question today (weekdays only). */
+export const questionShownOn = (now: Date) => now.getUTCDay() >= 1 && now.getUTCDay() <= 5;

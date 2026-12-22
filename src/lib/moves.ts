@@ -143,6 +143,6 @@ export function weekMoves(x: {
   if (x.nextLesson && !x.assigned.length && !x.overdue.length) out.push({ key: "l", kind: "learn", title: x.nextLesson.title, detail: `Your next CC Academy lesson · ${x.nextLesson.module}`, href: x.nextLesson.href, cta: "Start" });
   if (x.teamOverdue) out.push({ key: "team", kind: "team", title: `${x.teamOverdue} overdue ${x.teamOverdue === 1 ? "assignment" : "assignments"} on your team`, detail: "See who needs a nudge.", href: "/team/readiness", cta: "Review" });
   if (x.nextLive) out.push({ key: "live", kind: "live", title: x.nextLive.title, detail: `${x.nextLive.when}${x.nextLive.registered ? " · you're registered" : ""}`, href: x.nextLive.href, cta: x.nextLive.registered ? "Details" : "Register" });
-  if (x.question) out.push({ key: "q", kind: "community", title: x.question.title, detail: `Today's community question · ${x.question.answers ? `${x.question.answers} answers so far` : "be the first to answer"}`, href: x.question.href, cta: "Answer" });
+  if (x.question) out.push({ key: "q", kind: "community", title: x.question.title, detail: `This week's discussion question · ${x.question.answers ? `${x.question.answers} answers so far` : "be the first to answer"}`, href: x.question.href, cta: "Answer" });
   return out.slice(0, 7);
 }

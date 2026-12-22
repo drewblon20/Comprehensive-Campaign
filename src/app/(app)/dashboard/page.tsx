@@ -10,7 +10,7 @@ import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
 import { canManageTeam, canSeeTeamActivity, seesAllProspects, isStaff } from "@/lib/permissions";
 import { readiness } from "@/lib/readiness";
 import { weekMoves, type Move } from "@/lib/moves";
-import { dayKey } from "@/lib/community";
+import { currentQuestionDay, dayKey, questionShownOn } from "@/lib/community";
 import { ensurePrompts } from "@/lib/wire";
 import { pausedFeatures } from "@/lib/settings";
 import { LocalTime } from "@/components/LocalTime";
@@ -52,7 +52,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     db.simSession.findMany({ where: { userId: s.user.id, mode: "meeting" }, orderBy: { createdAt: "asc" }, select: { score: true, createdAt: true, persona: true } }),
     db.assignment.findMany({ where: { orgId: s.org.id, OR: [{ userId: s.user.id }, { userId: null }] }, orderBy: { dueDate: "asc" }, include: { course: { select: { title: true, lessons: { orderBy: { sort: "asc" }, select: { id: true } } } } } }),
     on("LIVE") ? db.liveEvent.findMany({ where: { startsAt: { gte: now }, status: "SCHEDULED", OR: [{ orgId: s.org.id }, { org: { isPlatform: true }, access: "PUBLIC" }] }, orderBy: { startsAt: "asc" }, take: 1, include: { registrations: { where: { userId: s.user.id }, select: { userId: true } } } }) : Promise.resolve([]),
-    on("COMMUNITY") ? db.thread.findUnique({ where: { promptDate: dayKey(now) }, select: { id: true, title: true, replyCount: true } }) : Promise.resolve(null),
+    on("COMMUNITY") && questionShownOn(now) ? db.thread.findUnique({ where: { promptDate: currentQuestionDay(now) }, select: { id: true, title: true, replyCount: true } }) : Promise.resolve(null),
     canManageTeam(s.role) || canSeeTeamActivity(s) ? db.assignment.findMany({ where: { orgId: s.org.id, dueDate: { lt: today } }, include: { course: { select: { lessons: { select: { id: true } } } } } }) : Promise.resolve([]),
   ]);
 

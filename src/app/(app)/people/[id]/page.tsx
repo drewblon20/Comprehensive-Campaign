@@ -4,6 +4,8 @@ import { requireSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { initials } from "@/lib/format";
 import { seniorityText } from "@/components/PersonCard";
+import { canManageTeam, canSeeTeamActivity } from "@/lib/permissions";
+import { ProgressView } from "../../progress/ProgressView";
 
 export const metadata = { title: "Profile" };
 
@@ -20,6 +22,8 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
     own && m.reportsToId ? db.membership.findUnique({ where: { id: m.reportsToId }, select: { userId: true, title: true, user: { select: { name: true } } } }) : null,
     own ? db.membership.findMany({ where: { reportsToId: m.id }, select: { userId: true, title: true, user: { select: { name: true } } } }) : [],
   ]);
+  // Managers, directors and executives see a teammate's progress here, as on Team progress.
+  const showProgress = own && m.role !== "BOARD" && (canManageTeam(s.role) || canSeeTeamActivity(s));
   const list = (t: string) => t.split(",").map((x) => x.trim()).filter(Boolean);
   return (
     <main className="band">
@@ -39,7 +43,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
           {m.user.location && <div><dt>Based in</dt><dd>{m.user.location}</dd></div>}
           {m.user.education && <div><dt>Education</dt><dd>{m.user.education}</dd></div>}
           {m.user.languages && <div><dt>Languages</dt><dd>{m.user.languages}</dd></div>}
-          <div><dt>CC Academy</dt><dd>{done} {done === 1 ? "lesson" : "lessons"} completed</dd></div>
+          <div><dt>Lessons completed</dt><dd>{done} {done === 1 ? "lesson" : "lessons"}, all courses</dd></div>
           {boss && <div><dt>Reports to</dt><dd><Link href={`/people/${boss.userId}`}>{boss.user.name}</Link></dd></div>}
           {reports.length > 0 && <div><dt>Leads</dt><dd>{reports.map((r, i) => <span key={r.userId}>{i ? ", " : ""}<Link href={`/people/${r.userId}`}>{r.user.name}</Link></span>)}</dd></div>}
           {own && <div><dt>Email</dt><dd><a href={`mailto:${m.user.email}`}>{m.user.email}</a></dd></div>}
@@ -52,6 +56,18 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
         {m.userId === s.user.id && <Link href="/profile" className="btn ghost">Edit your profile</Link>}
         {m.userId !== s.user.id && m.user.openToTalk && s.org.features.includes("LIVE") && <Link href={`/meet/request/${m.userId}`} className="btn">Request a conversation</Link>}
       </div>
+      {showProgress && (
+        <div className="wrap" style={{ marginTop: 28 }}>
+          <div className="vh">
+            <div>
+              <h2>{m.userId === s.user.id ? "Your progress" : `${m.user.name.split(" ")[0]}'s progress`}</h2>
+              <p className="muted small">The same view {m.userId === s.user.id ? "you see" : "they see"} on My progress. Practice conversations stay private: scores and skill areas only, never what was said.</p>
+            </div>
+            <Link href="/team/readiness" className="btn ghost sm">Team progress</Link>
+          </div>
+          <ProgressView s={s} userId={m.userId} name={m.user.name} self={m.userId === s.user.id} />
+        </div>
+      )}
     </main>
   );
 }

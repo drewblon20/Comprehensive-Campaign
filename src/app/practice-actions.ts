@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireSession } from "@/lib/auth";
-import { canReviewSims } from "@/lib/review";
+import { canReviewSims, EXPERT_CHECKS_ON } from "@/lib/review";
 import { canManageTeam } from "@/lib/permissions";
 import { videoPractice } from "@/lib/video-practice";
 import type { QuizResult } from "./academy-actions";
@@ -29,6 +29,7 @@ export async function submitVideoQuiz(no: number, answers: number[]): Promise<Qu
 /** The person asks an experienced colleague to score their meeting; this opens the transcript to reviewers. */
 export async function askForReview(fd: FormData) {
   const s = await requireSession();
+  if (!EXPERT_CHECKS_ON) return;
   const id = String(fd.get("id") ?? "");
   const undo = fd.get("undo") === "1";
   await db.simSession.updateMany({ where: { id, userId: s.user.id, endedAt: { not: null }, seat: "pro" }, data: { reviewAsked: undo ? null : new Date() } });

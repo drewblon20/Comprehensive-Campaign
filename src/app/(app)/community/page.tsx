@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { dayKey, GROUPS, GROUP_BY_SLUG } from "@/lib/community";
+import { currentQuestionDay, dayKey, GROUPS, GROUP_BY_SLUG } from "@/lib/community";
 import { ensurePrompts } from "@/lib/wire";
 import { StartDiscussion } from "./StartDiscussion";
 import { myCohortIds, visibleThreads } from "@/lib/cohorts";
@@ -13,7 +13,7 @@ export default async function Community() {
   const s = await requireFeature("COMMUNITY");
   await ensurePrompts();
   const [today, recent, counts] = await Promise.all([
-    db.thread.findUnique({ where: { promptDate: dayKey(new Date()) }, select: threadSelect }),
+    db.thread.findUnique({ where: { promptDate: currentQuestionDay(new Date()) }, select: threadSelect }),
     db.thread.findMany({ where: await visibleThreads(s), orderBy: { lastActivityAt: "desc" }, take: 15, select: threadSelect }),
     db.thread.groupBy({ by: ["group"], where: { cohortId: null }, _count: { _all: true }, _max: { lastActivityAt: true } }),
   ]);

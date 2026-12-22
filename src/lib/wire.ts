@@ -3,7 +3,7 @@
 // lazily when someone opens Community and the news is more than a few hours old.
 import { after } from "next/server";
 import { db } from "@/lib/db";
-import { classify, dayKey, isPolicy, promptFor } from "@/lib/community";
+import { classify, dayKey, isPolicy, isQuestionDay, promptFor } from "@/lib/community";
 import { parseFeed } from "@/lib/rss";
 import { fetchPreview } from "@/lib/og";
 import { isFundraisingStory } from "@/lib/news-filter";
@@ -142,7 +142,8 @@ let ensuredFor = "";
 export async function ensurePrompts(now = new Date()) {
   const today = dayKey(now);
   if (ensuredFor === today) return;
-  const days = Array.from({ length: 7 }, (_, i) => new Date(now.getTime() - i * 24 * HOUR));
+  // Questions go up on Mondays, Tuesdays and Thursdays only.
+  const days = Array.from({ length: 7 }, (_, i) => new Date(now.getTime() - i * 24 * HOUR)).filter(isQuestionDay);
   await db.thread.createMany({
     skipDuplicates: true,
     data: days.map((d) => {

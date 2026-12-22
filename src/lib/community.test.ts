@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseFeed, plainText } from "./rss";
 import { DESK, mixWithDesk } from "./desk";
-import { classify, dayKey, GROUP_BY_SLUG, PROMPTS, promptFor } from "./community";
+import { classify, currentQuestionDay, dayKey, GROUP_BY_SLUG, isQuestionDay, PROMPTS, promptFor, questionShownOn } from "./community";
 
 const rss = `<?xml version="1.0"?><rss><channel><title>Nonprofit Daily</title>
 <item><title><![CDATA[Food bank opens new warehouse &amp; kitchen]]></title><link>https://example.org/a</link>
@@ -80,10 +80,20 @@ describe("community", () => {
     expect(classify("State University alumni break participation record")).toBe("higher-ed");
     expect(classify("City council approves new parking rules")).toBe("general");
   });
-  it("posts one prompt a day, the same one all day, rotating through every group", () => {
+  it("posts a question on Mondays, Tuesdays and Thursdays only, the same one all day, in order", () => {
+    const mon = new Date("2026-12-21T01:00:00Z"), tue = new Date("2026-12-22T09:00:00Z"), thu = new Date("2026-12-24T09:00:00Z");
+    expect([mon, tue, thu].every(isQuestionDay)).toBe(true);
+    expect(["2026-12-23", "2026-12-25", "2026-12-26", "2026-12-27"].some((k) => isQuestionDay(new Date(k + "T12:00:00Z")))).toBe(false);
+    expect(promptFor(mon)).toBe(promptFor(new Date("2026-12-21T23:59:00Z")));
+    const i = (d: Date) => PROMPTS.indexOf(promptFor(d));
+    expect((i(tue) - i(mon) + PROMPTS.length) % PROMPTS.length).toBe(1);
+    expect((i(thu) - i(tue) + PROMPTS.length) % PROMPTS.length).toBe(1);
+    expect((i(new Date("2026-12-28T09:00:00Z")) - i(thu) + PROMPTS.length) % PROMPTS.length).toBe(1);
+    expect(currentQuestionDay(new Date("2026-12-23T15:00:00Z"))).toBe("2026-12-22");
+    expect(currentQuestionDay(new Date("2026-12-27T15:00:00Z"))).toBe("2026-12-24");
+    expect(questionShownOn(new Date("2026-12-26T15:00:00Z"))).toBe(false);
+    expect(questionShownOn(new Date("2026-12-25T15:00:00Z"))).toBe(true);
     const d = new Date("2026-12-05T01:00:00Z");
-    expect(promptFor(d)).toBe(promptFor(new Date("2026-12-05T23:59:00Z")));
-    expect(promptFor(d)).not.toBe(promptFor(new Date("2026-12-06T01:00:00Z")));
     expect(dayKey(d)).toBe("2026-12-05");
     for (const p of PROMPTS) expect(GROUP_BY_SLUG[p.group]).toBeDefined();
     expect(new Set(PROMPTS.map((p) => p.group)).size).toBe(10);

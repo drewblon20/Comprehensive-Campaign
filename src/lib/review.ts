@@ -2,8 +2,11 @@ import type { SessionInfo } from "./auth";
 import { canManageTeam } from "./permissions";
 
 /** Who may score a colleague's shared practice meeting: managers, directors and executives here, and CC staff. */
+/** Expert checks (people scoring shared practice meetings) are shelved for now: no tab, no panel, no sharing. Set true to bring them back; data is kept. */
+export const EXPERT_CHECKS_ON = false;
+
 export const canReviewSims = (s: Pick<SessionInfo, "user" | "role" | "level">) =>
-  s.user.superAdmin || canManageTeam(s.role) || s.level === "EXECUTIVE" || s.level === "DIRECTOR";
+  EXPERT_CHECKS_ON && (s.user.superAdmin || canManageTeam(s.role) || s.level === "EXECUTIVE" || s.level === "DIRECTOR");
 
 /** How closely the AI coach agrees with people: average gap in points, and the share within 10 points. */
 export function agreement(rows: { ai: number | null; human: number }[]) {

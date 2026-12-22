@@ -15,7 +15,7 @@ import { OfficerRoom } from "./OfficerRoom";
 import { SKILL_MODULE } from "@/lib/practice-insights";
 import { DRILLS } from "@/lib/coach";
 import { videosForSkill } from "@/lib/video-practice";
-import { canReviewSims } from "@/lib/review";
+import { canReviewSims, EXPERT_CHECKS_ON } from "@/lib/review";
 import { askForReview, reviewSim } from "@/app/practice-actions";
 import { moduleOn } from "@/lib/content-server";
 import { videoAllowed } from "@/lib/content";
@@ -191,7 +191,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                     ))}
                   </div>
                 )}
-                {fb && sim.seat === "pro" && (
+                {EXPERT_CHECKS_ON && fb && sim.seat === "pro" && (
                   <div className="panel" style={{ marginBottom: 16 }}>
                     <h2 className="sech">Expert check</h2>
                     {sim.reviews.length > 0 && <ul className="brief">{sim.reviews.map((r) => <li key={r.id}><b>{r.reviewer.name}</b> scored it {r.score}/100{r.note ? `: ${r.note}` : "."}</li>)}</ul>}
