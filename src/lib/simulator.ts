@@ -602,7 +602,10 @@ export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
   if (!you.length) return silentFeedback(why);
   const words = (ls: Line[]) => ls.reduce((n, l) => n + l.text.split(/\s+/).length, 0);
   const ratio = words(you) / Math.max(1, words(lines));
-  const open = you.filter((l) => isOpen(l.text)).length;
+  // Pleasantries ("How are you?") aren't discovery questions.
+  const SMALLTALK = /\bhow (are|have) you( been| doing)?\??|how'?s (it going|your (day|week))|how was your (trip|weekend|drive)/i;
+  const discovery = (t: string) => isOpen(t) && !(SMALLTALK.test(t) && t.split(/\?/).filter((x) => x.trim()).length <= 2 && t.trim().split(/\s+/).length < 12);
+  const open = you.filter((l) => discovery(l.text)).length;
   const reflect = you.filter((l) => REFLECT.test(l.text)).length;
   const impact = you.filter((l) => IMPACT.test(l.text)).length;
   const askIdx = you.findIndex((l) => isAsk(l.text));
@@ -612,7 +615,9 @@ export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
   const wantsAsk = p.purpose === "ask" || p.purpose === "upgrade";
   // Quote the moments that matter, so the feedback points at what was actually said.
   const q = (t: string) => { const w = t.trim().split(/\s+/); return `"${w.slice(0, 18).join(" ")}${w.length > 18 ? "…" : ""}"`; };
-  const firstOpen = you.find((l) => isOpen(l.text));
+  const firstOpen = you.find((l) => discovery(l.text));
+  // The first real line: speech recognition can leave a one- or two-word fragment ("Speak.") first.
+  const opener = you.find((l) => l.text.trim().split(/\s+/).length >= 3) ?? you[0];
   const longest = you.reduce((a, l) => (l.text.split(/\s+/).length > a.text.split(/\s+/).length ? l : a), you[0]);
   const longN = longest.text.split(/\s+/).length;
   const nextLine = you.find((l) => NEXT.test(l.text));
@@ -621,7 +626,7 @@ export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
   const acknowledged = reply ? ACK.test(reply.text) : false;
   const c = (n: number) => Math.max(0, Math.min(10, Math.round(n)));
   const cats = [
-    { name: "Rapport and opening", score: c((thanks ? 5 : 2) + (you[0] && !ASK_RE.test(you[0].text) ? 4 : 0) + (you.length > 3 ? 1 : 0)), note: `You opened with ${q(you[0].text)}. ${thanks ? "Opening with appreciation sets the tone." : "Open by thanking them for their time or past support."}` },
+    { name: "Rapport and opening", score: c((thanks ? 5 : 2) + (opener && !ASK_RE.test(opener.text) ? 4 : 0) + (you.length > 3 ? 1 : 0)), note: `You opened with ${q(opener.text)}. ${thanks ? "Opening with appreciation sets the tone." : "Open by thanking them for their time or past support."}` },
     { name: "Discovery questions", score: c(open * 2.5), note: firstOpen ? `${open} open-ended ${open === 1 ? "question" : "questions"}, starting with ${q(firstOpen.text)}. Aim for five or more before any ask.` : "No open-ended questions. Try \"What first drew you to us?\" or \"Tell me about…\"" },
     { name: "Listening and reflecting", score: c(reflect * 3 + (ratio < 0.5 ? 4 : ratio < 0.65 ? 2 : 0)), note: `You spoke ${Math.round(ratio * 100)}% of the words; aim for under 50%. You reflected back what you heard ${reflect === 1 ? "once" : `${reflect} times`}.${longN > 60 ? ` Your longest turn ran ${longN} words, starting ${q(longest.text)}: stop sooner and ask.` : ""}` },
     { name: "Connecting to impact", score: c(impact * 2.5), note: impact ? "You tied the conversation to outcomes." : "Connect their interests to specific outcomes and people." },

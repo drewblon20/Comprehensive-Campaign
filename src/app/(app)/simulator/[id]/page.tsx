@@ -4,7 +4,7 @@ import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { meetingOver, PERSONALITIES, PURPOSES, donorLabel, institutional, kindOf, speakerName, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import { isStaff } from "@/lib/permissions";
-import { endSim, inviteColleague, practiceAgain, removeColleague, startVideoMeeting, videoMinutesUsed } from "@/app/sim-actions";
+import { endSim, inviteColleague, practiceAgain, practiceSkill, removeColleague, startVideoMeeting, videoMinutesUsed } from "@/app/sim-actions";
 import { VIDEO_CALL_MINUTES, VIDEO_ORG_MINUTES, videoEnabled, dedupeLines } from "@/lib/tavus";
 import { initials, firstName } from "@/lib/format";
 import { Chat } from "./Chat";
@@ -33,6 +33,17 @@ async function learnFor(names: string[], content: string[]) {
   }
   return out;
 }
+
+/** A short search phrase per skill, for "More on this". */
+const SKILL_SEARCH: Record<string, string> = {
+  "Rapport and opening": "first meeting",
+  "Discovery questions": "discovery questions",
+  "Listening and reflecting": "listening",
+  "Connecting to impact": "impact",
+  "Purpose achieved": "ask",
+  "Handling objections": "objections",
+  "Clear next step": "next step",
+};
 
 export const metadata = { title: "Practice meeting" };
 
@@ -64,7 +75,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
   if (sim.seat === "donor" && p.officer) return <OfficerRoom sim={sim} me={me} canVideo={canVideo} minutesLeft={minutesLeft} video={video} scoring={scoring} />;
   const live = Boolean(sim.videoUrl && !sim.endedAt && !sim.videoEnd);
   const purpose = PURPOSES.find((x) => x[0] === p.purpose)?.[1];
-  const weak = fb && sim.endedAt ? [...fb.categories].filter((c) => c.score < 7).sort((a, b) => a.score - b.score).slice(0, 2).map((c) => c.name) : [];
+  const weak = fb && sim.endedAt ? [...fb.categories].filter((c) => c.score < 7).sort((a, b) => a.score - b.score).map((c) => c.name) : [];
   const learn = mine && weak.length ? await learnFor(weak, s.org.content) : [];
   const focused = sim.focus && fb ? fb.categories.find((c) => c.name === sim.focus) : null;
   const myReview = sim.reviews.find((r) => r.reviewerId === s.user.id);
@@ -146,7 +157,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
             {!sim.endedAt && sim.videoId && (scoring || sim.videoEnd) ? (
               <>
                 <Scoring id={sim.id} />
-                {lines.length > 0 && <div className="panel chatlog">{lines.map((l, i) => <p key={i} className={"bubble " + l.role + (l.role === "you" && l.by && l.by !== me ? " mate" : "")}><b>{said(l)}:</b> {l.text}</p>)}</div>}
+                {lines.length > 0 && <div className="panel chatlog" tabIndex={0} role="region" aria-label="Meeting transcript">{lines.map((l, i) => <p key={i} className={"bubble " + l.role + (l.role === "you" && l.by && l.by !== me ? " mate" : "")}><b>{said(l)}:</b> {l.text}</p>)}</div>}
               </>
             ) : sim.endedAt ? (
               <>
@@ -156,7 +167,23 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                     {focused && <p className="tag soft">You practised {focused.name.toLowerCase()}: {focused.score}/10</p>}
                     <p>{fb.summary}</p>
                     <table className="stack">
-                      <tbody>{fb.categories.map((c) => <tr key={c.name}><td data-l="Area"><b>{c.name}</b><br /><span className="small muted">{c.note}</span></td><td className="n" data-l="Score">{c.score}/10</td></tr>)}</tbody>
+                      <tbody>{fb.categories.map((c) => {
+                        const fix = learn.find((l) => l.name === c.name);
+                        return (
+                          <tr key={c.name}><td data-l="Area"><b>{c.name}</b><br /><span className="small muted">{c.note}</span>
+                            {fix && (
+                              <div className="fixit">
+                                <span className="fixlab">Improve this:</span>
+                                {fix.video && <Link href={`/learn/videos/${fix.video.id}`}>▶ {fix.video.title}</Link>}
+                                {fix.lesson && <Link href={`/learn/${fix.lesson.id}`}>Lesson: {fix.lesson.title}</Link>}
+                                {fix.drill && <Link href={`/simulator/drill?skill=${encodeURIComponent(c.name)}`}>2-minute drill</Link>}
+                                <Link href={`/learn/search?q=${encodeURIComponent(SKILL_SEARCH[c.name] ?? c.name)}`}>More on this</Link>
+                                <form action={practiceSkill}><input type="hidden" name="focus" value={c.name} /><input type="hidden" name="purpose" value={p.purpose} /><button type="submit" className="linkbtn">Practise just this skill</button></form>
+                              </div>
+                            )}
+                          </td><td className="n" data-l="Score">{c.score}/10</td></tr>
+                        );
+                      })}</tbody>
                     </table>
                     <div className="grid2" style={{ marginTop: 12, gridTemplateColumns: "1fr 1fr" }}>
                       <div><h3 className="teamh">What worked</h3><ul className="brief">{fb.strengths.map((x) => <li key={x}>{x}</li>)}</ul></div>
@@ -174,21 +201,6 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                     {team && sim.videoId && <p className="small muted">The video service&apos;s transcript doesn&apos;t say which of you spoke on the call, so the per-person measures count typed lines only.</p>}
                     <p className="small"><b>A line to try:</b> {fb.betterLine}</p>
                     {mine && <form action={practiceAgain}><input type="hidden" name="id" value={sim.id} /><button className="btn sm" type="submit">Practice this donor again</button></form>}
-                  </div>
-                )}
-                {learn.length > 0 && (
-                  <div className="panel learnit" style={{ marginBottom: 16 }}>
-                    <h2 className="sech">Learn it, then try again</h2>
-                    {learn.map((l) => (
-                      <div key={l.name} className="learnrow">
-                        <p><b>{l.name}</b></p>
-                        <ul className="quick">
-                          {l.video && <li><Link href={`/learn/videos/${l.video.id}`}>Video: {l.video.title}</Link></li>}
-                          {l.lesson && <li><Link href={`/learn/${l.lesson.id}`}>Lesson: {l.lesson.title}</Link></li>}
-                          {l.drill && <li><Link href={`/simulator/drill?skill=${encodeURIComponent(l.name)}`}>Two-minute drill</Link></li>}
-                        </ul>
-                      </div>
-                    ))}
                   </div>
                 )}
                 {EXPERT_CHECKS_ON && fb && sim.seat === "pro" && (
@@ -210,7 +222,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                     ) : null}
                   </div>
                 )}
-                <div className="panel chatlog">{lines.map((l, i) => <p key={i} className={"bubble " + l.role + (l.role === "you" && l.by && l.by !== me ? " mate" : "")}><b>{said(l)}:</b> {l.text}</p>)}</div>
+                <div className="panel chatlog" tabIndex={0} role="region" aria-label="Meeting transcript">{lines.map((l, i) => <p key={i} className={"bubble " + l.role + (l.role === "you" && l.by && l.by !== me ? " mate" : "")}><b>{said(l)}:</b> {l.text}</p>)}</div>
               </>
             ) : live ? (
               <details className="panel vtype">

@@ -49,3 +49,20 @@ describe("practice call scoring check", () => {
     expect(gc.score).toBe(g.score);
   });
 });
+
+import { ruleFeedback, type Persona as P } from "./simulator";
+describe("meeting debrief quotes", () => {
+  it("skips a speech-recognition fragment and small talk", () => {
+    const persona = { name: "Dana Whitfield", purpose: "ask", interests: "scholarships", objections: "" } as unknown as P;
+    const fb = ruleFeedback(persona, [
+      { role: "you", text: "Speak." },
+      { role: "you", text: "Hi Dana, thank you so much for making time today." },
+      { role: "donor", text: "Of course." },
+      { role: "you", text: "They're good. How are you?" },
+      { role: "donor", text: "Good, thanks." },
+    ] as never);
+    const rapport = fb.categories.find((c) => c.name === "Rapport and opening")!;
+    expect(rapport.note).toContain("Hi Dana");
+    expect(fb.categories.find((c) => c.name === "Discovery questions")!.note).not.toContain("How are you");
+  });
+});
