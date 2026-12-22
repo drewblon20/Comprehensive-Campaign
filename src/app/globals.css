@@ -1336,3 +1336,16 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 @media (max-width: 640px) { .vh .searchbox { width: 100%; } .ptsteps { grid-template-columns: 1fr; } }
 .chips a[aria-current="page"] .muted { color: inherit; opacity: 1; }
 .pathweeks .kicker { color: #7a5200; }
+.navsearch { margin-left: auto; flex: none; display: flex; align-items: center; position: relative; padding: 6px 0; }
+.navsearch-icon { position: absolute; left: 11px; color: var(--mut); font-size: 18px; pointer-events: none; }
+.navsearch input { width: 260px; padding: 8px 12px 8px 32px; border: 1px solid #c8cfdb; border-radius: 999px; font: inherit; font-size: 14px; background: #f5f7fb; }
+.navsearch input:focus { background: #fff; outline: 2px solid var(--gold); outline-offset: 0; }
+@media (max-width: 900px) { .navsearch input { width: 170px; } }
+.ns-narrowrow { display: none; }
+@media (max-width: 700px) {
+  .ns-wide { display: none; }
+  .ns-narrowrow { display: block; padding: 8px 0 10px; }
+  .ns-narrow { margin: 0; padding: 0; }
+  .ns-narrow input { width: 100%; }
+  .ns-narrow { width: 100%; }
+}

@@ -42,7 +42,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       tabs: tabs(
         on("ACADEMY") && { href: "/learn", label: "CC Academy" },
         on("ACADEMY") && { href: "/learn/paths", label: "30-day paths" },
-        { href: "/learn/search", label: "Search" },
         on("ACADEMY") && { href: "/learn/scenarios", label: "Scenarios" },
         on("SIMULATOR") && { href: "/simulator", label: "Donor simulator" },
         on("SIMULATOR") && on("SIMULATOR_VIDEO") && { href: "/strategist", label: "Strategist" },
@@ -91,7 +90,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </div>
         </div>
       </header>
-      <NavLinks sections={sections} />
+      <NavLinks sections={sections} search />
       {!s.profileDone && !s.user.superAdmin && (
         <div className="banner" role="status">
           <div className="wrap">
