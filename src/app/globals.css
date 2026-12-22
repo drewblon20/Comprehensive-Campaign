@@ -1359,3 +1359,8 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .plan10 { margin-top: 12px; font-size: 14px; }
 .plan10 summary { cursor: pointer; font-weight: 600; }
 .plan10 ol { margin: 8px 0 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.plantable { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+.plantable th, .plantable td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line, #d9dee7); }
+.plantable th { font-size: 13px; color: var(--ink); background: #f5f7fb; }
+.plantable td:last-child { background: #fbf6e8; }
+@media (max-width: 700px) { .plantable thead { display: none; } .plantable tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line, #d9dee7); } .plantable td { display: block; border: 0; padding: 4px 0; } .plantable td[data-l]:not(:first-child)::before { content: attr(data-l) ": "; font-weight: 600; } }

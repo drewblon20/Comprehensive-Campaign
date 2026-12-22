@@ -8,13 +8,22 @@ export const MEETING_MINUTES = 10;
 
 /** Where each stage belongs in a 10-minute meeting (minutes from the start). */
 export const PLAN = [
-  { stage: "Opening and rapport", from: 0, to: 1, done: "one thank-you, one warm question, then the purpose in one sentence" },
-  { stage: "Discovery and listening", from: 1, to: 5, done: "three open questions and one summary they confirm" },
-  { stage: "Connecting to impact", from: 5, to: 7, done: "one story or fact tied to what they told you" },
-  { stage: "The ask", from: 6, to: 8, done: "one sentence with an amount and a purpose, then silence" },
-  { stage: "Their response", from: 8, to: 9, done: "acknowledge, answer once, check it helped" },
-  { stage: "Next step", from: 9, to: 10, done: "one date and one action, said back to them" },
+  { stage: "Opening and rapport", from: 0, to: 1, done: "one thank-you, one warm question, then the purpose in one sentence",
+    typical: "First 5–10 minutes. Thank them, find a personal connection, confirm how much time they have, and state the purpose and a simple agenda." },
+  { stage: "Discovery and listening", from: 1, to: 5, done: "three open questions and one summary they confirm",
+    typical: "15–25 minutes. 5–8 open questions; you talk about 30% of the time or less; 2–3 summaries they confirm." },
+  { stage: "Connecting to impact", from: 5, to: 7, done: "one story or fact tied to what they told you",
+    typical: "5–10 minutes. 1–2 stories or results tied to what they said; share the proposal or case if it fits." },
+  { stage: "The ask", from: 5, to: 8, done: "one sentence with an amount and a purpose, then silence",
+    typical: "About two-thirds to three-quarters of the way through (minute 30–45). Amount, purpose and timeframe in one sentence, then silence." },
+  { stage: "Their response", from: 8, to: 9, done: "acknowledge, answer once, check it helped",
+    typical: "5–10 minutes. Acknowledge, ask what's behind any concern, answer it, and let them take it home if they need to." },
+  { stage: "Next step", from: 9, to: 10, done: "one date and one action, said back to them",
+    typical: "Last 5 minutes. A specific date, action and who does it; a thank-you within 24–48 hours and a contact report." },
 ] as const;
+
+/** The real-meeting length the "typical" column describes. */
+export const TYPICAL_MINUTES = "45–60";
 
 /** Questions a 10-minute meeting needs before an ask. */
 export const DISCOVERY_TARGET = 3;

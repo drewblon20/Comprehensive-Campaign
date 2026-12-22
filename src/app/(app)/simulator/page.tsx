@@ -1,4 +1,4 @@
-import { DISCOVERY_TARGET, PLAN } from "@/lib/meeting-plan";
+import { DISCOVERY_TARGET, PLAN, TYPICAL_MINUTES } from "@/lib/meeting-plan";
 import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -51,8 +51,11 @@ export default async function Simulator() {
         </div>
 
         <details className="panel plan10" style={{ marginBottom: 24 }}>
-          <summary>How to pace a 10-minute meeting (this is how it&apos;s scored)</summary>
-          <ol>{PLAN.map((x) => <li key={x.stage}><b>Minute {x.from}–{x.to}: {x.stage}.</b> Done when: {x.done}.</li>)}</ol>
+          <summary>Meeting standards: a typical donor visit and the 10-minute practice (how it&apos;s scored)</summary>
+          <div className="tablewrap"><table className="plantable">
+            <thead><tr><th>Stage</th><th>Typical donor visit ({TYPICAL_MINUTES} min)</th><th>10-minute practice (scored)</th></tr></thead>
+            <tbody>{PLAN.map((x) => <tr key={x.stage}><td data-l="Stage"><b>{x.stage}</b></td><td data-l={`Typical (${TYPICAL_MINUTES} min)`}>{x.typical}</td><td data-l="10-minute practice">Minute {x.from}–{x.to}: {x.done}.</td></tr>)}</tbody>
+          </table></div>
           <p className="small muted">Ready to ask when they&apos;ve told you what they care about, you&apos;ve said it back and they agreed, and they&apos;ve leaned in or asked how it works. Not yet if you&apos;ve asked fewer than {DISCOVERY_TARGET} questions or a concern is still open.</p>
         </details>
 

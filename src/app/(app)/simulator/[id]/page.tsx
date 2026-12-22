@@ -4,7 +4,7 @@ import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { meetingOver, PERSONALITIES, PURPOSES, donorLabel, institutional, kindOf, speakerName, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import { isStaff } from "@/lib/permissions";
-import { PLAN, coachTips } from "@/lib/meeting-plan";
+import { PLAN, TYPICAL_MINUTES, coachTips } from "@/lib/meeting-plan";
 import { endSim, inviteColleague, practiceAgain, practiceSkill, removeColleague, startVideoMeeting, videoMinutesUsed } from "@/app/sim-actions";
 import { VIDEO_CALL_MINUTES, VIDEO_ORG_MINUTES, videoEnabled, dedupeLines } from "@/lib/tavus";
 import { initials, firstName } from "@/lib/format";
@@ -208,8 +208,11 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                     {team && sim.videoId && <p className="small muted">The video service&apos;s transcript doesn&apos;t say which of you spoke on the call, so the per-person measures count typed lines only.</p>}
                     <p className="small"><b>A line to try:</b> {fb.betterLine}</p>
                     <details className="plan10">
-                      <summary>The 10-minute meeting plan this is scored against</summary>
-                      <ol>{PLAN.filter((x) => x.stage !== "The ask" || p.purpose === "ask" || p.purpose === "upgrade").map((x) => <li key={x.stage}><b>Minute {x.from}–{x.to}: {x.stage}.</b> Done when: {x.done}.</li>)}</ol>
+                      <summary>Meeting standards: a typical donor visit and the 10-minute practice this is scored against</summary>
+                      <div className="tablewrap"><table className="plantable">
+            <thead><tr><th>Stage</th><th>Typical donor visit ({TYPICAL_MINUTES} min)</th><th>10-minute practice (scored)</th></tr></thead>
+            <tbody>{PLAN.filter((x) => x.stage !== "The ask" || p.purpose === "ask" || p.purpose === "upgrade").map((x) => <tr key={x.stage}><td data-l="Stage"><b>{x.stage}</b></td><td data-l={`Typical (${TYPICAL_MINUTES} min)`}>{x.typical}</td><td data-l="10-minute practice">Minute {x.from}–{x.to}: {x.done}.</td></tr>)}</tbody>
+          </table></div>
                     </details>
                     {mine && <form action={practiceAgain}><input type="hidden" name="id" value={sim.id} /><button className="btn sm" type="submit">Practice this donor again</button></form>}
                   </div>
