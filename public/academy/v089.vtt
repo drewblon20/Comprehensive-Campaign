@@ -1,0 +1,444 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:05.311
+A screening flagged a new prospect
+for Ben: Karen Holt,
+
+00:00:05.331 --> 00:00:09.598
+an engineering alumna who founded a
+manufacturing company.
+
+00:00:09.638 --> 00:00:12.883
+The research office had a
+three-week backlog.
+
+00:00:12.958 --> 00:00:16.642
+So Ben used Northbridge's
+approved research assistant
+
+00:00:16.662 --> 00:00:21.948
+to build a first draft profile, not to
+replace the research office,
+
+00:00:21.968 --> 00:00:24.749
+but to bring them better questions.
+
+00:00:25.436 --> 00:00:31.119
+In this video, we'll follow Ben through six
+steps on this fictional prospect:
+
+00:00:31.160 --> 00:00:35.601
+professional history, business
+ownership and wealth indicators,
+
+00:00:35.641 --> 00:00:39.615
+philanthropy elsewhere, possible
+liquidity events,
+
+00:00:39.635 --> 00:00:45.121
+an engagement strategy and the research gaps
+that need a person to verify.
+
+00:00:45.161 --> 00:00:51.181
+We'll also cover what AI can't determine,
+and how to protect donor data.
+
+00:00:51.858 --> 00:00:53.815
+Start with where you type.
+
+00:00:53.948 --> 00:00:57.414
+Use only tools your
+institution has approved.
+
+00:00:57.547 --> 00:01:01.219
+Never paste giving history,
+contact reports,
+
+00:01:01.239 --> 00:01:05.843
+wealth screening results or personal
+notes into a public chatbot.
+
+00:01:05.976 --> 00:01:10.913
+Information entered there may be stored or
+used in ways you can't control,
+
+00:01:10.933 --> 00:01:13.749
+and donors never agreed to that.
+
+00:01:14.440 --> 00:01:19.659
+Before he began, Ben checked with Lena
+Park in prospect research.
+
+00:01:19.734 --> 00:01:24.675
+She reminded him to enter only public
+details, such as Karen's name,
+
+00:01:24.715 --> 00:01:29.168
+her company and her city, and
+nothing from the database.
+
+00:01:29.243 --> 00:01:34.587
+She also asked him to label every item
+as verified or unverified,
+
+00:01:34.607 --> 00:01:37.492
+so her team could check it quickly.
+
+00:01:38.171 --> 00:01:43.387
+Ben's first prompt asks for Karen's
+professional history from public sources,
+
+00:01:43.407 --> 00:01:45.619
+with a source for every item.
+
+00:01:45.659 --> 00:01:48.092
+Asking for sources matters.
+
+00:01:48.167 --> 00:01:54.059
+The reply lists her degree, early career,
+company, current role and a board seat.
+
+00:01:54.262 --> 00:01:55.624
+It reads well.
+
+00:01:55.644 --> 00:01:58.065
+Now Ben has to check it.
+
+00:01:58.741 --> 00:02:01.046
+Ben opens each source.
+
+00:02:01.179 --> 00:02:05.211
+The company website and the state
+filings confirm the degree,
+
+00:02:05.231 --> 00:02:07.815
+the founding year and her role.
+
+00:02:07.890 --> 00:02:09.785
+The board seat is real.
+
+00:02:09.805 --> 00:02:15.033
+But the profile cited for her early career
+belongs to a different Karen Holt,
+
+00:02:15.053 --> 00:02:17.462
+an accountant two states away.
+
+00:02:17.595 --> 00:02:21.328
+One line out of five came from
+the wrong person.
+
+00:02:22.028 --> 00:02:27.116
+Next, Ben asks for public indicators of
+business ownership and wealth,
+
+00:02:27.136 --> 00:02:31.554
+and tells the tool to label each one
+as a fact or an estimate.
+
+00:02:31.687 --> 00:02:35.270
+That instruction makes the
+reply far more useful.
+
+00:02:35.345 --> 00:02:37.682
+Some items are public records.
+
+00:02:37.702 --> 00:02:40.216
+Others are third-party estimates.
+
+00:02:40.256 --> 00:02:45.916
+And the most important item is
+listed honestly as unknown.
+
+00:02:46.595 --> 00:02:52.650
+Ben's third prompt asks about Karen's giving and
+volunteering outside Northbridge.
+
+00:02:52.783 --> 00:02:56.060
+The reply finds a children's
+museum listing,
+
+00:02:56.080 --> 00:03:01.753
+a community foundation board seat and a
+company-sponsored robotics competition.
+
+00:03:01.886 --> 00:03:06.907
+It also flags a family fund that might
+belong to someone else.
+
+00:03:07.110 --> 00:03:10.530
+Ben confirms everything himself.
+
+00:03:11.214 --> 00:03:14.436
+Look for the pattern, not just the list.
+
+00:03:14.476 --> 00:03:20.798
+Children, science education, robotics and her
+own community all point the same way:
+
+00:03:20.932 --> 00:03:24.209
+she cares about young people
+learning by building.
+
+00:03:24.229 --> 00:03:27.797
+That connects naturally to
+engineering students.
+
+00:03:27.817 --> 00:03:32.325
+But treat it as a hypothesis to
+explore in conversation,
+
+00:03:32.345 --> 00:03:34.638
+not a conclusion.
+
+00:03:35.337 --> 00:03:39.903
+Fourth, Ben asks whether there are public
+signs of a liquidity event,
+
+00:03:39.923 --> 00:03:41.949
+such as a company sale.
+
+00:03:42.082 --> 00:03:47.798
+The reply cites a trade journal saying the
+company is exploring strategic options,
+
+00:03:47.818 --> 00:03:52.456
+a blog post claiming a buyer and an
+inference about succession.
+
+00:03:52.589 --> 00:03:58.342
+Notice the tool's own labels:
+unconfirmed and inference only.
+
+00:03:59.042 --> 00:04:01.324
+Sort sources by strength.
+
+00:04:01.399 --> 00:04:05.538
+A reputable trade article is worth
+noting, with its date.
+
+00:04:05.671 --> 00:04:07.988
+A single blog post is a rumor.
+
+00:04:08.028 --> 00:04:12.191
+An inference from someone's age or
+career length is a guess.
+
+00:04:12.231 --> 00:04:16.333
+A real sale could change a donor's
+capacity and timing,
+
+00:04:16.353 --> 00:04:19.493
+but none of these is a fact yet.
+
+00:04:20.187 --> 00:04:26.219
+Fifth, Ben asks for engagement ideas, using
+only the points he has verified.
+
+00:04:26.259 --> 00:04:29.191
+That limit keeps rumors out of the plan.
+
+00:04:29.324 --> 00:04:31.069
+The suggestions are sensible,
+
+00:04:31.089 --> 00:04:36.227
+from a lab tour with students to judging
+the senior design showcase.
+
+00:04:36.917 --> 00:04:39.257
+Ben took the ideas to Maya.
+
+00:04:39.332 --> 00:04:42.818
+She knew the senior design
+showcase was in April,
+
+00:04:42.838 --> 00:04:46.812
+and that the dean was already
+looking for industry judges.
+
+00:04:46.832 --> 00:04:52.559
+Together they chose two first steps: a
+personal invitation from the dean,
+
+00:04:52.579 --> 00:04:54.234
+and a lab tour.
+
+00:04:54.309 --> 00:04:56.370
+The tool offered options.
+
+00:04:56.410 --> 00:04:59.319
+Ben and Maya made the plan.
+
+00:04:59.995 --> 00:05:05.086
+Finally, Ben asks the tool what it can't
+answer from public sources.
+
+00:05:05.127 --> 00:05:08.302
+This may be the most valuable
+prompt of all.
+
+00:05:08.343 --> 00:05:13.164
+The list names the right-person
+question, her true ownership share,
+
+00:05:13.184 --> 00:05:15.498
+whether the sale rumor is current,
+
+00:05:15.518 --> 00:05:20.679
+her family's priorities and how she
+feels about Northbridge today.
+
+00:05:21.375 --> 00:05:27.546
+Those gaps go to the research office, with the
+draft profile and every item labeled.
+
+00:05:27.621 --> 00:05:30.736
+Researchers can use licensed databases,
+
+00:05:30.756 --> 00:05:34.907
+confirm identity and estimate
+capacity responsibly.
+
+00:05:34.982 --> 00:05:39.574
+Some questions, such as her feelings
+and her family's wishes,
+
+00:05:39.614 --> 00:05:44.055
+only Karen can answer, over
+time, in conversation.
+
+00:05:44.740 --> 00:05:46.639
+Be clear about the limits.
+
+00:05:46.679 --> 00:05:52.069
+AI can't reliably tell you someone's true
+net worth, their intentions,
+
+00:05:52.089 --> 00:05:56.437
+their family dynamics or whether a
+fact is still current.
+
+00:05:56.571 --> 00:05:59.770
+It can confuse two people
+with the same name.
+
+00:05:59.903 --> 00:06:02.800
+And it can invent sources that look real.
+
+00:06:02.840 --> 00:06:05.934
+Every one of these needs a person.
+
+00:06:06.616 --> 00:06:13.077
+Ben sent his draft to Lena's team with every
+item marked verified or unverified.
+
+00:06:13.118 --> 00:06:18.613
+Within a week, they confirmed most of it,
+removed the wrong-person career line,
+
+00:06:18.633 --> 00:06:20.110
+dated the trade article
+
+00:06:20.130 --> 00:06:25.059
+and added a capacity range from
+Northbridge's licensed tools.
+
+00:06:25.192 --> 00:06:30.226
+His draft had saved them time, and they
+had made it trustworthy.
+
+00:06:30.922 --> 00:06:33.331
+Let's look at some common mistakes.
+
+00:06:33.372 --> 00:06:37.009
+Pasting donor records into a
+public chatbot.
+
+00:06:37.029 --> 00:06:39.691
+Accepting a source without opening it.
+
+00:06:39.711 --> 00:06:42.271
+Treating estimates as net worth.
+
+00:06:42.346 --> 00:06:45.092
+Mixing up two people with the same name.
+
+00:06:45.132 --> 00:06:47.368
+Acting on a rumored sale.
+
+00:06:47.443 --> 00:06:52.952
+And skipping the research office because
+the AI profile looked complete.
+
+00:06:53.634 --> 00:06:55.324
+Here's an exercise.
+
+00:06:55.457 --> 00:06:58.095
+Using an approved tool and a fictional
+
+00:06:58.115 --> 00:07:03.671
+or test prospect your research office
+provides, work through the six steps:
+
+00:07:03.711 --> 00:07:09.404
+history, wealth indicators, outside
+philanthropy, liquidity signals,
+
+00:07:09.424 --> 00:07:12.762
+engagement ideas and research gaps.
+
+00:07:12.802 --> 00:07:15.711
+Ask for sources every time.
+
+00:07:16.399 --> 00:07:23.113
+Then label every line as verified, unverified
+or unknown, and open every source.
+
+00:07:23.133 --> 00:07:27.911
+Count how many items were wrong, out of
+date or about someone else.
+
+00:07:28.113 --> 00:07:30.392
+Share the results with your
+research office,
+
+00:07:30.412 --> 00:07:33.692
+so you both learn what the
+tool gets right.
+
+00:07:34.383 --> 00:07:40.635
+To recap. Use only approved tools, and keep
+donor records out of public ones.
+
+00:07:40.676 --> 00:07:43.712
+Work in steps, and ask for sources.
+
+00:07:43.752 --> 00:07:46.870
+Separate facts, estimates and rumors.
+
+00:07:46.945 --> 00:07:51.317
+Look for patterns in interests, but
+treat them as hypotheses.
+
+00:07:51.450 --> 00:07:54.216
+Ask the tool what it can't answer.
+
+00:07:54.236 --> 00:07:58.736
+And send every draft to your
+research office to verify.
+
+00:07:59.420 --> 00:08:04.810
+In the next video, we'll look at using AI
+to prepare for donor meetings,
+
+00:08:04.830 --> 00:08:08.459
+from building a brief to
+rehearsing hard questions.
+
+00:08:08.592 --> 00:08:14.899
+Until then, ask your research office how they
+would like AI-assisted research drafts
+
+00:08:14.919 --> 00:08:17.839
+labeled, checked and shared.
+

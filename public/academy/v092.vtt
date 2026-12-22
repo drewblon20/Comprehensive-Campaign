@@ -1,0 +1,459 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:06.901
+When Northbridge's analytics team sent Maya a
+list of three hundred alumni flagged
+
+00:00:06.921 --> 00:00:12.451
+as likely major gift prospects, Ben
+asked the obvious question:
+
+00:00:12.471 --> 00:00:14.845
+should we just start calling them?
+
+00:00:15.048 --> 00:00:18.813
+Maya smiled. The list was
+valuable, she said,
+
+00:00:18.833 --> 00:00:24.052
+but only if they understood what the scores
+meant, and what they didn't.
+
+00:00:24.731 --> 00:00:29.172
+In this video, we'll look at
+predictive prospect analytics.
+
+00:00:29.247 --> 00:00:34.545
+We'll cover how models work, the three
+common scores, how to read a score,
+
+00:00:34.565 --> 00:00:37.494
+how to combine scores with human judgment,
+
+00:00:37.514 --> 00:00:42.721
+where bias and limits come in and how to
+keep scores confidential.
+
+00:00:43.420 --> 00:00:48.369
+A predictive model looks at past data,
+such as giving, events,
+
+00:00:48.389 --> 00:00:50.993
+volunteering and wealth indicators,
+
+00:00:51.013 --> 00:00:55.605
+and finds patterns among people who
+went on to make major gifts.
+
+00:00:55.680 --> 00:01:00.958
+It then scores everyone else by how
+closely they resemble those people.
+
+00:01:01.033 --> 00:01:02.847
+It doesn't know anyone.
+
+00:01:02.867 --> 00:01:06.379
+It measures resemblance to the past.
+
+00:01:07.073 --> 00:01:10.330
+Most models produce three kinds of score.
+
+00:01:10.463 --> 00:01:15.253
+Affinity estimates how connected someone
+feels to your institution.
+
+00:01:15.328 --> 00:01:18.782
+Capacity estimates what they
+might be able to give.
+
+00:01:18.857 --> 00:01:23.795
+Likelihood estimates the chance they will make
+a gift of a certain size within a
+
+00:01:23.815 --> 00:01:25.110
+certain time.
+
+00:01:25.243 --> 00:01:28.175
+Each answers a different question.
+
+00:01:28.871 --> 00:01:34.087
+Maya opens one fictional record in the
+research office's analytics tool
+
+00:01:34.107 --> 00:01:36.981
+and asks it to explain the scores.
+
+00:01:37.184 --> 00:01:43.901
+Affinity is high, driven by events,
+volunteering and steady annual gifts.
+
+00:01:43.976 --> 00:01:46.803
+Capacity is in band four of five.
+
+00:01:46.936 --> 00:01:49.993
+Likelihood is zero point three four.
+
+00:01:50.013 --> 00:01:53.084
+And the data was refreshed in September.
+
+00:01:53.778 --> 00:01:56.663
+Scores are most useful together.
+
+00:01:56.739 --> 00:02:02.190
+High affinity and high capacity suggest a
+strong prospect to qualify.
+
+00:02:02.393 --> 00:02:08.053
+High capacity but low affinity suggests
+someone to engage before asking.
+
+00:02:08.186 --> 00:02:13.228
+High affinity but lower capacity may
+point to a loyal annual
+
+00:02:13.248 --> 00:02:15.402
+or planned giving donor.
+
+00:02:15.605 --> 00:02:19.059
+Each combination calls for a
+different approach.
+
+00:02:19.755 --> 00:02:23.418
+What does a likelihood of zero
+point three four mean?
+
+00:02:23.459 --> 00:02:26.144
+Among a hundred people with similar data,
+
+00:02:26.164 --> 00:02:29.630
+about thirty-four might be
+expected to give.
+
+00:02:29.705 --> 00:02:31.685
+Sixty-six would not.
+
+00:02:31.818 --> 00:02:36.653
+It's a probability about a group, not a
+prediction about this person.
+
+00:02:36.728 --> 00:02:42.064
+That's why a score starts a
+conversation; it never ends one.
+
+00:02:42.755 --> 00:02:47.414
+Next, Maya asks which factors drive
+the likelihood score.
+
+00:02:47.434 --> 00:02:52.836
+The list is sensible: consecutive annual
+giving, recent event attendance,
+
+00:02:52.856 --> 00:02:57.828
+volunteer roles, capacity and recent
+contact with a gift officer.
+
+00:02:57.848 --> 00:03:00.095
+But notice the tool's caution.
+
+00:03:00.170 --> 00:03:05.575
+Those factors reflect whom the university
+chose to engage in the past.
+
+00:03:06.251 --> 00:03:11.177
+Then Maya filters for unassigned
+engineering alumni with high affinity
+
+00:03:11.197 --> 00:03:13.061
+and high capacity.
+
+00:03:13.101 --> 00:03:15.252
+Thirty-eight records match.
+
+00:03:15.272 --> 00:03:19.272
+Eleven haven't had personal
+contact in five years.
+
+00:03:19.405 --> 00:03:23.289
+Six are already assigned
+elsewhere in the university.
+
+00:03:23.364 --> 00:03:26.180
+Four have incomplete addresses.
+
+00:03:26.220 --> 00:03:30.557
+It's a starting list for
+review, not a call list.
+
+00:03:31.236 --> 00:03:34.772
+Maya and Ben went through the
+thirty-eight together.
+
+00:03:34.847 --> 00:03:41.029
+Ben recognized one name: an alumnus who had just
+moved abroad to care for a parent.
+
+00:03:41.104 --> 00:03:45.255
+Another was in active conversation
+with the medical school.
+
+00:03:45.296 --> 00:03:49.478
+Their knowledge changed six
+records in twenty minutes.
+
+00:03:49.498 --> 00:03:51.827
+The model couldn't know any of it.
+
+00:03:52.511 --> 00:03:54.874
+So hold the two in balance.
+
+00:03:54.914 --> 00:03:58.865
+Scores help you see patterns across
+thousands of records,
+
+00:03:58.885 --> 00:04:03.523
+find people you might miss and decide
+where to spend your time.
+
+00:04:03.657 --> 00:04:09.805
+Human judgment adds context, timing,
+relationships and common sense.
+
+00:04:09.880 --> 00:04:11.717
+Neither is enough alone.
+
+00:04:11.737 --> 00:04:15.238
+Together, they make far better decisions.
+
+00:04:15.929 --> 00:04:20.869
+Now Maya asks a question every user of
+these tools should ask:
+
+00:04:20.910 --> 00:04:23.107
+who might this model underrate?
+
+00:04:23.127 --> 00:04:25.162
+The answers are sobering.
+
+00:04:25.182 --> 00:04:29.461
+Alumni whose gifts were recorded
+under a spouse's name.
+
+00:04:29.501 --> 00:04:31.257
+Younger alumni.
+
+00:04:31.277 --> 00:04:34.046
+People nobody ever contacted.
+
+00:04:34.121 --> 00:04:36.841
+Generous donors who give elsewhere.
+
+00:04:36.861 --> 00:04:39.538
+And anyone with missing data.
+
+00:04:40.234 --> 00:04:44.466
+Models learn from the past,
+including its blind spots.
+
+00:04:44.599 --> 00:04:49.351
+If the university historically engaged
+some groups more than others,
+
+00:04:49.371 --> 00:04:52.198
+the model will rank those groups higher.
+
+00:04:52.238 --> 00:04:58.479
+Missing data, outdated records and small
+groups all make scores less reliable.
+
+00:04:58.554 --> 00:05:04.493
+A low score can mean we never paid attention,
+not that someone doesn't care.
+
+00:05:05.193 --> 00:05:07.672
+Watch for a self-fulfilling loop.
+
+00:05:07.712 --> 00:05:10.958
+If officers only visit high scorers,
+
+00:05:11.033 --> 00:05:15.367
+only high scorers get the contact
+that raises their scores,
+
+00:05:15.387 --> 00:05:19.190
+and the model grows more confident
+about the same people.
+
+00:05:19.392 --> 00:05:23.889
+Break the loop by deliberately reviewing
+some lower-scored records,
+
+00:05:23.909 --> 00:05:28.338
+and by recording every visit
+outcome accurately.
+
+00:05:29.029 --> 00:05:33.238
+Finally, Maya asks how last
+year's scores performed.
+
+00:05:33.441 --> 00:05:37.778
+Of four hundred and ten alumni
+rated high likelihood,
+
+00:05:37.818 --> 00:05:41.876
+sixty-two made a gift of twenty-five
+thousand dollars or more.
+
+00:05:42.079 --> 00:05:46.717
+Among low-rated alumni, only about one
+and a half percent did.
+
+00:05:46.850 --> 00:05:48.877
+The model clearly helps.
+
+00:05:48.917 --> 00:05:52.174
+But most high scorers did not give.
+
+00:05:52.864 --> 00:05:55.506
+Scores are internal tools.
+
+00:05:55.639 --> 00:05:59.705
+Never share a donor's score with
+them or with volunteers,
+
+00:05:59.725 --> 00:06:03.447
+and never describe someone by
+their score in writing.
+
+00:06:03.580 --> 00:06:06.834
+Store scores only in approved systems,
+
+00:06:06.854 --> 00:06:10.354
+and follow your data policy on
+who may see them.
+
+00:06:10.395 --> 00:06:15.869
+A donor who learned they'd been scored might
+reasonably feel uncomfortable.
+
+00:06:16.569 --> 00:06:21.541
+When a volunteer asked Maya why a particular
+classmate hadn't been invited
+
+00:06:21.561 --> 00:06:25.155
+to a dinner, Maya didn't mention any data.
+
+00:06:25.195 --> 00:06:28.623
+She said the team was always glad
+to hear about alumni
+
+00:06:28.643 --> 00:06:34.269
+who might enjoy getting involved, and asked
+the volunteer to tell her more.
+
+00:06:34.344 --> 00:06:37.392
+Scores stay inside the office.
+
+00:06:38.080 --> 00:06:40.428
+Let's look at some common mistakes.
+
+00:06:40.448 --> 00:06:43.459
+Treating a score as a fact about a person.
+
+00:06:43.479 --> 00:06:46.260
+Calling a list without research review.
+
+00:06:46.300 --> 00:06:49.673
+Ignoring low-scored records entirely.
+
+00:06:49.748 --> 00:06:53.190
+Forgetting that data can be
+old or missing.
+
+00:06:53.231 --> 00:06:56.012
+Sharing scores outside the office.
+
+00:06:56.052 --> 00:07:00.528
+And never checking how well the
+model actually performs.
+
+00:07:01.210 --> 00:07:02.853
+Here's an exercise.
+
+00:07:02.986 --> 00:07:07.227
+Ask your research office for ten
+records with high model scores
+
+00:07:07.247 --> 00:07:11.201
+and ten with low scores, all in your area.
+
+00:07:11.473 --> 00:07:15.470
+Before looking at anything else,
+review each record yourself,
+
+00:07:15.490 --> 00:07:18.921
+and note what you know that
+the model doesn't.
+
+00:07:19.612 --> 00:07:21.766
+Then ask three questions.
+
+00:07:21.841 --> 00:07:25.931
+Which high scorers aren't really
+prospects, and why?
+
+00:07:25.951 --> 00:07:29.159
+Which low scorers deserve a closer look?
+
+00:07:29.179 --> 00:07:33.016
+And what data is missing that
+would change a score?
+
+00:07:33.149 --> 00:07:35.835
+Share your notes with your
+research office,
+
+00:07:35.855 --> 00:07:39.739
+so the model and your
+records both improve.
+
+00:07:40.417 --> 00:07:47.145
+To recap. Models score resemblance to past
+donors; they don't know anyone.
+
+00:07:47.220 --> 00:07:51.299
+Affinity, capacity and likelihood
+answer different questions,
+
+00:07:51.319 --> 00:07:53.090
+so read them together.
+
+00:07:53.223 --> 00:07:56.317
+A score is a probability about a group.
+
+00:07:56.450 --> 00:08:00.322
+Combine scores with research
+and human judgment.
+
+00:08:00.456 --> 00:08:05.175
+Watch for bias, missing data and
+self-fulfilling loops.
+
+00:08:05.216 --> 00:08:08.716
+And keep every score confidential.
+
+00:08:09.399 --> 00:08:14.139
+In the next video, we'll look at using
+CRM systems effectively,
+
+00:08:14.159 --> 00:08:20.040
+so that the records behind every score, brief
+and draft are accurate and useful.
+
+00:08:20.115 --> 00:08:24.344
+Until then, pick five records in
+your portfolio and check
+
+00:08:24.364 --> 00:08:28.514
+that the most recent contact is
+recorded correctly.
+
