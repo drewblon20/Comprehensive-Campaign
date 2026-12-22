@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { meetingOver, PERSONALITIES, PURPOSES, donorLabel, institutional, kindOf, speakerName, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import { isStaff } from "@/lib/permissions";
 import { endSim, inviteColleague, practiceAgain, removeColleague, startVideoMeeting, videoMinutesUsed } from "@/app/sim-actions";
-import { VIDEO_CALL_MINUTES, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
+import { VIDEO_CALL_MINUTES, VIDEO_ORG_MINUTES, videoEnabled, dedupeLines } from "@/lib/tavus";
 import { initials, firstName } from "@/lib/format";
 import { Chat } from "./Chat";
 import { VideoTimer } from "./VideoTimer";
@@ -56,7 +56,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
   const short = couple ? label.replace(/ \S+$/, "") : firstName(p.name);
   const colleagues = host && !sim.endedAt && !team ? (await db.membership.findMany({ where: { orgId: s.org.id, userId: { not: s.user.id } }, include: { user: { select: { id: true, name: true } } }, orderBy: { createdAt: "asc" } })).filter((m) => isStaff(m.role)) : [];
   const said = (l: Line) => speakerName(l, p.name, me);
-  const lines = sim.transcript as Line[];
+  const lines = dedupeLines(sim.transcript as Line[]);
   const fb = sim.feedback as Feedback | null;
   const { video, scoring, invited } = await searchParams;
   const canVideo = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");

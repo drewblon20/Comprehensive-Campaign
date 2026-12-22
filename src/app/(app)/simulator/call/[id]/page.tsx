@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { dedupeLines } from "@/lib/tavus";
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -21,7 +22,7 @@ export default async function CallPage({ params }: { params: Promise<{ id: strin
   const c = p.call;
   const switched = sim.seat === "donor";
   const situation = SITUATIONS.find((x) => x[0] === c.situation)?.[1] ?? "";
-  const lines = sim.transcript as unknown as Line[];
+  const lines = dedupeLines(sim.transcript as unknown as Line[]);
 
   if (!sim.endedAt) {
     // Rings: two to four (voicemail rings longer), fixed for this call.

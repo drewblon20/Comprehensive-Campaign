@@ -188,9 +188,15 @@ export async function fetchTranscript(id: string): Promise<Line[] | null> {
 
 /** Tavus transcript turns as meeting lines (the system prompt and empty turns dropped). */
 export function toLines(t: { role?: string; content?: string }[]): Line[] {
-  return t
+  return dedupeLines(t
     .filter((x) => (x.role === "user" || x.role === "assistant") && x.content?.trim())
-    .map((x) => ({ role: x.role === "user" ? "you" : "donor", text: x.content!.trim().slice(0, 1500) }));
+    .map((x) => ({ role: x.role === "user" ? "you" : "donor", text: x.content!.trim().slice(0, 1500) })));
+}
+
+/** The voice service's transcript can repeat the same turn 2–4 times in a row; keep one of each run. */
+export function dedupeLines<T extends { role: string; text: string }>(lines: T[]): T[] {
+  const norm = (x: T) => x.role + "|" + x.text.replace(/\s+/g, " ").trim().toLowerCase();
+  return lines.filter((x, i) => i === 0 || norm(x) !== norm(lines[i - 1]));
 }
 
 /**

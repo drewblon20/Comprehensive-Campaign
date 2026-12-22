@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PERSONALITIES, PURPOSES, institutional, type Line, type Persona } from "@/lib/simulator";
 import { knowledgeGaps, type OfficerReview } from "@/lib/officer";
 import { endSim, practiceAgain, rateOfficer, startVideoMeeting } from "@/app/sim-actions";
-import { VIDEO_CALL_MINUTES } from "@/lib/tavus";
+import { VIDEO_CALL_MINUTES, dedupeLines } from "@/lib/tavus";
 import { firstName } from "@/lib/format";
 import { Chat } from "./Chat";
 import { VideoTimer } from "./VideoTimer";
@@ -15,7 +15,7 @@ type Sim = { id: string; persona: unknown; transcript: unknown; feedback: unknow
 export function OfficerRoom({ sim, me, canVideo, minutesLeft, video, scoring }: { sim: Sim; me: string; canVideo: boolean; minutesLeft: number; video?: string; scoring?: string }) {
   const p = sim.persona as Persona;
   const o = p.officer!;
-  const lines = sim.transcript as Line[];
+  const lines = dedupeLines(sim.transcript as Line[]);
   const rv = sim.feedback as OfficerReview | null;
   const live = Boolean(sim.videoUrl && !sim.endedAt && !sim.videoEnd);
   const purpose = PURPOSES.find((x) => x[0] === p.purpose)?.[1];
