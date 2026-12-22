@@ -157,8 +157,11 @@ export async function ProgressView({ s, userId, name, self }: { s: SessionInfo; 
 
         {plan && plan.steps.length > 0 && (
           <section className="panel" aria-labelledby="pts" style={{ marginTop: 20 }}>
-            <h2 id="pts" className="sech">{T("Your next 5 points", `${first}'s next 5 points`)}</h2>
-            <p className="small muted">{plan.nextBand ? `${plan.toNext} ${plan.toNext === 1 ? "point" : "points"} to ${plan.nextBand}. ` : `${T("You're", `${first} is`)} Ready. `}What each step would add, worked out from the readiness formula.</p>
+            <h2 id="pts" className="sech">{plan.nextBand ? T(`Your path to ${plan.nextBand}`, `${first}'s path to ${plan.nextBand}`) : T("Your next 5 points", `${first}'s next 5 points`)}</h2>
+            <p className="small muted">
+              {plan.nextBand ? `${plan.toNext} ${plan.toNext === 1 ? "point" : "points"} to ${plan.nextBand} (${plan.nextBand === "Ready" ? 70 : 35}). ` : `${T("You're", `${first} is`)} Ready. `}
+              Each step shows the points it adds on its own{plan.steps.length >= 2 ? `; doing the top two adds about ${plan.topTwo}` : ""}.
+            </p>
             <ul className="ptsteps">
               {plan.steps.map((x) => (
                 <li key={x.kind}><b className="ptgain">+{x.gain}</b>{self ? <Link href={planHref[x.kind]}>{x.text}</Link> : <span>{x.text}</span>}</li>

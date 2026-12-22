@@ -42,12 +42,17 @@ describe("next points", () => {
     const p = nextPoints({ lessonsDone: 10, lessonsTotal: 60, right: 0, asked: 0, simScores: [], assignedDone: 0, assignedTotal: 0, overdue: 1 });
     expect(p.steps.length).toBeGreaterThan(2);
     expect(p.steps[0].gain).toBeGreaterThanOrEqual(p.steps[1].gain);
-    expect(p.steps.find((s) => s.kind === "practice")?.gain).toBeGreaterThan(20);
     expect(p.nextBand).toBe("Building");
   });
   it("has nothing for lessons when all are done", () => {
     const p = nextPoints({ lessonsDone: 60, lessonsTotal: 60, right: 10, asked: 10, simScores: [90, 90, 90], assignedDone: 0, assignedTotal: 0, overdue: 0 });
     expect(p.steps.find((s) => s.kind === "lessons")).toBeUndefined();
     expect(p.nextBand).toBeNull();
+  });
+  it("sizes steps to close the gap to Ready", () => {
+    const p = nextPoints({ lessonsDone: 31, lessonsTotal: 60, right: 94, asked: 111, simScores: [55, 58, 60], assignedDone: 0, assignedTotal: 0, overdue: 0 });
+    expect(p.nextBand).toBe("Ready");
+    expect(p.steps[0].gain).toBeGreaterThanOrEqual(p.goal);
+    expect(p.steps.some((s) => s.kind === "practice")).toBe(true);
   });
 });
