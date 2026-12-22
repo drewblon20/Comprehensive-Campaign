@@ -4,6 +4,7 @@ import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { meetingOver, PERSONALITIES, PURPOSES, donorLabel, institutional, kindOf, speakerName, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import { isStaff } from "@/lib/permissions";
+import { PLAN, coachTips } from "@/lib/meeting-plan";
 import { endSim, inviteColleague, practiceAgain, practiceSkill, removeColleague, startVideoMeeting, videoMinutesUsed } from "@/app/sim-actions";
 import { VIDEO_CALL_MINUTES, VIDEO_ORG_MINUTES, videoEnabled, dedupeLines } from "@/lib/tavus";
 import { initials, firstName } from "@/lib/format";
@@ -171,6 +172,12 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                         const fix = learn.find((l) => l.name === c.name);
                         return (
                           <tr key={c.name}><td data-l="Area"><b>{c.name}</b><br /><span className="small muted">{c.note}</span>
+                            {fix && (() => { const t = coachTips(c.name, p); return t ? (
+                              <div className="tips">
+                                <p><b>Try saying:</b> {t.say.join(" ")}</p>
+                                <p><b>When to move on:</b> {t.move}</p>
+                              </div>
+                            ) : null; })()}
                             {fix && (
                               <div className="fixit">
                                 <span className="fixlab">Improve this:</span>
@@ -200,6 +207,10 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
                     )}
                     {team && sim.videoId && <p className="small muted">The video service&apos;s transcript doesn&apos;t say which of you spoke on the call, so the per-person measures count typed lines only.</p>}
                     <p className="small"><b>A line to try:</b> {fb.betterLine}</p>
+                    <details className="plan10">
+                      <summary>The 10-minute meeting plan this is scored against</summary>
+                      <ol>{PLAN.filter((x) => x.stage !== "The ask" || p.purpose === "ask" || p.purpose === "upgrade").map((x) => <li key={x.stage}><b>Minute {x.from}–{x.to}: {x.stage}.</b> Done when: {x.done}.</li>)}</ol>
+                    </details>
                     {mine && <form action={practiceAgain}><input type="hidden" name="id" value={sim.id} /><button className="btn sm" type="submit">Practice this donor again</button></form>}
                   </div>
                 )}

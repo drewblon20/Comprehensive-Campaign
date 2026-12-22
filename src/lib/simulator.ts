@@ -3,6 +3,7 @@
 // without one, a built-in practice donor responds from the persona and the
 // debrief uses the rubric rules below. Either way it costs nothing extra to run.
 
+import { ASK_WINDOW, DISCOVERY_TARGET, PLAN_RUBRIC, lineMinutes } from "./meeting-plan";
 export const PURPOSES = [
   ["discovery", "Discovery visit (first meeting)"],
   ["cultivation", "Cultivation: deepen the relationship"],
@@ -248,7 +249,8 @@ export function splitCouple(p: Persona, reply: string): Line[] {
 }
 
 export const COACH_SYSTEM = `You are an expert major-gift fundraising coach scoring a practice donor meeting. Score fairly against the rubric, quoting or pointing to specific moments. Plain sentences, no markdown.
-Rubric categories, each 0 to 10: Rapport and opening; Discovery questions; Listening and reflecting; Connecting to impact; Purpose achieved (the ask, the invitation or the next step the meeting was for); Handling objections; Clear next step.
+Rubric categories, each 0 to 10: Rapport and opening; Discovery questions; Listening and reflecting; Connecting to impact; Purpose achieved (the ask, the invitation or the next step the meeting was for, including whether it came at the right time); Handling objections; Clear next step.
+${PLAN_RUBRIC}
 Overall score 0 to 100 reflects the whole meeting. Give 2 to 4 strengths, 2 to 4 things to improve, and one better line: a sentence the professional could have said at a key moment.`;
 
 export const FEEDBACK_SCHEMA = {
@@ -278,7 +280,9 @@ const REFLECT = /(it sounds like|you mentioned|you said|i hear|what i'm hearing|
 const THANKS = /(thank|grateful|appreciate)/i;
 const CONCERN = /(worried|concern|not sure|hesitant|why should|why would|endowment|frustrat|disappoint|too much|can't afford|annoyed|wasteful|skeptic)/i;
 const ACK = /(understand|fair question|good point|that's fair|i hear you|makes sense|you're right|i appreciate you (saying|raising))/i;
-const NEXT = /(next step|follow up|follow-up|send you|meet again|visit|tour|introduce you|get back to you|calendar|schedule)/i;
+const PURPOSE_RE = /(the reason|i('d| would) love to (hear|learn|talk|share)|hoping to|wanted to (talk|share|hear|learn)|today i|purpose|share an idea|talk about)/i;
+const DATE_RE = /(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|next week|this week|next month|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b\d{1,2}(st|nd|rd|th)\b|\b\d{1,2}\/\d{1,2}\b|\b\d{1,2}(:\d\d)? ?(am|pm)\b|by (friday|monday|the end))/i;
+const NEXT = /(next step|come back|circle back|check in|reconnect|get together|proposal|send (you )?(a |the )?(summary|note|details|information)|follow up|follow-up|send you|meet again|visit|tour|introduce you|get back to you|calendar|schedule)/i;
 
 const RUDE = /\b(f+u+c+k+\w*|fck|fuk|sh[i1]t\w*|bullshit|damn you|screw you|go to hell|bitch\w*|asshole|a-hole|dick\b|piss off|shut up|stupid|idiot|moron|dumb\b|cheap(skate)?\b|stingy)\b/i;
 const MONEY_WORD = /(donat|gift|give|giving|contribut|money|pledge|commit|invest|support|fund|\$|\bdollars?\b|\d+\s?(k|m|mm|million|thousand)\b)/i;
@@ -625,14 +629,47 @@ export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
   const reply = concernIdx >= 0 ? lines.slice(concernIdx + 1).find((l) => l.role === "you") : undefined;
   const acknowledged = reply ? ACK.test(reply.text) : false;
   const c = (n: number) => Math.max(0, Math.min(10, Math.round(n)));
+  // Pacing against the 10-minute plan: each line's estimated minute.
+  const mins = lineMinutes(lines);
+  const minOf = (l: Line) => mins[lines.indexOf(l)] ?? 0;
+  const askL = askIdx >= 0 ? you[askIdx] : undefined;
+  const askMin = askL ? minOf(askL) : null;
+  const qsBeforeAsk = askIdx >= 0 ? you.slice(0, askIdx).filter((l) => discovery(l.text)).length : open;
+  const purposeEarly = you.slice(0, 3).some((l) => PURPOSE_RE.test(l.text));
+  const firstQMin = firstOpen ? minOf(firstOpen) : null;
+  const impactLines = you.filter((l) => IMPACT.test(l.text));
+  const impactAfterDiscovery = impactLines.some((l) => firstOpen && you.indexOf(l) > you.indexOf(firstOpen));
+  const nextSpecific = Boolean(nextLine && DATE_RE.test(nextLine.text));
+  const nextLate = Boolean(nextLine && minOf(nextLine) >= 6);
+  const mm = (m: number) => `about minute ${Math.max(1, Math.round(m))}`;
+  const tooEarly = askMin !== null && (askMin < ASK_WINDOW.from || qsBeforeAsk < DISCOVERY_TARGET);
+  const tooLate = askMin !== null && askMin > ASK_WINDOW.to;
   const cats = [
-    { name: "Rapport and opening", score: c((thanks ? 5 : 2) + (opener && !ASK_RE.test(opener.text) ? 4 : 0) + (you.length > 3 ? 1 : 0)), note: `You opened with ${q(opener.text)}. ${thanks ? "Opening with appreciation sets the tone." : "Open by thanking them for their time or past support."}` },
-    { name: "Discovery questions", score: c(open * 2.5), note: firstOpen ? `${open} open-ended ${open === 1 ? "question" : "questions"}, starting with ${q(firstOpen.text)}. Aim for five or more before any ask.` : "No open-ended questions. Try \"What first drew you to us?\" or \"Tell me about…\"" },
-    { name: "Listening and reflecting", score: c(reflect * 3 + (ratio < 0.5 ? 4 : ratio < 0.65 ? 2 : 0)), note: `You spoke ${Math.round(ratio * 100)}% of the words; aim for under 50%. You reflected back what you heard ${reflect === 1 ? "once" : `${reflect} times`}.${longN > 60 ? ` Your longest turn ran ${longN} words, starting ${q(longest.text)}: stop sooner and ask.` : ""}` },
-    { name: "Connecting to impact", score: c(impact * 2.5), note: impact ? "You tied the conversation to outcomes." : "Connect their interests to specific outcomes and people." },
-    { name: "Purpose achieved", score: wantsAsk ? c(askIdx < 0 ? 0 : (AMOUNT.test(askLine) ? 6 : 3) + (askIdx >= 2 ? 3 : 0) + (p.designation && IMPACT.test(askLine) ? 1 : 0)) : c((open >= 3 ? 5 : open * 1.5) + (next ? 5 : 0)), note: wantsAsk ? (askIdx < 0 ? "The meeting was for an ask, and no ask was made." : AMOUNT.test(askLine) ? `You made a specific ask: ${q(askLine)}` : `Your ask, ${q(askLine)}, needs a specific amount and purpose.`) : "For this purpose, success is learning their motivations and securing the next step." },
-    { name: "Handling objections", score: c(concernIdx < 0 ? (you.some((l) => ACK.test(l.text)) ? 8 : 5) : acknowledged ? 8 : 3), note: concernIdx < 0 ? "No concern came up; a deeper conversation usually surfaces one." : acknowledged ? `When ${p.name.split(" ")[0]} raised ${q(lines[concernIdx].text)}, you acknowledged it first.` : `When ${p.name.split(" ")[0]} said ${q(lines[concernIdx].text)}, acknowledge it (\"That's fair…\") before you answer.` },
-    { name: "Clear next step", score: next ? 9 : 2, note: nextLine ? `You set up a next step: ${q(nextLine.text)}` : "Close with a specific next step and a date." },
+    { name: "Rapport and opening",
+      score: c((thanks ? 4 : 1) + (opener && !ASK_RE.test(opener.text) ? 3 : 0) + (purposeEarly ? 2 : 0) + (firstQMin !== null && firstQMin <= 2.5 ? 1 : 0)),
+      note: `You opened with ${q(opener.text)}. ${thanks ? "Opening with appreciation sets the tone." : "Open by thanking them for their time or past support."}${purposeEarly ? "" : " Say the purpose of the visit in one sentence in the first minute."}${firstQMin !== null && firstQMin > 2.5 ? ` Your first real question came at ${mm(firstQMin)}; in 10 minutes, start asking by minute 2.` : ""}` },
+    { name: "Discovery questions",
+      score: c((Math.min(open, DISCOVERY_TARGET) / DISCOVERY_TARGET) * 9 + (open > DISCOVERY_TARGET ? 1 : 0)),
+      note: firstOpen ? `${open} open-ended ${open === 1 ? "question" : "questions"}, starting with ${q(firstOpen.text)}. In a 10-minute meeting, aim for ${DISCOVERY_TARGET} good ones before any ask.` : `No open-ended questions. Try "What first drew you to us?" or "Tell me about…" and aim for ${DISCOVERY_TARGET}.` },
+    { name: "Listening and reflecting",
+      score: c((reflect >= 1 ? 5 : 0) + (reflect >= 2 ? 1 : 0) + (ratio < 0.5 ? 4 : ratio < 0.65 ? 2 : 0)),
+      note: `You spoke ${Math.round(ratio * 100)}% of the words; aim for under 50%. You reflected back what you heard ${reflect === 1 ? "once" : `${reflect} times`}${reflect ? "" : "; one confirmed summary is enough in 10 minutes"}.${longN > 60 ? ` Your longest turn ran ${longN} words, starting ${q(longest.text)}: stop sooner and ask.` : ""}` },
+    { name: "Connecting to impact",
+      score: c((impact ? 6 : 0) + (impactAfterDiscovery ? 2 : 0) + (impact >= 2 ? 2 : 0)),
+      note: impact ? `You tied the conversation to outcomes${impactAfterDiscovery ? ", after learning what they care about" : ". Do it after discovery, so it fits what they told you"}.` : "Connect what they told you to a specific outcome or person, around minutes 5 to 7." },
+    { name: "Purpose achieved",
+      score: wantsAsk
+        ? c(askIdx < 0 ? 0 : (AMOUNT.test(askLine) ? 5 : 2) + (qsBeforeAsk >= DISCOVERY_TARGET ? 2 : qsBeforeAsk >= 1 ? 1 : 0) + (!tooEarly && !tooLate ? 2 : 0) + (p.designation && IMPACT.test(askLine) ? 1 : 0))
+        : c((open >= DISCOVERY_TARGET ? 5 : open * 1.5) + (next ? 5 : 0)),
+      note: wantsAsk
+        ? askIdx < 0
+          ? `The meeting was for an ask, and no ask was made. In 10 minutes, ask between minutes ${ASK_WINDOW.from} and 8.`
+          : `${AMOUNT.test(askLine) ? `You made a specific ask at ${mm(askMin!)}: ${q(askLine)}` : `Your ask at ${mm(askMin!)}, ${q(askLine)}, needs an amount and a purpose.`}${tooEarly ? ` It came too early: after ${qsBeforeAsk} discovery ${qsBeforeAsk === 1 ? "question" : "questions"}. Earn it with ${DISCOVERY_TARGET} questions and a confirmed interest first, around minutes ${ASK_WINDOW.from} to 8.` : tooLate ? " It came late, leaving little time for their answer and a next step. Aim for minutes 5 to 8." : " Good timing."}`
+        : open >= DISCOVERY_TARGET && next ? "You learned what matters to them and secured a next step." : `Learn what matters to them (${DISCOVERY_TARGET} questions) and use minutes 7 to 10 for an invitation or next step.` },
+    { name: "Handling objections", score: c(concernIdx < 0 ? (you.some((l) => ACK.test(l.text)) ? 8 : 5) : acknowledged ? 8 : 3), note: concernIdx < 0 ? "No concern came up; a deeper conversation usually surfaces one." : acknowledged ? `When ${p.name.split(" ")[0]} raised ${q(lines[concernIdx].text)}, you acknowledged it first.` : `When ${p.name.split(" ")[0]} said ${q(lines[concernIdx].text)}, acknowledge it before answering ("That's a fair question").` },
+    { name: "Clear next step",
+      score: next ? c(6 + (nextSpecific ? 2 : 0) + (nextLate ? 2 : 0)) : 2,
+      note: nextLine ? `You set up a next step: ${q(nextLine.text)}.${nextSpecific ? "" : " Make it specific: a day or date."}` : "Close in the last minute with one dated next step, said back to them." },
   ];
   const extra = kindCategory(p, lines);
   if (extra) cats.push(extra);
@@ -641,7 +678,7 @@ export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
   const rude = you.some((l) => isRude(l.text));
   const premature = you.filter((l, i) => isAsk(l.text) && you.slice(0, i).filter((x) => isOpen(x.text)).length < 2).length;
   if (rude) for (const x of cats) x.score = Math.min(x.score, 1);
-  if (premature) { const r = cats[0]; r.score = Math.max(0, r.score - 3); r.note = `You asked for money ${premature === 1 ? "once" : `${premature} times`} before learning anything about the donor. Earn the ask with questions first.`; }
+  if (premature > 1) { const r = cats.find((x) => x.name === "Purpose achieved")!; r.score = Math.max(0, r.score - 2); r.note += ` You asked ${premature} times before learning anything about them.`; }
   // A meeting of a few lines can't show much: the score grows with the conversation, reaching full weight at eight exchanges.
   const weight = Math.min(1, you.length / 8);
   const score = rude ? 3 : Math.round((cats.reduce((n, x) => n + x.score, 0) / (cats.length * 10)) * 100 * weight);

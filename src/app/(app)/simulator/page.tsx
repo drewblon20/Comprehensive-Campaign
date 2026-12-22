@@ -1,3 +1,4 @@
+import { DISCOVERY_TARGET, PLAN } from "@/lib/meeting-plan";
 import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -48,6 +49,12 @@ export default async function Simulator() {
             <p className="muted">Practise with an individual donor, a couple, a corporate partner or a foundation. Build any donor (their age, where they live, what they&apos;ve given, every past interaction, what this conversation is for) and practise the meeting. Type or speak; the donor answers, and you get a scored debrief at the end. Your conversations are private to you; managers see scores and skill areas. {ai ? "An AI plays the donor and coaches you." : "The built-in practice donor plays the part; an AI donor turns on when your administrator adds a key."}</p>
           </div>
         </div>
+
+        <details className="panel plan10" style={{ marginBottom: 24 }}>
+          <summary>How to pace a 10-minute meeting (this is how it&apos;s scored)</summary>
+          <ol>{PLAN.map((x) => <li key={x.stage}><b>Minute {x.from}–{x.to}: {x.stage}.</b> Done when: {x.done}.</li>)}</ol>
+          <p className="small muted">Ready to ask when they&apos;ve told you what they care about, you&apos;ve said it back and they agreed, and they&apos;ve leaned in or asked how it works. Not yet if you&apos;ve asked fewer than {DISCOVERY_TARGET} questions or a concern is still open.</p>
+        </details>
 
         {invites.length > 0 && (
           <section className="panel" aria-labelledby="inv" style={{ marginBottom: 24, borderLeft: "4px solid var(--gold)" }}>
