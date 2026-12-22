@@ -463,6 +463,8 @@ model VideoTraining {
   /// Closed captions and chapter markers (WebVTT files served by the app)
   captions    String       @default("")
   chapters    String       @default("")
+  /// Cover picture (YouTube-style thumbnail), shown on cards and before playback
+  cover       String       @default("")
   createdAt   DateTime     @default(now())
   org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
   views       VideoView[]

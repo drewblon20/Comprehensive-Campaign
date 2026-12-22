@@ -43,7 +43,7 @@ export default async function Video({ params }: { params: Promise<{ id: string }
           {embed ? (
             <iframe src={embed} title={v.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen loading="lazy" />
           ) : isUploadedVideo(v.url) ? (
-            <video src={v.url} controls preload="metadata">
+            <video src={v.url} controls preload="metadata" poster={v.cover && isUploadedVideo(v.cover) ? v.cover : undefined}>
               {v.captions && <track kind="captions" src={v.captions} srcLang="en" label="English" default />}
               {v.chapters && <track kind="chapters" src={v.chapters} srcLang="en" label="Chapters" />}
             </video>

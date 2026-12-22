@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { videoThumb } from "@/lib/video";
+import { isUploadedVideo, videoThumb } from "@/lib/video";
 import { deleteVideo, toggleVideo } from "@/app/video-actions";
 
-export type VideoRow = { id: string; title: string; description: string; url: string; category: string; minutes: number; presenter: string; published: boolean; watched?: boolean };
+export type VideoRow = { id: string; title: string; description: string; url: string; category: string; minutes: number; presenter: string; published: boolean; cover?: string; watched?: boolean };
 
 /** A grid of training videos. With `manage`, each card gets hide/show and delete. */
 export function VideoList({ videos, manage = false }: { videos: VideoRow[]; manage?: boolean }) {
   return (
     <div className="vgrid">
       {videos.map((v) => {
-        const thumb = videoThumb(v.url);
+        const thumb = (v.cover && isUploadedVideo(v.cover) ? v.cover : "") || videoThumb(v.url);
         return (
           <article key={v.id} className={"vcard" + (v.published ? "" : " hidden-v")}>
             <Link href={`/learn/videos/${v.id}`} className="vthumb" aria-label={`Watch ${v.title}`}>

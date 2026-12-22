@@ -1,0 +1,1 @@
+ALTER TABLE "VideoTraining" ADD COLUMN "cover" TEXT NOT NULL DEFAULT '';
