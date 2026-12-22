@@ -41,6 +41,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       label: "Learn",
       tabs: tabs(
         on("ACADEMY") && { href: "/learn", label: "CC Academy" },
+        on("ACADEMY") && { href: "/learn/paths", label: "30-day paths" },
+        { href: "/learn/search", label: "Search" },
         on("ACADEMY") && { href: "/learn/scenarios", label: "Scenarios" },
         on("SIMULATOR") && { href: "/simulator", label: "Donor simulator" },
         on("SIMULATOR") && on("SIMULATOR_VIDEO") && { href: "/strategist", label: "Strategist" },

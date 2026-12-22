@@ -5,6 +5,7 @@ import { formatDate } from "@/lib/dates";
 import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
 import { moduleOn } from "@/lib/content-server";
 import { teamReadiness } from "@/lib/readiness-data";
+import { nextPoints } from "@/lib/readiness";
 import { personPractice, skillAverages, SKILL_MODULE, type SimRow } from "@/lib/practice-insights";
 import { LocalTime } from "@/components/LocalTime";
 import { visibleEvents } from "@/lib/live-access";
@@ -106,6 +107,8 @@ export async function ProgressView({ s, userId, name, self }: { s: SessionInfo; 
   const earned = badges.filter((b) => b.done);
   const nextBadge = badges.find((b) => !b.done);
   const strongest = skills.length ? skills[skills.length - 1] : null;
+  const plan = row ? nextPoints(row.act, on("SIMULATOR")) : null;
+  const planHref = { overdue: "/learn", assigned: "/learn", lessons: nextLesson ? `/learn/${nextLesson.id}` : "/learn", practice: "/simulator", checks: "/learn" } as const;
 
   return (
     <>
@@ -144,8 +147,25 @@ export async function ProgressView({ s, userId, name, self }: { s: SessionInfo; 
               <li><span>Practice</span><div className="meter" aria-hidden="true"><span style={{ width: `${r?.practice ?? 0}%` }} /></div><b>{r?.practice ?? "–"}</b><span className="small muted">35% · the last three practice meeting scores{r?.growth !== null && r?.growth !== undefined ? ` (${r.growth >= 0 ? "up" : "down"} ${Math.abs(r.growth)} since starting)` : ""}</span></li>
             </ul>
             {row && row.overdue > 0 && <p className="small">Overdue assignments take 5 points each off the score until they're finished.</p>}
+            <details className="small" style={{ marginTop: 10 }}>
+              <summary>How the score goes up and down</summary>
+              <p>It goes <b>up</b> with every core lesson finished, every knowledge-check question answered right (the best try counts) and better practice meetings. It goes <b>down</b> when an assignment passes its due date (5 points each until finished), when a weaker practice meeting replaces a stronger one among the last three, or when new lessons are assigned. Anything not started counts as zero.</p>
+              <p>Getting started is under 35, Building is 35 to 69 and Ready is 70 and up. A suggested guide: discovery visits with a manager's backup from about 50; asking for major gifts alone at 70 or more, with the last three practice meetings averaging 70 or more.</p>
+            </details>
           </section>
         </div>
+
+        {plan && plan.steps.length > 0 && (
+          <section className="panel" aria-labelledby="pts" style={{ marginTop: 20 }}>
+            <h2 id="pts" className="sech">{T("Your next 5 points", `${first}'s next 5 points`)}</h2>
+            <p className="small muted">{plan.nextBand ? `${plan.toNext} ${plan.toNext === 1 ? "point" : "points"} to ${plan.nextBand}. ` : `${T("You're", `${first} is`)} Ready. `}What each step would add, worked out from the readiness formula.</p>
+            <ul className="ptsteps">
+              {plan.steps.map((x) => (
+                <li key={x.kind}><b className="ptgain">+{x.gain}</b>{self ? <Link href={planHref[x.kind]}>{x.text}</Link> : <span>{x.text}</span>}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="split2" style={{ marginTop: 20 }}>
           <section className="panel" aria-labelledby="act">

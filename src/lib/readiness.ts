@@ -56,3 +56,32 @@ export function teamTrend(sessions: { score: number; at: Date }[], now: Date) {
     avgPrior: before.length ? Math.round(avg(before)) : null,
   };
 }
+
+export type PointStep = { kind: "overdue" | "lessons" | "assigned" | "practice" | "checks"; text: string; gain: number };
+
+/**
+ * The few concrete things that would raise this person's readiness most, each with the
+ * points it adds, worked out from the same formula as the score.
+ */
+export function nextPoints(a: PersonActivity, practiceOn = true): { steps: PointStep[]; toNext: number | null; nextBand: string | null } {
+  const base = readiness(a).score;
+  const gainOf = (b: Partial<PersonActivity>) => readiness({ ...a, ...b }).score - base;
+  const steps: PointStep[] = [];
+  if (a.overdue) steps.push({ kind: "overdue", text: `Finish ${a.overdue === 1 ? "the overdue assignment" : `the ${a.overdue} overdue assignments`}`, gain: gainOf({ overdue: 0, assignedDone: a.assignedTotal }) });
+  const total = Math.min(60, a.lessonsTotal || 60);
+  if (a.lessonsDone < total) {
+    const n = Math.min(5, total - a.lessonsDone);
+    steps.push({ kind: "lessons", text: `Finish ${n} more core ${n === 1 ? "lesson" : "lessons"}`, gain: gainOf({ lessonsDone: a.lessonsDone + n }) });
+  }
+  if (!a.overdue && a.assignedTotal > a.assignedDone) steps.push({ kind: "assigned", text: "Finish the assigned lessons", gain: gainOf({ assignedDone: a.assignedTotal }) });
+  if (practiceOn) {
+    const recent = a.simScores.slice(-3);
+    const target = Math.max(75, Math.min(90, (recent.length ? Math.max(...recent) : 70) + 5));
+    const g = gainOf({ simScores: [...a.simScores, target] });
+    if (g > 0) steps.push({ kind: "practice", text: recent.length ? `Score ${target} in the next practice meeting` : "Have a first practice meeting (a score of 75)", gain: g });
+  }
+  if (!a.asked) steps.push({ kind: "checks", text: "Take the knowledge checks at the end of lessons (at 80% right)", gain: gainOf({ right: 8, asked: 10 }) });
+  else if (a.right / a.asked < 0.8) steps.push({ kind: "checks", text: "Retake missed knowledge checks (the best try counts)", gain: gainOf({ right: Math.ceil(a.asked * 0.85) }) });
+  const nextBand = base < 35 ? "Building" : base < 70 ? "Ready" : null;
+  return { steps: steps.filter((x) => x.gain > 0).sort((x, y) => y.gain - x.gain).slice(0, 4), toNext: nextBand ? (nextBand === "Building" ? 35 : 70) - base : null, nextBand };
+}

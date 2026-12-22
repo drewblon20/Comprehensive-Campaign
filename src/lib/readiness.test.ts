@@ -35,3 +35,19 @@ describe("teamTrend", () => {
     expect(t).toEqual({ sessions30: 2, avg30: 75, avgPrior: 50 });
   });
 });
+
+import { nextPoints } from "./readiness";
+describe("next points", () => {
+  it("lists the steps with what each adds, biggest first", () => {
+    const p = nextPoints({ lessonsDone: 10, lessonsTotal: 60, right: 0, asked: 0, simScores: [], assignedDone: 0, assignedTotal: 0, overdue: 1 });
+    expect(p.steps.length).toBeGreaterThan(2);
+    expect(p.steps[0].gain).toBeGreaterThanOrEqual(p.steps[1].gain);
+    expect(p.steps.find((s) => s.kind === "practice")?.gain).toBeGreaterThan(20);
+    expect(p.nextBand).toBe("Building");
+  });
+  it("has nothing for lessons when all are done", () => {
+    const p = nextPoints({ lessonsDone: 60, lessonsTotal: 60, right: 10, asked: 10, simScores: [90, 90, 90], assignedDone: 0, assignedTotal: 0, overdue: 0 });
+    expect(p.steps.find((s) => s.kind === "lessons")).toBeUndefined();
+    expect(p.nextBand).toBeNull();
+  });
+});

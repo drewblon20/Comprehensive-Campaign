@@ -58,8 +58,9 @@ export async function teamReadiness(orgId: string, content?: readonly string[]) 
     const target = isLight(m.audience) ? trackLessons(m.audience) : academyLessons;
     const lessonsDone = [...done].filter((l) => target.has(l)).length;
     const q = quiz.get(m.userId) ?? { right: 0, asked: 0 };
-    const r = readiness({ lessonsDone, lessonsTotal: target.size, right: q.right, asked: q.asked, simScores: simBy.get(m.userId) ?? [], assignedDone, assignedTotal, overdue });
-    return { m, r, lessonsDone, assignedDone, assignedTotal, overdue, sessions: (simBy.get(m.userId) ?? []).length };
+    const act = { lessonsDone, lessonsTotal: target.size, right: q.right, asked: q.asked, simScores: simBy.get(m.userId) ?? [], assignedDone, assignedTotal, overdue };
+    const r = readiness(act);
+    return { m, r, act, lessonsDone, assignedDone, assignedTotal, overdue, sessions: (simBy.get(m.userId) ?? []).length };
   });
   rows.sort((a, b) => b.r.score - a.r.score);
   return { today, members, modules, assignments, sims, rows, progressOf };

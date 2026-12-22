@@ -10,6 +10,7 @@ import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
 import { canManageTeam, canSeeTeamActivity, seesAllProspects, isStaff } from "@/lib/permissions";
 import { readiness } from "@/lib/readiness";
 import { weekMoves, type Move } from "@/lib/moves";
+import { dismissNudge } from "@/app/readiness-actions";
 import { currentQuestionDay, dayKey, questionShownOn } from "@/lib/community";
 import { ensurePrompts } from "@/lib/wire";
 import { pausedFeatures } from "@/lib/settings";
@@ -103,6 +104,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       if (n < people.length * ls.length) teamOverdue++;
     }
   }
+  const nudges = await db.nudge.findMany({ where: { toUserId: s.user.id, orgId: s.org.id, seenAt: null }, orderBy: { createdAt: "desc" }, take: 2, include: { from: { select: { name: true } } } });
   const moves = weekMoves({
     today,
     overdue,
@@ -170,6 +172,19 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         </div>
       </section>
       <main className="band">
+        {nudges.length > 0 && (
+          <div className="wrap">
+            {nudges.map((n) => (
+              <section key={n.id} className="panel nudge" aria-label={`Reminder from ${n.from.name}`}>
+                <p><b>{n.from.name.split(" ")[0]} sent you a reminder:</b> {n.text}</p>
+                <div className="nudgeact">
+                  <Link href={n.href} className="btn sm">Do it now</Link>
+                  <form action={dismissNudge}><input type="hidden" name="id" value={n.id} /><button type="submit" className="btn sm ghost">Got it</button></form>
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
         {stepsLeft > 0 && (
           <div className="wrap">
             <section className="panel starthere" aria-labelledby="sh">

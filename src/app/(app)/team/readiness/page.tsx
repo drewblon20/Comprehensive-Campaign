@@ -8,7 +8,7 @@ import { canManageTeam, canSeeTeamActivity } from "@/lib/permissions";
 import { teamTrend } from "@/lib/readiness";
 import { tierName } from "@/lib/hierarchy";
 import { ROLE_LABEL } from "@/lib/format";
-import { assignLearning, removeAssignment } from "../../../readiness-actions";
+import { assignLearning, removeAssignment, sendNudge } from "../../../readiness-actions";
 import { ActionForm } from "@/components/ActionForm";
 import { db } from "@/lib/db";
 import { personPractice, skillAverages, SKILL_MODULE, type SimRow } from "@/lib/practice-insights";
@@ -25,6 +25,7 @@ export default async function Readiness({ searchParams }: { searchParams: Promis
   const now = new Date();
   const { who } = await searchParams;
   const all = await teamReadiness(s.org.id, s.org.content);
+  const nudged = new Map((await db.nudge.findMany({ where: { orgId: s.org.id, seenAt: null, createdAt: { gte: new Date(Date.now() - 3 * 86_400_000) } }, select: { toUserId: true, createdAt: true } })).map((n) => [n.toUserId, n.createdAt]));
   const present = AUDIENCES.filter((a) => all.members.some((m) => m.audience === a.key));
   const filterBy = isAudience(who) && present.some((a) => a.key === who) ? who : null;
   const keep = <T extends { audience: string }>(m: T) => !filterBy || m.audience === filterBy;
@@ -87,7 +88,7 @@ export default async function Readiness({ searchParams }: { searchParams: Promis
           <h2 id="ppl" className="sech">People</h2>
           <div className="tablewrap">
             <table className="readiness">
-              <thead><tr><th>Person</th><th>Readiness</th><th className="num">Academy lessons</th><th className="num">Knowledge checks</th><th className="num">Practice score</th><th className="num">Assigned</th><th>Last active</th></tr></thead>
+              <thead><tr><th>Person</th><th>Readiness</th><th className="num">Academy lessons</th><th className="num">Knowledge checks</th><th className="num">Practice score</th><th className="num">Assigned</th><th>Last active</th><th><span className="sr-only">Remind</span></th></tr></thead>
               <tbody>
                 {rows.map(({ m, r, lessonsDone, assignedDone, assignedTotal, overdue, sessions }) => (
                   <tr key={m.id}>
@@ -98,6 +99,9 @@ export default async function Readiness({ searchParams }: { searchParams: Promis
                     <td data-l="Practice score" className="num">{r.practice === null ? "–" : r.practice}{r.growth !== null && <span className={r.growth >= 0 ? "up" : "down"}> {r.growth >= 0 ? "▲" : "▼"}{Math.abs(r.growth)}</span>}<div className="small muted">{sessions} {sessions === 1 ? "meeting" : "meetings"}</div></td>
                     <td data-l="Assigned" className="num">{assignedTotal ? `${assignedDone} of ${assignedTotal}` : "–"}{overdue > 0 && <div className="small late">{overdue} overdue</div>}</td>
                     <td data-l="Last active" className="small muted">{m.user.lastSeenAt ? formatDate(m.user.lastSeenAt) : "Not yet"}</td>
+                    <td data-l="Remind">{m.userId === s.user.id ? null : nudged.has(m.userId) ? <span className="small muted">Reminded {formatDate(nudged.get(m.userId)!)}</span> : (
+                      <form action={sendNudge}><input type="hidden" name="userId" value={m.userId} /><button type="submit" className="btn sm ghost" title={overdue ? "Remind them to finish their overdue work" : "Send a reminder to their Your week"}>{overdue ? "Remind: overdue" : "Nudge"}</button></form>
+                    )}</td>
                   </tr>
                 ))}
               </tbody>

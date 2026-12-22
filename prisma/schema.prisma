@@ -100,6 +100,7 @@ enum Access {
 }
 
 model Organization {
+  nudges             Nudge[]
   id                 String              @id @default(cuid())
   name               String
   /// Address of the public campaign page: /c/<slug>
@@ -164,6 +165,8 @@ model Organization {
 
 model User {
   id              String              @id @default(cuid())
+  nudgesIn        Nudge[]             @relation("NudgeTo")
+  nudgesOut       Nudge[]             @relation("NudgeFrom")
   email           String              @unique
   name            String
   passwordHash    String
@@ -1193,4 +1196,21 @@ model SimReview {
   reviewer   User       @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
 
   @@unique([simId, reviewerId])
+}
+
+/// A manager's reminder to a teammate, shown at the top of their Your week until dismissed.
+model Nudge {
+  id         String       @id @default(cuid())
+  orgId      String
+  toUserId   String
+  fromUserId String
+  text       String
+  href       String       @default("/progress")
+  createdAt  DateTime     @default(now())
+  seenAt     DateTime?
+  org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  to         User         @relation("NudgeTo", fields: [toUserId], references: [id], onDelete: Cascade)
+  from       User         @relation("NudgeFrom", fields: [fromUserId], references: [id], onDelete: Cascade)
+
+  @@index([toUserId, seenAt])
 }
