@@ -17,7 +17,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
     "@daily-co/daily-js": "^0.95.0",
-    "@prisma/client": "^6.19.3",
+    "@prisma/client": "^7.10.1",
     "@vercel/blob": "^3.0.1",
     "aws4fetch": "^1.0.20",
     "bcryptjs": "^3.0.3",
