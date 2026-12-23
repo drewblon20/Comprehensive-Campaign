@@ -1,4 +1,4 @@
-import { getSession } from "@/lib/auth";
+import { getApiSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { todayUTC } from "@/lib/dates";
 import { sectionOf } from "@/lib/usage";
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 /** Heartbeat from the browser: counts one active minute, at most once every 50 seconds per person. */
 export async function POST(req: Request) {
-  const s = await getSession();
+  const s = await getApiSession();
   if (!s) return new Response(null, { status: 401 });
   let path = "";
   try {

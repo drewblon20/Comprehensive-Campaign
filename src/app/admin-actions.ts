@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { ccAudit } from "@/lib/audit";
 import { db } from "@/lib/db";
 import { newToken, requireSuperAdmin, sha256 } from "@/lib/auth";
 import { tierLevel } from "@/lib/hierarchy";
@@ -17,11 +18,12 @@ const id = (fd: FormData, k = "id") => String(fd.get(k) ?? "");
 const refresh = () => revalidatePath("/", "layout");
 
 export async function setFeatures(_: FormState, fd: FormData): Promise<FormState> {
-  await requireSuperAdmin();
+  const sa = await requireSuperAdmin();
   const features = FEATURE_KEYS.filter((f) => fd.get("f_" + f) === "on");
   const plan = z.enum(["STARTER", "PRO", "CAMPAIGN"]).safeParse(fd.get("plan"));
   const org = await db.organization.findUnique({ where: { id: id(fd) } });
   if (!org) return { error: "Organization not found." };
+  await ccAudit(sa.user.id, org.id, "cc.features", features.join(", "));
   await db.organization.update({
     where: { id: org.id },
     data: {
@@ -37,25 +39,27 @@ export async function setFeatures(_: FormState, fd: FormData): Promise<FormState
 
 /** Switches learning content on or off for one organization. Only differences from the defaults are stored. */
 export async function setContent(_: FormState, fd: FormData): Promise<FormState> {
-  await requireSuperAdmin();
+  const sa = await requireSuperAdmin();
   const org = await db.organization.findUnique({ where: { id: id(fd) }, select: { id: true, isPlatform: true } });
   if (!org) return { error: "Organization not found." };
   if (org.isPlatform) return { error: "The CC organization always sees all content." };
   const want = new Set(CATALOG.filter((c) => fd.get("c_" + c.key) === "on").map((c) => c.key));
   await db.organization.update({ where: { id: org.id }, data: contentDiff(want, CATALOG) });
+  await ccAudit(sa.user.id, id(fd), "cc.content");
   refresh();
   return { ok: `Saved: ${want.size} of ${CATALOG.length} items on. Changes apply on their next page view.` };
 }
 
 /** Applies a package in one click. Extras such as an approved podcast or video donor are kept. */
 export async function setPackage(fd: FormData): Promise<void> {
-  await requireSuperAdmin();
+  const sa = await requireSuperAdmin();
   const key = String(fd.get("pkg")) as PackageKey;
   if (!(key in PACKAGES)) return;
   const org = await db.organization.findUnique({ where: { id: id(fd) } });
   if (!org) return;
   const keep = org.features.filter((f) => f === "PODCAST" || f === "SIMULATOR_VIDEO");
   await db.organization.update({ where: { id: org.id }, data: { features: Array.from(new Set([...PACKAGES[key].features, ...keep])) } });
+  await ccAudit(sa.user.id, id(fd), "cc.package");
   refresh();
 }
 
@@ -69,11 +73,12 @@ export async function setPaused(_: FormState, fd: FormData): Promise<FormState> 
 }
 
 export async function setSuspended(fd: FormData) {
-  await requireSuperAdmin();
+  const sa = await requireSuperAdmin();
   const suspend = fd.get("suspend") === "1";
   const org = await db.organization.findUnique({ where: { id: id(fd) } });
   if (!org || org.isPlatform) return;
   await db.organization.update({ where: { id: org.id }, data: { suspendedAt: suspend ? new Date() : null } });
+  await ccAudit(sa.user.id, org.id, "cc.suspend", suspend ? "Suspended" : "Restored");
   refresh();
 }
 
@@ -94,6 +99,8 @@ export async function setSuperAdmin(fd: FormData) {
   const userId = id(fd);
   if (userId === s.user.id) return; // can't remove yourself
   await db.user.update({ where: { id: userId }, data: { isSuperAdmin: fd.get("on") === "1" } });
+  const target = await db.user.findUnique({ where: { id: userId }, include: { memberships: { take: 1, select: { orgId: true } } } });
+  await ccAudit(s.user.id, target?.memberships[0]?.orgId ?? null, "cc.superadmin", `${target?.name ?? userId}: ${fd.get("on") === "1" ? "given" : "removed"}`);
   refresh();
 }
 
@@ -165,7 +172,7 @@ const ROLE = z.enum(["OWNER", "ADMIN", "STAFF", "BOARD", "VOLUNTEER"]);
 
 /** Adds a professional to an organization: directly if they already have an account, otherwise by invite link. */
 export async function adminAddPerson(_: FormState, fd: FormData): Promise<FormState> {
-  await requireSuperAdmin();
+  const sa = await requireSuperAdmin();
   const r = z
     .object({
       orgId: z.string().min(1),
@@ -180,6 +187,7 @@ export async function adminAddPerson(_: FormState, fd: FormData): Promise<FormSt
   const d = r.data;
   const org = await db.organization.findUnique({ where: { id: d.orgId } });
   if (!org) return { error: "Organization not found." };
+  await ccAudit(sa.user.id, org.id, "cc.person.add", `${d.email} as ${d.role}`);
   const staff = d.role !== "BOARD" && d.role !== "VOLUNTEER";
   const tier = staff ? d.tier : 1;
   const user = await db.user.findUnique({ where: { email: d.email } });
@@ -201,7 +209,7 @@ export async function adminAddPerson(_: FormState, fd: FormData): Promise<FormSt
 
 /** Changes someone's role, tier or team on any organization. */
 export async function adminUpdatePerson(_: FormState, fd: FormData): Promise<FormState> {
-  await requireSuperAdmin();
+  const sa = await requireSuperAdmin();
   const r = z.object({ id: z.string().min(1), role: ROLE, tier: TIER, team: z.string().trim().max(80) }).safeParse(Object.fromEntries(fd));
   if (!r.success) return { error: r.error.issues[0]?.message ?? "Check the form." };
   const m = await db.membership.findUnique({ where: { id: r.data.id } });
@@ -212,12 +220,13 @@ export async function adminUpdatePerson(_: FormState, fd: FormData): Promise<For
   }
   const staff = r.data.role !== "BOARD" && r.data.role !== "VOLUNTEER";
   await db.membership.update({ where: { id: m.id }, data: { role: r.data.role, tier: r.data.tier, level: staff ? tierLevel(r.data.tier) : "ASSOCIATE", team: r.data.team } });
+  await ccAudit(sa.user.id, m.orgId, "cc.person.update", `${m.role} to ${r.data.role}, tier ${r.data.tier}`);
   revalidatePath(`/admin/orgs/${m.orgId}`);
   return { ok: "Saved." };
 }
 
 export async function adminRemovePerson(fd: FormData) {
-  await requireSuperAdmin();
+  const sa = await requireSuperAdmin();
   const m = await db.membership.findUnique({ where: { id: id(fd) } });
   if (!m) return;
   if (m.role === "OWNER" && (await db.membership.count({ where: { orgId: m.orgId, role: "OWNER" } })) < 2) return;
@@ -225,6 +234,8 @@ export async function adminRemovePerson(fd: FormData) {
     db.session.deleteMany({ where: { userId: m.userId, orgId: m.orgId } }),
     db.membership.delete({ where: { id: m.id } }),
   ]);
+  const gone = await db.user.findUnique({ where: { id: m.userId }, select: { name: true } });
+  await ccAudit(sa.user.id, m.orgId, "cc.person.remove", gone?.name ?? "");
   revalidatePath(`/admin/orgs/${m.orgId}`);
 }
 
@@ -238,7 +249,7 @@ export async function adminRevokeInvite(fd: FormData) {
 
 /** Permanently deletes an organization and everything in it. The name must be typed to confirm. */
 export async function deleteOrg(_: FormState, fd: FormData): Promise<FormState> {
-  await requireSuperAdmin();
+  const sa = await requireSuperAdmin();
   const org = await db.organization.findUnique({ where: { id: id(fd) } });
   if (!org) return { error: "Organization not found." };
   if (org.isPlatform) return { error: "The Comprehensive Campaign's own organization can't be deleted." };
@@ -247,15 +258,17 @@ export async function deleteOrg(_: FormState, fd: FormData): Promise<FormState> 
   const members = await db.membership.findMany({ where: { orgId: org.id }, select: { userId: true, user: { select: { isSuperAdmin: true, _count: { select: { memberships: true } } } } } });
   const orphans = members.filter((m) => m.user._count.memberships === 1 && !m.user.isSuperAdmin).map((m) => m.userId);
   await db.$transaction([db.organization.delete({ where: { id: org.id } }), db.user.deleteMany({ where: { id: { in: orphans } } })]);
+  await ccAudit(sa.user.id, null, "cc.org.delete", `${org.name} (${orphans.length} accounts removed)`);
   refresh();
   redirect("/admin/orgs?deleted=1");
 }
 
 /** Connects an account to its university's login: the WorkOS organization id and the email domains it covers. */
 export async function setSso(_: FormState, fd: FormData): Promise<FormState> {
-  await requireSuperAdmin();
+  const sa = await requireSuperAdmin();
   const org = await db.organization.findUnique({ where: { id: id(fd) }, select: { id: true } });
   if (!org) return { error: "Organization not found." };
+  await ccAudit(sa.user.id, org.id, "cc.sso", String(fd.get("ssoOrgId") ?? "").trim() ? "Connected" : "Disconnected");
   const ssoOrgId = String(fd.get("ssoOrgId") ?? "").trim();
   if (ssoOrgId && !/^org_[A-Za-z0-9]{10,40}$/.test(ssoOrgId)) return { error: "A WorkOS organization id looks like org_01H… ." };
   const emailDomain = String(fd.get("emailDomain") ?? "").split(",").map((d) => d.trim().toLowerCase().replace(/^@/, "")).filter((d) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)).join(", ");

@@ -143,3 +143,9 @@ export async function requireSuperAdmin(): Promise<SessionInfo> {
   if (!s.user.superAdmin) redirect("/dashboard");
   return s;
 }
+
+/** For API routes: like getSession, but refuses anyone who still owes two-step setup. */
+export async function getApiSession(): Promise<SessionInfo | null> {
+  const s = await getSession();
+  return s && !s.mfaSetupNeeded ? s : null;
+}

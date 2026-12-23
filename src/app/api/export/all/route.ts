@@ -1,7 +1,7 @@
 // Everything an organization has stored, as one JSON file, for owners and admins:
 // for leaving the service, a records request or a security review. Secrets are left out.
 import { Prisma } from "@prisma/client";
-import { getSession } from "@/lib/auth";
+import { getApiSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { audit } from "@/lib/audit";
 
@@ -16,7 +16,7 @@ const clean = (rows: Record<string, unknown>[]) =>
   rows.map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !SKIP_FIELDS.has(k)).map(([k, v]) => [k, typeof v === "bigint" ? v.toString() : v])));
 
 export async function GET() {
-  const s = await getSession();
+  const s = await getApiSession();
   if (!s || !(s.role === "OWNER" || s.role === "ADMIN")) return new Response("Not allowed", { status: 403 });
   const orgId = s.org.id;
   const campaignIds = (await db.campaign.findMany({ where: { orgId }, select: { id: true } })).map((c) => c.id);

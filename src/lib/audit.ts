@@ -29,6 +29,18 @@ export const AUDIT_LABEL: Record<string, string> = {
   "password.change": "Changed password",
   "member.remove": "Removed a person",
   "member.role": "Changed a person's role",
+  "member.delete": "Deleted a person's account",
+  "cc.features": "CC admin changed features",
+  "cc.content": "CC admin changed content",
+  "cc.package": "CC admin changed the package",
+  "cc.suspend": "CC admin suspended or restored the account",
+  "cc.superadmin": "CC admin access changed",
+  "cc.person.add": "CC admin added a person",
+  "cc.person.update": "CC admin changed a person's access",
+  "cc.person.remove": "CC admin removed a person",
+  "cc.org.delete": "CC admin deleted an organization",
+  "cc.sso": "CC admin changed single sign-on",
+  "cc.reset_link": "CC admin made a password reset link",
 };
 
 /** Records who looked at or changed sensitive donor information. Never throws. */
@@ -54,4 +66,14 @@ export function clientNote(h: Headers): string {
   const dev = /iphone|ipad/i.test(ua) ? "iPhone/iPad" : /android/i.test(ua) ? "Android" : /mac os/i.test(ua) ? "Mac" : /windows/i.test(ua) ? "Windows" : /linux/i.test(ua) ? "Linux" : "device";
   const br = /edg\//i.test(ua) ? "Edge" : /chrome\//i.test(ua) ? "Chrome" : /firefox\//i.test(ua) ? "Firefox" : /safari\//i.test(ua) ? "Safari" : "browser";
   return `${br} on ${dev}, ${ip}`;
+}
+
+/**
+ * CC super admin actions: logged in the affected organization's own access log (so customers see
+ * vendor access) and in CC's platform organization. Never throws.
+ */
+export async function ccAudit(adminId: string, orgId: string | null, action: string, detail = "") {
+  const platform = await db.organization.findFirst({ where: { isPlatform: true }, select: { id: true } }).catch(() => null);
+  const targets = Array.from(new Set([orgId, platform?.id].filter((x): x is string => Boolean(x))));
+  for (const t of targets) await auditRaw(t, adminId, action, detail);
 }

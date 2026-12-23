@@ -1,5 +1,5 @@
 // Spreadsheet export of an organization's own prospects or gifts, for owners and admins.
-import { getSession } from "@/lib/auth";
+import { getApiSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canManageTeam } from "@/lib/permissions";
 import { audit, AUDIT_LABEL } from "@/lib/audit";
@@ -15,7 +15,7 @@ const cell = (v: unknown) => {
 const csv = (rows: unknown[][]) => "﻿" + rows.map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
 
 export async function GET(req: Request) {
-  const s = await getSession();
+  const s = await getApiSession();
   if (!s || !canManageTeam(s.role)) return new Response("Not allowed", { status: 403 });
   const type = new URL(req.url).searchParams.get("type");
   const day = new Date().toISOString().slice(0, 10);

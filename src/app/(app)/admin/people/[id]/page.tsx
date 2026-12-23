@@ -8,8 +8,9 @@ import { tierName } from "@/lib/hierarchy";
 import { duration } from "@/lib/usage";
 import { secondsByDay, secondsBySection, secondsByUser } from "@/lib/usage-data";
 import { setSuperAdmin } from "../../../../admin-actions";
-import { adminResetLink } from "../../../../account-actions";
+import { adminDeleteUser, adminResetLink } from "../../../../account-actions";
 import { adminResetMfa } from "../../../../mfa-actions";
+import { Field } from "@/components/Field";
 import { ActionForm } from "@/components/ActionForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { DayBars, SectionBars } from "@/components/UsageCharts";
@@ -81,6 +82,16 @@ export default async function AdminPerson({ params }: { params: Promise<{ id: st
               <p className="small muted">Make a one-time link for {u.name} to choose a new password (works for 24 hours). Useful when email isn&rsquo;t reaching them.</p>
               <ActionForm action={adminResetLink} submitLabel="Make a reset link"><input type="hidden" name="userId" value={u.id} /></ActionForm>
             </section>
+            {u.id !== s.user.id && !u.isSuperAdmin && (
+              <section className="panel" aria-labelledby="del">
+                <h2 id="del" className="sech">Delete account</h2>
+                <p className="small muted">For a privacy or records request. Deletes {u.name}&apos;s account, profile, training progress, practice sessions, posts and sign-ins. Prospects they owned become unassigned, and contact reports and log entries stay without their name. This can&apos;t be undone.</p>
+                <ActionForm action={adminDeleteUser} submitLabel="Delete account">
+                  <input type="hidden" name="userId" value={u.id} />
+                  <Field name="confirm" label={`Type ${u.email} to confirm`} autoComplete="off" wide required />
+                </ActionForm>
+              </section>
+            )}
             <section className="panel" aria-labelledby="mfa">
               <h2 id="mfa" className="sech">Two-step sign-in</h2>
               <p className="small muted">{u.totpEnabledAt ? `On. If ${u.name} has lost their phone and recovery codes, confirm who they are first (for example, a call to their work number), then clear it. They'll be signed out everywhere.` : "Off."}</p>

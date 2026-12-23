@@ -1,5 +1,5 @@
 // "Add to my calendar" for a live session the person can see: a one-event .ics file.
-import { getSession } from "@/lib/auth";
+import { getApiSession } from "@/lib/auth";
 import { findVisibleEvent } from "@/lib/live-access";
 import { appUrl } from "@/lib/email";
 
@@ -7,7 +7,7 @@ const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}
 const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\;");
 
 export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
-  const s = await getSession();
+  const s = await getApiSession();
   if (!s) return new Response("Sign in first.", { status: 401 });
   const { id } = await params;
   const e = await findVisibleEvent(s, id);

@@ -1,5 +1,5 @@
 // A calendar file for one donor follow-up, so the reminder also lands in Outlook or Google Calendar.
-import { getSession } from "@/lib/auth";
+import { getApiSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { seesAllProspects } from "@/lib/permissions";
 import { followUpIcs } from "@/lib/followup";
@@ -8,7 +8,7 @@ import { appUrl } from "@/lib/email";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
-  const s = await getSession();
+  const s = await getApiSession();
   if (!s || !s.org.features.includes("PIPELINE")) return new Response("Not allowed", { status: 403 });
   const id = new URL(req.url).searchParams.get("id") ?? "";
   const p = await db.prospect.findFirst({

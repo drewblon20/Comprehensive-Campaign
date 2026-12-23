@@ -1,6 +1,6 @@
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { getApiSession } from "@/lib/auth";
 import { canEditCampaignData } from "@/lib/permissions";
 import { db } from "@/lib/db";
 
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
       body,
       request,
       onBeforeGenerateToken: async (_pathname, clientPayload) => {
-        const s = await getSession();
+        const s = await getApiSession();
         if (!s || !canEditCampaignData(s.role) || !s.org.features.includes("PODCAST")) throw new Error("Not allowed");
         const ep = await db.episode.findFirst({ where: { id: String(clientPayload ?? ""), orgId: s.org.id } });
         if (!ep) throw new Error("Episode not found");

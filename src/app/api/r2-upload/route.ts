@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { getApiSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { appUrl } from "@/lib/email";
 import { allowBrowserUploads, presignPut, publicSize, r2Enabled, r2Key, r2PublicBase, r2PublicUrl } from "@/lib/r2";
@@ -7,7 +7,7 @@ import { allowBrowserUploads, presignPut, publicSize, r2Enabled, r2Key, r2Public
 // CC admins only: signed upload addresses for CC Academy videos on R2, attaching a stored file to an
 // academy video (after checking its size), and allowing browser uploads from the platform's address.
 export async function POST(request: Request) {
-  const s = await getSession();
+  const s = await getApiSession();
   if (!s?.user.superAdmin) return NextResponse.json({ error: "Not allowed" }, { status: 403 });
   const b = (await request.json().catch(() => ({}))) as { action?: string; name?: string; no?: number; url?: string; size?: number };
 

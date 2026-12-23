@@ -53,8 +53,9 @@ export default function Security() {
         <li>Repeated failed sign-ins are paused for 15 minutes, and password-reset requests are rate-limited.</li>
         <li>Every form is validated on the server, and every database query is scoped to the signed-in organization.</li>
         <li>Data exports are protected against spreadsheet formula injection.</li>
-        <li>The database is backed up continuously by our managed database provider, with point-in-time recovery.</li>
-        <li>Software dependencies are kept up to date and reviewed for known vulnerabilities.</li>
+        <li>The database is a managed service that stores data redundantly and supports restoring to an earlier point in time within the provider&rsquo;s restore window. Application releases can be rolled back in minutes.</li>
+        <li>Software dependencies are checked for known vulnerabilities before each release and automatically every week.</li>
+        <li>Actions by CC staff with admin access, such as changing an organization&rsquo;s people or features, appear in that organization&rsquo;s own access log.</li>
         <li>Changes to the platform are reviewed and tested before release, with an automated test suite.</li>
       </ul>
 
@@ -75,7 +76,7 @@ export default function Security() {
       </ul>
 
       <h2>Reviews</h2>
-      <p>We&rsquo;re glad to complete your institution&rsquo;s security questionnaire (HECVAT or your own), and our <a href="/dpa">Data Processing Agreement</a> is accepted by each organization&rsquo;s owner. To report a security concern, contact us through the form on our home page and we will respond promptly.</p>
+      <p>We&rsquo;re glad to complete your institution&rsquo;s security questionnaire (HECVAT or your own), and our <a href="/dpa">Data Processing Agreement</a> is accepted by each organization&rsquo;s owner. To report a security concern, contact us through the form on our home page (also listed at <a href="/.well-known/security.txt">/.well-known/security.txt</a>) and we will respond promptly.</p>
     </LegalPage>
   );
 }

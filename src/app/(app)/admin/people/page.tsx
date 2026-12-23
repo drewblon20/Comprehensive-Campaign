@@ -10,9 +10,9 @@ import { LocalTime } from "@/components/LocalTime";
 
 export const metadata = { title: "People · CC Admin" };
 
-export default async function AdminPeople({ searchParams }: { searchParams: Promise<{ q?: string; sort?: string }> }) {
+export default async function AdminPeople({ searchParams }: { searchParams: Promise<{ q?: string; sort?: string; deleted?: string }> }) {
   await requireSuperAdmin();
-  const { q = "", sort = "time" } = await searchParams;
+  const { q = "", sort = "time", deleted } = await searchParams;
   const [users, week, month] = await Promise.all([
     db.user.findMany({
       where: q ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { email: { contains: q, mode: "insensitive" } }] } : {},
@@ -30,7 +30,7 @@ export default async function AdminPeople({ searchParams }: { searchParams: Prom
     <main className="band">
       <div className="wrap">
         <div className="vh">
-          <div><h1>People and time</h1><p className="muted">Active time is counted a minute at a time while someone is using the app (idle tabs don&rsquo;t count).</p></div>
+          <div><h1>People and time</h1><p className="muted">Active time is counted a minute at a time while someone is using the app (idle tabs don&rsquo;t count).</p>{deleted && <p className="msg ok" role="status">The account was deleted. The entry is in that organization&apos;s access log.</p>}</div>
           <form className="tools" role="search"><input name="q" defaultValue={q} placeholder="Name or email" aria-label="Search people" /><input type="hidden" name="sort" value={sort} /><button className="btn ghost">Search</button></form>
         </div>
         <nav className="chips" aria-label="Sort">{sortLink("time", "Most time")}{sortLink("recent", "Recently active")}{sortLink("name", "Name")}</nav>

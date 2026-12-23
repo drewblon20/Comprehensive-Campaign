@@ -1,6 +1,6 @@
 "use server";
 import { checkNewPassword, MIN_PASSWORD } from "@/lib/password-rules";
-import { auditRaw } from "@/lib/audit";
+import { auditRaw, ccAudit } from "@/lib/audit";
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -61,9 +61,11 @@ export async function resetPassword(_: FormState, fd: FormData): Promise<FormSta
 
 /** CC admins can make a reset link for anyone when email isn't available. */
 export async function adminResetLink(_: FormState, fd: FormData): Promise<FormState> {
-  await requireSuperAdmin();
+  const sa = await requireSuperAdmin();
   const user = await db.user.findUnique({ where: { id: String(fd.get("userId")) } });
   if (!user) return { error: "Person not found." };
+  const first = await db.membership.findFirst({ where: { userId: user.id }, select: { orgId: true } });
+  await ccAudit(sa.user.id, first?.orgId ?? null, "cc.reset_link", user.name);
   const token = newToken();
   await db.passwordReset.create({ data: { userId: user.id, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 24 * HOUR) } });
   return { ok: `Reset link for ${user.name}. Send it to them; it works for 24 hours:`, link: `${appUrl()}/reset/${token}` };
@@ -73,4 +75,28 @@ export async function setDigest(fd: FormData) {
   const s = await requireSession();
   await db.user.update({ where: { id: s.user.id }, data: { emailDigest: fd.get("digest") === "on", notifyFollowUp: fd.get("notifyFollowUp") === "on", notifyEvents: fd.get("notifyEvents") === "on", notifyAssign: fd.get("notifyAssign") === "on", notifyMention: fd.get("notifyMention") === "on", notifyMeeting: fd.get("notifyMeeting") === "on" } });
   revalidatePath("/profile");
+}
+
+/**
+ * CC super admins: deletes a person's account and personal records on request (a privacy or
+ * records request). The institution's records they worked on stay, without their name:
+ * prospects become unassigned, contact reports and log entries show "Removed user".
+ */
+export async function adminDeleteUser(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSuperAdmin();
+  const id = String(fd.get("userId") ?? "");
+  const u = await db.user.findUnique({ where: { id }, include: { memberships: { select: { orgId: true } } } });
+  if (!u) return { error: "Person not found." };
+  if (u.id === s.user.id) return { error: "You can't delete your own account here." };
+  if (u.isSuperAdmin) return { error: "Remove their CC admin access first." };
+  if (String(fd.get("confirm") ?? "").trim().toLowerCase() !== u.email.toLowerCase()) return { error: `Type ${u.email} to confirm.` };
+  const owner = await db.membership.findFirst({ where: { userId: id, role: "OWNER" }, include: { org: { select: { name: true } } } });
+  if (owner) return { error: `${u.name} owns ${owner.org.name}. Make someone else the owner first.` };
+  try {
+    await db.user.delete({ where: { id } });
+  } catch (e) {
+    return { error: "Couldn't delete this account: " + (e instanceof Error ? e.message.split("\n").slice(-1)[0] : "unknown error") };
+  }
+  for (const m of u.memberships) await auditRaw(m.orgId, s.user.id, "member.delete", `Deleted the account of ${u.name} on request`);
+  redirect("/admin/people?deleted=1");
 }
