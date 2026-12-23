@@ -16,7 +16,7 @@ export default async function SignupPage() {
         <Field name="orgName" label="Organization name" autoComplete="organization" required />
         <Field name="name" label="Your name" autoComplete="name" required />
         <Field name="email" label="Work email" type="email" autoComplete="email" required />
-        <Field name="password" label="Password" type="password" autoComplete="new-password" hint="At least 10 characters." required />
+        <Field name="password" label="Password" type="password" autoComplete="new-password" hint="At least 12 characters. A short phrase of three or four words works well." required />
       </ActionForm>
     </AuthShell>
   );

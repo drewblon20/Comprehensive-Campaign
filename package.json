@@ -18,26 +18,33 @@
     "@anthropic-ai/sdk": "^1.17.0",
     "@daily-co/daily-js": "^0.95.0",
     "@prisma/client": "^6.19.3",
-    "@vercel/blob": "^1.1.1",
+    "@vercel/blob": "^3.0.1",
     "aws4fetch": "^1.0.20",
     "bcryptjs": "^3.0.3",
-    "next": "^15.5.29",
+    "next": "^15.5.31",
+    "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "prisma": "^6.19.3",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   },
   "private": true,
   "prisma": {
     "seed": "tsx --conditions=react-server prisma/seed.ts"
+  },
+  "overrides": {
+    "postcss": "^8.5.35",
+    "effect": "^3.22.6",
+    "deepmerge-ts": "^8.0.3"
   }
 }

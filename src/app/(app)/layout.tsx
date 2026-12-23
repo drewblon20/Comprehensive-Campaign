@@ -71,7 +71,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         { href: "/team", label: "Org chart" },
       ),
     },
-    { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }, { href: "/profile", label: "Your profile" }) },
+    { label: "Settings", tabs: tabs(canManageTeam(s.role) && { href: "/settings", label: "Settings" }, { href: "/profile", label: "Your profile" }, { href: "/profile/security", label: "Sign-in and security" }) },
   ].filter((x) => x.tabs.length);
   return (
     <>

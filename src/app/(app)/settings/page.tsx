@@ -6,6 +6,7 @@ import { canManageTeam } from "@/lib/permissions";
 import { saveCampaign } from "../../actions";
 import { saveOfficerKnowledge } from "../../content-actions";
 import { saveOrgPrefs } from "../../profile-actions";
+import { setOrgMfaRule } from "../../mfa-actions";
 import { ensureOrgSlug } from "@/lib/slug";
 import { db } from "@/lib/db";
 import { ActionForm } from "@/components/ActionForm";
@@ -19,7 +20,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   const c = await loadCampaign(s.org.id);
   const donors = s.org.features.includes("PIPELINE");
   const slug = await ensureOrgSlug(s.org.id);
-  const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { tagline: true, emailDomain: true, rosterPublic: true, caseStatement: true, talkingPoints: true, strategyNotes: true } });
+  const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { mfaRequired: true, tagline: true, emailDomain: true, rosterPublic: true, caseStatement: true, talkingPoints: true, strategyNotes: true } });
   const base = (process.env.APP_URL ?? "").replace(/\/$/, "");
   const rows = [...c.priorities.map((p) => ({ id: p.id, name: p.name, goal: String(p.goal) })), { id: "", name: "", goal: "" }, { id: "", name: "", goal: "" }];
   return (
@@ -78,6 +79,15 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               <Field name="caseStatement" label="Why this campaign" type="textarea" defaultValue={org.caseStatement} wide hint="Two or three short paragraphs: the need, what the campaign will change, and why now." />
               <Field name="talkingPoints" label="Talking points" type="textarea" defaultValue={org.talkingPoints} wide hint="For example: endowed scholarships start at $50,000 and can be pledged over five years; naming a lab is $250,000; we accept stock, IRA rollovers and bequests." />
               <Field name="strategyNotes" label="Anything else the strategist should know about your institution" type="textarea" defaultValue={org.strategyNotes} wide hint="Policies, structure and goals: for example, gift acceptance rules, giving societies and their levels, this year's goals and metrics (visits, proposals, dollars), who approves proposals, how prospects are assigned, key dates, colleges and their priorities. No donor names or private details." />
+            </ActionForm>
+          </div>
+        )}
+        {(s.role === "OWNER" || s.role === "ADMIN") && (
+          <div className="panel" style={{ marginTop: 20 }} id="mfa">
+            <div className="ph"><h2>Two-step sign-in</h2></div>
+            <p className="small muted">A code from an authenticator app as well as the password. People it applies to are asked to set it up the next time they use the app.</p>
+            <ActionForm action={setOrgMfaRule} submitLabel="Save">
+              <Field name="rule" label="Who must use it" type="select" defaultValue={org.mfaRequired} options={[["none", "Optional for everyone"], ["admins", "Required for owners and admins"], ["all", "Required for everyone"]]} wide />
             </ActionForm>
           </div>
         )}

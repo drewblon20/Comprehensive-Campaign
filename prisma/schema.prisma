@@ -106,6 +106,8 @@ model Organization {
   /// Address of the public campaign page: /c/<slug>
   slug               String?             @unique
   tagline            String              @default("")
+  /// Who must use two-step sign-in: none, admins (owners and admins) or all
+  mfaRequired        String              @default("none")
   plan               Plan                @default(STARTER)
   createdAt          DateTime            @default(now())
   memberships        Membership[]
@@ -204,6 +206,11 @@ model User {
   highlights      String              @default("")
   mentorAvailable Boolean             @default(false)
   photoUrl        String              @default("")
+  /// Two-step sign-in: authenticator secret (encrypted), when it was turned on, the last code step used, hashed recovery codes
+  totpSecret      String?
+  totpEnabledAt   DateTime?
+  totpLastStep    Int?
+  recoveryCodes   String[]            @default([])
   policyAccepts   PolicyAcceptance[]
   reports         ContactReport[]
   sessions        Session[]
@@ -272,11 +279,15 @@ model Membership {
 
 model Session {
   /// SHA-256 hash of the token stored in the browser cookie
-  id        String       @id
-  userId    String
-  orgId     String
-  expiresAt DateTime
-  createdAt DateTime     @default(now())
+  id         String       @id
+  userId     String
+  orgId      String
+  expiresAt  DateTime
+  createdAt  DateTime     @default(now())
+  /// Password was right but the two-step code is still owed
+  mfaPending Boolean      @default(false)
+  /// For signing people out after a period of inactivity
+  lastSeenAt DateTime     @default(now())
   user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
 

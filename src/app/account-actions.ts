@@ -1,4 +1,6 @@
 "use server";
+import { checkNewPassword, MIN_PASSWORD } from "@/lib/password-rules";
+import { auditRaw } from "@/lib/audit";
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -37,10 +39,12 @@ export async function requestReset(_: FormState, fd: FormData): Promise<FormStat
 }
 
 export async function resetPassword(_: FormState, fd: FormData): Promise<FormState> {
-  const r = z.object({ token: z.string().min(20), password: z.string().min(10, "Use at least 10 characters.").max(200) }).safeParse(Object.fromEntries(fd));
+  const r = z.object({ token: z.string().min(20), password: z.string().min(MIN_PASSWORD, `Use at least ${MIN_PASSWORD} characters.`).max(200) }).safeParse(Object.fromEntries(fd));
   if (!r.success) return { error: r.error.issues[0]?.message ?? "Check the form." };
   const reset = await db.passwordReset.findUnique({ where: { tokenHash: sha256(r.data.token) }, include: { user: { include: { memberships: { orderBy: { createdAt: "asc" }, take: 1 } } } } });
   if (!reset || reset.usedAt || reset.expiresAt < new Date()) return { error: "This link has expired or was already used. Ask for a new one." };
+  const weak = await checkNewPassword(r.data.password, { email: reset.user.email, name: reset.user.name });
+  if (weak) return { error: weak };
   await db.$transaction([
     db.user.update({ where: { id: reset.userId }, data: { passwordHash: await hashPassword(r.data.password) } }),
     db.passwordReset.updateMany({ where: { userId: reset.userId, usedAt: null }, data: { usedAt: new Date() } }),
@@ -49,7 +53,9 @@ export async function resetPassword(_: FormState, fd: FormData): Promise<FormSta
   ]);
   const m = reset.user.memberships[0];
   if (!m) redirect("/login");
-  await createSession(reset.userId, m.orgId);
+  await auditRaw(m.orgId, reset.userId, "password.reset");
+  // With two-step sign-in on, the code is still asked for.
+  if (await createSession(reset.userId, m.orgId)) redirect("/login/verify");
   redirect("/dashboard");
 }
 

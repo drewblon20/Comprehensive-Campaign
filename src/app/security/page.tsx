@@ -15,20 +15,23 @@ export default function Security() {
 
       <h2>Accounts and sign-in</h2>
       <ul>
-        <li>Passwords are at least 10 characters and stored only as bcrypt hashes.</li>
-        <li>Sessions use secure, HTTP-only cookies and expire after 30 days.</li>
-        <li>Resetting a password signs the person out everywhere else.</li>
+        <li>Two-step sign-in with an authenticator app (time-based one-time codes), with single-use recovery codes. It is required for CC staff with admin access, and each organization can require it for its owners and admins or for everyone.</li>
+        <li>Passwords are at least 12 characters, can&rsquo;t be common or easily guessed, and are checked against known data breaches (only a partial hash leaves our servers). They are stored only as bcrypt hashes.</li>
+        <li>Two-step secrets are encrypted at rest with AES-256-GCM, and recovery codes are stored only as hashes.</li>
+        <li>Sessions use secure, HTTP-only cookies. People are signed out after 8 hours without activity (30 minutes for CC staff with admin access) and after 14 days at most.</li>
+        <li>Changing or resetting a password signs the person out everywhere else, and anyone can sign out their other devices from Sign-in and security.</li>
       </ul>
 
       <h2>In transit and at rest</h2>
       <ul>
-        <li>All traffic uses HTTPS.</li>
+        <li>All traffic uses HTTPS, enforced with HSTS.</li>
+        <li>Pages are sent with a content security policy and protections against clickjacking, content sniffing and referrer leaks.</li>
         <li>Data is stored with established cloud hosting and database providers that encrypt data at rest.</li>
       </ul>
 
       <h2>Logging and accountability</h2>
       <ul>
-        <li>Each view and change of prospect research, and each data export, is logged with the person and time. Organization owners and admins can review the log under Settings › Your data.</li>
+        <li>Sign-ins, failed sign-ins and two-step codes, password changes, two-step changes, role changes and removals, each view and change of prospect research, and each data export are logged with the person and time. Organization owners and admins can review and download the log under Settings › Your data.</li>
         <li>Prospect research is limited to public, professional and philanthropic information, and the research tools exclude sensitive categories by design.</li>
       </ul>
 
@@ -41,7 +44,7 @@ export default function Security() {
 
       <h2>Your data, your control</h2>
       <ul>
-        <li>Owners and admins can export prospects and gifts as spreadsheets at any time.</li>
+        <li>Owners and admins can export prospects and gifts as spreadsheets, and download every record the organization has stored, at any time.</li>
         <li>When an organization leaves, we delete its records within 90 days of a request.</li>
       </ul>
 

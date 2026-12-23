@@ -11,9 +11,12 @@ import { headers } from "next/headers";
 import { AUDIENCE_KEYS, isLight, type Audience } from "@/lib/content";
 import { clearFailures, overLimit, recentFailures, recordFailure } from "@/lib/signin-limit";
 import { missingPolicies } from "@/lib/policies";
+import { checkNewPassword, MIN_PASSWORD } from "@/lib/password-rules";
+import { auditRaw, clientNote } from "@/lib/audit";
 import {
   createSession,
   destroySession,
+  getSession,
   hashPassword,
   newToken,
   requireSession,
@@ -36,7 +39,7 @@ const money = (label: string) =>
   z
     .string()
     .transform((s) => s.replace(/[$,\s]/g, ""))
-    .pipe(z.coerce.number({ invalid_type_error: `${label} must be a number.` }).min(0, `${label} can't be negative.`).max(1e12));
+    .pipe(z.coerce.number<string>({ error: `${label} must be a number.` }).min(0, `${label} can't be negative.`).max(1e12));
 const date = (label: string) =>
   z.string().transform((s, ctx) => {
     const d = parseDateInput(s);
@@ -48,7 +51,7 @@ const date = (label: string) =>
   });
 const optionalDate = z.string().transform((s) => (s.trim() ? parseDateInput(s) : null));
 const email = z.string().trim().toLowerCase().email("Enter a valid email address.").max(200);
-const password = z.string().min(10, "Use at least 10 characters for the password.").max(200);
+const password = z.string().min(MIN_PASSWORD, `Use at least ${MIN_PASSWORD} characters for the password.`).max(200);
 
 function parse<T extends z.ZodTypeAny>(schema: T, fd: FormData): { data: z.infer<T> } | { error: string } {
   const obj: Record<string, string> = {};
@@ -86,6 +89,8 @@ export async function signup(_: FormState, fd: FormData): Promise<FormState> {
   }
   const start = todayUTC();
   const end = new Date(Date.UTC(start.getUTCFullYear() + 3, start.getUTCMonth(), start.getUTCDate()));
+  const weak = await checkNewPassword(pw, { email: em, name });
+  if (weak) return { error: weak };
   const passwordHash = await hashPassword(pw);
   const { user, org } = await db.$transaction(async (tx) => {
     const org = await tx.organization.create({ data: { name: orgName } });
@@ -129,16 +134,20 @@ export async function login(_: FormState, fd: FormData): Promise<FormState> {
   // Same message either way so the form doesn't reveal which emails have accounts.
   if (!user || !(await verifyPassword(r.data.password, user.passwordHash)) || !user.memberships[0]) {
     await recordFailure(r.data.email, ip);
+    if (user?.memberships[0]) await auditRaw(user.memberships[0].orgId, user.id, "login.fail", clientNote(await headers()));
     return { error: "That email and password don't match an account." };
   }
   await clearFailures(r.data.email);
-  await createSession(user.id, user.memberships[0].orgId);
+  if (await createSession(user.id, user.memberships[0].orgId)) redirect("/login/verify");
+  await auditRaw(user.memberships[0].orgId, user.id, "login.ok", clientNote(await headers()));
   // Straight to the agreements when a policy is new or changed, without passing through the dashboard.
   const owed = await missingPolicies(user.id, user.memberships[0].orgId, user.memberships[0].role === "OWNER");
   redirect(owed.all.length ? "/agree" : "/dashboard");
 }
 
 export async function logout() {
+  const s = await getSession();
+  if (s) await auditRaw(s.org.id, s.user.id, "logout");
   await destroySession();
   redirect("/login");
 }
@@ -327,6 +336,8 @@ export async function removeMember(fd: FormData) {
     db.session.deleteMany({ where: { userId: m.userId, orgId: s.org.id } }),
     db.membership.delete({ where: { id } }),
   ]);
+  const gone = await db.user.findUnique({ where: { id: m.userId }, select: { name: true } });
+  await auditRaw(s.org.id, s.user.id, "member.remove", gone?.name ?? "");
   revalidatePath("/team");
 }
 
@@ -340,6 +351,8 @@ export async function changeRole(_: FormState, fd: FormData): Promise<FormState>
     return { error: `All ${PLANS[s.org.plan].included} staff seats on your plan are in use. Contact us to add staff seats.` };
   }
   await db.membership.update({ where: { id: m.id }, data: { role: r.data.role } });
+  const who = await db.user.findUnique({ where: { id: m.userId }, select: { name: true } });
+  await auditRaw(s.org.id, s.user.id, "member.role", `${who?.name ?? ""}: ${m.role} to ${r.data.role}`);
   revalidatePath("/team");
   return { ok: "Role updated." };
 }
@@ -358,6 +371,8 @@ export async function acceptInvite(_: FormState, fd: FormData): Promise<FormStat
   } else {
     const r = parse(z.object({ name: required("Your name"), password }), fd);
     if ("error" in r) return r;
+    const weak = await checkNewPassword(r.data.password, { email: invite.email, name: r.data.name });
+    if (weak) return { error: weak };
     userId = (await db.user.create({ data: { email: invite.email, name: r.data.name, passwordHash: await hashPassword(r.data.password) } })).id;
   }
   await db.$transaction([

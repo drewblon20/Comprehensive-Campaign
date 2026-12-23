@@ -9,6 +9,7 @@ import { duration } from "@/lib/usage";
 import { secondsByDay, secondsBySection, secondsByUser } from "@/lib/usage-data";
 import { setSuperAdmin } from "../../../../admin-actions";
 import { adminResetLink } from "../../../../account-actions";
+import { adminResetMfa } from "../../../../mfa-actions";
 import { ActionForm } from "@/components/ActionForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { DayBars, SectionBars } from "@/components/UsageCharts";
@@ -79,6 +80,11 @@ export default async function AdminPerson({ params }: { params: Promise<{ id: st
               <h2 id="pw" className="sech">Password</h2>
               <p className="small muted">Make a one-time link for {u.name} to choose a new password (works for 24 hours). Useful when email isn&rsquo;t reaching them.</p>
               <ActionForm action={adminResetLink} submitLabel="Make a reset link"><input type="hidden" name="userId" value={u.id} /></ActionForm>
+            </section>
+            <section className="panel" aria-labelledby="mfa">
+              <h2 id="mfa" className="sech">Two-step sign-in</h2>
+              <p className="small muted">{u.totpEnabledAt ? `On. If ${u.name} has lost their phone and recovery codes, confirm who they are first (for example, a call to their work number), then clear it. They'll be signed out everywhere.` : "Off."}</p>
+              {u.totpEnabledAt && <ActionForm action={adminResetMfa} submitLabel="Clear two-step sign-in"><input type="hidden" name="userId" value={u.id} /></ActionForm>}
             </section>
             <section className="panel" aria-labelledby="sa">
               <h2 id="sa" className="sech">CC admin access</h2>

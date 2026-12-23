@@ -2,7 +2,7 @@
 import { getSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canManageTeam } from "@/lib/permissions";
-import { audit } from "@/lib/audit";
+import { audit, AUDIT_LABEL } from "@/lib/audit";
 import { STAGE_LABEL } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +18,13 @@ export async function GET(req: Request) {
   const s = await getSession();
   if (!s || !canManageTeam(s.role)) return new Response("Not allowed", { status: 403 });
   const type = new URL(req.url).searchParams.get("type");
+  const day = new Date().toISOString().slice(0, 10);
+  if (type === "log") {
+    const ev = await db.auditEvent.findMany({ where: { orgId: s.org.id, createdAt: { gte: new Date(Date.now() - 365 * 86_400_000) } }, orderBy: { createdAt: "desc" }, include: { user: { select: { name: true, email: true } } } });
+    await audit(s, "export.log", "", "Access log (CSV)");
+    const rows = [["When (UTC)", "Person", "Email", "Action", "Record", "Detail"], ...ev.map((e) => [e.createdAt.toISOString().replace("T", " ").slice(0, 19), e.user?.name ?? "Removed user", e.user?.email ?? "", AUDIT_LABEL[e.action] ?? e.action, e.target, e.detail])];
+    return new Response(csv(rows), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="access-log-${day}.csv"`, "Cache-Control": "no-store" } });
+  }
   const c = await db.campaign.findUnique({ where: { orgId: s.org.id }, select: { id: true } });
   if (!c) return new Response("No campaign", { status: 404 });
   let body: string;
@@ -32,6 +39,5 @@ export async function GET(req: Request) {
     body = csv([["Date", "Donor", "Amount", "Kind", "Source", "Priority", "Number of gifts", "Notes"], ...gs.map((g) => [g.date, g.donorName, Number(g.amount), g.kind, g.source, g.priority?.name, g.giftCount, g.notes])]);
   } else return new Response("Unknown export", { status: 400 });
   await audit(s, `export.${type}`, "", "");
-  const day = new Date().toISOString().slice(0, 10);
   return new Response(body, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${type}-${day}.csv"`, "Cache-Control": "no-store" } });
 }

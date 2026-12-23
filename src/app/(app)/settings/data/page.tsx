@@ -14,7 +14,7 @@ export default async function YourData({ searchParams }: { searchParams: Promise
   const events = await db.auditEvent.findMany({
     where: { orgId: s.org.id, ...(needle ? { OR: [{ detail: { contains: needle, mode: "insensitive" } }, { user: { name: { contains: needle, mode: "insensitive" } } }] } : {}) },
     orderBy: { createdAt: "desc" },
-    take: 200,
+    take: 300,
     include: { user: { select: { name: true } } },
   });
   return (
@@ -24,7 +24,7 @@ export default async function YourData({ searchParams }: { searchParams: Promise
         <div className="vh">
           <div>
             <h1>Your data</h1>
-            <p className="muted">Your organization owns its donor information. Download it any time, and see who has looked at or changed prospect research.</p>
+            <p className="muted">Your organization owns its information. Download it any time, and see who signed in, looked at or changed donor records, and changed people&apos;s access.</p>
           </div>
         </div>
         <div className="grid2">
@@ -35,6 +35,7 @@ export default async function YourData({ searchParams }: { searchParams: Promise
               <a className="btn sm" href="/api/export?type=prospects">Prospects</a>
               <a className="btn sm" href="/api/export?type=gifts">Gifts</a>
             </div>
+            {(s.role === "OWNER" || s.role === "ADMIN") && <p className="small" style={{ marginTop: 10 }}><a href="/api/export/all">Download everything (JSON)</a>: every record your organization has stored, for a records request, a security review or leaving the service.</p>}
           </section>
           <section className="panel" aria-labelledby="pol">
             <h2 id="pol" className="sech">How we handle it</h2>
@@ -44,7 +45,7 @@ export default async function YourData({ searchParams }: { searchParams: Promise
         <section className="panel" aria-labelledby="log" style={{ marginTop: 20 }}>
           <div className="ph">
             <h2 id="log" className="sech" style={{ margin: 0 }}>Access log</h2>
-            <form className="tools"><input name="q" defaultValue={needle} placeholder="Person or prospect" aria-label="Search the log" /><button className="btn ghost sm">Search</button></form>
+            <form className="tools"><input name="q" defaultValue={needle} placeholder="Person or prospect" aria-label="Search the log" /><button className="btn ghost sm">Search</button><a className="btn ghost sm" href="/api/export?type=log">Download log (CSV)</a></form>
           </div>
           {events.length ? (
             <div className="tablewrap">
@@ -63,7 +64,7 @@ export default async function YourData({ searchParams }: { searchParams: Promise
               </table>
             </div>
           ) : <p className="muted">Nothing logged yet{needle ? " for that search" : ""}.</p>}
-          <p className="small muted" style={{ marginTop: 10 }}>Shows the latest 200 entries. Repeat views of the same record by the same person within an hour are logged once.</p>
+          <p className="small muted" style={{ marginTop: 10 }}>Shows the latest 300 entries; the download has the last 12 months. Repeat views of the same record by the same person within an hour are logged once.</p>
         </section>
       </div>
     </main>

@@ -27,7 +27,7 @@ const httpsUrl = (label: string) =>
 const money = z
   .string()
   .transform((s) => s.replace(/[$,\s]/g, "") || "0")
-  .pipe(z.coerce.number().min(0, "Amounts can't be negative.").max(1e12));
+  .pipe(z.coerce.number<string>().min(0, "Amounts can't be negative.").max(1e12));
 
 function parse<T extends z.ZodTypeAny>(schema: T, fd: FormData): { data: z.infer<T> } | { error: string } {
   const obj: Record<string, string> = {};
@@ -111,7 +111,7 @@ export async function saveEpisode(_: FormState, fd: FormData): Promise<FormState
   const r = parse(
     z.object({
       id: z.string().optional(),
-      number: z.coerce.number({ invalid_type_error: "Episode number must be a number." }).int().min(0).max(100_000),
+      number: z.coerce.number({ error: "Episode number must be a number." }).int().min(0).max(100_000),
       title: required("Title"),
       guest: text(200),
       status: z.enum(["PLANNED", "RECORDED", "PUBLISHED"]),
@@ -188,7 +188,7 @@ export async function saveEvent(_: FormState, fd: FormData): Promise<FormState> 
       format: z.enum(["WEBINAR", "PANEL", "DISCUSSION", "WORKSHOP", "FIRESIDE", "OFFICE_HOURS"]),
       audience: text(400),
       presenters: text(2000),
-      durationMinutes: z.coerce.number({ invalid_type_error: "Duration should be in minutes." }).int().min(5, "Duration should be at least 5 minutes.").max(1440),
+      durationMinutes: z.coerce.number({ error: "Duration should be in minutes." }).int().min(5, "Duration should be at least 5 minutes.").max(1440),
       capacity: z.string().trim().refine((v) => v === "" || /^\d{1,6}$/.test(v), "Capacity should be a number."),
       registration: z.string().optional(),
       forLeadership: z.string().optional(),
