@@ -15,7 +15,7 @@ const STEPS: { k: string; t: string; d: string }[] = [
 ];
 
 const ALSO: { k: string; f?: string; t: string; d: string }[] = [
-  { k: "pipe", t: "Donors", d: "A pipeline and gift tracking that import from your CRM's spreadsheet export, with an AI strategist that drafts the next move for each prospect." },
+  { k: "pipe", t: "Donors", d: "Bring prospects in from your CRM's spreadsheet export to practice on, plan the next move with an AI strategist and set follow-up reminders. Your CRM stays the system of record." },
   { k: "feed", t: "Feed and community", d: "Philanthropy news from across the sector and discussions with advancement professionals at other organizations." },
   { k: "live", t: "Live sessions", d: "Live trainings and conversations with experienced leaders, on a shared calendar." },
   { k: "news", f: "JOBS", t: "Jobs", d: "Hundreds of current fundraising openings, filtered by area, level, sector and state." },
@@ -58,9 +58,9 @@ export default async function Home() {
           </div>
           <div className="landgrid">
             <div>
-              <h1 className="landtitle">Make every fundraiser ready for the big ask.</h1>
+              <h1 className="landtitle">The flight simulator for fundraisers.</h1>
               <p className="landlede">
-                Training, realistic donor practice and a readiness dashboard for advancement teams at universities, hospitals, schools and nonprofits. New gift officers get up to speed faster, and managers can see who is ready.
+                Gift officers rehearse real donor conversations, learn the craft and get scored feedback before the meetings that matter. Leaders see who is campaign-ready. CC works beside the CRM you already use: your CRM keeps the record, CC builds the skill.
               </p>
               <div className="who" style={{ marginTop: 28, gap: 16, flexWrap: "wrap" }}>
                 <a href="#pilot" className="btn hot">Request a free 60-day pilot</a>
@@ -85,6 +85,17 @@ export default async function Home() {
             <div><b>{SCENARIOS.length}</b><span>practice scenarios</span></div>
             <div><b>{VEHICLES.length}</b><span>giving vehicles explained</span></div>
             <div><b>1:1</b><span>donor simulator with scored debriefs</span></div>
+          </div>
+        </section>
+        <section className="band tint" aria-labelledby="crmh">
+          <div className="wrap">
+            <h2 id="crmh" className="sechead">Beside your CRM, not instead of it</h2>
+            <p className="muted landsub">Salesforce, Raiser&rsquo;s Edge and other CRMs record what happened. CC prepares your people for what happens next. There&rsquo;s nothing to replace and no integration needed to start.</p>
+            <div className="steps">
+              <div><h3>Your CRM</h3><p className="muted">Stays the system of record for donors, gifts, contacts and moves.</p></div>
+              <div><h3>CC</h3><p className="muted">The readiness layer: training, practice meetings with a realistic donor and a scored debrief, built around your own prospects from a spreadsheet export.</p></div>
+              <div><h3>What leaders get</h3><p className="muted">A readiness score for each person and team, and a before-and-after report on visits, asks and practice, so you can show what the training changed.</p></div>
+            </div>
           </div>
         </section>
         <section className="band" id="tour" aria-labelledby="tourh">
