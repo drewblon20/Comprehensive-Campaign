@@ -6,7 +6,7 @@ import { ACADEMY_SORT, ensureAcademy } from "@/lib/academy";
 import { moduleOn } from "@/lib/content-server";
 import { teamReadiness } from "@/lib/readiness-data";
 import { nextPoints } from "@/lib/readiness";
-import { personPractice, skillAverages, SKILL_MODULE, type SimRow } from "@/lib/practice-insights";
+import { personPractice, skillAverages, SKILL_LESSON, SKILL_MODULE, type SimRow } from "@/lib/practice-insights";
 import { LocalTime } from "@/components/LocalTime";
 import { visibleEvents } from "@/lib/live-access";
 import { milestones, weeklyActivity } from "@/lib/progress";
@@ -74,6 +74,11 @@ export async function ProgressView({ s, userId, name, self }: { s: SessionInfo; 
   const pr = personPractice(practice, now);
   const skills = skillAverages(practice);
   const firstLessonOfModule = (n: number) => academyLessons.find((l) => l.course.sort - ACADEMY_SORT === n);
+  /** The lesson that teaches a practice skill, or its module's first lesson. */
+  const lessonForSkill = (skill: string) => {
+    const [m, t] = SKILL_LESSON[skill] ?? [SKILL_MODULE[skill], ""];
+    return academyLessons.find((l) => l.course.sort - ACADEMY_SORT === m && l.title === t) ?? firstLessonOfModule(m);
+  };
   const mine = assignments.filter((a) => !a.userId || a.userId === me);
   const r = row?.r;
 
@@ -83,7 +88,7 @@ export async function ProgressView({ s, userId, name, self }: { s: SessionInfo; 
   if (overdue) steps.push({ text: `Finish “${overdue.course.title}”`, href: `/learn`, why: `Assigned${T(" to you", "")} and due ${formatDate(overdue.dueDate)}.` });
   if (on("SIMULATOR") && pr.meetings30 === 0) steps.push({ text: "Have a practice donor meeting", href: "/simulator", why: T("Practice is 35% of your readiness, and you haven't practised in 30 days.", `Practice is 35% of readiness, and ${first} hasn't practised in 30 days.`) });
   const weak = skills.find((x) => x.avg < 6);
-  const weakLesson = weak ? firstLessonOfModule(SKILL_MODULE[weak.name]) : undefined;
+  const weakLesson = weak ? lessonForSkill(weak.name) : undefined;
   if (weak && weakLesson) steps.push({ text: `Work on ${weak.name.toLowerCase()}`, href: `/learn/${weakLesson.id}`, why: `${T("Your", "The")} weakest practice skill (${weak.avg} of 10). This lesson teaches it.` });
   if (nextLesson) steps.push({ text: `Next lesson: ${nextLesson.title}`, href: `/learn/${nextLesson.id}`, why: `${nextLesson.minutes ? `About ${nextLesson.minutes} minutes. ` : ""}Picks up where ${T("you", first)} left off.` });
   if (self && on("LIVE") && !regs.length) steps.push({ text: "Sign up for a live session", href: "/live", why: "Free live trainings and Q&A with experienced fundraisers." });
@@ -214,7 +219,7 @@ export async function ProgressView({ s, userId, name, self }: { s: SessionInfo; 
             {skills.length ? (
               <ul className="skillrows">
                 {skills.map((k) => {
-                  const l = firstLessonOfModule(SKILL_MODULE[k.name]);
+                  const l = lessonForSkill(k.name);
                   return (
                     <li key={k.name}>
                       <span>{k.name}</span>

@@ -13,7 +13,7 @@ import { VideoTimer } from "./VideoTimer";
 import { VideoCall } from "./VideoCall";
 import { Scoring } from "./Scoring";
 import { OfficerRoom } from "./OfficerRoom";
-import { SKILL_MODULE } from "@/lib/practice-insights";
+import { SKILL_LESSON, SKILL_MODULE, SKILL_VIDEO } from "@/lib/practice-insights";
 import { DRILLS } from "@/lib/coach";
 import { videosForSkill } from "@/lib/video-practice";
 import { canReviewSims, EXPERT_CHECKS_ON } from "@/lib/review";
@@ -26,10 +26,16 @@ async function learnFor(names: string[], content: string[]) {
   const out: { name: string; lesson?: { id: string; title: string }; video?: { id: string; title: string }; drill: boolean }[] = [];
   for (const name of names) {
     const n = SKILL_MODULE[name];
-    const lesson = n && moduleOn(content, n) ? await db.lesson.findFirst({ where: { course: { sort: 1000 + n, org: { isPlatform: true } } }, orderBy: { sort: "asc" }, select: { id: true, title: true } }) : null;
-    const nos = videosForSkill(name);
-    const vids = nos.length && content.includes("guide:videos") ? await db.videoTraining.findMany({ where: { academyNo: { in: nos }, published: true }, orderBy: { academyNo: "asc" }, select: { id: true, title: true, category: true } }) : [];
-    const video = vids.find((v) => videoAllowed(v.category, content));
+    const [ln, lt] = SKILL_LESSON[name] ?? [n, ""];
+    const inModule = (m: number) => ({ course: { sort: 1000 + m, org: { isPlatform: true } } });
+    const lesson = ln && moduleOn(content, ln)
+      ? (lt ? await db.lesson.findFirst({ where: { ...inModule(ln), title: lt }, select: { id: true, title: true } }) : null) ??
+        await db.lesson.findFirst({ where: inModule(ln), orderBy: { sort: "asc" }, select: { id: true, title: true } })
+      : null;
+    const best = SKILL_VIDEO[name];
+    const nos = [...(best ? [best] : []), ...videosForSkill(name).filter((x) => x !== best)];
+    const vids = nos.length && content.includes("guide:videos") ? await db.videoTraining.findMany({ where: { academyNo: { in: nos }, published: true }, orderBy: { academyNo: "asc" }, select: { id: true, title: true, category: true, academyNo: true } }) : [];
+    const video = nos.map((no) => vids.find((v) => v.academyNo === no)).find((v) => v && videoAllowed(v.category, content));
     out.push({ name, lesson: lesson ?? undefined, video: video ? { id: video.id, title: video.title } : undefined, drill: Boolean(DRILLS[name]) });
   }
   return out;

@@ -14,11 +14,33 @@ export type SimRow = {
 export const SKILL_MODULE: Record<string, number> = {
   "Rapport and opening": 4,
   "Discovery questions": 4,
-  "Listening and reflecting": 26,
+  "Listening and reflecting": 4,
   "Connecting to impact": 27,
   "Purpose achieved": 5,
   "Handling objections": 6,
-  "Clear next step": 6,
+  "Clear next step": 4,
+};
+
+/** The one Academy lesson that best teaches each rubric area: [module number, lesson title]. */
+export const SKILL_LESSON: Record<string, [number, string]> = {
+  "Rapport and opening": [4, "Structuring the discovery visit"],
+  "Discovery questions": [4, "Open questions and listening"],
+  "Listening and reflecting": [4, "Open questions and listening"],
+  "Connecting to impact": [27, "Impact stories: finding them, getting consent and writing without poverty tourism"],
+  "Purpose achieved": [5, "The words of the ask and the silence after"],
+  "Handling objections": [6, "Answering the five most common objections"],
+  "Clear next step": [4, "Moves management"],
+};
+
+/** The academy video (by number) that best teaches each rubric area. */
+export const SKILL_VIDEO: Record<string, number> = {
+  "Rapport and opening": 9,
+  "Discovery questions": 10,
+  "Listening and reflecting": 10,
+  "Connecting to impact": 54,
+  "Purpose achieved": 13,
+  "Handling objections": 34,
+  "Clear next step": 11,
 };
 
 const cats = (fb: unknown): { name: string; score: number }[] => {
