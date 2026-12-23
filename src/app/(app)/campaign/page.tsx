@@ -80,7 +80,7 @@ export default async function CampaignProgress() {
               {bands.map((b) => (
                 <div className="gr" key={b.min}>
                   <div className="lv"><b>{money(b.min)}+</b><small>{b.count} gift{b.count > 1 ? "s" : ""} · {money(b.min * b.count)}</small></div>
-                  <div className="sq" aria-label={`${b.secured} of ${b.count} gifts secured`}>
+                  <div className="sq" role="img" aria-label={`${b.secured} of ${b.count} gifts secured`}>
                     {Array.from({ length: Math.max(b.count, b.secured) }, (_, k) => <i key={k} className={k < b.secured ? (k < b.count ? "on" : "x") : ""} />)}
                   </div>
                   <div className="num"><b>{b.secured}</b> of {b.count}</div>

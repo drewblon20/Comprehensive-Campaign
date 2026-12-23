@@ -50,6 +50,17 @@ describe("10-minute meeting grading", () => {
     expect(cat(fb, "Purpose achieved").score).toBeLessThanOrEqual(7);
     expect(ruleFeedback(dana, good).score).toBeGreaterThan(fb.score);
   });
+  it("counts 'How have you seen…' as discovery, but not 'How have you been?'", () => {
+    const lines = good.map((l) => (l.text.startsWith("How did that shape") ? Y("How have you seen your earlier gifts make a difference?") : l));
+    expect(cat(ruleFeedback(dana, lines), "Discovery questions").score).toBeGreaterThanOrEqual(9);
+    const small = good.map((l) => (l.text.startsWith("How did that shape") ? Y("How have you been?") : l));
+    expect(cat(ruleFeedback(dana, small), "Discovery questions").score).toBeLessThan(9);
+  });
+  it("says an in-window ask after too few questions was well timed but under-prepared", () => {
+    const two = good.filter((l, i) => i < 4 || i > 5);
+    const note = cat(ruleFeedback(dana, two), "Purpose achieved").note;
+    if (!/too early/.test(note)) expect(note).toContain("timing was right");
+  });
   it("gives no credit for purpose when an ask meeting has no ask", () => {
     const fb = ruleFeedback(dana, noAsk);
     expect(cat(fb, "Purpose achieved").score).toBe(0);

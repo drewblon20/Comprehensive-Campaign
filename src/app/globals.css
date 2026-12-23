@@ -40,8 +40,8 @@ code { overflow-wrap: anywhere; }
 .who { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; }
 .hero { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between; margin-top: 28px; }
 .big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
-.big strong { font-size: clamp(48px, 8vw, 84px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
-.big span { font-size: 18px; color: #c9d3e3; }
+.big > strong { font-size: clamp(48px, 8vw, 84px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.big > span { font-size: 18px; color: #c9d3e3; }
 .facts { display: grid; grid-template-columns: repeat(3, max-content); gap: 4px 28px; }
 .facts b { display: block; font-size: 24px; font-weight: 700; white-space: nowrap; }
 .facts span { font-size: 14px; color: #9fb0c9; }
@@ -391,6 +391,8 @@ h1 { font-weight: 900; letter-spacing: -0.03em; }
 .landlogo { width: min(100%, 420px); aspect-ratio: 1; border-radius: 24px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.55); display: block; }
 .authlogo { width: min(100%, 300px); border-radius: 18px; display: block; }
 .kicker { font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sky); font-weight: 600; }
+/* On light backgrounds the sky blue is too faint to read. */
+.vh .kicker { color: light-dark(#1f5a96, var(--sky)); }
 
 /* ---------- people ---------- */
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr)); gap: 12px; }
@@ -500,7 +502,7 @@ h1 { font-weight: 900; letter-spacing: -0.03em; }
 .calday { font-size: .78rem; font-weight: 600; color: var(--mut); padding: 6px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .calcell { min-height: 96px; padding: 4px 6px 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; }
 .calcell.out { background: color-mix(in srgb, var(--line) 25%, transparent); }
-.calcell.out .caln { opacity: .45; }
+.calcell.out .caln { color: var(--mut); font-weight: 500; }
 .calcell.today .caln { background: var(--gold); color: var(--on-gold); border-radius: 999px; padding: 0 7px; }
 .caln { font-size: .8rem; font-weight: 600; align-self: flex-start; }
 .calitem { display: block; font-size: .74rem; line-height: 1.25; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: #fff; background: var(--hd2); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }

@@ -40,15 +40,15 @@ export function Calendar({ items }: { items: CalItem[] }) {
       <p className="calkey small">
         {(["event", "leadership", "talk", "mine", "training"] as const).map((k) => <span key={k}><i className={"dot " + k} aria-hidden="true" />{KIND_LABEL[k]}</span>)}
       </p>
-      <div className="calgrid" role="grid" aria-readonly="true">
-        {DAYS.map((d) => <div key={d} className="calday" role="columnheader">{d}</div>)}
+      <div className="calgrid">
+        {DAYS.map((d) => <div key={d} className="calday" aria-hidden="true">{d}</div>)}
         {weeks.map((d) => {
           const list = byDay.get(key(d)) ?? [];
           const out = d.getMonth() !== month.getMonth();
           const isToday = key(d) === key(today);
           return (
-            <div key={key(d)} role="gridcell" className={"calcell" + (out ? " out" : "") + (isToday ? " today" : "")}>
-              <span className="caln">{d.getDate()}</span>
+            <div key={key(d)} className={"calcell" + (out ? " out" : "") + (isToday ? " today" : "")}>
+              <span className="caln"><span className="sr-only">{d.toLocaleDateString("en-US", { weekday: "long", month: "long" })} </span>{d.getDate()}</span>
               {list.map((it) => (
                 <Link key={it.id} href={it.href} className={"calitem " + it.kind} title={`${KIND_LABEL[it.kind]}: ${it.title}`}>
                   <b>{time(it.iso)}</b> {it.title}

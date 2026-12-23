@@ -87,7 +87,7 @@ export default async function Readiness({ searchParams }: { searchParams: Promis
         <section className="panel" aria-labelledby="ppl" style={{ marginBottom: 20 }}>
           <h2 id="ppl" className="sech">People</h2>
           <div className="tablewrap">
-            <table className="readiness">
+            <table className="readiness stack">
               <thead><tr><th>Person</th><th>Readiness</th><th className="num">Academy lessons</th><th className="num">Knowledge checks</th><th className="num">Practice score</th><th className="num">Assigned</th><th>Last active</th><th><span className="sr-only">Remind</span></th></tr></thead>
               <tbody>
                 {rows.map(({ m, r, lessonsDone, assignedDone, assignedTotal, overdue, sessions }) => (

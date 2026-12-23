@@ -607,7 +607,8 @@ export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
   const words = (ls: Line[]) => ls.reduce((n, l) => n + l.text.split(/\s+/).length, 0);
   const ratio = words(you) / Math.max(1, words(lines));
   // Pleasantries ("How are you?") aren't discovery questions.
-  const SMALLTALK = /\bhow (are|have) you( been| doing)?\??|how'?s (it going|your (day|week))|how was your (trip|weekend|drive)/i;
+  // Only greetings: "How have you seen your gifts make a difference?" is a real question.
+  const SMALLTALK = /\bhow are you( doing)?\b|\bhow have you been\b|how'?s (it going|your (day|week))|how was your (trip|weekend|drive)/i;
   const discovery = (t: string) => isOpen(t) && !(SMALLTALK.test(t) && t.split(/\?/).filter((x) => x.trim()).length <= 2 && t.trim().split(/\s+/).length < 12);
   const open = you.filter((l) => discovery(l.text)).length;
   const reflect = you.filter((l) => REFLECT.test(l.text)).length;
@@ -664,7 +665,7 @@ export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
       note: wantsAsk
         ? askIdx < 0
           ? `The meeting was for an ask, and no ask was made. In 10 minutes, ask between minutes ${ASK_WINDOW.from} and 8.`
-          : `${AMOUNT.test(askLine) ? `You made a specific ask at ${mm(askMin!)}: ${q(askLine)}` : `Your ask at ${mm(askMin!)}, ${q(askLine)}, needs an amount and a purpose.`}${tooEarly ? ` It came too early: after ${qsBeforeAsk} discovery ${qsBeforeAsk === 1 ? "question" : "questions"}. Earn it with ${DISCOVERY_TARGET} questions and a confirmed interest first, around minutes ${ASK_WINDOW.from} to 8.` : tooLate ? " It came late, leaving little time for their answer and a next step. Aim for minutes 5 to 8." : " Good timing."}`
+          : `${AMOUNT.test(askLine) ? `You made a specific ask at ${mm(askMin!)}: ${q(askLine)}` : `Your ask at ${mm(askMin!)}, ${q(askLine)}, needs an amount and a purpose.`}${tooEarly ? (askMin! < ASK_WINDOW.from ? ` It came too early: after ${qsBeforeAsk} discovery ${qsBeforeAsk === 1 ? "question" : "questions"}. Earn it with ${DISCOVERY_TARGET} questions and a confirmed interest first, around minutes ${ASK_WINDOW.from} to 8.` : ` The timing was right, but it came after only ${qsBeforeAsk} discovery ${qsBeforeAsk === 1 ? "question" : "questions"}. Ask ${DISCOVERY_TARGET} first so the amount and purpose fit what they told you.`) : tooLate ? " It came late, leaving little time for their answer and a next step. Aim for minutes 5 to 8." : " Good timing."}`
         : open >= DISCOVERY_TARGET && next ? "You learned what matters to them and secured a next step." : `Learn what matters to them (${DISCOVERY_TARGET} questions) and use minutes 7 to 10 for an invitation or next step.` },
     { name: "Handling objections", score: c(concernIdx < 0 ? (you.some((l) => ACK.test(l.text)) ? 8 : 5) : acknowledged ? 8 : 3), note: concernIdx < 0 ? "No concern came up; a deeper conversation usually surfaces one." : acknowledged ? `When ${p.name.split(" ")[0]} raised ${q(lines[concernIdx].text)}, you acknowledged it first.` : `When ${p.name.split(" ")[0]} said ${q(lines[concernIdx].text)}, acknowledge it before answering ("That's a fair question").` },
     { name: "Clear next step",
