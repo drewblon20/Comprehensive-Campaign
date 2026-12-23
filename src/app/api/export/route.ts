@@ -1,5 +1,5 @@
 // Spreadsheet export of an organization's own prospects or gifts, for owners and admins.
-import { getApiSession } from "@/lib/auth";
+import { getApiSession, recentStepUp } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canManageTeam } from "@/lib/permissions";
 import { audit, AUDIT_LABEL } from "@/lib/audit";
@@ -17,6 +17,8 @@ const csv = (rows: unknown[][]) => "﻿" + rows.map((r) => r.map(cell).join(",")
 export async function GET(req: Request) {
   const s = await getApiSession();
   if (!s || !canManageTeam(s.role)) return new Response("Not allowed", { status: 403 });
+  // Downloads need a fresh password check (Settings › Your data).
+  if (!(await recentStepUp())) return Response.redirect(new URL("/settings/data?confirm=1", req.url), 303);
   const type = new URL(req.url).searchParams.get("type");
   const day = new Date().toISOString().slice(0, 10);
   if (type === "log") {

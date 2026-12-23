@@ -53,6 +53,8 @@ export default function Security() {
         <li>Repeated failed sign-ins are paused for 15 minutes, and password-reset requests are rate-limited.</li>
         <li>Every form is validated on the server, and every database query is scoped to the signed-in organization.</li>
         <li>Data exports are protected against spreadsheet formula injection.</li>
+        <li>Downloading donor data or a full export requires re-entering your password (and two-step code, if on) within the last 10 minutes.</li>
+        <li>Pages send a strict content security policy: only scripts the app itself delivers can run, which blocks injected scripts. Pages can&rsquo;t be embedded in other sites.</li>
         <li>The database is a managed service that stores data redundantly and supports restoring to an earlier point in time within the provider&rsquo;s restore window. Application releases can be rolled back in minutes.</li>
         <li>Software dependencies are checked for known vulnerabilities before each release and automatically every week.</li>
         <li>Actions by CC staff with admin access, such as changing an organization&rsquo;s people or features, appear in that organization&rsquo;s own access log.</li>

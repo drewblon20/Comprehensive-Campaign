@@ -16,6 +16,8 @@ export const AUDIT_LABEL: Record<string, string> = {
   "import.crm": "Imported CRM records",
   "export.org": "Downloaded all organization data",
   "export.log": "Downloaded the access log",
+  "stepup.ok": "Confirmed password for a download",
+  "stepup.fail": "Wrong password for a download",
   "login.ok": "Signed in",
   "login.fail": "Wrong password",
   "login.code_fail": "Wrong two-step code",

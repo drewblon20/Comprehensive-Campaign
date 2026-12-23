@@ -149,3 +149,23 @@ export async function getApiSession(): Promise<SessionInfo | null> {
   const s = await getSession();
   return s && !s.mfaSetupNeeded ? s : null;
 }
+
+/** How long a password re-check unlocks sensitive actions such as data downloads. */
+export const STEP_UP_MINUTES = 10;
+
+async function currentSessionRow() {
+  const token = (await cookies()).get(COOKIE)?.value;
+  if (!token) return null;
+  return db.session.findUnique({ where: { id: sha256(token) } });
+}
+
+/** True when the person re-entered their password (and code) in the last few minutes. */
+export async function recentStepUp(): Promise<boolean> {
+  const s = await currentSessionRow();
+  return Boolean(s?.stepUpAt && Date.now() - s.stepUpAt.getTime() < STEP_UP_MINUTES * 60_000);
+}
+
+export async function markStepUp() {
+  const s = await currentSessionRow();
+  if (s) await db.session.update({ where: { id: s.id }, data: { stepUpAt: new Date() } });
+}

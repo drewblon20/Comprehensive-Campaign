@@ -288,6 +288,8 @@ model Session {
   mfaPending Boolean      @default(false)
   /// For signing people out after a period of inactivity
   lastSeenAt DateTime     @default(now())
+  /// When the person last re-entered their password (and code) for a sensitive action, such as a data download
+  stepUpAt   DateTime?
   user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
 

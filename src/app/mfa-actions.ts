@@ -5,7 +5,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
-import { completePendingLogin, getPendingLogin, getSession, hashPassword, mfaRequiredFor, requireSession, requireSuperAdmin, sha256, verifyPassword } from "@/lib/auth";
+import { completePendingLogin, getPendingLogin, getSession, hashPassword, markStepUp, mfaRequiredFor, requireSession, requireSuperAdmin, sha256, verifyPassword } from "@/lib/auth";
 import { newRecoveryCodes, newTotpSecret, verifyTotp } from "@/lib/totp";
 import { open, seal } from "@/lib/secretbox";
 import { auditRaw, clientNote } from "@/lib/audit";
@@ -160,4 +160,26 @@ export async function adminResetMfa(_: FormState, fd: FormData): Promise<FormSta
   ]);
   if (u.memberships[0]) await auditRaw(u.memberships[0].orgId, s.user.id, "mfa.off", `CC admin reset two-step sign-in for ${u.name}`);
   return { ok: `${u.name}'s two-step sign-in is cleared. They'll set it up again at their next sign-in if it's required.` };
+}
+
+/** Re-checks the password, and the two-step code when it's on, before a sensitive action. */
+export async function confirmIdentity(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireSession();
+  const u = await db.user.findUniqueOrThrow({ where: { id: s.user.id } });
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const fails = await recentFailures(u.email, ip);
+  if (overLimit(fails.email, fails.ip)) return { error: "Too many attempts. Wait 15 minutes and try again." };
+  const okPw = await verifyPassword(String(fd.get("password") ?? ""), u.passwordHash);
+  const okCode = !u.totpEnabledAt || (okPw && (await checkCode(u, String(fd.get("code") ?? ""))) !== null);
+  if (!okPw || !okCode) {
+    await recordFailure(u.email, ip);
+    await auditRaw(s.org.id, u.id, "stepup.fail", clientNote(h));
+    return { error: u.totpEnabledAt ? "That password or code isn't right." : "That password isn't right." };
+  }
+  await clearFailures(u.email);
+  await markStepUp();
+  await auditRaw(s.org.id, u.id, "stepup.ok", clientNote(h));
+  const next = String(fd.get("next") ?? "");
+  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/settings/data?unlocked=1");
 }

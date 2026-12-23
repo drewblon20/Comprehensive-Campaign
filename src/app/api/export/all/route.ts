@@ -1,7 +1,7 @@
 // Everything an organization has stored, as one JSON file, for owners and admins:
 // for leaving the service, a records request or a security review. Secrets are left out.
 import { Prisma } from "@prisma/client";
-import { getApiSession } from "@/lib/auth";
+import { getApiSession, recentStepUp } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { audit } from "@/lib/audit";
 
@@ -15,9 +15,11 @@ const SKIP_FIELDS = new Set(["passwordHash", "totpSecret", "totpLastStep", "reco
 const clean = (rows: Record<string, unknown>[]) =>
   rows.map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !SKIP_FIELDS.has(k)).map(([k, v]) => [k, typeof v === "bigint" ? v.toString() : v])));
 
-export async function GET() {
+export async function GET(req: Request) {
   const s = await getApiSession();
   if (!s || !(s.role === "OWNER" || s.role === "ADMIN")) return new Response("Not allowed", { status: 403 });
+  // Downloads need a fresh password check (Settings › Your data).
+  if (!(await recentStepUp())) return Response.redirect(new URL("/settings/data?confirm=1", req.url), 303);
   const orgId = s.org.id;
   const campaignIds = (await db.campaign.findMany({ where: { orgId }, select: { id: true } })).map((c) => c.id);
   const out: Record<string, unknown> = {
