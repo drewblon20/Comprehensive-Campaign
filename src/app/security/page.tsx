@@ -65,6 +65,7 @@ export default function Security() {
       <ul>
         <li>We investigate suspected incidents immediately, contain them, and notify affected organizations within 72 hours of confirming a breach.</li>
         <li>After an incident we share what happened and what we changed so it doesn&rsquo;t happen again.</li>
+        <li>To report a security problem or a suspected vulnerability, email <a href="mailto:security@comprehensivecampaign.com">security@comprehensivecampaign.com</a>.</li>
       </ul>
 
       <h2>What we ask of every user</h2>
@@ -73,7 +74,7 @@ export default function Security() {
         <li>Sign out on shared computers, and lock your screen when you step away.</li>
         <li>Download donor exports only when needed, keep them on organization-managed devices, and delete them when done.</li>
         <li>Never paste donor information into AI tools outside the platform.</li>
-        <li>Report a lost device, a suspicious email asking for your password, or anything that looks wrong within 24 hours to your administrator and to us.</li>
+        <li>Report a lost device, a suspicious email asking for your password, or anything that looks wrong within 24 hours to your administrator and to us at <a href="mailto:security@comprehensivecampaign.com">security@comprehensivecampaign.com</a>.</li>
         <li>Follow the <a href="/acceptable-use">Acceptable Use Policy</a>, especially on sensitive information.</li>
       </ul>
 
