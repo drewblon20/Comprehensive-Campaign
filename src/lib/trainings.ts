@@ -4,7 +4,7 @@
 import { db } from "@/lib/db";
 import { explainError, icsLinks, keepLiveFree, parseEventPageText, parseIcs, parseJsonLdEvents, robotsAllows, type FoundTraining } from "@/lib/training-feed";
 
-const UA = "TheComprehensiveCampaign/1.0 (+https://comprehensive-campaign.vercel.app)";
+const UA = "TheComprehensiveCampaign/1.0 (+https://thecomprehensivecampaign.com)";
 
 export const DEFAULT_SOURCES: { name: string; url: string }[] = [
   { name: "CASE", url: "https://www.case.org/conferences-training" },

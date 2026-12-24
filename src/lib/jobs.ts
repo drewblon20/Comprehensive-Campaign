@@ -265,7 +265,7 @@ export async function refreshJobs(): Promise<{ added: number; sources: { source:
     async (src) => {
       try {
         const res = await fetch(src.url, {
-          headers: { "User-Agent": "TheComprehensiveCampaign/1.0 (+https://comprehensive-campaign.vercel.app)", Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml" },
+          headers: { "User-Agent": "TheComprehensiveCampaign/1.0 (+https://thecomprehensivecampaign.com)", Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml" },
           signal: AbortSignal.timeout(10_000),
           cache: "no-store",
         });

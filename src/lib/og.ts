@@ -36,7 +36,7 @@ export async function fetchPreview(url: string, timeoutMs = 6000): Promise<Previ
       const res = await fetch(current, {
         redirect: "manual",
         signal: AbortSignal.timeout(timeoutMs),
-        headers: { "User-Agent": "Mozilla/5.0 (compatible; TheComprehensiveCampaign/1.0; +https://comprehensive-campaign.vercel.app)", Accept: "text/html" },
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; TheComprehensiveCampaign/1.0; +https://thecomprehensivecampaign.com)", Accept: "text/html" },
         cache: "no-store",
       });
       if (res.status >= 300 && res.status < 400) {
