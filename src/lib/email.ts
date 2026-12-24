@@ -60,4 +60,4 @@ export async function sendEmail(to: string, subject: string, body: { html: strin
   }
 }
 
-export const appUrl = () => process.env.APP_URL ?? "https://thecomprehensivecampaign.com";
+export const appUrl = () => process.env.APP_URL ?? "https://comprehensivecampaign.com";

@@ -2,7 +2,7 @@
 export const dynamic = "force-static";
 
 export function GET() {
-  const base = (process.env.APP_URL ?? "https://thecomprehensivecampaign.com").replace(/\/$/, "");
+  const base = (process.env.APP_URL ?? "https://comprehensivecampaign.com").replace(/\/$/, "");
   const expires = new Date(Date.now() + 300 * 86_400_000).toISOString();
   const body = [
     `Contact: ${base}/#pilot`,

@@ -74,7 +74,7 @@ export async function refreshWire(): Promise<{ added: number; images: number; so
     SOURCES.map(async (src) => {
       try {
         const res = await fetch(src.url, {
-          headers: { "User-Agent": "TheComprehensiveCampaign/1.0 (+https://thecomprehensivecampaign.com)", Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml" },
+          headers: { "User-Agent": "TheComprehensiveCampaign/1.0 (+https://comprehensivecampaign.com)", Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml" },
           signal: AbortSignal.timeout(10_000),
           cache: "no-store",
         });
