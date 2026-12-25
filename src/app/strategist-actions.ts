@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
+import { pastPlans } from "@/lib/strategist-past";
 import { requireFeature } from "@/lib/auth";
 import type { FormState } from "./actions";
 import type { Line } from "@/lib/simulator";
@@ -41,8 +42,12 @@ export async function startStrategist(_: FormState, fd: FormData): Promise<FormS
   const role = ROLES.find((r) => r.key === v("role"))?.key ?? ROLES.find((r) => r.key === member?.team)?.key ?? "Major Gifts";
   const focus = FOCUSES.find((f) => f[0] === v("focus"))?.[0] ?? "situation";
   const g = v("face");
+  const past = await pastPlans(s.user.id, s.org.id);
+  // The same strategist as last time, unless they asked for a different face.
+  const prev = past[0]?.strategist;
+  const keep = prev && (g === "" || g === prev.gender);
   const setup: StrategistSetup = {
-    strategist: strategistName(g === "woman" || g === "man" ? g : ""),
+    strategist: keep ? prev : strategistName(g === "woman" || g === "man" ? g : ""),
     role,
     focus,
     situation: v("situation").slice(0, 1200),
@@ -58,8 +63,8 @@ export async function startStrategist(_: FormState, fd: FormData): Promise<FormS
   const go = () => startStrategistVideo(sim.id, {
     gender: setup.strategist.gender,
     name: `Strategy session with ${setup.person.name}`,
-    context: strategistPrompt(setup, k, org.strategyNotes),
-    greeting: strategistGreeting(setup, k.orgName),
+    context: strategistPrompt(setup, k, org.strategyNotes, past.map((x) => x.plan)),
+    greeting: strategistGreeting(setup, k.orgName, past[0]?.plan),
     minutes: STRATEGIST_MINUTES,
   }, base);
   let r = await go();

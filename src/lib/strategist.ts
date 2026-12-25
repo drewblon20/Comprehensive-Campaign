@@ -49,6 +49,16 @@ export type StrategistSetup = {
 
 export type StrategistPlan = { summary: string; steps: string[]; line: string };
 
+/** An earlier session's plan, for the strategist to pick up from. Private to the person. */
+export type PastPlan = { date: string; focus: string; summary: string; steps: string[] };
+
+const shortStep = (t: string) => t.replace(/^(first|second|third|\d+)[,.:)\s-]*/i, "").replace(/\s+/g, " ").trim().slice(0, 140);
+
+/** What the strategist knows about earlier sessions, oldest first, most recent last. */
+export function pastText(past: PastPlan[]): string {
+  return past.slice().reverse().map((x, i, a) => `${i === a.length - 1 ? "Most recent" : "Earlier"} session (${x.date}, ${x.focus}): ${x.summary.trim() || "no summary"}${x.steps.length ? `\n  Plan: ${x.steps.map((t, j) => `${j + 1}. ${shortStep(t)}`).join(" ")}` : ""}`).join("\n");
+}
+
 /** What a seasoned advancement advisor knows, whatever the institution. */
 const INDUSTRY = `What you know about the profession (general practice; apply it, don't lecture it):
 - The donor cycle: identify, qualify, cultivate, solicit, steward. Moves management: every top prospect has a strategy, a next step and a date. A healthy major gift portfolio is about 100-150 assigned prospects, with roughly 12-15 meaningful contacts a month, and most gifts closing 12-24 months after qualification.
@@ -64,7 +74,7 @@ const INDUSTRY = `What you know about the profession (general practice; apply it
 - Ethics: the Donor Bill of Rights and the AFP and CASE codes; donor privacy; no pressure on vulnerable donors; gift acceptance policies decide what can be accepted.`;
 
 /** The strategist's instructions for this session. */
-export function strategistPrompt(o: StrategistSetup, k: OrgKnowledge, notes: string): string {
+export function strategistPrompt(o: StrategistSetup, k: OrgKnowledge, notes: string, past: PastPlan[] = []): string {
   const role = ROLES.find((r) => r.key === o.role);
   const focus = FOCUSES.find((f) => f[0] === o.focus)?.[1] ?? o.focus;
   const first = o.person.name.split(" ")[0] || "there";
@@ -73,7 +83,7 @@ export function strategistPrompt(o: StrategistSetup, k: OrgKnowledge, notes: str
 They booked this session for: ${focus}.${o.situation ? `\nWhat they wrote beforehand: "${o.situation}"` : ""}
 
 How you run the session:
-1. Greet them by first name, warmly and briefly. ${o.situation ? "Show you read what they wrote, then ask one question to understand it better." : "Ask what they'd like to work through today."}
+1. Greet them by first name, warmly and briefly.${past.length ? " You have met before (see your notes from earlier sessions below). Ask how the most recent plan went, naming one step specifically; listen, acknowledge progress, and help briefly with anything that stalled. Keep this check-in to a minute or two unless they want to stay on it, then turn to today." : ""} ${o.situation ? "Show you read what they wrote, then ask one question to understand it better." : "Ask what they'd like to work through today."}
 2. Diagnose before advising. Ask two or three sharp questions, one at a time: the goal, what they've tried, who's involved, the timeline, what's in the way.
 3. Advise like an experienced mentor: concrete, practical and specific to their role and to ${k.orgName}. Give your honest view, including when you'd do it differently. Offer a few exact words they could say or write when that helps.
 4. Use what you know about ${k.orgName} below when it fits (campaign, priorities, stories, policies, people). Use ONLY those institutional facts; never invent numbers, names, programs or policies. If something about the institution isn't there, say so and suggest who they could ask.
@@ -85,15 +95,19 @@ Style: one to four short spoken sentences per turn; one question at a time; no l
 ${INDUSTRY}
 
 What you know about ${k.orgName} (from the institution itself):
-${knowledgeText(k)}${notes.trim() ? `\n\nNotes the advancement office wrote for you (policies, structure, goals, how things work here):\n${notes.trim()}` : ""}
+${knowledgeText(k)}${past.length ? `\n\nYour notes from earlier sessions with ${first} (private between the two of you; refer to them naturally, never read them out):\n${pastText(past)}` : ""}${notes.trim() ? `\n\nNotes the advancement office wrote for you (policies, structure, goals, how things work here):\n${notes.trim()}` : ""}
 
 This video session lasts at most ${STRATEGIST_MINUTES} minutes. Address ${first} by name now and then.`;
 }
 
 /** The strategist's first words. */
-export function strategistGreeting(o: StrategistSetup, orgName: string): string {
+export function strategistGreeting(o: StrategistSetup, orgName: string, last?: PastPlan): string {
   const first = o.person.name.split(" ")[0];
   const me = o.strategist.name.replace(/^Dr\. /, "").split(" ")[0];
+  if (last) {
+    const step = last.steps[0] ? shortStep(last.steps[0]).replace(/[.!]+$/, "") : "";
+    return `Hi ${first}, good to see you again. ${step ? `Last time we planned for you to ${step.charAt(0).toLowerCase() + step.slice(1)}. How did that go?` : "How did things go with the plan from last time?"}`;
+  }
   return o.situation
     ? `Hi ${first}, I'm ${me}. Thanks for sending a note ahead of time. I read it, and I'd like to understand it a little better before I give you my take.`
     : `Hi ${first}, I'm ${me}. Good to meet you. I've worked with a lot of teams like ${orgName}'s. What would you like to work through today?`;

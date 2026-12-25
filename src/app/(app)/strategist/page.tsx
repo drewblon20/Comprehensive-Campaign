@@ -7,6 +7,7 @@ import { callPlan } from "@/lib/coldcall";
 import { FOCUSES, ROLES, SESSIONS_PER_PERSON, STRATEGIST_MINUTES, type StrategistPlan, type StrategistSetup } from "@/lib/strategist";
 import { canManageTeam } from "@/lib/permissions";
 import { videoEnabled } from "@/lib/tavus";
+import { pastPlans } from "@/lib/strategist-past";
 
 export const metadata = { title: "Strategist" };
 
@@ -22,6 +23,8 @@ export default async function Strategist() {
   const org = await db.organization.findUniqueOrThrow({ where: { id: s.org.id }, select: { strategyNotes: true, caseStatement: true, talkingPoints: true } });
   const thin = !org.strategyNotes.trim() && org.caseStatement.trim().length < 150;
   const past = await db.simSession.findMany({ where: { userId: s.user.id, orgId: s.org.id, mode: "strategist", endedAt: { not: null } }, orderBy: { createdAt: "desc" }, take: 10, select: { id: true, persona: true, feedback: true, createdAt: true } });
+
+  const last = (await pastPlans(s.user.id, s.org.id))[0];
 
   return (
     <main className="band">
@@ -48,6 +51,14 @@ export default async function Strategist() {
         ) : (
           <section className="panel" aria-labelledby="ns" style={{ marginBottom: 24 }}>
             <h2 id="ns">Book a session now</h2>
+            {last && (
+              <div className="teamcard small" style={{ marginBottom: 16 }}>
+                <b>Picking up from {last.plan.date}</b> ({last.plan.focus.toLowerCase()}) with {last.strategist.name}.
+                {last.plan.summary && <> {last.plan.summary}</>}
+                {last.plan.steps.length > 0 && <ol style={{ margin: "6px 0 6px 18px" }}>{last.plan.steps.map((x) => <li key={x}>{x}</li>)}</ol>}
+                {last.strategist.name.split(" ")[last.strategist.name.startsWith("Dr.") ? 1 : 0]} will start by asking how this went, then turn to today. Only you see your plans and sessions.
+              </div>
+            )}
             <ActionForm action={startStrategist} submitLabel={left ? "Start the video session" : "No sessions left this month"} className="form">
               <Field label="Your area" name="role">
                 <select id="role" name="role" defaultValue={myRole}>{ROLES.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}</select>
@@ -63,7 +74,7 @@ export default async function Strategist() {
               </Field>
               <fieldset className="field wide focuschips tight">
                 <legend>Strategist</legend>
-                <label className="chip"><input type="radio" name="face" value="" defaultChecked /><span><b>Either</b></span></label>
+                <label className="chip"><input type="radio" name="face" value="" defaultChecked /><span><b>{last ? `Same as last time (${last.strategist.name})` : "Either"}</b></span></label>
                 <label className="chip"><input type="radio" name="face" value="woman" /><span><b>Woman</b></span></label>
                 <label className="chip"><input type="radio" name="face" value="man" /><span><b>Man</b></span></label>
               </fieldset>

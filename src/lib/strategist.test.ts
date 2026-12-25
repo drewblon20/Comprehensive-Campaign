@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planFrom, sessionsLeft, strategistGreeting, strategistPrompt, type StrategistSetup } from "./strategist";
+import { pastText, planFrom, sessionsLeft, strategistGreeting, strategistPrompt, type StrategistSetup } from "./strategist";
 import type { OrgKnowledge } from "./officer";
 
 const k: OrgKnowledge = {
@@ -10,6 +10,24 @@ const k: OrgKnowledge = {
 const setup: StrategistSetup = { strategist: { name: "Dr. Elaine Porter", gender: "woman" }, role: "Annual Giving", focus: "program", situation: "Our day of giving dropped 12%.", person: { name: "Jordan Lee", title: "Director of Annual Giving" } };
 
 describe("strategist", () => {
+  const past = [
+    { date: "December 2", focus: "Grow or fix a program", summary: "Rebuild the day of giving around class ambassadors.", steps: ["First, recruit ten class ambassadors by January 15.", "Second, secure a $25,000 match.", "Third, send the save-the-date."] },
+    { date: "November 4", focus: "My career and growth", summary: "Earlier talk.", steps: [] },
+  ];
+  it("picks up from earlier sessions when there are some", () => {
+    const t = strategistPrompt(setup, k, "", past);
+    expect(t).toMatch(/You have met before/);
+    expect(t).toMatch(/Most recent session \(December 2, Grow or fix a program\)/);
+    expect(t).toMatch(/1\. recruit ten class ambassadors/);
+    expect(t).toMatch(/never read them out/);
+    expect(pastText(past).indexOf("November 4")).toBeLessThan(pastText(past).indexOf("December 2"));
+    expect(strategistGreeting(setup, "Texas Tech", past[0])).toBe("Hi Jordan, good to see you again. Last time we planned for you to recruit ten class ambassadors by January 15. How did that go?");
+  });
+  it("starts fresh with no earlier sessions", () => {
+    const t = strategistPrompt(setup, k, "");
+    expect(t).not.toMatch(/met before|earlier sessions/);
+    expect(strategistGreeting(setup, "Texas Tech")).toMatch(/Thanks for sending a note/);
+  });
   it("brings the institution's knowledge, the office's notes and general industry knowledge", () => {
     const t = strategistPrompt(setup, k, "Giving societies: President's Circle at $1,000 a year.");
     expect(t).toMatch(/Unmatched/);
