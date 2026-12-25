@@ -12,7 +12,7 @@ import { assignLearning, removeAssignment, sendNudge } from "../../../readiness-
 import { ActionForm } from "@/components/ActionForm";
 import { db } from "@/lib/db";
 import { personPractice, skillAverages, SKILL_MODULE, type SimRow } from "@/lib/practice-insights";
-import { videoMinutesUsed } from "@/app/sim-actions";
+import { videoMinutesAllowed, videoMinutesUsed } from "@/app/sim-actions";
 import { VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 import { Field } from "@/components/Field";
 import { AUDIENCES, AUDIENCE_LABEL, isAudience } from "@/lib/content";
@@ -57,6 +57,7 @@ export default async function Readiness({ searchParams }: { searchParams: Promis
   const notPractising = people.filter((x) => x.pr.meetings30 === 0).length;
   const hasVideo = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
   const videoUsed = hasVideo ? await videoMinutesUsed(s.org.id) : 0;
+  const videoAllow = hasVideo ? await videoMinutesAllowed(s.org.id) : { allowed: VIDEO_ORG_MINUTES, carried: 0 };
 
   return (
     <main className="band">
@@ -146,7 +147,7 @@ export default async function Readiness({ searchParams }: { searchParams: Promis
                 <h3 className="teamh">Who is practising</h3>
                 <div className="kpis mini">
                   <div><span>Not practised in 30 days</span><b>{notPractising}</b><span>of {members.length}</span></div>
-                  {hasVideo && <div><span>Video minutes this month</span><b>{videoUsed}</b><span>of {VIDEO_ORG_MINUTES}</span></div>}
+                  {hasVideo && <div><span>Video minutes this month</span><b>{videoUsed}</b><span>of {videoAllow.allowed}{videoAllow.carried ? ` (${videoAllow.carried} carried over)` : ""}</span></div>}
                 </div>
                 <div className="tablewrap">
                   <table className="stack">

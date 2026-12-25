@@ -11,23 +11,28 @@ import { callPlan } from "@/lib/coldcall";
 import { deleteVideo, endVideo, fetchTranscript, startStrategistVideo, sweepOpenVideos, videoEnabled } from "@/lib/tavus";
 import { FOCUSES, PLAN_SCHEMA, ROLES, SESSIONS_PER_PERSON, STRATEGIST_MINUTES, planFrom, strategistGreeting, strategistName, strategistPrompt, type StrategistPlan, type StrategistSetup } from "@/lib/strategist";
 import { loadKnowledge } from "./sim-actions";
+import { hadAllOfLastMonth, monthStart, withRollover } from "@/lib/rollover";
 
-const monthStart = () => {
-  const n = new Date();
-  return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), 1));
-};
+/** Strategist sessions this person started in a calendar month (0 = this month, 1 = last month). */
+export async function strategistSessionsThisMonth(userId: string, orgId: string, monthsAgo = 0): Promise<number> {
+  return db.simSession.count({ where: { userId, orgId, mode: "strategist", videoStart: { gte: monthStart(monthsAgo), lt: monthStart(monthsAgo - 1) } } });
+}
 
-/** Strategist sessions this person has started this calendar month. */
-export async function strategistSessionsThisMonth(userId: string, orgId: string): Promise<number> {
-  return db.simSession.count({ where: { userId, orgId, mode: "strategist", videoStart: { gte: monthStart() } } });
+/** This month's strategist sessions for one person: the plan's number plus unused sessions carried from last month. */
+export async function strategistAllowance(userId: string, orgId: string, features: readonly string[]): Promise<{ allowed: number; carried: number }> {
+  const base = SESSIONS_PER_PERSON[callPlan(features)];
+  const m = await db.membership.findFirst({ where: { userId, orgId }, select: { createdAt: true } });
+  if (!m || !hadAllOfLastMonth(m.createdAt)) return { allowed: base, carried: 0 };
+  const allowed = withRollover(base, await strategistSessionsThisMonth(userId, orgId, 1));
+  return { allowed, carried: allowed - base };
 }
 
 /** Books a video session with the strategist, within the person's monthly allowance. */
 export async function startStrategist(_: FormState, fd: FormData): Promise<FormState> {
   const s = await requireFeature("SIMULATOR");
   if (!videoEnabled() || !s.org.features.includes("SIMULATOR_VIDEO")) return { error: "The video strategist isn't turned on for your organization." };
-  const allowed = SESSIONS_PER_PERSON[callPlan(s.org.features)];
-  if ((await strategistSessionsThisMonth(s.user.id, s.org.id)) >= allowed) return { error: `You've used your ${allowed} strategist session${allowed === 1 ? "" : "s"} this month. Your allowance resets on the 1st.` };
+  const { allowed } = await strategistAllowance(s.user.id, s.org.id, s.org.features);
+  if ((await strategistSessionsThisMonth(s.user.id, s.org.id)) >= allowed) return { error: `You've used your ${allowed} strategist session${allowed === 1 ? "" : "s"} this month. New sessions arrive on the 1st.` };
   const today = await db.simSession.count({ where: { userId: s.user.id, mode: "strategist", createdAt: { gte: new Date(Date.now() - 86_400_000) } } });
   if (today >= 3) return { error: "You've started 3 strategist sessions today. Come back tomorrow." };
 

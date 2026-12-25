@@ -11,6 +11,7 @@ import type { FormState } from "./actions";
 import { personaFromProspect } from "@/lib/moves";
 import { seesAllProspects } from "@/lib/permissions";
 import { officerName, officerPrompt, officerReview, type OfficerReview, type OrgKnowledge } from "@/lib/officer";
+import { hadAllOfLastMonth, monthStart, withRollover } from "@/lib/rollover";
 import { endVideo, deleteVideo, fetchTranscript, startVideo, startOfficerVideo, sweepOpenVideos, VIDEO_ORG_MINUTES, videoEnabled } from "@/lib/tavus";
 import { AGE_BANDS, randomPersona, type Locks } from "@/lib/random-donor";
 import { SKILLS } from "@/lib/video-practice";
@@ -61,7 +62,7 @@ async function launchVideo(sim: { id: string; orgId: string; userId: string; per
   // One person is only ever in one video meeting: close their earlier one first, and any left open.
   await sweepOpenVideos({ userId: sim.userId, anyAge: true }).catch(() => 0);
   await sweepOpenVideos().catch(() => 0);
-  if ((await videoMinutesUsed(sim.orgId)) >= VIDEO_ORG_MINUTES) return "limit";
+  if ((await videoMinutesUsed(sim.orgId)) >= (await videoMinutesAllowed(sim.orgId)).allowed) return "limit";
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
   const go = () => (sim.seat === "donor" ? startOfficerVideo : startVideo)(sim.id, sim.persona as Persona, base);
   let r = await go();
@@ -298,12 +299,21 @@ export async function simSay(id: string, text: string): Promise<{ reply?: string
   return { reply: answer.map((l) => l.text).join(" "), lines: next, over: meetingOver(next) };
 }
 
-/** Minutes of video practice an organization has used this calendar month. */
-export async function videoMinutesUsed(orgId: string): Promise<number> {
+/** Minutes of video practice an organization used in a calendar month (0 = this month, 1 = last month). */
+export async function videoMinutesUsed(orgId: string, monthsAgo = 0): Promise<number> {
   const now = new Date();
-  const from = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-  const rows = await db.simSession.findMany({ where: { orgId, mode: "meeting", videoStart: { gte: from } }, select: { videoStart: true, videoEnd: true, endedAt: true } });
-  return Math.round(rows.reduce((n, r) => n + ((r.videoEnd ?? r.endedAt ?? now).getTime() - r.videoStart!.getTime()) / 60_000, 0));
+  const from = monthStart(monthsAgo, now);
+  const to = monthStart(monthsAgo - 1, now);
+  const rows = await db.simSession.findMany({ where: { orgId, mode: "meeting", videoStart: { gte: from, lt: to } }, select: { videoStart: true, videoEnd: true, endedAt: true } });
+  return Math.round(rows.reduce((n, r) => n + (Math.min((r.videoEnd ?? r.endedAt ?? now).getTime(), to.getTime()) - r.videoStart!.getTime()) / 60_000, 0));
+}
+
+/** This month's video minutes for an organization: the monthly amount plus unused minutes carried from last month. */
+export async function videoMinutesAllowed(orgId: string): Promise<{ allowed: number; carried: number }> {
+  const org = await db.organization.findUnique({ where: { id: orgId }, select: { createdAt: true } });
+  if (!org || !hadAllOfLastMonth(org.createdAt)) return { allowed: VIDEO_ORG_MINUTES, carried: 0 };
+  const allowed = withRollover(VIDEO_ORG_MINUTES, await videoMinutesUsed(orgId, 1));
+  return { allowed, carried: allowed - VIDEO_ORG_MINUTES };
 }
 
 /** Starts the video donor for this meeting (Tavus), within the organization's monthly minutes. */

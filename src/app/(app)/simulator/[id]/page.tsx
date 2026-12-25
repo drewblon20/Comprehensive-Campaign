@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { meetingOver, PERSONALITIES, PURPOSES, donorLabel, institutional, kindOf, speakerName, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import { isStaff } from "@/lib/permissions";
 import { PLAN, TYPICAL_MINUTES, coachTips } from "@/lib/meeting-plan";
-import { endSim, inviteColleague, practiceAgain, practiceSkill, removeColleague, startVideoMeeting, videoMinutesUsed } from "@/app/sim-actions";
+import { endSim, inviteColleague, practiceAgain, practiceSkill, removeColleague, startVideoMeeting, videoMinutesAllowed, videoMinutesUsed } from "@/app/sim-actions";
 import { VIDEO_CALL_MINUTES, VIDEO_ORG_MINUTES, videoEnabled, dedupeLines } from "@/lib/tavus";
 import { initials, firstName } from "@/lib/format";
 import { Chat } from "./Chat";
@@ -78,7 +78,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
   const fb = sim.feedback as Feedback | null;
   const { video, scoring, invited } = await searchParams;
   const canVideo = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
-  const minutesLeft = canVideo ? Math.max(0, VIDEO_ORG_MINUTES - (await videoMinutesUsed(s.org.id))) : 0;
+  const minutesLeft = canVideo ? Math.max(0, (await videoMinutesAllowed(s.org.id)).allowed - (await videoMinutesUsed(s.org.id))) : 0;
   if (sim.seat === "donor" && p.officer) return <OfficerRoom sim={sim} me={me} canVideo={canVideo} minutesLeft={minutesLeft} video={video} scoring={scoring} />;
   const live = Boolean(sim.videoUrl && !sim.endedAt && !sim.videoEnd);
   const purpose = PURPOSES.find((x) => x[0] === p.purpose)?.[1];

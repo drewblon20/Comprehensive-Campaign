@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ActionForm } from "@/components/ActionForm";
-import { startStrategist, strategistSessionsThisMonth } from "@/app/strategist-actions";
+import { startStrategist, strategistAllowance, strategistSessionsThisMonth } from "@/app/strategist-actions";
 import { callPlan } from "@/lib/coldcall";
 import { FOCUSES, ROLES, SESSIONS_PER_PERSON, STRATEGIST_MINUTES, type StrategistPlan, type StrategistSetup } from "@/lib/strategist";
 import { canManageTeam } from "@/lib/permissions";
@@ -13,7 +13,8 @@ export const metadata = { title: "Strategist" };
 export default async function Strategist() {
   const s = await requireFeature("SIMULATOR");
   const on = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
-  const allowed = SESSIONS_PER_PERSON[callPlan(s.org.features)];
+  const base = SESSIONS_PER_PERSON[callPlan(s.org.features)];
+  const { allowed, carried } = await strategistAllowance(s.user.id, s.org.id, s.org.features);
   const used = await strategistSessionsThisMonth(s.user.id, s.org.id);
   const left = Math.max(0, allowed - used);
   const member = await db.membership.findFirst({ where: { userId: s.user.id, orgId: s.org.id }, select: { team: true } });
@@ -35,7 +36,7 @@ export default async function Strategist() {
         <section className="panel" aria-labelledby="al" style={{ marginBottom: 24 }}>
           <div className="vh"><h2 id="al">Your sessions this month</h2><b>{left} of {allowed} left</b></div>
           <span className="callbar" aria-hidden="true"><i className={left ? "" : "low"} style={{ width: `${Math.min(100, Math.round((used / allowed) * 100))}%` }} /></span>
-          <p className="small muted">{allowed} video session{allowed === 1 ? "" : "s"} per person each month on your plan. Sessions reset on the 1st.</p>
+          <p className="small muted">{base} video session{base === 1 ? "" : "s"} per person each month on your plan{carried ? `, plus ${carried} carried over from last month` : ""}. Unused sessions carry into the next month, up to half your monthly number (rounded up).</p>
         </section>
 
         {thin && canManageTeam(s.role) && (
