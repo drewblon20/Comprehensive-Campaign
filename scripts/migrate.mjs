@@ -34,3 +34,5 @@ run("node scripts/import-academy.mjs");
 
 // Sample team courses for the Texas Tech demo organization (added once, never overwritten).
 run("node scripts/import-demo-courses.mjs");
+// The Texas Tech demo's donor pipeline and sample donors with past officers (added once).
+run("node scripts/ttu-pipeline.mjs");
