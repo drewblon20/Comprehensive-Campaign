@@ -21,11 +21,13 @@ import { deleteReport, saveReport, suggestWays } from "@/app/report-actions";
 import { clearFollowUp, setFollowUp, snoozeFollowUp } from "@/app/followup-actions";
 import { dueLabel, suggestFollowUp, todoFor } from "@/lib/followup";
 import { nextMove } from "@/lib/moves";
+import { officerSpans, spanLabel, toBrief } from "@/lib/handoff";
+import { writeBrief } from "@/app/handoff-actions";
 
 export const metadata = { title: "Prospect" };
 
 type Ev = { at: Date; kind: string; title: string; detail?: string; who?: string; href?: string; id?: string; mine?: boolean };
-const KIND_LABEL: Record<string, string> = { VISIT: "Visit", CALL: "Call", EMAIL: "Email", EVENT: "Event", NOTE: "Note" };
+const KIND_LABEL: Record<string, string> = { VISIT: "Visit", CALL: "Call", EMAIL: "Email", EVENT: "Event", NOTE: "Note", STRATEGY: "Strategy (from a strategist session)", HANDOFF: "Handoff" };
 const FILTERS = [["", "All"], ["report", "Reports"], ["gift", "Gifts"], ["practice", "Practice"], ["research", "Research"], ["invite", "Invites"], ["mention", "Mentions"], ["stage", "Stage"]] as const;
 const n = (d: unknown) => (d == null ? null : Number(d));
 const initials = (name: string) => name.replace(/^the\s+/i, "").split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("") || "?";
@@ -45,7 +47,7 @@ export default async function ProspectPage({ params, searchParams }: { params: P
       invitations: { orderBy: { createdAt: "desc" }, include: { opportunity: { select: { date: true, kind: true } } } },
       priority: { select: { name: true } },
       stageEvents: { orderBy: { at: "desc" }, include: { prospect: false } },
-      mentionsIn: { include: { source: { select: { id: true, name: true } }, report: { select: { date: true, author: { select: { name: true } } } } } },
+      mentionsIn: { include: { source: { select: { id: true, name: true } }, report: { select: { date: true, authorName: true, author: { select: { name: true } } } } } },
       mentionsOut: { include: { target: { select: { id: true, name: true, stage: true } } } },
       relationsFrom: { include: { to: { select: { id: true, name: true, stage: true } } } },
       relationsTo: { include: { from: { select: { id: true, name: true, stage: true } } } },
@@ -63,8 +65,8 @@ export default async function ProspectPage({ params, searchParams }: { params: P
 
   // One newest-first list of everything that happened with this person.
   const evs: Ev[] = [
-    ...p.reports.map((r) => ({ at: r.date, kind: "report", title: `${KIND_LABEL[r.kind] ?? "Note"}${r.nextStep ? "" : ""}`, detail: r.summary + (r.nextStep ? `\nNext step: ${r.nextStep}` : ""), who: r.author?.name ?? "Imported from CRM", id: r.id, mine: r.authorId === s.user.id })),
-    ...p.mentionsIn.map((m) => ({ at: m.report.date, kind: "mention", title: `Named in a report on ${m.source.name}`, detail: `“${m.snippet}”`, who: `${m.report.author?.name ?? "Imported report"} · linked automatically`, href: `/pipeline/${m.source.id}` })),
+    ...p.reports.map((r) => ({ at: r.date, kind: "report", title: `${KIND_LABEL[r.kind] ?? "Note"}${r.nextStep ? "" : ""}`, detail: r.summary + (r.nextStep ? `\nNext step: ${r.nextStep}` : ""), who: r.author?.name || r.authorName || "Imported from CRM", id: r.id, mine: r.authorId === s.user.id })),
+    ...p.mentionsIn.map((m) => ({ at: m.report.date, kind: "mention", title: `Named in a report on ${m.source.name}`, detail: `“${m.snippet}”`, who: `${m.report.author?.name || m.report.authorName || "Imported report"} · linked automatically`, href: `/pipeline/${m.source.id}` })),
     ...gifts.slice(0, 30).map((g) => ({ at: g.date, kind: "gift", title: `${g.kind === "PLEDGE" ? "Pledge" : "Gift"} ${moneyFull(Number(g.amount))}`, detail: g.notes || undefined, who: g.source })),
     ...sims.map((x) => ({ at: x.createdAt, kind: "practice", title: `Practice meeting${x.score != null ? `, scored ${x.score}` : ""}`, detail: (x.feedback as { summary?: string } | null)?.summary, who: `${x.user.name} · donor simulator`, href: `/simulator/${x.id}` })),
     ...p.invitations.map((v) => ({ at: v.status === "INVITED" ? v.createdAt : v.updatedAt, kind: "invite", title: `${v.status === "ATTENDED" ? "Took part in" : v.status === "DECLINED" ? "Declined" : "Invited to"} ${v.title}` })),
@@ -113,6 +115,9 @@ export default async function ProspectPage({ params, searchParams }: { params: P
   const todo = todoFor({ ...p, ask: Number(p.ask), lastContact: seen }, today);
   const next = p.followUpOn ? todo.what : lastReport?.nextStep || sc.nextMove;
   const suggested = suggestFollowUp(p.stage, today).toISOString().slice(0, 10);
+  const spans = officerSpans(p.reports.map((x) => ({ date: x.date, kind: x.kind, summary: x.summary, nextStep: x.nextStep, author: x.author?.name || x.authorName })));
+  const brief = toBrief(p.brief);
+  const firstName = p.name.replace(/^the\s+/i, "The ").split(" ")[0] === "The" ? "them" : p.name.split(" ")[0];
 
   return (
     <main className="band">
@@ -139,6 +144,26 @@ export default async function ProspectPage({ params, searchParams }: { params: P
               {giving && <GivingChart g={giving} thisYear={todayUTC().getUTCFullYear()} />}
               <RhythmChart r={rhythm} />
               {room ? <RoomChart room={room} /> : <figure className="dchart"><figcaption><b>Room to grow</b><span className="dc-tone none">No capacity estimate yet. {staff ? <Link href={`/pipeline/${p.id}/research`}>Research them</Link> : "Ask your prospect research team"} to see how big an ask could be.</span></figcaption></figure>}
+            </div>
+          </section>
+          <section className="panel" id="brief" aria-labelledby="bf">
+            <div className="vh"><h2 id="bf">Handoff brief</h2>{brief && p.briefAt && <span className="small muted">Written {formatDate(p.briefAt)}</span>}</div>
+            {spans.length > 0 ? <p className="small"><b>Who has worked with {firstName}:</b> {spans.map(spanLabel).join(" → ")}</p> : <p className="small muted">No officer has logged a contact yet.</p>}
+            {brief ? (
+              <div className="small">
+                <p>{brief.story}</p>
+                <p><b>Where things stand:</b> {brief.whereThingsStand}</p>
+                {brief.promises.length > 0 && <><b>Open promises</b><ul>{brief.promises.map((x) => <li key={x}>{x}</li>)}</ul></>}
+                {brief.watchOuts.length > 0 && <><b>Watch out for</b><ul>{brief.watchOuts.map((x) => <li key={x}>{x}</li>)}</ul></>}
+                <p><b>Next step:</b> {brief.nextStep}</p>
+                <p><b>On your first call:</b> {brief.firstCall}</p>
+              </div>
+            ) : (
+              <p className="small muted">A short brief from every officer&apos;s history with {firstName}: how the relationship developed, what was promised, where things stand and what to say first. Useful when you take over a donor.</p>
+            )}
+            <div className="nc-acts">
+              <form action={writeBrief}><input type="hidden" name="id" value={p.id} /><button className="btn sm" type="submit">{brief ? "Update the brief" : "Write the brief"}</button></form>
+              {s.org.features.includes("SIMULATOR_VIDEO") && <Link className="btn ghost sm" href={`/strategist?donor=${p.id}`}>Talk {firstName} through with the strategist</Link>}
             </div>
           </section>
           <section className="panel" aria-labelledby="tl">

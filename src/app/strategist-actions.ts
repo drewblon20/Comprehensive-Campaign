@@ -4,6 +4,11 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { pastPlans } from "@/lib/strategist-past";
+import { donorRecord, portfolio } from "@/lib/handoff-data";
+import { DONOR_STRATEGY_SCHEMA, DONOR_STRATEGY_SYSTEM, historyText, portfolioText } from "@/lib/handoff";
+import { seesAllProspects } from "@/lib/permissions";
+import { todayUTC } from "@/lib/dates";
+import { audit } from "@/lib/audit";
 import { requireFeature } from "@/lib/auth";
 import type { FormState } from "./actions";
 import type { Line } from "@/lib/simulator";
@@ -53,6 +58,19 @@ export async function startStrategist(_: FormState, fd: FormData): Promise<FormS
     situation: v("situation").slice(0, 1200),
     person: { name: s.user.name || "there", title: member?.title ?? "" },
   };
+  // A real donor, if they chose one they can see: the strategist reads the full record, every officer's history included.
+  const donors: { donor?: string; portfolio?: string } = {};
+  const pid = v("prospectId");
+  if (pid) {
+    const ok = await db.prospect.findFirst({ where: { id: pid, campaign: { orgId: s.org.id }, ...(seesAllProspects(s) ? {} : { ownerId: s.user.id }) }, select: { id: true } });
+    const rec = ok ? await donorRecord(pid, s.org.id) : null;
+    if (rec) { setup.prospectId = rec.id; setup.prospectName = rec.facts.name; donors.donor = historyText(rec.facts, rec.reports); }
+  }
+  if (focus === "onboard") {
+    const mine = await portfolio(s.user.id, s.org.id);
+    if (!mine.length) return { error: "You don't have any donors assigned yet. Ask your manager to assign your portfolio, then come back for the briefing." };
+    donors.portfolio = portfolioText(mine);
+  }
   const sim = await db.simSession.create({ data: { persona: setup, mode: "strategist", seat: "pro", engine: aiEnabled() ? "ai" : "practice", userId: s.user.id, orgId: s.org.id } });
 
   // One video at a time per person: close any earlier call they left open.
@@ -63,7 +81,7 @@ export async function startStrategist(_: FormState, fd: FormData): Promise<FormS
   const go = () => startStrategistVideo(sim.id, {
     gender: setup.strategist.gender,
     name: `Strategy session with ${setup.person.name}`,
-    context: strategistPrompt(setup, k, org.strategyNotes, past.map((x) => x.plan)),
+    context: strategistPrompt(setup, k, org.strategyNotes, past.map((x) => x.plan), donors),
     greeting: strategistGreeting(setup, k.orgName, past[0]?.plan),
     minutes: STRATEGIST_MINUTES,
   }, base);
@@ -114,7 +132,17 @@ async function closeSession(id: string) {
     try { if (text) plan = JSON.parse(text) as StrategistPlan; } catch { plan = null; }
   }
   plan ??= planFrom(lines);
-  await db.simSession.update({ where: { id }, data: { endedAt: new Date(), feedback: { plan } } });
+  // Donor strategy, drafted for the officer to review. Nothing reaches the donor's record until they save it.
+  const setup = sim.persona as unknown as StrategistSetup;
+  let donorDraft: { summary: string; nextStep: string } | null = null;
+  if (setup.prospectId && setup.prospectName) {
+    if (aiEnabled() && lines.length >= 2) {
+      const out = await askClaude({ tier: "fast", effort: "low", maxTokens: 800, schema: DONOR_STRATEGY_SCHEMA as unknown as Record<string, unknown>, system: DONOR_STRATEGY_SYSTEM(setup.prospectName), messages: [{ role: "user", content: lines.map((l) => `${l.role === "you" ? "FUNDRAISER" : "STRATEGIST"}: ${l.text}`).join("\n") }] });
+      try { const j = JSON.parse(out ?? ""); if (j.summary) donorDraft = { summary: String(j.summary).slice(0, 4000), nextStep: String(j.nextStep ?? "").slice(0, 300) }; } catch { donorDraft = null; }
+    }
+    if (!donorDraft && plan?.summary) donorDraft = { summary: plan.summary, nextStep: plan.steps[0] ?? "" };
+  }
+  await db.simSession.update({ where: { id }, data: { endedAt: new Date(), feedback: { plan, ...(donorDraft ? { donorDraft } : {}) } } });
   revalidatePath("/strategist");
 }
 
@@ -143,4 +171,33 @@ export async function finishStrategist(id: string): Promise<{ done: boolean }> {
     return { done: true };
   }
   return { done: false };
+}
+
+/** Saves the reviewed donor strategy from a session to the donor's record, where the next officer will find it. */
+export async function saveDonorStrategy(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await requireFeature("SIMULATOR");
+  const id = String(fd.get("id") ?? "");
+  const sim = await own(id);
+  if (!sim || !sim.endedAt) return { error: "The session isn't finished yet." };
+  const setup = sim.persona as unknown as StrategistSetup;
+  const fb = (sim.feedback ?? {}) as Record<string, unknown>;
+  if (!setup.prospectId || fb.donorSaved) return { error: "Nothing to save." };
+  const ok = await db.prospect.findFirst({ where: { id: setup.prospectId, campaign: { orgId: s.org.id }, ...(seesAllProspects(s) ? {} : { ownerId: s.user.id }) }, select: { id: true } });
+  if (!ok) return { error: "You no longer have access to this donor." };
+  const summary = String(fd.get("summary") ?? "").trim().slice(0, 4000);
+  const nextStep = String(fd.get("nextStep") ?? "").trim().slice(0, 300);
+  if (summary.length < 10) return { error: "Write at least a sentence, or choose not to save." };
+  await db.contactReport.create({ data: { prospectId: setup.prospectId, authorId: s.user.id, authorName: s.user.name ?? "", date: todayUTC(), kind: "STRATEGY", summary, nextStep } });
+  await db.simSession.update({ where: { id }, data: { feedback: { ...fb, donorSaved: true } as object } });
+  await audit(s, "strategy.save", setup.prospectId);
+  revalidatePath(`/strategist/${id}`);
+  return { ok: `Saved to ${setup.prospectName}'s record. The rest of this session stays private.` };
+}
+
+/** Chooses not to save anything from this session to the donor's record. */
+export async function skipDonorStrategy(fd: FormData) {
+  const id = String(fd.get("id") ?? "");
+  const sim = await own(id);
+  if (sim?.endedAt) await db.simSession.update({ where: { id }, data: { feedback: { ...((sim.feedback ?? {}) as object), donorSaved: "skipped" } as object } });
+  redirect(`/strategist/${id}`);
 }

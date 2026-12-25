@@ -633,6 +633,9 @@ model Prospect {
   /// The next follow-up the owner committed to, and what it is. Drives reminders.
   followUpOn       DateTime?         @db.Date
   followUpNote     String            @default("")
+  /// A handoff brief for the officer who has this donor now, written from every past officer's history
+  brief            Json?
+  briefAt          DateTime?
 
   @@unique([campaignId, externalId])
   @@index([campaignId])
@@ -1042,8 +1045,10 @@ model ContactReport {
   id         String    @id @default(cuid())
   prospectId String
   authorId   String?
+  /// The author's name when written, kept even if their account is later deleted
+  authorName String    @default("")
   date       DateTime  @db.Date
-  /// VISIT, CALL, EMAIL, EVENT, NOTE
+  /// VISIT, CALL, EMAIL, EVENT, NOTE, STRATEGY (saved from a strategist session), HANDOFF (portfolio reassigned)
   kind       String    @default("VISIT")
   summary    String
   nextStep   String    @default("")

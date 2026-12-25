@@ -5,13 +5,14 @@ import { ActionForm } from "@/components/ActionForm";
 import { startStrategist, strategistAllowance, strategistSessionsThisMonth } from "@/app/strategist-actions";
 import { callPlan } from "@/lib/coldcall";
 import { FOCUSES, ROLES, SESSIONS_PER_PERSON, STRATEGIST_MINUTES, type StrategistPlan, type StrategistSetup } from "@/lib/strategist";
-import { canManageTeam } from "@/lib/permissions";
+import { canManageTeam, seesAllProspects } from "@/lib/permissions";
 import { videoEnabled } from "@/lib/tavus";
 import { pastPlans } from "@/lib/strategist-past";
 
 export const metadata = { title: "Strategist" };
 
-export default async function Strategist() {
+export default async function Strategist({ searchParams }: { searchParams: Promise<{ donor?: string }> }) {
+  const sp = await searchParams;
   const s = await requireFeature("SIMULATOR");
   const on = videoEnabled() && s.org.features.includes("SIMULATOR_VIDEO");
   const base = SESSIONS_PER_PERSON[callPlan(s.org.features)];
@@ -25,6 +26,9 @@ export default async function Strategist() {
   const past = await db.simSession.findMany({ where: { userId: s.user.id, orgId: s.org.id, mode: "strategist", endedAt: { not: null } }, orderBy: { createdAt: "desc" }, take: 10, select: { id: true, persona: true, feedback: true, createdAt: true } });
 
   const last = (await pastPlans(s.user.id, s.org.id))[0];
+  const myDonors = await db.prospect.findMany({ where: { campaign: { orgId: s.org.id }, ...(seesAllProspects(s) ? {} : { ownerId: s.user.id }) }, orderBy: { name: "asc" }, take: 400, select: { id: true, name: true, ownerId: true } });
+  const pick = myDonors.find((d) => d.id === sp.donor)?.id ?? "";
+  const mineFirst = [...myDonors.filter((d) => d.ownerId === s.user.id), ...myDonors.filter((d) => d.ownerId !== s.user.id)];
 
   return (
     <main className="band">
@@ -66,9 +70,17 @@ export default async function Strategist() {
               <fieldset className="field wide focuschips">
                 <legend>What do you want to work on?</legend>
                 {FOCUSES.map(([v, t], i) => (
-                  <label key={v} className="chip"><input type="radio" name="focus" value={v} defaultChecked={i === 0} /><span><b>{t}</b></span></label>
+                  <label key={v} className="chip"><input type="radio" name="focus" value={v} defaultChecked={pick ? v === "donor" : i === 0} /><span><b>{t}</b></span></label>
                 ))}
               </fieldset>
+              {myDonors.length > 0 && (
+                <Field label="About a specific donor? (optional)" name="prospectId" wide hint="The strategist reads their full record, including what earlier officers logged. Choosing “Get up to speed on my donors” covers your whole portfolio instead.">
+                  <select id="prospectId" name="prospectId" defaultValue={pick}>
+                    <option value="">No specific donor</option>
+                    {mineFirst.map((d) => <option key={d.id} value={d.id}>{d.name}{d.ownerId === s.user.id ? "" : " (not yours)"}</option>)}
+                  </select>
+                </Field>
+              )}
               <Field label="Tell the strategist about it (optional, helps a lot)" name="situation" wide>
                 <textarea id="situation" name="situation" rows={4} maxLength={1200} placeholder="For example: a $250,000 prospect went quiet after our proposal in March. Or: our day of giving dropped 12% and I need a new plan. Leave out donors' private details." />
               </Field>
@@ -78,7 +90,7 @@ export default async function Strategist() {
                 <label className="chip"><input type="radio" name="face" value="woman" /><span><b>Woman</b></span></label>
                 <label className="chip"><input type="radio" name="face" value="man" /><span><b>Man</b></span></label>
               </fieldset>
-              <p className="small muted wide">Your browser will ask for your camera and microphone. Headphones give the clearest conversation. Only you see the session; it isn&apos;t recorded, and the transcript is kept for your plan.</p>
+              <p className="small muted wide">Your browser will ask for your camera and microphone. Headphones give the clearest conversation. Only you see the session; it isn&apos;t recorded, and the transcript is kept for your plan. If you chose a donor, you&apos;ll be offered a draft of the donor strategy to review and save to their record; nothing else leaves your session.</p>
             </ActionForm>
           </section>
         )}
@@ -104,11 +116,12 @@ export default async function Strategist() {
   );
 }
 
-function Field({ label, name, children, wide = false }: { label: string; name: string; children: React.ReactNode; wide?: boolean }) {
+function Field({ label, name, children, wide = false, hint }: { label: string; name: string; children: React.ReactNode; wide?: boolean; hint?: string }) {
   return (
     <div className={"field" + (wide ? " wide" : "")}>
       <label htmlFor={name}>{label}</label>
       {children}
+      {hint && <p className="small muted">{hint}</p>}
     </div>
   );
 }

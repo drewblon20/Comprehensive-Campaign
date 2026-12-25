@@ -4,7 +4,7 @@ import { loadCampaign } from "@/lib/data";
 import { sum } from "@/lib/campaign";
 import { daysBetween, formatDate, todayUTC } from "@/lib/dates";
 import { money, moneyFull, STAGES, STAGE_LABEL } from "@/lib/format";
-import { isStaff, seesAllProspects } from "@/lib/permissions";
+import { canManageTeam, isStaff, seesAllProspects } from "@/lib/permissions";
 import { emailEnabled } from "@/lib/email";
 import { dueLabel, planFollowUps, STAGE_MEANING, todoFor, type Todo } from "@/lib/followup";
 import { snoozeFollowUp } from "@/app/followup-actions";
@@ -42,6 +42,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
           <form className="tools" role="search">
             <input className="search" type="search" name="q" defaultValue={q} placeholder="Search prospects" aria-label="Search prospects" />
             <button type="submit" className="btn ghost sm">Search</button>
+            {canManageTeam(s.role) && <Link href="/pipeline/handoff" className="btn ghost sm">Hand off donors</Link>}
             <Link href="/pipeline/new" className="btn">Add prospect</Link>
           </form>
         </div>

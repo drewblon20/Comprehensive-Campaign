@@ -22,6 +22,7 @@ export const FOCUSES: [string, string][] = [
   ["situation", "A situation I'm stuck on"],
   ["plan", "Plan my next 90 days"],
   ["donor", "Strategy for one donor or funder"],
+  ["onboard", "Get up to speed on my donors"],
   ["program", "Grow or fix a program"],
   ["campaign", "Campaign strategy"],
   ["career", "My career and growth"],
@@ -45,7 +46,13 @@ export type StrategistSetup = {
   /** What the person wrote about their situation, if anything. */
   situation: string;
   person: { name: string; title: string };
+  /** The donor this session is about, if one was chosen (their record is shared with the strategist). */
+  prospectId?: string;
+  prospectName?: string;
 };
+
+/** What the strategist is given about real donors: one donor's full record, or the person's portfolio. */
+export type DonorBriefing = { donor?: string; portfolio?: string };
 
 export type StrategistPlan = { summary: string; steps: string[]; line: string };
 
@@ -74,7 +81,7 @@ const INDUSTRY = `What you know about the profession (general practice; apply it
 - Ethics: the Donor Bill of Rights and the AFP and CASE codes; donor privacy; no pressure on vulnerable donors; gift acceptance policies decide what can be accepted.`;
 
 /** The strategist's instructions for this session. */
-export function strategistPrompt(o: StrategistSetup, k: OrgKnowledge, notes: string, past: PastPlan[] = []): string {
+export function strategistPrompt(o: StrategistSetup, k: OrgKnowledge, notes: string, past: PastPlan[] = [], donors: DonorBriefing = {}): string {
   const role = ROLES.find((r) => r.key === o.role);
   const focus = FOCUSES.find((f) => f[0] === o.focus)?.[1] ?? o.focus;
   const first = o.person.name.split(" ")[0] || "there";
@@ -82,7 +89,14 @@ export function strategistPrompt(o: StrategistSetup, k: OrgKnowledge, notes: str
 
 They booked this session for: ${focus}.${o.situation ? `\nWhat they wrote beforehand: "${o.situation}"` : ""}
 
-How you run the session:
+${o.focus === "onboard" && donors.portfolio ? `This is an onboarding briefing: ${first} has taken over these donors, some from officers who have left. Get them up to speed:
+- Start with the two or three donors who matter most (largest asks, open promises, or stalled at a key stage). For each: who worked with them before and when, what was discussed or promised, where things stand, and the next step. Name the earlier officers.
+- Ask what ${first} already knows and what worries them; answer from the record.
+- Point out promises still open and anything that could cost the relationship if dropped.
+- If time allows, cover more donors briefly. Give the plan as the three most important actions across the portfolio, with dates.
+- Use ONLY what the record says. If the record is thin on a donor, say so and suggest how to fill the gap (read the file, ask a colleague, a reintroduction call).
+` : ""}${donors.donor ? `This session is about one donor, ${o.prospectName || "named below"}. You have their full record below, including what every earlier officer logged. Bring in the relevant history (name the officers and dates) and build the strategy on it. If the record is thin, say so.
+` : ""}How you run the session:
 1. Greet them by first name, warmly and briefly.${past.length ? " You have met before (see your notes from earlier sessions below). Ask how the most recent plan went, naming one step specifically; listen, acknowledge progress, and help briefly with anything that stalled. Keep this check-in to a minute or two unless they want to stay on it, then turn to today." : ""} ${o.situation ? "Show you read what they wrote, then ask one question to understand it better." : "Ask what they'd like to work through today."}
 2. Diagnose before advising. Ask two or three sharp questions, one at a time: the goal, what they've tried, who's involved, the timeline, what's in the way.
 3. Advise like an experienced mentor: concrete, practical and specific to their role and to ${k.orgName}. Give your honest view, including when you'd do it differently. Offer a few exact words they could say or write when that helps.
@@ -95,7 +109,7 @@ Style: one to four short spoken sentences per turn; one question at a time; no l
 ${INDUSTRY}
 
 What you know about ${k.orgName} (from the institution itself):
-${knowledgeText(k)}${past.length ? `\n\nYour notes from earlier sessions with ${first} (private between the two of you; refer to them naturally, never read them out):\n${pastText(past)}` : ""}${notes.trim() ? `\n\nNotes the advancement office wrote for you (policies, structure, goals, how things work here):\n${notes.trim()}` : ""}
+${knowledgeText(k)}${donors.donor ? `\n\nThe donor's record (from the institution's files; every officer's entries):\n${donors.donor}` : ""}${donors.portfolio ? `\n\n${first}'s donors (from the institution's files):\n${donors.portfolio}` : ""}${past.length ? `\n\nYour notes from earlier sessions with ${first} (private between the two of you; refer to them naturally, never read them out):\n${pastText(past)}` : ""}${notes.trim() ? `\n\nNotes the advancement office wrote for you (policies, structure, goals, how things work here):\n${notes.trim()}` : ""}
 
 This video session lasts at most ${STRATEGIST_MINUTES} minutes. Address ${first} by name now and then.`;
 }
@@ -104,6 +118,8 @@ This video session lasts at most ${STRATEGIST_MINUTES} minutes. Address ${first}
 export function strategistGreeting(o: StrategistSetup, orgName: string, last?: PastPlan): string {
   const first = o.person.name.split(" ")[0];
   const me = o.strategist.name.replace(/^Dr\. /, "").split(" ")[0];
+  if (o.focus === "onboard") return `Hi ${first}, I'm ${me}. I've gone through the files on your donors, including what the officers before you recorded. Let's start with the ones that matter most. What do you already know about your portfolio?`;
+  if (o.prospectName && !last) return `Hi ${first}, I'm ${me}. I've read the file on ${o.prospectName}, including what earlier officers recorded. Tell me where things stand from your side.`;
   if (last) {
     const step = last.steps[0] ? shortStep(last.steps[0]).replace(/[.!]+$/, "") : "";
     return `Hi ${first}, good to see you again. ${step ? `Last time we planned for you to ${step.charAt(0).toLowerCase() + step.slice(1)}. How did that go?` : "How did things go with the plan from last time?"}`;

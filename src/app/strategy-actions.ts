@@ -95,7 +95,7 @@ async function importOther(kind: "gifts" | "actions" | "relationships", table: s
     for (const a of rows) {
       const pid = find(a.constituentId, a.name);
       if (!pid) { unmatched++; continue; }
-      const data = { prospectId: pid, authorId: author(a.solicitor), date: a.date, kind: a.kind, summary: a.solicitor && !author(a.solicitor) ? `${a.summary}\n(${crm} solicitor: ${a.solicitor})` : a.summary, nextStep: a.nextStep, externalId: a.externalId };
+      const data = { prospectId: pid, authorId: author(a.solicitor), authorName: a.solicitor || "", date: a.date, kind: a.kind, summary: a.solicitor && !author(a.solicitor) ? `${a.summary}\n(${crm} solicitor: ${a.solicitor})` : a.summary, nextStep: a.nextStep, externalId: a.externalId };
       const r = a.externalId
         ? await db.contactReport.upsert({ where: { prospectId_externalId: { prospectId: pid, externalId: a.externalId } }, create: data, update: data, select: { id: true } })
         : await db.contactReport.create({ data, select: { id: true } });

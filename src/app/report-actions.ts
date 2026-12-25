@@ -51,7 +51,7 @@ export async function saveReport(_: FormState, fd: FormData): Promise<FormState>
     });
     try { const j = JSON.parse(out ?? ""); if (j.summary) { summary = String(j.summary).slice(0, 6000); nextStep = String(j.nextStep ?? nextStep).slice(0, 300); tidied = true; } } catch {}
   }
-  const rep = await db.contactReport.create({ data: { prospectId: p.id, authorId: s.user.id, date, kind: r.data.kind, summary, nextStep } });
+  const rep = await db.contactReport.create({ data: { prospectId: p.id, authorId: s.user.id, authorName: s.user.name ?? "", date, kind: r.data.kind, summary, nextStep } });
   // The report closes out the old reminder and sets the next one (or none, if the date is left empty).
   await db.prospect.update({
     where: { id: p.id },
