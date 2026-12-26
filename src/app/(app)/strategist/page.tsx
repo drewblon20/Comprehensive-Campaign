@@ -91,6 +91,7 @@ export default async function Strategist({ searchParams }: { searchParams: Promi
                 <label className="chip"><input type="radio" name="face" value="man" /><span><b>Man</b></span></label>
               </fieldset>
               <p className="small muted wide">Your browser will ask for your camera and microphone. Headphones give the clearest conversation. Only you see the session; it isn&apos;t recorded, and the transcript is kept for your plan. If you chose a donor, you&apos;ll be offered a draft of the donor strategy to review and save to their record; nothing else leaves your session.</p>
+              <p className="small muted wide"><b>Your people come first.</b> The strategist helps you prepare. It doesn&apos;t replace your supervisor, your colleagues or your leadership team. Bring big decisions, concerns and questions to them, and use what you plan here to make those conversations better.</p>
             </ActionForm>
           </section>
         )}

@@ -57,4 +57,9 @@ describe("strategist", () => {
     expect(sessionsLeft("professional", 1)).toBe(1);
     expect(sessionsLeft("enterprise", 5)).toBe(0);
   });
+  it("points people to their supervisor and leadership", () => {
+    const p = strategistPrompt(setup, k, "");
+    expect(p).toContain("You support their people; you never replace them.");
+    expect(p).toContain("who to loop in first");
+  });
 });
