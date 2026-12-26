@@ -36,6 +36,8 @@ export const KINDS = [
   ["foundation", "Foundation"],
 ] as const;
 export type Kind = (typeof KINDS)[number][0];
+/** The donor types someone can build. Couples were removed (two AI people in one meeting don't open up); older couple meetings still open. */
+export const BUILD_KINDS = KINDS.filter(([k]) => k !== "couple");
 
 /** The other spouse, when a couple meets together. */
 export type Spouse = { name: string; gender?: "woman" | "man" | ""; age: number | null; occupation: string; interests: string; view: string };
@@ -137,16 +139,6 @@ export const PRESETS: { key: string; label: string; p: Persona }[] = [
     key: "lapsedyoung",
     label: "Lapsed young alumna, skeptical",
     p: { name: "Jordan Ellis", gender: "woman", age: 30, location: "Brooklyn, NY", occupation: "Public school teacher", connection: "Class of 2018, education; resident assistant", givingHistory: "Gave $25 a year for three years after graduating, nothing since 2021", largestGift: 50, capacity: "$100–$500 a year", interactions: "Unsubscribed from fundraising email; still reads the alumni newsletter", interests: "Access and affordability, campus mental health, teacher preparation", family: "Single", objections: "Thinks tuition is too high and the university spends on buildings, not students", purpose: "reengage", askAmount: 100, designation: "The emergency fund for students in crisis", personality: "skeptical", difficulty: "tough" },
-  },
-  {
-    key: "couple",
-    label: "Retired couple, first meeting together",
-    p: { kind: "couple", partner: { name: "Linda Haynes", gender: "woman", age: 67, occupation: "Retired school principal", interests: "Teachers, literacy, rural schools near where she grew up", view: "I'm not an alumna, and the medical school only ever talks to Robert. I want any gift to reflect both of us" }, name: "Robert Haynes", gender: "man", age: 69, location: "Naples, FL", occupation: "Retired orthopedic surgeon", connection: "Alumnus, medical school; Linda is not an alumna", givingHistory: "$5,000 a year to the medical school, unrestricted", largestGift: 10000, capacity: "$1M–$2M", interactions: "Wealth screening flagged him; responded to a call from the dean's office", interests: "Sports medicine, rural health, golf, his grandchildren", family: "Married 42 years to Linda; three children, six grandchildren", objections: "Won't decide anything without Linda; dislikes being rushed", purpose: "discovery", askAmount: 0, designation: "", personality: "reserved", difficulty: "realistic" },
-  },
-  {
-    key: "couplediffer",
-    label: "Couple who see a gift differently",
-    p: { kind: "couple", partner: { name: "Michael Chen", gender: "man", age: 58, occupation: "Civil engineer, semi-retired", interests: "Engineering students, hands-on labs, value for money", view: "I love the university, but I'm worried about our daughter's wedding and our own retirement. I'd rather give less a year over more years" }, name: "Susan Chen", gender: "woman", age: 56, location: "Sacramento, CA", occupation: "Pediatric nurse practitioner", connection: "Both are alumni (Class of 1990); met in the engineering library", givingHistory: "$2,500 a year together for 15 years, split between nursing and engineering", largestGift: 5000, capacity: "$150K–$300K over five years", interactions: "Came to their 30th reunion; Susan sat on a nursing advisory council", interests: "Nursing students, scholarships for students who work, the campus where they met", family: "Married 32 years; a daughter getting married next year, a son in graduate school", objections: "Susan wants to give boldly now; Michael wants to wait until retirement is settled", purpose: "ask", askAmount: 150000, designation: "A scholarship for students in nursing or engineering who work while studying", personality: "warm", difficulty: "realistic" },
   },
   {
     key: "corpfdn",

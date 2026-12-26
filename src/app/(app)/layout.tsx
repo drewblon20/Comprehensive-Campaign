@@ -63,6 +63,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       label: "Progress",
       tabs: tabs(
         { href: "/progress", label: "My progress" },
+        on("SIMULATOR") && { href: "/progress/history", label: "Practice history" },
         lead && { href: "/team/readiness", label: "Team progress" },
         lead && on("SIMULATOR") && { href: "/team/competency", label: "Skills" },
         on("SIMULATOR") && canReviewSims(s) && { href: "/team/reviews", label: "Expert checks" },

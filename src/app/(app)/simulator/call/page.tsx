@@ -96,6 +96,7 @@ export default async function CallPractice({ searchParams }: { searchParams: Pro
         {mine.length > 0 && (
           <section className="panel" aria-labelledby="rc">
             <h2 id="rc">Your recent calls</h2>
+            <p className="small"><Link href="/progress/history?type=call">See every call in your practice history</Link></p>
             <ul className="mlist">
               {mine.slice(0, 12).map((x) => {
                 const p = x.persona as unknown as CallPersona;

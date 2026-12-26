@@ -1377,3 +1377,11 @@ a.way:hover { border-color: var(--gold, #e3b341); }
 .secstat { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
 .secstat.on { background: #e3f3ea; color: #135c33; }
 .secstat.off { background: #fdeceb; color: #8a1f17; }
+
+/* Practice history */
+table.history th, table.history td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.history th { font-size: 13px; color: var(--mut); font-weight: 600; }
+table.history td:first-child { white-space: nowrap; width: 5em; }
+table.history td:nth-child(2) { white-space: nowrap; width: 10em; }
+table.history td:last-child { white-space: nowrap; width: 8em; }
+table.history tr:last-child td { border-bottom: 0; }

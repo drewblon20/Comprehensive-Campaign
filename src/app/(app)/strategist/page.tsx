@@ -99,6 +99,7 @@ export default async function Strategist({ searchParams }: { searchParams: Promi
         {past.length > 0 && (
           <section className="panel" aria-labelledby="ps">
             <h2 id="ps">Your plans</h2>
+            <p className="small"><Link href="/progress/history?type=strategist">See every session in your practice history</Link></p>
             <ul className="mlist">
               {past.map((x) => {
                 const p = x.persona as unknown as StrategistSetup;

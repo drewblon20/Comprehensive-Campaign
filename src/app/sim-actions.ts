@@ -6,7 +6,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireFeature } from "@/lib/auth";
 import { aiEnabled, askClaude } from "@/lib/ai";
-import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, KINDS, PERSONALITIES, PRESETS, PURPOSES, practiceTurn, splitCouple, kindOf, institutional, kindCategory, teamReview, ruleFeedback, silentFeedback, meetingOver, isRude, LEFT_MARK, type Feedback, type Line, type Persona } from "@/lib/simulator";
+import { COACH_SYSTEM, donorSystemPrompt, FEEDBACK_SCHEMA, BUILD_KINDS, PERSONALITIES, PRESETS, PURPOSES, practiceTurn, splitCouple, kindOf, institutional, kindCategory, teamReview, ruleFeedback, silentFeedback, meetingOver, isRude, LEFT_MARK, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import type { FormState } from "./actions";
 import { personaFromProspect } from "@/lib/moves";
 import { seesAllProspects } from "@/lib/permissions";
@@ -19,7 +19,7 @@ import { SKILLS } from "@/lib/video-practice";
 const MAX_TURNS = 40;
 
 const PersonaSchema = z.object({
-  kind: z.enum(KINDS.map((k) => k[0]) as [Persona["kind"] & string, ...(Persona["kind"] & string)[]]).default("individual"),
+  kind: z.enum(BUILD_KINDS.map((k) => k[0]) as [Persona["kind"] & string, ...(Persona["kind"] & string)[]]).default("individual"),
   orgName: z.string().trim().max(160).default(""),
   process: z.string().trim().max(400).default(""),
   spouseName: z.string().trim().max(80).default(""),

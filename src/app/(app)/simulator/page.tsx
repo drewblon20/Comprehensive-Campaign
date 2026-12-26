@@ -46,7 +46,7 @@ export default async function Simulator() {
         <div className="vh">
           <div>
             <h1>Donor meeting simulator</h1>
-            <p className="muted">Practise with an individual donor, a couple, a corporate partner or a foundation. Build any donor (their age, where they live, what they&apos;ve given, every past interaction, what this conversation is for) and practise the meeting. Type or speak; the donor answers, and you get a scored debrief at the end. Your conversations are private to you; managers see scores and skill areas. {ai ? "An AI plays the donor and coaches you." : "The built-in practice donor plays the part; an AI donor turns on when your administrator adds a key."}</p>
+            <p className="muted">Practise with an individual donor, a corporate partner or a foundation. Build any donor (their age, where they live, what they&apos;ve given, every past interaction, what this conversation is for) and practise the meeting. Type or speak; the donor answers, and you get a scored debrief at the end. Your conversations are private to you; managers see scores and skill areas. {ai ? "An AI plays the donor and coaches you." : "The built-in practice donor plays the part; an AI donor turns on when your administrator adds a key."}</p>
           </div>
         </div>
 
@@ -207,7 +207,7 @@ export default async function Simulator() {
                 })}
               </ul>
             ) : <p className="muted">None yet. Pick a donor and start.</p>}
-            <p className="small muted" style={{ marginTop: 16 }}>Tip: practise the same donor at a harder difficulty after you score 75 or more. Voice works in Chrome, Edge and Safari: press the microphone and talk. To practise as a team, start a meeting and invite a colleague from inside it.</p>
+            <p className="small muted" style={{ marginTop: 16 }}><Link href="/progress/history?type=meeting">See your full practice history</Link>. Tip: practise the same donor at a harder difficulty after you score 75 or more. Voice works in Chrome, Edge and Safari: press the microphone and talk. To practise as a team, start a meeting and invite a colleague from inside it.</p>
           </section>
         </div>
       </div>

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { donorLabel, donorSystemPrompt, kindCategory, practiceReply, practiceTurn, PRESETS, ruleFeedback, speakerName, splitCouple, teamReview, type Line } from "./simulator";
+import { donorLabel, donorSystemPrompt, kindCategory, practiceReply, practiceTurn, PRESETS, ruleFeedback, speakerName, splitCouple, teamReview, type Line, type Persona } from "./simulator";
 
 const preset = (k: string) => PRESETS.find((x) => x.key === k)!.p;
-const couple = preset("couple");
+const couple: Persona = { kind: "couple", partner: { name: "Linda Haynes", gender: "woman", age: 67, occupation: "Retired school principal", interests: "Teachers, literacy, rural schools near where she grew up", view: "I'm not an alumna, and the medical school only ever talks to Robert. I want any gift to reflect both of us" }, name: "Robert Haynes", gender: "man", age: 69, location: "Naples, FL", occupation: "Retired orthopedic surgeon", connection: "Alumnus, medical school; Linda is not an alumna", givingHistory: "$5,000 a year to the medical school, unrestricted", largestGift: 10000, capacity: "$1M–$2M", interactions: "Wealth screening flagged him; responded to a call from the dean's office", interests: "Sports medicine, rural health, golf, his grandchildren", family: "Married 42 years to Linda; three children, six grandchildren", objections: "Won't decide anything without Linda; dislikes being rushed", purpose: "discovery", askAmount: 0, designation: "", personality: "reserved", difficulty: "realistic" };
 const fdn = preset("foundation");
 const corp = preset("corporate");
 
