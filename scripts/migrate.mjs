@@ -36,3 +36,5 @@ run("node scripts/import-academy.mjs");
 run("node scripts/import-demo-courses.mjs");
 // The Texas Tech demo's donor pipeline and sample donors with past officers (added once).
 run("node scripts/ttu-pipeline.mjs");
+// Saved video and cover addresses follow the video storage address (R2_PUBLIC_URL).
+run("node scripts/media-domain.mjs");
