@@ -38,3 +38,5 @@ run("node scripts/import-demo-courses.mjs");
 run("node scripts/ttu-pipeline.mjs");
 // Saved video and cover addresses follow the video storage address (R2_PUBLIC_URL).
 run("node scripts/media-domain.mjs");
+// One-time: clear test practice sessions from the Texas Tech demo (only those before 28 Dec 2026).
+run("node scripts/ttu-demo-reset.mjs");
