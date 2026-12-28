@@ -28,6 +28,8 @@ export type OfficerSpan = { name: string; from: Date; to: Date; count: number };
 const KIND: Record<string, string> = { VISIT: "Visit", CALL: "Call", EMAIL: "Email", EVENT: "Event", NOTE: "Note", STRATEGY: "Strategy", HANDOFF: "Handoff" };
 const day = (d: Date) => d.toISOString().slice(0, 10);
 const year = (d: Date) => d.getUTCFullYear();
+const pretty = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const monthYear = (d: Date) => d.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
 /** Who worked with the donor and when, oldest first. Handoff notes don't count as working with them. */
 export function officerSpans(reports: HistoryReport[]): OfficerSpan[] {
@@ -72,13 +74,13 @@ export function plainBrief(f: DonorFacts, reports: HistoryReport[]): Brief {
   const spans = officerSpans(reports);
   const real = reports.filter((r) => r.kind !== "HANDOFF").sort((a, b) => b.date.getTime() - a.date.getTime());
   const last = real[0];
-  const steps = real.filter((r) => r.nextStep).slice(0, 3).map((r) => `${r.nextStep} (${r.author || "an earlier officer"}, ${day(r.date)})`);
+  const steps = real.filter((r) => r.nextStep).slice(0, 3).map((r) => `${r.nextStep} (${r.author || "an earlier officer"}, ${pretty(r.date)})`);
   return {
     story: spans.length
-      ? `${spans.map(spanLabel).join(", then ")} worked with ${f.name}. ${real.length} recorded ${real.length === 1 ? "contact" : "contacts"} in all.`
+      ? `${spans[0].name} first worked with ${f.name.split(" ")[0]} in ${monthYear(spans[0].from)}${spans.slice(1).map((o) => `; then ${o.name} took over in ${monthYear(o.from)}`).join("")}. ${real.length} recorded ${real.length === 1 ? "contact" : "contacts"} in all${last ? `, the most recent on ${pretty(last.date)}` : ""}.`
       : `No officer has logged a contact with ${f.name} yet.`,
     promises: steps,
-    whereThingsStand: `${f.stage}, with a planned ask of $${Math.round(f.ask).toLocaleString("en-US")}. ${last ? `Last recorded: ${day(last.date)}, ${last.summary.slice(0, 240)}` : "No contact on record."}`,
+    whereThingsStand: `${f.stage}, with a planned ask of $${Math.round(f.ask).toLocaleString("en-US")}. ${last ? `Last recorded on ${pretty(last.date)}: ${last.summary.slice(0, 240)}` : "No contact on record."}`,
     nextStep: f.followUpNote || last?.nextStep || "Call to introduce yourself as their new contact.",
     firstCall: `Introduce yourself as ${f.name.split(" ")[0]}'s new contact, thank them for their support, and ask what has mattered most to them in working with the institution.`,
     watchOuts: [],
