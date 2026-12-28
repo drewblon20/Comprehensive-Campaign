@@ -8,7 +8,7 @@ import { FOCUSES, ROLES, SESSIONS_PER_PERSON, STRATEGIST_MINUTES, type Strategis
 import { canManageTeam, seesAllProspects } from "@/lib/permissions";
 import { videoEnabled } from "@/lib/tavus";
 import { pastPlans } from "@/lib/strategist-past";
-import { DOC_MAX_MB, DOC_MIME, docsEnabled, myDocs } from "@/lib/strategist-docs";
+import { DOC_MAX_MB, DOC_MIME, myDocs } from "@/lib/strategist-docs";
 import { deleteStrategistDoc } from "@/app/strategist-doc-actions";
 import { DocUpload } from "./DocUpload";
 
@@ -30,7 +30,7 @@ export default async function Strategist({ searchParams }: { searchParams: Promi
 
   const last = (await pastPlans(s.user.id, s.org.id))[0];
   const myDonors = await db.prospect.findMany({ where: { campaign: { orgId: s.org.id }, ...(seesAllProspects(s) ? {} : { ownerId: s.user.id }) }, orderBy: { name: "asc" }, take: 400, select: { id: true, name: true, ownerId: true } });
-  const docs = on && docsEnabled() ? await myDocs(s.user.id, s.org.id) : [];
+  const docs = on ? await myDocs(s.user.id, s.org.id) : [];
   const ready = docs.filter((d) => d.status === "ready");
   const fresh = (d: { createdAt: Date; lastUsed: Date | null }) => !d.lastUsed && Date.now() - d.createdAt.getTime() < 3 * 86_400_000;
   const pick = myDonors.find((d) => d.id === sp.donor)?.id ?? "";
@@ -56,7 +56,7 @@ export default async function Strategist({ searchParams }: { searchParams: Promi
           <p className="panel small" style={{ marginBottom: 24 }}><b>Make the strategist yours.</b> It already knows your campaign, priorities, stories and courses. Add your policies, structure and goals in <Link href="/settings#officer">Settings → What the officer and strategist know</Link>.</p>
         )}
 
-        {on && docsEnabled() && (
+        {on && (
           <section className="panel" aria-labelledby="docs" style={{ marginBottom: 24 }}>
             <div className="vh"><h2 id="docs">Your documents</h2><DocUpload mime={DOC_MIME} maxMb={DOC_MAX_MB} reading={docs.some((d) => d.status === "processing")} /></div>
             <p className="small muted">Share a proposal, a gift agreement draft, a campaign plan or a report before your session. The strategist reads it ahead of time (about 5 to 10 minutes) and can talk about specifics. Your documents stay here for later sessions until you delete them, and only you can see or use them. PDF, Word, PowerPoint, Excel, CSV, text or images, up to {DOC_MAX_MB} MB. Leave out anything your office keeps out of outside tools, such as donors&apos; financial or medical details.</p>

@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { upload } from "@vercel/blob/client";
-import { finishStrategistDoc } from "@/app/strategist-doc-actions";
 
 /** Uploads a document for the strategist to read, then checks back while it's being read. */
 export function DocUpload({ mime, maxMb, reading }: { mime: Record<string, string>; maxMb: number; reading: boolean }) {
@@ -21,20 +19,18 @@ export function DocUpload({ mime, maxMb, reading }: { mime: Record<string, strin
 
   const send = async (f: File) => {
     setErr("");
-    if (f.size > maxMb * 1024 * 1024) { setErr(`That file is over ${maxMb} MB.`); return; }
+    if (f.size > maxMb * 1024 * 1024) { setErr(`That file is over ${maxMb} MB. Save a smaller PDF (File, Export or Reduce file size) and try again.`); return; }
     setBusy(`Uploading ${f.name}…`);
     try {
-      const ext = Object.keys(mime).find((x) => f.name.toLowerCase().endsWith(x));
-      if (!ext) { setErr("Use a PDF, Word, PowerPoint, Excel, CSV, text or image file."); return; }
-      const safe = f.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/^-+|-+$/g, "").slice(-80) || `document${ext}`;
-      const b = await upload(`strategist-docs/${safe}`, f, { access: "public", handleUploadUrl: "/api/strategist-doc", contentType: mime[ext], multipart: f.size > 20 * 1024 * 1024 });
-      setBusy("Handing it to the strategist…");
-      const done = await finishStrategistDoc(b.url, f.name, f.size);
-      if ("error" in done) { setErr(done.error); return; }
+      if (!Object.keys(mime).some((x) => f.name.toLowerCase().endsWith(x))) { setErr("Use a PDF, Word, PowerPoint, Excel, CSV, text or image file."); return; }
+      const fd = new FormData();
+      fd.append("file", f);
+      const res = await fetch("/api/strategist-doc", { method: "POST", body: fd });
+      const j = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) { setErr(j.error || "The upload didn't go through. Try again."); return; }
       router.refresh();
-    } catch (e) {
-      const m = e instanceof Error ? e.message : "";
-      setErr(/Use a PDF|You can keep/.test(m) ? m.replace(/^.*?(Use a PDF|You can keep)/, "$1") : "The upload didn't go through. Check your connection and try again.");
+    } catch {
+      setErr("The upload didn't go through. Check your connection and try again.");
     } finally {
       setBusy("");
       if (input.current) input.current.value = "";

@@ -894,6 +894,8 @@ model StrategistDoc {
   status    String       @default("uploading")
   tavusId   String?
   fileKey   String?
+  /// The file itself, held only until the strategist has read it
+  data      Bytes?
   createdAt DateTime     @default(now())
   lastUsed  DateTime?
   user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)

@@ -1,28 +1,27 @@
-import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { NextResponse } from "next/server";
 import { getApiSession } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { DOC_MAX_COUNT, DOC_MAX_MB, DOC_MIME, docTypeOk } from "@/lib/strategist-docs";
+import { audit } from "@/lib/audit";
+import { createDocument, videoEnabled } from "@/lib/tavus";
+import { DOC_MAX_COUNT, DOC_MAX_MB, docUrl, extOf, removeDoc } from "@/lib/strategist-docs";
 
-// Upload permission for a document the strategist will read: the person's own file, sent straight
-// from their browser to storage under an unguessable address, and deleted once it has been read.
+// A document the strategist will read: the person's own file. It's held here only until the video
+// service has read it (a few minutes), then erased; the service keeps the readable copy until they delete it.
 export async function POST(request: Request) {
-  const body = (await request.json()) as HandleUploadBody;
-  try {
-    const json = await handleUpload({
-      body,
-      request,
-      onBeforeGenerateToken: async (pathname) => {
-        const s = await getApiSession();
-        if (!s || !s.org.features.includes("SIMULATOR") || !s.org.features.includes("SIMULATOR_VIDEO")) throw new Error("Not allowed");
-        if (!pathname.startsWith("strategist-docs/") || !docTypeOk(pathname)) throw new Error("Use a PDF, Word, PowerPoint, Excel, CSV, text or image file.");
-        if ((await db.strategistDoc.count({ where: { userId: s.user.id, orgId: s.org.id } })) >= DOC_MAX_COUNT) throw new Error(`You can keep ${DOC_MAX_COUNT} documents. Delete one you no longer need first.`);
-        return { allowedContentTypes: Object.values(DOC_MIME), maximumSizeInBytes: DOC_MAX_MB * 1024 * 1024, addRandomSuffix: true };
-      },
-      onUploadCompleted: async () => {},
-    });
-    return NextResponse.json(json);
-  } catch (e) {
-    return NextResponse.json({ error: e instanceof Error ? e.message : "Upload failed" }, { status: 400 });
-  }
+  const s = await getApiSession();
+  if (!s || !s.org.features.includes("SIMULATOR") || !s.org.features.includes("SIMULATOR_VIDEO") || !videoEnabled()) return NextResponse.json({ error: "Not allowed" }, { status: 403 });
+  const form = await request.formData().catch(() => null);
+  const f = form?.get("file");
+  if (!(f instanceof File)) return NextResponse.json({ error: "Choose a file." }, { status: 400 });
+  const name = f.name.slice(0, 140);
+  if (!extOf(name)) return NextResponse.json({ error: "Use a PDF, Word, PowerPoint, Excel, CSV, text or image file." }, { status: 400 });
+  if (!f.size || f.size > DOC_MAX_MB * 1024 * 1024) return NextResponse.json({ error: `Files can be up to ${DOC_MAX_MB} MB. Save a smaller PDF (File, Export or Reduce file size) and try again.` }, { status: 400 });
+  if ((await db.strategistDoc.count({ where: { userId: s.user.id, orgId: s.org.id } })) >= DOC_MAX_COUNT) return NextResponse.json({ error: `You can keep ${DOC_MAX_COUNT} documents. Delete one you no longer need first.` }, { status: 400 });
+  const d = await db.strategistDoc.create({ data: { userId: s.user.id, orgId: s.org.id, name, size: f.size, data: Buffer.from(await f.arrayBuffer()) } });
+  const base = process.env.APP_URL ?? new URL(request.url).origin;
+  const tavusId = await createDocument(name, docUrl(base, d.id), `org-${s.org.id}`);
+  if (!tavusId) { await removeDoc(d); return NextResponse.json({ error: "The strategist couldn't take this file. Try a PDF." }, { status: 502 }); }
+  await db.strategistDoc.update({ where: { id: d.id }, data: { tavusId, status: "processing" } });
+  await audit(s, "strategist.document.add", d.id);
+  return NextResponse.json({ ok: true });
 }
