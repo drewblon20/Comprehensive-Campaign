@@ -45,7 +45,3 @@ export async function publicSize(url: string): Promise<number | null> {
   return Number.isFinite(n) ? n : null;
 }
 
-/** Removes a stored file. */
-export async function r2Delete(key: string): Promise<void> {
-  await client().fetch(`${bucketUrl()}/${key.split("/").map(encodeURIComponent).join("/")}`, { method: "DELETE" }).catch(() => null);
-}
