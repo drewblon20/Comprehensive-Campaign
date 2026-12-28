@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { meetingOver, PERSONALITIES, PURPOSES, donorLabel, institutional, kindOf, speakerName, type Feedback, type Line, type Persona } from "@/lib/simulator";
 import { isStaff } from "@/lib/permissions";
 import { PLAN, TYPICAL_MINUTES, coachTips } from "@/lib/meeting-plan";
-import { endSim, inviteColleague, practiceAgain, practiceSkill, removeColleague, startVideoMeeting, videoMinutesAllowed, videoMinutesUsed } from "@/app/sim-actions";
+import { endSim, inviteColleague, recordScreenShare, practiceAgain, practiceSkill, removeColleague, startVideoMeeting, videoMinutesAllowed, videoMinutesUsed } from "@/app/sim-actions";
 import { VIDEO_CALL_MINUTES, VIDEO_ORG_MINUTES, videoEnabled, dedupeLines } from "@/lib/tavus";
 import { initials, firstName } from "@/lib/format";
 import { Chat } from "./Chat";
@@ -98,7 +98,7 @@ export default async function SimRoom({ params, searchParams }: { params: Promis
         </div>
         {live && (
           <section className="vroom" aria-label={`Video meeting with ${p.name}`}>
-            <VideoCall url={sim.videoUrl!} donor={p.name} role={institutional(p) && p.orgName ? `${p.occupation}, ${p.orgName}` : p.occupation} you={s.user.name || "You"} mate={mate} />
+            <VideoCall onShare={recordScreenShare.bind(null, sim.id)} url={sim.videoUrl!} donor={p.name} role={institutional(p) && p.orgName ? `${p.occupation}, ${p.orgName}` : p.occupation} you={s.user.name || "You"} mate={mate} />
             <div className="vbar">
               {sim.videoStart && <VideoTimer start={sim.videoStart.toISOString()} minutes={VIDEO_CALL_MINUTES} />}
               <form action={endSim}>

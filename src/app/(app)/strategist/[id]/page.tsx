@@ -4,6 +4,7 @@ import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { endStrategist, saveDonorStrategy, skipDonorStrategy } from "@/app/strategist-actions";
 import { ActionForm } from "@/components/ActionForm";
+import { recordScreenShare } from "@/app/sim-actions";
 import { FOCUSES, ROLES, STRATEGIST_MINUTES, type StrategistPlan, type StrategistSetup } from "@/lib/strategist";
 import type { Line } from "@/lib/simulator";
 import { VideoCall } from "../../simulator/[id]/VideoCall";
@@ -39,7 +40,7 @@ export default async function Session({ params }: { params: Promise<{ id: string
 
         {live ? (
           <section className="vroom" aria-label={`Video session with ${p.strategist.name}`}>
-            <VideoCall url={sim.videoUrl!} donor={p.strategist.name} role="Senior advancement strategist" you={s.user.name || "You"} />
+            <VideoCall onShare={recordScreenShare.bind(null, sim.id)} url={sim.videoUrl!} donor={p.strategist.name} role="Senior advancement strategist" you={s.user.name || "You"} />
             <div className="vbar">
               {sim.videoStart && <VideoTimer start={sim.videoStart.toISOString()} minutes={STRATEGIST_MINUTES} />}
               <form action={endStrategist}>

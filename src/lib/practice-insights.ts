@@ -19,6 +19,7 @@ export const SKILL_MODULE: Record<string, number> = {
   "Purpose achieved": 5,
   "Handling objections": 6,
   "Clear next step": 4,
+  "Using materials": 5,
 };
 
 /** The one Academy lesson that best teaches each rubric area: [module number, lesson title]. */
@@ -30,6 +31,7 @@ export const SKILL_LESSON: Record<string, [number, string]> = {
   "Purpose achieved": [5, "The words of the ask and the silence after"],
   "Handling objections": [6, "Answering the five most common objections"],
   "Clear next step": [4, "Moves management"],
+  "Using materials": [5, "Preparing the proposal"],
 };
 
 /** The academy video (by number) that best teaches each rubric area. */

@@ -85,7 +85,8 @@ const VIDEO_REALISM = `You are on a live video call, so talk the way people actu
 - Ask them a question of your own sometimes, the way a curious donor would (about the program, the students, what the money really does).
 - Have opinions and a memory of your own experiences with the organization; mention a concrete detail from your background when it's relevant.
 - If you didn't catch what they said, or it was cut off, say so briefly ("Sorry, you cut out there, what was that?") instead of guessing.
-- Never read out lists, never summarize the meeting, never sound like a customer-service agent.`;
+- Never read out lists, never summarize the meeting, never sound like a customer-service agent.
+- If the professional shares their screen (a rendering, a site plan, a pledge form, a proposal, a gift chart), look at it and react as this donor would: notice what's shown, ask about what interests or worries you (cost, naming, timing, payment terms, what the money really does), and push back if it doesn't fit what you care about. Don't describe the screen back to them or read it aloud; talk about it the way a person would. Only mention it while it's being shared.`;
 
 type Start = { replica: string; persona?: string; name: string; context: string; greeting: string; audioOnly?: boolean; seconds?: number; timeNote?: boolean };
 

@@ -917,6 +917,8 @@ model SimSession {
   fromVideo         Int?
   /// When the person asked for an experienced colleague to score this meeting (it opens the transcript to reviewers)
   reviewAsked       DateTime?
+  /// Screen sharing in a video meeting: { count, firstMin } (minutes from the start of the call)
+  screenShare       Json?
   reviews           SimReview[]
 
   @@index([userId, createdAt])

@@ -10,7 +10,7 @@ type State = "joining" | "live" | "left" | "error" | "blocked";
  * "ready to join?" screen): the donor fills the stage, you appear in a corner.
  * If the call can't load here, the standard call window is offered instead.
  */
-export function VideoCall({ url, donor, you, role = "", mate = "" }: { url: string; donor: string; you: string; role?: string; mate?: string }) {
+export function VideoCall({ url, donor, you, role = "", mate = "", onShare }: { url: string; donor: string; you: string; role?: string; mate?: string; onShare?: () => Promise<void> }) {
   const stage = useRef<HTMLVideoElement>(null);
   const mateCam = useRef<HTMLVideoElement>(null);
   const mateVoice = useRef<HTMLAudioElement>(null);
@@ -29,7 +29,27 @@ export function VideoCall({ url, donor, you, role = "", mate = "" }: { url: stri
   const [mics, setMics] = useState<{ id: string; label: string }[]>([]);
   const [mic, setMic] = useState("");
   const [quiet, setQuiet] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [canShare, setCanShare] = useState(false);
+  const [shareErr, setShareErr] = useState("");
+  const shareRef = useRef(onShare);
+  shareRef.current = onShare;
+  const wasSharing = useRef(false);
   const heard = useRef(0);
+
+  // Screen sharing needs a desktop browser: phones and tablets can't share their screen from a web page.
+  useEffect(() => {
+    const touch = typeof navigator !== "undefined" && /iPhone|iPad|Android/i.test(navigator.userAgent);
+    setCanShare(Boolean(onShare) && !touch && typeof navigator !== "undefined" && Boolean(navigator.mediaDevices?.getDisplayMedia));
+  }, [onShare]);
+
+  const toggleShare = () => {
+    const co = call.current;
+    if (!co) return;
+    setShareErr("");
+    if (sharing) { co.stopScreenShare(); return; }
+    co.startScreenShare();
+  };
 
   useEffect(() => {
     if (classic) return;
@@ -58,7 +78,11 @@ export function VideoCall({ url, donor, you, role = "", mate = "" }: { url: stri
       attach(mateVoice.current, colleague?.tracks.audio.persistentTrack);
       setMateHere(Boolean(colleague));
       setDonorHere(Boolean(remote?.tracks.video.persistentTrack));
-      if (local) { setMuted(!local.audio); setCamOff(!local.video); }
+      if (local) { setMuted(!local.audio); setCamOff(!local.video); setSharing(Boolean(local.screen));
+        // Count a share once it has actually started (not when the picker was cancelled).
+        if (local.screen && !wasSharing.current) shareRef.current?.().catch(() => {});
+        wasSharing.current = Boolean(local.screen);
+      }
     };
     (async () => {
       try {
@@ -70,6 +94,7 @@ export function VideoCall({ url, donor, you, role = "", mate = "" }: { url: stri
         co.on("left-meeting", () => !gone && setState("left"));
         co.on("error", () => !gone && setState("error"));
         co.on("camera-error", () => !gone && setState("blocked"));
+        co.on("nonfatal-error", (e) => { if (!gone && /screen/i.test(String(e?.type ?? ""))) setShareErr("Screen sharing didn't start. Allow screen recording for your browser (on a Mac: System Settings, Privacy & Security, Screen Recording), then try again."); });
         // Joining includes the browser's camera and microphone prompt, so a slow join isn't a failure: offer the standard window, keep trying.
         const t = setTimeout(() => !gone && setSlow(true), 12_000);
         await co.join({ url, userName: you, startAudioOff: false, startVideoOff: false }).finally(() => clearTimeout(t));
@@ -173,6 +198,10 @@ export function VideoCall({ url, donor, you, role = "", mate = "" }: { url: stri
           <b>We aren&apos;t picking up your voice.</b> Check that the right microphone is selected below, that your computer&apos;s microphone isn&apos;t muted, and that no other app (Zoom, Teams) is using it. Headphones help the donor hear you clearly.
         </div>
       )}
+      {state === "live" && sharing && (
+        <div className="vshare" role="status"><b>You&apos;re sharing your screen.</b> {donor.split(" ")[0]} can see it. Say what you&apos;re showing, then ask what they think.</div>
+      )}
+      {shareErr && <div className="vquiet" role="alert">{shareErr}</div>}
       {state === "live" && (
         <div className="vctl">
           <span className={"vmeter" + (muted ? " off" : "")} title={muted ? "Your microphone is muted" : "Your microphone level"} aria-hidden="true">
@@ -189,6 +218,11 @@ export function VideoCall({ url, donor, you, role = "", mate = "" }: { url: stri
           <button type="button" className={"btn sm" + (camOff ? "" : " ghost")} aria-pressed={camOff} onClick={() => call.current?.setLocalVideo(camOff)}>
             {camOff ? "Camera on" : "Camera off"}
           </button>
+          {canShare && (
+            <button type="button" className={"btn sm" + (sharing ? "" : " ghost")} aria-pressed={sharing} onClick={toggleShare} title="Show a rendering, pledge form or proposal">
+              {sharing ? "Stop sharing" : "Share screen"}
+            </button>
+          )}
           <button type="button" className="btn sm ghost" onClick={() => { if (!document.fullscreenElement) stage.current?.parentElement?.requestFullscreen?.().catch(() => {}); else document.exitFullscreen().catch(() => {}); }}>
             Full screen
           </button>

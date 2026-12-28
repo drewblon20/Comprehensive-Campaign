@@ -3,6 +3,7 @@
 // without one, a built-in practice donor responds from the persona and the
 // debrief uses the rubric rules below. Either way it costs nothing extra to run.
 
+import { materialsCategory, type ScreenShare } from "./materials";
 import { ASK_WINDOW, DISCOVERY_TARGET, PLAN_RUBRIC, lineMinutes } from "./meeting-plan";
 export const PURPOSES = [
   ["discovery", "Discovery visit (first meeting)"],
@@ -593,7 +594,7 @@ export function silentFeedback(why = ""): Feedback {
 }
 
 /** Rubric scoring for the practice donor (used when no AI key is set). */
-export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
+export function ruleFeedback(p: Persona, lines: Line[], why = "", share: ScreenShare | null = null): Feedback {
   const you = lines.filter((l) => l.role === "you" && l.text.trim());
   if (!you.length) return silentFeedback(why);
   const words = (ls: Line[]) => ls.reduce((n, l) => n + l.text.split(/\s+/).length, 0);
@@ -666,6 +667,8 @@ export function ruleFeedback(p: Persona, lines: Line[], why = ""): Feedback {
   ];
   const extra = kindCategory(p, lines);
   if (extra) cats.push(extra);
+  const shown = materialsCategory(lines, share);
+  if (shown) cats.push(shown);
   const team = teamReview(lines);
   if (team) cats.push({ name: "Teamwork", score: team.score, note: team.notes[0] });
   const rude = you.some((l) => isRude(l.text));

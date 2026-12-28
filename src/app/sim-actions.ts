@@ -1,5 +1,6 @@
 "use server";
 
+import { MATERIALS, materialsCategory, materialsRubric, toShare } from "@/lib/materials";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -337,6 +338,15 @@ async function mergeVideoTranscript(id: string): Promise<boolean> {
   return true;
 }
 
+/** Notes that the professional started sharing their screen in a video meeting or strategist session (for the "Using materials" score). */
+export async function recordScreenShare(id: string): Promise<void> {
+  const sim = await own(id);
+  if (!sim || sim.endedAt || !sim.videoId) return;
+  const prev = toShare(sim.screenShare);
+  const firstMin = prev?.firstMin ?? Math.round(((Date.now() - (sim.videoStart ?? sim.createdAt).getTime()) / 60_000) * 10) / 10;
+  await db.simSession.update({ where: { id: sim.id }, data: { screenShare: { count: (prev?.count ?? 0) + 1, firstMin } } });
+}
+
 /** Scores a meeting from its transcript and closes it. */
 async function scoreSim(id: string, noTranscript = false) {
   const sim = await db.simSession.findUnique({ where: { id } });
@@ -361,6 +371,8 @@ async function scoreSim(id: string, noTranscript = false) {
     const team = teamReview(lines);
     const extra = kind === "couple" && persona.partner ? ` This was a couple: ${persona.name} and ${persona.partner.name} (who ${persona.partner.view || "has their own view"}). Add a category named "Engaging both partners": did the professional draw out both spouses, address each by name, and make any ask to both?`
       : institutional(persona) ? ` The donor speaks for ${persona.orgName || "an institution"} (${kind}); decision process: ${persona.process || "not stated"}. Add a category named "Their priorities and process": did the professional learn the funder's priorities and decision process, and fit the next step to it?` : "";
+    const share = toShare(sim.screenShare);
+    const shareNote = share ? materialsRubric(share) : "";
     const teamNote = team ? ` Two professionals ran this meeting together (${team.people.map((x) => x.name).join(" and ")}); each line says who spoke. Add a category named "Teamwork" (handoffs, who made the ask, shared talking), and name each person where it helps.` : "";
     const text = await askClaude({
       tier: "smart",
@@ -368,7 +380,7 @@ async function scoreSim(id: string, noTranscript = false) {
       effort: "medium",
       maxTokens: 6000,
       schema: FEEDBACK_SCHEMA,
-      messages: [{ role: "user", content: `Meeting purpose: ${purpose}${persona.askAmount ? `; target ask $${persona.askAmount.toLocaleString("en-US")} for ${persona.designation}` : ""}.\nDonor brief: ${persona.name}, ${persona.occupation}; ${persona.givingHistory}; cares about ${persona.interests}; concerns: ${persona.objections}; difficulty ${persona.difficulty}.${spoken}${extra}${teamNote}${sim.focus ? ` The professional chose this round to practise "${sim.focus}": score it fairly like the rest, and make at least one point in "improve" about that skill.` : ""}\n\nTranscript:\n${lines.map((l) => `${l.role === "you" ? `PROFESSIONAL${team && l.by ? ` (${l.by})` : ""}` : `DONOR${l.by ? ` (${l.by})` : ""}`}: ${l.text}`).join("\n")}` }],
+      messages: [{ role: "user", content: `Meeting purpose: ${purpose}${persona.askAmount ? `; target ask $${persona.askAmount.toLocaleString("en-US")} for ${persona.designation}` : ""}.\nDonor brief: ${persona.name}, ${persona.occupation}; ${persona.givingHistory}; cares about ${persona.interests}; concerns: ${persona.objections}; difficulty ${persona.difficulty}.${spoken}${extra}${teamNote}${shareNote}${sim.focus ? ` The professional chose this round to practise "${sim.focus}": score it fairly like the rest, and make at least one point in "improve" about that skill.` : ""}\n\nTranscript:\n${lines.map((l) => `${l.role === "you" ? `PROFESSIONAL${team && l.by ? ` (${l.by})` : ""}` : `DONOR${l.by ? ` (${l.by})` : ""}`}: ${l.text}`).join("\n")}` }],
     });
     try { if (text) fb = JSON.parse(text) as Feedback; } catch { fb = null; }
   }
@@ -382,7 +394,11 @@ async function scoreSim(id: string, noTranscript = false) {
       if (!fb.categories.some((c) => c.name === "Teamwork")) fb.categories.push({ name: "Teamwork", score: team.score, note: team.notes[0] });
     }
   }
-  fb ??= ruleFeedback(persona, lines);
+  if (fb && !fb.team && !fb.categories.some((c) => c.name === MATERIALS)) {
+    const shown = materialsCategory(lines, toShare(sim.screenShare));
+    if (shown) fb.categories.push(shown);
+  }
+  fb ??= ruleFeedback(persona, lines, "", toShare(sim.screenShare));
   fb.score = Math.max(0, Math.min(100, Math.round(fb.score)));
   await db.simSession.update({ where: { id }, data: { endedAt: new Date(), score: fb.score, feedback: fb } });
   revalidatePath("/simulator");
