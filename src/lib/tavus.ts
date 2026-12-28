@@ -88,7 +88,7 @@ const VIDEO_REALISM = `You are on a live video call, so talk the way people actu
 - Never read out lists, never summarize the meeting, never sound like a customer-service agent.
 - If the professional shares their screen (a rendering, a site plan, a pledge form, a proposal, a gift chart), look at it and react as this donor would: notice what's shown, ask about what interests or worries you (cost, naming, timing, payment terms, what the money really does), and push back if it doesn't fit what you care about. Don't describe the screen back to them or read it aloud; talk about it the way a person would. Only mention it while it's being shared.`;
 
-type Start = { replica: string; persona?: string; name: string; context: string; greeting: string; audioOnly?: boolean; seconds?: number; timeNote?: boolean };
+type Start = { replica: string; persona?: string; name: string; context: string; greeting: string; audioOnly?: boolean; seconds?: number; timeNote?: boolean; documents?: string[] };
 
 async function startConversation(simId: string, o: Start, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
   try {
@@ -99,6 +99,7 @@ async function startConversation(simId: string, o: Start, appUrl: string): Promi
       conversational_context: o.audioOnly || o.timeNote === false ? o.context : `${o.context}\n\nThis video meeting lasts at most ${VIDEO_CALL_MINUTES} minutes, so let it move at a realistic pace.`,
       ...(o.audioOnly ? { audio_only: true } : {}),
       custom_greeting: o.greeting,
+      ...(o.documents?.length ? { document_ids: o.documents, document_retrieval_strategy: "quality" } : {}),
       // Tavus only calls back to public addresses; locally the transcript is fetched after the call instead.
       ...(/^https:\/\/(?!localhost|127\.)/.test(appUrl) ? { callback_url: `${appUrl}/api/tavus?sim=${simId}&token=${videoToken(simId)}` } : {}),
       properties: { max_call_duration: o.seconds ?? VIDEO_CALL_MINUTES * 60, participant_left_timeout: 30, participant_absent_timeout: 120, language: "english" },
@@ -146,7 +147,7 @@ export async function startPhoneCall(simId: string, o: { gender: "woman" | "man"
 }
 
 /** The strategist: a senior advisor on video, in an office setting, for up to the given minutes. */
-export async function startStrategistVideo(simId: string, o: { gender: "woman" | "man"; name: string; context: string; greeting: string; minutes: number }, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
+export async function startStrategistVideo(simId: string, o: { gender: "woman" | "man"; name: string; context: string; greeting: string; minutes: number; documents?: string[] }, appUrl: string): Promise<{ id: string; url: string } | { error: string }> {
   return startConversation(simId, {
     replica: process.env.TAVUS_STRATEGIST_REPLICA_ID || pickReplica({ gender: o.gender, age: 55 }, Math.random, { office: true }),
     persona: process.env.TAVUS_OFFICER_PERSONA_ID,
@@ -156,6 +157,7 @@ export async function startStrategistVideo(simId: string, o: { gender: "woman" |
     audioOnly: false,
     seconds: o.minutes * 60,
     timeNote: false,
+    documents: o.documents,
   }, appUrl);
 }
 
@@ -216,4 +218,33 @@ export async function sweepOpenVideos(where: { userId?: string; anyAge?: boolean
     await db.simSession.update({ where: { id: s.id }, data: { videoEnd: new Date() } });
   }
   return open.length;
+}
+
+// ---------- Documents the strategist reads (Tavus Knowledge Base) ----------
+
+/** Hands Tavus a document to read. It fetches the file from the address given; reading takes a few minutes. */
+export async function createDocument(name: string, url: string, tag: string): Promise<string | null> {
+  try {
+    const res = await call("/documents", { document_name: name.slice(0, 120), document_url: url, tags: [tag] });
+    if (!res.ok) return null;
+    const j = (await res.json()) as { document_id?: string; uuid?: string };
+    return j.document_id ?? j.uuid ?? null;
+  } catch { return null; }
+}
+
+/** Where Tavus is with reading a document: ready, error, or still working (null if it couldn't be asked). */
+export async function documentStatus(id: string): Promise<"ready" | "error" | "processing" | null> {
+  try {
+    const res = await fetch(`${API}/documents/${encodeURIComponent(id)}`, { headers: { "x-api-key": apiKey() }, signal: AbortSignal.timeout(10_000), cache: "no-store" });
+    if (res.status === 404) return "error";
+    if (!res.ok) return null;
+    const st = String(((await res.json()) as { status?: string }).status ?? "");
+    return st === "ready" ? "ready" : st === "error" ? "error" : "processing";
+  } catch { return null; }
+}
+
+export async function deleteDocument(id: string): Promise<void> {
+  try {
+    await fetch(`${API}/documents/${encodeURIComponent(id)}`, { method: "DELETE", headers: { "x-api-key": apiKey() }, signal: AbortSignal.timeout(10_000) });
+  } catch { /* nothing more to do */ }
 }

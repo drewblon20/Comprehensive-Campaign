@@ -15,7 +15,7 @@ import type { Line } from "@/lib/simulator";
 import { askClaude, aiEnabled } from "@/lib/ai";
 import { callPlan } from "@/lib/coldcall";
 import { deleteVideo, endVideo, fetchTranscript, startStrategistVideo, sweepOpenVideos, videoEnabled } from "@/lib/tavus";
-import { FOCUSES, PLAN_SCHEMA, ROLES, SESSIONS_PER_PERSON, STRATEGIST_MINUTES, planFrom, strategistGreeting, strategistName, strategistPrompt, type StrategistPlan, type StrategistSetup } from "@/lib/strategist";
+import { docsNote, FOCUSES, PLAN_SCHEMA, ROLES, SESSIONS_PER_PERSON, STRATEGIST_MINUTES, planFrom, strategistGreeting, strategistName, strategistPrompt, type StrategistPlan, type StrategistSetup } from "@/lib/strategist";
 import { loadKnowledge } from "./sim-actions";
 import { hadAllOfLastMonth, monthStart, withRollover } from "@/lib/rollover";
 
@@ -71,6 +71,10 @@ export async function startStrategist(_: FormState, fd: FormData): Promise<FormS
     if (!mine.length) return { error: "You don't have any donors assigned yet. Ask your manager to assign your portfolio, then come back for the briefing." };
     donors.portfolio = portfolioText(mine);
   }
+  // Documents they chose from their own library, once the strategist has read them.
+  const picked = fd.getAll("doc").map(String).slice(0, 5);
+  const docs = picked.length ? await db.strategistDoc.findMany({ where: { id: { in: picked }, userId: s.user.id, orgId: s.org.id, status: "ready", tavusId: { not: null } } }) : [];
+  if (docs.length) setup.docs = docs.map((d) => d.name);
   const sim = await db.simSession.create({ data: { persona: setup, mode: "strategist", seat: "pro", engine: aiEnabled() ? "ai" : "practice", userId: s.user.id, orgId: s.org.id } });
 
   // One video at a time per person: close any earlier call they left open.
@@ -81,9 +85,10 @@ export async function startStrategist(_: FormState, fd: FormData): Promise<FormS
   const go = () => startStrategistVideo(sim.id, {
     gender: setup.strategist.gender,
     name: `Strategy session with ${setup.person.name}`,
-    context: strategistPrompt(setup, k, org.strategyNotes, past.map((x) => x.plan), donors),
+    context: strategistPrompt(setup, k, org.strategyNotes, past.map((x) => x.plan), donors) + docsNote(setup.docs ?? []),
     greeting: strategistGreeting(setup, k.orgName, past[0]?.plan),
     minutes: STRATEGIST_MINUTES,
+    documents: docs.map((d) => d.tavusId!),
   }, base);
   let r = await go();
   if ("error" in r && r.error === "busy") {
@@ -95,6 +100,7 @@ export async function startStrategist(_: FormState, fd: FormData): Promise<FormS
     return { error: r.error === "busy" ? "The video service is busy with another session. Try again in a few minutes." : "The strategist couldn't start. Try again in a minute." };
   }
   await db.simSession.update({ where: { id: sim.id }, data: { videoId: r.id, videoUrl: r.url, videoStart: new Date() } });
+  if (docs.length) await db.strategistDoc.updateMany({ where: { id: { in: docs.map((d) => d.id) } }, data: { lastUsed: new Date() } });
   redirect(`/strategist/${sim.id}`);
 }
 

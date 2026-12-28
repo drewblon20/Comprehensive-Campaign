@@ -8,6 +8,10 @@ import { FOCUSES, ROLES, SESSIONS_PER_PERSON, STRATEGIST_MINUTES, type Strategis
 import { canManageTeam, seesAllProspects } from "@/lib/permissions";
 import { videoEnabled } from "@/lib/tavus";
 import { pastPlans } from "@/lib/strategist-past";
+import { DOC_MAX_MB, DOC_TYPES, myDocs } from "@/lib/strategist-docs";
+import { deleteStrategistDoc } from "@/app/strategist-doc-actions";
+import { r2Enabled } from "@/lib/r2";
+import { DocUpload } from "./DocUpload";
 
 export const metadata = { title: "Strategist" };
 
@@ -27,6 +31,9 @@ export default async function Strategist({ searchParams }: { searchParams: Promi
 
   const last = (await pastPlans(s.user.id, s.org.id))[0];
   const myDonors = await db.prospect.findMany({ where: { campaign: { orgId: s.org.id }, ...(seesAllProspects(s) ? {} : { ownerId: s.user.id }) }, orderBy: { name: "asc" }, take: 400, select: { id: true, name: true, ownerId: true } });
+  const docs = on && r2Enabled() ? await myDocs(s.user.id, s.org.id) : [];
+  const ready = docs.filter((d) => d.status === "ready");
+  const fresh = (d: { createdAt: Date; lastUsed: Date | null }) => !d.lastUsed && Date.now() - d.createdAt.getTime() < 3 * 86_400_000;
   const pick = myDonors.find((d) => d.id === sp.donor)?.id ?? "";
   const mineFirst = [...myDonors.filter((d) => d.ownerId === s.user.id), ...myDonors.filter((d) => d.ownerId !== s.user.id)];
 
@@ -48,6 +55,23 @@ export default async function Strategist({ searchParams }: { searchParams: Promi
 
         {thin && canManageTeam(s.role) && (
           <p className="panel small" style={{ marginBottom: 24 }}><b>Make the strategist yours.</b> It already knows your campaign, priorities, stories and courses. Add your policies, structure and goals in <Link href="/settings#officer">Settings → What the officer and strategist know</Link>.</p>
+        )}
+
+        {on && r2Enabled() && (
+          <section className="panel" aria-labelledby="docs" style={{ marginBottom: 24 }}>
+            <div className="vh"><h2 id="docs">Your documents</h2><DocUpload accept={DOC_TYPES.join(",")} maxMb={DOC_MAX_MB} reading={docs.some((d) => d.status === "processing")} /></div>
+            <p className="small muted">Share a proposal, a gift agreement draft, a campaign plan or a report before your session. The strategist reads it ahead of time (about 5 to 10 minutes) and can talk about specifics. Your documents stay here for later sessions until you delete them, and only you can see or use them. PDF, Word, PowerPoint, Excel, CSV, text or images, up to {DOC_MAX_MB} MB. Leave out anything your office keeps out of outside tools, such as donors&apos; financial or medical details.</p>
+            {docs.length > 0 && (
+              <ul className="mlist">
+                {docs.map((d) => (
+                  <li key={d.id} className="vh">
+                    <span><b>{d.name}</b> <span className="small muted">· {d.status === "ready" ? (d.lastUsed ? `last used ${d.lastUsed.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}` : "ready") : d.status === "processing" ? "the strategist is reading it…" : "couldn't be read; try a PDF"}</span></span>
+                    <form action={deleteStrategistDoc}><input type="hidden" name="id" value={d.id} /><button className="btn sm ghost" type="submit" aria-label={`Delete ${d.name}`}>Delete</button></form>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         )}
 
         {!on ? (
@@ -84,6 +108,14 @@ export default async function Strategist({ searchParams }: { searchParams: Promi
               <Field label="Tell the strategist about it (optional, helps a lot)" name="situation" wide>
                 <textarea id="situation" name="situation" rows={4} maxLength={1200} placeholder="For example: a $250,000 prospect went quiet after our proposal in March. Or: our day of giving dropped 12% and I need a new plan. Leave out donors' private details." />
               </Field>
+              {ready.length > 0 && (
+                <fieldset className="field wide focuschips tight">
+                  <legend>Documents for this session (up to 5)</legend>
+                  {ready.slice(0, 20).map((d) => (
+                    <label key={d.id} className="chip"><input type="checkbox" name="doc" value={d.id} defaultChecked={fresh(d)} /><span><b>{d.name}</b></span></label>
+                  ))}
+                </fieldset>
+              )}
               <fieldset className="field wide focuschips tight">
                 <legend>Strategist</legend>
                 <label className="chip"><input type="radio" name="face" value="" defaultChecked /><span><b>{last ? `Same as last time (${last.strategist.name})` : "Either"}</b></span></label>

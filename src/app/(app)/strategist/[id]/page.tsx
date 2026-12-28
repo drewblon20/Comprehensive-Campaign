@@ -35,6 +35,7 @@ export default async function Session({ params }: { params: Promise<{ id: string
           <div>
             <h1>{focus}</h1>
             <p className="muted">With {p.strategist.name}, senior advancement strategist · {role} · {sim.createdAt.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>
+            {p.docs?.length ? <p className="small muted">Documents shared ahead: {p.docs.join(", ")}</p> : null}
           </div>
         </div>
 

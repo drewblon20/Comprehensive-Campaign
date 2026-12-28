@@ -49,6 +49,8 @@ export type StrategistSetup = {
   /** The donor this session is about, if one was chosen (their record is shared with the strategist). */
   prospectId?: string;
   prospectName?: string;
+  /** Names of the documents they shared ahead of the session. */
+  docs?: string[];
 };
 
 /** What the strategist is given about real donors: one donor's full record, or the person's portfolio. */
@@ -164,3 +166,8 @@ export const PLAN_SCHEMA = {
 export function sessionsLeft(plan: CallPlan, usedThisMonth: number): number {
   return Math.max(0, SESSIONS_PER_PERSON[plan] - usedThisMonth);
 }
+
+/** What the strategist is told about documents shared ahead of the session (it reads them through the video service). */
+export const docsNote = (names: string[]) => names.length
+  ? `\n\nBefore this session they shared ${names.length === 1 ? "a document" : `${names.length} documents`} with you, which you have read: ${names.map((n) => `"${n}"`).join("; ")}. Use specifics from ${names.length === 1 ? "it" : "them"} when they help: quote a figure, a line or a section and give concrete feedback (what's strong, what's missing, what a donor or committee would question). Don't read ${names.length === 1 ? "it" : "them"} aloud or summarize unprompted. If they ask about something the documents don't cover, say so. Treat the contents as confidential to this person.`
+  : "";

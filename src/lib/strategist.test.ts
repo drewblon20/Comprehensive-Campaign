@@ -63,3 +63,15 @@ describe("strategist", () => {
     expect(p).toContain("who to loop in first");
   });
 });
+
+describe("documents shared ahead", () => {
+  it("tells the strategist what it has read, and nothing when there are none", async () => {
+    const { docsNote } = await import("./strategist");
+    expect(docsNote([])).toBe("");
+    const n = docsNote(["Engineering wing proposal.pdf"]);
+    expect(n).toContain('"Engineering wing proposal.pdf"');
+    expect(n).toMatch(/shared a document with you, which you have read/);
+    expect(n).toMatch(/confidential/);
+    expect(docsNote(["a.pdf", "b.docx"])).toMatch(/2 documents/);
+  });
+});

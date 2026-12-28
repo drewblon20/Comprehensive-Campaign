@@ -146,6 +146,7 @@ model Organization {
   registrations      EventRegistration[]
   eventNotes         EventNote[]
   simSessions        SimSession[]
+  strategistDocs     StrategistDoc[]
   policyAccepts      PolicyAcceptance[]
   opportunities      Opportunity[]
   /// Public site: hero photo URL and credit, and impact stories [{title, body, photo, credit, quote, who}]
@@ -239,6 +240,7 @@ model User {
   meetingsHosted  Meeting[]           @relation("MeetingHost")
   simSessions     SimSession[]        @relation("SimHost")
   simPartnered    SimSession[]        @relation("SimPartner")
+  strategistDocs  StrategistDoc[]
   usage           Usage[]
   shares          Share[]
   comments        Comment[]
@@ -878,6 +880,26 @@ model Meeting {
   @@index([hostId, status])
   @@index([requesterId])
   @@index([openToAll, scheduledAt])
+}
+
+/// A document one person gave the strategist to read (a proposal, a plan, a report). Private to them,
+/// kept for later sessions until they delete it. Tavus holds the readable copy; our copy is removed once it's read.
+model StrategistDoc {
+  id        String       @id @default(cuid())
+  userId    String
+  orgId     String
+  name      String
+  size      Int
+  /// uploading, processing, ready or error
+  status    String       @default("uploading")
+  tavusId   String?
+  fileKey   String?
+  createdAt DateTime     @default(now())
+  lastUsed  DateTime?
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([userId, orgId])
 }
 
 /// A practice conversation with an AI donor.
