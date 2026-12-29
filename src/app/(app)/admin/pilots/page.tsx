@@ -63,7 +63,7 @@ export default async function Pilots() {
                 </tr>
               ))}</tbody>
             </table></div>
-          ) : <p className="muted">No requests yet. They arrive from the &ldquo;Request a pilot&rdquo; form on the home page.</p>}
+          ) : <p className="muted">No requests yet. They arrive from the &ldquo;Become a founding partner&rdquo; form on the home page.</p>}
         </section>
         <section className="panel" aria-labelledby="use">
           <h2 id="use" className="sech">Usage by organization</h2>

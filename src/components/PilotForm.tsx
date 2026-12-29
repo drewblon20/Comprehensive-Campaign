@@ -10,7 +10,7 @@ const SIZES = ["", "1-2 fundraisers", "3-10", "11-25", "26-100", "More than 100"
 export function PilotForm() {
   return (
     <div className="panel">
-      <ActionForm action={requestPilot} submitLabel="Request a pilot">
+      <ActionForm action={requestPilot} submitLabel="Send request">
         <Field name="name" label="Your name" autoComplete="name" required />
         <Field name="email" label="Work email" type="email" autoComplete="email" required />
         <Field name="organization" label="Organization" autoComplete="organization" required />

@@ -42,5 +42,3 @@ run("node scripts/media-domain.mjs");
 run("node scripts/ttu-demo-reset.mjs");
 // Screen reading (Raven-2, no callouts) on the video personas, so shared screens are seen.
 run("node scripts/tavus-perception.mjs");
-// Landing-page trailer clips (one-time; remove once downloaded).
-run("node scripts/trailer-clips.mjs");
