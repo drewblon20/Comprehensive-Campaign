@@ -6,6 +6,7 @@ import { ACADEMY_LESSONS, MODULES } from "@/lib/academy";
 import { SCENARIOS, VEHICLES } from "@/lib/guides";
 import { PilotForm } from "@/components/PilotForm";
 import { HeroLoop } from "@/components/HeroLoop";
+import { VideoLibrary, type LibVideo } from "@/components/VideoLibrary";
 import { pausedFeatures } from "@/lib/settings";
 import { PHOTOS } from "@/lib/photos";
 
@@ -17,8 +18,25 @@ const STEPS: { k: string; t: string; d: string }[] = [
 
 const MEDIA = "https://media.thecomprehensivecampaign.com";
 
+const VIDEOS: LibVideo[] = [
+  { id: "trailer", title: "The 90-second trailer", length: "1:32", blurb: "A practice meeting, the scored debrief, cold calls, the strategist and the leader view.", src: `${MEDIA}/landing/trailer-v2.mp4`, poster: `${MEDIA}/landing/trailer-v2-poster.jpg`, captions: "/landing/trailer.vtt" },
+  { id: "rehearse", title: "Rehearse a real visit", length: "0:50", blurb: "A practice donor built from the prospect you meet on Tuesday, so you rehearse on Monday.", src: `${MEDIA}/landing/ep-rehearse.mp4`, poster: `${MEDIA}/landing/ep-rehearse-poster.jpg`, captions: "/landing/ep-rehearse.vtt", square: true },
+  { id: "book", title: "Book the visit", length: "0:42", blurb: "Practice calls with assistants, spouses and voicemail, scored when you hang up.", src: `${MEDIA}/landing/ep-book.mp4`, poster: `${MEDIA}/landing/ep-book-poster.jpg`, captions: "/landing/ep-book.vtt", square: true },
+  { id: "ask", title: "Practice the ask", length: "0:43", blurb: "A donor pushes back, the officer makes the case, and the strategist reviews the proposal.", src: `${MEDIA}/landing/social-cut.mp4`, poster: `${MEDIA}/landing/social-cut-poster.jpg`, captions: "/landing/social-cut.vtt", square: true },
+];
+
+const USES: { who: string; t: string; d: string }[] = [
+  { who: "Gift officers", t: "Rehearse a real visit", d: "Pick the prospect you meet next. The practice donor has their giving, ties and your notes, and you leave with your ask in one sentence." },
+  { who: "Gift officers", t: "Book more visits", d: "Practice the calls that get you in the door: the assistant, the spouse, the voicemail. Five minutes, scored when you hang up." },
+  { who: "New hires", t: "Get ready before the first portfolio visit", d: "A starter path of lessons and dozens of practice meetings, so new officers have had the hard conversations before they have them for real." },
+  { who: "Portfolio handoffs", t: "Take over a portfolio", d: "A handoff brief from every officer's history with each donor, then a rehearsal with that donor before your first call." },
+  { who: "Everyone", t: "Drill the hard moments", d: "Two-minute drills on one skill: the pause after the ask, \u201cI need to think about it,\u201d or a donor who wants to give less. Or switch seats and watch an AI officer lead." },
+  { who: "Deans, faculty and boards", t: "Prepare the people who join visits", d: "Short tracks and practice so the dean, the faculty member or the board chair knows their part in the room." },
+];
+
 const FEATURES: { id: string; eyebrow: string; title: string; lede: string; points: string[]; img: string; alt: string }[] = [
-  { id: "f-debrief", eyebrow: "Practice", title: "Every meeting ends with a scored debrief", lede: "Officers meet a realistic donor on video or in text. The donor has a history, a personality and real objections, and reacts to what they say.", points: ["A score out of 100 across seven skills, quoting what was actually said", "The better line, and the Academy lesson and drill that teach it", "Individuals, corporations and foundations, for discovery, the ask, stewardship and planned gifts", "Share your screen to walk a donor through a rendering or a pledge form, and get scored on how you used it"], img: "/landing/debrief.jpg", alt: "A practice meeting debrief with a score of 79 out of 100 and notes for each skill" },
+  { id: "f-rehearse", eyebrow: "Prepare", title: "Rehearse the real meeting before you have it", lede: "Open any prospect and choose Prepare. CC builds a practice donor from their record, sets the meeting up for the stage they're in, and shows what to say differently based on your last practice meetings.", points: ["The practice donor knows their giving history, ties, interests and your notes", "Your ask written in one sentence, with the amount and the priority", "The lessons for this stage, and a reminder to log the visit afterward"], img: "/landing/rehearse.jpg", alt: "The Prepare for your visit page for a sample prospect, with the practice meeting button and the ask in one sentence" },
+  { id: "f-debrief", eyebrow: "Practice", title: "Every meeting ends with a scored debrief", lede: "Officers meet a realistic donor on video or in text. The donor has a history, a personality and real objections, and reacts to what they say.", points: ["A score out of 100 across seven skills, quoting what was actually said", "The better line, and the Academy lesson and drill that teach it", "Individuals, corporations and foundations, for discovery, the ask, stewardship and planned gifts", "Share your screen to walk a donor through a rendering or a pledge form, and get scored on how you used it", "Switch seats: play the donor while an AI officer shows how the meeting can go"], img: "/landing/debrief.jpg", alt: "A practice meeting debrief with a score of 79 out of 100 and notes for each skill" },
   { id: "f-calls", eyebrow: "Practice", title: "Rehearse the call that books the visit", lede: "The phone rings and the donor, their spouse, their assistant or their voicemail picks up. Five minutes, voice only, scored when you hang up.", points: ["Lapsed donors, loyal small donors, first calls and event follow-ups", "Thirty-second voicemail drills, unlimited", "Hear a model call from an AI officer who knows your school"], img: "/landing/calls.jpg", alt: "The cold-call practice page with choices for who picks up and which donor" },
   { id: "f-strategist", eyebrow: "Prepare", title: "A strategist who knows your campaign", lede: "A private video session with a senior advancement strategist before the visits that matter. It knows your priorities and policies, picks up where the last session left off, and points people to their supervisor and leadership rather than replacing them.", points: ["Share a proposal or plan ahead of time; it reads it and gives specific feedback", "Talk through one donor with their full record, including earlier officers' notes", "Leave with a plan, and save the donor strategy to their record"], img: "/landing/strategist.jpg", alt: "The strategist page with a shared proposal ready for the session" },
   { id: "f-academy", eyebrow: "Learn", title: "A complete fundraising academy", lede: `${MODULES.length} modules and ${ACADEMY_LESSONS} eight-minute lessons with narrated videos, from discovery visits and gift planning to leading a campaign.`, points: ["Each lesson ends with a knowledge check built on real situations", "Practice right after each video, on the skill it taught", "Courses written about your own campaign"], img: "/landing/academy.jpg", alt: "The CC Academy page with assigned modules and progress" },
@@ -68,10 +86,10 @@ export default async function Home() {
             <div>
               <h1 className="landtitle">The flight simulator for fundraisers.</h1>
               <p className="landlede">
-                Gift officers meet realistic AI donors on video, rehearse the calls that book the visit and prepare with a strategist who knows your campaign. Every meeting ends with a scored debrief. Leaders see who is campaign-ready. CC works beside the CRM you already use.
+                <b>Rehearse your next donor meeting before you walk in.</b> Gift officers practice on video with AI donors, including practice donors built from the real prospects they&rsquo;re about to visit. They rehearse the calls that book the visit and prepare with a strategist who knows your campaign. Every meeting ends with a scored debrief, and leaders see who is campaign-ready.
               </p>
               <div className="who" style={{ marginTop: 28, gap: 16, flexWrap: "wrap" }}>
-                <a href="#trailer" className="btn hot">Watch the 90-second trailer</a>
+                <a href="#trailer" className="btn hot">Watch the videos</a>
                 <a href="#pilot" className="landlink">Become a founding partner</a>
               </div>
             </div>
@@ -84,13 +102,23 @@ export default async function Home() {
       <main>
         <section className="band" id="trailer" aria-labelledby="trh">
           <div className="wrap">
-            <h2 id="trh" className="sechead">See a practice meeting</h2>
-            <p className="muted landsub">A donor with a history and real objections, a scored debrief, cold-call practice and the strategist, in 90 seconds.</p>
-            <div className="tourframe">
-              <video controls preload="none" poster={`${MEDIA}/landing/trailer-poster.jpg?v=2`} playsInline>
-                <source src={`${MEDIA}/landing/trailer.mp4`} type="video/mp4" />
-                <track kind="captions" src="/landing/trailer.vtt" srcLang="en" label="English" default />
-              </video>
+            <h2 id="trh" className="sechead">See it in action</h2>
+            <p className="muted landsub">Start with the 90-second trailer, or pick the part you care about most.</p>
+            <VideoLibrary videos={VIDEOS} />
+          </div>
+        </section>
+        <section className="band tint" aria-labelledby="useh">
+          <div className="wrap">
+            <h2 id="useh" className="sechead">How teams use it</h2>
+            <p className="muted landsub">The same practice room does a different job for each person on the team.</p>
+            <div className="usegrid">
+              {USES.map((u) => (
+                <div key={u.t} className="usecard">
+                  <p className="eyebrow">{u.who}</p>
+                  <h3>{u.t}</h3>
+                  <p className="muted">{u.d}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
