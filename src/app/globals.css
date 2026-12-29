@@ -1440,3 +1440,7 @@ table.history tr:last-child td { border-bottom: 0; }
 .faq details[open] summary::after { content: "\2212"; }
 .faq summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
 .faq details p { margin: 0 0 18px; max-width: 70ch; }
+
+.convhead { margin: 32px 0 12px; font-size: 18px; }
+.convchips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.convchips li { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 15px; }
