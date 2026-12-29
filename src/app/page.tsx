@@ -36,6 +36,7 @@ const USES: { who: string; t: string; d: string }[] = [
 
 const FAQ: { q: string; a: string }[] = [
   { q: "Does it replace our CRM?", a: "No. Your CRM stays the system of record for donors, gifts and contacts. CC is where your people get ready for the conversations. To practice with your own prospects, bring them in from a spreadsheet export; no integration is needed to start." },
+  { q: "Is the donor simulator the only feature?", a: "No. Practice meetings are the center, and around them: a full academy of lessons, narrated videos and knowledge checks; cold-call and voicemail practice; the strategist for planning real visits; a Prepare page, research, contact reports and follow-up reminders for each donor; competency and readiness views and a before-and-after results report for leaders; and live sessions and a community of advancement professionals." },
   { q: "Are the donors real people?", a: "No. Every practice donor is AI. The faces on video are licensed digital presenters, and a practice donor built from one of your prospects exists only inside your organization's account." },
   { q: "How realistic are the practice donors?", a: "They have a giving history, a personality and concerns of their own, and they react to what you say. You choose the purpose of the meeting and how hard the donor is, from easy to tough." },
   { q: "Who sees my practice meetings?", a: "Only you see what was said. Your managers see your scores and the skill areas, so they can coach and assign the right lessons." },
