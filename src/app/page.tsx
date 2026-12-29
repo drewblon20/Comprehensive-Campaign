@@ -8,7 +8,6 @@ import { PilotForm } from "@/components/PilotForm";
 import { HeroLoop } from "@/components/HeroLoop";
 import { VideoLibrary, type LibVideo } from "@/components/VideoLibrary";
 import { pausedFeatures } from "@/lib/settings";
-import { PHOTOS } from "@/lib/photos";
 
 const STEPS: { k: string; t: string; d: string }[] = [
   { k: "train", t: "Learn", d: `CC Academy: ${MODULES.length} modules and ${ACADEMY_LESSONS} eight-minute lessons, from discovery visits and gift planning to leading a campaign, each ending with a knowledge check built on real situations.` },
@@ -32,6 +31,17 @@ const USES: { who: string; t: string; d: string }[] = [
   { who: "Portfolio handoffs", t: "Take over a portfolio", d: "A handoff brief from every officer's history with each donor, then a rehearsal with that donor before your first call." },
   { who: "Everyone", t: "Drill the hard moments", d: "Two-minute drills on one skill: the pause after the ask, \u201cI need to think about it,\u201d or a donor who wants to give less. Or switch seats and watch an AI officer lead." },
   { who: "Deans, faculty and boards", t: "Prepare the people who join visits", d: "Short tracks and practice so the dean, the faculty member or the board chair knows their part in the room." },
+];
+
+const FAQ: { q: string; a: string }[] = [
+  { q: "Does it replace our CRM?", a: "No. Your CRM stays the system of record for donors, gifts and contacts. CC is where your people get ready for the conversations. To practice with your own prospects, bring them in from a spreadsheet export; no integration is needed to start." },
+  { q: "Are the donors real people?", a: "No. Every practice donor is AI. The faces on video are licensed digital presenters, and a practice donor built from one of your prospects exists only inside your organization's account." },
+  { q: "How realistic are the practice donors?", a: "They have a giving history, a personality and concerns of their own, and they react to what you say. You choose the purpose of the meeting and how hard the donor is, from easy to tough." },
+  { q: "Who sees my practice meetings?", a: "Only you see what was said. Your managers see your scores and the skill areas, so they can coach and assign the right lessons." },
+  { q: "Where does our donor information go?", a: "Organizations never see each other's data. AI features send only what a task needs, the strategist replaces prospect names with reference codes, and our AI provider, Anthropic, does not train its models on information sent through its commercial API. Prospect research uses only public, professional and philanthropic information." },
+  { q: "What will our IT and procurement teams need?", a: "We have a HECVAT Lite, written security policies and a data processing agreement ready to send. Your admins can require two-step sign-in and work email addresses on your domain, and can review the access log at any time." },
+  { q: "How long does setup take?", a: "One call. We set up your organization, load your team and assign a starter path." },
+  { q: "What does a founding partnership include?", a: "Your whole fundraising team on the platform, setup and onboarding, locked pricing, a direct say in what we build next, and a before-and-after readiness report. Board members and volunteers always join free." },
 ];
 
 const FEATURES: { id: string; eyebrow: string; title: string; lede: string; points: string[]; img: string; alt: string }[] = [
@@ -178,17 +188,6 @@ export default async function Home() {
             </div>
           </div>
         </section>
-        <section className="band photostrip" aria-label="The people campaigns serve">
-          <div className="strip">
-            {PHOTOS.map((ph) => (
-              <figure key={ph.id}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={ph.src} alt={ph.alt} loading="lazy" />
-              </figure>
-            ))}
-          </div>
-          <p className="small muted wrap">Photos: {PHOTOS.map((ph, i) => <span key={ph.id}>{i ? "; " : ""}<a href={ph.link} rel="noopener">{ph.credit}</a> ({ph.license})</span>)}. Used under open licenses.</p>
-        </section>
         <section className="band">
           <div className="wrap">
             <h2 className="sechead">Who it&rsquo;s for</h2>
@@ -213,7 +212,20 @@ export default async function Home() {
             </div>
           </div>
         </section>
-        <section className="band" id="pilot" aria-labelledby="pl">
+        <section className="band" aria-labelledby="faqh">
+          <div className="wrap faqwrap">
+            <h2 id="faqh" className="sechead">Questions</h2>
+            <div className="faq">
+              {FAQ.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p className="muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="band tint" id="pilot" aria-labelledby="pl">
           <div className="wrap pilotgrid">
             <div>
               <h2 id="pl" className="sechead">Become a founding partner</h2>

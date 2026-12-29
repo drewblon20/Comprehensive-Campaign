@@ -1429,3 +1429,14 @@ table.history tr:last-child td { border-bottom: 0; }
 .usecard .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; color: #7a5a0c; margin: 0 0 6px; }
 .usecard h3 { margin: 0 0 8px; }
 @media (max-width: 860px) { .vlib { grid-template-columns: 1fr; } }
+
+/* Landing FAQ */
+.faqwrap { max-width: 860px; }
+.faq { display: grid; gap: 10px; }
+.faq details { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 18px; padding: 18px 28px 18px 0; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; translate: 0 -50%; font-size: 24px; font-weight: 400; color: #7a5a0c; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+.faq details p { margin: 0 0 18px; max-width: 70ch; }
