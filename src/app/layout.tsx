@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "The Comprehensive Campaign", template: "%s · The Comprehensive Campaign" },
-  description: "The flight simulator for fundraisers: training, realistic donor practice and readiness scores for advancement teams, working beside your CRM.",
+  description: "The flight simulator for fundraisers. Gift officers rehearse real donor meetings with AI donors on video, practice the calls that book the visit and get a scored debrief. Leaders see who is campaign-ready.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
