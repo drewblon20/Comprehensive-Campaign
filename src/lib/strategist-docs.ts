@@ -47,3 +47,27 @@ export async function removeDoc(d: { id: string; tavusId: string | null }) {
   if (d.tavusId) await deleteDocument(d.tavusId);
   await db.strategistDoc.delete({ where: { id: d.id } });
 }
+
+/** Deletes every document for a person (optionally in one organization) or a whole organization, at Tavus too. */
+export async function removeDocsOf(where: { userId?: string; orgId?: string }) {
+  if (!where.userId && !where.orgId) return 0;
+  const docs = await db.strategistDoc.findMany({ where, select: { id: true, tavusId: true } });
+  for (const d of docs) if (d.tavusId) await deleteDocument(d.tavusId);
+  await db.strategistDoc.deleteMany({ where: { id: { in: docs.map((d) => d.id) } } });
+  return docs.length;
+}
+
+/** Daily: settle documents still being read and erase any file held here, even if its owner never came back. */
+export async function sweepDocs() {
+  const held = await db.strategistDoc.findMany({ where: { OR: [{ status: "processing" }, { data: { not: null } }] }, select: { id: true, status: true, tavusId: true, createdAt: true } });
+  let erased = 0;
+  for (const d of held) {
+    const st = d.tavusId && d.status === "processing" ? await documentStatus(d.tavusId) : d.status;
+    const old = Date.now() - d.createdAt.getTime() > 3_600_000;
+    if (st === "ready" || st === "error" || old) {
+      await db.strategistDoc.update({ where: { id: d.id }, data: { status: st === "ready" ? "ready" : "error", data: null } });
+      erased++;
+    }
+  }
+  return erased;
+}

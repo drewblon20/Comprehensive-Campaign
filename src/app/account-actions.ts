@@ -1,4 +1,5 @@
 "use server";
+import { removeDocsOf } from "@/lib/strategist-docs";
 import { checkNewPassword, MIN_PASSWORD } from "@/lib/password-rules";
 import { auditRaw, ccAudit } from "@/lib/audit";
 
@@ -93,6 +94,7 @@ export async function adminDeleteUser(_: FormState, fd: FormData): Promise<FormS
   const owner = await db.membership.findFirst({ where: { userId: id, role: "OWNER" }, include: { org: { select: { name: true } } } });
   if (owner) return { error: `${u.name} owns ${owner.org.name}. Make someone else the owner first.` };
   try {
+    await removeDocsOf({ userId: id }).catch(() => 0);
     await db.user.delete({ where: { id } });
   } catch (e) {
     return { error: "Couldn't delete this account: " + (e instanceof Error ? e.message.split("\n").slice(-1)[0] : "unknown error") };

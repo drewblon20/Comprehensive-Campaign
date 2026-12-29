@@ -1,5 +1,6 @@
 "use server";
 
+import { removeDocsOf } from "@/lib/strategist-docs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -234,6 +235,7 @@ export async function adminRemovePerson(fd: FormData) {
     db.session.deleteMany({ where: { userId: m.userId, orgId: m.orgId } }),
     db.membership.delete({ where: { id: m.id } }),
   ]);
+  await removeDocsOf({ userId: m.userId, orgId: m.orgId }).catch(() => 0);
   const gone = await db.user.findUnique({ where: { id: m.userId }, select: { name: true } });
   await ccAudit(sa.user.id, m.orgId, "cc.person.remove", gone?.name ?? "");
   revalidatePath(`/admin/orgs/${m.orgId}`);
@@ -257,6 +259,7 @@ export async function deleteOrg(_: FormState, fd: FormData): Promise<FormState> 
   // People whose only membership is this organization are removed too.
   const members = await db.membership.findMany({ where: { orgId: org.id }, select: { userId: true, user: { select: { isSuperAdmin: true, _count: { select: { memberships: true } } } } } });
   const orphans = members.filter((m) => m.user._count.memberships === 1 && !m.user.isSuperAdmin).map((m) => m.userId);
+  await removeDocsOf({ orgId: org.id }).catch(() => 0);
   await db.$transaction([db.organization.delete({ where: { id: org.id } }), db.user.deleteMany({ where: { id: { in: orphans } } })]);
   await ccAudit(sa.user.id, null, "cc.org.delete", `${org.name} (${orphans.length} accounts removed)`);
   refresh();

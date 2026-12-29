@@ -1,5 +1,6 @@
 "use server";
 
+import { removeDocsOf } from "@/lib/strategist-docs";
 import { seedStarters } from "@/lib/engage-seed";
 import { tierLevel } from "@/lib/hierarchy";
 import { revalidatePath } from "next/cache";
@@ -336,6 +337,7 @@ export async function removeMember(fd: FormData) {
     db.session.deleteMany({ where: { userId: m.userId, orgId: s.org.id } }),
     db.membership.delete({ where: { id } }),
   ]);
+  await removeDocsOf({ userId: m.userId, orgId: s.org.id }).catch(() => 0);
   const gone = await db.user.findUnique({ where: { id: m.userId }, select: { name: true } });
   await auditRaw(s.org.id, s.user.id, "member.remove", gone?.name ?? "");
   revalidatePath("/team");
