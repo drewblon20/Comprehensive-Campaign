@@ -130,7 +130,9 @@ export async function rehearseProspect(fd: FormData) {
     include: { priority: { select: { name: true } } },
   });
   if (!p) return;
-  await start(personaFromProspect({ ...p, ask: Number(p.ask), capacity: p.capacity === null ? null : Number(p.capacity), lifetimeGiving: Number(p.lifetimeGiving), largestGift: Number(p.largestGift), priority: p.priority?.name ?? null }));
+  // The officer can practice any conversation with this donor; the default is the one their stage calls for.
+  const chosen = PURPOSES.find(([k]) => k === fd.get("purpose"))?.[0];
+  await start(personaFromProspect({ ...p, ask: Number(p.ask), capacity: p.capacity === null ? null : Number(p.capacity), lifetimeGiving: Number(p.lifetimeGiving), largestGift: Number(p.largestGift), priority: p.priority?.name ?? null }, chosen));
 }
 
 export async function startPreset(fd: FormData) {

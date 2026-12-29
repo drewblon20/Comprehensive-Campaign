@@ -68,12 +68,12 @@ export function nextMove(p: Pick<ProspectLike, "stage" | "ask" | "lastContact">,
 }
 
 /** A practice donor built from a real prospect record, for rehearsing the next visit. */
-export function personaFromProspect(p: ProspectLike): Persona & { prospectId: string } {
+export function personaFromProspect(p: ProspectLike, chosen?: Purpose): Persona & { prospectId: string } {
   const ties = [p.alumni && "alumnus or alumna", p.volunteer && "volunteer", p.boardOrCommittee && "serves on a board or committee", p.eventsAttended ? `attended ${p.eventsAttended} events` : ""].filter(Boolean).join(", ");
   const history = p.lifetimeGiving
     ? `${usd(p.lifetimeGiving)} given in total${p.giftYears ? ` over ${p.giftYears} years` : ""}${p.firstGiftYear ? `, first gift in ${p.firstGiftYear}` : ""}`
     : "No gifts recorded yet";
-  const purpose = STAGE_PURPOSE[p.stage];
+  const purpose = chosen ?? STAGE_PURPOSE[p.stage];
   return {
     prospectId: p.id,
     name: p.name,
@@ -89,7 +89,7 @@ export function personaFromProspect(p: ProspectLike): Persona & { prospectId: st
     family: "",
     objections: p.stage === "ASKED" ? "Has been asked and is weighing the gift; may raise timing or amount" : "",
     purpose,
-    askAmount: purpose === "ask" ? p.ask : 0,
+    askAmount: purpose === "ask" || purpose === "upgrade" ? p.ask : 0,
     designation: p.priority ?? "",
     personality: "reserved",
     difficulty: "realistic",

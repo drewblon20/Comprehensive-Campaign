@@ -59,11 +59,18 @@ export default async function Rehearse({ params }: { params: Promise<{ id: strin
           <div className="stackgap">
             <section className="panel" aria-labelledby="r1">
               <h2 id="r1" className="sech">1. Rehearse it</h2>
-              <p>The practice donor will have {p.name}&rsquo;s giving history, connections and notes, and the meeting is set up as: <b>{purpose}</b>{STAGE_PURPOSE[p.stage] === "ask" && Number(p.ask) ? ` for ${moneyFull(Number(p.ask))}` : ""}.</p>
+              <p>The practice donor will have {p.name}&rsquo;s giving history, connections and notes. Choose the conversation you want to practice. It starts on the one their stage calls for: <b>{purpose}</b>.</p>
               {sim ? (
-                <form action={rehearseProspect} className="tools">
+                <form action={rehearseProspect} className="stackgap">
                   <input type="hidden" name="id" value={p.id} />
-                  <button className="btn">Start the practice meeting</button>
+                  <label className="field">
+                    <span>Conversation to practice</span>
+                    <select name="purpose" defaultValue={STAGE_PURPOSE[p.stage]}>
+                      {PURPOSES.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                    </select>
+                  </label>
+                  {Number(p.ask) > 0 && <p className="small muted">Asks and upgrades use the ask amount on {p.name}&rsquo;s record: {moneyFull(Number(p.ask))}.</p>}
+                  <div><button className="btn">Start the practice meeting</button></div>
                 </form>
               ) : <p className="muted">The donor simulator isn&rsquo;t turned on for {s.org.name}.</p>}
               {past.length > 0 && (

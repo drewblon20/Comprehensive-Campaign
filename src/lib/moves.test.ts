@@ -18,6 +18,14 @@ describe("nextMove", () => {
 });
 
 describe("personaFromProspect", () => {
+  it("practices the conversation the officer picks, with the ask only for asks and upgrades", () => {
+    const planned = personaFromProspect({ ...base, stage: "CULTIVATING", ask: 400000 }, "planned");
+    expect(planned.purpose).toBe("planned");
+    expect(planned.askAmount).toBe(0);
+    const up = personaFromProspect({ ...base, stage: "CULTIVATING", ask: 400000 }, "upgrade");
+    expect(up.askAmount).toBe(400000);
+    expect(personaFromProspect({ ...base, stage: "CULTIVATING", ask: 400000 }).purpose).toBe("cultivation");
+  });
   it("builds a practice donor from the record", () => {
     const p = personaFromProspect({ ...base, stage: "ASK_READY", lifetimeGiving: 40000, giftYears: 12, alumni: true, priority: "Nursing scholarships", age: 61 });
     expect(p.purpose).toBe("ask");
