@@ -1401,3 +1401,12 @@ table.history tr:last-child td { border-bottom: 0; }
 .shot { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(12, 26, 51, .14); background: #fff; max-height: 520px; }
 .shot img { display: block; width: 100%; height: auto; object-fit: cover; object-position: top; }
 @media (max-width: 860px) { .featrow { grid-template-columns: 1fr; gap: 24px; } .featrow.flip > div { order: 0; } }
+
+/* Landing hero: silent product loop */
+.stillhero { background: url(/video/hero-poster.jpg) center / cover; }
+.heroloop { position: relative; width: 100%; max-width: 600px; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); background: #0a1426; }
+.heroloop video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.heroloop .looptoggle { position: absolute; right: 10px; top: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(8,20,44,.72); color: #fff; cursor: pointer; }
+.heroloop .looptoggle:focus-visible, .heroloop .loopsound:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.heroloop .loopsound { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; color: #fff; font-weight: 600; text-decoration: none; background: #0c1a33; border-top: 1px solid rgba(255,255,255,.12); }
+.heroloop .loopsound:hover { color: var(--gold); }

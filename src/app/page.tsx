@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { ACADEMY_LESSONS, MODULES } from "@/lib/academy";
 import { SCENARIOS, VEHICLES } from "@/lib/guides";
 import { PilotForm } from "@/components/PilotForm";
+import { HeroLoop } from "@/components/HeroLoop";
 import { pausedFeatures } from "@/lib/settings";
 import { PHOTOS } from "@/lib/photos";
 
@@ -53,10 +54,7 @@ export default async function Home() {
   const paused: string[] = await pausedFeatures();
   return (
     <>
-      <header className="top landhero vidhero">
-        <video className="herovid" autoPlay muted loop playsInline preload="metadata" poster="/video/hero-poster.jpg" aria-hidden="true">
-          <source src="/video/hero.mp4" type="video/mp4" />
-        </video>
+      <header className="top landhero vidhero stillhero">
         <div className="herotint" aria-hidden="true" />
         <div className="wrap">
           <div className="hrow" style={{ alignItems: "center" }}>
@@ -78,12 +76,7 @@ export default async function Home() {
               </div>
             </div>
             <div className="landart">
-              <a href="#trailer" className="tourcard">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${MEDIA}/landing/trailer-poster.jpg?v=2`} alt="" />
-                <span className="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M8 5l14 8-14 8z" fill="currentColor" /></svg></span>
-                <span className="tourlabel">Watch the trailer: a practice meeting, the debrief and the strategist</span>
-              </a>
+              <HeroLoop src={`${MEDIA}/landing/highlight.mp4`} poster={`${MEDIA}/landing/highlight-poster.jpg`} />
             </div>
           </div>
         </div>
