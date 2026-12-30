@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { fromContact, fromOpportunity, fromSfRelationship, fromTask, isSfId, soqlIds, toTask } from "./sfapi";
+
+const C1 = "0035g00000AbCdEAAV", C2 = "0035g00000AbCdFAAV";
+
+describe("Salesforce records coming in", () => {
+  it("only lets real record IDs into a query", () => {
+    expect(isSfId(C1)).toBe(true);
+    expect(isSfId("0035g00000AbCdE")).toBe(true);
+    expect(isSfId("x' OR Name != '")).toBe(false);
+    expect(soqlIds([C1, "bad'id", C2])).toBe(`'${C1}','${C2}'`);
+  });
+  it("turns a contact into a donor, and skips the deceased", () => {
+    expect(fromContact({ Id: C1, Name: "Priya Okafor", MailingCity: "Pittsburgh", MailingState: "PA", Birthdate: "1962-06-01" }, new Date("2026-12-30"))).toMatchObject({ recordId: C1, externalId: C1, name: "Priya Okafor", location: "Pittsburgh, PA", age: 64 });
+    expect(fromContact({ Id: C1, FirstName: "Ann", LastName: "Lee" })?.name).toBe("Ann Lee");
+    expect(fromContact({ Id: C1, Name: "Sam Roe", npsp__Deceased__c: true })).toBeNull();
+  });
+  it("reads a closed-won opportunity as a gift, by NPSP's primary contact or the contact field", () => {
+    const donor = new Map([[C1, "Priya Okafor"]]);
+    const g = fromOpportunity({ Id: "0065g00000XyZaBAAV", Amount: 10000, CloseDate: "2026-11-25", RecordType: { Name: "Major Gift" }, Campaign: { Name: "Fisher Forward" }, npsp__Primary_Contact__c: C1 }, donor);
+    expect(g).toMatchObject({ externalId: "0065g00000XyZaBAAV", constituentId: C1, donorName: "Priya Okafor", amount: 10000, type: "Major Gift", campaign: "Fisher Forward", pledge: false });
+    expect(fromOpportunity({ Id: "o2", Amount: 50, CloseDate: "2026-01-02", ContactId: C1 }, donor)?.constituentId).toBe(C1);
+    expect(fromOpportunity({ Id: "o3", Amount: 50, CloseDate: "2026-01-02", ContactId: C2 }, donor)).toBeNull();
+    expect(fromOpportunity({ Id: "o4", Amount: 0, CloseDate: "2026-01-02", ContactId: C1 }, donor)).toBeNull();
+  });
+  it("turns a completed task into a contact report", () => {
+    expect(fromTask({ Id: "00T1", WhoId: C1, Subject: "Lunch visit", Description: "Talked about the lab.", ActivityDate: "2026-08-26", Type: "Meeting" })).toMatchObject({ externalId: "00T1", constituentId: C1, kind: "VISIT", summary: "Lunch visit\n\nTalked about the lab." });
+    expect(fromTask({ Id: "00T2", WhoId: C1, Subject: "Call", CreatedDate: "2026-08-26T15:00:00.000+0000", Type: "Call" })?.kind).toBe("CALL");
+    expect(fromTask({ Id: "00T3", WhoId: "001-account", Subject: "x", ActivityDate: "2026-08-26" })).toBeNull();
+  });
+  it("keeps NPSP relationships between donors we hold", () => {
+    const held = new Set([C1, C2]);
+    expect(fromSfRelationship({ npe4__Contact__c: C1, npe4__RelatedContact__c: C2, npe4__Type__c: "Spouse" }, held)).toEqual({ fromId: C1, toId: C2, label: "Spouse" });
+    expect(fromSfRelationship({ npe4__Contact__c: C1, npe4__RelatedContact__c: "0035g00000ZZZZZAAV", npe4__Type__c: "Friend" }, held)).toBeNull();
+  });
+});
+
+describe("contact reports going to Salesforce", () => {
+  it("becomes a completed task with a readable subject", () => {
+    const t = toTask({ date: new Date("2026-12-29"), kind: "VISIT", summary: "Lunch near her office.", nextStep: "Send the fund overview", authorName: "Casey Tester" }, C1);
+    expect(t).toMatchObject({ WhoId: C1, Subject: "Visit: Lunch near her office.", ActivityDate: "2026-12-29", Status: "Completed", Type: "Meeting" });
+    expect(t.Description).toContain("Next step: Send the fund overview");
+    expect(toTask({ date: new Date("2026-12-29"), kind: "CALL", summary: "word ".repeat(80), nextStep: "", authorName: "" }, C1).Subject.length).toBeLessThanOrEqual(255);
+  });
+});

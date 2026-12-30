@@ -1,6 +1,6 @@
 // Daily job (see vercel.json): keeps every live CRM connection in step. Vercel sends the CRON_SECRET as a bearer token.
 import { timingSafeEqual } from "node:crypto";
-import { syncAllDue } from "@/lib/crmsync";
+import { syncAllDue } from "@/lib/crmlive";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;

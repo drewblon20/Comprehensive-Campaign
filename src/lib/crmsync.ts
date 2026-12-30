@@ -136,7 +136,7 @@ async function recordCalls(conn: Conn, calls: number) {
 /** The account's saved constituent lists, for choosing which one to keep in step. */
 export async function constituentLists(orgId: string): Promise<SkyList[]> {
   const conn = await db.crmConnection.findUnique({ where: { orgId } });
-  if (!conn || conn.status === "disconnected") return [];
+  if (!conn || conn.status === "disconnected" || conn.provider !== PROVIDER) return [];
   const sky = new Sky(conn, (await callsLeft()) + RESERVE); // choosing a list may use the reserve
   try {
     const r = await sky.call<{ value?: SkyList[] }>("GET", "/list/v1/lists?list_type=Constituent");
@@ -169,7 +169,7 @@ function summary(c: Counts, writeBack: boolean) {
 export async function runSync(orgId: string, budgetMs = 40_000): Promise<SyncResult> {
   const stop = Date.now() + budgetMs;
   const conn = await db.crmConnection.findUnique({ where: { orgId } });
-  if (!conn || conn.status === "disconnected") return { done: true, message: "Not connected.", step: "", calls: 0 };
+  if (!conn || conn.status === "disconnected" || conn.provider !== PROVIDER) return { done: true, message: "Not connected.", step: "", calls: 0 };
   if (!conn.listId) return { done: true, message: "Choose the list to keep in step first.", step: "", calls: 0 };
   const campaign = await db.campaign.findUnique({ where: { orgId }, select: { id: true } });
   if (!campaign) return { done: true, message: "This account has no campaign yet.", step: "", calls: 0 };
@@ -286,22 +286,4 @@ async function giftNames(sky: Sky): Promise<Names> {
   const campaigns = await get("/fundraising/v1/campaigns");
   const appeals = await get("/fundraising/v1/appeals");
   return { funds, campaigns, appeals };
-}
-
-/** The daily job: carries on unfinished syncs and starts the day's for every connected account. */
-export async function syncAllDue(budgetMs = 45_000) {
-  if (!crmConfigured()) return "off";
-  const stop = Date.now() + budgetMs;
-  const due = await db.crmConnection.findMany({
-    where: { status: "connected", listId: { not: "" }, OR: [{ syncState: { not: "" } }, { lastSyncAt: null }, { lastSyncAt: { lt: new Date(Date.now() - 20 * 3_600_000) } }] },
-    select: { orgId: true }, orderBy: { lastSyncAt: { sort: "asc", nulls: "first" } },
-  });
-  let ran = 0;
-  for (const c of due) {
-    const left = stop - Date.now();
-    if (left < 8_000) break;
-    await runSync(c.orgId, Math.min(left - 3_000, 30_000)).catch(() => null);
-    ran++;
-  }
-  return `${ran} of ${due.length}`;
 }

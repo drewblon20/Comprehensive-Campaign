@@ -1,0 +1,257 @@
+import "server-only";
+// The live Salesforce connection (Nonprofit Success Pack, or plain Sales Cloud with contacts and opportunities).
+//
+// An administrator connects once with their Salesforce login (OAuth 2.0 web server flow with PKCE).
+// Tokens are sealed (AES-256-GCM) and refreshed on our own. One portfolio stays in step: the contacts
+// a chosen user owns, or the members of a chosen campaign, with their closed-won gifts, completed
+// tasks and NPSP relationships. Contact reports logged here go back as completed tasks when the
+// account turns that on.
+//
+// Off until SALESFORCE_CLIENT_ID and SALESFORCE_CLIENT_SECRET are set (from CC's connected app;
+// its callback URL is APP_URL + SF_CALLBACK). Salesforce's API allowance belongs to each customer's
+// org (15,000+ calls a day), and one sync makes a handful of calls per hundred donors.
+import { createHash } from "node:crypto";
+import { db } from "@/lib/db";
+import { newToken } from "@/lib/auth";
+import { open, seal } from "@/lib/secretbox";
+import { saveActions, saveConstituents, saveGifts, saveRelationships } from "@/lib/crmsave";
+import { givingFrom } from "@/lib/skyapi";
+import { fromContact, fromOpportunity, fromSfRelationship, fromTask, isSfId, SALESFORCE, SF_API, SF_PUSHABLE, soqlIds, toTask, type SfContact, type SfOpportunity, type SfRelationship, type SfTask } from "@/lib/sfapi";
+
+export const SF_PROVIDER = "salesforce";
+export const SF_CALLBACK = "/api/crm/salesforce/callback";
+export const SF_STATE_COOKIE = "cc_sf_state";
+
+const dev = process.env.NODE_ENV !== "production";
+const LOGIN = (sandbox: boolean) => (dev && process.env.SALESFORCE_LOGIN_URL) || (sandbox ? "https://test.salesforce.com" : "https://login.salesforce.com");
+
+export const sfConfigured = () => Boolean(process.env.SALESFORCE_CLIENT_ID && process.env.SALESFORCE_CLIENT_SECRET);
+const appBase = () => (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const redirectUri = () => appBase() + SF_CALLBACK;
+
+/** Only Salesforce's own domains are ever called with a customer's token. */
+function safeInstance(url: string | undefined): string | null {
+  try {
+    const u = new URL(url ?? "");
+    if (dev && process.env.SALESFORCE_LOGIN_URL && u.origin === new URL(process.env.SALESFORCE_LOGIN_URL).origin) return u.origin;
+    return u.protocol === "https:" && /(^|\.)(salesforce\.com|force\.com|salesforce\.mil|cloudforce\.com)$/i.test(u.hostname) ? u.origin : null;
+  } catch { return null; }
+}
+
+/** Where to send the administrator, with the PKCE verifier and state to keep in a cookie. */
+export function sfAuthorize(sandbox: boolean) {
+  const state = newToken();
+  const verifier = newToken() + newToken();
+  const challenge = createHash("sha256").update(verifier).digest("base64url");
+  const q = new URLSearchParams({ response_type: "code", client_id: process.env.SALESFORCE_CLIENT_ID ?? "", redirect_uri: redirectUri(), state, scope: "api refresh_token", code_challenge: challenge, code_challenge_method: "S256", prompt: "login consent" });
+  return { url: `${LOGIN(sandbox)}/services/oauth2/authorize?${q}`, state, verifier };
+}
+
+type TokenReply = { access_token?: string; refresh_token?: string; instance_url?: string; error?: string; error_description?: string };
+export class SfError extends Error { constructor(public status: number, message: string) { super(message); } }
+
+async function token(base: string, body: Record<string, string>): Promise<TokenReply> {
+  const r = await fetch(`${base}/services/oauth2/token`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ ...body, client_id: process.env.SALESFORCE_CLIENT_ID ?? "", client_secret: process.env.SALESFORCE_CLIENT_SECRET ?? "" }), cache: "no-store" });
+  const j = (await r.json().catch(() => ({}))) as TokenReply;
+  if (!r.ok || !j.access_token) throw new SfError(r.status || 400, j.error_description || j.error || "Salesforce didn't accept the sign-in.");
+  return j;
+}
+
+/** Back from Salesforce: swap the code for tokens, note the org's name, save the connection. */
+export async function sfConnect(orgId: string, userId: string, code: string, verifier: string, sandbox: boolean) {
+  const t = await token(LOGIN(sandbox), { grant_type: "authorization_code", code, redirect_uri: redirectUri(), code_verifier: verifier });
+  const instance = safeInstance(t.instance_url);
+  if (!instance || !t.refresh_token) throw new SfError(400, "Salesforce didn't return a usable connection (refresh access may be off for the app).");
+  const data = {
+    provider: SF_PROVIDER, status: "connected", accessToken: seal(t.access_token!), refreshToken: seal(t.refresh_token), expiresAt: new Date(Date.now() + 2 * 3_600_000),
+    environmentId: instance, environmentName: "", connectedById: userId, lastResult: "Connected. Choose the portfolio to keep in step.", syncState: "", listId: "", listName: "",
+  };
+  const conn = await db.crmConnection.upsert({ where: { orgId }, create: { orgId, ...data }, update: data });
+  const org = await new Sf(conn).query<{ Name?: string }>("SELECT Name FROM Organization LIMIT 1").catch(() => []);
+  if (org[0]?.Name) await db.crmConnection.update({ where: { id: conn.id }, data: { environmentName: org[0].Name.slice(0, 120) } });
+}
+
+type Conn = NonNullable<Awaited<ReturnType<typeof db.crmConnection.findUnique>>>;
+
+/** Calls to one customer's Salesforce org, refreshing the token when Salesforce says it lapsed. */
+class Sf {
+  calls = 0;
+  private base: string;
+  constructor(private conn: Conn) {
+    const b = safeInstance(conn.environmentId);
+    if (!b) throw new SfError(400, "The saved Salesforce address isn't valid; connect again.");
+    this.base = b;
+  }
+  private async refresh() {
+    try {
+      const t = await token(this.base, { grant_type: "refresh_token", refresh_token: open(this.conn.refreshToken) });
+      const instance = safeInstance(t.instance_url) ?? this.base;
+      this.conn = await db.crmConnection.update({ where: { id: this.conn.id }, data: { accessToken: seal(t.access_token!), ...(t.refresh_token ? { refreshToken: seal(t.refresh_token) } : {}), environmentId: instance, expiresAt: new Date(Date.now() + 2 * 3_600_000), status: "connected" } });
+      this.base = instance;
+    } catch {
+      await db.crmConnection.update({ where: { id: this.conn.id }, data: { status: "error", lastResult: "Salesforce needs you to connect again (the sign-in lapsed or was withdrawn)." } });
+      throw new SfError(401, "Salesforce needs you to connect again.");
+    }
+  }
+  async call<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
+    for (let attempt = 0; ; attempt++) {
+      this.calls++;
+      const r = await fetch(this.base + path, { method, cache: "no-store", headers: { Authorization: `Bearer ${open(this.conn.accessToken)}`, Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
+      if (r.ok) return (r.status === 204 ? {} : await r.json()) as T;
+      if (r.status === 401 && attempt === 0) { await this.refresh(); continue; }
+      const err = (await r.json().catch(() => [])) as { errorCode?: string; message?: string }[];
+      const e = Array.isArray(err) ? err[0] : undefined;
+      if (e?.errorCode === "REQUEST_LIMIT_EXCEEDED") throw new SfError(403, "Your Salesforce org's daily API allowance is used up; the sync carries on tomorrow.");
+      throw new SfError(r.status, `Salesforce answered ${r.status}${e ? `: ${e.errorCode} ${(e.message ?? "").slice(0, 140)}` : ""}`);
+    }
+  }
+  /** A SOQL query, following every page. */
+  async query<T>(soql: string, max = 50_000): Promise<T[]> {
+    const out: T[] = [];
+    let page = await this.call<{ records?: T[]; nextRecordsUrl?: string; done?: boolean }>("GET", `/services/data/${SF_API}/query?q=${encodeURIComponent(soql)}`);
+    out.push(...(page.records ?? []));
+    while (!page.done && page.nextRecordsUrl && out.length < max) {
+      if (!page.nextRecordsUrl.startsWith("/services/data/")) break;
+      page = await this.call("GET", page.nextRecordsUrl);
+      out.push(...(page.records ?? []));
+    }
+    return out;
+  }
+  /** The fields an object has in this org (NPSP adds some; not every org has NPSP). */
+  async fields(object: string): Promise<Set<string>> {
+    const d = await this.call<{ fields?: { name: string }[] }>("GET", `/services/data/${SF_API}/sobjects/${object}/describe`).catch(() => ({ fields: [] as { name: string }[] }));
+    return new Set((d.fields ?? []).map((f) => f.name));
+  }
+}
+
+/** The portfolios to choose from: contacts owned by a user, or a campaign's members. */
+export async function sfPortfolios(orgId: string): Promise<{ id: string; name: string; count: number | null }[]> {
+  const conn = await db.crmConnection.findUnique({ where: { orgId } });
+  if (!conn || conn.provider !== SF_PROVIDER) return [];
+  const sf = new Sf(conn);
+  const [users, campaigns] = await Promise.all([
+    sf.query<{ Id: string; Name: string }>("SELECT Id, Name FROM User WHERE IsActive = true AND UserType = 'Standard' ORDER BY Name LIMIT 300"),
+    sf.query<{ Id: string; Name: string; NumberOfContacts?: number }>("SELECT Id, Name, NumberOfContacts FROM Campaign WHERE IsActive = true ORDER BY Name LIMIT 300").catch(() => []),
+  ]);
+  return [
+    ...users.filter((u) => isSfId(u.Id)).map((u) => ({ id: `owner:${u.Id}`, name: `Contacts owned by ${u.Name}`, count: null })),
+    ...campaigns.filter((c) => isSfId(c.Id)).map((c) => ({ id: `campaign:${c.Id}`, name: `Campaign members: ${c.Name}`, count: c.NumberOfContacts ?? null })),
+  ];
+}
+
+const PHASES = ["constituents", "gifts", "giving", "actions", "relationships", "push", "done"] as const;
+type Phase = (typeof PHASES)[number];
+type Counts = { donors: number; gifts: number; reports: number; relationships: number; sent: number };
+type State = { phase: Phase; at: number; counts: Counts };
+const fresh = (): State => ({ phase: "constituents", at: 0, counts: { donors: 0, gifts: 0, reports: 0, relationships: 0, sent: 0 } });
+const LABEL: Record<Phase, string> = { constituents: "donors", gifts: "gifts", giving: "giving totals", actions: "contact reports", relationships: "relationships", push: "sending reports", done: "done" };
+const BATCH = 150;
+
+/** One step of an account's Salesforce sync, for about `budgetMs`. Call again until `done`. */
+export async function sfRunSync(orgId: string, budgetMs = 40_000) {
+  const stop = Date.now() + budgetMs;
+  const conn = await db.crmConnection.findUnique({ where: { orgId } });
+  if (!conn || conn.provider !== SF_PROVIDER) return { done: true, message: "Not connected.", step: "", calls: 0 };
+  const [kind, pid] = conn.listId.split(":");
+  if (!isSfId(pid) || !["owner", "campaign"].includes(kind)) return { done: true, message: "Choose the portfolio to keep in step first.", step: "", calls: 0 };
+  const campaign = await db.campaign.findUnique({ where: { orgId }, select: { id: true } });
+  if (!campaign) return { done: true, message: "This account has no campaign yet.", step: "", calls: 0 };
+  const cid = campaign.id;
+  let st = fresh();
+  try { if (conn.syncState) st = JSON.parse(conn.syncState) as State; } catch { /* start over */ }
+  if (st.phase === "done") st = fresh();
+  const sf = new Sf(conn);
+  const save = (s: State, extra: Record<string, unknown> = {}) => db.crmConnection.update({ where: { id: conn.id }, data: { syncState: s.phase === "done" ? "" : JSON.stringify(s), ...extra } });
+  const ours = () => db.prospect.findMany({ where: { campaignId: cid, crm: SALESFORCE, crmRecordId: { not: null } }, select: { id: true, name: true, crmRecordId: true }, orderBy: { id: "asc" } });
+  const next = (s: State): State => ({ ...s, phase: PHASES[PHASES.indexOf(s.phase) + 1], at: 0 });
+
+  try {
+    while (Date.now() < stop && st.phase !== "done") {
+      if (st.phase === "constituents") {
+        const f = await sf.fields("Contact");
+        const cols = ["Id", "Name", "FirstName", "LastName", "MailingCity", "MailingState", "Birthdate", ...(f.has("npsp__Deceased__c") ? ["npsp__Deceased__c"] : [])].filter((c) => !f.size || f.has(c));
+        const where = kind === "owner" ? `OwnerId = '${pid}'` : `Id IN (SELECT ContactId FROM CampaignMember WHERE CampaignId = '${pid}')`;
+        const rows = (await sf.query<SfContact>(`SELECT ${cols.join(", ")} FROM Contact WHERE ${where} ORDER BY Id LIMIT 5000`)).map((c) => fromContact(c)).filter((r): r is NonNullable<typeof r> => !!r);
+        if (rows.length) await saveConstituents(cid, SALESFORCE, rows, { keepGiving: true });
+        st.counts.donors = rows.length;
+        st = next(st);
+      } else if (st.phase === "gifts") {
+        const people = await ours();
+        const donor = new Map(people.map((p) => [p.crmRecordId!, p.name]));
+        const f = await sf.fields("Opportunity");
+        const who = f.has("npsp__Primary_Contact__c") ? "npsp__Primary_Contact__c" : "ContactId";
+        const cols = ["Id", "Amount", "CloseDate", "Type", who, ...(f.has("RecordTypeId") ? ["RecordType.Name"] : []), ...(f.has("CampaignId") ? ["Campaign.Name"] : [])];
+        while (st.at < people.length && Date.now() < stop) {
+          const ids = soqlIds(people.slice(st.at, st.at + BATCH).map((p) => p.crmRecordId!));
+          const opps = await sf.query<SfOpportunity>(`SELECT ${cols.join(", ")} FROM Opportunity WHERE IsWon = true AND ${who} IN (${ids})`);
+          const rows = opps.map((o) => fromOpportunity(o, donor)).filter((r): r is NonNullable<typeof r> => !!r);
+          if (rows.length) st.counts.gifts += (await saveGifts(cid, SALESFORCE, rows)).added;
+          st.at += BATCH;
+          await save(st);
+        }
+        if (st.at >= people.length) st = next(st);
+      } else if (st.phase === "giving") {
+        const people = await ours();
+        const gifts = await db.gift.findMany({ where: { campaignId: cid, source: SALESFORCE, prospectId: { in: people.map((p) => p.id) } }, select: { prospectId: true, amount: true, date: true, kind: true } });
+        const by = new Map<string, { amount: number; date: Date; kind: string }[]>();
+        for (const g of gifts) by.set(g.prospectId!, [...(by.get(g.prospectId!) ?? []), { amount: Number(g.amount), date: g.date, kind: g.kind }]);
+        const ups = people.map((p) => db.prospect.update({ where: { id: p.id }, data: givingFrom(by.get(p.id) ?? []) }));
+        for (let i = 0; i < ups.length; i += 200) await db.$transaction(ups.slice(i, i + 200));
+        st = next(st);
+      } else if (st.phase === "actions") {
+        const people = await ours();
+        const pushed = new Set((await db.contactReport.findMany({ where: { prospect: { campaignId: cid }, crmPushedId: { not: null } }, select: { crmPushedId: true } })).map((r) => r.crmPushedId!));
+        while (st.at < people.length && Date.now() < stop) {
+          const ids = soqlIds(people.slice(st.at, st.at + BATCH).map((p) => p.crmRecordId!));
+          const tasks = await sf.query<SfTask>(`SELECT Id, WhoId, Subject, Description, ActivityDate, CreatedDate, Type FROM Task WHERE Status = 'Completed' AND WhoId IN (${ids}) ORDER BY ActivityDate DESC LIMIT 10000`);
+          const rows = tasks.filter((t) => !pushed.has(t.Id)).map(fromTask).filter((r): r is NonNullable<typeof r> => !!r);
+          if (rows.length) st.counts.reports += (await saveActions(cid, orgId, SALESFORCE, rows)).made;
+          st.at += BATCH;
+          await save(st);
+        }
+        if (st.at >= people.length) st = next(st);
+      } else if (st.phase === "relationships") {
+        if (conn.relationshipsAt && Date.now() - conn.relationshipsAt.getTime() < 7 * 86_400_000) { st = next(st); continue; }
+        const people = await ours();
+        const held = new Set(people.map((p) => p.crmRecordId!));
+        for (let i = 0; i < people.length; i += BATCH) {
+          const ids = soqlIds(people.slice(i, i + BATCH).map((p) => p.crmRecordId!));
+          // NPSP's relationship object; orgs without NPSP don't have it, and that's fine.
+          const rels = await sf.query<SfRelationship>(`SELECT npe4__Contact__c, npe4__RelatedContact__c, npe4__Type__c FROM npe4__Relationship__c WHERE npe4__Contact__c IN (${ids})`).catch(() => null);
+          if (!rels) break;
+          const rows = rels.map((r) => fromSfRelationship(r, held)).filter((r): r is NonNullable<typeof r> => !!r);
+          if (rows.length) st.counts.relationships += (await saveRelationships(cid, rows)).made;
+        }
+        st = next(st);
+        await save(st, { relationshipsAt: new Date() });
+      } else if (st.phase === "push") {
+        if (conn.writeBack) {
+          const queue = await db.contactReport.findMany({
+            where: { prospect: { campaignId: cid, crm: SALESFORCE, crmRecordId: { not: null } }, externalId: null, crmPushedId: null, kind: { in: SF_PUSHABLE } },
+            select: { id: true, date: true, kind: true, summary: true, nextStep: true, authorName: true, author: { select: { name: true } }, prospect: { select: { crmRecordId: true } } },
+            orderBy: { date: "asc" }, take: 200,
+          });
+          for (const r of queue) {
+            if (Date.now() >= stop) break;
+            const made = await sf.call<{ id?: string }>("POST", `/services/data/${SF_API}/sobjects/Task`, toTask({ ...r, authorName: r.author?.name || r.authorName }, r.prospect.crmRecordId!));
+            await db.contactReport.update({ where: { id: r.id }, data: { crmPushedId: String(made.id ?? "sent"), exportedAt: new Date() } });
+            st.counts.sent++;
+          }
+          if (queue.length === 200 || Date.now() >= stop) { await save(st); continue; }
+        }
+        st = next(st);
+      }
+      await save(st);
+    }
+  } catch (e) {
+    const msg = e instanceof SfError ? e.message : "The sync stopped on an unexpected error; it will try again.";
+    await save(st, { lastResult: msg, ...(e instanceof SfError && e.status === 401 ? { status: "error" } : {}) });
+    return { done: true, message: msg, step: LABEL[st.phase], calls: sf.calls };
+  }
+  const done = st.phase === "done";
+  const c = st.counts;
+  const n = (k: number, one: string) => `${k.toLocaleString("en-US")} ${one}${k === 1 ? "" : "s"}`;
+  const message = done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}.` : `Working on ${LABEL[st.phase]}…`;
+  await save(st, done ? { lastSyncAt: new Date(), lastResult: message, status: "connected" } : {});
+  return { done, message, step: LABEL[st.phase], calls: sf.calls };
+}

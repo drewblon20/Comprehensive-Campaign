@@ -1,102 +1,108 @@
-// The live Raiser's Edge NXT connection panel on the import page (owners and admins).
+// The live CRM connection panel on the import page (owners and admins): Raiser's Edge NXT or Salesforce.
 import { db } from "@/lib/db";
 import { ActionForm } from "@/components/ActionForm";
 import { CrmSync } from "@/components/CrmSync";
 import { chooseCrmList, disconnectCrm, setCrmWriteBack } from "@/app/crm-actions";
-import { constituentLists, crmConfigured } from "@/lib/crmsync";
-import type { SkyList } from "@/lib/skyapi";
+import { CRM_NAME, liveConfigured, portfolios, type Portfolio } from "@/lib/crmlive";
+import { SF_PROVIDER } from "@/lib/sfsync";
 
 const NOTICE: Record<string, string> = {
-  connected: "Connected to Raiser's Edge NXT. Now choose the list to keep in step.",
-  declined: "The connection wasn't approved in Blackbaud, so nothing changed.",
+  connected: "Connected. Now choose what to keep in step.",
+  declined: "The connection wasn't approved, so nothing changed.",
   expired: "That sign-in took too long or came from another session. Try Connect again.",
-  failed: "Blackbaud didn't complete the connection. Try again, or ask your Raiser's Edge administrator to check the app is allowed.",
+  failed: "The CRM didn't complete the connection. Try again, or ask your CRM administrator to check the app is allowed.",
   denied: "Only owners and admins can connect the CRM.",
-  off: "The live connection isn't switched on for this site yet.",
+  off: "That live connection isn't switched on for this site yet.",
 };
 const when = (d: Date) => d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago", timeZoneName: "short" });
 
 export async function CrmLive({ orgId, notice }: { orgId: string; notice?: string }) {
   const conn = await db.crmConnection.findUnique({ where: { orgId } });
+  const on = liveConfigured();
   const msg = notice ? NOTICE[notice] : undefined;
-  if (!crmConfigured() && !conn) {
+  const head = <h2 id="live-h">Live connection to your CRM</h2>;
+
+  if (!conn) {
     return (
       <section className="panel" id="live" aria-labelledby="live-h" style={{ marginTop: 20 }}>
-        <h2 id="live-h">Live connection to Raiser&rsquo;s Edge NXT</h2>
-        <p className="muted">Instead of exporting files, your Raiser&rsquo;s Edge NXT can stay in step with CC on its own: an officer&rsquo;s portfolio list, their giving, actions and relationships come in every day, and visits logged here can go back as completed actions. It&rsquo;s being switched on with pilot accounts; ask us about it. Until then, the file import below brings in the same information.</p>
+        {head}
         {msg && <p className="msg">{msg}</p>}
+        <p className="muted">Instead of exporting files, your CRM can stay in step with CC on its own: an officer&rsquo;s portfolio, with their giving, contact reports and relationships, comes in every day, and visits logged here can go back to the CRM. You approve it with your own CRM login and can withdraw it at any time.</p>
+        <ul className="small">
+          <li><b>Comes in:</b> the donors in one list or portfolio you choose, with their gifts, contact reports and relationships. Giving totals are worked out from the gifts.</li>
+          <li><b>Goes back, only if you turn it on:</b> visits, calls and emails logged here, as completed activities on the donor&rsquo;s record.</li>
+          <li><b>Never:</b> nothing in your CRM is changed or deleted, and records outside your list aren&rsquo;t read.</li>
+        </ul>
+        {on.blackbaud || on.salesforce ? (
+          <div className="tools">
+            {on.blackbaud && <a className="btn" href="/api/crm/blackbaud/connect">Connect Raiser&rsquo;s Edge NXT</a>}
+            {on.salesforce && <a className="btn" href="/api/crm/salesforce/connect">Connect Salesforce</a>}
+            {on.salesforce && <a className="btn ghost" href="/api/crm/salesforce/connect?sandbox=1">Connect a Salesforce sandbox</a>}
+          </div>
+        ) : (
+          <p className="small muted">Live connections to Raiser&rsquo;s Edge NXT and Salesforce are being switched on with pilot accounts; ask us about it. Until then, the file import below brings in the same information.</p>
+        )}
+        {(on.blackbaud || on.salesforce) && <p className="small muted" style={{ marginTop: 8 }}>Your CRM administrator may need to allow The Comprehensive Campaign first (Raiser&rsquo;s Edge: Control panel › Applications; Salesforce: an installed connected app).</p>}
       </section>
     );
   }
-  let lists: SkyList[] = [];
+
+  const sf = conn.provider === SF_PROVIDER;
+  const name = CRM_NAME[conn.provider] ?? "your CRM";
+  let lists: Portfolio[] = [];
   let listError = "";
-  if (conn && conn.status !== "error") {
-    try { lists = await constituentLists(orgId); } catch { listError = "We couldn't read your lists from Raiser's Edge just now."; }
+  if (conn.status !== "error") {
+    try { lists = await portfolios(orgId, conn.provider); } catch { listError = `We couldn't read your lists from ${name} just now.`; }
   }
-  const state = conn?.syncState ? (JSON.parse(conn.syncState) as { phase?: string }) : null;
+  const resuming = !!conn.syncState;
   return (
     <section className="panel" id="live" aria-labelledby="live-h" style={{ marginTop: 20 }}>
-      <h2 id="live-h">Live connection to Raiser&rsquo;s Edge NXT</h2>
+      {head}
       {msg && <p className="msg">{msg}</p>}
-      {!conn ? (
-        <>
-          <p className="muted">Connect once and CC keeps a list from Raiser&rsquo;s Edge NXT in step every day, with no files to export. You approve it with your own Blackbaud login, and you can withdraw it at any time, here or in Raiser&rsquo;s Edge.</p>
-          <ul className="small">
-            <li><b>Comes in:</b> the donors on one saved constituent list you choose (an officer&rsquo;s portfolio, say), with their gifts, actions and relationships. Giving totals are worked out from the gifts.</li>
-            <li><b>Goes back, only if you turn it on:</b> visits, calls and emails logged here, as completed actions on the donor&rsquo;s record.</li>
-            <li><b>Never:</b> nothing in Raiser&rsquo;s Edge is changed or deleted, and records outside your list aren&rsquo;t read.</li>
-          </ul>
-          <div className="tools"><a className="btn" href="/api/crm/blackbaud/connect">Connect Raiser&rsquo;s Edge NXT</a></div>
-          <p className="small muted" style={{ marginTop: 8 }}>Your Raiser&rsquo;s Edge administrator may need to allow The Comprehensive Campaign under Control panel › Applications first.</p>
-        </>
+      <p>
+        <span className={`pill ${conn.status === "connected" ? "ok" : "warn"}`}>{conn.status === "connected" ? "Connected" : "Needs attention"}</span>{" "}
+        to <b>{name}</b>{conn.environmentName ? <> ({conn.environmentName})</> : null}
+        {conn.lastSyncAt ? <> · last synced {when(conn.lastSyncAt)}</> : <> · not synced yet</>}
+      </p>
+      {conn.lastResult && <p className="small muted">{conn.lastResult}</p>}
+      {conn.status === "error" ? (
+        <div className="tools"><a className="btn" href={sf ? "/api/crm/salesforce/connect" : "/api/crm/blackbaud/connect"}>Connect again</a></div>
       ) : (
         <>
-          <p>
-            <span className={`pill ${conn.status === "connected" ? "ok" : "warn"}`}>{conn.status === "connected" ? "Connected" : "Needs attention"}</span>{" "}
-            {conn.environmentName ? <>to <b>{conn.environmentName}</b></> : null}
-            {conn.lastSyncAt ? <> · last synced {when(conn.lastSyncAt)}</> : <> · not synced yet</>}
-          </p>
-          {conn.lastResult && <p className="small muted">{conn.lastResult}</p>}
-          {conn.status === "error" ? (
-            <div className="tools"><a className="btn" href="/api/crm/blackbaud/connect">Connect again</a></div>
+          <h3>1. {sf ? "The portfolio to keep in step" : "The list to keep in step"}</h3>
+          {listError ? <p className="msg err">{listError}</p> : lists.length === 0 ? (
+            <p className="small muted">{sf ? "No users or active campaigns were found." : "No saved constituent lists were found. Make one in Raiser’s Edge NXT (Lists › Constituents), for example everyone assigned to an officer, then reload this page."}</p>
           ) : (
+            <ActionForm action={chooseCrmList} submitLabel={conn.listId ? "Change" : "Use this"}>
+              <label className="field">{sf ? "Contacts owned by a user, or a campaign’s members" : "Saved constituent list"}
+                <select name="listId" defaultValue={conn.listId || ""} required>
+                  <option value="" disabled>Choose one</option>
+                  {lists.map((l) => <option key={l.id} value={l.id}>{l.name}{l.count != null ? ` (${l.count.toLocaleString("en-US")})` : ""}</option>)}
+                </select>
+              </label>
+              <p className="small muted">Start with one portfolio. Donors who leave it stay here, untouched by later syncs.</p>
+            </ActionForm>
+          )}
+          {conn.listId && (
             <>
-              <h3>1. The list to keep in step</h3>
-              {listError ? <p className="msg err">{listError}</p> : lists.length === 0 ? (
-                <p className="small muted">No saved constituent lists were found. Make one in Raiser&rsquo;s Edge NXT (Lists › Constituents), for example everyone assigned to an officer, then reload this page.</p>
-              ) : (
-                <ActionForm action={chooseCrmList} submitLabel={conn.listId ? "Change list" : "Use this list"}>
-                  <label className="field">Saved constituent list
-                    <select name="listId" defaultValue={conn.listId || ""} required>
-                      <option value="" disabled>Choose a list</option>
-                      {lists.map((l) => <option key={l.id} value={l.id}>{l.name}{l.record_count != null ? ` (${l.record_count.toLocaleString("en-US")})` : ""}</option>)}
-                    </select>
-                  </label>
-                  <p className="small muted">Start with one portfolio. Donors who leave the list stay here, untouched by later syncs.</p>
-                </ActionForm>
-              )}
-              {conn.listId && (
-                <>
-                  <h3>2. Sync</h3>
-                  <p className="small muted">Keeping <b>{conn.listName || "your list"}</b> in step. It syncs every morning on its own; sync now to see changes straight away.</p>
-                  <CrmSync resume={!!state} />
-                  <h3>3. Send contact reports to Raiser&rsquo;s Edge</h3>
-                  <ActionForm action={setCrmWriteBack} submitLabel="Save">
-                    <label className="check"><input type="checkbox" name="writeBack" defaultChecked={conn.writeBack} /> At each sync, add visits, calls and emails logged here to the donor&rsquo;s record in Raiser&rsquo;s Edge as completed actions</label>
-                    <p className="small muted">Only reports written in CC, for donors from this list, are sent, each one once. Reports that came from Raiser&rsquo;s Edge are never sent back.</p>
-                  </ActionForm>
-                </>
-              )}
+              <h3>2. Sync</h3>
+              <p className="small muted">Keeping <b>{conn.listName || "your list"}</b> in step. It syncs every morning on its own; sync now to see changes straight away.</p>
+              <CrmSync resume={resuming} />
+              <h3>3. Send contact reports to {name}</h3>
+              <ActionForm action={setCrmWriteBack} submitLabel="Save">
+                <label className="check"><input type="checkbox" name="writeBack" defaultChecked={conn.writeBack} /> At each sync, add visits, calls and emails logged here to the donor&rsquo;s record in {name} as completed {sf ? "tasks" : "actions"}</label>
+                <p className="small muted">Only reports written in CC, for donors from this connection, are sent, each one once. Reports that came from {name} are never sent back.</p>
+              </ActionForm>
             </>
           )}
-          <details style={{ marginTop: 16 }}>
-            <summary className="small">Disconnect</summary>
-            <ActionForm action={disconnectCrm} submitLabel="Disconnect Raiser's Edge NXT">
-              <p className="small muted">This deletes the sign-in CC holds. Donors, gifts and reports already here stay. To withdraw the app on Blackbaud&rsquo;s side as well, remove it in Raiser&rsquo;s Edge NXT under Control panel › Applications.</p>
-            </ActionForm>
-          </details>
         </>
       )}
+      <details style={{ marginTop: 16 }}>
+        <summary className="small">Disconnect</summary>
+        <ActionForm action={disconnectCrm} submitLabel={`Disconnect ${name}`}>
+          <p className="small muted">This deletes the sign-in CC holds. Donors, gifts and reports already here stay. To withdraw access on the CRM&rsquo;s side as well, remove The Comprehensive Campaign from its connected or installed apps.</p>
+        </ActionForm>
+      </details>
     </section>
   );
 }

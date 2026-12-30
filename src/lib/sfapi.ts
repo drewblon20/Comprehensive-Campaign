@@ -1,0 +1,95 @@
+// Salesforce (Nonprofit Success Pack and plain Sales Cloud): turning its records into ours, and ours into its.
+// Pure functions only (no database, no network), so every rule here is covered by tests.
+// Objects and fields follow Salesforce's REST API and the NPSP data model:
+// Contact (people), Opportunity (gifts; NPSP links the donor in npsp__Primary_Contact__c),
+// Task (calls, emails, meetings) and npe4__Relationship__c (relationships).
+import type { ImportedAction, ImportedGift, ImportedProspect, ImportedRelation } from "@/lib/crm";
+
+export const SALESFORCE = "Salesforce NPSP";
+export const SF_API = "v62.0";
+
+/** Salesforce record IDs are 15 or 18 letters and digits; anything else never goes into a query. */
+export const isSfId = (s: string | null | undefined): s is string => typeof s === "string" && /^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$/.test(s);
+export const soqlIds = (ids: string[]) => ids.filter(isSfId).map((i) => `'${i}'`).join(",");
+
+export type SfContact = {
+  Id: string; Name?: string | null; FirstName?: string | null; LastName?: string | null;
+  MailingCity?: string | null; MailingState?: string | null; Birthdate?: string | null; npsp__Deceased__c?: boolean | null;
+};
+export type SfOpportunity = {
+  Id: string; Amount?: number | null; CloseDate?: string | null; Type?: string | null; StageName?: string | null;
+  RecordType?: { Name?: string | null } | null; Campaign?: { Name?: string | null } | null;
+  npsp__Primary_Contact__c?: string | null; ContactId?: string | null;
+};
+export type SfTask = { Id: string; WhoId?: string | null; Subject?: string | null; Description?: string | null; ActivityDate?: string | null; CreatedDate?: string | null; Type?: string | null };
+export type SfRelationship = { npe4__Contact__c?: string | null; npe4__RelatedContact__c?: string | null; npe4__Type__c?: string | null };
+
+const day = (s: string | null | undefined): Date | null => {
+  const m = s ? /^(\d{4})-(\d{2})-(\d{2})/.exec(s) : null;
+  return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
+};
+function ageFrom(b: string | null | undefined, now: Date): number | null {
+  const d = day(b);
+  if (!d) return null;
+  let a = now.getUTCFullYear() - d.getUTCFullYear();
+  if (now.getUTCMonth() < d.getUTCMonth() || (now.getUTCMonth() === d.getUTCMonth() && now.getUTCDate() < d.getUTCDate())) a--;
+  return a > 0 && a < 120 ? a : null;
+}
+
+/** A contact as a donor. The Salesforce ID is both the CRM ID and the record ID. Giving comes from their gifts. */
+export function fromContact(c: SfContact, now = new Date()): (ImportedProspect & { recordId: string }) | null {
+  const name = (c.Name ?? "").trim() || [c.FirstName, c.LastName].map((x) => (x ?? "").trim()).filter(Boolean).join(" ");
+  if (!name || !isSfId(c.Id) || c.npsp__Deceased__c) return null;
+  const where = [c.MailingCity, c.MailingState].map((x) => (x ?? "").trim()).filter(Boolean).join(", ");
+  return {
+    recordId: c.Id, externalId: c.Id, name: name.slice(0, 120), location: where.slice(0, 120), age: ageFrom(c.Birthdate, now), capacity: null,
+    lifetimeGiving: 0, largestGift: 0, lastGiftDate: null, firstGiftYear: null, giftYears: 0, eventsAttended: 0,
+    alumni: false, volunteer: false, boardOrCommittee: false, notes: "", interests: "",
+  };
+}
+
+/** A closed-won opportunity as a gift, tied to its donor (NPSP's primary contact, or the standard contact field). */
+export function fromOpportunity(o: SfOpportunity, donor: Map<string, string>): ImportedGift | null {
+  const who = o.npsp__Primary_Contact__c || o.ContactId || "";
+  const name = donor.get(who);
+  const date = day(o.CloseDate);
+  const amount = o.Amount ?? 0;
+  if (!name || !date || !(amount > 0)) return null;
+  const type = ((o.RecordType?.Name ?? "") || (o.Type ?? "")).trim();
+  return {
+    externalId: o.Id, constituentId: who, donorName: name.slice(0, 120), amount, date, pledge: false,
+    fund: "", type: type.slice(0, 60), campaign: (o.Campaign?.Name ?? "").slice(0, 120), appeal: "",
+  };
+}
+
+const KIND = (t: string) => /meet|visit|lunch|dinner|coffee|tour/i.test(t) ? "VISIT" : /call|phone/i.test(t) ? "CALL" : /e-?mail/i.test(t) ? "EMAIL" : /event|reception|gala/i.test(t) ? "EVENT" : "NOTE";
+
+/** A completed task as a contact report. */
+export function fromTask(t: SfTask): ImportedAction | null {
+  const date = day(t.ActivityDate) ?? day(t.CreatedDate);
+  const summary = [t.Subject, t.Description].map((x) => (x ?? "").trim()).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join("\n\n");
+  if (!date || !summary || !isSfId(t.WhoId)) return null;
+  return { externalId: t.Id, constituentId: t.WhoId, name: "", date, kind: KIND(`${t.Type ?? ""} ${t.Subject ?? ""}`), summary: summary.slice(0, 4000), nextStep: "", solicitor: "" };
+}
+
+/** An NPSP relationship between two donors we both hold. */
+export function fromSfRelationship(r: SfRelationship, held: Set<string>): ImportedRelation | null {
+  const a = r.npe4__Contact__c ?? "", b = r.npe4__RelatedContact__c ?? "";
+  if (!held.has(a) || !held.has(b) || a === b) return null;
+  return { fromId: a, toId: b, label: ((r.npe4__Type__c ?? "").trim() || "Related").slice(0, 60) };
+}
+
+const TYPE: Record<string, string> = { VISIT: "Meeting", CALL: "Call", EMAIL: "Email", EVENT: "Meeting", NOTE: "Other" };
+const LABEL: Record<string, string> = { VISIT: "Visit", CALL: "Call", EMAIL: "Email", EVENT: "Event", NOTE: "Note" };
+export const SF_PUSHABLE = Object.keys(TYPE);
+
+/** A contact report logged here, as a completed task on the contact. */
+export function toTask(r: { date: Date; kind: string; summary: string; nextStep: string; authorName: string }, contactId: string) {
+  const first = r.summary.replace(/\s+/g, " ").trim();
+  const head = first.length > 200 ? first.slice(0, 197).replace(/\s+\S*$/, "").replace(/[.,;:!?]+$/, "") + "..." : first;
+  const extra = [r.nextStep ? `Next step: ${r.nextStep}` : "", r.authorName ? `Logged by ${r.authorName} in The Comprehensive Campaign` : "Logged in The Comprehensive Campaign"].filter(Boolean).join("\n");
+  return {
+    WhoId: contactId, Subject: `${LABEL[r.kind] ?? "Note"}: ${head}`.slice(0, 255), Description: `${r.summary.trim()}\n\n${extra}`.slice(0, 32000),
+    ActivityDate: r.date.toISOString().slice(0, 10), Status: "Completed", Type: TYPE[r.kind] ?? "Other",
+  };
+}

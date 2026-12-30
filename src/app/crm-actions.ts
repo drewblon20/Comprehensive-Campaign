@@ -1,52 +1,63 @@
 "use server";
-// Settings for the live Raiser's Edge NXT connection. Owners and admins only.
+// Settings for live CRM connections (Raiser's Edge NXT, Salesforce). Owners and admins only.
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireFeature } from "@/lib/auth";
 import { canManageTeam } from "@/lib/permissions";
 import { audit } from "@/lib/audit";
-import { constituentLists, runSync, type SyncResult } from "@/lib/crmsync";
+import { CRM_NAME, portfolios, syncStep } from "@/lib/crmlive";
 import type { FormState } from "./actions";
 
 const manager = () => requireFeature("PIPELINE", canManageTeam);
 const done = () => revalidatePath("/pipeline/import");
+const current = (orgId: string) => db.crmConnection.findUnique({ where: { orgId }, select: { provider: true } });
 
-/** Chooses the saved constituent list to keep in step (an officer's portfolio, say). */
+/** Chooses the list or portfolio to keep in step. */
 export async function chooseCrmList(_: FormState, fd: FormData): Promise<FormState> {
   const s = await manager();
+  const conn = await current(s.org.id);
+  if (!conn) return { error: "Connect your CRM first." };
   const id = String(fd.get("listId") ?? "");
   if (!id) return { error: "Choose a list." };
-  const list = (await constituentLists(s.org.id).catch(() => [])).find((l) => l.id === id);
-  if (!list) return { error: "That list isn't in Raiser's Edge any more. Reload and choose again." };
-  await db.crmConnection.update({ where: { orgId: s.org.id }, data: { listId: list.id, listName: (list.name ?? "").slice(0, 120), syncState: "", lastResult: "List chosen. Sync to bring its donors in." } });
-  await audit(s, "crm.settings", "List", list.name ?? list.id);
+  const list = (await portfolios(s.org.id, conn.provider).catch(() => [])).find((l) => l.id === id);
+  if (!list) return { error: `That list isn't in ${CRM_NAME[conn.provider] ?? "your CRM"} any more. Reload and choose again.` };
+  await db.crmConnection.update({ where: { orgId: s.org.id }, data: { listId: list.id, listName: list.name.slice(0, 120), syncState: "", lastResult: "List chosen. Sync to bring its donors in." } });
+  await audit(s, "crm.settings", "List", list.name);
   done();
   return { ok: `Keeping “${list.name}” in step. Choose Sync now to bring its donors in.` };
 }
 
-/** Turns sending contact reports to Raiser's Edge on or off. */
+/** Turns sending contact reports to the CRM on or off. */
 export async function setCrmWriteBack(_: FormState, fd: FormData): Promise<FormState> {
   const s = await manager();
+  const conn = await current(s.org.id);
+  if (!conn) return { error: "Connect your CRM first." };
   const on = fd.get("writeBack") === "on";
   await db.crmConnection.update({ where: { orgId: s.org.id }, data: { writeBack: on } });
   await audit(s, "crm.settings", "Send reports", on ? "on" : "off");
   done();
-  return { ok: on ? "Contact reports logged here will go to Raiser's Edge as completed actions at each sync." : "Contact reports stay here; you can still download them for your CRM team." };
+  const name = CRM_NAME[conn.provider] ?? "your CRM";
+  return { ok: on ? `Contact reports logged here will go to ${name} at each sync.` : "Contact reports stay here; you can still download them for your CRM team." };
 }
 
 /** Removes the connection and its tokens. Donors, gifts and reports already brought in stay. */
 export async function disconnectCrm(_: FormState, _fd: FormData): Promise<FormState> {
   const s = await manager();
+  const conn = await current(s.org.id);
   await db.crmConnection.deleteMany({ where: { orgId: s.org.id } });
-  await audit(s, "crm.disconnect", "Raiser's Edge NXT");
+  await audit(s, "crm.disconnect", CRM_NAME[conn?.provider ?? ""] ?? "CRM");
   done();
-  return { ok: "Disconnected. The sign-in was deleted; donors already here stay. You can also withdraw the app in Raiser's Edge NXT." };
+  return { ok: "Disconnected. The sign-in CC held was deleted; donors already here stay." };
 }
+
+export type SyncResult = { done: boolean; message: string; step: string; calls: number };
 
 /** One step of a sync; the page calls this again until it's done. */
 export async function syncCrmNow(): Promise<SyncResult> {
   const s = await manager();
-  const r = await runSync(s.org.id, 40_000);
-  if (r.done) { await audit(s, "crm.sync", "Raiser's Edge NXT", r.message.slice(0, 200)); done(); revalidatePath("/pipeline"); }
+  const conn = await current(s.org.id);
+  if (!conn) return { done: true, message: "Not connected.", step: "", calls: 0 };
+  const r = await syncStep(s.org.id, conn.provider, 40_000);
+  if (r.done) { await audit(s, "crm.sync", CRM_NAME[conn.provider] ?? "CRM", r.message.slice(0, 200)); done(); revalidatePath("/pipeline"); }
   return r;
 }

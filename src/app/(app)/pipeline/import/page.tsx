@@ -32,7 +32,7 @@ export default async function ImportDonors({ searchParams }: { searchParams: Pro
       <div className="wrap">
         <p className="small crumbs"><Link href="/pipeline">Donors</Link> /</p>
         <h1>Bring your donors in</h1>
-        <p className="muted">Export your files from your CRM and drop them in, one or several at once. Your CRM stays the system of record, and re-importing the same file updates donors instead of duplicating them. On Raiser&rsquo;s Edge NXT, a live connection can keep a list in step without files.</p>
+        <p className="muted">Export your files from your CRM and drop them in, one or several at once. Your CRM stays the system of record, and re-importing the same file updates donors instead of duplicating them. On Raiser&rsquo;s Edge NXT or Salesforce, a live connection can keep a portfolio in step without files.</p>
         <ol className="howto" aria-label="How importing works">
           <li><b>Export from your CRM.</b> A constituent list with giving totals, plus gifts, actions and relationships if you have them, as CSV files. The steps for each CRM are below.</li>
           <li><b>Check, then import.</b> Choose all the files together. We work out what each one is, put them in order and show what will happen before anything is saved.</li>
