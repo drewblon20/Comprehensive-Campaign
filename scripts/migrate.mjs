@@ -40,5 +40,7 @@ run("node scripts/ttu-pipeline.mjs");
 run("node scripts/media-domain.mjs");
 // One-time: clear test practice sessions from the Texas Tech demo (only those before 28 Dec 2026).
 run("node scripts/ttu-demo-reset.mjs");
+// One-time: set up the Ohio State, Fisher College of Business organization (removed after it runs).
+run("node scripts/osu-setup.mjs");
 // Screen reading (Raven-2, no callouts) on the video personas, so shared screens are seen.
 run("node scripts/tavus-perception.mjs");
