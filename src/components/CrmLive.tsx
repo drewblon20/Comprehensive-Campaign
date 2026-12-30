@@ -23,7 +23,7 @@ export async function CrmLive({ orgId, notice }: { orgId: string; notice?: strin
     return (
       <section className="panel" id="live" aria-labelledby="live-h" style={{ marginTop: 20 }}>
         <h2 id="live-h">Live connection to Raiser&rsquo;s Edge NXT</h2>
-        <p className="muted">Instead of exporting files, your Raiser&rsquo;s Edge NXT can stay in step with CC on its own: an officer&rsquo;s portfolio list, their giving, actions and relationships come in every day, and visits logged here can go back as completed actions. It&rsquo;s being switched on with pilot accounts; ask us about it. Until then, the file import above brings in the same information.</p>
+        <p className="muted">Instead of exporting files, your Raiser&rsquo;s Edge NXT can stay in step with CC on its own: an officer&rsquo;s portfolio list, their giving, actions and relationships come in every day, and visits logged here can go back as completed actions. It&rsquo;s being switched on with pilot accounts; ask us about it. Until then, the file import below brings in the same information.</p>
         {msg && <p className="msg">{msg}</p>}
       </section>
     );
