@@ -129,12 +129,14 @@ export async function sfPortfolios(orgId: string): Promise<{ id: string; name: s
   const conn = await db.crmConnection.findUnique({ where: { orgId } });
   if (!conn || conn.provider !== SF_PROVIDER) return [];
   const sf = new Sf(conn);
-  const [users, campaigns] = await Promise.all([
+  const [users, campaigns, owned] = await Promise.all([
     sf.query<{ Id: string; Name: string }>("SELECT Id, Name FROM User WHERE IsActive = true AND UserType = 'Standard' ORDER BY Name LIMIT 300"),
     sf.query<{ Id: string; Name: string; NumberOfContacts?: number }>("SELECT Id, Name, NumberOfContacts FROM Campaign WHERE IsActive = true ORDER BY Name LIMIT 300").catch(() => []),
+    sf.query<{ OwnerId: string; n: number }>("SELECT OwnerId, COUNT(Id) n FROM Contact GROUP BY OwnerId").catch(() => null),
   ]);
+  const count = owned ? new Map(owned.map((o) => [o.OwnerId, Number(o.n) || 0])) : null;
   return [
-    ...users.filter((u) => isSfId(u.Id)).map((u) => ({ id: `owner:${u.Id}`, name: `Contacts owned by ${u.Name}`, count: null })),
+    ...users.filter((u) => isSfId(u.Id)).map((u) => ({ id: `owner:${u.Id}`, name: `Contacts owned by ${u.Name}`, count: count ? count.get(u.Id) ?? 0 : null })),
     ...campaigns.filter((c) => isSfId(c.Id)).map((c) => ({ id: `campaign:${c.Id}`, name: `Campaign members: ${c.Name}`, count: c.NumberOfContacts ?? null })),
   ];
 }
@@ -251,7 +253,7 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
   const done = st.phase === "done";
   const c = st.counts;
   const n = (k: number, one: string) => `${k.toLocaleString("en-US")} ${one}${k === 1 ? "" : "s"}`;
-  const message = done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}.` : `Working on ${LABEL[st.phase]}…`;
+  const message = done && c.donors === 0 ? `Connected and synced, but this portfolio has no contacts in Salesforce yet. Add contacts (or choose a user or campaign that has some), then sync again.` : done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}.` : `Working on ${LABEL[st.phase]}…`;
   await save(st, done ? { lastSyncAt: new Date(), lastResult: message, status: "connected" } : {});
   return { done, message, step: LABEL[st.phase], calls: sf.calls };
 }
