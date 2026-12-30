@@ -1300,6 +1300,11 @@ model CrmConnection {
   lastResult      String       @default("")
   /// Where an unfinished sync picks up (JSON); empty when idle
   syncState       String       @default("")
+  /// Calls made to the CRM's API today (UTC day in callsDay), to stay within its daily allowance
+  callsDay        String       @default("")
+  callsToday      Int          @default(0)
+  /// When relationships were last read; they change rarely, so they're re-read weekly
+  relationshipsAt DateTime?
   connectedById   String?
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt

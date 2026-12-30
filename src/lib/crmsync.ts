@@ -69,7 +69,8 @@ type Conn = NonNullable<Awaited<ReturnType<typeof db.crmConnection.findUnique>>>
 class Sky {
   private last = 0;
   calls = 0;
-  constructor(private conn: Conn) {}
+  /** `allowance`: calls this run may make before stopping for the day. */
+  constructor(private conn: Conn, private allowance = Infinity) {}
 
   private async refresh() {
     try {
@@ -84,6 +85,7 @@ class Sky {
   async call<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
     if (this.conn.expiresAt.getTime() < Date.now() + 60_000) await this.refresh();
     for (let attempt = 0; ; attempt++) {
+      if (this.calls >= this.allowance) throw new SkyError(429, "Today's Blackbaud allowance is used up, so the sync paused; it carries on tomorrow from where it stopped.");
       const wait = this.last + 220 - Date.now(); // stay under 5 calls a second
       if (wait > 0) await new Promise((r) => setTimeout(r, wait));
       this.last = Date.now();
@@ -115,13 +117,33 @@ class Sky {
   }
 }
 
+// Blackbaud allows a set number of calls a day for CC's whole subscription (1,000 on the free tier),
+// shared by every connected account. Each run takes what's left, keeping a small reserve.
+const DAILY_CALLS = Number(process.env.BLACKBAUD_DAILY_CALLS) || 1000;
+const RESERVE = Math.min(50, Math.floor(DAILY_CALLS / 10));
+const today = () => new Date().toISOString().slice(0, 10);
+async function callsLeft() {
+  const used = await db.crmConnection.aggregate({ where: { callsDay: today() }, _sum: { callsToday: true } });
+  return Math.max(0, DAILY_CALLS - RESERVE - (used._sum.callsToday ?? 0));
+}
+async function recordCalls(conn: Conn, calls: number) {
+  if (!calls) return;
+  const fresh = await db.crmConnection.findUnique({ where: { id: conn.id }, select: { callsDay: true } });
+  if (!fresh) return;
+  await db.crmConnection.update({ where: { id: conn.id }, data: fresh.callsDay === today() ? { callsToday: { increment: calls } } : { callsDay: today(), callsToday: calls } });
+}
+
 /** The account's saved constituent lists, for choosing which one to keep in step. */
 export async function constituentLists(orgId: string): Promise<SkyList[]> {
   const conn = await db.crmConnection.findUnique({ where: { orgId } });
   if (!conn || conn.status === "disconnected") return [];
-  const sky = new Sky(conn);
-  const r = await sky.call<{ value?: SkyList[] }>("GET", "/list/v1/lists?list_type=Constituent");
-  return (r.value ?? []).sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
+  const sky = new Sky(conn, (await callsLeft()) + RESERVE); // choosing a list may use the reserve
+  try {
+    const r = await sky.call<{ value?: SkyList[] }>("GET", "/list/v1/lists?list_type=Constituent");
+    return (r.value ?? []).sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
+  } finally {
+    await recordCalls(conn, sky.calls);
+  }
 }
 
 // ---------- Syncing ----------
@@ -155,7 +177,9 @@ export async function runSync(orgId: string, budgetMs = 40_000): Promise<SyncRes
   let st: State = fresh();
   try { if (conn.syncState) st = JSON.parse(conn.syncState) as State; } catch { /* start over */ }
   if (st.phase === "done") st = fresh();
-  const sky = new Sky(conn);
+  const left = await callsLeft();
+  if (left < 5) return { done: true, message: "Today's Blackbaud allowance is used up; the sync carries on tomorrow.", step: PHASE_LABEL[st.phase], calls: 0 };
+  const sky = new Sky(conn, left);
   const save = (s: State, extra: Record<string, unknown> = {}) => db.crmConnection.update({ where: { id: conn.id }, data: { syncState: s.phase === "done" ? "" : JSON.stringify(s), ...extra } });
   const ours = () => db.prospect.findMany({ where: { campaignId: cid, crm: RE_NXT, crmRecordId: { not: null } }, select: { id: true, name: true, externalId: true, crmRecordId: true }, orderBy: { id: "asc" } });
   const next = (s: State) => ({ ...s, phase: PHASES[PHASES.indexOf(s.phase) + 1], at: 0 });
@@ -206,6 +230,8 @@ export async function runSync(orgId: string, budgetMs = 40_000): Promise<SyncRes
         }
         if (st.at >= people.length) st = next(st);
       } else if (st.phase === "relationships") {
+        // Relationships change rarely: read them on the first sync, then once a week.
+        if (st.at === 0 && conn.relationshipsAt && Date.now() - conn.relationshipsAt.getTime() < 7 * 86_400_000) { st = next(st); continue; }
         const people = await ours();
         const crmIdFor = new Map(people.map((p) => [p.crmRecordId!, p.externalId ?? p.crmRecordId!]));
         while (st.at < people.length && Date.now() < stop) {
@@ -216,7 +242,7 @@ export async function runSync(orgId: string, budgetMs = 40_000): Promise<SyncRes
           st.at++;
           if (st.at % 10 === 0) await save(st);
         }
-        if (st.at >= people.length) st = next(st);
+        if (st.at >= people.length) { st = next(st); await save(st, { relationshipsAt: new Date() }); }
       } else if (st.phase === "push") {
         if (conn.writeBack) {
           const queue = await db.contactReport.findMany({
@@ -239,11 +265,13 @@ export async function runSync(orgId: string, budgetMs = 40_000): Promise<SyncRes
   } catch (e) {
     const msg = e instanceof SkyError ? e.message : "The sync stopped on an unexpected error; it will try again.";
     await save(st, { lastResult: msg, ...(e instanceof SkyError && e.status === 401 ? { status: "error" } : {}) });
+    await recordCalls(conn, sky.calls);
     return { done: true, message: msg, step: PHASE_LABEL[st.phase], calls: sky.calls };
   }
   const done = st.phase === "done";
   const message = done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${summary(st.counts, conn.writeBack)}` : `Working on ${PHASE_LABEL[st.phase]}…`;
   await save(st, done ? { lastSyncAt: new Date(), lastResult: message, status: "connected" } : {});
+  await recordCalls(conn, sky.calls);
   return { done, message, step: PHASE_LABEL[st.phase], calls: sky.calls };
 }
 
