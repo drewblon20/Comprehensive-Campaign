@@ -587,8 +587,14 @@ model Gift {
   priorityId String?
   campaign   Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   priority   Priority? @relation(fields: [priorityId], references: [id], onDelete: SetNull)
+  /// The donor this gift belongs to, matched by CRM ID (crmDonorId) or, failing that, exact name
+  prospectId String?
+  prospect   Prospect? @relation(fields: [prospectId], references: [id], onDelete: SetNull)
+  /// The donor's ID in the CRM the gift was imported from
+  crmDonorId String    @default("")
 
   @@index([campaignId, date])
+  @@index([prospectId])
 }
 
 model Prospect {
@@ -630,6 +636,7 @@ model Prospect {
   mentionsIn       Mention[]         @relation("MentionTarget")
   relationsFrom    Relationship[]    @relation("RelFrom")
   relationsTo      Relationship[]    @relation("RelTo")
+  gifts            Gift[]
   /// Interests and affiliations, comma-separated (from the CRM or added by hand), used to suggest ways to engage
   interests        String            @default("")
   /// The next follow-up the owner committed to, and what it is. Drives reminders.

@@ -56,7 +56,7 @@ export default async function ProspectPage({ params, searchParams }: { params: P
   if (!p) notFound();
   const staff = isStaff(s.role);
   const [gifts, sims, opps, members] = await Promise.all([
-    staff ? db.gift.findMany({ where: { campaignId: p.campaignId, donorName: { equals: p.name, mode: "insensitive" } }, orderBy: { date: "desc" }, take: 400 }) : Promise.resolve([]),
+    staff ? db.gift.findMany({ where: { campaignId: p.campaignId, OR: [{ prospectId: p.id }, { prospectId: null, donorName: { equals: p.name, mode: "insensitive" } }] }, orderBy: { date: "desc" }, take: 400 }) : Promise.resolve([]),
     db.simSession.findMany({ where: { orgId: s.org.id, persona: { path: ["prospectId"], equals: p.id } }, orderBy: { createdAt: "desc" }, take: 10, select: { id: true, score: true, createdAt: true, user: { select: { name: true } }, feedback: true } }),
     db.opportunity.findMany({ where: { orgId: s.org.id, OR: [{ date: null }, { date: { gte: todayUTC() } }] }, take: 60 }),
     db.user.findMany({ where: { id: { in: p.stageEvents.map((e) => e.userId).filter((x): x is string => !!x) } }, select: { id: true, name: true } }),

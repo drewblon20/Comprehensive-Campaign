@@ -8,6 +8,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { Role } from "@prisma/client";
 import { db } from "@/lib/db";
+import { linkGifts } from "@/lib/giftlink";
 import { headers } from "next/headers";
 import { AUDIENCE_KEYS, isLight, type Audience } from "@/lib/content";
 import { clearFailures, overLimit, recentFailures, recordFailure } from "@/lib/signin-limit";
@@ -211,10 +212,15 @@ export async function saveGift(_: FormState, fd: FormData): Promise<FormState> {
   const c = await campaignFor(s.org.id);
   const pid = c.priorities.some((p) => p.id === priorityId) ? priorityId : null;
   if (id) {
-    const res = await db.gift.updateMany({ where: { id, campaignId: c.id }, data: { ...data, priorityId: pid } });
-    if (!res.count) return { error: "That gift no longer exists." };
+    const before = await db.gift.findFirst({ where: { id, campaignId: c.id }, select: { donorName: true } });
+    if (!before) return { error: "That gift no longer exists." };
+    // A changed donor name means a different donor: match it again.
+    const renamed = before.donorName.trim().toLowerCase() !== data.donorName.trim().toLowerCase();
+    await db.gift.updateMany({ where: { id, campaignId: c.id }, data: { ...data, priorityId: pid, ...(renamed ? { prospectId: null, crmDonorId: "" } : {}) } });
+    if (renamed) await linkGifts(c.id);
   } else {
     await db.gift.create({ data: { ...data, priorityId: pid, campaignId: c.id } });
+    await linkGifts(c.id);
   }
   revalidatePath("/", "layout");
   redirect("/gifts");

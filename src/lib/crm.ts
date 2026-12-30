@@ -57,7 +57,7 @@ const ALIASES: Record<string, string[]> = {
   giftCount: ["numberofgifts", "giftcount", "npo02numberofclosedoppsc", "numberofclosedopps", "totalnumberofgifts", "nogifts", "transactioncount"],
   events: ["eventsattended", "eventcount", "events", "numberofevents", "eventattendance"],
   constituency: ["constituentcode", "constituentcodes", "constituency", "constituenttype", "type", "donortype", "category", "affiliation", "relationship"],
-  classYear: ["classyear", "preferredclassyear", "graduationyear", "gradyear", "class"],
+  classYear: ["classof", "classyear", "preferredclassyear", "graduationyear", "gradyear", "class"],
   alumni: ["alumni", "isalumni", "alum"],
   volunteer: ["volunteer", "isvolunteer", "volunteerhours"],
   board: ["board", "boardmember", "trustee", "committee", "boardorcommittee"],
@@ -103,7 +103,10 @@ const date = (v: string | undefined): Date | null => {
 };
 const yes = (v: string | undefined) => !!v && /^(y|yes|true|1|x|active|current)$/i.test(v.trim());
 
-export type ImportResult = { rows: ImportedProspect[]; matched: string[]; skipped: number; total: number };
+export type ImportResult = { rows: ImportedProspect[]; matched: string[]; ignored: string[]; skipped: number; total: number };
+
+/** The file's column names that weren't read, so an import can say what it left out. */
+const unread = (head: string[], idx: Map<string, number>) => { const used = new Set(idx.values()); return head.map((h, i) => (used.has(i) ? "" : h.trim())).filter(Boolean); };
 
 /** Turns a CRM export into prospect records. */
 export function mapRows(table: string[][]): ImportResult {
@@ -150,7 +153,7 @@ export function mapRows(table: string[][]): ImportResult {
       interests: (get(r, "interests") ?? "").replace(/;/g, ",").slice(0, 300),
     });
   }
-  return { rows, matched: [...idx.keys()], skipped, total: body.length };
+  return { rows, matched: [...idx.keys()], ignored: unread(head, idx), skipped, total: body.length };
 }
 
 export const TEMPLATE_HEADERS = ["Constituent ID", "Name", "City", "State", "Age", "Estimated Capacity", "Lifetime Giving", "Largest Gift", "First Gift Date", "Last Gift Date", "Years of Giving", "Events Attended", "Constituent Code", "Volunteer", "Board", "Notes"];
@@ -271,7 +274,7 @@ function indexer(head: string[], aliases: Record<string, string[]>) {
   return { idx, get: (r: string[], f: string) => { const i = idx.get(f); return i === undefined ? undefined : r[i]?.trim(); } };
 }
 
-export type ImportedGift = { externalId: string | null; constituentId: string | null; donorName: string; amount: number; date: Date; pledge: boolean; fund: string };
+export type ImportedGift = { externalId: string | null; constituentId: string | null; donorName: string; amount: number; date: Date; pledge: boolean; fund: string; type: string; campaign: string; appeal: string };
 export function mapGifts(table: string[][]) {
   const [head = [], ...body] = table;
   const { idx, get } = indexer(head, {
@@ -282,15 +285,17 @@ export function mapGifts(table: string[][]) {
     date: ["giftdate", "date", "donationdate", "transactiondate", "closedate"],
     type: ["gifttype", "type", "transactiontype", "paymenttype"],
     fund: ["fund", "funddescription", "designation", "campaign", "purpose"],
+    campaign: ["campaign", "campaigndescription", "campaignname"],
+    appeal: ["appeal", "appealdescription", "appealname", "solicitationtype", "source"],
   });
   const rows: ImportedGift[] = [];
   let skipped = 0;
   for (const r of body) {
     const amount = num(get(r, "amount")); const d = date(get(r, "date"));
     if (!amount || amount <= 0 || !d) { skipped++; continue; }
-    rows.push({ externalId: get(r, "externalId") || null, constituentId: get(r, "constituentId") || null, donorName: (get(r, "name") || "Anonymous").slice(0, 120), amount, date: d, pledge: /pledge/i.test(get(r, "type") ?? ""), fund: (get(r, "fund") ?? "").slice(0, 120) });
+    rows.push({ externalId: get(r, "externalId") || null, constituentId: get(r, "constituentId") || null, donorName: (get(r, "name") || "Anonymous").slice(0, 120), amount, date: d, pledge: /pledge/i.test(get(r, "type") ?? "") && !/payment/i.test(get(r, "type") ?? ""), fund: (get(r, "fund") ?? "").slice(0, 120), type: (get(r, "type") ?? "").slice(0, 60), campaign: (get(r, "campaign") ?? "").slice(0, 120), appeal: (get(r, "appeal") ?? "").slice(0, 120) });
   }
-  return { rows, matched: [...idx.keys()], skipped, total: body.length };
+  return { rows, matched: [...idx.keys()], ignored: unread(head, idx), skipped, total: body.length };
 }
 
 export type ImportedAction = { externalId: string | null; constituentId: string | null; name: string; date: Date; kind: string; summary: string; nextStep: string; solicitor: string };
@@ -315,7 +320,7 @@ export function mapActions(table: string[][]) {
     if (!d || !summary || (!get(r, "constituentId") && !get(r, "name"))) { skipped++; continue; }
     rows.push({ externalId: get(r, "externalId") || null, constituentId: get(r, "constituentId") || null, name: get(r, "name") ?? "", date: d, kind: ACTION_KIND(`${get(r, "category") ?? ""} ${get(r, "type") ?? ""}`), summary: summary.slice(0, 4000), nextStep: (get(r, "next") ?? "").slice(0, 300), solicitor: get(r, "solicitor") ?? "" });
   }
-  return { rows, matched: [...idx.keys()], skipped, total: body.length };
+  return { rows, matched: [...idx.keys()], ignored: unread(head, idx), skipped, total: body.length };
 }
 
 export type ImportedRelation = { fromId: string; toId: string; label: string };
@@ -334,5 +339,20 @@ export function mapRelationships(table: string[][]) {
     if (!from || !to || from === to) { skipped++; continue; }
     rows.push({ fromId: from, toId: to, label: (get(r, "label") || "Related").slice(0, 60), reciprocal: (get(r, "recip") ?? "").slice(0, 60) });
   }
-  return { rows, matched: [...idx.keys()], skipped, total: body.length };
+  return { rows, matched: [...idx.keys()], ignored: unread(head, idx), skipped, total: body.length };
 }
+
+// ---------- Linking gifts to donors ----------
+
+/** Matches a gift to a donor: CRM ID first, then exact name when only one donor has it. */
+type GP = { id: string; name: string; externalId: string | null };
+type GG = { crmDonorId: string; donorName: string };
+
+export function giftMatcher(people: GP[]) {
+  const byExt = new Map(people.filter((p) => p.externalId).map((p) => [p.externalId!, p.id]));
+  const count = new Map<string, number>();
+  for (const p of people) { const k = p.name.trim().toLowerCase(); count.set(k, (count.get(k) ?? 0) + 1); }
+  const byName = new Map(people.filter((p) => count.get(p.name.trim().toLowerCase()) === 1).map((p) => [p.name.trim().toLowerCase(), p.id]));
+  return (g: GG): string | null => (g.crmDonorId && byExt.get(g.crmDonorId)) || byName.get(g.donorName.trim().toLowerCase()) || null;
+}
+

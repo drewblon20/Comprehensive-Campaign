@@ -6,6 +6,8 @@ import { requireFeature } from "@/lib/auth";
 import { canEditCampaignData, seesAllProspects } from "@/lib/permissions";
 import { CRM_SYSTEMS, detectKind, FILE_KIND_LABEL, mapActions, mapGifts, mapRelationships, mapRows, parseCsv, scoreProspect } from "@/lib/crm";
 import { refreshMentions } from "@/lib/reports";
+import { linkGifts } from "@/lib/giftlink";
+import { giftMatcher } from "@/lib/crm";
 import { audit } from "@/lib/audit";
 import { askClaude, aiEnabled } from "@/lib/ai";
 import { STAGE_LABEL } from "@/lib/format";
@@ -35,7 +37,7 @@ export async function importCrm(_: FormState, fd: FormData): Promise<FormState> 
     revalidatePath("/strategy"); revalidatePath("/pipeline"); revalidatePath("/gifts");
     return res;
   }
-  const { rows, matched, skipped, total } = mapRows(table);
+  const { rows, matched, ignored, skipped, total } = mapRows(table);
   if (!matched.includes("name") && !(matched.includes("first") && matched.includes("last"))) return { error: "We couldn't find a name column. Include Name, or First Name and Last Name." };
   if (!rows.length) return { error: "No rows with a name were found." };
   if (rows.length > 5000) return { error: `That file has ${rows.length} rows; import 5,000 or fewer at a time (start with your top prospects).` };
@@ -60,14 +62,23 @@ export async function importCrm(_: FormState, fd: FormData): Promise<FormState> 
   }
   for (let i = 0; i < updates.length; i += 200) await db.$transaction(updates.slice(i, i + 200));
   if (creates.length) await db.prospect.createMany({ data: creates, skipDuplicates: true });
+  // Gifts imported before these donors existed can be tied to them now.
+  await linkGifts(c.id);
   revalidatePath("/strategy");
   revalidatePath("/pipeline");
   await audit(s, "import.crm", file.name.slice(0, 80), `${total - skipped} constituents`);
   const note = skipped ? ` ${skipped} rows without a name were skipped.` : "";
-  return { ok: `Imported ${total - skipped} records from ${crm}: ${creates.length} new prospects, ${updates.length} updated.${note} Recognised columns: ${matched.join(", ")}.` };
+  return { ok: `Imported ${total - skipped} records from ${crm}: ${creates.length} new prospects, ${updates.length} updated.${note} Recognised columns: ${matched.join(", ")}.${unreadNote(ignored)}` };
 }
 
 type Staff = Awaited<ReturnType<typeof staff>>["s"];
+
+/** Names the columns an import left out, so nothing important is dropped without the user knowing. */
+function unreadNote(ignored: string[]): string {
+  if (!ignored.length) return "";
+  const list = ignored.length > 12 ? `${ignored.slice(0, 12).join(", ")} and ${ignored.length - 12} more` : ignored.join(", ");
+  return ` Columns not read: ${list}. If one of them matters, rename it to a column from the template and import again.`;
+}
 
 /** Gifts, actions (contact reports) and relationships, matched to prospects by CRM ID (or exact name). */
 async function importOther(kind: "gifts" | "actions" | "relationships", table: string[][], campaignId: string, s: Staff, crm: string): Promise<FormState> {
@@ -77,18 +88,28 @@ async function importOther(kind: "gifts" | "actions" | "relationships", table: s
   const find = (ext: string | null, name = "") => (ext && byExt.get(ext)) || byName.get(name.toLowerCase());
   const label = FILE_KIND_LABEL[kind].split(" (")[0];
   if (kind === "gifts") {
-    const { rows, skipped, total } = mapGifts(table);
+    const { rows, ignored, skipped, total } = mapGifts(table);
+    const match = giftMatcher(people);
     if (!rows.length) return { error: "No gifts with an amount and date were found." };
     const pri = await db.priority.findMany({ where: { campaignId }, select: { id: true, name: true } });
     const priFor = (fund: string) => pri.find((p) => fund && (fund.toLowerCase().includes(p.name.toLowerCase()) || p.name.toLowerCase().includes(fund.toLowerCase())))?.id ?? null;
-    const notes = (g: (typeof rows)[number]) => [g.externalId ? `${crm} gift ${g.externalId}` : "", g.fund ? `Fund: ${g.fund}` : ""].filter(Boolean).join(" · ");
+    const notes = (g: (typeof rows)[number]) => [g.externalId ? `${crm} gift ${g.externalId}` : "", g.fund ? `Fund: ${g.fund}` : "", g.type && !/^(cash|pledge)$/i.test(g.type) ? `Type: ${g.type}` : "", g.campaign ? `Campaign: ${g.campaign}` : "", g.appeal ? `Appeal: ${g.appeal}` : ""].filter(Boolean).join(" · ");
     const already = new Set((await db.gift.findMany({ where: { campaignId, notes: { startsWith: `${crm} gift ` } }, select: { notes: true } })).map((g) => g.notes.split(" · ")[0]));
     const fresh = rows.filter((g) => !g.externalId || !already.has(`${crm} gift ${g.externalId}`));
-    await db.gift.createMany({ data: fresh.map((g) => ({ campaignId, donorName: g.donorName, amount: g.amount, kind: g.pledge ? "PLEDGE" : "CASH", source: crm, date: g.date, notes: notes(g), priorityId: priFor(g.fund) })) });
-    return { ok: `Imported ${fresh.length} ${label.toLowerCase()} from ${crm}${rows.length - fresh.length ? ` (${rows.length - fresh.length} were already here)` : ""}.${skipped ? ` ${skipped} of ${total} rows had no amount or date and were skipped.` : ""}` };
+    const link = (g: (typeof rows)[number]) => ({ crmDonorId: g.constituentId ?? "", prospectId: match({ crmDonorId: g.constituentId ?? "", donorName: g.donorName }) });
+    await db.gift.createMany({ data: fresh.map((g) => ({ campaignId, donorName: g.donorName, amount: g.amount, kind: g.pledge ? "PLEDGE" : "CASH", source: crm, date: g.date, notes: notes(g), priorityId: priFor(g.fund), ...link(g) })) });
+    // Gifts already here from an earlier import: record their donor's CRM ID and link them.
+    const again = rows.filter((g) => g.externalId && g.constituentId && already.has(`${crm} gift ${g.externalId}`));
+    const ups = again.map((g) => { const l = link(g); return db.gift.updateMany({ where: { campaignId, notes: { startsWith: `${crm} gift ${g.externalId}` } }, data: l.prospectId ? l : { crmDonorId: l.crmDonorId } }); });
+    for (let i = 0; i < ups.length; i += 200) await db.$transaction(ups.slice(i, i + 200));
+    await linkGifts(campaignId);
+    const linked = await db.gift.count({ where: { campaignId, source: crm, prospectId: { not: null } } });
+    const all = await db.gift.count({ where: { campaignId, source: crm } });
+    const loose = all - linked;
+    return { ok: `Imported ${fresh.length} ${label.toLowerCase()} from ${crm}${rows.length - fresh.length ? ` (${rows.length - fresh.length} were already here)` : ""}. ${linked} of ${all} are on a donor's page${loose ? `; ${loose} didn't match a donor by CRM ID or name (import constituents first, or include the Constituent ID column)` : ""}.${skipped ? ` ${skipped} of ${total} rows had no amount or date and were skipped.` : ""}${unreadNote(ignored)}` };
   }
   if (kind === "actions") {
-    const { rows, skipped, total } = mapActions(table);
+    const { rows, ignored, skipped, total } = mapActions(table);
     const members = await db.membership.findMany({ where: { orgId: s.org.id }, select: { userId: true, user: { select: { name: true } } } });
     const author = (n: string) => members.find((m) => n && m.user.name.toLowerCase() === n.toLowerCase())?.userId ?? null;
     let made = 0, unmatched = 0;
@@ -103,9 +124,9 @@ async function importOther(kind: "gifts" | "actions" | "relationships", table: s
       ids.push(r.id); made++;
     }
     const links = ids.length ? await refreshMentions(campaignId, ids) : 0;
-    return { ok: `Imported ${made} contact reports from ${crm}. Found ${links} ${links === 1 ? "person" : "people"} mentioned in other donors' reports and connected them.${unmatched ? ` ${unmatched} didn't match a prospect: import constituents first.` : ""}${skipped ? ` ${skipped} of ${total} rows had no date or summary.` : ""}` };
+    return { ok: `Imported ${made} contact reports from ${crm}. Found ${links} ${links === 1 ? "person" : "people"} mentioned in other donors' reports and connected them.${unmatched ? ` ${unmatched} didn't match a prospect: import constituents first.` : ""}${skipped ? ` ${skipped} of ${total} rows had no date or summary.` : ""}${unreadNote(ignored.filter((h) => !/name$/i.test(h)))}` };
   }
-  const { rows, skipped } = mapRelationships(table);
+  const { rows, ignored, skipped } = mapRelationships(table);
   let made = 0, unmatched = 0;
   for (const r of rows) {
     const a = byExt.get(r.fromId), b = byExt.get(r.toId);
@@ -113,7 +134,7 @@ async function importOther(kind: "gifts" | "actions" | "relationships", table: s
     await db.relationship.upsert({ where: { fromId_toId: { fromId: a, toId: b } }, create: { fromId: a, toId: b, label: r.label }, update: { label: r.label } });
     made++;
   }
-  return { ok: `Imported ${made} relationships from ${crm}.${unmatched ? ` ${unmatched} named people who aren't imported yet.` : ""}${skipped ? ` ${skipped} rows were incomplete.` : ""}` };
+  return { ok: `Imported ${made} relationships from ${crm}.${unmatched ? ` ${unmatched} named people who aren't imported yet.` : ""}${skipped ? ` ${skipped} rows were incomplete.` : ""}${unreadNote(ignored.filter((h) => !/name$/i.test(h)))}` };
 }
 
 const BRIEF_SCHEMA = {

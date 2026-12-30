@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapRows, niceAmount, parseCsv, scoreProspect } from "./crm";
+import { mapGifts, mapRows, niceAmount, parseCsv, scoreProspect } from "./crm";
 
 describe("CRM import", () => {
   it("parses quoted CSV", () => {
@@ -44,5 +44,28 @@ describe("Raiser's Edge years-of-giving column", () => {
     const r = mapRows(parseCsv("Constituent ID,Name,Consecutive years given,Constituent codes,Class of\nX-1,Pat Example,7,Alumni; MBA,2001\n"));
     expect(r.rows[0].giftYears).toBe(7);
     expect(r.rows[0].alumni).toBe(true);
+  });
+});
+
+describe("columns an import leaves out", () => {
+  it("lists the headers it didn't read", () => {
+    const r = mapRows(parseCsv("Constituent ID,Name,Class of,Major Gift Officer Notes,Spouse Employer\nX-1,Pat Example,2001,Met twice,Acme\n"));
+    expect(r.ignored).toEqual(["Major Gift Officer Notes", "Spouse Employer"]);
+    expect(r.rows[0].alumni).toBe(true);
+  });
+});
+
+describe("gift details", () => {
+  it("keeps fund, type, campaign and appeal", () => {
+    const r = mapGifts(parseCsv('Gift ID,Constituent ID,Constituent name,Gift date,Gift amount,Gift type,Fund,Campaign,Appeal\nG-1,X-1,Pat Example,3/3/2023,"$10,000",Stock,Scholarships,Time and Change,Year-end appeal\n'));
+    expect(r.rows[0]).toMatchObject({ fund: "Scholarships", type: "Stock", campaign: "Time and Change", appeal: "Year-end appeal", constituentId: "X-1", amount: 10000 });
+    expect(r.ignored).toEqual([]);
+  });
+});
+
+describe("pledge payments", () => {
+  it("counts a pledge payment as money received, not a new pledge", () => {
+    const r = mapGifts(parseCsv("Gift ID,Gift date,Gift amount,Gift type,Constituent name\nG-1,1/1/2024,500,Pledge payment,Pat\nG-2,1/1/2024,5000,Pledge,Pat\n"));
+    expect(r.rows.map((g) => g.pledge)).toEqual([false, true]);
   });
 });
