@@ -102,7 +102,7 @@ class Sf {
       const err = (await r.json().catch(() => [])) as { errorCode?: string; message?: string }[];
       const e = Array.isArray(err) ? err[0] : undefined;
       if (e?.errorCode === "REQUEST_LIMIT_EXCEEDED") throw new SfError(403, "Your Salesforce org's daily API allowance is used up; the sync carries on tomorrow.");
-      throw new SfError(r.status, `Salesforce answered ${r.status}${e ? `: ${e.errorCode} ${(e.message ?? "").slice(0, 140)}` : ""}`);
+      throw new SfError(r.status, `Salesforce answered ${r.status}${e ? `: ${e.errorCode} ${(e.message ?? "").replace(/\s+/g, " ").slice(0, 400)}` : ""}`);
     }
   }
   /** A SOQL query, following every page. */
@@ -206,9 +206,14 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
       } else if (st.phase === "actions") {
         const people = await ours();
         const pushed = new Set((await db.contactReport.findMany({ where: { prospect: { campaignId: cid }, crmPushedId: { not: null } }, select: { crmPushedId: true } })).map((r) => r.crmPushedId!));
+        // Orgs differ: some hide Type or Description from the API, and IsClosed is the safe test for a finished task.
+        const tf = await sf.fields("Task");
+        const has = (c: string) => !tf.size || tf.has(c);
+        const taskCols = ["Id", "WhoId", "Subject", ...["Description", "ActivityDate", "CreatedDate", "Type"].filter(has)].join(", ");
+        const done = has("IsClosed") ? "IsClosed = true" : "Status = 'Completed'";
         while (st.at < people.length && Date.now() < stop) {
           const ids = soqlIds(people.slice(st.at, st.at + BATCH).map((p) => p.crmRecordId!));
-          const tasks = await sf.query<SfTask>(`SELECT Id, WhoId, Subject, Description, ActivityDate, CreatedDate, Type FROM Task WHERE Status = 'Completed' AND WhoId IN (${ids}) ORDER BY ActivityDate DESC LIMIT 10000`);
+          const tasks = await sf.query<SfTask>(`SELECT ${taskCols} FROM Task WHERE ${done} AND WhoId IN (${ids}) ORDER BY CreatedDate DESC LIMIT 10000`);
           const rows = tasks.filter((t) => !pushed.has(t.Id)).map(fromTask).filter((r): r is NonNullable<typeof r> => !!r);
           if (rows.length) st.counts.reports += (await saveActions(cid, orgId, SALESFORCE, rows)).made;
           st.at += BATCH;
