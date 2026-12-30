@@ -97,3 +97,36 @@ export const AREAS: Area[] = [
   { name: "Board", short: "Board", ladder: "", what: "Trustees and campaign cabinet members who give, open doors and help ask." },
   { name: "Volunteers", short: "Volunteers", ladder: "", what: "Alumni and friends who help with events, calls and introductions." },
 ];
+
+// The tier a job title usually means, for spotting a title and tier that
+// disagree (a "Vice President" on tier 3). Most specific patterns first.
+const TITLE_TIERS: [RegExp, number][] = [
+  [/\b(senior|sr\.?)\s+associate\s+vice\s+(president|chancellor)\b|\bdeputy\s+vice\s+(president|chancellor)\b|\bassociate\s+vice\s+(president|chancellor)\b|\bavp\b(?!.*assistant)/i, 7],
+  [/\bassistant\s+vice\s+(president|chancellor)\b/i, 6],
+  [/\bvice\s+(president|chancellor)\b|\bvp\b|\bsvp\b|\bchief\s+(advancement|development)\s+officer\b|\bpresident\b/i, 8],
+  [/\b(executive|senior|sr\.?|managing)\s+director\b/i, 5],
+  [/\bassociate\s+director\b/i, 3],
+  [/\bassistant\s+director\b/i, 2],
+  [/\bdirector\b/i, 4],
+  [/\b(senior|sr\.?)\s+(development|gift)\s+officer\b|\bmajor\s+gifts?\s+officer\b/i, 3],
+  [/\b(development|gift|giving)\s+officer\b|\blago\b/i, 2],
+  [/\b(coordinator|assistant|associate|specialist|analyst)\b/i, 1],
+];
+
+/** The tier a title usually means, or null when the title says nothing clear. */
+export function tierFromTitle(title: string): number | null {
+  const t = title.trim();
+  if (!t) return null;
+  for (const [re, n] of TITLE_TIERS) if (re.test(t)) return n;
+  return null;
+}
+
+/**
+ * A short warning when a title and tier are two or more tiers apart. Titles
+ * vary between institutions, so a one-tier gap is normal and not flagged.
+ */
+export function tierMismatch(title: string, tier: number): string | null {
+  const want = tierFromTitle(title);
+  if (want === null || !isTier(tier) || Math.abs(want - tier) < 2) return null;
+  return `This title usually means tier ${want} (${TIER_BY_N[want].name.toLowerCase()}), but their tier is set to ${tier}.`;
+}

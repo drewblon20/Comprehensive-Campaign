@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { formatDate } from "@/lib/dates";
 import { ROLE_LABEL } from "@/lib/format";
 import { canManageTeam, isStaff, LEVEL_ACCESS, TEAMS } from "@/lib/permissions";
-import { TIER_OPTS, TIERS, tierLevel, tierName } from "@/lib/hierarchy";
+import { TIER_OPTS, TIERS, tierLevel, tierMismatch, tierName } from "@/lib/hierarchy";
 import { PLANS } from "@/lib/plans";
 import { changeRole, createInvite, removeMember, revokeInvite } from "../../actions";
 import { setAccess, setAudience } from "../../profile-actions";
@@ -42,6 +42,7 @@ export default async function Team() {
     email: m.user.email, role: m.role, roleLabel: ROLE_LABEL[m.role], tierLabel: tierName(m.tier), credentials: m.user.credentials, years: m.user.yearsExperience,
     bio: m.user.bio, topics: m.user.talkTopics, openToTalk: m.user.openToTalk, joined: formatDate(m.createdAt),
     location: m.user.location, specialties: m.user.specialties, mentor: m.user.mentorAvailable, lessons: doneBy.get(m.userId) ?? 0,
+    tierWarn: isStaff(m.role) ? tierMismatch(m.title, m.tier) : null,
   }));
   const staffMembers = members.filter((m) => isStaff(m.role)).sort((a, b) => b.tier - a.tier || a.user.name.localeCompare(b.user.name));
   const requests = members.filter((m) => isStaff(m.role) && m.seniorityTier && m.seniorityTier !== m.tier);
@@ -58,6 +59,10 @@ export default async function Team() {
           </div>
           <Link href="/roles" className="btn ghost">What the eight tiers mean</Link>
         </div>
+
+        {admin && chart.some((m) => m.tierWarn) && (
+          <p className="tierwarn" role="note"><b>Check {chart.filter((m) => m.tierWarn).length === 1 ? "one person’s tier" : `${chart.filter((m) => m.tierWarn).length} people’s tiers`}.</b> {chart.filter((m) => m.tierWarn).map((m) => m.name).join(", ")}: the job title and the tier don&rsquo;t match, so the chart may put them in the wrong place. Fix the tier below, or the title on their profile.</p>
+        )}
 
         <OrgChart members={chart} />
 
@@ -125,6 +130,7 @@ export default async function Team() {
                           ) : (
                             <span className="muted">{m.team || "No team"}</span>
                           )}
+                          {isStaff(m.role) && tierMismatch(m.title, m.tier) && <p className="small tierwarn inline">{tierMismatch(m.title, m.tier)} The tier decides what they see and where they sit on the chart.</p>}
                           {isStaff(m.role) && m.seniorityTier && m.seniorityTier !== m.tier && (
                             <p className="small reqnote">Says they are <b>{tierName(m.seniorityTier).toLowerCase()}</b></p>
                           )}

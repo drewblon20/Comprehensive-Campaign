@@ -19,6 +19,7 @@ export type ChartMember = ChartPerson & {
   specialties: string;
   mentor: boolean;
   lessons: number;
+  tierWarn: string | null;
 };
 
 const ini = (n: string) => n.split(/\s+/).filter((w) => !/^(dr|mr|mrs|ms|mx|prof|rev)\.?$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -27,7 +28,7 @@ function Card({ p, on, pick, head }: { p: ChartMember; on: boolean; pick: (id: s
   return (
     <button type="button" className={"ocard" + (on ? " on" : "") + (head ? " head" : "")} onClick={() => pick(p.id)} aria-pressed={on} title={`${p.name}${p.title ? ", " + p.title : ""}`}>
       <span className="avatar ink" aria-hidden="true">{ini(p.name)}</span>
-      <span className="ocb"><b>{p.name}</b><span className="small muted">{p.title || p.roleLabel}</span></span>
+      <span className="ocb"><b>{p.name}{p.tierWarn && <span className="ocwarn" aria-label="Title and tier don't match" title="Title and tier don't match">!</span>}</b><span className="small muted">{p.title || p.roleLabel}</span></span>
     </button>
   );
 }
@@ -109,7 +110,7 @@ export function OrgChart({ members }: { members: ChartMember[] }) {
               </div>
             </div>
             <dl className="ocdl">
-              {p.staff && <><dt>Seniority</dt><dd>{p.tierLabel}</dd></>}
+              {p.staff && <><dt>Seniority</dt><dd>{p.tierLabel}{p.tierWarn && <p className="small tierwarn inline">{p.tierWarn}</p>}</dd></>}
               <dt>Role</dt><dd>{p.roleLabel}</dd>
               {p.team && <><dt>Team</dt><dd>{p.team}</dd></>}
               {p.staff && <><dt>Reports to</dt><dd>{boss ? <button type="button" className="linkbtn" onClick={() => pick(boss.p.id)}>{boss.p.name}</button> : "Top of the organization"}{boss && node?.inferred ? <span className="small muted"> (by team; an admin can set this)</span> : null}</dd></>}
