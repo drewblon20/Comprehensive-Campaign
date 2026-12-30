@@ -38,3 +38,11 @@ describe("scoring", () => {
     expect(niceAmount(820)).toBe(1_000);
   });
 });
+
+describe("Raiser's Edge years-of-giving column", () => {
+  it("reads 'Consecutive years given'", () => {
+    const r = mapRows(parseCsv("Constituent ID,Name,Consecutive years given,Constituent codes,Class of\nX-1,Pat Example,7,Alumni; MBA,2001\n"));
+    expect(r.rows[0].giftYears).toBe(7);
+    expect(r.rows[0].alumni).toBe(true);
+  });
+});

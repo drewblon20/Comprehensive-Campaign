@@ -53,7 +53,7 @@ const ALIASES: Record<string, string[]> = {
   largestGift: ["largestgift", "largestgiftamount", "npo02largestamountc", "largestamount", "maxamt", "maxgift", "highestgift", "largestgiftamt"],
   lastGiftDate: ["lastgiftdate", "npo02lastclosedatec", "lastclosedate", "lasttransactiondate", "lastgiftdt", "mostrecentgiftdate", "lastdonationdate"],
   firstGiftDate: ["firstgiftdate", "npo02firstclosedatec", "firstclosedate", "firsttransactiondate", "firstgiftdt", "firstdonationdate"],
-  giftYears: ["consecutiveyears", "yearsofgiving", "numberofyearsgiven", "givingyears", "yearsgiven", "consecutivegivingyears", "totalyearsgiven"],
+  giftYears: ["consecutiveyears", "consecutiveyearsgiven", "yearsofgiving", "numberofyearsgiven", "givingyears", "yearsgiven", "consecutivegivingyears", "totalyearsgiven"],
   giftCount: ["numberofgifts", "giftcount", "npo02numberofclosedoppsc", "numberofclosedopps", "totalnumberofgifts", "nogifts", "transactioncount"],
   events: ["eventsattended", "eventcount", "events", "numberofevents", "eventattendance"],
   constituency: ["constituentcode", "constituentcodes", "constituency", "constituenttype", "type", "donortype", "category", "affiliation", "relationship"],
