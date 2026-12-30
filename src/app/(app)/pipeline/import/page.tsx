@@ -3,10 +3,12 @@ import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canEditCampaignData, canManageTeam, seesAllProspects } from "@/lib/permissions";
 import { CrmImport } from "@/components/CrmImport";
+import { CrmLive } from "@/components/CrmLive";
 
 export const metadata = { title: "Import donors" };
 
-export default async function ImportDonors() {
+export default async function ImportDonors({ searchParams }: { searchParams: Promise<{ crm?: string }> }) {
+  const { crm } = await searchParams;
   const s = await requireFeature("PIPELINE");
   const staff = canEditCampaignData(s.role) && seesAllProspects(s);
   const c = await db.campaign.findUnique({ where: { orgId: s.org.id }, select: { id: true } });
@@ -30,12 +32,13 @@ export default async function ImportDonors() {
       <div className="wrap">
         <p className="small crumbs"><Link href="/pipeline">Donors</Link> /</p>
         <h1>Bring your donors in</h1>
-        <p className="muted">Export your files from your CRM and drop them in, one or several at once. Your CRM stays the system of record: nothing is written to it automatically, and re-importing the same file updates donors instead of duplicating them.</p>
+        <p className="muted">Export your files from your CRM and drop them in, one or several at once. Your CRM stays the system of record, and re-importing the same file updates donors instead of duplicating them. On Raiser&rsquo;s Edge NXT, a live connection can keep a list in step without files.</p>
         <ol className="howto" aria-label="How importing works">
           <li><b>Export from your CRM.</b> A constituent list with giving totals, plus gifts, actions and relationships if you have them, as CSV files. The steps for each CRM are below.</li>
           <li><b>Check, then import.</b> Choose all the files together. We work out what each one is, put them in order and show what will happen before anything is saved.</li>
           <li><b>Assign and prepare.</b> Each donor lands in the pipeline with a stage and an owner, ready for follow-ups and rehearsal.</li>
         </ol>
+        {manager && <CrmLive orgId={s.org.id} notice={crm} />}
         <CrmImport staff={staff} imported={imported} reports={reports} links={links} />
         {manager && (
           <section className="panel" aria-labelledby="back" style={{ marginTop: 20 }}>

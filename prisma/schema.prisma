@@ -164,6 +164,7 @@ model Organization {
   trainingStart      DateTime?
   /// Single sign-on: the WorkOS organization for this account, once the university's login is connected
   ssoOrgId           String?             @unique
+  crmConnection      CrmConnection?
 }
 
 model User {
@@ -292,8 +293,8 @@ model Session {
   lastSeenAt DateTime     @default(now())
   /// When the person last re-entered their password (and code) for a sensitive action, such as a data download
   stepUpAt   DateTime?
-  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
 
   @@index([userId])
 }
@@ -617,6 +618,8 @@ model Prospect {
   crm              String            @default("")
   /// When this donor's record last came in from a CRM import
   importedAt       DateTime?
+  /// The record's system ID in a live-connected CRM (the CRM ID shown to staff stays in externalId)
+  crmRecordId      String?
   location         String            @default("")
   age              Int?
   /// Estimated giving capacity from a wealth screening
@@ -1077,24 +1080,26 @@ model PolicyAcceptance {
 
 /// A visit, call, email, event or note about a prospect.
 model ContactReport {
-  id         String    @id @default(cuid())
-  prospectId String
-  authorId   String?
+  id          String    @id @default(cuid())
+  prospectId  String
+  authorId    String?
   /// The author's name when written, kept even if their account is later deleted
-  authorName String    @default("")
-  date       DateTime  @db.Date
+  authorName  String    @default("")
+  date        DateTime  @db.Date
   /// VISIT, CALL, EMAIL, EVENT, NOTE, STRATEGY (saved from a strategist session), HANDOFF (portfolio reassigned)
-  kind       String    @default("VISIT")
-  summary    String
-  nextStep   String    @default("")
+  kind        String    @default("VISIT")
+  summary     String
+  nextStep    String    @default("")
   /// From a CRM import (e.g. a Raiser's Edge action)
-  externalId String?
+  externalId  String?
   /// When this report was last downloaded to send back to the CRM
-  exportedAt DateTime?
-  createdAt  DateTime  @default(now())
-  prospect   Prospect  @relation(fields: [prospectId], references: [id], onDelete: Cascade)
-  author     User?     @relation(fields: [authorId], references: [id], onDelete: SetNull)
-  mentions   Mention[]
+  exportedAt  DateTime?
+  /// The action's ID in the CRM once a live connection has sent it there
+  crmPushedId String?
+  createdAt   DateTime  @default(now())
+  prospect    Prospect  @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  author      User?     @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  mentions    Mention[]
 
   @@unique([prospectId, externalId])
   @@index([prospectId, date])
@@ -1268,4 +1273,34 @@ model Nudge {
   from       User         @relation("NudgeFrom", fields: [fromUserId], references: [id], onDelete: Cascade)
 
   @@index([toUserId, seenAt])
+}
+
+/// A live connection to an organization's CRM (Raiser's Edge NXT first). Tokens are sealed
+/// with AES-256-GCM (src/lib/secretbox.ts) and never shown again once saved.
+model CrmConnection {
+  id              String       @id @default(cuid())
+  orgId           String       @unique
+  org             Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  /// "blackbaud" (Raiser's Edge NXT through the SKY API)
+  provider        String
+  /// connected, error, disconnected
+  status          String       @default("connected")
+  accessToken     String
+  refreshToken    String
+  expiresAt       DateTime
+  /// Which CRM database (environment) the connection reaches
+  environmentId   String       @default("")
+  environmentName String       @default("")
+  /// The saved CRM list whose donors are kept in sync (e.g. an officer's portfolio)
+  listId          String       @default("")
+  listName        String       @default("")
+  /// Send contact reports logged in CC to the CRM automatically
+  writeBack       Boolean      @default(false)
+  lastSyncAt      DateTime?
+  lastResult      String       @default("")
+  /// Where an unfinished sync picks up (JSON); empty when idle
+  syncState       String       @default("")
+  connectedById   String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
 }
