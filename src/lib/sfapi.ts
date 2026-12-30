@@ -23,7 +23,7 @@ export type SfOpportunity = {
   /** Plain Sales Cloud ties a gift to a person through contact roles. */
   OpportunityContactRoles?: { records?: { ContactId?: string | null; IsPrimary?: boolean | null }[] } | null;
 };
-export type SfTask = { Id: string; WhoId?: string | null; Subject?: string | null; Description?: string | null; ActivityDate?: string | null; CreatedDate?: string | null; Type?: string | null };
+export type SfTask = { Id: string; WhoId?: string | null; Subject?: string | null; Description?: string | null; ActivityDate?: string | null; CreatedDate?: string | null; Type?: string | null; Owner?: { Name?: string | null } | null };
 export type SfRelationship = { npe4__Contact__c?: string | null; npe4__RelatedContact__c?: string | null; npe4__Type__c?: string | null };
 
 const day = (s: string | null | undefined): Date | null => {
@@ -73,11 +73,15 @@ function KIND(type: string, subject: string): string {
 }
 
 /** A completed task as a contact report. */
+// The task's owner is the officer who had the contact, unless it's one of Salesforce's built-in system users.
+const SYSTEM_USER = /^(integration user|automated process|platform integration user|security user|chatter expert|data\.com clean)$/i;
+const officer = (n: string | null | undefined) => { const v = (n ?? "").trim(); return v && !SYSTEM_USER.test(v) ? v.slice(0, 120) : ""; };
+
 export function fromTask(t: SfTask): ImportedAction | null {
   const date = day(t.ActivityDate) ?? day(t.CreatedDate);
   const summary = [t.Subject, t.Description].map((x) => (x ?? "").trim()).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join("\n\n");
   if (!date || !summary || !isSfId(t.WhoId)) return null;
-  return { externalId: t.Id, constituentId: t.WhoId, name: "", date, kind: KIND(t.Type ?? "", t.Subject ?? ""), summary: summary.slice(0, 4000), nextStep: "", solicitor: "" };
+  return { externalId: t.Id, constituentId: t.WhoId, name: "", date, kind: KIND(t.Type ?? "", t.Subject ?? ""), summary: summary.slice(0, 4000), nextStep: "", solicitor: officer(t.Owner?.Name) };
 }
 
 /** An NPSP relationship between two donors we both hold. */

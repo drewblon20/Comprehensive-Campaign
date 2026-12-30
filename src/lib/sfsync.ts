@@ -209,7 +209,7 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
         // Orgs differ: some hide Type or Description from the API, and IsClosed is the safe test for a finished task.
         const tf = await sf.fields("Task");
         const has = (c: string) => !tf.size || tf.has(c);
-        const taskCols = ["Id", "WhoId", "Subject", ...["Description", "ActivityDate", "CreatedDate", "Type"].filter(has)].join(", ");
+        const taskCols = ["Id", "WhoId", "Subject", ...["Description", "ActivityDate", "CreatedDate", "Type"].filter(has), ...(has("OwnerId") ? ["Owner.Name"] : [])].join(", ");
         const done = has("IsClosed") ? "IsClosed = true" : "Status = 'Completed'";
         while (st.at < people.length && Date.now() < stop) {
           const ids = soqlIds(people.slice(st.at, st.at + BATCH).map((p) => p.crmRecordId!));

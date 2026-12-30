@@ -27,6 +27,9 @@ describe("Salesforce records coming in", () => {
   it("turns a completed task into a contact report", () => {
     expect(fromTask({ Id: "00T1", WhoId: C1, Subject: "Lunch visit", Description: "Talked about the lab.", ActivityDate: "2026-08-26", Type: "Meeting" })).toMatchObject({ externalId: "00T1", constituentId: C1, kind: "VISIT", summary: "Lunch visit\n\nTalked about the lab." });
     expect(fromTask({ Id: "00T2", WhoId: C1, Subject: "Call", CreatedDate: "2026-08-26T15:00:00.000+0000", Type: "Call" })?.kind).toBe("CALL");
+    expect(fromTask({ Id: "00T3", WhoId: C1, Subject: "Call", ActivityDate: "2026-08-26", Owner: { Name: "Dana Ortiz" } })?.solicitor).toBe("Dana Ortiz");
+    expect(fromTask({ Id: "00T4", WhoId: C1, Subject: "Call", ActivityDate: "2026-08-26", Owner: { Name: "Integration User" } })?.solicitor).toBe("");
+    expect(fromTask({ Id: "00T5", WhoId: C1, Subject: "Call", ActivityDate: "2026-08-26" })?.solicitor).toBe("");
     expect(fromTask({ Id: "00T4", WhoId: C1, Subject: "Call: follow-up on student visit", ActivityDate: "2026-12-30" })?.kind).toBe("CALL");
     expect(fromTask({ Id: "00T5", WhoId: C1, Subject: "Visit: coffee downtown", ActivityDate: "2026-12-30", Type: "Call" })?.kind).toBe("CALL");
     expect(fromTask({ Id: "00T6", WhoId: C1, Subject: "Note: attended the scholarship dinner", ActivityDate: "2026-12-30" })?.kind).toBe("NOTE");

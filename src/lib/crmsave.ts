@@ -73,7 +73,7 @@ export async function saveActions(campaignId: string, orgId: string, crm: string
     const pid = find({ crmDonorId: a.constituentId ?? "", donorName: a.name });
     if (!pid) { unmatched++; continue; }
     const who = author(a.solicitor);
-    const data = { prospectId: pid, authorId: who, authorName: a.solicitor || "", date: a.date, kind: a.kind, summary: a.solicitor && !who ? `${a.summary}\n(${crm} solicitor: ${a.solicitor})` : a.summary, nextStep: a.nextStep, externalId: a.externalId };
+    const data = { prospectId: pid, authorId: who, authorName: a.solicitor || "", date: a.date, kind: a.kind, summary: a.summary, nextStep: a.nextStep, externalId: a.externalId };
     const r = a.externalId
       ? await db.contactReport.upsert({ where: { prospectId_externalId: { prospectId: pid, externalId: a.externalId } }, create: data, update: data, select: { id: true } })
       : await db.contactReport.create({ data, select: { id: true } });
