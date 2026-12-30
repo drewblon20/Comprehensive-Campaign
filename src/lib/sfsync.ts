@@ -185,7 +185,10 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
         const cols = ["Id", "Amount", "CloseDate", "Type", who, ...(f.has("RecordTypeId") ? ["RecordType.Name"] : []), ...(f.has("CampaignId") ? ["Campaign.Name"] : [])];
         while (st.at < people.length && Date.now() < stop) {
           const ids = soqlIds(people.slice(st.at, st.at + BATCH).map((p) => p.crmRecordId!));
-          const opps = await sf.query<SfOpportunity>(`SELECT ${cols.join(", ")} FROM Opportunity WHERE IsWon = true AND ${who} IN (${ids})`);
+          // NPSP names the donor on the gift; plain Sales Cloud links people through contact roles.
+          const opps = await sf.query<SfOpportunity>(who === "npsp__Primary_Contact__c"
+            ? `SELECT ${cols.join(", ")} FROM Opportunity WHERE IsWon = true AND ${who} IN (${ids})`
+            : `SELECT ${cols.join(", ")}, (SELECT ContactId, IsPrimary FROM OpportunityContactRoles) FROM Opportunity WHERE IsWon = true AND (ContactId IN (${ids}) OR Id IN (SELECT OpportunityId FROM OpportunityContactRole WHERE ContactId IN (${ids})))`);
           const rows = opps.map((o) => fromOpportunity(o, donor)).filter((r): r is NonNullable<typeof r> => !!r);
           if (rows.length) st.counts.gifts += (await saveGifts(cid, SALESFORCE, rows)).added;
           st.at += BATCH;

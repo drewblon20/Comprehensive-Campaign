@@ -21,6 +21,7 @@ describe("Salesforce records coming in", () => {
     expect(g).toMatchObject({ externalId: "0065g00000XyZaBAAV", constituentId: C1, donorName: "Priya Okafor", amount: 10000, type: "Major Gift", campaign: "Fisher Forward", pledge: false });
     expect(fromOpportunity({ Id: "o2", Amount: 50, CloseDate: "2026-01-02", ContactId: C1 }, donor)?.constituentId).toBe(C1);
     expect(fromOpportunity({ Id: "o3", Amount: 50, CloseDate: "2026-01-02", ContactId: C2 }, donor)).toBeNull();
+    expect(fromOpportunity({ Id: "o5", Amount: 250, CloseDate: "2026-03-02", OpportunityContactRoles: { records: [{ ContactId: C2, IsPrimary: false }, { ContactId: C1, IsPrimary: true }] } }, donor)?.constituentId).toBe(C1);
     expect(fromOpportunity({ Id: "o4", Amount: 0, CloseDate: "2026-01-02", ContactId: C1 }, donor)).toBeNull();
   });
   it("turns a completed task into a contact report", () => {

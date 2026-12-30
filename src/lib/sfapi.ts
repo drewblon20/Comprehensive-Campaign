@@ -20,6 +20,8 @@ export type SfOpportunity = {
   Id: string; Amount?: number | null; CloseDate?: string | null; Type?: string | null; StageName?: string | null;
   RecordType?: { Name?: string | null } | null; Campaign?: { Name?: string | null } | null;
   npsp__Primary_Contact__c?: string | null; ContactId?: string | null;
+  /** Plain Sales Cloud ties a gift to a person through contact roles. */
+  OpportunityContactRoles?: { records?: { ContactId?: string | null; IsPrimary?: boolean | null }[] } | null;
 };
 export type SfTask = { Id: string; WhoId?: string | null; Subject?: string | null; Description?: string | null; ActivityDate?: string | null; CreatedDate?: string | null; Type?: string | null };
 export type SfRelationship = { npe4__Contact__c?: string | null; npe4__RelatedContact__c?: string | null; npe4__Type__c?: string | null };
@@ -50,7 +52,9 @@ export function fromContact(c: SfContact, now = new Date()): (ImportedProspect &
 
 /** A closed-won opportunity as a gift, tied to its donor (NPSP's primary contact, or the standard contact field). */
 export function fromOpportunity(o: SfOpportunity, donor: Map<string, string>): ImportedGift | null {
-  const who = o.npsp__Primary_Contact__c || o.ContactId || "";
+  const roles = o.OpportunityContactRoles?.records ?? [];
+  const role = [...roles.filter((r) => r.IsPrimary), ...roles].map((r) => r.ContactId ?? "").find((c) => donor.has(c));
+  const who = [o.npsp__Primary_Contact__c, o.ContactId, role].find((c): c is string => !!c && donor.has(c)) ?? "";
   const name = donor.get(who);
   const date = day(o.CloseDate);
   const amount = o.Amount ?? 0;
