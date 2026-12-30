@@ -1504,3 +1504,18 @@ table.history tr:last-child td { border-bottom: 0; }
 }
 #live h3 { margin: 20px 0 6px; font-size: 17px; }
 #live ul.small { margin: 8px 0 14px; padding-left: 20px; display: grid; gap: 4px; }
+
+/* Relationship so far, and report headlines that open to the full note */
+.panel.synopsis p:first-of-type { font-size: 16px; line-height: 1.55; margin: 6px 0 8px; }
+.tl-more > summary { cursor: pointer; list-style: none; }
+.tl-more > summary::-webkit-details-marker { display: none; }
+.tl-more > summary::after { content: "Read more"; margin-left: 10px; color: var(--acc); font-size: 13px; font-weight: 600; white-space: nowrap; text-decoration: underline; }
+.tl-more[open] > summary { display: none; }
+.tl-more > p.tl-d { white-space: pre-line; }
+
+/* My contribution */
+.contrib { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 12px; }
+.contrib > div { background: var(--soft); border: 1px solid var(--line); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.contrib b { font-size: 26px; line-height: 1.1; }
+.contrib span { color: var(--mut); font-size: 14px; }
+.msg.warn { border-color: var(--gold); background: var(--soft); }

@@ -1,0 +1,3 @@
+ALTER TABLE "Prospect" ADD COLUMN "synopsis" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Prospect" ADD COLUMN "synopsisKey" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Prospect" ADD COLUMN "synopsisAt" TIMESTAMP(3);

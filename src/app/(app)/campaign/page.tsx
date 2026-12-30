@@ -4,12 +4,16 @@ import { loadCampaign } from "@/lib/data";
 import { byPriority, bySource, giftBands, insights, pct, sum, totals } from "@/lib/campaign";
 import { formatDate, todayUTC } from "@/lib/dates";
 import { money } from "@/lib/format";
-import { canEditCampaignData } from "@/lib/permissions";
+import { canEditCampaignData, canManageTeam } from "@/lib/permissions";
+import { MyContribution, TeamContribution } from "@/components/Contribution";
 
 export const metadata = { title: "Campaign progress" };
 
-export default async function CampaignProgress() {
+export default async function CampaignProgress({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const s = await requireFeature("PIPELINE");
+  const manager = canManageTeam(s.role);
+  const sp = await searchParams;
+  const view = sp.view === "mine" ? "mine" : sp.view === "team" && manager ? "team" : "";
   const c = await loadCampaign(s.org.id);
   const today = todayUTC();
   const t = totals(c.goal, c.startDate, c.endDate, today, c.gifts);
@@ -49,6 +53,14 @@ export default async function CampaignProgress() {
       </section>
       <main className="band">
         <div className="wrap stackgap">
+          <nav className="chips" aria-label="Show" style={{ marginBottom: 0 }}>
+            <Link href="/campaign" aria-current={view === "" ? "page" : undefined}>Whole campaign</Link>
+            <Link href="/campaign?view=mine" aria-current={view === "mine" ? "page" : undefined}>My contribution</Link>
+            {manager && <Link href="/campaign?view=team" aria-current={view === "team" ? "page" : undefined}>By officer</Link>}
+          </nav>
+          {view === "mine" && <MyContribution orgId={s.org.id} userId={s.user.id} c={c} committed={t.committed} today={today} />}
+          {view === "team" && <TeamContribution orgId={s.org.id} c={c} today={today} />}
+          {view === "" && <>
           {c.gifts.length === 0 && staff && (
             <div className="msg ok">
               <p>
@@ -126,6 +138,7 @@ export default async function CampaignProgress() {
               {ins.map((i) => <li key={i.title} className={i.warn ? "warn" : ""}><b>{i.title}</b>{i.body}</li>)}
             </ul>
           </div>
+          </>}
         </div>
       </main>
     </>

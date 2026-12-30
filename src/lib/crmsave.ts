@@ -67,6 +67,8 @@ export async function saveActions(campaignId: string, orgId: string, crm: string
   const author = (n: string) => members.find((m) => n && m.user.name.toLowerCase() === n.toLowerCase())?.userId ?? null;
   let made = 0, unmatched = 0;
   const ids: string[] = [];
+  const latest = new Map<string, Date>();
+  const today = new Date();
   for (const a of rows) {
     const pid = find({ crmDonorId: a.constituentId ?? "", donorName: a.name });
     if (!pid) { unmatched++; continue; }
@@ -76,7 +78,10 @@ export async function saveActions(campaignId: string, orgId: string, crm: string
       ? await db.contactReport.upsert({ where: { prospectId_externalId: { prospectId: pid, externalId: a.externalId } }, create: data, update: data, select: { id: true } })
       : await db.contactReport.create({ data, select: { id: true } });
     ids.push(r.id); made++;
+    if (a.kind !== "HANDOFF" && a.kind !== "STRATEGY" && a.date <= today && !(latest.get(pid)! >= a.date)) latest.set(pid, a.date);
   }
+  // An imported contact counts as contact, the same as one logged here: it moves "last contact" forward, never back.
+  for (const [id, date] of latest) await db.prospect.updateMany({ where: { id, OR: [{ lastContact: null }, { lastContact: { lt: date } }] }, data: { lastContact: date } });
   const links = ids.length ? await refreshMentions(campaignId, ids) : 0;
   return { made, unmatched, links };
 }

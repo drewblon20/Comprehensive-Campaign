@@ -650,6 +650,10 @@ model Prospect {
   /// A handoff brief for the officer who has this donor now, written from every past officer's history
   brief            Json?
   briefAt          DateTime?
+  /// The "relationship so far" paragraph written by AI, and the state of the record it was written from
+  synopsis         String            @default("")
+  synopsisKey      String            @default("")
+  synopsisAt       DateTime?
 
   @@unique([campaignId, externalId])
   @@index([campaignId])

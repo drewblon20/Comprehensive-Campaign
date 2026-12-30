@@ -23,10 +23,12 @@ import { dueLabel, suggestFollowUp, todoFor } from "@/lib/followup";
 import { nextMove } from "@/lib/moves";
 import { officerSpans, spanLabel, toBrief } from "@/lib/handoff";
 import { writeBrief } from "@/app/handoff-actions";
+import { headline, plainSynopsis, synopsisKey } from "@/lib/synopsis";
+import { SynopsisRefresh } from "@/components/SynopsisRefresh";
 
 export const metadata = { title: "Prospect" };
 
-type Ev = { at: Date; kind: string; title: string; detail?: string; who?: string; href?: string; id?: string; mine?: boolean };
+type Ev = { at: Date; kind: string; title: string; detail?: string; head?: string; who?: string; href?: string; id?: string; mine?: boolean };
 const KIND_LABEL: Record<string, string> = { VISIT: "Visit", CALL: "Call", EMAIL: "Email", EVENT: "Event", NOTE: "Note", STRATEGY: "Strategy (from a strategist session)", HANDOFF: "Handoff" };
 const FILTERS = [["", "All"], ["report", "Reports"], ["gift", "Gifts"], ["practice", "Practice"], ["research", "Research"], ["invite", "Invites"], ["mention", "Mentions"], ["stage", "Stage"]] as const;
 const n = (d: unknown) => (d == null ? null : Number(d));
@@ -62,10 +64,11 @@ export default async function ProspectPage({ params, searchParams }: { params: P
     db.user.findMany({ where: { id: { in: p.stageEvents.map((e) => e.userId).filter((x): x is string => !!x) } }, select: { id: true, name: true } }),
   ]);
   const who = new Map(members.map((m) => [m.id, m.name]));
+  const synFresh = Boolean(p.synopsis && p.synopsisAt && p.synopsisKey === synopsisKey(p.reports, Number(p.lifetimeGiving)));
 
   // One newest-first list of everything that happened with this person.
   const evs: Ev[] = [
-    ...p.reports.map((r) => ({ at: r.date, kind: "report", title: `${KIND_LABEL[r.kind] ?? "Note"}${r.nextStep ? "" : ""}`, detail: r.summary + (r.nextStep ? `\nNext step: ${r.nextStep}` : ""), who: r.author?.name || r.authorName || "Imported from CRM", id: r.id, mine: r.authorId === s.user.id })),
+    ...p.reports.map((r) => ({ at: r.date, kind: "report", title: `${KIND_LABEL[r.kind] ?? "Note"}${r.nextStep ? "" : ""}`, detail: r.summary + (r.nextStep ? `\nNext step: ${r.nextStep}` : ""), head: (() => { const h = headline(r.summary); return h.more || r.nextStep ? h.head : undefined; })(), who: r.author?.name || r.authorName || "Imported from CRM", id: r.id, mine: r.authorId === s.user.id })),
     ...p.mentionsIn.map((m) => ({ at: m.report.date, kind: "mention", title: `Named in a report on ${m.source.name}`, detail: `“${m.snippet}”`, who: `${m.report.author?.name || m.report.authorName || "Imported report"} · linked automatically`, href: `/pipeline/${m.source.id}` })),
     ...gifts.slice(0, 30).map((g) => ({ at: g.date, kind: "gift", title: `${g.kind === "PLEDGE" ? "Pledge" : "Gift"} ${moneyFull(Number(g.amount))}`, detail: g.notes || undefined, who: g.source })),
     ...sims.map((x) => ({ at: x.createdAt, kind: "practice", title: `Practice meeting${x.score != null ? `, scored ${x.score}` : ""}`, detail: (x.feedback as { summary?: string } | null)?.summary, who: `${x.user.name} · donor simulator`, href: `/simulator/${x.id}` })),
@@ -140,6 +143,11 @@ export default async function ProspectPage({ params, searchParams }: { params: P
 
         <div className="tl-grid">
           <div className="tl-main">
+          <section className="panel synopsis" aria-labelledby="syn">
+            <div className="vh"><h2 id="syn">Relationship so far</h2><span className="small muted">{synFresh ? `Written by AI ${formatDate(p.synopsisAt!)}` : `From ${p.reports.length.toLocaleString("en-US")} ${p.reports.length === 1 ? "report" : "reports"}, every year and officer`}{aiEnabled() && !synFresh && p.reports.length > 0 && <SynopsisRefresh id={p.id} />}</span></div>
+            <p>{synFresh ? p.synopsis : plainSynopsis({ name: p.name, lifetimeGiving: Number(p.lifetimeGiving), largestGift: Number(p.largestGift), giftYears: p.giftYears, lastGiftDate: p.lastGiftDate, followUpNote: p.followUpNote }, p.reports.map((r) => ({ date: r.date, kind: r.kind, summary: r.summary, nextStep: r.nextStep, author: r.author?.name || r.authorName })), todayUTC())}</p>
+            <p className="small"><Link href="#brief">Handoff brief</Link> · <Link href="#tl">Every report</Link></p>
+          </section>
           <section className="panel glance" aria-labelledby="gl">
             <h2 id="gl">At a glance</h2>
             <div className="glance-grid">
@@ -194,7 +202,9 @@ export default async function ProspectPage({ params, searchParams }: { params: P
                     <time>{formatDate(e.at)}</time>
                     <div>
                       <p className="tl-h"><span className="tag">{FILTERS.find(([k]) => k === e.kind)?.[1].replace(/s$/, "") ?? e.kind}</span> <b>{e.href ? <Link href={e.href}>{e.title}</Link> : e.title}</b></p>
-                      {e.detail && <p className="tl-d">{e.detail}</p>}
+                      {e.detail && (e.head
+                        ? <details className="tl-more"><summary className="tl-d">{e.head}</summary><p className="tl-d">{e.detail}</p></details>
+                        : <p className="tl-d">{e.detail}</p>)}
                       {(e.who || e.mine) && (
                         <div className="small muted">{e.who}{e.id && e.mine && <form action={deleteReport} className="inline"><input type="hidden" name="id" value={e.id} /> · <button className="linkbtn small">Delete</button></form>}</div>
                       )}
