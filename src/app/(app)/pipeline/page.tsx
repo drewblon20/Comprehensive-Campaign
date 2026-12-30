@@ -80,9 +80,9 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
               <h3>The other tabs</h3>
               <ul className="brief">
                 <li><b>Evaluate donors:</b> work out what kind of gift fits a donor: major, planned, future or annual.</li>
-                {staff && <li><b>Research and strategy:</b> capacity and affinity scores for every donor, public-signal research and a campaign strategy brief.</li>}
+                {staff && s.org.features.includes("STRATEGIST") && <li><b>Research and strategy:</b> capacity and affinity scores for every donor, public-signal research and a campaign strategy brief.</li>}
                 {staff && <li><b>Campaign progress:</b> the gift range chart and what the campaign still needs.</li>}
-                {staff && <li><b>Gifts:</b> gifts and pledges recorded toward the campaign goal.</li>}
+                {staff && s.org.features.includes("GIFTS") && <li><b>Gifts:</b> gifts and pledges recorded toward the campaign goal.</li>}
                 {staff && <li><b>Ways to engage:</b> the events, visits and volunteer roles that move donors forward.</li>}
                 <li><b>Each donor&rsquo;s page:</b> their timeline, contact reports, research and the <b>Prepare</b> button for rehearsing your next visit.</li>
               </ul>
