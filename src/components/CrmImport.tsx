@@ -1,6 +1,4 @@
-import { ActionForm } from "@/components/ActionForm";
-import { CRM_SYSTEMS } from "@/lib/crm";
-import { importCrm } from "@/app/strategy-actions";
+import { BatchImport } from "@/components/BatchImport";
 
 const SAMPLES = [["lakeshore", "University"], ["hollins-ridge", "Small college"], ["mesa-verde", "Community college foundation"], ["riverside", "Community foundation"], ["childrens-hospital", "Children's hospital foundation"], ["human-services", "Human services nonprofit"]] as const;
 
@@ -11,13 +9,8 @@ export function CrmImport({ staff, imported = 0, reports = 0, links = 0 }: { sta
       <h2 id="im">Import from your CRM</h2>
       {staff ? (
         <>
-          <p className="small muted">Drop in any CSV export. We work out what it is from the columns: <b>constituents</b> (people and giving summary), <b>gifts</b>, <b>actions</b> (contact reports) or <b>relationships</b>. Import constituents first. Re-importing updates records by CRM ID instead of duplicating them. {imported ? `${imported} prospects came from a CRM import` : ""}{reports ? `, ${reports} contact reports, ${links} connections found in them` : ""}{imported ? "." : ""}</p>
-          <ActionForm action={importCrm} submitLabel="Import">
-            <label className="field"><span>Exported from</span>
-              <select name="crm" id="f_crm" defaultValue="Raiser's Edge NXT">{CRM_SYSTEMS.map((x) => <option key={x}>{x}</option>)}</select>
-            </label>
-            <label className="field"><span>CSV file</span><input type="file" name="file" id="f_file" accept=".csv,text/csv" /></label>
-          </ActionForm>
+          <p className="small muted">Choose one CSV export or several at once (up to 4 MB each). We work out what each file is from its columns: <b>constituents</b> (people and giving summary), <b>gifts</b>, <b>actions</b> (contact reports) or <b>relationships</b>. Constituents are imported first, then the rest. Re-importing updates records by CRM ID instead of duplicating them. {imported ? `${imported} prospects came from a CRM import` : ""}{reports ? `, ${reports} contact reports, ${links} connections found in them` : ""}{imported ? "." : ""}</p>
+          <BatchImport />
           <details className="small" style={{ marginTop: 12 }}>
             <summary>Where to find the export in each CRM</summary>
             <ul className="brief">

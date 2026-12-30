@@ -127,11 +127,13 @@ export default async function ProspectPage({ params, searchParams }: { params: P
           <div className="pwho">
             <h1>{p.name}</h1>
             <p className="muted">{[p.location, p.age ? `age ${p.age}` : "", rating ? `Rated ${rating.letter} (${rating.band})` : `${sc.capacitySource === "screening" ? "Screened" : "Est."} capacity ${moneyFull(sc.capacity)}`, `Affinity ${sc.affinity}`, p.owner ? `Owner: ${p.owner.name}` : "Unassigned"].filter(Boolean).join(" · ")}</p>
+            {p.crm && <p className="small muted">From {p.crm}{p.externalId ? ` (ID ${p.externalId})` : ""}{p.importedAt ? `, last imported ${formatDate(p.importedAt)}. Re-import to refresh.` : "."}</p>}
           </div>
           <span className="tag stagepill">{STAGE_LABEL[p.stage]}</span>
           <div className="tools">
             <Link href={`/pipeline/${p.id}/rehearse`} className="btn sm">Prepare</Link>
             {staff && <Link href={`/pipeline/${p.id}/research`} className="btn ghost sm">Research</Link>}
+            <Link href={`/pipeline/${p.id}/brief`} className="btn ghost sm">One-page brief</Link>
             <Link href={`/pipeline/${p.id}/edit`} className="btn ghost sm">Edit details</Link>
           </div>
         </div>

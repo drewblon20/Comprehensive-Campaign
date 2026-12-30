@@ -11,6 +11,8 @@ export const AUDIT_LABEL: Record<string, string> = {
   "research.capacity": "Set capacity from research",
   "export.prospects": "Exported prospects",
   "export.gifts": "Exported gifts",
+  "export.reports": "Exported contact reports for the CRM",
+  "prospect.brief": "Opened a pre-visit brief",
   "policy.accept": "Agreed to policies",
   "report.save": "Wrote a contact report",
   "import.crm": "Imported CRM records",

@@ -14,6 +14,19 @@ const cell = (v: unknown) => {
 };
 const csv = (rows: unknown[][]) => "﻿" + rows.map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
 
+// Raiser's Edge NXT action categories: Phone Call, Meeting, Mailing, Email, Task/Other.
+const RE_CATEGORY: Record<string, [string, string]> = { VISIT: ["Meeting", "Visit"], CALL: ["Phone Call", "Call"], EMAIL: ["Email", "Email"], EVENT: ["Meeting", "Event"], NOTE: ["Task/Other", "Note"] };
+const REPORT_HEAD = ["Constituent ID", "Constituent name", "Action date", "Action category", "Action type", "Action status", "Completed", "Solicitor", "Summary", "Notes", "Next step", "CC report ID"];
+type Rep = { id: string; date: Date; kind: string; summary: string; nextStep: string; authorName: string; author: { name: string } | null; prospect: { name: string; externalId: string | null } };
+function reportRow(r: Rep): unknown[] {
+  const [cat, typ] = RE_CATEGORY[r.kind] ?? RE_CATEGORY.NOTE;
+  const text = r.summary.replace(/\s+/g, " ").trim();
+  // The Summary field in Raiser's Edge holds 255 characters; the full report goes in Notes.
+  const summary = text.length > 250 ? text.slice(0, 247).replace(/\s+\S*$/, "").replace(/[.,;:!?]+$/, "") + "..." : text;
+  const d = `${r.date.getUTCMonth() + 1}/${r.date.getUTCDate()}/${r.date.getUTCFullYear()}`; // the date style Raiser's Edge imports expect
+  return [r.prospect.externalId ?? "", r.prospect.name, d, cat, typ, "Completed", "Yes", r.author?.name || r.authorName, summary, r.summary, r.nextStep, r.id];
+}
+
 export async function GET(req: Request) {
   const s = await getApiSession();
   if (!s || !canManageTeam(s.role)) return new Response("Not allowed", { status: 403 });
@@ -39,6 +52,21 @@ export async function GET(req: Request) {
   } else if (type === "gifts") {
     const gs = await db.gift.findMany({ where: { campaignId: c.id }, orderBy: { date: "asc" }, include: { priority: { select: { name: true } } } });
     body = csv([["Date", "Donor", "Amount", "Kind", "Source", "Priority", "Number of gifts", "Notes"], ...gs.map((g) => [g.date, g.donorName, Number(g.amount), g.kind, g.source, g.priority?.name, g.giftCount, g.notes])]);
+  } else if (type === "reports") {
+    // Contact reports in the layout Raiser's Edge NXT's action import expects (other CRMs map the same columns).
+    // only=new (default): reports logged in CC that haven't been sent before. only=all: every report logged in CC.
+    const q = new URL(req.url).searchParams;
+    const fresh = q.get("only") !== "all";
+    const since = /^\d{4}-\d{2}-\d{2}$/.test(q.get("since") ?? "") ? new Date(q.get("since") + "T00:00:00Z") : null;
+    const rs = await db.contactReport.findMany({
+      where: { prospect: { campaignId: c.id }, externalId: null, kind: { in: ["VISIT", "CALL", "EMAIL", "EVENT", "NOTE"] }, ...(fresh ? { exportedAt: null } : {}), ...(since ? { date: { gte: since } } : {}) },
+      orderBy: { date: "asc" },
+      include: { prospect: { select: { name: true, externalId: true, crm: true } }, author: { select: { name: true } } },
+    });
+    body = csv([REPORT_HEAD, ...rs.map(reportRow)]);
+    if (rs.length) await db.contactReport.updateMany({ where: { id: { in: rs.map((r) => r.id) } }, data: { exportedAt: new Date() } });
+    await audit(s, "export.reports", "", `${rs.length} contact reports`);
+    return new Response(body, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="contact-reports-for-crm-${day}.csv"`, "Cache-Control": "no-store" } });
   } else return new Response("Unknown export", { status: 400 });
   await audit(s, `export.${type}`, "", "");
   return new Response(body, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${type}-${day}.csv"`, "Cache-Control": "no-store" } });

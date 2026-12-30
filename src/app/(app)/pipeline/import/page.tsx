@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { canEditCampaignData, seesAllProspects } from "@/lib/permissions";
+import { canEditCampaignData, canManageTeam, seesAllProspects } from "@/lib/permissions";
 import { CrmImport } from "@/components/CrmImport";
 
 export const metadata = { title: "Import donors" };
@@ -17,18 +17,38 @@ export default async function ImportDonors() {
         db.mention.count({ where: { source: { campaignId: c.id } } }),
       ])
     : [0, 0, 0];
+  const manager = canManageTeam(s.role);
+  const logged = { prospect: { campaignId: c?.id ?? "" }, externalId: null, kind: { in: ["VISIT", "CALL", "EMAIL", "EVENT", "NOTE"] } };
+  const [unsent, noId] = c && manager
+    ? await Promise.all([
+        db.contactReport.count({ where: { ...logged, exportedAt: null } }),
+        db.contactReport.count({ where: { ...logged, exportedAt: null, prospect: { campaignId: c.id, externalId: null } } }),
+      ])
+    : [0, 0];
   return (
     <main className="band">
       <div className="wrap">
         <p className="small crumbs"><Link href="/pipeline">Donors</Link> /</p>
         <h1>Bring your donors in</h1>
-        <p className="muted">Export a list from your CRM and drop the file in. Your CRM stays the system of record: nothing is sent back to it, and re-importing the same file updates donors instead of duplicating them.</p>
+        <p className="muted">Export your files from your CRM and drop them in, one or several at once. Your CRM stays the system of record: nothing is written to it automatically, and re-importing the same file updates donors instead of duplicating them.</p>
         <ol className="howto" aria-label="How importing works">
-          <li><b>Export from your CRM.</b> A constituent list with giving totals, as a CSV file. The steps for each CRM are below.</li>
-          <li><b>Import it here.</b> We read the columns and match them for you. Import constituents first, then gifts, contact reports and relationships if you have them.</li>
+          <li><b>Export from your CRM.</b> A constituent list with giving totals, plus gifts, actions and relationships if you have them, as CSV files. The steps for each CRM are below.</li>
+          <li><b>Check, then import.</b> Choose all the files together. We work out what each one is, put them in order and show what will happen before anything is saved.</li>
           <li><b>Assign and prepare.</b> Each donor lands in the pipeline with a stage and an owner, ready for follow-ups and rehearsal.</li>
         </ol>
         <CrmImport staff={staff} imported={imported} reports={reports} links={links} />
+        {manager && (
+          <section className="panel" aria-labelledby="back" style={{ marginTop: 20 }}>
+            <h2 id="back">Send contact reports back to your CRM</h2>
+            <p className="muted">Visits, calls and emails your team logs here can go back into your CRM, so nobody enters them twice. Download them as a file laid out for Raiser&rsquo;s Edge NXT&rsquo;s action import (other CRMs can map the same columns), then give it to advancement services to load.</p>
+            <p><b>{unsent.toLocaleString("en-US")}</b> {unsent === 1 ? "report hasn't" : "reports haven't"} been sent yet.{noId ? ` ${noId} of them are for donors added here without a CRM ID; your CRM team will need to match those by name.` : ""}</p>
+            <div className="tools">
+              <a className="btn" href="/api/export?type=reports" aria-disabled={!unsent || undefined}>Download new reports</a>
+              <a className="btn ghost" href="/api/export?type=reports&only=all">Download all reports logged here</a>
+            </div>
+            <p className="small muted" style={{ marginTop: 8 }}>Downloading new reports marks them as sent, so next time you get only what&rsquo;s new. Reports that came in from your CRM are never sent back. For safety, downloads ask for your password again if you haven&rsquo;t entered it recently.</p>
+          </section>
+        )}
         <p className="small muted" style={{ marginTop: 16 }}>Just a few donors? <Link href="/pipeline/new">Add them one at a time</Link>.</p>
       </div>
     </main>

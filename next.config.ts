@@ -12,6 +12,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // CRM exports are uploaded through server actions (default limit 1 MB). The hosting
+  // platform caps a request at about 4.5 MB, so each file is sent on its own, up to 4 MB.
+  experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

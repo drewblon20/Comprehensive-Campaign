@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireFeature } from "@/lib/auth";
 import { canEditCampaignData, seesAllProspects } from "@/lib/permissions";
-import { CRM_SYSTEMS, detectKind, FILE_KIND_LABEL, mapActions, mapGifts, mapRelationships, mapRows, parseCsv, scoreProspect } from "@/lib/crm";
+import { CRM_SYSTEMS, detectKind, FILE_KIND_LABEL, mapActions, mapGifts, mapRelationships, mapRows, parseCsv, scoreProspect, type FileKind } from "@/lib/crm";
 import { refreshMentions } from "@/lib/reports";
 import { linkGifts } from "@/lib/giftlink";
 import { giftMatcher } from "@/lib/crm";
@@ -20,6 +20,9 @@ async function staff(feature: "STRATEGIST" | "PIPELINE" = "STRATEGIST") {
   return { s, c };
 }
 
+// Uploads are capped by the hosting platform at about 4.5 MB a request.
+const MAX_FILE = 4_000_000;
+
 /** Imports a CRM export. Records with a CRM ID update the same prospect on re-import. */
 export async function importCrm(_: FormState, fd: FormData): Promise<FormState> {
   // Bringing donors in is part of the Donors section, so it needs only that, not the strategist.
@@ -27,7 +30,7 @@ export async function importCrm(_: FormState, fd: FormData): Promise<FormState> 
   const file = fd.get("file");
   const crm = String(fd.get("crm") ?? "");
   if (!(file instanceof File) || file.size === 0) return { error: "Choose a CSV file exported from your CRM." };
-  if (file.size > 5_000_000) return { error: "That file is over 5 MB. Export fewer columns, or split it." };
+  if (file.size > MAX_FILE) return { error: "That file is over 4 MB. Export fewer columns, or split it by year." };
   if (!(CRM_SYSTEMS as readonly string[]).includes(crm)) return { error: "Choose which system the file came from." };
   const table = parseCsv((await file.text()).replace(/^\uFEFF/, ""));
   const kind = detectKind(table[0] ?? []);
@@ -53,7 +56,7 @@ export async function importCrm(_: FormState, fd: FormData): Promise<FormState> 
     const data = {
       name: r.name, crm, location: r.location, age: r.age, capacity: r.capacity, lifetimeGiving: r.lifetimeGiving, largestGift: r.largestGift,
       lastGiftDate: r.lastGiftDate, firstGiftYear: r.firstGiftYear, giftYears: r.giftYears, eventsAttended: r.eventsAttended,
-      alumni: r.alumni, volunteer: r.volunteer, boardOrCommittee: r.boardOrCommittee,
+      alumni: r.alumni, volunteer: r.volunteer, boardOrCommittee: r.boardOrCommittee, importedAt: new Date(),
       ...(r.interests ? { interests: r.interests } : {}),
     };
     const id = r.externalId ? existing.get(r.externalId) : undefined;
@@ -231,4 +234,61 @@ export async function writeBrief(_: FormState): Promise<FormState> {
   await db.campaign.update({ where: { id: c.id }, data: { strategyBrief: brief as object, strategyAt: new Date() } });
   revalidatePath("/strategy");
   return { ok: brief.engine === "claude" ? "Strategy brief written by the AI strategist." : "Strategy brief written from the scoring rules (add an Anthropic API key to turn on the AI strategist)." };
+}
+
+
+export type FilePreview = {
+  name: string; kind: FileKind; label: string; total: number; skipped: number; ignored: string[];
+  /** Constituents: new and updated donors. Gifts: new and already here. Actions/relationships: will attach, won't. */
+  a: number; b: number; linked?: number; ids?: string[]; names?: string[]; error?: string;
+};
+
+/**
+ * Reads one file of a batch and says what importing it would do, without saving anything.
+ * `batch` carries the constituent IDs and names from files earlier in the same batch, so gifts
+ * and actions can count donors that aren't imported yet.
+ */
+export async function previewCrmFile(fd: FormData): Promise<FilePreview> {
+  const { c } = await staff("PIPELINE");
+  const file = fd.get("file");
+  const crm = String(fd.get("crm") ?? "");
+  const name = file instanceof File ? file.name : "file";
+  const blank = { name, kind: "constituents" as FileKind, label: "", total: 0, skipped: 0, ignored: [], a: 0, b: 0 };
+  if (!(file instanceof File) || file.size === 0) return { ...blank, error: "Empty file." };
+  if (file.size > MAX_FILE) return { ...blank, error: "Over 4 MB: export fewer columns, or split it by year." };
+  if (!/\.(csv|txt)$/i.test(name) && file.type && !/csv|text/.test(file.type)) return { ...blank, error: "Not a CSV file." };
+  let batch: { ids: string[]; names: string[] } = { ids: [], names: [] };
+  try { batch = JSON.parse(String(fd.get("batch") ?? "{}")); batch.ids ??= []; batch.names ??= []; } catch { /* none */ }
+  const table = parseCsv((await file.text()).replace(/^\uFEFF/, ""));
+  const kind = detectKind(table[0] ?? []);
+  const label = FILE_KIND_LABEL[kind];
+  const people = await db.prospect.findMany({ where: { campaignId: c.id }, select: { id: true, name: true, externalId: true } });
+  const extSet = new Set([...people.map((p) => p.externalId).filter(Boolean) as string[], ...batch.ids]);
+  const nameCount = new Map<string, number>();
+  for (const n of [...people.map((p) => p.name), ...batch.names]) { const k = n.trim().toLowerCase(); nameCount.set(k, (nameCount.get(k) ?? 0) + 1); }
+  const known = (ext: string | null, n = "") => (!!ext && extSet.has(ext)) || nameCount.get(n.trim().toLowerCase()) === 1;
+  if (kind === "constituents") {
+    const r = mapRows(table);
+    if (!r.matched.includes("name") && !(r.matched.includes("first") && r.matched.includes("last"))) return { ...blank, kind, label, error: "No name column. Include Name, or First Name and Last Name." };
+    const had = new Set(people.map((p) => p.externalId).filter(Boolean) as string[]);
+    const uniq = new Map<string, (typeof r.rows)[number]>();
+    for (const x of r.rows) uniq.set(x.externalId ?? `#${uniq.size}`, x);
+    const rows = [...uniq.values()];
+    const upd = rows.filter((x) => x.externalId && had.has(x.externalId)).length;
+    return { name, kind, label, total: r.total, skipped: r.skipped, ignored: r.ignored, a: rows.length - upd, b: upd, ids: rows.map((x) => x.externalId).filter(Boolean) as string[], names: rows.map((x) => x.name) };
+  }
+  if (kind === "gifts") {
+    const r = mapGifts(table);
+    const already = new Set((await db.gift.findMany({ where: { campaignId: c.id, notes: { startsWith: `${crm} gift ` } }, select: { notes: true } })).map((g) => g.notes.split(" · ")[0]));
+    const fresh = r.rows.filter((g) => !g.externalId || !already.has(`${crm} gift ${g.externalId}`));
+    return { name, kind, label, total: r.total, skipped: r.skipped, ignored: r.ignored, a: fresh.length, b: r.rows.length - fresh.length, linked: r.rows.filter((g) => known(g.constituentId, g.donorName)).length };
+  }
+  if (kind === "actions") {
+    const r = mapActions(table);
+    const ok = r.rows.filter((x) => known(x.constituentId, x.name)).length;
+    return { name, kind, label, total: r.total, skipped: r.skipped, ignored: r.ignored.filter((h) => !/name$/i.test(h)), a: ok, b: r.rows.length - ok };
+  }
+  const r = mapRelationships(table);
+  const ok = r.rows.filter((x) => extSet.has(x.fromId) && extSet.has(x.toId)).length;
+  return { name, kind, label, total: r.total, skipped: r.skipped, ignored: r.ignored.filter((h) => !/name$/i.test(h)), a: ok, b: r.rows.length - ok };
 }

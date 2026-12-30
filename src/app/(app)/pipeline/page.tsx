@@ -58,7 +58,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
                 <li><b>Add one at a time.</b> Use <Link href="/pipeline/new">Add prospect</Link> for a new name or a donor you&rsquo;re about to meet.</li>
                 <li><b>Handed to you.</b> A manager can move donors between officers with Hand off donors; the new officer gets a brief of everything that happened.</li>
               </ul>
-              <p className="small muted">Your CRM stays the system of record. Nothing is written back to it, and re-importing updates donors by their CRM ID instead of duplicating them.</p>
+              <p className="small muted">Your CRM stays the system of record. Nothing is written to it automatically; contact reports logged here can be downloaded for your CRM team to load. Re-importing updates donors by their CRM ID instead of duplicating them.</p>
             </div>
             <div>
               <h3>The five stages</h3>

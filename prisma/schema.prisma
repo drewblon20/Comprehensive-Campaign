@@ -615,6 +615,8 @@ model Prospect {
   externalId       String?
   /// Which system it came from, e.g. "Raiser's Edge NXT"
   crm              String            @default("")
+  /// When this donor's record last came in from a CRM import
+  importedAt       DateTime?
   location         String            @default("")
   age              Int?
   /// Estimated giving capacity from a wealth screening
@@ -1087,6 +1089,8 @@ model ContactReport {
   nextStep   String    @default("")
   /// From a CRM import (e.g. a Raiser's Edge action)
   externalId String?
+  /// When this report was last downloaded to send back to the CRM
+  exportedAt DateTime?
   createdAt  DateTime  @default(now())
   prospect   Prospect  @relation(fields: [prospectId], references: [id], onDelete: Cascade)
   author     User?     @relation(fields: [authorId], references: [id], onDelete: SetNull)
