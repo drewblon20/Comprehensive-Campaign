@@ -143,7 +143,7 @@ export async function sfPortfolios(orgId: string): Promise<{ id: string; name: s
 
 const PHASES = ["constituents", "gifts", "giving", "actions", "relationships", "push", "done"] as const;
 type Phase = (typeof PHASES)[number];
-type Counts = { donors: number; gifts: number; reports: number; relationships: number; sent: number };
+type Counts = { donors: number; gifts: number; reports: number; relationships: number; sent: number; removed?: number };
 type State = { phase: Phase; at: number; counts: Counts };
 const fresh = (): State => ({ phase: "constituents", at: 0, counts: { donors: 0, gifts: 0, reports: 0, relationships: 0, sent: 0 } });
 const LABEL: Record<Phase, string> = { constituents: "donors", gifts: "gifts", giving: "giving totals", actions: "contact reports", relationships: "relationships", push: "sending reports", done: "done" };
@@ -216,6 +216,18 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
           const tasks = await sf.query<SfTask>(`SELECT ${taskCols} FROM Task WHERE ${done} AND WhoId IN (${ids}) ORDER BY CreatedDate DESC LIMIT 10000`);
           const rows = tasks.filter((t) => !pushed.has(t.Id)).map(fromTask).filter((r): r is NonNullable<typeof r> => !!r);
           if (rows.length) st.counts.reports += (await saveActions(cid, orgId, SALESFORCE, rows)).made;
+          // Deleted in Salesforce (or no longer complete) means gone here too, but only reports that came from
+          // Salesforce. Reports written in CC have no externalId and are never touched. If Salesforce's answer
+          // might be cut short, nothing is removed for this batch.
+          if (tasks.length < 10000) {
+            const seen = new Set(tasks.map((t) => t.Id));
+            const batch = people.slice(st.at, st.at + BATCH).map((p) => p.id);
+            const stale = (await db.contactReport.findMany({ where: { prospectId: { in: batch }, externalId: { not: null } }, select: { id: true, externalId: true } })).filter((r) => !seen.has(r.externalId!));
+            if (stale.length) {
+              await db.contactReport.deleteMany({ where: { id: { in: stale.map((r) => r.id) } } });
+              st.counts.removed = (st.counts.removed ?? 0) + stale.length;
+            }
+          }
           st.at += BATCH;
           await save(st);
         }
@@ -261,7 +273,7 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
   const done = st.phase === "done";
   const c = st.counts;
   const n = (k: number, one: string) => `${k.toLocaleString("en-US")} ${one}${k === 1 ? "" : "s"}`;
-  const message = done && c.donors === 0 ? `Connected and synced, but this portfolio has no contacts in Salesforce yet. Add contacts (or choose a user or campaign that has some), then sync again.` : done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}.` : `Working on ${LABEL[st.phase]}…`;
+  const message = done && c.donors === 0 ? `Connected and synced, but this portfolio has no contacts in Salesforce yet. Add contacts (or choose a user or campaign that has some), then sync again.` : done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${c.removed ? `; ${n(c.removed, "report")} deleted in Salesforce removed here` : ""}${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}.` : `Working on ${LABEL[st.phase]}…`;
   await save(st, done ? { lastSyncAt: new Date(), lastResult: message, status: "connected" } : {});
   return { done, message, step: LABEL[st.phase], calls: sf.calls };
 }
