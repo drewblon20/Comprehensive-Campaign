@@ -66,14 +66,18 @@ export function fromOpportunity(o: SfOpportunity, donor: Map<string, string>): I
   };
 }
 
-const KIND = (t: string) => /meet|visit|lunch|dinner|coffee|tour/i.test(t) ? "VISIT" : /call|phone/i.test(t) ? "CALL" : /e-?mail/i.test(t) ? "EMAIL" : /event|reception|gala/i.test(t) ? "EVENT" : "NOTE";
+// Salesforce's own activity type decides first, then how the subject starts ("Call: ..."), then words anywhere in it.
+function KIND(type: string, subject: string): string {
+  const pick = (t: string) => /^\s*(call|phone)/i.test(t) ? "CALL" : /^\s*e-?mail/i.test(t) ? "EMAIL" : /^\s*(meeting|visit|lunch|dinner|coffee|breakfast|tour)/i.test(t) ? "VISIT" : /^\s*(event|reception|gala)/i.test(t) ? "EVENT" : /^\s*note/i.test(t) ? "NOTE" : "";
+  return pick(type) || pick(subject) || (/call|phone/i.test(subject) ? "CALL" : /e-?mail/i.test(subject) ? "EMAIL" : /meet|visit|lunch|dinner|coffee|tour/i.test(subject) ? "VISIT" : /event|reception|gala/i.test(subject) ? "EVENT" : "NOTE");
+}
 
 /** A completed task as a contact report. */
 export function fromTask(t: SfTask): ImportedAction | null {
   const date = day(t.ActivityDate) ?? day(t.CreatedDate);
   const summary = [t.Subject, t.Description].map((x) => (x ?? "").trim()).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join("\n\n");
   if (!date || !summary || !isSfId(t.WhoId)) return null;
-  return { externalId: t.Id, constituentId: t.WhoId, name: "", date, kind: KIND(`${t.Type ?? ""} ${t.Subject ?? ""}`), summary: summary.slice(0, 4000), nextStep: "", solicitor: "" };
+  return { externalId: t.Id, constituentId: t.WhoId, name: "", date, kind: KIND(t.Type ?? "", t.Subject ?? ""), summary: summary.slice(0, 4000), nextStep: "", solicitor: "" };
 }
 
 /** An NPSP relationship between two donors we both hold. */
