@@ -1444,3 +1444,10 @@ table.history tr:last-child td { border-bottom: 0; }
 .convhead { margin: 32px 0 12px; font-size: 18px; }
 .convchips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .convchips li { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 15px; }
+
+/* Donors: how this section works */
+.explain { margin-bottom: 20px; }
+.explain summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.explain summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+.explaingrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr)); gap: 8px 32px; margin-top: 12px; }
+.explaingrid h3 { margin: 12px 0 6px; font-size: 17px; }

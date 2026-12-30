@@ -11,8 +11,8 @@ import { askClaude, aiEnabled } from "@/lib/ai";
 import { STAGE_LABEL } from "@/lib/format";
 import type { FormState } from "./actions";
 
-async function staff() {
-  const s = await requireFeature("STRATEGIST");
+async function staff(feature: "STRATEGIST" | "PIPELINE" = "STRATEGIST") {
+  const s = await requireFeature(feature);
   if (!canEditCampaignData(s.role) || !seesAllProspects(s)) throw new Error("Only staff who see the whole pipeline can do this.");
   const c = await db.campaign.findUniqueOrThrow({ where: { orgId: s.org.id }, select: { id: true, name: true, goal: true } });
   return { s, c };
@@ -20,7 +20,8 @@ async function staff() {
 
 /** Imports a CRM export. Records with a CRM ID update the same prospect on re-import. */
 export async function importCrm(_: FormState, fd: FormData): Promise<FormState> {
-  const { c, s } = await staff();
+  // Bringing donors in is part of the Donors section, so it needs only that, not the strategist.
+  const { c, s } = await staff("PIPELINE");
   const file = fd.get("file");
   const crm = String(fd.get("crm") ?? "");
   if (!(file instanceof File) || file.size === 0) return { error: "Choose a CSV file exported from your CRM." };

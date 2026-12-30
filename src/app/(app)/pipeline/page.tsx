@@ -4,7 +4,7 @@ import { loadCampaign } from "@/lib/data";
 import { sum } from "@/lib/campaign";
 import { daysBetween, formatDate, todayUTC } from "@/lib/dates";
 import { money, moneyFull, STAGES, STAGE_LABEL } from "@/lib/format";
-import { canManageTeam, isStaff, seesAllProspects } from "@/lib/permissions";
+import { canEditCampaignData, canManageTeam, isStaff, seesAllProspects } from "@/lib/permissions";
 import { emailEnabled } from "@/lib/email";
 import { dueLabel, planFollowUps, STAGE_MEANING, todoFor, type Todo } from "@/lib/followup";
 import { snoozeFollowUp } from "@/app/followup-actions";
@@ -43,9 +43,52 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
             <input className="search" type="search" name="q" defaultValue={q} placeholder="Search prospects" aria-label="Search prospects" />
             <button type="submit" className="btn ghost sm">Search</button>
             {canManageTeam(s.role) && <Link href="/pipeline/handoff" className="btn ghost sm">Hand off donors</Link>}
+            {canEditCampaignData(s.role) && seesAllProspects(s) && <Link href="/pipeline/import" className="btn ghost sm">Import from your CRM</Link>}
             <Link href="/pipeline/new" className="btn">Add prospect</Link>
           </form>
         </div>
+
+        <details className="panel explain" open={c.prospects.length === 0}>
+          <summary><b>How the Donors section works</b> <span className="muted small">Getting donors in, the stages, follow-ups and each tab</span></summary>
+          <div className="explaingrid">
+            <div>
+              <h3>Getting your donors in</h3>
+              <ul className="brief">
+                <li><b>Import from your CRM.</b> Export a constituent list from Raiser&rsquo;s Edge, Salesforce, Bloomerang, DonorPerfect or another CRM as a CSV file and <Link href="/pipeline/import">import it</Link>. Gifts, contact reports and relationships can follow.</li>
+                <li><b>Add one at a time.</b> Use <Link href="/pipeline/new">Add prospect</Link> for a new name or a donor you&rsquo;re about to meet.</li>
+                <li><b>Handed to you.</b> A manager can move donors between officers with Hand off donors; the new officer gets a brief of everything that happened.</li>
+              </ul>
+              <p className="small muted">Your CRM stays the system of record. Nothing is written back to it, and re-importing updates donors by their CRM ID instead of duplicating them.</p>
+            </div>
+            <div>
+              <h3>The five stages</h3>
+              <ol className="brief">
+                {STAGES.map((st) => <li key={st}><b>{STAGE_LABEL[st]}:</b> {STAGE_MEANING[st]}.</li>)}
+              </ol>
+              <p className="small muted">Move a donor to the next stage when you log a contact. The stage sets what the next step is and which conversation you rehearse.</p>
+            </div>
+            <div>
+              <h3>Follow-ups</h3>
+              <ul className="brief">
+                <li><b>Do now:</b> overdue or due today.</li>
+                <li><b>This week:</b> due in the next seven days.</li>
+                <li><b>Needs a plan:</b> no follow-up date yet, and the relationship needs attention. Open the donor and set the next step.</li>
+              </ul>
+              <p className="small muted">After any contact, log a short report and pick the next date. That date becomes your reminder here and in the Monday email.</p>
+            </div>
+            <div>
+              <h3>The other tabs</h3>
+              <ul className="brief">
+                <li><b>Evaluate donors:</b> work out what kind of gift fits a donor: major, planned, future or annual.</li>
+                {staff && <li><b>Research and strategy:</b> capacity and affinity scores for every donor, public-signal research and a campaign strategy brief.</li>}
+                {staff && <li><b>Campaign progress:</b> the gift range chart and what the campaign still needs.</li>}
+                {staff && <li><b>Gifts:</b> gifts and pledges recorded toward the campaign goal.</li>}
+                {staff && <li><b>Ways to engage:</b> the events, visits and volunteer roles that move donors forward.</li>}
+                <li><b>Each donor&rsquo;s page:</b> their timeline, contact reports, research and the <b>Prepare</b> button for rehearsing your next visit.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
 
         <ol className="howto" aria-label="How this page works">
           <li><b>Do what&rsquo;s due.</b> Each card says what to do and why it matters now.</li>
