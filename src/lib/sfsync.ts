@@ -418,13 +418,16 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000, opts: { full?:
             orderBy: { date: "asc" }, take: 200,
           });
           // The task belongs to the author's Salesforce user when a manager has matched them; otherwise to whoever connected.
+          // Orgs hide fields (Type is often switched off on tasks): send only the ones this org has.
+          const tf = await sf.fields("Task");
+          const fit = <T extends Record<string, unknown>>(o: T) => (tf.size ? (Object.fromEntries(Object.entries(o).filter(([k]) => tf.has(k))) as Partial<T>) : o);
           const sfUser = new Map((await db.crmUserLink.findMany({ where: { orgId, provider: SF_PROVIDER, userId: { not: null } }, select: { userId: true, crmUserId: true } })).map((l) => [l.userId!, l.crmUserId]));
           for (const r of queue) {
             if (Date.now() >= stop) break;
-            const body = toTask({ ...r, authorName: r.author?.name || r.authorName }, r.prospect.crmRecordId!);
+            const body = fit(toTask({ ...r, authorName: r.author?.name || r.authorName }, r.prospect.crmRecordId!));
             const owner = r.authorId ? sfUser.get(r.authorId) : undefined;
             try {
-              const made = await sf.call<{ id?: string }>("POST", `/services/data/${SF_API}/sobjects/Task`, owner ? { ...body, OwnerId: owner } : body)
+              const made = await sf.call<{ id?: string }>("POST", `/services/data/${SF_API}/sobjects/Task`, owner && (!tf.size || tf.has("OwnerId")) ? { ...body, OwnerId: owner } : body)
                 .catch((e) => { if (owner && e instanceof SfError && e.status === 400) return sf.call<{ id?: string }>("POST", `/services/data/${SF_API}/sobjects/Task`, body); throw e; });
               await db.contactReport.update({ where: { id: r.id }, data: { crmPushedId: String(made.id ?? "sent"), pushedAt: new Date(), exportedAt: new Date() } });
               st.counts.sent++;
