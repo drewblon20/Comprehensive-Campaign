@@ -81,7 +81,7 @@ export function AsksPanel({ prospectId, name, asks, priorities, today, canPracti
                     </ActionForm>
                     {a.events.length > 0 && (
                       <ol className="small ask-hist" aria-label="History">
-                        {a.events.map((e) => <li key={e.id}>{formatDate(e.at)}: {e.from ? `${ASK_SHORT[e.from]} → ` : ""}{ASK_SHORT[e.to]}{e.userName ? ` · ${e.userName}` : ""}{e.note ? ` · ${e.note}` : ""}</li>)}
+                        {a.events.map((e) => <li key={e.id}>{formatDate(e.at)}: {e.from ? `${ASK_SHORT[e.from]} → ` : ""}{ASK_SHORT[e.to]}{e.userName ? ` · ${crmName(e.userName)}` : ""}{e.note ? ` · ${e.note.replace(/Salesforce NPSP/g, "Salesforce")}` : ""}</li>)}
                       </ol>
                     )}
                     {a.sentAt && <p className="small muted">This ask is also an opportunity in {crmName(a.crm)}. Amount, purpose, status and dates you change here go to {crmName(a.crm)} at the next sync; notes and objections stay here. To remove it, delete the opportunity in {crmName(a.crm)}.</p>}

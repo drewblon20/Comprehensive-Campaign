@@ -2,7 +2,7 @@ import "server-only";
 // Saving CRM records, shared by the CSV import and live CRM connections, so both
 // behave exactly the same: records with a CRM ID update in place on every run.
 import { db } from "@/lib/db";
-import { giftMatcher, scoreProspect, type ImportedAction, type ImportedGift, type ImportedProspect, type ImportedRelation } from "@/lib/crm";
+import { crmLabel, giftMatcher, scoreProspect, type ImportedAction, type ImportedGift, type ImportedProspect, type ImportedRelation } from "@/lib/crm";
 import { linkGifts } from "@/lib/giftlink";
 import { refreshMentions } from "@/lib/reports";
 import type { ImportedAsk } from "@/lib/sfapi";
@@ -136,7 +136,7 @@ export async function saveAsks(campaignId: string, orgId: string, crm: string, r
       updated++;
     } else {
       const n = await db.ask.create({ data: { ...data, decisionBy: r.decisionBy, campaignId, prospectId: pid, externalId: r.externalId }, select: { id: true } });
-      await db.askEvent.create({ data: { askId: n.id, to: r.status, userName: crm, note: r.crmStage ? `From ${crm}, stage: ${r.crmStage}` : `From ${crm}` } });
+      await db.askEvent.create({ data: { askId: n.id, to: r.status, userName: crm, note: r.crmStage ? `From ${crmLabel(crm)}, stage: ${r.crmStage}` : `From ${crmLabel(crm)}` } });
       made++;
     }
   }
