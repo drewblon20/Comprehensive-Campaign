@@ -6,7 +6,8 @@ import { requireFeature } from "@/lib/auth";
 import { canManageTeam } from "@/lib/permissions";
 import { audit } from "@/lib/audit";
 import { CRM_NAME, portfolios, syncStep } from "@/lib/crmlive";
-import { SF_PROVIDER } from "@/lib/sfsync";
+import { SF_PROVIDER, sfUsers } from "@/lib/sfsync";
+import { applyOfficerLinks } from "@/lib/crmsave";
 import type { FormState } from "./actions";
 
 const manager = () => requireFeature("PIPELINE", canManageTeam);
@@ -63,4 +64,43 @@ export async function syncCrmNow(full = false): Promise<SyncResult> {
   const r = await syncStep(s.org.id, conn.provider, 40_000, { full: full === true });
   if (r.done) { await audit(s, "crm.sync", CRM_NAME[conn.provider] ?? "CRM", r.message.slice(0, 200)); done(); revalidatePath("/pipeline"); }
   return r;
+}
+
+/**
+ * Saves which person here each Salesforce user is. Reports and asks already brought in move to the person chosen; with
+ * the switch on, donors with no owner here get their Salesforce owner's match. Owners set here are never changed.
+ */
+export async function saveOfficerLinks(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await manager();
+  const conn = await db.crmConnection.findUnique({ where: { orgId: s.org.id }, select: { provider: true } });
+  if (!conn || conn.provider !== SF_PROVIDER) return { error: "Connect Salesforce first." };
+  const campaign = await db.campaign.findUnique({ where: { orgId: s.org.id }, select: { id: true } });
+  if (!campaign) return { error: "This account has no campaign yet." };
+  const users = await sfUsers(s.org.id).catch(() => null);
+  if (!users) return { error: "Salesforce didn't answer. Try again in a minute." };
+  const members = new Set((await db.membership.findMany({ where: { orgId: s.org.id }, select: { userId: true } })).map((m) => m.userId));
+  const before = new Map((await db.crmUserLink.findMany({ where: { orgId: s.org.id, provider: SF_PROVIDER } })).map((l) => [l.crmUserId, l]));
+  let matched = 0;
+  for (const u of users) {
+    const v = String(fd.get(`u_${u.id}`) ?? "");
+    const userId = v && members.has(v) ? v : null;
+    const old = before.get(u.id);
+    if (!old && !userId) continue;
+    await db.crmUserLink.upsert({ where: { orgId_provider_crmUserId: { orgId: s.org.id, provider: SF_PROVIDER, crmUserId: u.id } }, create: { orgId: s.org.id, provider: SF_PROVIDER, crmUserId: u.id, crmName: u.name, userId }, update: { crmName: u.name, userId } });
+    // A match that changed takes what it had credited with it.
+    if (old?.userId && old.userId !== userId) {
+      await db.contactReport.updateMany({ where: { prospect: { campaignId: campaign.id }, authorId: old.userId, authorName: { equals: u.name, mode: "insensitive" } }, data: { authorId: userId } });
+      await db.ask.updateMany({ where: { campaignId: campaign.id, solicitorId: old.userId, solicitorName: { equals: u.name, mode: "insensitive" } }, data: { solicitorId: userId } });
+    }
+    if (userId) matched++;
+  }
+  const assign = fd.get("assignOwners") === "on";
+  await db.crmConnection.update({ where: { orgId: s.org.id }, data: { assignOwners: assign } });
+  const r = await applyOfficerLinks(s.org.id, campaign.id, assign);
+  await audit(s, "crm.officers", "Salesforce", `${matched} matched; ${r.donors} donors assigned`);
+  done();
+  revalidatePath("/pipeline/import/officers");
+  revalidatePath("/pipeline");
+  const n = (k: number, one: string) => `${k.toLocaleString("en-US")} ${one}${k === 1 ? "" : "s"}`;
+  return { ok: `Saved: ${n(matched, "Salesforce user")} matched to people here. ${n(r.reports, "contact report")} and ${n(r.asks, "ask")} newly credited${assign ? `, ${n(r.donors, "donor")} given an owner` : ""}. New syncs follow these matches.` };
 }

@@ -4,6 +4,7 @@
 // Contact (people), Opportunity (gifts; NPSP links the donor in npsp__Primary_Contact__c),
 // Task (calls, emails, meetings) and npe4__Relationship__c (relationships).
 import type { ImportedAction, ImportedGift, ImportedProspect, ImportedRelation } from "@/lib/crm";
+import { REPORT_MAX } from "./crm";
 import { statusFromSfStage, type AskStatus } from "./asks";
 
 export const SALESFORCE = "Salesforce NPSP";
@@ -35,7 +36,7 @@ export function syncPlan(c: { listId: string; syncedListId: string; syncedFrom: 
 
 export type SfContact = {
   Id: string; Name?: string | null; FirstName?: string | null; LastName?: string | null;
-  MailingCity?: string | null; MailingState?: string | null; Birthdate?: string | null; npsp__Deceased__c?: boolean | null;
+  MailingCity?: string | null; MailingState?: string | null; Birthdate?: string | null; npsp__Deceased__c?: boolean | null; OwnerId?: string | null;
 };
 export type SfOpportunity = {
   Id: string; Amount?: number | null; CloseDate?: string | null; Type?: string | null; StageName?: string | null;
@@ -66,7 +67,7 @@ export function fromContact(c: SfContact, now = new Date()): (ImportedProspect &
   if (!name || !isSfId(c.Id) || c.npsp__Deceased__c) return null;
   const where = [c.MailingCity, c.MailingState].map((x) => (x ?? "").trim()).filter(Boolean).join(", ");
   return {
-    recordId: c.Id, externalId: c.Id, name: name.slice(0, 120), location: where.slice(0, 120), age: ageFrom(c.Birthdate, now), capacity: null,
+    recordId: c.Id, externalId: c.Id, crmOwnerId: isSfId(c.OwnerId) ? c.OwnerId : null, name: name.slice(0, 120), location: where.slice(0, 120), age: ageFrom(c.Birthdate, now), capacity: null,
     lifetimeGiving: 0, largestGift: 0, lastGiftDate: null, firstGiftYear: null, giftYears: 0, eventsAttended: 0,
     alumni: false, volunteer: false, boardOrCommittee: false, notes: "", interests: "",
   };
@@ -120,7 +121,7 @@ export function fromTask(t: SfTask): ImportedAction | null {
   const date = day(t.ActivityDate) ?? day(t.CreatedDate);
   const summary = [t.Subject, t.Description].map((x) => (x ?? "").trim()).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join("\n\n");
   if (!date || !summary || !isSfId(t.WhoId)) return null;
-  return { externalId: t.Id, constituentId: t.WhoId, name: "", date, kind: KIND(t.Type ?? "", t.Subject ?? ""), summary: summary.slice(0, 4000), nextStep: "", solicitor: officer(t.Owner?.Name) };
+  return { externalId: t.Id, constituentId: t.WhoId, name: "", date, kind: KIND(t.Type ?? "", t.Subject ?? ""), summary: summary.slice(0, REPORT_MAX), nextStep: "", solicitor: officer(t.Owner?.Name) };
 }
 
 /** An NPSP relationship between two donors we both hold. */

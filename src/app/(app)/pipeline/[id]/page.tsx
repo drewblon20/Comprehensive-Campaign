@@ -153,7 +153,7 @@ export default async function ProspectPage({ params, searchParams }: { params: P
           <div className="tl-main">
           <section className="panel synopsis" aria-labelledby="syn">
             <div className="vh"><h2 id="syn">Relationship so far</h2><span className="small muted">{synFresh ? `Written by AI ${formatDate(p.synopsisAt!)}` : `From ${p.reports.length.toLocaleString("en-US")} ${p.reports.length === 1 ? "report" : "reports"}, every year and officer`}{aiEnabled() && !synFresh && p.reports.length > 0 && <SynopsisRefresh id={p.id} />}</span></div>
-            <p>{synFresh ? p.synopsis : plainSynopsis({ name: p.name, lifetimeGiving: Number(p.lifetimeGiving), largestGift: Number(p.largestGift), giftYears: p.giftYears, lastGiftDate: p.lastGiftDate, followUpNote: p.followUpNote }, p.reports.map((r) => ({ date: r.date, kind: r.kind, summary: r.summary, nextStep: r.nextStep, author: r.author?.name || r.authorName })), todayUTC())}</p>
+            {(synFresh ? p.synopsis : plainSynopsis({ name: p.name, lifetimeGiving: Number(p.lifetimeGiving), largestGift: Number(p.largestGift), giftYears: p.giftYears, lastGiftDate: p.lastGiftDate, followUpNote: p.followUpNote }, p.reports.map((r) => ({ date: r.date, kind: r.kind, summary: r.summary, nextStep: r.nextStep, author: r.author?.name || r.authorName })), todayUTC())).split(/\n\s*\n/).map((t, k) => <p key={k}>{t}</p>)}
             <p className="small"><Link href="#brief">Handoff brief</Link> · <Link href="#tl">Every report</Link></p>
           </section>
           <section className="panel glance" aria-labelledby="gl">

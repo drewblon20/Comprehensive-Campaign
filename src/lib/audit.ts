@@ -15,6 +15,7 @@ export const AUDIT_LABEL: Record<string, string> = {
   "crm.disconnect": "Disconnected a CRM",
   "crm.settings": "Changed the CRM connection",
   "crm.sync": "Synced with the CRM",
+  "crm.officers": "Matched CRM users to people",
   "export.reports": "Exported contact reports for the CRM",
   "prospect.brief": "Opened a pre-visit brief",
   "policy.accept": "Agreed to policies",

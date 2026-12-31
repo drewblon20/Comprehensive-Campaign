@@ -99,3 +99,12 @@ describe("asks sent to Salesforce", () => {
     expect(toOpportunity({ amount: 1, purpose: "", vehicle: "", status: "PLANNED", decisionBy: null, decidedOn: null, presentedOn: null, solicitorName: "" }, stagesFor(sales)!, new Date("2027-01-01")).CloseDate).toBe("2027-04-01");
   });
 });
+
+describe("contact reports stay word for word", () => {
+  it("keeps a long Salesforce description whole, exactly as written", () => {
+    const long = "Met with Ann at her home.  She asked   about the endowment.\n\n" + "Detail. ".repeat(2000);
+    const r = fromTask({ Id: "00T000000000001AAA", WhoId: "003000000000001AAA", Subject: "Visit", Description: long, ActivityDate: "2026-12-01", Type: "Meeting" });
+    expect(r?.summary).toBe(`Visit\n\n${long.trim()}`);
+    expect(r!.summary.length).toBeGreaterThan(16000);
+  });
+});

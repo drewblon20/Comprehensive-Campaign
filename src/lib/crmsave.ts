@@ -26,6 +26,7 @@ export async function saveConstituents(campaignId: string, crm: string, rows: (I
     const data = {
       name: r.name, crm, location: r.location, age: r.age, importedAt: new Date(),
       ...(r.recordId ? { crmRecordId: r.recordId } : {}),
+      ...(r.crmOwnerId !== undefined ? { crmOwnerId: r.crmOwnerId } : {}),
       ...(opts.keepGiving ? {} : { capacity: r.capacity, ...giving, ...flags }),
       ...(r.interests ? { interests: r.interests } : {}),
     };
@@ -67,7 +68,7 @@ export async function saveGifts(campaignId: string, crm: string, rows: ImportedG
 export async function saveActions(campaignId: string, orgId: string, crm: string, rows: ImportedAction[]) {
   const find = giftMatcher(await people(campaignId));
   const members = await db.membership.findMany({ where: { orgId }, select: { userId: true, user: { select: { name: true } } } });
-  const author = (n: string) => members.find((m) => n && m.user.name.toLowerCase() === n.toLowerCase())?.userId ?? null;
+  const author = await officerResolver(orgId, members);
   let made = 0, unmatched = 0;
   const ids: string[] = [];
   const latest = new Map<string, Date>();
@@ -112,7 +113,7 @@ export async function saveAsks(campaignId: string, orgId: string, crm: string, r
   const byRecord = new Map((await db.prospect.findMany({ where: { campaignId, crmRecordId: { in: [...new Set(rows.map((r) => r.constituentId))] } }, select: { id: true, crmRecordId: true } })).map((p) => [p.crmRecordId!, p.id]));
   const have = new Map((await db.ask.findMany({ where: { campaignId, externalId: { in: rows.map((r) => r.externalId) } }, select: { id: true, prospectId: true, externalId: true, status: true, presentedOn: true, decidedOn: true, sentAt: true, sendPending: true, crmStage: true } })).map((a) => [`${a.prospectId}:${a.externalId}`, a]));
   const members = await db.membership.findMany({ where: { orgId }, select: { userId: true, user: { select: { name: true } } } });
-  const author = (n: string) => members.find((m) => n && m.user.name.toLowerCase() === n.toLowerCase())?.userId ?? null;
+  const author = await officerResolver(orgId, members);
   const today = new Date(new Date().toISOString().slice(0, 10));
   let made = 0, updated = 0;
   for (const r of rows) {
@@ -140,4 +141,30 @@ export async function saveAsks(campaignId: string, orgId: string, crm: string, r
     }
   }
   return { made, updated };
+}
+
+/**
+ * Who a CRM officer's name is here: the person a manager matched to that CRM user first, then anyone here with exactly
+ * that name.
+ */
+export async function officerResolver(orgId: string, members?: { userId: string; user: { name: string } }[]) {
+  const people = members ?? await db.membership.findMany({ where: { orgId }, select: { userId: true, user: { select: { name: true } } } });
+  const linked = new Map((await db.crmUserLink.findMany({ where: { orgId, userId: { not: null } }, select: { crmName: true, userId: true } })).filter((l) => l.crmName).map((l) => [l.crmName.toLowerCase(), l.userId!]));
+  return (n: string) => (n ? linked.get(n.toLowerCase()) ?? people.find((m) => m.user.name.toLowerCase() === n.toLowerCase())?.userId ?? null : null);
+}
+
+/**
+ * Puts what came from the CRM with the people managers matched: reports and asks by that officer, and (when switched on)
+ * donors they own in the CRM who have no owner here yet. Owners set here are never changed.
+ */
+export async function applyOfficerLinks(orgId: string, campaignId: string, assignOwners: boolean) {
+  const links = await db.crmUserLink.findMany({ where: { orgId, userId: { not: null } }, select: { crmUserId: true, crmName: true, userId: true } });
+  let donors = 0, reports = 0, asks = 0;
+  for (const l of links) {
+    if (assignOwners) donors += (await db.prospect.updateMany({ where: { campaignId, crmOwnerId: l.crmUserId, ownerId: null }, data: { ownerId: l.userId } })).count;
+    if (!l.crmName) continue;
+    reports += (await db.contactReport.updateMany({ where: { prospect: { campaignId }, authorId: null, authorName: { equals: l.crmName, mode: "insensitive" } }, data: { authorId: l.userId } })).count;
+    asks += (await db.ask.updateMany({ where: { campaignId, solicitorId: null, solicitorName: { equals: l.crmName, mode: "insensitive" } }, data: { solicitorId: l.userId } })).count;
+  }
+  return { donors, reports, asks };
 }

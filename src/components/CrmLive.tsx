@@ -88,6 +88,7 @@ export async function CrmLive({ orgId, notice }: { orgId: string; notice?: strin
             <>
               <h3>2. Sync</h3>
               <p className="small muted">Keeping <b>{conn.listName || "your list"}</b> in step. It syncs every morning on its own; sync now to see changes straight away.</p>
+              {sf && <p className="small"><a href="/pipeline/import/officers">Match Salesforce users to people here</a>: so reports, asks and donors land with the right officer.</p>}
               <CrmSync resume={resuming} quick={sf && conn.syncedFrom && conn.fullSyncAt && conn.syncedListId === conn.listId && Date.now() - conn.fullSyncAt.getTime() < FULL_EVERY_DAYS * 86_400_000 ? `Syncs read only what changed since the last one. A full check runs weekly; the last was ${when(conn.fullSyncAt)}.` : undefined} />
               <h3>3. Send {sf ? "contact reports and asks" : "contact reports"} to {name}</h3>
               <ActionForm action={setCrmWriteBack} submitLabel="Save">

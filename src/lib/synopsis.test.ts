@@ -39,7 +39,13 @@ describe("relationship synopsis", () => {
     expect(s).toContain("1 contact came from the CRM without an officer named.");
     expect(s).toContain("Has given $1,450 in all across 10 years, largest gift $95, most recently in January 2026.");
     expect(s).toContain("Conversations keep coming back to scholarships");
-    expect(s).toContain("Most recent: Jan 20, 2026: Sent the scholarship impact report.");
+    expect(s).toContain("Latest conversations: Jan 20, 2026 (email): Sent the scholarship impact report; Sep 10, 2019, Sam Lee (visit): Campus tour.");
+    expect(s).toContain("First recorded contact: Mar 15, 2002 with Dana Ortiz, visit: Coffee downtown.");
+    expect(s).toContain("The longest quiet stretch was 9 years, May 2010 to September 2019.");
+    expect(s).toContain("Last face-to-face visit: Sep 10, 2019.");
+    expect(s).toContain("What comes up: scholarships (3 reports)");
+    expect(s).toContain('From the reports: "Interested in engineering scholarships." (September 2019).');
+    expect(s.split("\n\n").length).toBe(5);
     expect(s).toContain("No contact in 11 months.");
     expect(s).toContain("Open next step: Invite to the spring reception.");
   });

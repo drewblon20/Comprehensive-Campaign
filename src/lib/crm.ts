@@ -65,8 +65,13 @@ const ALIASES: Record<string, string[]> = {
   interests: ["interests", "interest", "affiliations", "attributes", "constituentattributes", "hobbies"],
 };
 
+/** Contact reports from a CRM are kept word for word, up to the longest a Salesforce or Raiser's Edge description can be. */
+export const REPORT_MAX = 32_000;
+
 export type ImportedProspect = {
   externalId: string | null;
+  /** The record owner's user ID in a live-connected CRM */
+  crmOwnerId?: string | null;
   name: string;
   location: string;
   age: number | null;
@@ -318,7 +323,7 @@ export function mapActions(table: string[][]) {
   for (const r of body) {
     const d = date(get(r, "date")); const summary = (get(r, "summary") ?? "").trim();
     if (!d || !summary || (!get(r, "constituentId") && !get(r, "name"))) { skipped++; continue; }
-    rows.push({ externalId: get(r, "externalId") || null, constituentId: get(r, "constituentId") || null, name: get(r, "name") ?? "", date: d, kind: ACTION_KIND(`${get(r, "category") ?? ""} ${get(r, "type") ?? ""}`), summary: summary.slice(0, 4000), nextStep: (get(r, "next") ?? "").slice(0, 300), solicitor: get(r, "solicitor") ?? "" });
+    rows.push({ externalId: get(r, "externalId") || null, constituentId: get(r, "constituentId") || null, name: get(r, "name") ?? "", date: d, kind: ACTION_KIND(`${get(r, "category") ?? ""} ${get(r, "type") ?? ""}`), summary: summary.slice(0, REPORT_MAX), nextStep: (get(r, "next") ?? "").slice(0, 300), solicitor: get(r, "solicitor") ?? "" });
   }
   return { rows, matched: [...idx.keys()], ignored: unread(head, idx), skipped, total: body.length };
 }

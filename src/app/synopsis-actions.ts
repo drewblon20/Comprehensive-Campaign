@@ -17,7 +17,7 @@ export async function refreshSynopsis(id: string): Promise<boolean> {
   if (key === p.synopsisKey) return false;
   const rec = await donorRecord(id, s.org.id);
   if (!rec) return false;
-  const out = await askClaude({ tier: "fast", effort: "low", maxTokens: 500, system: SYNOPSIS_SYSTEM, messages: [{ role: "user", content: historyText(rec.facts, rec.reports) }] });
+  const out = await askClaude({ tier: "fast", effort: "low", maxTokens: 1000, system: SYNOPSIS_SYSTEM, messages: [{ role: "user", content: historyText(rec.facts, rec.reports) }] });
   const text = (out ?? "").trim();
   if (!text) return false;
   // Saved against the key it was written from, so two people opening the page at once can't loop.

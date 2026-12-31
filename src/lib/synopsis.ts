@@ -91,15 +91,61 @@ export function plainSynopsis(f: SynopsisFacts, reports: HistoryReport[], today:
   } else out.push("No gifts recorded.");
   const topics = topicsOf(real);
   if (topics.length) out.push(`Conversations keep coming back to ${list(topics)}.`);
+  const paras = [out.join(" ")];
+  if (real.length) {
+    // How the relationship has gone over time.
+    const per = new Map<number, number>();
+    for (const r of real) per.set(r.date.getUTCFullYear(), (per.get(r.date.getUTCFullYear()) ?? 0) + 1);
+    const y = today.getUTCFullYear();
+    const time: string[] = [];
+    const firstR = real[0];
+    time.push(`First recorded contact: ${pretty(firstR.date)}${firstR.author ? ` with ${firstR.author}` : ""}, ${KIND_WORD[firstR.kind]?.[0] ?? "contact"}: ${headline(firstR.summary, 120).head.replace(/[.…]?$/, ".")}`);
+    if (real.length >= 4) {
+      const [busy, n] = [...per].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
+      const years = y - firstR.date.getUTCFullYear() + 1;
+      time.push(`Busiest year was ${busy} with ${plural(n, "contact")}; about ${(real.length / Math.max(1, years)).toFixed(1)} a year overall.`);
+      let gap = 0, from: Date | null = null, to: Date | null = null;
+      for (let i = 1; i < real.length; i++) { const g = real[i].date.getTime() - real[i - 1].date.getTime(); if (g > gap) { gap = g; from = real[i - 1].date; to = real[i].date; } }
+      const months = Math.floor(gap / MONTH);
+      if (months >= 6 && from && to) time.push(`The longest quiet stretch was ${months >= 24 ? `${Math.floor(months / 12)} years` : `${months} months`}, ${monthYear(from)} to ${monthYear(to)}.`);
+    }
+    time.push(`${per.get(y) ?? 0} ${(per.get(y) ?? 0) === 1 ? "contact" : "contacts"} so far in ${y}, ${per.get(y - 1) ?? 0} in ${y - 1}.`);
+    const visits = real.filter((r) => r.kind === "VISIT");
+    if (visits.length) time.push(`Last face-to-face visit: ${pretty(visits[visits.length - 1].date)}.`);
+    paras.push(time.join(" "));
+    // What they care about, with how often it comes up, and their own words from the reports.
+    const all = topicsOf(real, 5);
+    const cares: string[] = [];
+    if (all.length) {
+      const counts = all.map((t) => { const re = TOPICS.find(([l]) => l === t)![1]; return `${t} (${plural(real.filter((r) => re.test(`${r.summary} ${r.nextStep}`)).length, "report")})`; });
+      cares.push(`What comes up: ${list(counts)}.`);
+    }
+    const said: string[] = [];
+    for (const r of [...real].reverse()) {
+      for (const sent of r.summary.split(/(?<=[.!?])\s+|\n+/)) {
+        const t = sent.trim();
+        if (t.length > 20 && t.length < 220 && /\b(interested in|asked about|asked how|asked whether|wants|would like|cares|passionate|excited|concern|worried|hopes?|mentioned|prefers|plans? to|considering)\b/i.test(t) && !said.some((x) => x.startsWith(`"${t}"`))) said.push(`"${t.replace(/^[-•*]\s*/, "")}" (${monthYear(r.date)})`);
+        if (said.length >= 3) break;
+      }
+      if (said.length >= 3) break;
+    }
+    if (said.length) cares.push(`From the reports: ${said.join("; ")}.`);
+    if (cares.length) paras.push(cares.join(" "));
+    // The latest conversations, newest first.
+    const recent = [...real].reverse().slice(0, 3);
+    if (recent.length > 1) paras.push(`Latest conversations: ${recent.map((r) => `${pretty(r.date)}${r.author ? `, ${r.author}` : ""} (${KIND_WORD[r.kind]?.[0] ?? "contact"}): ${headline(r.summary, 120).head.replace(/[.…]$/, "")}`).join("; ")}.`);
+  }
+  const close: string[] = [];
   const last = real[real.length - 1];
   if (last) {
-    out.push(`Most recent: ${pretty(last.date)}${last.author ? `, ${last.author}` : ""}: ${headline(last.summary, 140).head.replace(/[.…]?$/, ".")}`);
+    if (real.length === 1) close.push(`Most recent: ${pretty(last.date)}${last.author ? `, ${last.author}` : ""}: ${headline(last.summary, 140).head.replace(/[.…]?$/, ".")}`);
     const gap = Math.floor((today.getTime() - last.date.getTime()) / MONTH);
-    if (gap >= 6) out.push(`No contact in ${gap} months.`);
+    if (gap >= 6) close.push(`No contact in ${gap} months.`);
   }
   const open = f.followUpNote || [...real].reverse().find((r) => r.nextStep)?.nextStep || "";
-  if (open) out.push(`Open next step: ${open.replace(/[.]?$/, ".")}`);
-  return out.join(" ");
+  if (open) close.push(`Open next step: ${open.replace(/[.]?$/, ".")}`);
+  if (close.length) paras.push(close.join(" "));
+  return paras.join("\n\n");
 }
 
 /** Changes whenever the record a synopsis was written from changes, so a stale one is rewritten. */
@@ -110,4 +156,4 @@ export function synopsisKey(reports: { date: Date; summary: string }[], lifetime
 }
 
 export const SYNOPSIS_SYSTEM = `You write the "relationship so far" paragraph at the top of a donor's record, for a gift officer about to contact them. Use ONLY the record you are given: never invent facts, amounts, names or dates.
-Write 3 to 5 plain sentences, no headings or lists, covering the WHOLE history: how the relationship began and developed over the years, naming each officer and roughly when; what the donor cares about and keeps returning to; their giving pattern; how warm things are now; and the open thread or next step. Prefer specifics from the reports to generalities. Leave out health, religion, politics and family disputes unless the record says they bear on the gift.`;
+Write 3 or 4 short paragraphs separated by blank lines, no headings or lists, covering the WHOLE history in depth: how the relationship began and developed over the years, naming each officer and roughly when, and any long quiet stretches; what the donor cares about and keeps returning to, quoting their own words from the reports where they help; their giving pattern; what happened in the latest conversations and how warm things are now; and the open thread or next step. Prefer specifics from the reports (dates, programs, people, amounts) to generalities. Leave out health, religion, politics and family disputes unless the record says they bear on the gift.`;

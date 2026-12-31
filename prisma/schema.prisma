@@ -165,6 +165,7 @@ model Organization {
   /// Single sign-on: the WorkOS organization for this account, once the university's login is connected
   ssoOrgId           String?             @unique
   crmConnection      CrmConnection?
+  crmUserLinks       CrmUserLink[]
 }
 
 model User {
@@ -248,6 +249,7 @@ model User {
   registrations   EventRegistration[]
   eventNotes      EventNote[]
   noteVotes       EventNoteVote[]
+  crmUserLinks      CrmUserLink[]
 }
 
 model Membership {
@@ -740,6 +742,8 @@ model Prospect {
   importedAt       DateTime?
   /// The record's system ID in a live-connected CRM (the CRM ID shown to staff stays in externalId)
   crmRecordId      String?
+  /// The record owner's user ID in that CRM (e.g. the Salesforce user who owns the contact)
+  crmOwnerId       String?
   location         String            @default("")
   age              Int?
   /// Estimated giving capacity from a wealth screening
@@ -1424,6 +1428,8 @@ model CrmConnection {
   writeBack       Boolean      @default(false)
   /// Add asks recorded in CC to the CRM as opportunities, and send later changes (Salesforce)
   asksWriteBack   Boolean      @default(false)
+  /// Give donors with no owner here the CC person matched to their owner in the CRM
+  assignOwners    Boolean      @default(false)
   lastSyncAt      DateTime?
   lastResult      String       @default("")
   /// Where an unfinished sync picks up (JSON); empty when idle
@@ -1442,4 +1448,20 @@ model CrmConnection {
   connectedById   String?
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
+}
+
+/// Which CC person a CRM user is (an officer in Salesforce), so their reports, asks and donors land with them here
+model CrmUserLink {
+  id        String       @id @default(cuid())
+  orgId     String
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  provider  String
+  crmUserId String
+  crmName   String       @default("")
+  /// Empty when the CRM user isn't anyone here (for example a gift processor)
+  userId    String?
+  user      User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  updatedAt DateTime     @updatedAt
+
+  @@unique([orgId, provider, crmUserId])
 }

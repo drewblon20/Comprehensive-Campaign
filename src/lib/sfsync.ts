@@ -14,7 +14,7 @@ import { createHash } from "node:crypto";
 import { db } from "@/lib/db";
 import { newToken } from "@/lib/auth";
 import { open, seal } from "@/lib/secretbox";
-import { saveActions, saveAsks, saveConstituents, saveGifts, saveRelationships } from "@/lib/crmsave";
+import { saveActions, saveAsks, saveConstituents, saveGifts, saveRelationships, applyOfficerLinks } from "@/lib/crmsave";
 import { givingFrom } from "@/lib/skyapi";
 import { askFromOpportunity, fromContact, soqlTime, stagesFor, syncPlan, toOpportunity, type SfStage, fromOpportunity, fromSfRelationship, fromTask, isSfId, SALESFORCE, SF_API, SF_PUSHABLE, soqlIds, toTask, type SfContact, type SfOpportunity, type SfRelationship, type SfTask } from "@/lib/sfapi";
 
@@ -125,6 +125,16 @@ class Sf {
 }
 
 /** The portfolios to choose from: contacts owned by a user, or a campaign's members. */
+/** Salesforce users who could be officers: active people, plus anyone who owns a donor here even if they've since left. */
+export async function sfUsers(orgId: string): Promise<{ id: string; name: string; email: string; title: string; active: boolean }[]> {
+  const conn = await db.crmConnection.findUnique({ where: { orgId } });
+  if (!conn || conn.provider !== SF_PROVIDER) return [];
+  const owners = (await db.prospect.findMany({ where: { campaign: { orgId }, crmOwnerId: { not: null } }, distinct: ["crmOwnerId"], select: { crmOwnerId: true } })).map((p) => p.crmOwnerId!).filter(isSfId).slice(0, 300);
+  const sf = new Sf(conn);
+  const rows = await sf.query<{ Id: string; Name?: string; Email?: string; Title?: string; IsActive?: boolean }>(`SELECT Id, Name, Email, Title, IsActive FROM User WHERE (IsActive = true AND UserType = 'Standard')${owners.length ? ` OR Id IN (${soqlIds(owners)})` : ""} ORDER BY Name LIMIT 500`);
+  return rows.filter((u) => isSfId(u.Id) && u.Name).map((u) => ({ id: u.Id, name: u.Name!.slice(0, 120), email: (u.Email ?? "").slice(0, 200), title: (u.Title ?? "").slice(0, 120), active: u.IsActive !== false }));
+}
+
 export async function sfPortfolios(orgId: string): Promise<{ id: string; name: string; count: number | null }[]> {
   const conn = await db.crmConnection.findUnique({ where: { orgId } });
   if (!conn || conn.provider !== SF_PROVIDER) return [];
@@ -196,7 +206,7 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000, opts: { full?:
     while (Date.now() < stop && st.phase !== "done") {
       if (st.phase === "constituents") {
         const f = await sf.fields("Contact");
-        const cols = ["Id", "Name", "FirstName", "LastName", "MailingCity", "MailingState", "Birthdate", ...(f.has("npsp__Deceased__c") ? ["npsp__Deceased__c"] : [])].filter((c) => !f.size || f.has(c));
+        const cols = ["Id", "Name", "FirstName", "LastName", "MailingCity", "MailingState", "Birthdate", "OwnerId", ...(f.has("npsp__Deceased__c") ? ["npsp__Deceased__c"] : [])].filter((c) => !f.size || f.has(c));
         const where = kind === "owner" ? `OwnerId = '${pid}'` : `Id IN (SELECT ContactId FROM CampaignMember WHERE CampaignId = '${pid}')`;
         const q = (w: string) => sf.query<SfContact>(`SELECT ${cols.join(", ")} FROM Contact WHERE ${w} ORDER BY Id LIMIT 5000`);
         // Quick: contacts edited since the last sync (a new owner counts as an edit), plus people newly added to the campaign.
@@ -378,6 +388,7 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000, opts: { full?:
     return { done: true, message: msg, step: LABEL[st.phase], calls: sf.calls };
   }
   const done = st.phase === "done";
+  if (done) await applyOfficerLinks(orgId, cid, conn.assignOwners);
   const c = st.counts;
   const n = (k: number, one: string) => `${k.toLocaleString("en-US")} ${one}${k === 1 ? "" : "s"}`;
   const asksOut = conn.asksWriteBack ? `; ${n(c.asksSent ?? 0, "ask")} sent to Salesforce${c.asksFailed ? ` (${n(c.asksFailed, "ask")} refused: see the donor's page)` : ""}` : "";

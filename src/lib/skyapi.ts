@@ -3,6 +3,7 @@
 // Field names follow Blackbaud's published SKY API docs and its open-source connectors
 // (github.com/blackbaud/sky-api-docs, github.com/blackbaud/powerbi-connector).
 import type { ImportedAction, ImportedGift, ImportedProspect, ImportedRelation } from "@/lib/crm";
+import { REPORT_MAX } from "./crm";
 
 export const RE_NXT = "Raiser's Edge NXT";
 
@@ -86,7 +87,7 @@ export function fromAction(a: SkyAction, crmId: string): ImportedAction | null {
   const date = day(a.date);
   const summary = [a.summary, a.description].map((x) => (x ?? "").trim()).filter(Boolean).filter((x, i, all) => all.indexOf(x) === i).join("\n\n");
   if (!date || !summary) return null;
-  return { externalId: a.id, constituentId: crmId, name: "", date, kind: KIND(`${a.category ?? ""} ${a.type ?? ""}`), summary: summary.slice(0, 4000), nextStep: "", solicitor: "" };
+  return { externalId: a.id, constituentId: crmId, name: "", date, kind: KIND(`${a.category ?? ""} ${a.type ?? ""}`), summary: summary.slice(0, REPORT_MAX), nextStep: "", solicitor: "" };
 }
 
 /** A relationship between two donors we both hold. */
