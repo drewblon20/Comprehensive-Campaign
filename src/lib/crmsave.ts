@@ -27,7 +27,7 @@ export async function saveConstituents(campaignId: string, crm: string, rows: (I
       name: r.name, crm, location: r.location, age: r.age, importedAt: new Date(),
       ...(r.recordId ? { crmRecordId: r.recordId } : {}),
       ...(r.crmOwnerId !== undefined ? { crmOwnerId: r.crmOwnerId } : {}),
-      ...(opts.keepGiving ? {} : { capacity: r.capacity, ...giving, ...flags }),
+      ...(opts.keepGiving ? (r.capacity != null ? { capacity: r.capacity } : {}) : { capacity: r.capacity, ...giving, ...flags }),
       ...(r.interests ? { interests: r.interests } : {}),
     };
     const id = r.externalId ? existing.get(r.externalId) : undefined;

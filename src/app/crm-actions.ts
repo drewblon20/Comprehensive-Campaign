@@ -6,7 +6,7 @@ import { requireFeature } from "@/lib/auth";
 import { canManageTeam } from "@/lib/permissions";
 import { audit } from "@/lib/audit";
 import { CRM_NAME, portfolios, syncStep } from "@/lib/crmlive";
-import { SF_PROVIDER, sfUsers } from "@/lib/sfsync";
+import { SF_PROVIDER, sfSetupInfo, sfUsers } from "@/lib/sfsync";
 import { applyOfficerLinks } from "@/lib/crmsave";
 import type { FormState } from "./actions";
 
@@ -36,7 +36,10 @@ export async function setCrmWriteBack(_: FormState, fd: FormData): Promise<FormS
   if (!conn) return { error: "Connect your CRM first." };
   const on = fd.get("writeBack") === "on";
   const asks = conn.provider === SF_PROVIDER && fd.get("asksWriteBack") === "on";
-  await db.crmConnection.update({ where: { orgId: s.org.id }, data: { writeBack: on, asksWriteBack: asks } });
+  const conn2 = await db.crmConnection.findUnique({ where: { orgId: s.org.id }, select: { writeBack: true } });
+  // Turning sending on starts from now, unless the manager asks for earlier reports too.
+  const since = on && !conn2?.writeBack ? { writeBackSince: fd.get("older") === "on" ? null : new Date() } : {};
+  await db.crmConnection.update({ where: { orgId: s.org.id }, data: { writeBack: on, asksWriteBack: asks, ...since } });
   await audit(s, "crm.settings", "Send to CRM", `reports ${on ? "on" : "off"}, asks ${asks ? "on" : "off"}`);
   done();
   const name = CRM_NAME[conn.provider] ?? "your CRM";
@@ -103,4 +106,19 @@ export async function saveOfficerLinks(_: FormState, fd: FormData): Promise<Form
   revalidatePath("/pipeline");
   const n = (k: number, one: string) => `${k.toLocaleString("en-US")} ${one}${k === 1 ? "" : "s"}`;
   return { ok: `Saved: ${n(matched, "Salesforce user")} matched to people here. ${n(r.reports, "contact report")} and ${n(r.asks, "ask")} newly credited${assign ? `, ${n(r.donors, "donor")} given an owner` : ""}. New syncs follow these matches.` };
+}
+
+/** Saves which of the school's own Salesforce fields CC reads, and which campaign types count as events. */
+export async function saveFieldMap(_: FormState, fd: FormData): Promise<FormState> {
+  const s = await manager();
+  const info = await sfSetupInfo(s.org.id).catch(() => null);
+  if (!info) return { error: "Salesforce didn't answer. Try again in a minute." };
+  const one = (k: "officer" | "capacity" | "interests") => { const v = String(fd.get(k) ?? ""); return info[k].some((f) => f.name === v) ? v : undefined; };
+  const eventTypes = fd.getAll("eventTypes").map(String).filter((t) => info.campaignTypes.includes(t));
+  const map = { officer: one("officer"), capacity: one("capacity"), interests: one("interests"), eventTypes };
+  await db.crmConnection.update({ where: { orgId: s.org.id }, data: { fieldMap: JSON.stringify(map), fullSyncAt: null } });
+  await audit(s, "crm.settings", "Salesforce fields", JSON.stringify(map).slice(0, 300));
+  done();
+  revalidatePath("/pipeline/import/salesforce");
+  return { ok: "Saved. The next sync reads every donor again with these fields (it may take a little longer than usual)." };
 }

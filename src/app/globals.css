@@ -1569,3 +1569,5 @@ td.sel input { width: 18px; height: 18px; }
 .fs-assume input { width: 72px; }
 .fs-actions { padding-left: 20px; display: grid; gap: 12px; }
 .fs-actions p { margin: 2px 0; }
+
+.send-err { color: #b42318; }

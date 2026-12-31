@@ -1,3 +1,4 @@
+import { SF_PUSHABLE } from "@/lib/sfapi";
 import { crmLabel } from "@/lib/crm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,7 +20,7 @@ import { ActionForm } from "@/components/ActionForm";
 import { EvaluationView } from "@/components/Evaluation";
 import { evaluate, toEvaluable } from "@/lib/evaluate";
 import { Field } from "@/components/Field";
-import { deleteReport, saveReport, suggestWays } from "@/app/report-actions";
+import { deleteReport, retryReportSend, saveReport, suggestWays } from "@/app/report-actions";
 import { clearFollowUp, setFollowUp, snoozeFollowUp } from "@/app/followup-actions";
 import { dueLabel, suggestFollowUp, todoFor } from "@/lib/followup";
 import { nextMove } from "@/lib/moves";
@@ -70,13 +71,24 @@ export default async function ProspectPage({ params, searchParams }: { params: P
     db.user.findMany({ where: { id: { in: p.stageEvents.map((e) => e.userId).filter((x): x is string => !!x) } }, select: { id: true, name: true } }),
   ]);
   const who = new Map(members.map((m) => [m.id, m.name]));
-  const sendAsks = staff && p.crm === SALESFORCE ? !!(await db.crmConnection.findUnique({ where: { orgId: s.org.id }, select: { asksWriteBack: true } }))?.asksWriteBack : false;
+  const sfConn = staff && p.crm === SALESFORCE ? await db.crmConnection.findUnique({ where: { orgId: s.org.id }, select: { asksWriteBack: true, writeBack: true, writeBackSince: true } }) : null;
+  const sendAsks = !!sfConn?.asksWriteBack;
+  /** Where a report written here stands with Salesforce, for a donor who syncs. */
+  const sendState = (r: (typeof p.reports)[number]): { text: string; warn?: boolean; retry?: boolean } | null => {
+    if (r.externalId || !p.crmRecordId || p.crm !== SALESFORCE || !SF_PUSHABLE.includes(r.kind)) return null;
+    if (r.pushedAt) return { text: `Sent to Salesforce ${formatDate(r.pushedAt)}` };
+    if (r.pushError) return { text: `Salesforce refused it: ${r.pushError}`, warn: true, retry: true };
+    if (!sfConn?.writeBack) return null;
+    if (r.exportedAt) return { text: "Downloaded for the CRM team, so not sent" };
+    if (sfConn.writeBackSince && r.createdAt < sfConn.writeBackSince) return { text: "Written before sending was turned on, so not sent" };
+    return { text: "Goes to Salesforce at the next sync" };
+  };
   const priorities = staff ? await db.priority.findMany({ where: { campaignId: p.campaignId }, orderBy: { sort: "asc" }, select: { id: true, name: true } }) : [];
   const synFresh = Boolean(p.synopsis && p.synopsisAt && p.synopsisKey === synopsisKey(p.reports, Number(p.lifetimeGiving)));
 
   // One newest-first list of everything that happened with this person.
   const evs: Ev[] = [
-    ...p.reports.map((r) => ({ at: r.date, kind: "report", title: `${KIND_LABEL[r.kind] ?? "Note"}${r.nextStep ? "" : ""}`, detail: r.summary + (r.nextStep ? `\nNext step: ${r.nextStep}` : ""), head: (() => { const h = headline(r.summary); return h.more || r.nextStep ? h.head : undefined; })(), who: r.author?.name || r.authorName || "Imported from CRM", id: r.id, mine: r.authorId === s.user.id })),
+    ...p.reports.map((r) => ({ at: r.date, kind: "report", title: `${KIND_LABEL[r.kind] ?? "Note"}${r.nextStep ? "" : ""}`, detail: r.summary + (r.nextStep ? `\nNext step: ${r.nextStep}` : ""), head: (() => { const h = headline(r.summary); return h.more || r.nextStep ? h.head : undefined; })(), who: r.author?.name || r.authorName || "Imported from CRM", id: r.id, mine: r.authorId === s.user.id, send: sendState(r) })),
     ...p.mentionsIn.map((m) => ({ at: m.report.date, kind: "mention", title: `Named in a report on ${m.source.name}`, detail: `“${m.snippet}”`, who: `${m.report.author?.name || m.report.authorName || "Imported report"} · linked automatically`, href: `/pipeline/${m.source.id}` })),
     ...gifts.slice(0, 30).map((g) => ({ at: g.date, kind: "gift", title: `${g.kind === "PLEDGE" ? "Pledge" : "Gift"} ${moneyFull(Number(g.amount))}`, detail: g.notes || undefined, who: g.source })),
     ...sims.map((x) => ({ at: x.createdAt, kind: "practice", title: `Practice meeting${x.score != null ? `, scored ${x.score}` : ""}`, detail: (x.feedback as { summary?: string } | null)?.summary, who: `${x.user.name} · donor simulator`, href: `/simulator/${x.id}` })),
@@ -196,7 +208,7 @@ export default async function ProspectPage({ params, searchParams }: { params: P
             </div>
             <details className="addreport" id="log" open={!p.reports.length || sp.log === "1"}>
               <summary className="btn sm">+ Add a contact report</summary>
-              <ActionForm action={saveReport} submitLabel="Save report" className="form">
+              <ActionForm action={saveReport} submitLabel="Save report" className="form" resetOnOk>
                 <input type="hidden" name="prospectId" value={p.id} />
                 <Field name="date" label="Date" type="date" defaultValue={todayUTC().toISOString().slice(0, 10)} />
                 <Field name="kind" label="What happened" type="select" options={[["VISIT", "Visit or meeting"], ["CALL", "Call"], ["EMAIL", "Email or letter"], ["EVENT", "Event"], ["NOTE", "Note"]]} />
@@ -219,6 +231,10 @@ export default async function ProspectPage({ params, searchParams }: { params: P
                       {(e.who || e.mine) && (
                         <div className="small muted">{e.who}{e.id && e.mine && <form action={deleteReport} className="inline"><input type="hidden" name="id" value={e.id} /> · <button className="linkbtn small">Delete</button></form>}</div>
                       )}
+                      {(() => {
+                        const send = (e as { send?: { text: string; warn?: boolean; retry?: boolean } | null }).send;
+                        return send ? <div className={`small ${send.warn ? "send-err" : "muted"}`}>{send.text}{send.retry && <form action={retryReportSend} className="inline"><input type="hidden" name="id" value={e.id} /> · <button className="linkbtn small">Try again at the next sync</button></form>}</div> : null;
+                      })()}
                     </div>
                   </li>
                 ))}

@@ -70,11 +70,15 @@ export async function saveReport(_: FormState, fd: FormData): Promise<FormState>
 
 export async function deleteReport(fd: FormData) {
   const id = String(fd.get("id") ?? "");
-  const rep = await db.contactReport.findUnique({ where: { id }, select: { prospectId: true, authorId: true } });
+  const rep = await db.contactReport.findUnique({ where: { id }, select: { prospectId: true, authorId: true, crmPushedId: true } });
   if (!rep) return;
   const { s, p } = await prospectFor(rep.prospectId);
   if (rep.authorId !== s.user.id && !seesAllProspects(s)) return;
   await db.contactReport.delete({ where: { id } });
+  // A report already sent to Salesforce comes out of Salesforce too, at the next sync.
+  if (rep.crmPushedId && /^00T[A-Za-z0-9]{12,15}$/.test(rep.crmPushedId)) {
+    await db.crmConnection.updateMany({ where: { orgId: s.org.id }, data: { deleteTasks: { push: rep.crmPushedId } } });
+  }
   revalidatePath(`/pipeline/${p.id}`);
 }
 
@@ -133,4 +137,15 @@ export async function deleteOpportunity(fd: FormData) {
   const s = await requireFeature("PIPELINE");
   await db.opportunity.deleteMany({ where: { id: String(fd.get("id") ?? ""), orgId: s.org.id } });
   revalidatePath("/engage");
+}
+
+/** Clears Salesforce's refusal on a report so the next sync sends it again (after the problem is fixed there). */
+export async function retryReportSend(fd: FormData) {
+  const id = String(fd.get("id") ?? "");
+  const rep = await db.contactReport.findUnique({ where: { id }, select: { prospectId: true, authorId: true } });
+  if (!rep) return;
+  const { s, p } = await prospectFor(rep.prospectId);
+  if (rep.authorId !== s.user.id && !seesAllProspects(s)) return;
+  await db.contactReport.update({ where: { id }, data: { pushError: "" } });
+  revalidatePath(`/pipeline/${p.id}`);
 }

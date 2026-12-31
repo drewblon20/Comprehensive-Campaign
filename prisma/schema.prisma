@@ -1226,6 +1226,10 @@ model ContactReport {
   exportedAt  DateTime?
   /// The action's ID in the CRM once a live connection has sent it there
   crmPushedId String?
+  /// Why the CRM refused this report, if it did; refused reports aren't retried until it's cleared
+  pushError   String    @default("")
+  /// When the live connection sent it
+  pushedAt    DateTime?
   createdAt   DateTime  @default(now())
   prospect    Prospect  @relation(fields: [prospectId], references: [id], onDelete: Cascade)
   author      User?     @relation(fields: [authorId], references: [id], onDelete: SetNull)
@@ -1426,6 +1430,12 @@ model CrmConnection {
   listName        String       @default("")
   /// Send contact reports logged in CC to the CRM automatically
   writeBack       Boolean      @default(false)
+  /// Reports written before this aren't sent (empty: every report is)
+  writeBackSince  DateTime?
+  /// Tasks CC sent and then deleted, still to delete in Salesforce
+  deleteTasks     String[]     @default([])
+  /// Which of the school's own fields hold the officer, capacity and interests, and which campaign types are events (JSON)
+  fieldMap        String       @default("")
   /// Add asks recorded in CC to the CRM as opportunities, and send later changes (Salesforce)
   asksWriteBack   Boolean      @default(false)
   /// Give donors with no owner here the CC person matched to their owner in the CRM
