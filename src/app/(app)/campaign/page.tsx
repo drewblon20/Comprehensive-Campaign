@@ -4,7 +4,7 @@ import { loadCampaign } from "@/lib/data";
 import { byPriority, bySource, giftBands, insights, pct, sum, totals } from "@/lib/campaign";
 import { formatDate, todayUTC } from "@/lib/dates";
 import { money } from "@/lib/format";
-import { canEditCampaignData, canManageTeam } from "@/lib/permissions";
+import { canEditCampaignData, canManageTeam, canSimulateCampaign } from "@/lib/permissions";
 import { MyContribution, TeamContribution } from "@/components/Contribution";
 
 export const metadata = { title: "Campaign progress" };
@@ -57,6 +57,7 @@ export default async function CampaignProgress({ searchParams }: { searchParams:
             <Link href="/campaign" aria-current={view === "" ? "page" : undefined}>Whole campaign</Link>
             <Link href="/campaign?view=mine" aria-current={view === "mine" ? "page" : undefined}>My contribution</Link>
             {manager && <Link href="/campaign?view=team" aria-current={view === "team" ? "page" : undefined}>By officer</Link>}
+            {canSimulateCampaign(s) && <Link href="/campaign/simulator">Flight simulator</Link>}
           </nav>
           {view === "mine" && <MyContribution orgId={s.org.id} userId={s.user.id} c={c} committed={t.committed} today={today} />}
           {view === "team" && <TeamContribution orgId={s.org.id} c={c} today={today} />}

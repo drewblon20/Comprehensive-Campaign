@@ -14,9 +14,9 @@ import { createHash } from "node:crypto";
 import { db } from "@/lib/db";
 import { newToken } from "@/lib/auth";
 import { open, seal } from "@/lib/secretbox";
-import { saveActions, saveConstituents, saveGifts, saveRelationships } from "@/lib/crmsave";
+import { saveActions, saveAsks, saveConstituents, saveGifts, saveRelationships } from "@/lib/crmsave";
 import { givingFrom } from "@/lib/skyapi";
-import { fromContact, fromOpportunity, fromSfRelationship, fromTask, isSfId, SALESFORCE, SF_API, SF_PUSHABLE, soqlIds, toTask, type SfContact, type SfOpportunity, type SfRelationship, type SfTask } from "@/lib/sfapi";
+import { askFromOpportunity, fromContact, fromOpportunity, fromSfRelationship, fromTask, isSfId, SALESFORCE, SF_API, SF_PUSHABLE, soqlIds, toTask, type SfContact, type SfOpportunity, type SfRelationship, type SfTask } from "@/lib/sfapi";
 
 export const SF_PROVIDER = "salesforce";
 export const SF_CALLBACK = "/api/crm/salesforce/callback";
@@ -143,7 +143,7 @@ export async function sfPortfolios(orgId: string): Promise<{ id: string; name: s
 
 const PHASES = ["constituents", "gifts", "giving", "actions", "relationships", "push", "done"] as const;
 type Phase = (typeof PHASES)[number];
-type Counts = { donors: number; gifts: number; reports: number; relationships: number; sent: number; removed?: number };
+type Counts = { donors: number; gifts: number; reports: number; relationships: number; sent: number; removed?: number; asks?: number };
 type State = { phase: Phase; at: number; counts: Counts };
 const fresh = (): State => ({ phase: "constituents", at: 0, counts: { donors: 0, gifts: 0, reports: 0, relationships: 0, sent: 0 } });
 const LABEL: Record<Phase, string> = { constituents: "donors", gifts: "gifts", giving: "giving totals", actions: "contact reports", relationships: "relationships", push: "sending reports", done: "done" };
@@ -182,15 +182,19 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
         const donor = new Map(people.map((p) => [p.crmRecordId!, p.name]));
         const f = await sf.fields("Opportunity");
         const who = f.has("npsp__Primary_Contact__c") ? "npsp__Primary_Contact__c" : "ContactId";
-        const cols = ["Id", "Amount", "CloseDate", "Type", who, ...(f.has("RecordTypeId") ? ["RecordType.Name"] : []), ...(f.has("CampaignId") ? ["Campaign.Name"] : [])];
+        const cols = ["Id", "Name", "Amount", "CloseDate", "Type", "StageName", "IsClosed", "IsWon", who, ...(f.has("OwnerId") || !f.size ? ["Owner.Name"] : []), ...(f.has("RecordTypeId") ? ["RecordType.Name"] : []), ...(f.has("CampaignId") ? ["Campaign.Name"] : [])];
+        // Won gifts, plus open opportunities (asks in progress) and recently closed ones (to close asks we already hold).
+        const which = "(IsWon = true OR IsClosed = false OR LastModifiedDate = LAST_N_DAYS:400)";
         while (st.at < people.length && Date.now() < stop) {
           const ids = soqlIds(people.slice(st.at, st.at + BATCH).map((p) => p.crmRecordId!));
           // NPSP names the donor on the gift; plain Sales Cloud links people through contact roles.
           const opps = await sf.query<SfOpportunity>(who === "npsp__Primary_Contact__c"
-            ? `SELECT ${cols.join(", ")} FROM Opportunity WHERE IsWon = true AND ${who} IN (${ids})`
-            : `SELECT ${cols.join(", ")}, (SELECT ContactId, IsPrimary FROM OpportunityContactRoles) FROM Opportunity WHERE IsWon = true AND Id IN (SELECT OpportunityId FROM OpportunityContactRole WHERE ContactId IN (${ids}))`);
-          const rows = opps.map((o) => fromOpportunity(o, donor)).filter((r): r is NonNullable<typeof r> => !!r);
+            ? `SELECT ${cols.join(", ")} FROM Opportunity WHERE ${which} AND ${who} IN (${ids})`
+            : `SELECT ${cols.join(", ")}, (SELECT ContactId, IsPrimary FROM OpportunityContactRoles) FROM Opportunity WHERE ${which} AND Id IN (SELECT OpportunityId FROM OpportunityContactRole WHERE ContactId IN (${ids}))`);
+          const rows = opps.filter((o) => o.IsWon !== false).map((o) => fromOpportunity(o, donor)).filter((r): r is NonNullable<typeof r> => !!r);
           if (rows.length) st.counts.gifts += (await saveGifts(cid, SALESFORCE, rows)).added;
+          const asks = opps.map((o) => askFromOpportunity(o, donor)).filter((r): r is NonNullable<typeof r> => !!r);
+          if (asks.length) st.counts.asks = (st.counts.asks ?? 0) + (await saveAsks(cid, orgId, SALESFORCE, asks)).made;
           st.at += BATCH;
           await save(st);
         }
@@ -273,7 +277,7 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
   const done = st.phase === "done";
   const c = st.counts;
   const n = (k: number, one: string) => `${k.toLocaleString("en-US")} ${one}${k === 1 ? "" : "s"}`;
-  const message = done && c.donors === 0 ? `Connected and synced, but this portfolio has no contacts in Salesforce yet. Add contacts (or choose a user or campaign that has some), then sync again.` : done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${c.removed ? `; ${n(c.removed, "report")} deleted in Salesforce removed here` : ""}${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}.` : `Working on ${LABEL[st.phase]}…`;
+  const message = done && c.donors === 0 ? `Connected and synced, but this portfolio has no contacts in Salesforce yet. Add contacts (or choose a user or campaign that has some), then sync again.` : done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${c.asks ? `; ${n(c.asks, "new open ask")} from opportunities` : ""}${c.removed ? `; ${n(c.removed, "report")} deleted in Salesforce removed here` : ""}${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}.` : `Working on ${LABEL[st.phase]}…`;
   await save(st, done ? { lastSyncAt: new Date(), lastResult: message, status: "connected" } : {});
   return { done, message, step: LABEL[st.phase], calls: sf.calls };
 }

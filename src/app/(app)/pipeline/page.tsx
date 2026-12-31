@@ -8,12 +8,16 @@ import { canEditCampaignData, canManageTeam, isStaff, seesAllProspects } from "@
 import { emailEnabled } from "@/lib/email";
 import { dueLabel, planFollowUps, STAGE_MEANING, todoFor, type Todo } from "@/lib/followup";
 import { snoozeFollowUp } from "@/app/followup-actions";
+import { db } from "@/lib/db";
+import { inQueue, QUEUES, type Queue } from "@/lib/stewardship";
+import { decisionState } from "@/lib/asks";
 
 export const metadata = { title: "Donor pipeline" };
 
-export default async function Pipeline({ searchParams }: { searchParams: Promise<{ q?: string; stage?: string }> }) {
+export default async function Pipeline({ searchParams }: { searchParams: Promise<{ q?: string; stage?: string; queue?: string; done?: string }> }) {
   const s = await requireFeature("PIPELINE");
-  const { q = "", stage = "" } = await searchParams;
+  const { q = "", stage = "", queue: rawQueue = "", done = "" } = await searchParams;
+  const queue = (QUEUES.some(([k]) => k === rawQueue) ? rawQueue : "") as Queue | "";
   const c = await loadCampaign(s.org.id);
   const staff = seesAllProspects(s);
   const today = todayUTC();
@@ -22,10 +26,17 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
   const own = c.prospects.filter((p) => p.ownerId === s.user.id);
   const plan = planFollowUps(own.length || !staff ? own : mine, today);
   const doNow = [...plan.overdue, ...plan.today];
+  const openAsks = isStaff(s.role) ? await db.ask.findMany({ where: { campaignId: c.id, status: "PRESENTED", decisionBy: { not: null } }, select: { prospectId: true, status: true, decisionBy: true } }) : [];
+  const decisionDue = new Set(openAsks.filter((a) => decisionState(a, today)).map((a) => a.prospectId));
+  const qp = (p: (typeof mine)[number]) => ({ ...p, capacity: p.capacity == null ? null : Number(p.capacity) });
+  const counts = Object.fromEntries(QUEUES.map(([k]) => [k, mine.filter((p) => inQueue(k, qp(p), today, decisionDue.has(p.id))).length])) as Record<Queue, number>;
+  const manager = canManageTeam(s.role);
+  const team = manager ? await db.membership.findMany({ where: { orgId: s.org.id, role: { in: ["OWNER", "ADMIN", "STAFF"] } }, select: { userId: true, user: { select: { name: true } } }, orderBy: { user: { name: "asc" } } }) : [];
   const needle = q.trim().toLowerCase();
   const list = mine
     .filter((p) => !needle || `${p.name} ${p.owner?.name ?? ""} ${p.notes}`.toLowerCase().includes(needle))
     .filter((p) => !stage || p.stage === stage)
+    .filter((p) => !queue || inQueue(queue, qp(p), today, decisionDue.has(p.id)))
     .sort((a, b) => (a.followUpOn?.getTime() ?? Infinity) - (b.followUpOn?.getTime() ?? Infinity) || STAGES.indexOf(b.stage) - STAGES.indexOf(a.stage) || b.ask - a.ask);
   const prio = new Map(c.priorities.map((p) => [p.id, p.name]));
   const showOwner = staff && !own.length;
@@ -48,6 +59,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
           </form>
         </div>
 
+        {done && <p className="msg ok" role="status">{done.slice(0, 160)}. The change is in the activity log.</p>}
         <details className="panel explain" open={c.prospects.length === 0}>
           <summary><b>How the Donors section works</b> <span className="muted small">Getting donors in, the stages, follow-ups and each tab</span></summary>
           <div className="explaingrid">
@@ -135,11 +147,36 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
           })}
         </div>
 
-        <div className="panel scroll">
+        <h2 className="sech">Queues</h2>
+        <nav className="queues" aria-label="Queues">
+          {QUEUES.filter(([k]) => k !== "unassigned" || staff).map(([k, label, why]) => (
+            <Link key={k} href={queue === k ? "/pipeline" : `/pipeline?queue=${k}`} aria-current={queue === k ? "true" : undefined} title={why} className={counts[k] ? undefined : "zero"}>
+              <b>{counts[k]}</b><span>{label}</span>
+            </Link>
+          ))}
+        </nav>
+
+        <form className="panel scroll" action="/pipeline/bulk" method="get">
           {stage && <p className="small">Showing {STAGE_LABEL[stage as keyof typeof STAGE_LABEL] ?? stage} only · <Link href="/pipeline">Show everyone</Link></p>}
+          {queue && <p className="small">Showing <b>{QUEUES.find(([k]) => k === queue)![1]}</b>: {QUEUES.find(([k]) => k === queue)![2]} · <Link href="/pipeline">Show everyone</Link></p>}
+          {manager && list.length > 0 && (
+            <div className="bulkbar">
+              <span className="small muted">Select donors, then:</span>
+              <select name="act" aria-label="Action" defaultValue="reassign">
+                <option value="reassign">Reassign to…</option>
+                <option value="followup">Set a follow-up date</option>
+              </select>
+              <select name="to" aria-label="New officer" defaultValue="">
+                <option value="">(choose an officer, to reassign)</option>
+                {team.map((m) => <option key={m.userId} value={m.userId}>{m.user.name}</option>)}
+              </select>
+              <input type="date" name="on" aria-label="Follow-up date" />
+              <button className="btn ghost sm" type="submit">Preview</button>
+            </div>
+          )}
           {list.length ? (
             <table className="stack">
-              <thead><tr><th>Prospect</th><th>Stage</th><th className="n">Ask</th><th>Owner</th><th>Next step</th><th>Follow-up</th><th /></tr></thead>
+              <thead><tr>{manager && <th><span className="sr-only">Select</span></th>}<th>Prospect</th><th>Stage</th><th className="n">Ask</th><th>Owner</th><th>Next step</th><th>Follow-up</th><th /></tr></thead>
               <tbody>
                 {list.map((p) => {
                   const d = p.lastContact ? daysBetween(p.lastContact, today) : null;
@@ -147,6 +184,7 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
                   const t = todoFor(p, today);
                   return (
                     <tr key={p.id}>
+                      {manager && <td className="acts sel"><input type="checkbox" name="ids" value={p.id} aria-label={`Select ${p.name}`} /></td>}
                       <td data-l="Prospect"><Link href={`/pipeline/${p.id}`}><b>{p.name}</b></Link>{p.priorityId && <><br /><span className="muted small">{prio.get(p.priorityId)}</span></>}</td>
                       <td data-l="Stage"><span className={"tag" + (p.stage === "ASK_READY" ? " hot" : "")}>{STAGE_LABEL[p.stage]}</span></td>
                       <td data-l="Ask" className="n">{moneyFull(p.ask)}</td>
@@ -160,9 +198,9 @@ export default async function Pipeline({ searchParams }: { searchParams: Promise
               </tbody>
             </table>
           ) : (
-            <p className="empty">{needle || stage ? "No prospects match." : staff ? "No prospects yet. Add the people who could make your largest gifts." : "No prospects are assigned to you yet."}</p>
+            <p className="empty">{needle || stage || queue ? "No prospects match." : staff ? "No prospects yet. Add the people who could make your largest gifts." : "No prospects are assigned to you yet."}</p>
           )}
-        </div>
+        </form>
       </div>
     </main>
   );

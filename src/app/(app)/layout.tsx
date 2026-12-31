@@ -30,6 +30,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       label: seesAllProspects(s) ? "Donors" : "My prospects",
       tabs: tabs(
         on("PIPELINE") && { href: "/pipeline", label: seesAllProspects(s) ? "Pipeline" : "My prospects" },
+        on("PIPELINE") && staff && { href: "/pipeline/asks", label: "Asks" },
+        on("PIPELINE") && staff && { href: "/pipeline/stewardship", label: "Stewardship" },
         on("PIPELINE") && { href: "/evaluate", label: "Evaluate donors" },
         on("STRATEGIST") && staff && { href: "/strategy", label: "Research and strategy" },
         on("PIPELINE") && staff && { href: "/campaign", label: "Campaign progress" },

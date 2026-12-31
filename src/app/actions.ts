@@ -8,6 +8,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { Role } from "@prisma/client";
 import { db } from "@/lib/db";
+import { planStewardship } from "@/lib/steward-plan";
 import { linkGifts } from "@/lib/giftlink";
 import { headers } from "next/headers";
 import { AUDIENCE_KEYS, isLight, type Audience } from "@/lib/content";
@@ -221,6 +222,7 @@ export async function saveGift(_: FormState, fd: FormData): Promise<FormState> {
   } else {
     await db.gift.create({ data: { ...data, priorityId: pid, campaignId: c.id } });
     await linkGifts(c.id);
+    await planStewardship(c.id);
   }
   revalidatePath("/", "layout");
   redirect("/gifts");

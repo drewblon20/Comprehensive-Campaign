@@ -14,14 +14,16 @@ import { coachCards, oneSentenceAsk, skillScores, type Fb, type Line } from "@/l
 
 export const metadata = { title: "Prepare for the visit" };
 
-export default async function Rehearse({ params }: { params: Promise<{ id: string }> }) {
+export default async function Rehearse({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ask?: string }> }) {
   const { id } = await params;
+  const { ask: askId = "" } = await searchParams;
   const s = await requireFeature("PIPELINE");
   const p = await db.prospect.findFirst({
     where: { id, campaign: { orgId: s.org.id }, ...(seesAllProspects(s) ? {} : { ownerId: s.user.id }) },
     include: { priority: { select: { name: true } }, owner: { select: { name: true } } },
   });
   if (!p) notFound();
+  const ask = askId ? await db.ask.findFirst({ where: { id: askId, prospectId: p.id }, select: { id: true, amount: true, purpose: true, vehicle: true, objections: true } }) : null;
   const today = todayUTC();
   const move = nextMove({ stage: p.stage, ask: Number(p.ask), lastContact: p.lastContact }, today);
   const purpose = PURPOSES.find(([k]) => k === STAGE_PURPOSE[p.stage])?.[1] ?? "";
@@ -60,16 +62,18 @@ export default async function Rehearse({ params }: { params: Promise<{ id: strin
             <section className="panel" aria-labelledby="r1">
               <h2 id="r1" className="sech">1. Rehearse it</h2>
               <p>The practice donor will have {p.name}&rsquo;s giving history, connections and notes. Choose the conversation you want to practice. It starts on the one their stage calls for: <b>{purpose}</b>.</p>
+              {ask && <p className="msg ok">Rehearsing your ask: <b>{moneyFull(Number(ask.amount))}</b> for <b>{ask.purpose}</b>.{ask.objections ? <> Objections to be ready for: {ask.objections}</> : null}</p>}
               {sim ? (
                 <form action={rehearseProspect} className="stackgap">
                   <input type="hidden" name="id" value={p.id} />
+                  {ask && <input type="hidden" name="askId" value={ask.id} />}
                   <label className="field">
                     <span>Conversation to practice</span>
-                    <select name="purpose" defaultValue={STAGE_PURPOSE[p.stage]}>
+                    <select name="purpose" defaultValue={ask ? (ask.vehicle === "PLANNED" ? "planned" : "ask") : STAGE_PURPOSE[p.stage]}>
                       {PURPOSES.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
                     </select>
                   </label>
-                  {Number(p.ask) > 0 && <p className="small muted">Asks and upgrades use the ask amount on {p.name}&rsquo;s record: {moneyFull(Number(p.ask))}.</p>}
+                  {!ask && Number(p.ask) > 0 && <p className="small muted">Asks and upgrades use the ask amount on {p.name}&rsquo;s record: {moneyFull(Number(p.ask))}.</p>}
                   <div><button className="btn">Start the practice meeting</button></div>
                 </form>
               ) : <p className="muted">The donor simulator isn&rsquo;t turned on for {s.org.name}.</p>}

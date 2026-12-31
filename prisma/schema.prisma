@@ -319,19 +319,131 @@ model Invite {
 }
 
 model Campaign {
-  id            String       @id @default(cuid())
+  id            String             @id @default(cuid())
   name          String
-  goal          Decimal      @db.Decimal(14, 2)
-  startDate     DateTime     @db.Date
-  endDate       DateTime     @db.Date
-  orgId         String       @unique
-  org           Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  goal          Decimal            @db.Decimal(14, 2)
+  startDate     DateTime           @db.Date
+  endDate       DateTime           @db.Date
+  orgId         String             @unique
+  org           Organization       @relation(fields: [orgId], references: [id], onDelete: Cascade)
   priorities    Priority[]
   gifts         Gift[]
   prospects     Prospect[]
   /// Latest AI strategist brief (JSON) and when it was written
   strategyBrief Json?
   strategyAt    DateTime?
+  /// Gifts at or above this amount get a stewardship plan
+  stewardMin    Decimal            @default(1000) @db.Decimal(14, 2)
+  /// The organization's own stewardship plan: [{ title, days }] after the gift date; empty means the default plan
+  stewardPlan   Json               @default("[]")
+  asks          Ask[]
+  stewardTasks  StewardTask[]
+  scenarios     CampaignScenario[]
+}
+
+enum AskStatus {
+  PLANNED
+  PRESENTED
+  ACCEPTED
+  DECLINED
+  DEFERRED
+}
+
+/// One solicitation: what was (or will be) asked of a donor, for what, and what came of it.
+/// Separate from the donor's stage: one donor can have several asks over the years.
+model Ask {
+  id            String     @id @default(cuid())
+  campaignId    String
+  prospectId    String
+  priorityId    String?
+  amount        Decimal    @db.Decimal(14, 2)
+  /// What the gift would fund, e.g. "Engineering scholarship endowment"
+  purpose       String     @default("")
+  /// OUTRIGHT, PLEDGE, PLANNED, STOCK, DAF, OTHER, or blank
+  vehicle       String     @default("")
+  status        AskStatus  @default(PLANNED)
+  presentedOn   DateTime?  @db.Date
+  /// When the donor is expected to decide
+  decisionBy    DateTime?  @db.Date
+  decidedOn     DateTime?  @db.Date
+  /// What the donor committed, when accepted
+  committed     Decimal?   @db.Decimal(14, 2)
+  objections    String     @default("")
+  nextStep      String     @default("")
+  /// Why it was declined or deferred, or anything else about the outcome
+  outcomeNote   String     @default("")
+  solicitorId   String?
+  solicitorName String     @default("")
+  /// The opportunity's ID when the ask comes from a live CRM; the CRM then owns amount, status and dates
+  externalId    String?
+  crm           String     @default("")
+  crmStage      String     @default("")
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  campaign      Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  prospect      Prospect   @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  priority      Priority?  @relation(fields: [priorityId], references: [id], onDelete: SetNull)
+  events        AskEvent[]
+
+  @@unique([prospectId, externalId])
+  @@index([campaignId, status])
+  @@index([solicitorId])
+}
+
+/// Each change to an ask's status, for its history.
+model AskEvent {
+  id       String     @id @default(cuid())
+  askId    String
+  from     AskStatus?
+  to       AskStatus
+  note     String     @default("")
+  userId   String?
+  userName String     @default("")
+  at       DateTime   @default(now())
+  ask      Ask        @relation(fields: [askId], references: [id], onDelete: Cascade)
+
+  @@index([askId, at])
+}
+
+/// One step of a donor's stewardship after a gift: a thank-you, an impact report, an anniversary note.
+model StewardTask {
+  id         String    @id @default(cuid())
+  campaignId String
+  prospectId String
+  giftId     String?
+  title      String
+  dueOn      DateTime  @db.Date
+  doneOn     DateTime? @db.Date
+  skipped    Boolean   @default(false)
+  /// Whose task it is: the donor's officer when the plan was made
+  ownerId    String?
+  doneByName String    @default("")
+  note       String    @default("")
+  createdAt  DateTime  @default(now())
+  campaign   Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  prospect   Prospect  @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  gift       Gift?     @relation(fields: [giftId], references: [id], onDelete: Cascade)
+
+  @@unique([giftId, title])
+  @@index([campaignId, doneOn, dueOn])
+  @@index([ownerId])
+  @@index([prospectId])
+}
+
+/// A saved campaign flight-simulator scenario: the assumptions leaders chose and the range they produced.
+model CampaignScenario {
+  id            String   @id @default(cuid())
+  campaignId    String
+  name          String
+  note          String   @default("")
+  inputs        Json
+  result        Json
+  createdById   String?
+  createdByName String   @default("")
+  createdAt     DateTime @default(now())
+  campaign      Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, createdAt])
 }
 
 model Post {
@@ -568,31 +680,33 @@ model Priority {
   campaign   Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   gifts      Gift[]
   prospects  Prospect[]
+  asks       Ask[]
   episodes   Episode[]
 
   @@index([campaignId])
 }
 
 model Gift {
-  id         String    @id @default(cuid())
-  donorName  String
-  amount     Decimal   @db.Decimal(14, 2)
-  kind       GiftKind
-  source     String
-  date       DateTime  @db.Date
+  id           String        @id @default(cuid())
+  donorName    String
+  amount       Decimal       @db.Decimal(14, 2)
+  kind         GiftKind
+  source       String
+  date         DateTime      @db.Date
   /// More than 1 when one row groups many small gifts (a giving day, online gifts)
-  giftCount  Int       @default(1)
-  notes      String    @default("")
-  createdAt  DateTime  @default(now())
-  campaignId String
-  priorityId String?
-  campaign   Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  priority   Priority? @relation(fields: [priorityId], references: [id], onDelete: SetNull)
+  giftCount    Int           @default(1)
+  notes        String        @default("")
+  createdAt    DateTime      @default(now())
+  campaignId   String
+  priorityId   String?
+  campaign     Campaign      @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  priority     Priority?     @relation(fields: [priorityId], references: [id], onDelete: SetNull)
   /// The donor this gift belongs to, matched by CRM ID (crmDonorId) or, failing that, exact name
-  prospectId String?
-  prospect   Prospect? @relation(fields: [prospectId], references: [id], onDelete: SetNull)
+  prospectId   String?
+  prospect     Prospect?     @relation(fields: [prospectId], references: [id], onDelete: SetNull)
   /// The donor's ID in the CRM the gift was imported from
-  crmDonorId String    @default("")
+  crmDonorId   String        @default("")
+  stewardTasks StewardTask[]
 
   @@index([campaignId, date])
   @@index([prospectId])
@@ -654,6 +768,8 @@ model Prospect {
   synopsis         String            @default("")
   synopsisKey      String            @default("")
   synopsisAt       DateTime?
+  asks             Ask[]
+  stewardTasks     StewardTask[]
 
   @@unique([campaignId, externalId])
   @@index([campaignId])

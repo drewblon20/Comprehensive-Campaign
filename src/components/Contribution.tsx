@@ -10,7 +10,11 @@ async function rows(orgId: string, c: Camp, today: Date) {
   const since = new Date(Math.min(prevQuarterStart(today).getTime(), today.getTime() - 90 * 86_400_000));
   const [members, asks, reports] = await Promise.all([
     db.membership.findMany({ where: { orgId }, select: { userId: true, title: true, user: { select: { name: true } } } }),
-    db.stageEvent.findMany({ where: { to: "ASKED", at: { gte: c.startDate }, prospect: { campaignId: c.id } }, select: { userId: true } }),
+    // Asks recorded as asks count by their solicitor; a move to "Asked" counts only for a donor with no ask recorded.
+    Promise.all([
+      db.ask.findMany({ where: { campaignId: c.id, presentedOn: { gte: c.startDate }, status: { not: "PLANNED" } }, select: { solicitorId: true } }),
+      db.stageEvent.findMany({ where: { to: "ASKED", at: { gte: c.startDate }, prospect: { campaignId: c.id, asks: { none: {} } } }, select: { userId: true } }),
+    ]).then(([a, e]) => [...a.map((x) => ({ userId: x.solicitorId })), ...e]),
     db.contactReport.findMany({ where: { prospect: { campaignId: c.id }, date: { gte: since }, authorId: { not: null } }, select: { authorId: true, kind: true, date: true } }),
   ]);
   return officerStats({ members: members.map((m) => ({ userId: m.userId, name: m.user.name, title: m.title })), prospects: c.prospects, gifts: c.gifts, asks, reports, start: c.startDate, today });

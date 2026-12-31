@@ -14,6 +14,7 @@ export const FEATURES = [
   { key: "SIMULATOR", label: "Donor meeting simulator", hint: "Practice conversations with a donor you build, scored with feedback" },
   { key: "ESSENTIALS", label: "Essentials only", hint: "A lighter menu: hides Podcast, Conversations and the Leaderboard" },
   { key: "SIMULATOR_VIDEO", label: "Video donor (Tavus)", hint: "Face-to-face practice with a talking video donor; billed by the minute, capped per organization each month" },
+  { key: "CAMPAIGN_SIM", label: "Campaign flight simulator", hint: "Scenario planning for the whole campaign. Only vice presidents and AVPs (tiers 6 to 8) see it" },
   { key: "SSO", label: "University sign-in (SSO)", hint: "Staff sign in with their own university login (WorkOS); a separately billed add-on" },
 ] as const;
 

@@ -5,6 +5,8 @@ import { db } from "@/lib/db";
 import { giftMatcher, scoreProspect, type ImportedAction, type ImportedGift, type ImportedProspect, type ImportedRelation } from "@/lib/crm";
 import { linkGifts } from "@/lib/giftlink";
 import { refreshMentions } from "@/lib/reports";
+import type { ImportedAsk } from "@/lib/sfapi";
+import { planStewardship } from "@/lib/steward-plan";
 
 const people = (campaignId: string) => db.prospect.findMany({ where: { campaignId }, select: { id: true, name: true, externalId: true } });
 
@@ -53,6 +55,7 @@ export async function saveGifts(campaignId: string, crm: string, rows: ImportedG
   const ups = again.map((g) => { const l = link(g); return db.gift.updateMany({ where: { campaignId, notes: { startsWith: `${crm} gift ${g.externalId}` } }, data: l.prospectId ? l : { crmDonorId: l.crmDonorId } }); });
   for (let i = 0; i < ups.length; i += 200) await db.$transaction(ups.slice(i, i + 200));
   await linkGifts(campaignId);
+  await planStewardship(campaignId);
   const [linked, all] = await Promise.all([
     db.gift.count({ where: { campaignId, source: crm, prospectId: { not: null } } }),
     db.gift.count({ where: { campaignId, source: crm } }),
@@ -97,4 +100,42 @@ export async function saveRelationships(campaignId: string, rows: ImportedRelati
     made++;
   }
   return { made, unmatched };
+}
+
+/**
+ * Asks from a live CRM's opportunities. The CRM owns the amount, stage and dates, so those follow it on every sync;
+ * what officers add here (vehicle, priority, objections, next step, notes) is never overwritten.
+ * Open opportunities become asks; a closed one only updates an ask that's already here.
+ */
+export async function saveAsks(campaignId: string, orgId: string, crm: string, rows: ImportedAsk[]) {
+  if (!rows.length) return { made: 0, updated: 0 };
+  const byRecord = new Map((await db.prospect.findMany({ where: { campaignId, crmRecordId: { in: [...new Set(rows.map((r) => r.constituentId))] } }, select: { id: true, crmRecordId: true } })).map((p) => [p.crmRecordId!, p.id]));
+  const have = new Map((await db.ask.findMany({ where: { campaignId, externalId: { in: rows.map((r) => r.externalId) } }, select: { id: true, prospectId: true, externalId: true, status: true, presentedOn: true, decidedOn: true } })).map((a) => [`${a.prospectId}:${a.externalId}`, a]));
+  const members = await db.membership.findMany({ where: { orgId }, select: { userId: true, user: { select: { name: true } } } });
+  const author = (n: string) => members.find((m) => n && m.user.name.toLowerCase() === n.toLowerCase())?.userId ?? null;
+  const today = new Date(new Date().toISOString().slice(0, 10));
+  let made = 0, updated = 0;
+  for (const r of rows) {
+    const pid = byRecord.get(r.constituentId);
+    if (!pid) continue;
+    const a = have.get(`${pid}:${r.externalId}`);
+    if (!a && r.closed) continue;
+    const decided = r.status === "ACCEPTED" || r.status === "DECLINED" || r.status === "DEFERRED";
+    const data = {
+      amount: r.amount, purpose: r.purpose, status: r.status, decisionBy: decided ? undefined : r.decisionBy, crmStage: r.crmStage, crm,
+      solicitorName: r.solicitor, solicitorId: author(r.solicitor),
+      ...(r.status !== "PLANNED" && !a?.presentedOn ? { presentedOn: decided ? r.decisionBy ?? today : today } : {}),
+      ...(decided ? { decidedOn: a?.decidedOn ?? r.decisionBy ?? today, ...(r.status === "ACCEPTED" ? { committed: r.amount } : {}) } : { decidedOn: null }),
+    };
+    if (a) {
+      await db.ask.update({ where: { id: a.id }, data });
+      if (a.status !== r.status) await db.askEvent.create({ data: { askId: a.id, from: a.status, to: r.status, userName: crm, note: r.crmStage ? `Stage in ${crm}: ${r.crmStage}` : "" } });
+      updated++;
+    } else {
+      const n = await db.ask.create({ data: { ...data, decisionBy: r.decisionBy, campaignId, prospectId: pid, externalId: r.externalId }, select: { id: true } });
+      await db.askEvent.create({ data: { askId: n.id, to: r.status, userName: crm, note: r.crmStage ? `From ${crm}, stage: ${r.crmStage}` : `From ${crm}` } });
+      made++;
+    }
+  }
+  return { made, updated };
 }

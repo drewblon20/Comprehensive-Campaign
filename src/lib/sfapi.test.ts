@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fromContact, fromOpportunity, fromSfRelationship, fromTask, isSfId, soqlIds, toTask } from "./sfapi";
+import { askFromOpportunity, fromContact, fromOpportunity, fromSfRelationship, fromTask, isSfId, soqlIds, toTask } from "./sfapi";
 
 const C1 = "0035g00000AbCdEAAV", C2 = "0035g00000AbCdFAAV";
 
@@ -48,5 +48,20 @@ describe("contact reports going to Salesforce", () => {
     expect(t).toMatchObject({ WhoId: C1, Subject: "Visit: Lunch near her office.", ActivityDate: "2026-12-29", Status: "Completed", Type: "Meeting" });
     expect(t.Description).toContain("Next step: Send the fund overview");
     expect(toTask({ date: new Date("2026-12-29"), kind: "CALL", summary: "word ".repeat(80), nextStep: "", authorName: "" }, C1).Subject.length).toBeLessThanOrEqual(255);
+  });
+});
+
+describe("opportunities as asks", () => {
+  const C = "003000000000001AAA", donor = new Map([[C, "Ann"]]);
+  it("turns an open opportunity into an ask with its stage, close date and owner", () => {
+    expect(askFromOpportunity({ Id: "006000000000001AAA", Name: "Library naming", Amount: 1e6, CloseDate: "2027-09-30", StageName: "Proposal Submitted", IsClosed: false, IsWon: false, Owner: { Name: "Dana Ortiz" }, npsp__Primary_Contact__c: C }, donor))
+      .toMatchObject({ purpose: "Library naming", amount: 1e6, status: "PRESENTED", solicitor: "Dana Ortiz", closed: false });
+  });
+  it("treats a won opportunity as closed even without IsClosed", () => {
+    expect(askFromOpportunity({ Id: "006000000000002AAA", Amount: 50, CloseDate: "2020-01-01", IsWon: true, npsp__Primary_Contact__c: C }, donor)).toMatchObject({ closed: true, status: "ACCEPTED" });
+  });
+  it("skips opportunities with no donor here or no amount", () => {
+    expect(askFromOpportunity({ Id: "006000000000003AAA", Amount: 50, npsp__Primary_Contact__c: "003000000000009AAA" }, donor)).toBeNull();
+    expect(askFromOpportunity({ Id: "006000000000004AAA", Amount: 0, npsp__Primary_Contact__c: C }, donor)).toBeNull();
   });
 });

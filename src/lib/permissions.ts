@@ -47,3 +47,7 @@ export const canSeeLeadership = (s: Who) => s.role === "OWNER" || (isStaff(s.rol
 export const canSeeTeamActivity = (s: Who) => canSeeLeadership(s) || (isStaff(s.role) && s.level === "DIRECTOR");
 
 export const TEAMS = AREAS.map((a) => a.name);
+
+/** The campaign flight simulator: switched on for the organization, and only for vice presidents and AVPs (tiers 6 to 8). */
+export const CAMPAIGN_SIM_TIER = 6;
+export const canSimulateCampaign = (s: { role: Role; tier: number; org: { features: readonly string[] } }) => s.org.features.includes("CAMPAIGN_SIM") && isStaff(s.role) && s.tier >= CAMPAIGN_SIM_TIER;

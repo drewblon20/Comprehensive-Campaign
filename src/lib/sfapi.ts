@@ -4,6 +4,7 @@
 // Contact (people), Opportunity (gifts; NPSP links the donor in npsp__Primary_Contact__c),
 // Task (calls, emails, meetings) and npe4__Relationship__c (relationships).
 import type { ImportedAction, ImportedGift, ImportedProspect, ImportedRelation } from "@/lib/crm";
+import { statusFromSfStage, type AskStatus } from "./asks";
 
 export const SALESFORCE = "Salesforce NPSP";
 export const SF_API = "v62.0";
@@ -18,6 +19,7 @@ export type SfContact = {
 };
 export type SfOpportunity = {
   Id: string; Amount?: number | null; CloseDate?: string | null; Type?: string | null; StageName?: string | null;
+  Name?: string | null; IsClosed?: boolean | null; IsWon?: boolean | null; Owner?: { Name?: string | null } | null;
   RecordType?: { Name?: string | null } | null; Campaign?: { Name?: string | null } | null;
   npsp__Primary_Contact__c?: string | null; ContactId?: string | null;
   /** Plain Sales Cloud ties a gift to a person through contact roles. */
@@ -63,6 +65,23 @@ export function fromOpportunity(o: SfOpportunity, donor: Map<string, string>): I
   return {
     externalId: o.Id, constituentId: who, donorName: name.slice(0, 120), amount, date, pledge: false,
     fund: "", type: type.slice(0, 60), campaign: (o.Campaign?.Name ?? "").slice(0, 120), appeal: "",
+  };
+}
+
+/** An opportunity as an ask: open ones are asks in progress; closed ones only update an ask already here. */
+export type ImportedAsk = { externalId: string; constituentId: string; amount: number; purpose: string; decisionBy: Date | null; status: AskStatus; crmStage: string; solicitor: string; closed: boolean };
+export function askFromOpportunity(o: SfOpportunity, donor: Map<string, string>): ImportedAsk | null {
+  const roles = o.OpportunityContactRoles?.records ?? [];
+  const role = [...roles.filter((r) => r.IsPrimary), ...roles].map((r) => r.ContactId ?? "").find((c) => donor.has(c));
+  const who = [o.npsp__Primary_Contact__c, o.ContactId, role].find((c): c is string => !!c && donor.has(c)) ?? "";
+  const amount = o.Amount ?? 0;
+  if (!who || !(amount > 0) || !isSfId(o.Id)) return null;
+  const stage = (o.StageName ?? "").trim();
+  // A won opportunity is closed whatever else came back.
+  const closed = !!o.IsClosed || !!o.IsWon;
+  return {
+    externalId: o.Id, constituentId: who, amount, purpose: (o.Name ?? "").trim().slice(0, 200), decisionBy: day(o.CloseDate),
+    status: statusFromSfStage(stage, closed, !!o.IsWon), crmStage: stage.slice(0, 80), solicitor: officer(o.Owner?.Name), closed,
   };
 }
 

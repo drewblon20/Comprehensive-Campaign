@@ -25,12 +25,14 @@ import { officerSpans, spanLabel, toBrief } from "@/lib/handoff";
 import { writeBrief } from "@/app/handoff-actions";
 import { headline, plainSynopsis, synopsisKey } from "@/lib/synopsis";
 import { SynopsisRefresh } from "@/components/SynopsisRefresh";
+import { AsksPanel } from "@/components/AsksPanel";
+import { ASK_SHORT } from "@/lib/asks";
 
 export const metadata = { title: "Prospect" };
 
 type Ev = { at: Date; kind: string; title: string; detail?: string; head?: string; who?: string; href?: string; id?: string; mine?: boolean };
 const KIND_LABEL: Record<string, string> = { VISIT: "Visit", CALL: "Call", EMAIL: "Email", EVENT: "Event", NOTE: "Note", STRATEGY: "Strategy (from a strategist session)", HANDOFF: "Handoff" };
-const FILTERS = [["", "All"], ["report", "Reports"], ["gift", "Gifts"], ["practice", "Practice"], ["research", "Research"], ["invite", "Invites"], ["mention", "Mentions"], ["stage", "Stage"]] as const;
+const FILTERS = [["", "All"], ["report", "Reports"], ["ask", "Asks"], ["gift", "Gifts"], ["practice", "Practice"], ["research", "Research"], ["invite", "Invites"], ["mention", "Mentions"], ["stage", "Stage"]] as const;
 const n = (d: unknown) => (d == null ? null : Number(d));
 const initials = (name: string) => name.replace(/^the\s+/i, "").split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("") || "?";
 
@@ -53,6 +55,8 @@ export default async function ProspectPage({ params, searchParams }: { params: P
       mentionsOut: { include: { target: { select: { id: true, name: true, stage: true } } } },
       relationsFrom: { include: { to: { select: { id: true, name: true, stage: true } } } },
       relationsTo: { include: { from: { select: { id: true, name: true, stage: true } } } },
+      stewardTasks: { where: { doneOn: null }, orderBy: { dueOn: "asc" }, take: 6 },
+      asks: { orderBy: { createdAt: "desc" }, include: { priority: { select: { name: true } }, events: { orderBy: { at: "asc" } } } },
     },
   });
   if (!p) notFound();
@@ -64,6 +68,7 @@ export default async function ProspectPage({ params, searchParams }: { params: P
     db.user.findMany({ where: { id: { in: p.stageEvents.map((e) => e.userId).filter((x): x is string => !!x) } }, select: { id: true, name: true } }),
   ]);
   const who = new Map(members.map((m) => [m.id, m.name]));
+  const priorities = staff ? await db.priority.findMany({ where: { campaignId: p.campaignId }, orderBy: { sort: "asc" }, select: { id: true, name: true } }) : [];
   const synFresh = Boolean(p.synopsis && p.synopsisAt && p.synopsisKey === synopsisKey(p.reports, Number(p.lifetimeGiving)));
 
   // One newest-first list of everything that happened with this person.
@@ -73,6 +78,7 @@ export default async function ProspectPage({ params, searchParams }: { params: P
     ...gifts.slice(0, 30).map((g) => ({ at: g.date, kind: "gift", title: `${g.kind === "PLEDGE" ? "Pledge" : "Gift"} ${moneyFull(Number(g.amount))}`, detail: g.notes || undefined, who: g.source })),
     ...sims.map((x) => ({ at: x.createdAt, kind: "practice", title: `Practice meeting${x.score != null ? `, scored ${x.score}` : ""}`, detail: (x.feedback as { summary?: string } | null)?.summary, who: `${x.user.name} · donor simulator`, href: `/simulator/${x.id}` })),
     ...p.invitations.map((v) => ({ at: v.status === "INVITED" ? v.createdAt : v.updatedAt, kind: "invite", title: `${v.status === "ATTENDED" ? "Took part in" : v.status === "DECLINED" ? "Declined" : "Invited to"} ${v.title}` })),
+    ...p.asks.flatMap((a) => a.events.map((e) => ({ at: e.at, kind: "ask", title: `Ask ${moneyFull(Number(a.amount))}: ${ASK_SHORT[e.to]}`, detail: [a.purpose, e.note].filter(Boolean).join(" · ") || undefined, who: e.userName || undefined, href: "#asks" }))),
     ...p.stageEvents.map((e) => ({ at: e.at, kind: "stage", title: `Moved to ${STAGE_LABEL[e.to]}`, detail: `From ${STAGE_LABEL[e.from]}`, who: e.userId ? who.get(e.userId) : undefined })),
     ...(p.research && staff ? [{ at: p.research.updatedAt, kind: "research", title: "Research updated", detail: [p.research.title, p.research.employer].filter(Boolean).join(", ") || undefined, href: `/pipeline/${p.id}/research` }] : []),
   ].sort((a, b) => b.at.getTime() - a.at.getTime());
@@ -176,6 +182,8 @@ export default async function ProspectPage({ params, searchParams }: { params: P
               {s.org.features.includes("SIMULATOR_VIDEO") && <Link className="btn ghost sm" href={`/strategist?donor=${p.id}`}>Talk {firstName} through with the strategist</Link>}
             </div>
           </section>
+          {staff && <AsksPanel prospectId={p.id} name={p.name} today={todayUTC()} canPractice={s.org.features.includes("SIMULATOR")} priorities={priorities}
+            asks={p.asks.map((a) => ({ ...a, amount: Number(a.amount), committed: a.committed == null ? null : Number(a.committed), priority: a.priority?.name ?? null }))} />}
           <section className="panel" aria-labelledby="tl">
             <div className="vh">
               <h2 id="tl">Timeline</h2>
@@ -311,6 +319,16 @@ export default async function ProspectPage({ params, searchParams }: { params: P
                 </div>
               )}
             </section>
+
+            {staff && p.stewardTasks.length > 0 && (
+              <section className="panel" id="steward" aria-labelledby="sth">
+                <h2 id="sth">Stewardship</h2>
+                <ul className="quick">
+                  {p.stewardTasks.map((t) => <li key={t.id}><span>{t.title}</span><span className={"small " + (t.dueOn < todayUTC() ? "late" : "muted")}>{t.dueOn < todayUTC() ? "Was due " : "Due "}{formatDate(t.dueOn)}</span></li>)}
+                </ul>
+                <p className="small"><Link href="/pipeline/stewardship">Mark steps done</Link></p>
+              </section>
+            )}
 
             <section className="panel" id="evaluation" aria-labelledby="evh">
               <div className="vh"><h2 id="evh">Evaluation</h2><Link href="/evaluate" className="small">All donors →</Link></div>

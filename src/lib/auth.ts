@@ -83,6 +83,8 @@ export type SessionInfo = {
   /** Approved access level (what the person can see). */
   level: Level;
   team: string;
+  /** Advancement tier, 1 (support) to 8 (cabinet), as approved by admins */
+  tier: number;
   profileDone: boolean;
 };
 
@@ -115,6 +117,7 @@ export const getSession = cache(async (): Promise<SessionInfo | null> => {
     audience: m.audience,
     level: m.level,
     team: m.team,
+    tier: m.tier,
     profileDone: !!m.profileDoneAt,
   };
 });
