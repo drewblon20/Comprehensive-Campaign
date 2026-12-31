@@ -5,6 +5,7 @@ import { CrmSync } from "@/components/CrmSync";
 import { chooseCrmList, disconnectCrm, setCrmWriteBack } from "@/app/crm-actions";
 import { CRM_NAME, liveConfigured, portfolios, type Portfolio } from "@/lib/crmlive";
 import { SF_PROVIDER } from "@/lib/sfsync";
+import { FULL_EVERY_DAYS } from "@/lib/sfapi";
 
 const NOTICE: Record<string, string> = {
   connected: "Connected. Now choose what to keep in step.",
@@ -87,7 +88,7 @@ export async function CrmLive({ orgId, notice }: { orgId: string; notice?: strin
             <>
               <h3>2. Sync</h3>
               <p className="small muted">Keeping <b>{conn.listName || "your list"}</b> in step. It syncs every morning on its own; sync now to see changes straight away.</p>
-              <CrmSync resume={resuming} />
+              <CrmSync resume={resuming} quick={sf && conn.syncedFrom && conn.fullSyncAt && conn.syncedListId === conn.listId && Date.now() - conn.fullSyncAt.getTime() < FULL_EVERY_DAYS * 86_400_000 ? `Syncs read only what changed since the last one. A full check runs weekly; the last was ${when(conn.fullSyncAt)}.` : undefined} />
               <h3>3. Send contact reports to {name}</h3>
               <ActionForm action={setCrmWriteBack} submitLabel="Save">
                 <label className="check"><input type="checkbox" name="writeBack" defaultChecked={conn.writeBack} /> At each sync, add visits, calls and emails logged here to the donor&rsquo;s record in {name} as completed {sf ? "tasks" : "actions"}</label>

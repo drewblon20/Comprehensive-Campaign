@@ -1425,6 +1425,12 @@ model CrmConnection {
   callsToday      Int          @default(0)
   /// When relationships were last read; they change rarely, so they're re-read weekly
   relationshipsAt DateTime?
+  /// When the last finished sync began: the next quick sync asks only for records changed since then
+  syncedFrom      DateTime?
+  /// When the last full sync finished (quick syncs in between read only changes)
+  fullSyncAt      DateTime?
+  /// The portfolio the last finished sync covered; choosing another one means a full sync
+  syncedListId    String       @default("")
   connectedById   String?
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt

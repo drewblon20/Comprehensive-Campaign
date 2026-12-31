@@ -53,11 +53,11 @@ export async function disconnectCrm(_: FormState, _fd: FormData): Promise<FormSt
 export type SyncResult = { done: boolean; message: string; step: string; calls: number };
 
 /** One step of a sync; the page calls this again until it's done. */
-export async function syncCrmNow(): Promise<SyncResult> {
+export async function syncCrmNow(full = false): Promise<SyncResult> {
   const s = await manager();
   const conn = await current(s.org.id);
   if (!conn) return { done: true, message: "Not connected.", step: "", calls: 0 };
-  const r = await syncStep(s.org.id, conn.provider, 40_000);
+  const r = await syncStep(s.org.id, conn.provider, 40_000, { full: full === true });
   if (r.done) { await audit(s, "crm.sync", CRM_NAME[conn.provider] ?? "CRM", r.message.slice(0, 200)); done(); revalidatePath("/pipeline"); }
   return r;
 }

@@ -16,7 +16,7 @@ import { newToken } from "@/lib/auth";
 import { open, seal } from "@/lib/secretbox";
 import { saveActions, saveAsks, saveConstituents, saveGifts, saveRelationships } from "@/lib/crmsave";
 import { givingFrom } from "@/lib/skyapi";
-import { askFromOpportunity, fromContact, fromOpportunity, fromSfRelationship, fromTask, isSfId, SALESFORCE, SF_API, SF_PUSHABLE, soqlIds, toTask, type SfContact, type SfOpportunity, type SfRelationship, type SfTask } from "@/lib/sfapi";
+import { askFromOpportunity, fromContact, soqlTime, syncPlan, fromOpportunity, fromSfRelationship, fromTask, isSfId, SALESFORCE, SF_API, SF_PUSHABLE, soqlIds, toTask, type SfContact, type SfOpportunity, type SfRelationship, type SfTask } from "@/lib/sfapi";
 
 export const SF_PROVIDER = "salesforce";
 export const SF_CALLBACK = "/api/crm/salesforce/callback";
@@ -144,13 +144,19 @@ export async function sfPortfolios(orgId: string): Promise<{ id: string; name: s
 const PHASES = ["constituents", "gifts", "giving", "actions", "relationships", "push", "done"] as const;
 type Phase = (typeof PHASES)[number];
 type Counts = { donors: number; gifts: number; reports: number; relationships: number; sent: number; removed?: number; asks?: number };
-type State = { phase: Phase; at: number; counts: Counts };
+type State = {
+  phase: Phase; at: number; counts: Counts;
+  /** quick: only records changed since `since`; full: everything in the portfolio */
+  mode?: "full" | "quick"; since?: string; started?: string; why?: string;
+  /** In a quick sync, whether the changed-records query for this phase has run */
+  swept?: boolean;
+};
 const fresh = (): State => ({ phase: "constituents", at: 0, counts: { donors: 0, gifts: 0, reports: 0, relationships: 0, sent: 0 } });
 const LABEL: Record<Phase, string> = { constituents: "donors", gifts: "gifts", giving: "giving totals", actions: "contact reports", relationships: "relationships", push: "sending reports", done: "done" };
 const BATCH = 150;
 
 /** One step of an account's Salesforce sync, for about `budgetMs`. Call again until `done`. */
-export async function sfRunSync(orgId: string, budgetMs = 40_000) {
+export async function sfRunSync(orgId: string, budgetMs = 40_000, opts: { full?: boolean } = {}) {
   const stop = Date.now() + budgetMs;
   const conn = await db.crmConnection.findUnique({ where: { orgId } });
   if (!conn || conn.provider !== SF_PROVIDER) return { done: true, message: "Not connected.", step: "", calls: 0 };
@@ -161,11 +167,30 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
   const cid = campaign.id;
   let st = fresh();
   try { if (conn.syncState) st = JSON.parse(conn.syncState) as State; } catch { /* start over */ }
-  if (st.phase === "done") st = fresh();
+  if (st.phase === "done" || !st.started) {
+    const plan = syncPlan(conn, new Date(), opts.full);
+    st = { ...fresh(), started: new Date().toISOString(), ...(plan.mode === "quick" ? { mode: "quick", since: plan.since.toISOString() } : { mode: "full", why: plan.why }) };
+  }
+  const quick = st.mode === "quick";
+  const since = quick ? soqlTime(new Date(st.since!)) : "";
+  const started = new Date(st.started!);
   const sf = new Sf(conn);
   const save = (s: State, extra: Record<string, unknown> = {}) => db.crmConnection.update({ where: { id: conn.id }, data: { syncState: s.phase === "done" ? "" : JSON.stringify(s), ...extra } });
-  const ours = () => db.prospect.findMany({ where: { campaignId: cid, crm: SALESFORCE, crmRecordId: { not: null } }, select: { id: true, name: true, crmRecordId: true }, orderBy: { id: "asc" } });
-  const next = (s: State): State => ({ ...s, phase: PHASES[PHASES.indexOf(s.phase) + 1], at: 0 });
+  const ours = () => db.prospect.findMany({ where: { campaignId: cid, crm: SALESFORCE, crmRecordId: { not: null } }, select: { id: true, name: true, crmRecordId: true, createdAt: true }, orderBy: { id: "asc" } });
+  const next = (s: State): State => ({ ...s, phase: PHASES[PHASES.indexOf(s.phase) + 1], at: 0, swept: false });
+  // The portfolio's contacts, as a subquery, so a quick sync can ask for every changed record in one go.
+  const members = kind === "owner" ? `SELECT Id FROM Contact WHERE OwnerId = '${pid}'` : `SELECT ContactId FROM CampaignMember WHERE CampaignId = '${pid}'`;
+  // In a quick sync, donors new to CC this run still need their whole history.
+  const toRead = (people: Awaited<ReturnType<typeof ours>>) => (quick ? people.filter((p) => p.createdAt >= started) : people);
+  /** A changed-records query for the whole portfolio; if this org's Salesforce won't take the subquery, batch by donor. */
+  const sweep = async <T,>(one: string | null, batched: (ids: string) => string, people: Awaited<ReturnType<typeof ours>>): Promise<T[]> => {
+    if (one) {
+      try { return await sf.query<T>(one); } catch (e) { if (!(e instanceof SfError) || e.status !== 400) throw e; }
+    }
+    const out: T[] = [];
+    for (let i = 0; i < people.length; i += BATCH) out.push(...(await sf.query<T>(batched(soqlIds(people.slice(i, i + BATCH).map((p) => p.crmRecordId!))))));
+    return out;
+  };
 
   try {
     while (Date.now() < stop && st.phase !== "done") {
@@ -173,7 +198,12 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
         const f = await sf.fields("Contact");
         const cols = ["Id", "Name", "FirstName", "LastName", "MailingCity", "MailingState", "Birthdate", ...(f.has("npsp__Deceased__c") ? ["npsp__Deceased__c"] : [])].filter((c) => !f.size || f.has(c));
         const where = kind === "owner" ? `OwnerId = '${pid}'` : `Id IN (SELECT ContactId FROM CampaignMember WHERE CampaignId = '${pid}')`;
-        const rows = (await sf.query<SfContact>(`SELECT ${cols.join(", ")} FROM Contact WHERE ${where} ORDER BY Id LIMIT 5000`)).map((c) => fromContact(c)).filter((r): r is NonNullable<typeof r> => !!r);
+        const q = (w: string) => sf.query<SfContact>(`SELECT ${cols.join(", ")} FROM Contact WHERE ${w} ORDER BY Id LIMIT 5000`);
+        // Quick: contacts edited since the last sync (a new owner counts as an edit), plus people newly added to the campaign.
+        const got = quick
+          ? [...(await q(`${where} AND SystemModstamp > ${since}`)), ...(kind === "campaign" ? await q(`Id IN (SELECT ContactId FROM CampaignMember WHERE CampaignId = '${pid}' AND SystemModstamp > ${since})`) : [])]
+          : await q(where);
+        const rows = [...new Map(got.map((c) => [c.Id, c])).values()].map((c) => fromContact(c)).filter((r): r is NonNullable<typeof r> => !!r);
         if (rows.length) await saveConstituents(cid, SALESFORCE, rows, { keepGiving: true });
         st.counts.donors = rows.length;
         st = next(st);
@@ -185,21 +215,35 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
         const cols = ["Id", "Name", "Amount", "CloseDate", "Type", "StageName", "IsClosed", "IsWon", who, ...(f.has("OwnerId") || !f.size ? ["Owner.Name"] : []), ...(f.has("RecordTypeId") ? ["RecordType.Name"] : []), ...(f.has("CampaignId") ? ["Campaign.Name"] : [])];
         // Won gifts, plus open opportunities (asks in progress) and recently closed ones (to close asks we already hold).
         const which = "(IsWon = true OR IsClosed = false OR LastModifiedDate = LAST_N_DAYS:400)";
-        while (st.at < people.length && Date.now() < stop) {
-          const ids = soqlIds(people.slice(st.at, st.at + BATCH).map((p) => p.crmRecordId!));
-          // NPSP names the donor on the gift; plain Sales Cloud links people through contact roles.
-          const opps = await sf.query<SfOpportunity>(who === "npsp__Primary_Contact__c"
-            ? `SELECT ${cols.join(", ")} FROM Opportunity WHERE ${which} AND ${who} IN (${ids})`
-            : `SELECT ${cols.join(", ")}, (SELECT ContactId, IsPrimary FROM OpportunityContactRoles) FROM Opportunity WHERE ${which} AND Id IN (SELECT OpportunityId FROM OpportunityContactRole WHERE ContactId IN (${ids}))`);
+        // NPSP names the donor on the gift; plain Sales Cloud links people through contact roles.
+        const npsp = who === "npsp__Primary_Contact__c";
+        const oppQ = (filter: string, ids: string) => npsp
+          ? `SELECT ${cols.join(", ")} FROM Opportunity WHERE ${filter} AND ${who} IN (${ids})`
+          : `SELECT ${cols.join(", ")}, (SELECT ContactId, IsPrimary FROM OpportunityContactRoles) FROM Opportunity WHERE ${filter} AND Id IN (SELECT OpportunityId FROM OpportunityContactRole WHERE ContactId IN (${ids}))`;
+        const take = async (opps: SfOpportunity[]) => {
           const rows = opps.filter((o) => o.IsWon !== false).map((o) => fromOpportunity(o, donor)).filter((r): r is NonNullable<typeof r> => !!r);
           if (rows.length) st.counts.gifts += (await saveGifts(cid, SALESFORCE, rows)).added;
           const asks = opps.map((o) => askFromOpportunity(o, donor)).filter((r): r is NonNullable<typeof r> => !!r);
           if (asks.length) st.counts.asks = (st.counts.asks ?? 0) + (await saveAsks(cid, orgId, SALESFORCE, asks)).made;
+        };
+        const read = toRead(people);
+        while (st.at < read.length && Date.now() < stop) {
+          await take(await sf.query<SfOpportunity>(oppQ(which, soqlIds(read.slice(st.at, st.at + BATCH).map((p) => p.crmRecordId!)))));
           st.at += BATCH;
           await save(st);
         }
-        if (st.at >= people.length) st = next(st);
+        if (quick && st.at >= read.length && !st.swept && Date.now() < stop) {
+          const changed = `SystemModstamp > ${since}`;
+          const one = npsp
+            ? `SELECT ${cols.join(", ")} FROM Opportunity WHERE ${changed} AND ${who} IN (${members})`
+            : kind === "owner" ? `SELECT ${cols.join(", ")}, (SELECT ContactId, IsPrimary FROM OpportunityContactRoles) FROM Opportunity WHERE ${changed} AND Id IN (SELECT OpportunityId FROM OpportunityContactRole WHERE Contact.OwnerId = '${pid}')` : null;
+          await take(await sweep<SfOpportunity>(one, (ids) => oppQ(changed, ids), people));
+          st.swept = true;
+        }
+        if (st.at >= read.length && (!quick || st.swept)) st = next(st);
       } else if (st.phase === "giving") {
+        // A quick sync with no new gifts and no new donors leaves every total as it was.
+        if (quick && st.counts.gifts === 0 && st.counts.donors === 0) { st = next(st); continue; }
         const people = await ours();
         const gifts = await db.gift.findMany({ where: { campaignId: cid, source: SALESFORCE, prospectId: { in: people.map((p) => p.id) } }, select: { prospectId: true, amount: true, date: true, kind: true } });
         const by = new Map<string, { amount: number; date: Date; kind: string }[]>();
@@ -215,8 +259,9 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
         const has = (c: string) => !tf.size || tf.has(c);
         const taskCols = ["Id", "WhoId", "Subject", ...["Description", "ActivityDate", "CreatedDate", "Type"].filter(has), ...(has("OwnerId") ? ["Owner.Name"] : [])].join(", ");
         const done = has("IsClosed") ? "IsClosed = true" : "Status = 'Completed'";
-        while (st.at < people.length && Date.now() < stop) {
-          const ids = soqlIds(people.slice(st.at, st.at + BATCH).map((p) => p.crmRecordId!));
+        const read = toRead(people);
+        while (st.at < read.length && Date.now() < stop) {
+          const ids = soqlIds(read.slice(st.at, st.at + BATCH).map((p) => p.crmRecordId!));
           const tasks = await sf.query<SfTask>(`SELECT ${taskCols} FROM Task WHERE ${done} AND WhoId IN (${ids}) ORDER BY CreatedDate DESC LIMIT 10000`);
           const rows = tasks.filter((t) => !pushed.has(t.Id)).map(fromTask).filter((r): r is NonNullable<typeof r> => !!r);
           if (rows.length) st.counts.reports += (await saveActions(cid, orgId, SALESFORCE, rows)).made;
@@ -225,7 +270,7 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
           // might be cut short, nothing is removed for this batch.
           if (tasks.length < 10000) {
             const seen = new Set(tasks.map((t) => t.Id));
-            const batch = people.slice(st.at, st.at + BATCH).map((p) => p.id);
+            const batch = read.slice(st.at, st.at + BATCH).map((p) => p.id);
             const stale = (await db.contactReport.findMany({ where: { prospectId: { in: batch }, externalId: { not: null } }, select: { id: true, externalId: true } })).filter((r) => !seen.has(r.externalId!));
             if (stale.length) {
               await db.contactReport.deleteMany({ where: { id: { in: stale.map((r) => r.id) } } });
@@ -235,7 +280,26 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
           st.at += BATCH;
           await save(st);
         }
-        if (st.at >= people.length) st = next(st);
+        if (quick && st.at >= read.length && !st.swept && Date.now() < stop) {
+          // Reports logged, edited or reopened since the last sync, for the whole portfolio at once.
+          const closedCol = has("IsClosed") ? "IsClosed" : "Status";
+          const cols2 = taskCols.includes(closedCol) ? taskCols : `${taskCols}, ${closedCol}`;
+          const changed = await sweep<SfTask & { IsClosed?: boolean; Status?: string }>(
+            `SELECT ${cols2} FROM Task WHERE SystemModstamp > ${since} AND WhoId IN (${members}) LIMIT 10000`,
+            (ids) => `SELECT ${cols2} FROM Task WHERE SystemModstamp > ${since} AND WhoId IN (${ids}) LIMIT 10000`, people);
+          const isDone = (t: { IsClosed?: boolean; Status?: string }) => (has("IsClosed") ? t.IsClosed === true : t.Status === "Completed");
+          const rows = changed.filter((t) => isDone(t) && !pushed.has(t.Id)).map(fromTask).filter((r): r is NonNullable<typeof r> => !!r);
+          if (rows.length) st.counts.reports += (await saveActions(cid, orgId, SALESFORCE, rows)).made;
+          // Gone from Salesforce since the last sync: deleted, or reopened. Only reports that came from Salesforce.
+          const deleted = await sf.call<{ deletedRecords?: { id: string }[] }>("GET", `/services/data/${SF_API}/sobjects/Task/deleted/?start=${encodeURIComponent(soqlTime(new Date(st.since!)))}&end=${encodeURIComponent(soqlTime(new Date()))}`).catch(() => ({ deletedRecords: [] }));
+          const gone = [...(deleted.deletedRecords ?? []).map((d) => d.id), ...changed.filter((t) => !isDone(t)).map((t) => t.Id)];
+          if (gone.length) {
+            const r = await db.contactReport.deleteMany({ where: { prospect: { campaignId: cid }, externalId: { in: gone } } });
+            if (r.count) st.counts.removed = (st.counts.removed ?? 0) + r.count;
+          }
+          st.swept = true;
+        }
+        if (st.at >= read.length && (!quick || st.swept)) st = next(st);
       } else if (st.phase === "relationships") {
         if (conn.relationshipsAt && Date.now() - conn.relationshipsAt.getTime() < 7 * 86_400_000) { st = next(st); continue; }
         const people = await ours();
@@ -277,7 +341,8 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000) {
   const done = st.phase === "done";
   const c = st.counts;
   const n = (k: number, one: string) => `${k.toLocaleString("en-US")} ${one}${k === 1 ? "" : "s"}`;
-  const message = done && c.donors === 0 ? `Connected and synced, but this portfolio has no contacts in Salesforce yet. Add contacts (or choose a user or campaign that has some), then sync again.` : done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${c.asks ? `; ${n(c.asks, "new open ask")} from opportunities` : ""}${c.removed ? `; ${n(c.removed, "report")} deleted in Salesforce removed here` : ""}${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}.` : `Working on ${LABEL[st.phase]}…`;
-  await save(st, done ? { lastSyncAt: new Date(), lastResult: message, status: "connected" } : {});
+  const sinceText = quick ? `${new Date(st.since!).toISOString().slice(0, 16).replace("T", " ")} UTC` : "";
+  const message = done && quick ? `Quick sync ${new Date().toISOString().slice(0, 10)}, changes since ${sinceText}: ${n(c.donors, "donor")} updated, ${n(c.gifts, "new gift")}, ${n(c.reports, "new or changed contact report")}${c.asks ? `, ${n(c.asks, "new open ask")}` : ""}${c.removed ? `; ${n(c.removed, "report")} deleted in Salesforce removed here` : ""}${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}. A full check runs weekly.` : done && c.donors === 0 ? `Connected and synced, but this portfolio has no contacts in Salesforce yet. Add contacts (or choose a user or campaign that has some), then sync again.` : done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${c.asks ? `; ${n(c.asks, "new open ask")} from opportunities` : ""}${c.removed ? `; ${n(c.removed, "report")} deleted in Salesforce removed here` : ""}${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}.` : `Working on ${LABEL[st.phase]}…`;
+  await save(st, done ? { lastSyncAt: new Date(), lastResult: message, status: "connected", syncedFrom: started, syncedListId: conn.listId, ...(quick ? {} : { fullSyncAt: new Date() }) } : {});
   return { done, message, step: LABEL[st.phase], calls: sf.calls };
 }

@@ -13,6 +13,26 @@ export const SF_API = "v62.0";
 export const isSfId = (s: string | null | undefined): s is string => typeof s === "string" && /^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$/.test(s);
 export const soqlIds = (ids: string[]) => ids.filter(isSfId).map((i) => `'${i}'`).join(",");
 
+/** A SOQL datetime literal (no quotes, no milliseconds). */
+export const soqlTime = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, "Z");
+
+/** A full sync re-reads everything at least this often, to catch what a quick sync can't see (removals, reassignments). */
+export const FULL_EVERY_DAYS = 7;
+/** Quick syncs start a little before the last one began, so a record saved while it ran isn't missed. */
+export const OVERLAP_MS = 10 * 60_000;
+/**
+ * Whether a sync can ask only for what changed. It needs a finished sync to start from, of the same portfolio, and a
+ * full one in the last week; Salesforce keeps the list of deleted records for about 15 days, so a week is well inside it.
+ */
+export function syncPlan(c: { listId: string; syncedListId: string; syncedFrom: Date | null; fullSyncAt: Date | null }, now: Date, force = false):
+  { mode: "full"; why: string } | { mode: "quick"; since: Date } {
+  if (force) return { mode: "full", why: "asked for" };
+  if (!c.syncedFrom || !c.fullSyncAt) return { mode: "full", why: "first sync" };
+  if (c.syncedListId !== c.listId) return { mode: "full", why: "portfolio changed" };
+  if (now.getTime() - c.fullSyncAt.getTime() >= FULL_EVERY_DAYS * 86_400_000) return { mode: "full", why: "weekly check" };
+  return { mode: "quick", since: new Date(c.syncedFrom.getTime() - OVERLAP_MS) };
+}
+
 export type SfContact = {
   Id: string; Name?: string | null; FirstName?: string | null; LastName?: string | null;
   MailingCity?: string | null; MailingState?: string | null; Birthdate?: string | null; npsp__Deceased__c?: boolean | null;

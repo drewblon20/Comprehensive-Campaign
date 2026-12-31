@@ -15,8 +15,8 @@ export async function portfolios(orgId: string, provider: string): Promise<Portf
 }
 
 /** One step of the account's sync. */
-export async function syncStep(orgId: string, provider: string, budgetMs = 40_000) {
-  return provider === SF_PROVIDER ? sfRunSync(orgId, budgetMs) : runSync(orgId, budgetMs);
+export async function syncStep(orgId: string, provider: string, budgetMs = 40_000, opts: { full?: boolean } = {}) {
+  return provider === SF_PROVIDER ? sfRunSync(orgId, budgetMs, opts) : runSync(orgId, budgetMs);
 }
 
 /** The daily job: carries on unfinished syncs and starts the day's for every connected account. */

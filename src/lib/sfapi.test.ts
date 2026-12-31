@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askFromOpportunity, fromContact, fromOpportunity, fromSfRelationship, fromTask, isSfId, soqlIds, toTask } from "./sfapi";
+import { askFromOpportunity, fromContact, soqlTime, syncPlan, fromOpportunity, fromSfRelationship, fromTask, isSfId, soqlIds, toTask } from "./sfapi";
 
 const C1 = "0035g00000AbCdEAAV", C2 = "0035g00000AbCdFAAV";
 
@@ -63,5 +63,21 @@ describe("opportunities as asks", () => {
   it("skips opportunities with no donor here or no amount", () => {
     expect(askFromOpportunity({ Id: "006000000000003AAA", Amount: 50, npsp__Primary_Contact__c: "003000000000009AAA" }, donor)).toBeNull();
     expect(askFromOpportunity({ Id: "006000000000004AAA", Amount: 0, npsp__Primary_Contact__c: C }, donor)).toBeNull();
+  });
+});
+
+describe("quick or full sync", () => {
+  const now = new Date("2027-01-10T12:00:00Z");
+  const last = { listId: "owner:005000000000001AAA", syncedListId: "owner:005000000000001AAA", syncedFrom: new Date("2027-01-09T08:00:00Z"), fullSyncAt: new Date("2027-01-06T08:00:00Z") };
+  it("reads only changes since shortly before the last sync began", () => {
+    const p = syncPlan(last, now);
+    expect(p.mode).toBe("quick");
+    if (p.mode === "quick") expect(soqlTime(p.since)).toBe("2027-01-09T07:50:00Z");
+  });
+  it("does a full sync the first time, after a portfolio change, weekly, or when asked", () => {
+    expect(syncPlan({ ...last, syncedFrom: null, fullSyncAt: null }, now)).toEqual({ mode: "full", why: "first sync" });
+    expect(syncPlan({ ...last, listId: "campaign:701000000000001AAA" }, now)).toEqual({ mode: "full", why: "portfolio changed" });
+    expect(syncPlan({ ...last, fullSyncAt: new Date("2027-01-03T12:00:00Z") }, now)).toEqual({ mode: "full", why: "weekly check" });
+    expect(syncPlan(last, now, true)).toEqual({ mode: "full", why: "asked for" });
   });
 });

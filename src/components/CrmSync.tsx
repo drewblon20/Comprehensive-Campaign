@@ -4,16 +4,16 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { syncCrmNow } from "@/app/crm-actions";
 
-export function CrmSync({ resume }: { resume: boolean }) {
+export function CrmSync({ resume, quick }: { resume: boolean; quick?: string }) {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
   const router = useRouter();
-  async function go() {
+  async function go(full = false) {
     setBusy(true);
-    setNote("Starting…");
+    setNote(full ? "Starting a full sync…" : "Starting…");
     try {
       for (let i = 0; i < 60; i++) {
-        const r = await syncCrmNow();
+        const r = await syncCrmNow(full && i === 0);
         setNote(r.message);
         if (r.done) break;
       }
@@ -25,8 +25,9 @@ export function CrmSync({ resume }: { resume: boolean }) {
   }
   return (
     <div className="tools" style={{ alignItems: "center" }}>
-      <button type="button" className="btn" onClick={go} disabled={busy} aria-busy={busy}>{busy ? "Syncing…" : resume ? "Finish the sync" : "Sync now"}</button>
-      <span className="small muted" role="status" aria-live="polite">{note}</span>
+      <button type="button" className="btn" onClick={() => go()} disabled={busy} aria-busy={busy}>{busy ? "Syncing…" : resume ? "Finish the sync" : "Sync now"}</button>
+      {quick && !resume && <button type="button" className="linkbtn small" onClick={() => go(true)} disabled={busy}>Run a full sync instead</button>}
+      <span className="small muted" role="status" aria-live="polite">{note || quick}</span>
     </div>
   );
 }
