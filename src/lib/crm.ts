@@ -33,6 +33,9 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
+/** How a CRM is named to people: the stored "Salesforce NPSP" label covers every Salesforce, NPSP or not. */
+export const crmLabel = (c: string) => c.replace(/^Salesforce NPSP$/, "Salesforce");
+
 export const CRM_SYSTEMS = ["Raiser's Edge NXT", "Salesforce NPSP", "Bloomerang", "DonorPerfect", "Virtuous", "Neon CRM", "Other or spreadsheet"] as const;
 
 const norm = (h: string) => h.toLowerCase().replace(/[^a-z0-9]/g, "");

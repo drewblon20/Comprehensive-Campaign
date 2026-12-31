@@ -1,3 +1,4 @@
+import { crmLabel } from "@/lib/crm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
@@ -138,7 +139,7 @@ export default async function ProspectPage({ params, searchParams }: { params: P
           <div className="pwho">
             <h1>{p.name}</h1>
             <p className="muted">{[p.location, p.age ? `age ${p.age}` : "", rating ? `Rated ${rating.letter} (${rating.band})` : `${sc.capacitySource === "screening" ? "Screened" : "Est."} capacity ${moneyFull(sc.capacity)}`, `Affinity ${sc.affinity}`, p.owner ? `Owner: ${p.owner.name}` : "Unassigned"].filter(Boolean).join(" · ")}</p>
-            {p.crm && <p className="small muted">From {p.crm}{p.externalId ? ` (ID ${p.externalId})` : ""}{p.importedAt ? `, last imported ${formatDate(p.importedAt)}. Re-import to refresh.` : "."}</p>}
+            {p.crm && <p className="small muted">From {crmLabel(p.crm)}{p.externalId ? ` (ID ${p.externalId})` : ""}{p.importedAt ? (p.crmRecordId ? `, last synced ${formatDate(p.importedAt)}. Updated at each sync.` : `, last imported ${formatDate(p.importedAt)}. Re-import to refresh.`) : "."}</p>}
           </div>
           <span className="tag stagepill">{STAGE_LABEL[p.stage]}</span>
           <div className="tools">

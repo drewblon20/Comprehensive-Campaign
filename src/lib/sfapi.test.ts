@@ -1,3 +1,4 @@
+import { capacityFrom, eventTypesDefault, parseFieldMap, purposeOf, setupFrom } from "./sfapi";
 import { describe, expect, it } from "vitest";
 import { askFromOpportunity, fromContact, stagesFor, toOpportunity, soqlTime, syncPlan, fromOpportunity, fromSfRelationship, fromTask, isSfId, soqlIds, toTask } from "./sfapi";
 
@@ -106,5 +107,35 @@ describe("contact reports stay word for word", () => {
     const r = fromTask({ Id: "00T000000000001AAA", WhoId: "003000000000001AAA", Subject: "Visit", Description: long, ActivityDate: "2026-12-01", Type: "Meeting" });
     expect(r?.summary).toBe(`Visit\n\n${long.trim()}`);
     expect(r!.summary.length).toBeGreaterThan(16000);
+  });
+});
+
+describe("a school's own Salesforce fields", () => {
+  const c = { Id: "003000000000001AAA", Name: "Ann Lee", OwnerId: "005000000000001AAA", Gift_Officer__c: "005000000000009AAA", Capacity__c: "$1M - $4.9M", Interests__c: "Scholarships;Athletics" };
+  it("reads the officer, capacity and interests from the fields chosen", () => {
+    const r = fromContact(c, new Date("2026-12-31"), { officer: "Gift_Officer__c", capacity: "Capacity__c", interests: "Interests__c" });
+    expect(r).toMatchObject({ crmOwnerId: "005000000000009AAA", capacity: 1_000_000, interests: "Scholarships, Athletics" });
+  });
+  it("falls back to the record owner, and leaves capacity alone, with nothing chosen", () => {
+    expect(fromContact({ ...c, Gift_Officer__c: null }, new Date("2026-12-31"), { officer: "Gift_Officer__c" })).toMatchObject({ crmOwnerId: "005000000000001AAA", capacity: null, interests: "" });
+  });
+  it("reads capacity ratings written many ways", () => {
+    expect([250000, "$250K+", "1,000,000 - 2,499,999", "$5 million", "Unknown", "A: $10M+"].map(capacityFrom)).toEqual([250000, 250000, 1000000, 5000000, null, 10000000]);
+  });
+  it("ignores field names that aren't field names", () => {
+    expect(parseFieldMap('{"officer":"x; DROP","capacity":"Capacity__c","eventTypes":["Event",3]}')).toEqual({ officer: undefined, capacity: "Capacity__c", interests: undefined, eventTypes: ["Event"] });
+  });
+  it("names the setup and what CC can't read yet", () => {
+    expect(setupFrom(["Contact", "npe01__OppPayment__c", "npsp__Allocation__c"]).name).toBe("NPSP (Nonprofit Success Pack)");
+    const nc = setupFrom(["Contact", "GiftTransaction", "LearnerProfile"]);
+    expect(nc.name).toBe("Nonprofit Cloud fundraising + Education Cloud");
+    expect(nc.gaps[0]).toContain("Gift Transactions");
+    expect(setupFrom(["Contact"]).name).toBe("Standard Salesforce");
+    expect(eventTypesDefault(["Direct Mail", "Event", "Reunion", "Email", "Webinar"])).toEqual(["Event", "Reunion", "Webinar"]);
+  });
+  it("drops the donor's name from an opportunity's title", () => {
+    expect(purposeOf("Esther Rosenthal open proposal", "Esther Rosenthal")).toBe("Open proposal");
+    expect(purposeOf("Ann Lee - Scholarship endowment", "Ann Lee")).toBe("Scholarship endowment");
+    expect(purposeOf("Ann Lee", "Ann Lee")).toBe("Ann Lee");
   });
 });

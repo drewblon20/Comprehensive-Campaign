@@ -1,3 +1,4 @@
+import { crmLabel } from "@/lib/crm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
@@ -78,7 +79,7 @@ export default async function Brief({ params }: { params: Promise<{ id: string }
           <div>
             <p className="eyebrow">Pre-visit brief · {formatDate(today)}</p>
             <h1>{p.name}</h1>
-            <p className="muted">{[p.location, p.age ? `age ${p.age}` : "", p.alumni ? "alumnus or alumna" : "", p.boardOrCommittee ? "board or committee" : "", p.volunteer ? "volunteer" : ""].filter(Boolean).join(" · ")}</p>
+            <p className="muted">{[p.location, p.age ? `age ${p.age}` : "", p.alumni ? "alum" : "", p.boardOrCommittee ? "board or committee" : "", p.volunteer ? "volunteer" : ""].filter(Boolean).join(" · ")}</p>
           </div>
           <div className="bnext">
             <b>Next step</b>
@@ -135,7 +136,7 @@ export default async function Brief({ params }: { params: Promise<{ id: string }
           ) : <p className="muted">No contact reports yet.</p>}
         </section>
 
-        <p className="small muted bfoot">Confidential: for {s.org.name} staff only. {p.crm ? `Donor record from ${p.crm}${p.importedAt ? `, last imported ${formatDate(p.importedAt)}` : ""}.` : ""}</p>
+        <p className="small muted bfoot">Confidential: for {s.org.name} staff only. {p.crm ? `Donor record from ${crmLabel(p.crm)}${p.importedAt ? `, last ${p.crmRecordId ? "synced" : "imported"} ${formatDate(p.importedAt)}` : ""}.` : ""}</p>
       </div>
     </main>
   );

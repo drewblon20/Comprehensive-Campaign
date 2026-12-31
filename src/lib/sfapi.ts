@@ -37,7 +37,50 @@ export function syncPlan(c: { listId: string; syncedListId: string; syncedFrom: 
 export type SfContact = {
   Id: string; Name?: string | null; FirstName?: string | null; LastName?: string | null;
   MailingCity?: string | null; MailingState?: string | null; Birthdate?: string | null; npsp__Deceased__c?: boolean | null; OwnerId?: string | null;
+  [field: string]: unknown;
 };
+
+/** Which of a school's own Contact fields hold the gift officer, capacity rating and interests, and which campaign types are events. */
+export type SfFieldMap = { officer?: string; capacity?: string; interests?: string; eventTypes?: string[] };
+const FIELD = /^[A-Za-z][A-Za-z0-9_]{0,79}$/;
+export function parseFieldMap(s: string): SfFieldMap {
+  try {
+    const j = JSON.parse(s || "{}") as Record<string, unknown>;
+    const f = (k: string) => (typeof j[k] === "string" && FIELD.test(j[k] as string) ? (j[k] as string) : undefined);
+    const types = Array.isArray(j.eventTypes) ? (j.eventTypes as unknown[]).filter((t): t is string => typeof t === "string" && t.length > 0 && t.length <= 80) : undefined;
+    return { officer: f("officer"), capacity: f("capacity"), interests: f("interests"), eventTypes: types };
+  } catch { return {}; }
+}
+
+/** A capacity rating as a dollar figure: a number as it is, or the low end of a range like "$1M - $5M" or "250,000+". */
+export function capacityFrom(v: unknown): number | null {
+  if (typeof v === "number") return v > 0 && Number.isFinite(v) ? Math.round(v) : null;
+  if (typeof v !== "string") return null;
+  const m = /\$?\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(k|m|b|thousand|million|billion)?/i.exec(v);
+  if (!m) return null;
+  const n = Number(m[1].replace(/,/g, ""));
+  const mult = { k: 1e3, thousand: 1e3, m: 1e6, million: 1e6, b: 1e9, billion: 1e9 }[(m[2] ?? "").toLowerCase() as "k"] ?? 1;
+  const out = Math.round(n * mult);
+  return out > 0 ? out : null;
+}
+
+/** Campaign types that sound like something people attend, as the starting choice. */
+export const eventTypesDefault = (types: string[]) => types.filter((t) => /event|conference|webinar|reunion|gala|tour|seminar|class|homecoming|luncheon|dinner|reception|game|tailgate|workshop/i.test(t));
+
+/** What a school's Salesforce is built on, from the objects it has, and what that means for what CC reads. */
+export function setupFrom(objects: string[]): { name: string; gaps: string[] } {
+  const has = new Set(objects);
+  const any = (pre: string) => objects.some((o) => o.startsWith(pre));
+  const parts: string[] = [];
+  const gaps: string[] = [];
+  if (any("ucinn_ascendv2__")) { parts.push("Huron Ascend"); gaps.push("Ascend keeps gifts, designations and gift officer assignments in its own records. CC reads contacts, opportunities and tasks; ask us before relying on gift totals."); }
+  if (has.has("npe01__OppPayment__c") || any("npsp__")) parts.push("NPSP (Nonprofit Success Pack)");
+  if (has.has("GiftTransaction") || has.has("GiftCommitment")) { parts.push("Nonprofit Cloud fundraising"); gaps.push("Gifts recorded as Gift Transactions or Gift Commitments aren't read yet: CC reads gifts from won opportunities."); }
+  if (any("hed__")) parts.push("Education Data Architecture (EDA)");
+  if (has.has("LearnerProfile") || has.has("AcademicTermEnrollment")) parts.push("Education Cloud");
+  return { name: parts.length ? parts.join(" + ") : "Standard Salesforce", gaps };
+}
+
 export type SfOpportunity = {
   Id: string; Amount?: number | null; CloseDate?: string | null; Type?: string | null; StageName?: string | null;
   Name?: string | null; IsClosed?: boolean | null; IsWon?: boolean | null; Owner?: { Name?: string | null } | null;
@@ -62,14 +105,19 @@ function ageFrom(b: string | null | undefined, now: Date): number | null {
 }
 
 /** A contact as a donor. The Salesforce ID is both the CRM ID and the record ID. Giving comes from their gifts. */
-export function fromContact(c: SfContact, now = new Date()): (ImportedProspect & { recordId: string }) | null {
+export function fromContact(c: SfContact, now = new Date(), map: SfFieldMap = {}): (ImportedProspect & { recordId: string }) | null {
   const name = (c.Name ?? "").trim() || [c.FirstName, c.LastName].map((x) => (x ?? "").trim()).filter(Boolean).join(" ");
   if (!name || !isSfId(c.Id) || c.npsp__Deceased__c) return null;
+  // The school's own gift officer field wins over the record owner when it's filled in.
+  const mapped = map.officer ? c[map.officer] : null;
+  const officerOf = typeof mapped === "string" && isSfId(mapped) ? mapped : c.OwnerId;
+  const raw = map.interests ? c[map.interests] : null;
+  const interests = typeof raw === "string" ? raw.split(";").map((x) => x.trim()).filter(Boolean).join(", ").slice(0, 300) : "";
   const where = [c.MailingCity, c.MailingState].map((x) => (x ?? "").trim()).filter(Boolean).join(", ");
   return {
-    recordId: c.Id, externalId: c.Id, crmOwnerId: isSfId(c.OwnerId) ? c.OwnerId : null, name: name.slice(0, 120), location: where.slice(0, 120), age: ageFrom(c.Birthdate, now), capacity: null,
+    recordId: c.Id, externalId: c.Id, crmOwnerId: isSfId(officerOf) ? officerOf : null, name: name.slice(0, 120), location: where.slice(0, 120), age: ageFrom(c.Birthdate, now), capacity: map.capacity ? capacityFrom(c[map.capacity]) : null,
     lifetimeGiving: 0, largestGift: 0, lastGiftDate: null, firstGiftYear: null, giftYears: 0, eventsAttended: 0,
-    alumni: false, volunteer: false, boardOrCommittee: false, notes: "", interests: "",
+    alumni: false, volunteer: false, boardOrCommittee: false, notes: "", interests,
   };
 }
 
@@ -91,6 +139,15 @@ export function fromOpportunity(o: SfOpportunity, donor: Map<string, string>): I
 
 /** An opportunity as an ask: open ones are asks in progress; closed ones only update an ask already here. */
 export type ImportedAsk = { externalId: string; constituentId: string; amount: number; purpose: string; decisionBy: Date | null; status: AskStatus; crmStage: string; solicitor: string; closed: boolean };
+/** An opportunity's name without the donor's name Salesforce usually puts in front ("Ann Lee - Scholarship" → "Scholarship"). */
+export function purposeOf(name: string, donor: string): string {
+  const n = name.trim();
+  if (!donor) return n;
+  const esc = donor.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const rest = n.replace(new RegExp(`^${esc}(?:'s)?\\s*[-–—:,|]?\\s*`, "i"), "").trim();
+  return rest.length >= 3 ? rest.charAt(0).toUpperCase() + rest.slice(1) : n;
+}
+
 export function askFromOpportunity(o: SfOpportunity, donor: Map<string, string>): ImportedAsk | null {
   const roles = o.OpportunityContactRoles?.records ?? [];
   const role = [...roles.filter((r) => r.IsPrimary), ...roles].map((r) => r.ContactId ?? "").find((c) => donor.has(c));
@@ -101,7 +158,7 @@ export function askFromOpportunity(o: SfOpportunity, donor: Map<string, string>)
   // A won opportunity is closed whatever else came back.
   const closed = !!o.IsClosed || !!o.IsWon;
   return {
-    externalId: o.Id, constituentId: who, amount, purpose: (o.Name ?? "").trim().slice(0, 200), decisionBy: day(o.CloseDate),
+    externalId: o.Id, constituentId: who, amount, purpose: purposeOf(o.Name ?? "", donor.get(who) ?? "").slice(0, 200), decisionBy: day(o.CloseDate),
     status: statusFromSfStage(stage, closed, !!o.IsWon), crmStage: stage.slice(0, 80), solicitor: officer(o.Owner?.Name), closed,
   };
 }

@@ -1,3 +1,4 @@
+import { crmLabel } from "@/lib/crm";
 import Link from "next/link";
 import { requireFeature } from "@/lib/auth";
 import { loadCampaign } from "@/lib/data";
@@ -41,7 +42,7 @@ export default async function Gifts() {
                     <td data-l="Amount" className="n">{moneyFull(g.amount)}</td>
                     <td data-l="Type"><span className={"tag" + (g.kind === "CASH" ? " dark" : "")}>{g.kind === "CASH" ? "Cash" : "Pledge"}</span></td>
                     <td data-l="Priority">{g.priorityId ? prio.get(g.priorityId) : "Unrestricted"}</td>
-                    <td data-l="Came from">{g.source}</td>
+                    <td data-l="Came from">{crmLabel(g.source)}</td>
                     <td className="acts"><Link href={`/gifts/${g.id}`} className="btn ghost sm">Edit</Link></td>
                   </tr>
                 ))}
