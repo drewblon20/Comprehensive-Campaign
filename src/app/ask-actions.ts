@@ -23,7 +23,7 @@ async function prospectFor(id: string) {
 }
 
 async function askFor(id: string) {
-  const a = await db.ask.findUnique({ where: { id }, select: { id: true, prospectId: true, status: true, presentedOn: true, decidedOn: true, externalId: true, crm: true } });
+  const a = await db.ask.findUnique({ where: { id }, select: { id: true, prospectId: true, status: true, presentedOn: true, decidedOn: true, externalId: true, crm: true, sentAt: true } });
   if (!a) throw new Error("Ask not found.");
   const { s, p } = await prospectFor(a.prospectId);
   return { s, p, a };
@@ -65,8 +65,9 @@ export async function saveAsk(_: FormState, fd: FormData): Promise<FormState> {
   if (d.id) {
     const { a } = await askFor(d.id);
     if (a.prospectId !== p.id) return { error: "That ask belongs to another donor." };
-    // The CRM owns an imported ask's amount, purpose, stage and dates.
-    const owned = a.externalId ? {} : { amount: d.amount, purpose: d.purpose, decisionBy: toDate(d.decisionBy), ...(presentedOn ? { presentedOn } : {}) };
+    // The CRM owns an imported ask's amount, purpose, stage and dates. An ask CC sent to the CRM stays CC's to edit.
+    const managed = !!a.externalId && !a.sentAt;
+    const owned = managed ? {} : { amount: d.amount, purpose: d.purpose, decisionBy: toDate(d.decisionBy), ...(presentedOn ? { presentedOn } : {}), sendError: "", ...(a.sentAt ? { sendPending: true } : {}) };
     await db.ask.update({ where: { id: a.id }, data: { ...mine, ...owned } });
     await audit(s, "ask.save", p.id, `${p.name}: ${d.purpose}`);
   } else {
@@ -85,11 +86,11 @@ export async function setAskStatus(_: FormState, fd: FormData): Promise<FormStat
   const r = z.object({ id: z.string().min(1), to: z.enum(ASK_STATUSES), committed: z.string().default(""), note: z.string().trim().max(1000).default("") }).safeParse(Object.fromEntries(fd));
   if (!r.success) return { error: r.error.issues[0].message };
   const { s, p, a } = await askFor(r.data.id);
-  if (a.externalId) return { error: `This ask is managed in ${a.crm || "your CRM"}. Change its stage there and it updates here on the next sync.` };
+  if (a.externalId && !a.sentAt) return { error: `This ask is managed in ${a.crm || "your CRM"}. Change its stage there and it updates here on the next sync.` };
   const to = r.data.to as AskStatus;
   const committed = r.data.committed ? Number(r.data.committed.replace(/[$,\s]/g, "")) : null;
   if (committed !== null && !(committed > 0)) return { error: "Enter the amount committed, or leave it blank." };
-  await db.ask.update({ where: { id: a.id }, data: { ...statusChange(to, a, todayUTC()), ...(to === "ACCEPTED" ? { committed } : {}), ...(r.data.note ? { outcomeNote: r.data.note } : {}) } });
+  await db.ask.update({ where: { id: a.id }, data: { ...statusChange(to, a, todayUTC()), ...(to === "ACCEPTED" ? { committed } : {}), ...(r.data.note ? { outcomeNote: r.data.note } : {}), sendError: "", ...(a.sentAt ? { sendPending: true } : {}) } });
   await db.askEvent.create({ data: { askId: a.id, from: a.status, to, note: r.data.note, userId: s.user.id, userName: s.user.name ?? "" } });
   if (to === "PRESENTED") await advanceStage(p, s.user.id);
   await audit(s, "ask.status", p.id, `${p.name}: ${ASK_LABEL[to]}`);

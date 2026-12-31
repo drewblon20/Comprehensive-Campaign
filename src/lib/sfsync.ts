@@ -16,7 +16,7 @@ import { newToken } from "@/lib/auth";
 import { open, seal } from "@/lib/secretbox";
 import { saveActions, saveAsks, saveConstituents, saveGifts, saveRelationships } from "@/lib/crmsave";
 import { givingFrom } from "@/lib/skyapi";
-import { askFromOpportunity, fromContact, soqlTime, syncPlan, fromOpportunity, fromSfRelationship, fromTask, isSfId, SALESFORCE, SF_API, SF_PUSHABLE, soqlIds, toTask, type SfContact, type SfOpportunity, type SfRelationship, type SfTask } from "@/lib/sfapi";
+import { askFromOpportunity, fromContact, soqlTime, stagesFor, syncPlan, toOpportunity, type SfStage, fromOpportunity, fromSfRelationship, fromTask, isSfId, SALESFORCE, SF_API, SF_PUSHABLE, soqlIds, toTask, type SfContact, type SfOpportunity, type SfRelationship, type SfTask } from "@/lib/sfapi";
 
 export const SF_PROVIDER = "salesforce";
 export const SF_CALLBACK = "/api/crm/salesforce/callback";
@@ -93,7 +93,7 @@ class Sf {
       throw new SfError(401, "Salesforce needs you to connect again.");
     }
   }
-  async call<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
+  async call<T>(method: "GET" | "POST" | "PATCH", path: string, body?: unknown): Promise<T> {
     for (let attempt = 0; ; attempt++) {
       this.calls++;
       const r = await fetch(this.base + path, { method, cache: "no-store", headers: { Authorization: `Bearer ${open(this.conn.accessToken)}`, Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
@@ -141,9 +141,9 @@ export async function sfPortfolios(orgId: string): Promise<{ id: string; name: s
   ];
 }
 
-const PHASES = ["constituents", "gifts", "giving", "actions", "relationships", "push", "done"] as const;
+const PHASES = ["constituents", "sendasks", "gifts", "giving", "actions", "relationships", "push", "done"] as const;
 type Phase = (typeof PHASES)[number];
-type Counts = { donors: number; gifts: number; reports: number; relationships: number; sent: number; removed?: number; asks?: number };
+type Counts = { donors: number; gifts: number; reports: number; relationships: number; sent: number; removed?: number; asks?: number; asksSent?: number; asksFailed?: number };
 type State = {
   phase: Phase; at: number; counts: Counts;
   /** quick: only records changed since `since`; full: everything in the portfolio */
@@ -152,7 +152,7 @@ type State = {
   swept?: boolean;
 };
 const fresh = (): State => ({ phase: "constituents", at: 0, counts: { donors: 0, gifts: 0, reports: 0, relationships: 0, sent: 0 } });
-const LABEL: Record<Phase, string> = { constituents: "donors", gifts: "gifts", giving: "giving totals", actions: "contact reports", relationships: "relationships", push: "sending reports", done: "done" };
+const LABEL: Record<Phase, string> = { constituents: "donors", sendasks: "sending asks", gifts: "gifts", giving: "giving totals", actions: "contact reports", relationships: "relationships", push: "sending reports", done: "done" };
 const BATCH = 150;
 
 /** One step of an account's Salesforce sync, for about `budgetMs`. Call again until `done`. */
@@ -206,6 +206,45 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000, opts: { full?:
         const rows = [...new Map(got.map((c) => [c.Id, c])).values()].map((c) => fromContact(c)).filter((r): r is NonNullable<typeof r> => !!r);
         if (rows.length) await saveConstituents(cid, SALESFORCE, rows, { keepGiving: true });
         st.counts.donors = rows.length;
+        st = next(st);
+      } else if (st.phase === "sendasks") {
+        // Before reading opportunities, so a change made here is never overwritten by the copy Salesforce still has.
+        if (!conn.asksWriteBack) { st = next(st); continue; }
+        const stageRows = await sf.query<SfStage>("SELECT ApiName, MasterLabel, IsClosed, IsWon, IsActive, SortOrder FROM OpportunityStage WHERE IsActive = true ORDER BY SortOrder");
+        const stage = stagesFor(stageRows);
+        if (!stage) { st = next(st); continue; }
+        const of = await sf.fields("Opportunity");
+        const npsp = of.has("npsp__Primary_Contact__c");
+        const queue = await db.ask.findMany({
+          where: { campaignId: cid, sendError: "", prospect: { crm: SALESFORCE, crmRecordId: { not: null } }, OR: [{ externalId: null, sentAt: null }, { sentAt: { not: null }, sendPending: true }] },
+          select: { id: true, amount: true, purpose: true, vehicle: true, status: true, decisionBy: true, decidedOn: true, presentedOn: true, solicitorName: true, externalId: true, sentAt: true, prospect: { select: { crmRecordId: true } } },
+          orderBy: { createdAt: "asc" }, take: 100,
+        });
+        const today = new Date();
+        for (const a of queue) {
+          if (Date.now() >= stop) break;
+          const body = toOpportunity({ ...a, amount: Number(a.amount) }, stage, today);
+          try {
+            if (a.sentAt && a.externalId) {
+              await sf.call("PATCH", `/services/data/${SF_API}/sobjects/Opportunity/${a.externalId}`, body);
+              await db.ask.update({ where: { id: a.id }, data: { sendPending: false, crmStage: body.StageName } });
+            } else {
+              const contact = a.prospect.crmRecordId!;
+              const made = await sf.call<{ id?: string }>("POST", `/services/data/${SF_API}/sobjects/Opportunity`, { ...body, ...(npsp ? { npsp__Primary_Contact__c: contact } : {}) });
+              if (!isSfId(made.id)) throw new SfError(500, "Salesforce didn't return the new opportunity's ID.");
+              if (!npsp) await sf.call("POST", `/services/data/${SF_API}/sobjects/OpportunityContactRole`, { OpportunityId: made.id, ContactId: contact, IsPrimary: true }).catch(() => null);
+              await db.ask.update({ where: { id: a.id }, data: { externalId: made.id, crm: SALESFORCE, crmStage: body.StageName, sentAt: new Date(), sendPending: false } });
+              await db.askEvent.create({ data: { askId: a.id, to: a.status, userName: SALESFORCE, note: `Added to Salesforce as an opportunity, stage: ${body.StageName}` } });
+            }
+            st.counts.asksSent = (st.counts.asksSent ?? 0) + 1;
+          } catch (e) {
+            if (!(e instanceof SfError) || e.status === 401 || e.status === 403) throw e;
+            // Usually a field this org requires; it waits until someone edits the ask or the org changes.
+            await db.ask.update({ where: { id: a.id }, data: { sendError: e.message.slice(0, 400), sendPending: false } });
+            st.counts.asksFailed = (st.counts.asksFailed ?? 0) + 1;
+          }
+        }
+        if (queue.length === 100 && Date.now() >= stop) { await save(st); continue; }
         st = next(st);
       } else if (st.phase === "gifts") {
         const people = await ours();
@@ -341,8 +380,9 @@ export async function sfRunSync(orgId: string, budgetMs = 40_000, opts: { full?:
   const done = st.phase === "done";
   const c = st.counts;
   const n = (k: number, one: string) => `${k.toLocaleString("en-US")} ${one}${k === 1 ? "" : "s"}`;
+  const asksOut = conn.asksWriteBack ? `; ${n(c.asksSent ?? 0, "ask")} sent to Salesforce${c.asksFailed ? ` (${n(c.asksFailed, "ask")} refused: see the donor's page)` : ""}` : "";
   const sinceText = quick ? `${new Date(st.since!).toISOString().slice(0, 16).replace("T", " ")} UTC` : "";
-  const message = done && quick ? `Quick sync ${new Date().toISOString().slice(0, 10)}, changes since ${sinceText}: ${n(c.donors, "donor")} updated, ${n(c.gifts, "new gift")}, ${n(c.reports, "new or changed contact report")}${c.asks ? `, ${n(c.asks, "new open ask")}` : ""}${c.removed ? `; ${n(c.removed, "report")} deleted in Salesforce removed here` : ""}${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}. A full check runs weekly.` : done && c.donors === 0 ? `Connected and synced, but this portfolio has no contacts in Salesforce yet. Add contacts (or choose a user or campaign that has some), then sync again.` : done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${c.asks ? `; ${n(c.asks, "new open ask")} from opportunities` : ""}${c.removed ? `; ${n(c.removed, "report")} deleted in Salesforce removed here` : ""}${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}.` : `Working on ${LABEL[st.phase]}…`;
+  const message = done && quick ? `Quick sync ${new Date().toISOString().slice(0, 10)}, changes since ${sinceText}: ${n(c.donors, "donor")} updated, ${n(c.gifts, "new gift")}, ${n(c.reports, "new or changed contact report")}${c.asks ? `, ${n(c.asks, "new open ask")}` : ""}${c.removed ? `; ${n(c.removed, "report")} deleted in Salesforce removed here` : ""}${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}${asksOut}. A full check runs weekly.` : done && c.donors === 0 ? `Connected and synced, but this portfolio has no contacts in Salesforce yet. Add contacts (or choose a user or campaign that has some), then sync again.` : done ? `Synced ${new Date().toISOString().slice(0, 10)}: ${n(c.donors, "donor")}, ${n(c.gifts, "new gift")}, ${n(c.reports, "contact report")} and ${n(c.relationships, "relationship")} in step${c.asks ? `; ${n(c.asks, "new open ask")} from opportunities` : ""}${c.removed ? `; ${n(c.removed, "report")} deleted in Salesforce removed here` : ""}${conn.writeBack ? `; ${n(c.sent, "report")} sent to Salesforce` : ""}${asksOut}.` : `Working on ${LABEL[st.phase]}…`;
   await save(st, done ? { lastSyncAt: new Date(), lastResult: message, status: "connected", syncedFrom: started, syncedListId: conn.listId, ...(quick ? {} : { fullSyncAt: new Date() }) } : {});
   return { done, message, step: LABEL[st.phase], calls: sf.calls };
 }

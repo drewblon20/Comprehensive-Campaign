@@ -144,3 +144,38 @@ export function toTask(r: { date: Date; kind: string; summary: string; nextStep:
     ActivityDate: r.date.toISOString().slice(0, 10), Status: "Completed", Type: TYPE[r.kind] ?? "Other",
   };
 }
+
+// Asks recorded in CC, sent to Salesforce as opportunities.
+export type SfStage = { ApiName?: string | null; MasterLabel?: string | null; IsClosed?: boolean; IsWon?: boolean; IsActive?: boolean; SortOrder?: number | null };
+
+/**
+ * Which of this org's opportunity stages each ask status is sent as. An accepted ask is never sent as won: in Salesforce
+ * a won opportunity is a booked gift, and gift processing books gifts. It stays at the decision stage until they do.
+ */
+export function stagesFor(stages: SfStage[]): Record<AskStatus, string> | null {
+  const name = (s: SfStage) => (s.ApiName || s.MasterLabel || "").trim();
+  const live = stages.filter((s) => s.IsActive !== false && name(s)).sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0));
+  const open = live.filter((s) => !s.IsClosed);
+  const lost = live.filter((s) => s.IsClosed && !s.IsWon);
+  if (!open.length) return null;
+  const planned = name(open[0]);
+  const presented = name(open.find((s) => /proposal|ask|solicit|submitted|presented|quote|decision/i.test(name(s))) ?? open.find((s) => statusFromSfStage(name(s), false, false) === "PRESENTED") ?? open[open.length - 1]);
+  const declined = name(lost.find((s) => /lost|declin/i.test(name(s))) ?? lost.find((s) => !/defer|postpone|hold/i.test(name(s))) ?? lost[0] ?? open[0]);
+  const deferred = name(lost.find((s) => /defer|postpone|hold/i.test(name(s))) ?? open[0]);
+  return { PLANNED: planned, PRESENTED: presented, ACCEPTED: presented, DECLINED: lost.length ? declined : planned, DEFERRED: deferred };
+}
+
+const VEHICLE_NAME: Record<string, string> = { OUTRIGHT: "Outright gift", PLEDGE: "Pledge", PLANNED: "Planned gift", STOCK: "Stock", DAF: "Donor-advised fund", OTHER: "Other" };
+
+/** The opportunity for an ask. Notes and objections stay in CC; only what describes the solicitation goes across. */
+export function toOpportunity(a: { amount: number; purpose: string; vehicle: string; status: AskStatus; decisionBy: Date | null; decidedOn: Date | null; presentedOn: Date | null; solicitorName: string }, stage: Record<AskStatus, string>, today: Date) {
+  const close = a.decidedOn ?? a.decisionBy ?? new Date(today.getTime() + 90 * 86_400_000);
+  const lines = [
+    `Added from The Comprehensive Campaign${a.solicitorName ? ` by ${a.solicitorName}` : ""}.`,
+    a.vehicle && VEHICLE_NAME[a.vehicle] ? `Vehicle: ${VEHICLE_NAME[a.vehicle]}.` : "",
+    a.presentedOn ? `Presented ${a.presentedOn.toISOString().slice(0, 10)}.` : "",
+    a.status === "ACCEPTED" ? `The donor said yes${a.decidedOn ? ` on ${a.decidedOn.toISOString().slice(0, 10)}` : ""}: close it as won when the gift or pledge is booked.` : "",
+    a.status === "DEFERRED" ? "The donor asked to revisit this later." : "",
+  ].filter(Boolean);
+  return { Name: (a.purpose || "Gift").slice(0, 120), Amount: Math.round(a.amount * 100) / 100, StageName: stage[a.status], CloseDate: close.toISOString().slice(0, 10), Description: lines.join(" ").slice(0, 32000) };
+}

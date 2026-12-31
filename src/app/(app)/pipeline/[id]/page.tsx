@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireFeature } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { SALESFORCE } from "@/lib/sfapi";
 import { canEditCampaignData, isStaff, seesAllProspects } from "@/lib/permissions";
 import { formatDate, todayUTC } from "@/lib/dates";
 import { moneyFull, STAGE_LABEL } from "@/lib/format";
@@ -68,6 +69,7 @@ export default async function ProspectPage({ params, searchParams }: { params: P
     db.user.findMany({ where: { id: { in: p.stageEvents.map((e) => e.userId).filter((x): x is string => !!x) } }, select: { id: true, name: true } }),
   ]);
   const who = new Map(members.map((m) => [m.id, m.name]));
+  const sendAsks = staff && p.crm === SALESFORCE ? !!(await db.crmConnection.findUnique({ where: { orgId: s.org.id }, select: { asksWriteBack: true } }))?.asksWriteBack : false;
   const priorities = staff ? await db.priority.findMany({ where: { campaignId: p.campaignId }, orderBy: { sort: "asc" }, select: { id: true, name: true } }) : [];
   const synFresh = Boolean(p.synopsis && p.synopsisAt && p.synopsisKey === synopsisKey(p.reports, Number(p.lifetimeGiving)));
 
@@ -182,7 +184,7 @@ export default async function ProspectPage({ params, searchParams }: { params: P
               {s.org.features.includes("SIMULATOR_VIDEO") && <Link className="btn ghost sm" href={`/strategist?donor=${p.id}`}>Talk {firstName} through with the strategist</Link>}
             </div>
           </section>
-          {staff && <AsksPanel prospectId={p.id} name={p.name} today={todayUTC()} canPractice={s.org.features.includes("SIMULATOR")} priorities={priorities}
+          {staff && <AsksPanel prospectId={p.id} name={p.name} today={todayUTC()} canPractice={s.org.features.includes("SIMULATOR")} priorities={priorities} sendTo={sendAsks && p.crm === SALESFORCE && p.crmRecordId ? "Salesforce" : null}
             asks={p.asks.map((a) => ({ ...a, amount: Number(a.amount), committed: a.committed == null ? null : Number(a.committed), priority: a.priority?.name ?? null }))} />}
           <section className="panel" aria-labelledby="tl">
             <div className="vh">

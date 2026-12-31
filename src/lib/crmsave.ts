@@ -110,7 +110,7 @@ export async function saveRelationships(campaignId: string, rows: ImportedRelati
 export async function saveAsks(campaignId: string, orgId: string, crm: string, rows: ImportedAsk[]) {
   if (!rows.length) return { made: 0, updated: 0 };
   const byRecord = new Map((await db.prospect.findMany({ where: { campaignId, crmRecordId: { in: [...new Set(rows.map((r) => r.constituentId))] } }, select: { id: true, crmRecordId: true } })).map((p) => [p.crmRecordId!, p.id]));
-  const have = new Map((await db.ask.findMany({ where: { campaignId, externalId: { in: rows.map((r) => r.externalId) } }, select: { id: true, prospectId: true, externalId: true, status: true, presentedOn: true, decidedOn: true } })).map((a) => [`${a.prospectId}:${a.externalId}`, a]));
+  const have = new Map((await db.ask.findMany({ where: { campaignId, externalId: { in: rows.map((r) => r.externalId) } }, select: { id: true, prospectId: true, externalId: true, status: true, presentedOn: true, decidedOn: true, sentAt: true, sendPending: true, crmStage: true } })).map((a) => [`${a.prospectId}:${a.externalId}`, a]));
   const members = await db.membership.findMany({ where: { orgId }, select: { userId: true, user: { select: { name: true } } } });
   const author = (n: string) => members.find((m) => n && m.user.name.toLowerCase() === n.toLowerCase())?.userId ?? null;
   const today = new Date(new Date().toISOString().slice(0, 10));
@@ -120,10 +120,12 @@ export async function saveAsks(campaignId: string, orgId: string, crm: string, r
     if (!pid) continue;
     const a = have.get(`${pid}:${r.externalId}`);
     if (!a && r.closed) continue;
+    // An ask CC sent stays as CC has it until someone moves its stage in Salesforce; a change waiting to go out wins too.
+    if (a?.sentAt && (a.sendPending || r.crmStage === a.crmStage)) continue;
     const decided = r.status === "ACCEPTED" || r.status === "DECLINED" || r.status === "DEFERRED";
     const data = {
       amount: r.amount, purpose: r.purpose, status: r.status, decisionBy: decided ? undefined : r.decisionBy, crmStage: r.crmStage, crm,
-      solicitorName: r.solicitor, solicitorId: author(r.solicitor),
+      ...(r.solicitor || !a?.sentAt ? { solicitorName: r.solicitor, solicitorId: author(r.solicitor) } : {}),
       ...(r.status !== "PLANNED" && !a?.presentedOn ? { presentedOn: decided ? r.decisionBy ?? today : today } : {}),
       ...(decided ? { decidedOn: a?.decidedOn ?? r.decisionBy ?? today, ...(r.status === "ACCEPTED" ? { committed: r.amount } : {}) } : { decidedOn: null }),
     };

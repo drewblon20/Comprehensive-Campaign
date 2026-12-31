@@ -89,10 +89,14 @@ export async function CrmLive({ orgId, notice }: { orgId: string; notice?: strin
               <h3>2. Sync</h3>
               <p className="small muted">Keeping <b>{conn.listName || "your list"}</b> in step. It syncs every morning on its own; sync now to see changes straight away.</p>
               <CrmSync resume={resuming} quick={sf && conn.syncedFrom && conn.fullSyncAt && conn.syncedListId === conn.listId && Date.now() - conn.fullSyncAt.getTime() < FULL_EVERY_DAYS * 86_400_000 ? `Syncs read only what changed since the last one. A full check runs weekly; the last was ${when(conn.fullSyncAt)}.` : undefined} />
-              <h3>3. Send contact reports to {name}</h3>
+              <h3>3. Send {sf ? "contact reports and asks" : "contact reports"} to {name}</h3>
               <ActionForm action={setCrmWriteBack} submitLabel="Save">
                 <label className="check"><input type="checkbox" name="writeBack" defaultChecked={conn.writeBack} /> At each sync, add visits, calls and emails logged here to the donor&rsquo;s record in {name} as completed {sf ? "tasks" : "actions"}</label>
                 <p className="small muted">Only reports written in CC, for donors from this connection, are sent, each one once. Reports that came from {name} are never sent back.</p>
+                {sf && <>
+                  <label className="check"><input type="checkbox" name="asksWriteBack" defaultChecked={conn.asksWriteBack} /> At each sync, add asks recorded here to Salesforce as opportunities, and send later changes to them</label>
+                  <p className="small muted">Uses your org&rsquo;s own stages. Amount, purpose, status and dates go across; notes and objections stay in CC. An accepted ask isn&rsquo;t marked won: in Salesforce that books a gift, so it waits at its decision stage for gift processing to close it. Asks that started in Salesforce stay managed there.</p>
+                </>}
               </ActionForm>
             </>
           )}

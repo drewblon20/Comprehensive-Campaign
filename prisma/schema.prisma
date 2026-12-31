@@ -378,6 +378,12 @@ model Ask {
   externalId    String?
   crm           String     @default("")
   crmStage      String     @default("")
+  /// When CC added this ask to the CRM as an opportunity; such asks stay editable here and changes are sent at each sync
+  sentAt        DateTime?
+  /// Changed here since it was last sent to the CRM
+  sendPending   Boolean    @default(false)
+  /// Why the CRM refused it, if it did (cleared when the ask is edited)
+  sendError     String     @default("")
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
   campaign      Campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
@@ -1416,6 +1422,8 @@ model CrmConnection {
   listName        String       @default("")
   /// Send contact reports logged in CC to the CRM automatically
   writeBack       Boolean      @default(false)
+  /// Add asks recorded in CC to the CRM as opportunities, and send later changes (Salesforce)
+  asksWriteBack   Boolean      @default(false)
   lastSyncAt      DateTime?
   lastResult      String       @default("")
   /// Where an unfinished sync picks up (JSON); empty when idle

@@ -9,14 +9,19 @@ import { ASK_LABEL, ASK_SHORT, ASK_STATUSES, decisionState, isOpen, VEHICLE_LABE
 
 export type AskRow = {
   id: string; amount: number; purpose: string; vehicle: string; status: AskStatus; presentedOn: Date | null; decisionBy: Date | null; decidedOn: Date | null;
-  committed: number | null; objections: string; nextStep: string; outcomeNote: string; solicitorName: string; externalId: string | null; crm: string; crmStage: string;
+  committed: number | null; objections: string; nextStep: string; outcomeNote: string; solicitorName: string; externalId: string | null; crm: string; crmStage: string; sentAt: Date | null; sendPending: boolean; sendError: string;
   priorityId: string | null; priority: string | null;
   events: { id: string; to: AskStatus; from: AskStatus | null; note: string; userName: string; at: Date }[];
 };
 
 const iso = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : "");
 
-export function AsksPanel({ prospectId, name, asks, priorities, today, canPractice }: { prospectId: string; name: string; asks: AskRow[]; priorities: { id: string; name: string }[]; today: Date; canPractice: boolean }) {
+/** An ask from the CRM is managed there; one CC sent to the CRM is still edited here. */
+/** How the CRM is named to people ("Salesforce NPSP" is the internal source label, whatever the org runs). */
+const crmName = (c: string) => c.replace(/ NPSP$/, "");
+const managed = (a: { externalId: string | null; sentAt: Date | null }) => !!a.externalId && !a.sentAt;
+
+export function AsksPanel({ prospectId, name, asks, priorities, today, canPractice, sendTo = null }: { prospectId: string; name: string; asks: AskRow[]; priorities: { id: string; name: string }[]; today: Date; canPractice: boolean; sendTo?: string | null }) {
   const open = asks.filter((a) => isOpen(a.status));
   const done = asks.filter((a) => !isOpen(a.status));
   const prOpts: [string, string][] = [["", "No campaign priority"], ...priorities.map((p) => [p.id, p.name] as [string, string])];
@@ -40,17 +45,18 @@ export function AsksPanel({ prospectId, name, asks, priorities, today, canPracti
                 {due === "soon" && <span className="nm urgent small">Decision due {formatDate(a.decisionBy!)}</span>}
               </div>
               <p className="small muted">
-                {[a.vehicle && VEHICLE_LABEL[a.vehicle], a.priority, a.solicitorName && `Solicitor: ${a.solicitorName}`, a.presentedOn && `Presented ${formatDate(a.presentedOn)}`, isOpen(a.status) && a.decisionBy && due === "" && `Decision expected ${formatDate(a.decisionBy)}`, a.decidedOn && `Decided ${formatDate(a.decidedOn)}`, a.status === "ACCEPTED" && a.committed && `Committed ${moneyFull(a.committed)}`, a.externalId && `From ${a.crm}${a.crmStage ? ` (${a.crmStage})` : ""}`].filter(Boolean).join(" · ")}
+                {[a.vehicle && VEHICLE_LABEL[a.vehicle], a.priority, a.solicitorName && `Solicitor: ${a.solicitorName}`, a.presentedOn && `Presented ${formatDate(a.presentedOn)}`, isOpen(a.status) && a.decisionBy && due === "" && `Decision expected ${formatDate(a.decisionBy)}`, a.decidedOn && `Decided ${formatDate(a.decidedOn)}`, a.status === "ACCEPTED" && a.committed && `Committed ${moneyFull(a.committed)}`, managed(a) && `From ${crmName(a.crm)}${a.crmStage ? ` (${a.crmStage})` : ""}`, a.sentAt && `In ${crmName(a.crm)}${a.crmStage ? ` (${a.crmStage})` : ""}${a.sendPending ? ": changes go at the next sync" : ""}`, sendTo && !a.externalId && !a.sendError && `Goes to ${sendTo} at the next sync`].filter(Boolean).join(" · ")}
               </p>
+              {a.sendError && <p className="msg warn small">{crmName(a.crm) || "Salesforce"} didn&rsquo;t accept this ask: {a.sendError}. Edit the ask to try again at the next sync, or ask your Salesforce administrator which field the org requires.</p>}
               {a.objections && <p className="small"><b>Objections:</b> {a.objections}</p>}
               {a.nextStep && isOpen(a.status) && <p className="small"><b>Next step:</b> {a.nextStep}</p>}
               {a.outcomeNote && <p className="small"><b>Outcome:</b> {a.outcomeNote}</p>}
               <div className="ask-acts">
                 {isOpen(a.status) && canPractice && <Link href={`/pipeline/${prospectId}/rehearse?ask=${a.id}`} className="btn sm">Rehearse this ask</Link>}
                 <details className="inline-d">
-                  <summary className="btn ghost sm">{a.externalId ? "Notes" : "Update"}</summary>
+                  <summary className="btn ghost sm">{managed(a) ? "Notes" : "Update"}</summary>
                   <div className="ask-edit">
-                    {!a.externalId && (
+                    {!managed(a) && (
                       <ActionForm action={setAskStatus} submitLabel="Save the status" className="form">
                         <input type="hidden" name="id" value={a.id} />
                         <Field id={`to_${a.id}`} name="to" label="Status" type="select" defaultValue={a.status} options={ASK_STATUSES.map((s) => [s, ASK_LABEL[s]])} />
@@ -58,11 +64,11 @@ export function AsksPanel({ prospectId, name, asks, priorities, today, canPracti
                         <Field id={`nt_${a.id}`} name="note" label="Why, or what happened" defaultValue="" wide />
                       </ActionForm>
                     )}
-                    {a.externalId && <p className="small muted">Amount, stage and dates are managed in {a.crm} and update here on each sync. Your notes stay here.</p>}
+                    {managed(a) && <p className="small muted">Amount, stage and dates are managed in {crmName(a.crm)} and update here on each sync. Your notes stay here.</p>}
                     <ActionForm action={saveAsk} submitLabel="Save the details" className="form">
                       <input type="hidden" name="id" value={a.id} />
                       <input type="hidden" name="prospectId" value={prospectId} />
-                      {a.externalId ? <><input type="hidden" name="amount" value={a.amount} /><input type="hidden" name="purpose" value={a.purpose} /></> : <>
+                      {managed(a) ? <><input type="hidden" name="amount" value={a.amount} /><input type="hidden" name="purpose" value={a.purpose} /></> : <>
                         <Field id={`am_${a.id}`} name="amount" label="Amount" defaultValue={a.amount} required />
                         <Field id={`pu_${a.id}`} name="purpose" label="For" defaultValue={a.purpose} required />
                         <Field id={`pr_${a.id}`} name="presentedOn" label="Presented on" type="date" defaultValue={iso(a.presentedOn)} />
@@ -78,6 +84,7 @@ export function AsksPanel({ prospectId, name, asks, priorities, today, canPracti
                         {a.events.map((e) => <li key={e.id}>{formatDate(e.at)}: {e.from ? `${ASK_SHORT[e.from]} → ` : ""}{ASK_SHORT[e.to]}{e.userName ? ` · ${e.userName}` : ""}{e.note ? ` · ${e.note}` : ""}</li>)}
                       </ol>
                     )}
+                    {a.sentAt && <p className="small muted">This ask is also an opportunity in {crmName(a.crm)}. Amount, purpose, status and dates you change here go to {crmName(a.crm)} at the next sync; notes and objections stay here. To remove it, delete the opportunity in {crmName(a.crm)}.</p>}
                     {!a.externalId && <form action={deleteAsk}><input type="hidden" name="id" value={a.id} /><button className="linkbtn small">Delete this ask</button></form>}
                   </div>
                 </details>

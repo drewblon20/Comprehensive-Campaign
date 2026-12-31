@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askFromOpportunity, fromContact, soqlTime, syncPlan, fromOpportunity, fromSfRelationship, fromTask, isSfId, soqlIds, toTask } from "./sfapi";
+import { askFromOpportunity, fromContact, stagesFor, toOpportunity, soqlTime, syncPlan, fromOpportunity, fromSfRelationship, fromTask, isSfId, soqlIds, toTask } from "./sfapi";
 
 const C1 = "0035g00000AbCdEAAV", C2 = "0035g00000AbCdFAAV";
 
@@ -79,5 +79,23 @@ describe("quick or full sync", () => {
     expect(syncPlan({ ...last, listId: "campaign:701000000000001AAA" }, now)).toEqual({ mode: "full", why: "portfolio changed" });
     expect(syncPlan({ ...last, fullSyncAt: new Date("2027-01-03T12:00:00Z") }, now)).toEqual({ mode: "full", why: "weekly check" });
     expect(syncPlan(last, now, true)).toEqual({ mode: "full", why: "asked for" });
+  });
+});
+
+describe("asks sent to Salesforce", () => {
+  const st = (names: [string, boolean, boolean][]) => names.map(([n, c, w], i) => ({ ApiName: n, IsClosed: c, IsWon: w, IsActive: true, SortOrder: i }));
+  const sales = st([["Prospecting", false, false], ["Qualification", false, false], ["Proposal/Price Quote", false, false], ["Negotiation/Review", false, false], ["Closed Won", true, true], ["Closed Lost", true, false]]);
+  const npsp = st([["Prospecting", false, false], ["Cultivation", false, false], ["Solicitation", false, false], ["Pledged", true, true], ["Posted", true, true], ["Closed Won", true, true], ["Closed Lost", true, false]]);
+  it("picks this org's stages, and never sends an accepted ask as won", () => {
+    expect(stagesFor(sales)).toEqual({ PLANNED: "Prospecting", PRESENTED: "Proposal/Price Quote", ACCEPTED: "Proposal/Price Quote", DECLINED: "Closed Lost", DEFERRED: "Prospecting" });
+    expect(stagesFor(npsp)).toMatchObject({ PRESENTED: "Solicitation", ACCEPTED: "Solicitation", DECLINED: "Closed Lost" });
+    expect(stagesFor([])).toBeNull();
+  });
+  it("builds the opportunity without notes or objections", () => {
+    const o = toOpportunity({ amount: 250000, purpose: "Engineering scholarship", vehicle: "PLEDGE", status: "ACCEPTED", decisionBy: new Date("2027-03-01"), decidedOn: new Date("2027-02-10"), presentedOn: new Date("2027-01-15"), solicitorName: "Dana Ortiz" }, stagesFor(sales)!, new Date("2027-02-11"));
+    expect(o).toMatchObject({ Name: "Engineering scholarship", Amount: 250000, StageName: "Proposal/Price Quote", CloseDate: "2027-02-10" });
+    expect(o.Description).toContain("by Dana Ortiz");
+    expect(o.Description).toContain("close it as won when the gift or pledge is booked");
+    expect(toOpportunity({ amount: 1, purpose: "", vehicle: "", status: "PLANNED", decisionBy: null, decidedOn: null, presentedOn: null, solicitorName: "" }, stagesFor(sales)!, new Date("2027-01-01")).CloseDate).toBe("2027-04-01");
   });
 });
